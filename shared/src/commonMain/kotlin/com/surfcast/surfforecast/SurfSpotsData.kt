@@ -50,7 +50,23 @@ object SurfDatabase {
                             SurfSpotItem("Messanges", 43.8160, -1.4050, 280),
                             SurfSpotItem("Hossegor", 43.6650, -1.4420, 260),
                             SurfSpotItem("Capbreton", 43.6420, -1.4450, 300),
-                            SurfSpotItem("Seignosse", 43.6980, -1.4360, 270)
+                            SurfSpotItem("Seignosse", 43.6980, -1.4360, 270),
+                            // Pics du sud des Landes (1er décembre 2026) : positions des plages selon l'IGN (La Nord, absente de l'IGN,
+                            // placée entre Les Culs Nus et La Gravière) ; orientations mesurées sur la limite terre-mer de l'IGN, ou
+                            // celle des plages voisines quand la jetée de Capbreton fausse la mesure.
+                            SurfSpotItem("Les Casernes", 43.7233, -1.4329, 280),
+                            SurfSpotItem("Le Penon", 43.7093, -1.4366, 280),
+                            SurfSpotItem("Les Bourdaines", 43.6997, -1.4390, 280),
+                            SurfSpotItem("Les Estagnots", 43.6867, -1.4407, 275),
+                            SurfSpotItem("Les Culs Nus", 43.6800, -1.4406, 275),
+                            SurfSpotItem("La Nord", 43.6750, -1.4410, 275),
+                            SurfSpotItem("La Gravière", 43.6717, -1.4414, 275),
+                            SurfSpotItem("La Sud", 43.6603, -1.4442, 295),
+                            SurfSpotItem("Le Prévent", 43.6499, -1.4459, 285),
+                            SurfSpotItem("Santocha", 43.6477, -1.4456, 285),
+                            SurfSpotItem("La Piste", 43.6410, -1.4469, 285),
+                            SurfSpotItem("Les Océanides", 43.6368, -1.4490, 290),
+                            SurfSpotItem("Labenne", 43.5997, -1.4733, 295)
                         )),
                         SurfSubRegionItem("Pays Basque", listOf(
                             SurfSpotItem("Tarnos", 43.5350, -1.5170, 265),

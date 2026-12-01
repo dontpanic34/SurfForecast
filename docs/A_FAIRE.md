@@ -71,3 +71,5 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 2. Projet Pages `surflog` > Settings > Bindings : ajouter une liaison KV, nom `STATS`, espace `surflog-stats` (production).
 3. Settings > Variables and Secrets : ajouter le secret `STATS_KEY` avec une longue clé de ton choix (ne jamais l'écrire dans le dépôt ni dans le chat).
 4. Redéployer (un nouveau push suffit), puis ouvrir `https://surflog.fr/api/stats/` et entrer la clé.
+
+- **Houle propre aux spots abrités** (1er décembre) : attend le « go » du propriétaire. À trancher : appliquer la correction partout (graphique, encart, note) comme codé, ce qui remplace la règle « la houle reste brute » ; coefficients de Capbreton (proposés : nord-ouest -35 %, ouest -20 %, sud-ouest -10 %) ; réglage dans l'appli pour ajuster un spot (maquette à faire) ; autres spots abrités (Hendaye, Saint-Jean-de-Luz, Gâvres…) ; autres zones à détailler (Gironde, Pays basque).

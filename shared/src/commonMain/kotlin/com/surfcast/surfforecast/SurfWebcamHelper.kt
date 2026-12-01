@@ -37,7 +37,7 @@ data class SpotWebcams(
  */
 object SurfWebcamHelper {
 
-    private val catalog: Map<String, SpotWebcams> = mapOf(
+    private val baseCatalog: Map<String, SpotWebcams> = mapOf(
         "Montalivet" to SpotWebcams(
             "Montalivet",
             listOf(
@@ -239,6 +239,20 @@ object SurfWebcamHelper {
                 SurfWebcamOption("Morgat", "https://gosurf.fr/webcam/fr/9/Crozon-Morgat")
             )
         )
+    )
+
+    /** Les pics du sud des Landes reprennent les webcams de leur plage, la plus proche d'abord. */
+    private fun alias(spot: String, from: String, first: String? = null): Pair<String, SpotWebcams> {
+        val cams = baseCatalog[from]?.cameras.orEmpty()
+        return spot to SpotWebcams(spot, if (first == null) cams else cams.sortedBy { if (it.camName == first) 0 else 1 })
+    }
+
+    private val catalog: Map<String, SpotWebcams> = baseCatalog + listOf(
+        alias("Les Casernes", "Seignosse"), alias("Le Penon", "Seignosse"), alias("Les Bourdaines", "Seignosse"), alias("Les Estagnots", "Seignosse"),
+        alias("Les Culs Nus", "Hossegor", "Plage de la Nord"), alias("La Nord", "Hossegor", "Plage de la Nord"),
+        alias("La Gravière", "Hossegor", "Plage de la Nord"), alias("La Sud", "Hossegor", "La Centrale"),
+        alias("Le Prévent", "Capbreton", "Santocha"), alias("Santocha", "Capbreton", "Santocha"),
+        alias("La Piste", "Capbreton", "Plage de la Piste"), alias("Les Océanides", "Capbreton", "Plage de la Piste")
     )
 
     /**

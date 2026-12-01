@@ -10,6 +10,12 @@
 
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
+## 1er décembre 2026
+
+- **Plus de spots au sud des Landes et houle propre à Capbreton** (état : **branche** seulement, en attente du « go » du propriétaire sur les coefficients ; testé par les tests unitaires et la compilation web). Constat : les modèles de vagues travaillent sur des cases de 8 à 25 km ; Capbreton, Hossegor et Seignosse tombent dans la même case (vérifié chez Open-Meteo : Hossegor et Capbreton ramenés aux mêmes points de grille) et recevaient exactement les mêmes chiffres. Ajouts :
+  - **13 pics** (`SurfSpotsData.kt`) : Les Casernes, Le Penon, Les Bourdaines, Les Estagnots, Les Culs Nus, La Nord, La Gravière, La Sud, Le Prévent, Santocha, La Piste, Les Océanides, Labenne. Positions des plages selon l'IGN (géocodage de la Géoplateforme) ; La Nord, absente de l'IGN, placée entre Les Culs Nus et La Gravière. Orientations mesurées sur la limite terre-mer de l'IGN (même méthode que le 13 novembre) ; Les Estagnots, Les Culs Nus et les plages de Capbreton près de l'estacade prennent la valeur de leurs voisines (la jetée fausse la mesure). Les spots « Hossegor », « Capbreton » et « Seignosse » restent (favoris et réglages gardés). Les pics reprennent les webcams de leur plage, la plus proche d'abord ; type « bancs marqués » pour « au bord ».
+  - **Houle du spot** (`SpotExposure.kt`) : hauteur multipliée selon la direction de la houle pour Capbreton, Le Prévent, Santocha, La Piste et Les Océanides (fosse de Capbreton) : nord-ouest × 0,65, ouest × 0,80, sud-ouest × 0,90, fondu entre les deux ; houle secondaire, mer du vent, valeurs de chaque modèle et énergie (carré de la hauteur) suivent. Appliquée au chargement du spot, à « Où surfer ? » et aux jours passés. Coefficients **estimés, pas mesurés**. Tests : `SpotExposureTest`.
+
 ## 28 novembre 2026
 
 - **Site sur iPhone (Safari) : écran vide au retour et « chargement infini »** (état : en ligne dès publication sur `web` ; testé avec le moteur de Safari, WebKit, en mode iPhone, sur le vrai site, en remplaçant seulement les fichiers modifiés ; pas testé sur un vrai iPhone). Rapports reçus : beaucoup sont des robots sans rendu graphique (indexeur de Facebook, navigateurs automatisés), mais un vrai iPhone (19 novembre, Safari, iOS 26) avait un écran vide après 3 h 20 en arrière-plan. Trois pannes reproduites :

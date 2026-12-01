@@ -557,7 +557,8 @@ class SurfController(
             scope.launch { observedNow = runCatching { repository.fetchObservedNow(spot.latitude, spot.longitude) }.getOrNull() }
             val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
             offlineSinceMillis = repository.staleSinceMillis
-            val forecast = forecastResult.hourly
+            // Houle du spot : correction des spots abrités (Capbreton), les modèles donnant les mêmes chiffres à des spots voisins.
+            val forecast = SpotExposure.apply(spot.name, forecastResult.hourly)
             val grouped = forecast.groupBy { it.rawTime.date }
 
             val summaries = grouped.mapValues { (_, hours) ->
@@ -846,7 +847,7 @@ class SurfController(
             val spots = WhereToSurf.spotsAround(home.latitude, home.longitude, radiusKm, home.name).map { it.copy(facing = facingFor(it.name)) }
             val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }) }.getOrNull()
             ensureActive()
-            val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to it } }
+            val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to SpotExposure.apply(spot.name, it) } }
             if (scans.isEmpty() && spots.isNotEmpty()) {
                 whereState = WhereState.Failed("Pas de réseau : impossible de comparer les spots pour le moment.")
                 return@launch
@@ -860,7 +861,7 @@ class SurfController(
     /** Les conditions d'un jour passé que l'appli n'a pas gardées : cherchées chez Open-Meteo (spot du catalogue). */
     suspend fun fetchPastConditions(spotName: String, date: LocalDate): Pair<List<HourlyUiModel>, DailyTideInfo?>? {
         val spot = SurfDatabase.findSpotByName(spotName) ?: return null
-        return repository.fetchPastDay(spot.latitude, spot.longitude, date)
+        return repository.fetchPastDay(spot.latitude, spot.longitude, date)?.let { (hours, tide) -> SpotExposure.apply(spot.name, hours) to tide }
     }
 
     fun pastConditions(spotName: String, date: LocalDate): Pair<List<HourlyUiModel>, DailyTideInfo?>? =
