@@ -1,0 +1,58 @@
+"""Assemble les calculs SWAN de toute la côte aquitaine en un seul tableau de coefficients par point de côte (tous les 500 m).
+
+  python3 swan_aquitaine.py <dossier des relevés> <points.json> <coefficients.json> <carte.png>
+
+Pour chaque point : sa position, la direction du large, le spot connu le plus proche, et ses coefficients (houle au bord / houle
+du large) à 6 m et à 10 m de fond, pour chaque direction, période et taille de houle calculées. Une case vide (null) veut dire que
+SWAN n'a rien rendu pour ce point (point à terre dans la grille, par exemple).
+"""
+import sys, os, json, glob, math
+
+def main(src, pts_json, out, png):
+    rec = [r for f in sorted(glob.glob(os.path.join(src, "**", "*.json"), recursive=True)) for r in json.load(open(f))]
+    pts = json.load(open(pts_json))
+    dirs = sorted({r["dir"] for r in rec}); tps = sorted({r["tp"] for r in rec}); hss = sorted({r["hs"] for r in rec})
+    by = {}
+    first = {}
+    for r in rec:
+        by[(r["pic"], r["fond"], r["dir"], r["tp"], r["hs"])] = r
+        first.setdefault((r["pic"], r["fond"]), r)
+    res = {"methode": "SWAN stationnaire (université de Delft), carte des fonds Shom HOMONIM 100 m (Licence Ouverte 2.0), "
+                      "houle JONSWAP étalée sur 20°, entrée par les bords ouest, nord et sud du domaine",
+           "directions": dirs, "periodes": tps, "tailles": hss, "points": []}
+    for p in pts:
+        q = dict(p)
+        for fond, key in ((6.0, "c6"), (10.0, "c10")):
+            ex = first.get((p["id"], fond))
+            if ex is None: continue
+            q[key + "_pos"] = [ex["lat"], ex["lon"], ex["a_m"]]
+            q[key] = {f"{h}": [[(by.get((p["id"], fond, d, t, h)) or {}).get("coef") for t in tps] for d in dirs] for h in hss}
+        res["points"].append(q)
+    json.dump(res, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
+    ok = sum(1 for q in res["points"] if "c6" in q)
+    print(len(rec), "relevés ;", ok, "points sur", len(pts), "avec des coefficients à 6 m")
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    cas = [(310, 12), (270, 12), (290, 16)]
+    fig, axs = plt.subplots(1, len(cas), figsize=(15, 12), dpi=120, sharey=True)
+    spots = {}
+    for q in res["points"]:
+        if q["a_m_du_spot"] < 700 and (q["spot_proche"] not in spots or q["a_m_du_spot"] < spots[q["spot_proche"]][2]):
+            spots[q["spot_proche"]] = (q["lat"], q["lon"], q["a_m_du_spot"])
+    sc = None
+    for ax, (d, t) in zip(axs, cas):
+        if d not in dirs or t not in tps: continue
+        i, j = dirs.index(d), tps.index(t)
+        xs, ys, cs = [], [], []
+        for q in res["points"]:
+            v = q.get("c6", {}).get("2.5", [[None]])[i][j] if "c6" in q else None
+            if v is None: continue
+            xs.append(q["lon"]); ys.append(q["lat"]); cs.append(v)
+        sc = ax.scatter(xs, ys, c=cs, cmap="turbo", vmin=0.3, vmax=1.5, s=10)
+        for n, (la, lo, _) in spots.items():
+            ax.annotate(n, (lo, la), xytext=(-4, 0), textcoords="offset points", ha="right", fontsize=6)
+        ax.set_title(f"houle 2,5 m, {t} s, du {d}°"); ax.set_aspect(1 / math.cos(math.radians(44.5))); ax.set_xlim(-1.95, -0.95)
+    if sc is not None: fig.colorbar(sc, ax=axs, fraction=0.02, label="coefficient au bord (6 m de fond)")
+    plt.savefig(png, bbox_inches="tight")
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])
