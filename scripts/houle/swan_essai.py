@@ -1,0 +1,91 @@
+"""Essai SWAN (modèle de vagues côtier de l'université de Delft) sur une zone de la côte, pour une houle du large donnée.
+
+  python3 swan_essai.py prepare <bathy.tif> <dossier> <hs> <tp> <dir> <points.json>
+  python3 swan_essai.py lire <dossier> <sortie.json> <carte.png>
+
+La carte des fonds (EMODnet, environ 100 m) donne la profondeur ; la houle entre par les bords ouest et nord ; on relève la houle
+calculée à 10 m et à 6 m de fond devant chaque plage, et on dessine la carte de la hauteur des vagues.
+"""
+import sys, os, json, math
+import numpy as np
+
+def prepare(tif, d, hs, tp, ddir, pts_json):
+    import rasterio
+    os.makedirs(d, exist_ok=True)
+    r = rasterio.open(tif); a = r.read(1).astype(float); b = r.bounds
+    ny, nx = a.shape; dx, dy = r.res
+    depth = np.where(a < -0.3, -a, -99.0)
+    np.savetxt(os.path.join(d, "bottom.txt"), depth, fmt="%.1f")          # du nord au sud, d'ouest en est (idla=1)
+    x0, y0 = b.left + dx / 2, b.bottom + dy / 2
+    xlen, ylen = (nx - 1) * dx, (ny - 1) * dy
+    mlat = (b.top + b.bottom) / 2; mx = 111320 * math.cos(math.radians(mlat)); my = 110574
+    pts = json.load(open(pts_json)); rows = []; names = []
+    def dep(la, lo):
+        i = int((b.top - la) / dy); j = int((lo - b.left) / dx)
+        return -a[i, j] if 0 <= i < ny and 0 <= j < nx else None
+    for name, la, lo, fac in pts:
+        for want in (10.0, 6.0):
+            for k in range(1, 400):
+                pla = la + k * 10 * math.cos(math.radians(fac)) / my; plo = lo + k * 10 * math.sin(math.radians(fac)) / mx
+                h = dep(pla, plo)
+                if h is not None and h >= want: break
+            rows.append(f"{plo:.5f} {pla:.5f}"); names.append([name, want, k * 10])
+    open(os.path.join(d, "points.txt"), "w").write("\n".join(rows) + "\n")
+    json.dump(names, open(os.path.join(d, "points_noms.json"), "w"))
+    inp = f"""PROJECT 'essai' '01'
+SET NAUTICAL
+MODE STATIONARY TWODIMENSIONAL
+COORDINATES SPHERICAL
+CGRID REGULAR {x0:.6f} {y0:.6f} 0. {xlen:.6f} {ylen:.6f} {nx-1} {ny-1} CIRCLE 72 0.04 0.5 30
+INPGRID BOTTOM REGULAR {x0:.6f} {y0:.6f} 0. {nx-1} {ny-1} {dx:.8f} {dy:.8f} EXC -99.
+READINP BOTTOM 1. 'bottom.txt' 1 0 FREE
+BOUND SHAPESPEC JONSWAP 3.3 PEAK DSPR DEGREES
+BOUNDSPEC SIDE WEST CCW CONSTANT PAR {hs} {tp} {ddir} 20.
+BOUNDSPEC SIDE NORTH CCW CONSTANT PAR {hs} {tp} {ddir} 20.
+OFF QUADRUPL
+OFF WCAPPING
+BREAKING
+FRICTION JONSWAP CONSTANT 0.038
+TRIAD
+DIFFRACTION
+NUMERIC STOPC 0.005 0.01 0.005 99.5 STAT 60
+POINTS 'P' FILE 'points.txt'
+TABLE 'P' NOHEADER 'points.tab' XP YP DEP HSIGN TPS DIR
+BLOCK 'COMPGRID' NOHEADER 'hs.txt' LAY 1 HSIGN 1.
+COMPUTE
+STOP
+"""
+    open(os.path.join(d, "INPUT"), "w").write(inp)
+    json.dump({"bounds": [b.left, b.bottom, b.right, b.top], "nx": nx, "ny": ny, "hs": hs, "tp": tp, "dir": ddir}, open(os.path.join(d, "cadre.json"), "w"))
+    print("préparé", nx, "x", ny, "points", len(rows))
+
+def lire(d, out, png):
+    names = json.load(open(os.path.join(d, "points_noms.json"))); cadre = json.load(open(os.path.join(d, "cadre.json")))
+    res = {"houle_du_large": {"hs": cadre["hs"], "tp": cadre["tp"], "dir": cadre["dir"]}, "points": []}
+    for (name, want, dist), line in zip(names, open(os.path.join(d, "points.tab")).read().split("\n")):
+        v = line.split()
+        if len(v) < 6: continue
+        hs = float(v[3])
+        res["points"].append({"spot": name, "profondeur_visee": want, "a_m_de_la_plage": dist, "profondeur": float(v[2]),
+                              "hs": hs, "rapport": round(hs / float(cadre["hs"]), 2), "tp": float(v[4]), "dir": float(v[5])})
+        print(f"{name:28s} {want:4.0f} m de fond ({dist} m de la plage) : Hs {hs:.2f} m  × {hs/float(cadre['hs']):.2f}")
+    json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
+    try:
+        import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+        H = np.loadtxt(os.path.join(d, "hs.txt")).reshape(cadre["ny"], cadre["nx"])
+        H = np.where(H <= 0, np.nan, H)
+        l, bo, rgt, t = cadre["bounds"]
+        fig, ax = plt.subplots(figsize=(7, 7), dpi=150)
+        im = ax.imshow(H[::-1] if False else H, extent=[l, rgt, bo, t], origin="lower", cmap="turbo", vmin=0, vmax=float(cadre["hs"]) * 1.6)
+        for p in res["points"]:
+            pass
+        fig.colorbar(im, ax=ax, fraction=0.04, label="hauteur des vagues Hs (m)")
+        ax.set_title(f"SWAN : houle {cadre['hs']} m, {cadre['tp']} s, {cadre['dir']}°")
+        ax.set_aspect(1 / math.cos(math.radians((t + bo) / 2)))
+        plt.savefig(png, bbox_inches="tight")
+    except Exception as e:
+        print("carte impossible :", e)
+
+if __name__ == "__main__":
+    if sys.argv[1] == "prepare": prepare(sys.argv[2], sys.argv[3], *sys.argv[4:7], sys.argv[7])
+    else: lire(sys.argv[2], sys.argv[3], sys.argv[4])

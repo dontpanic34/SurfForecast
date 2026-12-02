@@ -1,0 +1,56 @@
+name: Essai SWAN (houle par pic)
+
+# Fait tourner SWAN (modèle de vagues côtier, université de Delft, licence GPL) sur la zone Seignosse–Capbreton avec la carte des
+# fonds EMODnet, pour une houle du large donnée. Résultats rangés dans la branche `data` (data/swan/). Lancé à la demande du propriétaire.
+on:
+  workflow_dispatch:
+    inputs:
+      hs: { description: "Houle du large (m)", default: "2.1" }
+      tp: { description: "Période (s)", default: "13" }
+      dir: { description: "Direction d'où vient la houle (°)", default: "310" }
+  push:
+    branches: [main]
+    paths: [".github/workflows/swan-essai.yml", "scripts/houle/swan_essai.py", "scripts/houle/points_capbreton.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swan-essai
+  cancel-in-progress: false
+
+jobs:
+  swan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gfortran cmake perl
+          pip install -q rasterio numpy matplotlib
+      - name: Compiler SWAN
+        run: |
+          curl -sL "https://gitlab.tudelft.nl/api/v4/projects/7470/repository/archive.tar.gz?sha=main" -o swan.tgz
+          mkdir swan-src && tar xzf swan.tgz -C swan-src --strip-components=1
+          cmake -S swan-src -B swan-build -DCMAKE_BUILD_TYPE=Release -DOPENMP=ON
+          cmake --build swan-build -j4
+          find swan-build swan-src -name swan.exe -type f | head -1 > swan_path.txt; cat swan_path.txt
+      - name: Carte des fonds et préparation
+        run: |
+          curl -s -o bathy.tif "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=emodnet__mean&format=image/tiff&subset=Long(-1.75,-1.425)&subset=Lat(43.55,43.78)"
+          python3 scripts/houle/swan_essai.py prepare bathy.tif run "${{ inputs.hs || '2.1' }}" "${{ inputs.tp || '13' }}" "${{ inputs.dir || '310' }}" scripts/houle/points_capbreton.json
+      - name: Calcul SWAN
+        run: |
+          cd run && export OMP_NUM_THREADS=4 && time "$GITHUB_WORKSPACE/$(cat ../swan_path.txt)" > swan.log 2>&1 || true
+          tail -20 swan.log; ls -la; tail -30 PRINT 2>/dev/null || true
+      - name: Lire et enregistrer
+        run: |
+          git config user.name "surflog-collecte"; git config user.email "collecte@users.noreply.github.com"
+          git fetch origin data && git worktree add ../data-wt origin/data && cd ../data-wt && git checkout -B data && cd -
+          mkdir -p ../data-wt/data/swan
+          python3 scripts/houle/swan_essai.py lire run ../data-wt/data/swan/capbreton.json ../data-wt/data/swan/capbreton.png || true
+          cp run/swan.log ../data-wt/data/swan/swan.log 2>/dev/null || true
+          tail -60 run/PRINT > ../data-wt/data/swan/PRINT_fin.txt 2>/dev/null || true
+          cd ../data-wt && git add -A && (git diff --cached --quiet || git commit -qm "Essai SWAN $(date -u +%Y-%m-%dT%H:%MZ)")
+          for i in 1 2 3; do git push origin HEAD:data && break; git pull --rebase origin data; done
