@@ -31,12 +31,15 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q gfortran cmake perl p7zip-full
           pip install -q rasterio numpy matplotlib
       - name: Compiler SWAN
+        timeout-minutes: 30
         run: |
-          curl -sL "https://gitlab.tudelft.nl/api/v4/projects/7470/repository/archive.tar.gz?sha=main" -o swan.tgz
-          mkdir swan-src && tar xzf swan.tgz -C swan-src --strip-components=1
-          cmake -S swan-src -B swan-build -DCMAKE_BUILD_TYPE=Release -DOPENMP=ON
-          cmake --build swan-build -j4
-          find swan-build swan-src -name swan.exe -type f | head -1 > swan_path.txt; cat swan_path.txt
+          # Dossiers sans tiret : le script switch.pl de SWAN prend pour une option tout argument qui contient « - » et boucle sans fin.
+          curl -fsSL --max-time 300 "https://gitlab.tudelft.nl/api/v4/projects/7470/repository/archive.tar.gz?sha=main" -o swan.tgz
+          ls -la swan.tgz
+          mkdir swansrc && tar xzf swan.tgz -C swansrc --strip-components=1
+          cmake -S swansrc -B swanbuild -DCMAKE_BUILD_TYPE=Release -DOPENMP=ON
+          cmake --build swanbuild -j4
+          find swanbuild swansrc -name swan.exe -type f | head -1 > swan_path.txt; cat swan_path.txt; test -s swan_path.txt
       - name: Carte des fonds et préparation
         run: |
           mkdir -p ../data-out
@@ -50,6 +53,7 @@ jobs:
           fi
           python3 scripts/houle/swan_essai.py prepare bathy.tif run "${{ inputs.hs || '2.1' }}" "${{ inputs.tp || '13' }}" "${{ inputs.dir || '310' }}" scripts/houle/points_capbreton.json
       - name: Calcul SWAN
+        timeout-minutes: 90
         run: |
           cd run && export OMP_NUM_THREADS=4 && time "$GITHUB_WORKSPACE/$(cat ../swan_path.txt)" > swan.log 2>&1 || true
           tail -20 swan.log; ls -la; tail -30 PRINT 2>/dev/null || true
