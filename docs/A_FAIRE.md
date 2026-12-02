@@ -3,6 +3,7 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 ## À trancher / valider par le propriétaire
+- **Houle par pic avec SWAN** (essai du 3 décembre, résultats dans le journal) : à décider si on l'étend (autres houles et directions pour vérifier, puis Soulac–Montalivet avec la carte SHOM 20 m de la Gironde, puis toute la côte) et comment le montrer dans l'appli (maquette d'abord, avec la liste « commune → pics »).
 - **Vue satellite** (site et appli, 14 novembre) : la récupération des 12 mois (37 zones de 12 km) est finie ; vérifier sur téléphone et sur le site l'exploration libre de la côte (glisser, repères, « Poser ici », changement de zone) ; supprimer à la main la branche `sat` quand tu veux repartir sans les anciens dossiers de 8 km ; étendre à l'Espagne et au Portugal (liste de zones à ajouter, environ 0,5 Go) ; poser une zone sur un point hors des tuiles à la demande ; seuil de nuages (30 %) à ajuster.
 - **Vue satellite, option « Haute qualité · IGN »** (21 novembre) : à vérifier sur téléphone et sur le site (chargement des tuiles, changement d'année, repères) ; idées : comparer deux dates côte à côte, rendu contrasté comme pour Copernicus, Espagne et Portugal (autres sources que l'IGN à trouver).
 - **Ce que ça donne au bord** (codé le 13 novembre) : à vérifier sur téléphone et sur le site (petite ligne de l'encart Houle, feuille, curseurs) ; dire si les tailles collent à ce que tu vois ; corriger les types de spot par défaut si besoin.
