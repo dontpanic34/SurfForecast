@@ -32,6 +32,7 @@ def prepare(tif, d, hs, tp, ddir, pts_json):
             rows.append(f"{plo:.5f} {pla:.5f}"); names.append([name, want, k * 10])
     open(os.path.join(d, "points.txt"), "w").write("\n".join(rows) + "\n")
     json.dump(names, open(os.path.join(d, "points_noms.json"), "w"))
+    diffr = os.environ.get("SWAN_DIFFRACTION", "DIFFRACTION")   # réglage de la diffraction (lissage ou arrêt) pour les essais
     inp = f"""PROJECT 'essai' '01'
 SET NAUTICAL
 MODE STATIONARY TWODIMENSIONAL
@@ -48,7 +49,7 @@ OFF WCAPPING
 BREAKING
 FRICTION JONSWAP CONSTANT 0.038
 TRIAD
-DIFFRACTION
+{diffr}
 NUMERIC STOPC 0.005 0.01 0.005 99.5 STAT 60
 POINTS 'P' FILE 'points.txt'
 TABLE 'P' NOHEADER 'points.tab' XP YP DEP HSIGN TPS DIR
