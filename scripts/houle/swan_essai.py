@@ -16,7 +16,10 @@ def prepare(tif, d, hs, tp, ddir, pts_json):
     ny, nx = a.shape; dx, dy = r.res
     # Variantes d'essai : « profmin:X » traite comme terre l'eau de moins de X m ; « estuaire » ferme l'estuaire de la Gironde
     # à l'est de la pointe de Grave. Par défaut, terre au-dessus de 0,3 m sous le niveau moyen.
+    # L'estuaire est fermé par défaut : ses vasières très peu profondes faisaient perdre toute l'énergie au calcul
+    # (zone Le Verdon–Montalivet, houles d'ouest), et il n'y a pas de pic à surfer à l'intérieur.
     var = os.environ.get("SWAN_VARIANTE", "base")
+    if var == "base": var = "estuaire"
     seuil = 0.3
     for v in var.split("+"):
         if v.startswith("profmin:"): seuil = float(v.split(":")[1])

@@ -28,6 +28,17 @@ def main(src, pts_json, out, png):
             q[key + "_pos"] = [ex["lat"], ex["lon"], ex["a_m"]]
             q[key] = {f"{h}": [[(by.get((p["id"], fond, d, t, h)) or {}).get("coef") for t in tps] for d in dirs] for h in hss}
         res["points"].append(q)
+    # Relance partielle (quelques zones) : les points non recalculés gardent les coefficients du tableau existant.
+    if os.path.exists(out):
+        old = {q["id"]: q for q in json.load(open(out)).get("points", [])}
+        gardes = 0
+        for q in res["points"]:
+            o = old.get(q["id"])
+            if "c6" not in q and o and "c6" in o:
+                for k in ("c6", "c6_pos", "c10", "c10_pos"):
+                    if k in o: q[k] = o[k]
+                gardes += 1
+        print(gardes, "points repris du tableau existant")
     json.dump(res, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for q in res["points"] if "c6" in q)
     print(len(rec), "relevés ;", ok, "points sur", len(pts), "avec des coefficients à 6 m")
