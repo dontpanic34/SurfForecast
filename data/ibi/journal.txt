@@ -1,0 +1,4 @@
+identifiants présents : True True
+jeu cmems_mod_ibi_wav_anfc_0.027deg_PT1H-i indisponible : InvalidUsernameOrPassword('Learn how to recover your credentials at: https://help.marine.copernicus.eu/en/articles/4444552-i-forgot-my-username-or-my-password-what-should-i-do')
+jeux du produit : ['cmems_mod_ibi_wav_anfc_0.027deg_PT1H-i', 'cmems_mod_ibi_wav_anfc_0.027deg_static', 'cmems_mod_ibi_wav_anfc_0.083deg_static', 'cmems_mod_ibi_wav_spectra_anfc_0.083deg_PT1H-i']
+arrêt : aucun jeu de données ouvert
