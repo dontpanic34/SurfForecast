@@ -1,0 +1,3866 @@
+[
+{
+"id": "c0000",
+"lat": 45.5655,
+"lon": -1.0925,
+"large": 295,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 1954
+},
+{
+"id": "c0001",
+"lat": 45.5605,
+"lon": -1.0965,
+"large": 286,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 1383
+},
+{
+"id": "c0002",
+"lat": 45.5565,
+"lon": -1.0985,
+"large": 286,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 960
+},
+{
+"id": "c0003",
+"lat": 45.5515,
+"lon": -1.0985,
+"large": 284,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 433
+},
+{
+"id": "c0004",
+"lat": 45.5475,
+"lon": -1.1005,
+"large": 289,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 355
+},
+{
+"id": "c0005",
+"lat": 45.5425,
+"lon": -1.1035,
+"large": 300,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 844
+},
+{
+"id": "c0006",
+"lat": 45.5385,
+"lon": -1.1085,
+"large": 303,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 1433
+},
+{
+"id": "c0007",
+"lat": 45.5335,
+"lon": -1.1125,
+"large": 303,
+"spot_proche": "Le Verdon",
+"a_m_du_spot": 2056
+},
+{
+"id": "c0008",
+"lat": 45.5295,
+"lon": -1.1165,
+"large": 305,
+"spot_proche": "Soulac",
+"a_m_du_spot": 2011
+},
+{
+"id": "c0009",
+"lat": 45.5245,
+"lon": -1.1205,
+"large": 308,
+"spot_proche": "Soulac",
+"a_m_du_spot": 1377
+},
+{
+"id": "c0010",
+"lat": 45.5205,
+"lon": -1.1265,
+"large": 308,
+"spot_proche": "Soulac",
+"a_m_du_spot": 769
+},
+{
+"id": "c0011",
+"lat": 45.5155,
+"lon": -1.1325,
+"large": 307,
+"spot_proche": "Soulac",
+"a_m_du_spot": 256
+},
+{
+"id": "c0012",
+"lat": 45.5115,
+"lon": -1.1355,
+"large": 300,
+"spot_proche": "Soulac",
+"a_m_du_spot": 510
+},
+{
+"id": "c0013",
+"lat": 45.5065,
+"lon": -1.1395,
+"large": 295,
+"spot_proche": "Soulac",
+"a_m_du_spot": 1112
+},
+{
+"id": "c0014",
+"lat": 45.5025,
+"lon": -1.1415,
+"large": 294,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 852
+},
+{
+"id": "c0015",
+"lat": 45.4975,
+"lon": -1.1445,
+"large": 295,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 279
+},
+{
+"id": "c0016",
+"lat": 45.4935,
+"lon": -1.1475,
+"large": 296,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 320
+},
+{
+"id": "c0017",
+"lat": 45.4885,
+"lon": -1.1515,
+"large": 290,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 927
+},
+{
+"id": "c0018",
+"lat": 45.4845,
+"lon": -1.1535,
+"large": 287,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 1378
+},
+{
+"id": "c0019",
+"lat": 45.4795,
+"lon": -1.1545,
+"large": 282,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 1900
+},
+{
+"id": "c0020",
+"lat": 45.4755,
+"lon": -1.1555,
+"large": 279,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 2336
+},
+{
+"id": "c0021",
+"lat": 45.4705,
+"lon": -1.1575,
+"large": 273,
+"spot_proche": "L'Amélie",
+"a_m_du_spot": 2907
+},
+{
+"id": "c0022",
+"lat": 45.4655,
+"lon": -1.1565,
+"large": 265,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 3154
+},
+{
+"id": "c0023",
+"lat": 45.4615,
+"lon": -1.1555,
+"large": 261,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 2709
+},
+{
+"id": "c0024",
+"lat": 45.4565,
+"lon": -1.1545,
+"large": 262,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 2157
+},
+{
+"id": "c0025",
+"lat": 45.4525,
+"lon": -1.1535,
+"large": 262,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 1718
+},
+{
+"id": "c0026",
+"lat": 45.4475,
+"lon": -1.1525,
+"large": 271,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 1177
+},
+{
+"id": "c0027",
+"lat": 45.4435,
+"lon": -1.1525,
+"large": 271,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 745
+},
+{
+"id": "c0028",
+"lat": 45.4385,
+"lon": -1.1535,
+"large": 281,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 203
+},
+{
+"id": "c0029",
+"lat": 45.4345,
+"lon": -1.1555,
+"large": 281,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 279
+},
+{
+"id": "c0030",
+"lat": 45.4295,
+"lon": -1.1565,
+"large": 284,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 838
+},
+{
+"id": "c0031",
+"lat": 45.4255,
+"lon": -1.1585,
+"large": 284,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 1301
+},
+{
+"id": "c0032",
+"lat": 45.4205,
+"lon": -1.1605,
+"large": 281,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 1874
+},
+{
+"id": "c0033",
+"lat": 45.4165,
+"lon": -1.1615,
+"large": 281,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 2323
+},
+{
+"id": "c0034",
+"lat": 45.4115,
+"lon": -1.1625,
+"large": 274,
+"spot_proche": "Le Gurp",
+"a_m_du_spot": 2880
+},
+{
+"id": "c0035",
+"lat": 45.4075,
+"lon": -1.1625,
+"large": 274,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 3053
+},
+{
+"id": "c0036",
+"lat": 45.4025,
+"lon": -1.1635,
+"large": 270,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 2513
+},
+{
+"id": "c0037",
+"lat": 45.3985,
+"lon": -1.1625,
+"large": 270,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 2064
+},
+{
+"id": "c0038",
+"lat": 45.3935,
+"lon": -1.1625,
+"large": 269,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 1518
+},
+{
+"id": "c0039",
+"lat": 45.3895,
+"lon": -1.1625,
+"large": 269,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 1086
+},
+{
+"id": "c0040",
+"lat": 45.3845,
+"lon": -1.1625,
+"large": 269,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 568
+},
+{
+"id": "c0041",
+"lat": 45.3805,
+"lon": -1.1625,
+"large": 269,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 279
+},
+{
+"id": "c0042",
+"lat": 45.3755,
+"lon": -1.1625,
+"large": 267,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 568
+},
+{
+"id": "c0043",
+"lat": 45.3715,
+"lon": -1.1615,
+"large": 266,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 960
+},
+{
+"id": "c0044",
+"lat": 45.3665,
+"lon": -1.1615,
+"large": 267,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 1505
+},
+{
+"id": "c0045",
+"lat": 45.3615,
+"lon": -1.1605,
+"large": 270,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 2049
+},
+{
+"id": "c0046",
+"lat": 45.3575,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 2496
+},
+{
+"id": "c0047",
+"lat": 45.3525,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 3047
+},
+{
+"id": "c0048",
+"lat": 45.3485,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 3489
+},
+{
+"id": "c0049",
+"lat": 45.3435,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 4041
+},
+{
+"id": "c0050",
+"lat": 45.3395,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 4483
+},
+{
+"id": "c0051",
+"lat": 45.3345,
+"lon": -1.1625,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 5039
+},
+{
+"id": "c0052",
+"lat": 45.3305,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 5477
+},
+{
+"id": "c0053",
+"lat": 45.3255,
+"lon": -1.1615,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 6029
+},
+{
+"id": "c0054",
+"lat": 45.3215,
+"lon": -1.1625,
+"large": 271,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 6474
+},
+{
+"id": "c0055",
+"lat": 45.3165,
+"lon": -1.1625,
+"large": 273,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 7027
+},
+{
+"id": "c0056",
+"lat": 45.3125,
+"lon": -1.1625,
+"large": 273,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 7469
+},
+{
+"id": "c0057",
+"lat": 45.3075,
+"lon": -1.1635,
+"large": 274,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 8024
+},
+{
+"id": "c0058",
+"lat": 45.3035,
+"lon": -1.1635,
+"large": 274,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 8466
+},
+{
+"id": "c0059",
+"lat": 45.2985,
+"lon": -1.1645,
+"large": 273,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 9022
+},
+{
+"id": "c0060",
+"lat": 45.2945,
+"lon": -1.1645,
+"large": 273,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 9464
+},
+{
+"id": "c0061",
+"lat": 45.2895,
+"lon": -1.1645,
+"large": 276,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 10016
+},
+{
+"id": "c0062",
+"lat": 45.2855,
+"lon": -1.1655,
+"large": 276,
+"spot_proche": "Montalivet",
+"a_m_du_spot": 10462
+},
+{
+"id": "c0063",
+"lat": 45.2805,
+"lon": -1.1665,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 10592
+},
+{
+"id": "c0064",
+"lat": 45.2765,
+"lon": -1.1675,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 10145
+},
+{
+"id": "c0065",
+"lat": 45.2715,
+"lon": -1.1675,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 9594
+},
+{
+"id": "c0066",
+"lat": 45.2675,
+"lon": -1.1685,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 9147
+},
+{
+"id": "c0067",
+"lat": 45.2625,
+"lon": -1.1695,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 8590
+},
+{
+"id": "c0068",
+"lat": 45.2575,
+"lon": -1.1705,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 8033
+},
+{
+"id": "c0069",
+"lat": 45.2535,
+"lon": -1.1705,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 7591
+},
+{
+"id": "c0070",
+"lat": 45.2485,
+"lon": -1.1715,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 7035
+},
+{
+"id": "c0071",
+"lat": 45.2445,
+"lon": -1.1715,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 6593
+},
+{
+"id": "c0072",
+"lat": 45.2395,
+"lon": -1.1725,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 6037
+},
+{
+"id": "c0073",
+"lat": 45.2355,
+"lon": -1.1735,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 5591
+},
+{
+"id": "c0074",
+"lat": 45.2305,
+"lon": -1.1735,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 5039
+},
+{
+"id": "c0075",
+"lat": 45.2265,
+"lon": -1.1745,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 4593
+},
+{
+"id": "c0076",
+"lat": 45.2215,
+"lon": -1.1755,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 4038
+},
+{
+"id": "c0077",
+"lat": 45.2175,
+"lon": -1.1755,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 3596
+},
+{
+"id": "c0078",
+"lat": 45.2125,
+"lon": -1.1765,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 3041
+},
+{
+"id": "c0079",
+"lat": 45.2085,
+"lon": -1.1765,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 2599
+},
+{
+"id": "c0080",
+"lat": 45.2035,
+"lon": -1.1775,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 2046
+},
+{
+"id": "c0081",
+"lat": 45.1995,
+"lon": -1.1785,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 1608
+},
+{
+"id": "c0082",
+"lat": 45.1945,
+"lon": -1.1795,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 1069
+},
+{
+"id": "c0083",
+"lat": 45.1905,
+"lon": -1.1795,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 639
+},
+{
+"id": "c0084",
+"lat": 45.1855,
+"lon": -1.1805,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 280
+},
+{
+"id": "c0085",
+"lat": 45.1815,
+"lon": -1.1805,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 475
+},
+{
+"id": "c0086",
+"lat": 45.1765,
+"lon": -1.1825,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 1034
+},
+{
+"id": "c0087",
+"lat": 45.1725,
+"lon": -1.1825,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 1448
+},
+{
+"id": "c0088",
+"lat": 45.1675,
+"lon": -1.1825,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 1983
+},
+{
+"id": "c0089",
+"lat": 45.1635,
+"lon": -1.1835,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 2431
+},
+{
+"id": "c0090",
+"lat": 45.1585,
+"lon": -1.1845,
+"large": 279,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 2989
+},
+{
+"id": "c0091",
+"lat": 45.1535,
+"lon": -1.1855,
+"large": 277,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 3546
+},
+{
+"id": "c0092",
+"lat": 45.1495,
+"lon": -1.1865,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 3996
+},
+{
+"id": "c0093",
+"lat": 45.1445,
+"lon": -1.1865,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 4540
+},
+{
+"id": "c0094",
+"lat": 45.1405,
+"lon": -1.1875,
+"large": 276,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 4989
+},
+{
+"id": "c0095",
+"lat": 45.1355,
+"lon": -1.1885,
+"large": 275,
+"spot_proche": "Hourtin",
+"a_m_du_spot": 5547
+},
+{
+"id": "c0096",
+"lat": 45.1315,
+"lon": -1.1885,
+"large": 275,
+"spot_proche": "Carcans",
+"a_m_du_spot": 5395
+},
+{
+"id": "c0097",
+"lat": 45.1265,
+"lon": -1.1895,
+"large": 274,
+"spot_proche": "Carcans",
+"a_m_du_spot": 4837
+},
+{
+"id": "c0098",
+"lat": 45.1225,
+"lon": -1.1895,
+"large": 274,
+"spot_proche": "Carcans",
+"a_m_du_spot": 4397
+},
+{
+"id": "c0099",
+"lat": 45.1175,
+"lon": -1.1905,
+"large": 274,
+"spot_proche": "Carcans",
+"a_m_du_spot": 3839
+},
+{
+"id": "c0100",
+"lat": 45.1135,
+"lon": -1.1905,
+"large": 274,
+"spot_proche": "Carcans",
+"a_m_du_spot": 3400
+},
+{
+"id": "c0101",
+"lat": 45.1085,
+"lon": -1.1915,
+"large": 279,
+"spot_proche": "Carcans",
+"a_m_du_spot": 2842
+},
+{
+"id": "c0102",
+"lat": 45.1045,
+"lon": -1.1915,
+"large": 279,
+"spot_proche": "Carcans",
+"a_m_du_spot": 2403
+},
+{
+"id": "c0103",
+"lat": 45.0995,
+"lon": -1.1925,
+"large": 285,
+"spot_proche": "Carcans",
+"a_m_du_spot": 1845
+},
+{
+"id": "c0104",
+"lat": 45.0955,
+"lon": -1.1965,
+"large": 285,
+"spot_proche": "Carcans",
+"a_m_du_spot": 1383
+},
+{
+"id": "c0105",
+"lat": 45.0905,
+"lon": -1.1975,
+"large": 280,
+"spot_proche": "Carcans",
+"a_m_du_spot": 838
+},
+{
+"id": "c0106",
+"lat": 45.0865,
+"lon": -1.1985,
+"large": 276,
+"spot_proche": "Carcans",
+"a_m_du_spot": 434
+},
+{
+"id": "c0107",
+"lat": 45.0815,
+"lon": -1.1995,
+"large": 274,
+"spot_proche": "Carcans",
+"a_m_du_spot": 321
+},
+{
+"id": "c0108",
+"lat": 45.0775,
+"lon": -1.1985,
+"large": 274,
+"spot_proche": "Carcans",
+"a_m_du_spot": 639
+},
+{
+"id": "c0109",
+"lat": 45.0725,
+"lon": -1.1995,
+"large": 272,
+"spot_proche": "Carcans",
+"a_m_du_spot": 1193
+},
+{
+"id": "c0110",
+"lat": 45.0685,
+"lon": -1.2005,
+"large": 272,
+"spot_proche": "Carcans",
+"a_m_du_spot": 1642
+},
+{
+"id": "c0111",
+"lat": 45.0635,
+"lon": -1.2005,
+"large": 269,
+"spot_proche": "Carcans",
+"a_m_du_spot": 2185
+},
+{
+"id": "c0112",
+"lat": 45.0595,
+"lon": -1.1995,
+"large": 270,
+"spot_proche": "Carcans",
+"a_m_du_spot": 2613
+},
+{
+"id": "c0113",
+"lat": 45.0545,
+"lon": -1.1995,
+"large": 271,
+"spot_proche": "Carcans",
+"a_m_du_spot": 3163
+},
+{
+"id": "c0114",
+"lat": 45.0495,
+"lon": -1.2005,
+"large": 277,
+"spot_proche": "Carcans",
+"a_m_du_spot": 3721
+},
+{
+"id": "c0115",
+"lat": 45.0455,
+"lon": -1.2005,
+"large": 278,
+"spot_proche": "Carcans",
+"a_m_du_spot": 4162
+},
+{
+"id": "c0116",
+"lat": 45.0405,
+"lon": -1.2015,
+"large": 277,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 4707
+},
+{
+"id": "c0117",
+"lat": 45.0365,
+"lon": -1.2035,
+"large": 277,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 4259
+},
+{
+"id": "c0118",
+"lat": 45.0315,
+"lon": -1.2035,
+"large": 278,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 3706
+},
+{
+"id": "c0119",
+"lat": 45.0275,
+"lon": -1.2035,
+"large": 278,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 3264
+},
+{
+"id": "c0120",
+"lat": 45.0225,
+"lon": -1.2055,
+"large": 274,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 2709
+},
+{
+"id": "c0121",
+"lat": 45.0185,
+"lon": -1.2065,
+"large": 274,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 2270
+},
+{
+"id": "c0122",
+"lat": 45.0135,
+"lon": -1.2055,
+"large": 273,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 1714
+},
+{
+"id": "c0123",
+"lat": 45.0095,
+"lon": -1.2055,
+"large": 273,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 1272
+},
+{
+"id": "c0124",
+"lat": 45.0045,
+"lon": -1.2065,
+"large": 274,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 728
+},
+{
+"id": "c0125",
+"lat": 45.0005,
+"lon": -1.2075,
+"large": 274,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 339
+},
+{
+"id": "c0126",
+"lat": 44.9955,
+"lon": -1.2075,
+"large": 273,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 339
+},
+{
+"id": "c0127",
+"lat": 44.9915,
+"lon": -1.2075,
+"large": 273,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 745
+},
+{
+"id": "c0128",
+"lat": 44.9865,
+"lon": -1.2075,
+"large": 276,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 1287
+},
+{
+"id": "c0129",
+"lat": 44.9825,
+"lon": -1.2085,
+"large": 276,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 1736
+},
+{
+"id": "c0130",
+"lat": 44.9775,
+"lon": -1.2095,
+"large": 278,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 2294
+},
+{
+"id": "c0131",
+"lat": 44.9735,
+"lon": -1.2105,
+"large": 278,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 2743
+},
+{
+"id": "c0132",
+"lat": 44.9685,
+"lon": -1.2115,
+"large": 277,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 3302
+},
+{
+"id": "c0133",
+"lat": 44.9645,
+"lon": -1.2115,
+"large": 277,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 3739
+},
+{
+"id": "c0134",
+"lat": 44.9595,
+"lon": -1.2125,
+"large": 277,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 4298
+},
+{
+"id": "c0135",
+"lat": 44.9555,
+"lon": -1.2135,
+"large": 278,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 4747
+},
+{
+"id": "c0136",
+"lat": 44.9505,
+"lon": -1.2145,
+"large": 277,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 5305
+},
+{
+"id": "c0137",
+"lat": 44.9455,
+"lon": -1.2155,
+"large": 275,
+"spot_proche": "Lacanau",
+"a_m_du_spot": 5864
+},
+{
+"id": "c0138",
+"lat": 44.9415,
+"lon": -1.2155,
+"large": 275,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 6030
+},
+{
+"id": "c0139",
+"lat": 44.9365,
+"lon": -1.2165,
+"large": 276,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 5475
+},
+{
+"id": "c0140",
+"lat": 44.9325,
+"lon": -1.2165,
+"large": 276,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 5033
+},
+{
+"id": "c0141",
+"lat": 44.9275,
+"lon": -1.2175,
+"large": 274,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 4478
+},
+{
+"id": "c0142",
+"lat": 44.9235,
+"lon": -1.2185,
+"large": 274,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 4036
+},
+{
+"id": "c0143",
+"lat": 44.9185,
+"lon": -1.2185,
+"large": 277,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 3483
+},
+{
+"id": "c0144",
+"lat": 44.9145,
+"lon": -1.2185,
+"large": 277,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 3041
+},
+{
+"id": "c0145",
+"lat": 44.9095,
+"lon": -1.2205,
+"large": 278,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 2496
+},
+{
+"id": "c0146",
+"lat": 44.9055,
+"lon": -1.2215,
+"large": 278,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 2064
+},
+{
+"id": "c0147",
+"lat": 44.9005,
+"lon": -1.2215,
+"large": 276,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 1518
+},
+{
+"id": "c0148",
+"lat": 44.8965,
+"lon": -1.2225,
+"large": 276,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 1109
+},
+{
+"id": "c0149",
+"lat": 44.8915,
+"lon": -1.2235,
+"large": 275,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 660
+},
+{
+"id": "c0150",
+"lat": 44.8875,
+"lon": -1.2235,
+"large": 275,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 437
+},
+{
+"id": "c0151",
+"lat": 44.8825,
+"lon": -1.2235,
+"large": 274,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 660
+},
+{
+"id": "c0152",
+"lat": 44.8785,
+"lon": -1.2245,
+"large": 274,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 1071
+},
+{
+"id": "c0153",
+"lat": 44.8735,
+"lon": -1.2245,
+"large": 277,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 1578
+},
+{
+"id": "c0154",
+"lat": 44.8695,
+"lon": -1.2255,
+"large": 277,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 2023
+},
+{
+"id": "c0155",
+"lat": 44.8645,
+"lon": -1.2265,
+"large": 277,
+"spot_proche": "Le Porge",
+"a_m_du_spot": 2577
+},
+{
+"id": "c0156",
+"lat": 44.8605,
+"lon": -1.2275,
+"large": 277,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 2822
+},
+{
+"id": "c0157",
+"lat": 44.8555,
+"lon": -1.2275,
+"large": 276,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 2270
+},
+{
+"id": "c0158",
+"lat": 44.8515,
+"lon": -1.2285,
+"large": 276,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 1825
+},
+{
+"id": "c0159",
+"lat": 44.8465,
+"lon": -1.2295,
+"large": 276,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 1272
+},
+{
+"id": "c0160",
+"lat": 44.8415,
+"lon": -1.2295,
+"large": 277,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 720
+},
+{
+"id": "c0161",
+"lat": 44.8375,
+"lon": -1.2305,
+"large": 277,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 301
+},
+{
+"id": "c0162",
+"lat": 44.8325,
+"lon": -1.2315,
+"large": 280,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 340
+},
+{
+"id": "c0163",
+"lat": 44.8285,
+"lon": -1.2325,
+"large": 280,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 770
+},
+{
+"id": "c0164",
+"lat": 44.8235,
+"lon": -1.2335,
+"large": 279,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 1320
+},
+{
+"id": "c0165",
+"lat": 44.8195,
+"lon": -1.2355,
+"large": 279,
+"spot_proche": "La Jenny",
+"a_m_du_spot": 1789
+},
+{
+"id": "c0166",
+"lat": 44.8145,
+"lon": -1.2355,
+"large": 277,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 2185
+},
+{
+"id": "c0167",
+"lat": 44.8105,
+"lon": -1.2365,
+"large": 277,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 1736
+},
+{
+"id": "c0168",
+"lat": 44.8055,
+"lon": -1.2375,
+"large": 275,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 1178
+},
+{
+"id": "c0169",
+"lat": 44.8015,
+"lon": -1.2375,
+"large": 275,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 745
+},
+{
+"id": "c0170",
+"lat": 44.7965,
+"lon": -1.2375,
+"large": 276,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 258
+},
+{
+"id": "c0171",
+"lat": 44.7925,
+"lon": -1.2385,
+"large": 276,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 301
+},
+{
+"id": "c0172",
+"lat": 44.7875,
+"lon": -1.2395,
+"large": 279,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 830
+},
+{
+"id": "c0173",
+"lat": 44.7835,
+"lon": -1.2405,
+"large": 279,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 1272
+},
+{
+"id": "c0174",
+"lat": 44.7785,
+"lon": -1.2415,
+"large": 278,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 1828
+},
+{
+"id": "c0175",
+"lat": 44.7745,
+"lon": -1.2425,
+"large": 278,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 2275
+},
+{
+"id": "c0176",
+"lat": 44.7695,
+"lon": -1.2435,
+"large": 277,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 2833
+},
+{
+"id": "c0177",
+"lat": 44.7655,
+"lon": -1.2435,
+"large": 277,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 3274
+},
+{
+"id": "c0178",
+"lat": 44.7605,
+"lon": -1.2445,
+"large": 275,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 3831
+},
+{
+"id": "c0179",
+"lat": 44.7565,
+"lon": -1.2455,
+"large": 275,
+"spot_proche": "Le Grand Crohot",
+"a_m_du_spot": 4279
+},
+{
+"id": "c0180",
+"lat": 44.7515,
+"lon": -1.2465,
+"large": 274,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 4036
+},
+{
+"id": "c0181",
+"lat": 44.7475,
+"lon": -1.2455,
+"large": 274,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 3596
+},
+{
+"id": "c0182",
+"lat": 44.7425,
+"lon": -1.2465,
+"large": 277,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 3041
+},
+{
+"id": "c0183",
+"lat": 44.7375,
+"lon": -1.2475,
+"large": 281,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 2488
+},
+{
+"id": "c0184",
+"lat": 44.7335,
+"lon": -1.2495,
+"large": 282,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 2055
+},
+{
+"id": "c0185",
+"lat": 44.7285,
+"lon": -1.2505,
+"large": 280,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 1518
+},
+{
+"id": "c0186",
+"lat": 44.7245,
+"lon": -1.2515,
+"large": 280,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 1109
+},
+{
+"id": "c0187",
+"lat": 44.7195,
+"lon": -1.2525,
+"large": 277,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 661
+},
+{
+"id": "c0188",
+"lat": 44.7155,
+"lon": -1.2535,
+"large": 277,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 517
+},
+{
+"id": "c0189",
+"lat": 44.7105,
+"lon": -1.2535,
+"large": 278,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 716
+},
+{
+"id": "c0190",
+"lat": 44.7065,
+"lon": -1.2545,
+"large": 278,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 1112
+},
+{
+"id": "c0191",
+"lat": 44.7015,
+"lon": -1.2565,
+"large": 278,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 1671
+},
+{
+"id": "c0192",
+"lat": 44.6975,
+"lon": -1.2565,
+"large": 278,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 2076
+},
+{
+"id": "c0193",
+"lat": 44.6925,
+"lon": -1.2575,
+"large": 278,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 2623
+},
+{
+"id": "c0194",
+"lat": 44.6885,
+"lon": -1.2575,
+"large": 278,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 3046
+},
+{
+"id": "c0195",
+"lat": 44.6835,
+"lon": -1.2595,
+"large": 279,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 3621
+},
+{
+"id": "c0196",
+"lat": 44.6795,
+"lon": -1.2605,
+"large": 279,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 4068
+},
+{
+"id": "c0197",
+"lat": 44.6745,
+"lon": -1.2615,
+"large": 275,
+"spot_proche": "Le Truc Vert",
+"a_m_du_spot": 4623
+},
+{
+"id": "c0198",
+"lat": 44.6705,
+"lon": -1.2615,
+"large": 275,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 4819
+},
+{
+"id": "c0199",
+"lat": 44.6655,
+"lon": -1.2615,
+"large": 274,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 4282
+},
+{
+"id": "c0200",
+"lat": 44.6615,
+"lon": -1.2625,
+"large": 274,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 3878
+},
+{
+"id": "c0201",
+"lat": 44.6565,
+"lon": -1.2635,
+"large": 276,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 3382
+},
+{
+"id": "c0202",
+"lat": 44.6525,
+"lon": -1.2635,
+"large": 276,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 2974
+},
+{
+"id": "c0203",
+"lat": 44.6475,
+"lon": -1.2645,
+"large": 273,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 2521
+},
+{
+"id": "c0204",
+"lat": 44.6435,
+"lon": -1.2645,
+"large": 273,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 2155
+},
+{
+"id": "c0205",
+"lat": 44.6385,
+"lon": -1.2645,
+"large": 273,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 1748
+},
+{
+"id": "c0206",
+"lat": 44.6335,
+"lon": -1.2655,
+"large": 274,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 1514
+},
+{
+"id": "c0207",
+"lat": 44.6295,
+"lon": -1.2655,
+"large": 275,
+"spot_proche": "Le Cap Ferret",
+"a_m_du_spot": 1396
+},
+{
+"id": "c0208",
+"lat": 44.5615,
+"lon": -1.2425,
+"large": 295,
+"spot_proche": "La Salie",
+"a_m_du_spot": 4638
+},
+{
+"id": "c0209",
+"lat": 44.5575,
+"lon": -1.2455,
+"large": 296,
+"spot_proche": "La Salie",
+"a_m_du_spot": 4169
+},
+{
+"id": "c0210",
+"lat": 44.5525,
+"lon": -1.2485,
+"large": 296,
+"spot_proche": "La Salie",
+"a_m_du_spot": 3599
+},
+{
+"id": "c0211",
+"lat": 44.5485,
+"lon": -1.2515,
+"large": 294,
+"spot_proche": "La Salie",
+"a_m_du_spot": 3152
+},
+{
+"id": "c0212",
+"lat": 44.5435,
+"lon": -1.2545,
+"large": 300,
+"spot_proche": "La Salie",
+"a_m_du_spot": 2613
+},
+{
+"id": "c0213",
+"lat": 44.5395,
+"lon": -1.2565,
+"large": 292,
+"spot_proche": "La Salie",
+"a_m_du_spot": 2200
+},
+{
+"id": "c0214",
+"lat": 44.5345,
+"lon": -1.2635,
+"large": 281,
+"spot_proche": "La Salie",
+"a_m_du_spot": 1885
+},
+{
+"id": "c0215",
+"lat": 44.5295,
+"lon": -1.2595,
+"large": 264,
+"spot_proche": "La Salie",
+"a_m_du_spot": 1248
+},
+{
+"id": "c0216",
+"lat": 44.5255,
+"lon": -1.2585,
+"large": 254,
+"spot_proche": "La Salie",
+"a_m_du_spot": 851
+},
+{
+"id": "c0217",
+"lat": 44.5205,
+"lon": -1.2575,
+"large": 260,
+"spot_proche": "La Salie",
+"a_m_du_spot": 519
+},
+{
+"id": "c0218",
+"lat": 44.5165,
+"lon": -1.2555,
+"large": 260,
+"spot_proche": "La Salie",
+"a_m_du_spot": 527
+},
+{
+"id": "c0219",
+"lat": 44.5115,
+"lon": -1.2545,
+"large": 262,
+"spot_proche": "La Salie",
+"a_m_du_spot": 980
+},
+{
+"id": "c0220",
+"lat": 44.5075,
+"lon": -1.2545,
+"large": 262,
+"spot_proche": "La Salie",
+"a_m_du_spot": 1410
+},
+{
+"id": "c0221",
+"lat": 44.5025,
+"lon": -1.2535,
+"large": 268,
+"spot_proche": "La Salie",
+"a_m_du_spot": 1945
+},
+{
+"id": "c0222",
+"lat": 44.4985,
+"lon": -1.2525,
+"large": 268,
+"spot_proche": "La Salie",
+"a_m_du_spot": 2380
+},
+{
+"id": "c0223",
+"lat": 44.4935,
+"lon": -1.2535,
+"large": 274,
+"spot_proche": "La Salie",
+"a_m_du_spot": 2937
+},
+{
+"id": "c0224",
+"lat": 44.4895,
+"lon": -1.2535,
+"large": 274,
+"spot_proche": "La Salie",
+"a_m_du_spot": 3378
+},
+{
+"id": "c0225",
+"lat": 44.4845,
+"lon": -1.2545,
+"large": 274,
+"spot_proche": "La Salie",
+"a_m_du_spot": 3935
+},
+{
+"id": "c0226",
+"lat": 44.4805,
+"lon": -1.2555,
+"large": 274,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 3596
+},
+{
+"id": "c0227",
+"lat": 44.4755,
+"lon": -1.2555,
+"large": 273,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 3043
+},
+{
+"id": "c0228",
+"lat": 44.4715,
+"lon": -1.2555,
+"large": 273,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 2601
+},
+{
+"id": "c0229",
+"lat": 44.4665,
+"lon": -1.2565,
+"large": 274,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 2055
+},
+{
+"id": "c0230",
+"lat": 44.4625,
+"lon": -1.2565,
+"large": 274,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 1616
+},
+{
+"id": "c0231",
+"lat": 44.4575,
+"lon": -1.2575,
+"large": 274,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 1087
+},
+{
+"id": "c0232",
+"lat": 44.4535,
+"lon": -1.2575,
+"large": 274,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 669
+},
+{
+"id": "c0233",
+"lat": 44.4485,
+"lon": -1.2585,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 362
+},
+{
+"id": "c0234",
+"lat": 44.4445,
+"lon": -1.2585,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 527
+},
+{
+"id": "c0235",
+"lat": 44.4395,
+"lon": -1.2595,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 1037
+},
+{
+"id": "c0236",
+"lat": 44.4355,
+"lon": -1.2615,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 1505
+},
+{
+"id": "c0237",
+"lat": 44.4305,
+"lon": -1.2615,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 2025
+},
+{
+"id": "c0238",
+"lat": 44.4255,
+"lon": -1.2625,
+"large": 275,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 2578
+},
+{
+"id": "c0239",
+"lat": 44.4215,
+"lon": -1.2625,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 3007
+},
+{
+"id": "c0240",
+"lat": 44.4165,
+"lon": -1.2635,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 3564
+},
+{
+"id": "c0241",
+"lat": 44.4125,
+"lon": -1.2645,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 4013
+},
+{
+"id": "c0242",
+"lat": 44.4075,
+"lon": -1.2645,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 4555
+},
+{
+"id": "c0243",
+"lat": 44.4035,
+"lon": -1.2655,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 5005
+},
+{
+"id": "c0244",
+"lat": 44.3985,
+"lon": -1.2665,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 5563
+},
+{
+"id": "c0245",
+"lat": 44.3945,
+"lon": -1.2665,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 5999
+},
+{
+"id": "c0246",
+"lat": 44.3895,
+"lon": -1.2675,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 6557
+},
+{
+"id": "c0247",
+"lat": 44.3855,
+"lon": -1.2685,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 7006
+},
+{
+"id": "c0248",
+"lat": 44.3805,
+"lon": -1.2695,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 7565
+},
+{
+"id": "c0249",
+"lat": 44.3765,
+"lon": -1.2695,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 8002
+},
+{
+"id": "c0250",
+"lat": 44.3715,
+"lon": -1.2715,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 8573
+},
+{
+"id": "c0251",
+"lat": 44.3675,
+"lon": -1.2715,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 9009
+},
+{
+"id": "c0252",
+"lat": 44.3625,
+"lon": -1.2725,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 9568
+},
+{
+"id": "c0253",
+"lat": 44.3585,
+"lon": -1.2735,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 10017
+},
+{
+"id": "c0254",
+"lat": 44.3535,
+"lon": -1.2745,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 10576
+},
+{
+"id": "c0255",
+"lat": 44.3495,
+"lon": -1.2755,
+"large": 278,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 11025
+},
+{
+"id": "c0256",
+"lat": 44.3445,
+"lon": -1.2765,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 11584
+},
+{
+"id": "c0257",
+"lat": 44.3405,
+"lon": -1.2765,
+"large": 277,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 12021
+},
+{
+"id": "c0258",
+"lat": 44.3355,
+"lon": -1.2775,
+"large": 275,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 12580
+},
+{
+"id": "c0259",
+"lat": 44.3315,
+"lon": -1.2785,
+"large": 276,
+"spot_proche": "Biscarrosse",
+"a_m_du_spot": 13029
+},
+{
+"id": "c0260",
+"lat": 44.3265,
+"lon": -1.2785,
+"large": 276,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 13195
+},
+{
+"id": "c0261",
+"lat": 44.3215,
+"lon": -1.2795,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 12636
+},
+{
+"id": "c0262",
+"lat": 44.3175,
+"lon": -1.2805,
+"large": 280,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 12188
+},
+{
+"id": "c0263",
+"lat": 44.3125,
+"lon": -1.2825,
+"large": 279,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 11621
+},
+{
+"id": "c0264",
+"lat": 44.3085,
+"lon": -1.2825,
+"large": 279,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 11181
+},
+{
+"id": "c0265",
+"lat": 44.3035,
+"lon": -1.2835,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 10623
+},
+{
+"id": "c0266",
+"lat": 44.2995,
+"lon": -1.2845,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 10175
+},
+{
+"id": "c0267",
+"lat": 44.2945,
+"lon": -1.2855,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 9616
+},
+{
+"id": "c0268",
+"lat": 44.2905,
+"lon": -1.2865,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 9168
+},
+{
+"id": "c0269",
+"lat": 44.2855,
+"lon": -1.2875,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 8610
+},
+{
+"id": "c0270",
+"lat": 44.2815,
+"lon": -1.2875,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 8170
+},
+{
+"id": "c0271",
+"lat": 44.2765,
+"lon": -1.2885,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 7612
+},
+{
+"id": "c0272",
+"lat": 44.2725,
+"lon": -1.2895,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 7164
+},
+{
+"id": "c0273",
+"lat": 44.2675,
+"lon": -1.2905,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 6606
+},
+{
+"id": "c0274",
+"lat": 44.2635,
+"lon": -1.2915,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 6159
+},
+{
+"id": "c0275",
+"lat": 44.2585,
+"lon": -1.2925,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 5601
+},
+{
+"id": "c0276",
+"lat": 44.2545,
+"lon": -1.2925,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 5160
+},
+{
+"id": "c0277",
+"lat": 44.2495,
+"lon": -1.2945,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 4597
+},
+{
+"id": "c0278",
+"lat": 44.2455,
+"lon": -1.2945,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 4156
+},
+{
+"id": "c0279",
+"lat": 44.2405,
+"lon": -1.2955,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 3599
+},
+{
+"id": "c0280",
+"lat": 44.2365,
+"lon": -1.2965,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 3154
+},
+{
+"id": "c0281",
+"lat": 44.2315,
+"lon": -1.2975,
+"large": 279,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 2599
+},
+{
+"id": "c0282",
+"lat": 44.2275,
+"lon": -1.2985,
+"large": 278,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 2157
+},
+{
+"id": "c0283",
+"lat": 44.2225,
+"lon": -1.2995,
+"large": 274,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 1608
+},
+{
+"id": "c0284",
+"lat": 44.2175,
+"lon": -1.2995,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 1057
+},
+{
+"id": "c0285",
+"lat": 44.2135,
+"lon": -1.2995,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 620
+},
+{
+"id": "c0286",
+"lat": 44.2085,
+"lon": -1.3015,
+"large": 279,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 285
+},
+{
+"id": "c0287",
+"lat": 44.2045,
+"lon": -1.3025,
+"large": 279,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 528
+},
+{
+"id": "c0288",
+"lat": 44.1995,
+"lon": -1.3035,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 1037
+},
+{
+"id": "c0289",
+"lat": 44.1955,
+"lon": -1.3035,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 1450
+},
+{
+"id": "c0290",
+"lat": 44.1905,
+"lon": -1.3045,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 2003
+},
+{
+"id": "c0291",
+"lat": 44.1865,
+"lon": -1.3055,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 2452
+},
+{
+"id": "c0292",
+"lat": 44.1815,
+"lon": -1.3065,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 3008
+},
+{
+"id": "c0293",
+"lat": 44.1775,
+"lon": -1.3065,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 3440
+},
+{
+"id": "c0294",
+"lat": 44.1725,
+"lon": -1.3075,
+"large": 280,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 3998
+},
+{
+"id": "c0295",
+"lat": 44.1685,
+"lon": -1.3085,
+"large": 280,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 4447
+},
+{
+"id": "c0296",
+"lat": 44.1635,
+"lon": -1.3105,
+"large": 280,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 5021
+},
+{
+"id": "c0297",
+"lat": 44.1595,
+"lon": -1.3115,
+"large": 280,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 5470
+},
+{
+"id": "c0298",
+"lat": 44.1545,
+"lon": -1.3125,
+"large": 277,
+"spot_proche": "Mimizan",
+"a_m_du_spot": 6028
+},
+{
+"id": "c0299",
+"lat": 44.1505,
+"lon": -1.3125,
+"large": 277,
+"spot_proche": "Contis",
+"a_m_du_spot": 6436
+},
+{
+"id": "c0300",
+"lat": 44.1455,
+"lon": -1.3135,
+"large": 279,
+"spot_proche": "Contis",
+"a_m_du_spot": 5877
+},
+{
+"id": "c0301",
+"lat": 44.1415,
+"lon": -1.3145,
+"large": 279,
+"spot_proche": "Contis",
+"a_m_du_spot": 5428
+},
+{
+"id": "c0302",
+"lat": 44.1365,
+"lon": -1.3155,
+"large": 282,
+"spot_proche": "Contis",
+"a_m_du_spot": 4869
+},
+{
+"id": "c0303",
+"lat": 44.1325,
+"lon": -1.3175,
+"large": 282,
+"spot_proche": "Contis",
+"a_m_du_spot": 4409
+},
+{
+"id": "c0304",
+"lat": 44.1275,
+"lon": -1.3185,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 3850
+},
+{
+"id": "c0305",
+"lat": 44.1235,
+"lon": -1.3195,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 3401
+},
+{
+"id": "c0306",
+"lat": 44.1185,
+"lon": -1.3205,
+"large": 282,
+"spot_proche": "Contis",
+"a_m_du_spot": 2842
+},
+{
+"id": "c0307",
+"lat": 44.1135,
+"lon": -1.3225,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 2276
+},
+{
+"id": "c0308",
+"lat": 44.1095,
+"lon": -1.3235,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 1828
+},
+{
+"id": "c0309",
+"lat": 44.1045,
+"lon": -1.3245,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 1272
+},
+{
+"id": "c0310",
+"lat": 44.1005,
+"lon": -1.3255,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 830
+},
+{
+"id": "c0311",
+"lat": 44.0955,
+"lon": -1.3275,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 341
+},
+{
+"id": "c0312",
+"lat": 44.0915,
+"lon": -1.3285,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 325
+},
+{
+"id": "c0313",
+"lat": 44.0865,
+"lon": -1.3295,
+"large": 280,
+"spot_proche": "Contis",
+"a_m_du_spot": 804
+},
+{
+"id": "c0314",
+"lat": 44.0825,
+"lon": -1.3305,
+"large": 280,
+"spot_proche": "Contis",
+"a_m_du_spot": 1242
+},
+{
+"id": "c0315",
+"lat": 44.0775,
+"lon": -1.3315,
+"large": 282,
+"spot_proche": "Contis",
+"a_m_du_spot": 1791
+},
+{
+"id": "c0316",
+"lat": 44.0735,
+"lon": -1.3335,
+"large": 282,
+"spot_proche": "Contis",
+"a_m_du_spot": 2261
+},
+{
+"id": "c0317",
+"lat": 44.0685,
+"lon": -1.3345,
+"large": 285,
+"spot_proche": "Contis",
+"a_m_du_spot": 2814
+},
+{
+"id": "c0318",
+"lat": 44.0645,
+"lon": -1.3355,
+"large": 285,
+"spot_proche": "Contis",
+"a_m_du_spot": 3261
+},
+{
+"id": "c0319",
+"lat": 44.0595,
+"lon": -1.3385,
+"large": 284,
+"spot_proche": "Contis",
+"a_m_du_spot": 3858
+},
+{
+"id": "c0320",
+"lat": 44.0555,
+"lon": -1.3395,
+"large": 284,
+"spot_proche": "Contis",
+"a_m_du_spot": 4306
+},
+{
+"id": "c0321",
+"lat": 44.0505,
+"lon": -1.3415,
+"large": 283,
+"spot_proche": "Contis",
+"a_m_du_spot": 4881
+},
+{
+"id": "c0322",
+"lat": 44.0465,
+"lon": -1.3415,
+"large": 283,
+"spot_proche": "Contis",
+"a_m_du_spot": 5308
+},
+{
+"id": "c0323",
+"lat": 44.0415,
+"lon": -1.3445,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 5904
+},
+{
+"id": "c0324",
+"lat": 44.0375,
+"lon": -1.3455,
+"large": 281,
+"spot_proche": "Contis",
+"a_m_du_spot": 6352
+},
+{
+"id": "c0325",
+"lat": 44.0325,
+"lon": -1.3455,
+"large": 279,
+"spot_proche": "Contis",
+"a_m_du_spot": 6888
+},
+{
+"id": "c0326",
+"lat": 44.0285,
+"lon": -1.3475,
+"large": 279,
+"spot_proche": "Contis",
+"a_m_du_spot": 7356
+},
+{
+"id": "c0327",
+"lat": 44.0235,
+"lon": -1.3485,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 7907
+},
+{
+"id": "c0328",
+"lat": 44.0195,
+"lon": -1.3495,
+"large": 280,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 7457
+},
+{
+"id": "c0329",
+"lat": 44.0145,
+"lon": -1.3505,
+"large": 279,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 6899
+},
+{
+"id": "c0330",
+"lat": 44.0095,
+"lon": -1.3515,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 6340
+},
+{
+"id": "c0331",
+"lat": 44.0055,
+"lon": -1.3525,
+"large": 282,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 5891
+},
+{
+"id": "c0332",
+"lat": 44.0005,
+"lon": -1.3545,
+"large": 283,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 5319
+},
+{
+"id": "c0333",
+"lat": 43.9965,
+"lon": -1.3555,
+"large": 283,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 4870
+},
+{
+"id": "c0334",
+"lat": 43.9915,
+"lon": -1.3565,
+"large": 282,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 4311
+},
+{
+"id": "c0335",
+"lat": 43.9875,
+"lon": -1.3585,
+"large": 282,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 3850
+},
+{
+"id": "c0336",
+"lat": 43.9825,
+"lon": -1.3595,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 3292
+},
+{
+"id": "c0337",
+"lat": 43.9785,
+"lon": -1.3605,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 2843
+},
+{
+"id": "c0338",
+"lat": 43.9735,
+"lon": -1.3615,
+"large": 279,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 2284
+},
+{
+"id": "c0339",
+"lat": 43.9695,
+"lon": -1.3625,
+"large": 279,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 1835
+},
+{
+"id": "c0340",
+"lat": 43.9645,
+"lon": -1.3635,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 1277
+},
+{
+"id": "c0341",
+"lat": 43.9605,
+"lon": -1.3645,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 830
+},
+{
+"id": "c0342",
+"lat": 43.9555,
+"lon": -1.3665,
+"large": 282,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 301
+},
+{
+"id": "c0343",
+"lat": 43.9515,
+"lon": -1.3675,
+"large": 282,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 260
+},
+{
+"id": "c0344",
+"lat": 43.9465,
+"lon": -1.3695,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 804
+},
+{
+"id": "c0345",
+"lat": 43.9425,
+"lon": -1.3695,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 1216
+},
+{
+"id": "c0346",
+"lat": 43.9375,
+"lon": -1.3715,
+"large": 280,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 1791
+},
+{
+"id": "c0347",
+"lat": 43.9335,
+"lon": -1.3725,
+"large": 280,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 2238
+},
+{
+"id": "c0348",
+"lat": 43.9285,
+"lon": -1.3735,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 2793
+},
+{
+"id": "c0349",
+"lat": 43.9245,
+"lon": -1.3745,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 3242
+},
+{
+"id": "c0350",
+"lat": 43.9195,
+"lon": -1.3765,
+"large": 282,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 3817
+},
+{
+"id": "c0351",
+"lat": 43.9145,
+"lon": -1.3775,
+"large": 280,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 4374
+},
+{
+"id": "c0352",
+"lat": 43.9105,
+"lon": -1.3785,
+"large": 279,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 4822
+},
+{
+"id": "c0353",
+"lat": 43.9055,
+"lon": -1.3795,
+"large": 281,
+"spot_proche": "Vielle-Saint-Girons",
+"a_m_du_spot": 5379
+},
+{
+"id": "c0354",
+"lat": 43.9015,
+"lon": -1.3805,
+"large": 281,
+"spot_proche": "Moliets",
+"a_m_du_spot": 5347
+},
+{
+"id": "c0355",
+"lat": 43.8965,
+"lon": -1.3815,
+"large": 282,
+"spot_proche": "Moliets",
+"a_m_du_spot": 4789
+},
+{
+"id": "c0356",
+"lat": 43.8925,
+"lon": -1.3835,
+"large": 282,
+"spot_proche": "Moliets",
+"a_m_du_spot": 4325
+},
+{
+"id": "c0357",
+"lat": 43.8875,
+"lon": -1.3845,
+"large": 283,
+"spot_proche": "Moliets",
+"a_m_du_spot": 3766
+},
+{
+"id": "c0358",
+"lat": 43.8835,
+"lon": -1.3855,
+"large": 283,
+"spot_proche": "Moliets",
+"a_m_du_spot": 3317
+},
+{
+"id": "c0359",
+"lat": 43.8785,
+"lon": -1.3875,
+"large": 283,
+"spot_proche": "Moliets",
+"a_m_du_spot": 2745
+},
+{
+"id": "c0360",
+"lat": 43.8745,
+"lon": -1.3885,
+"large": 283,
+"spot_proche": "Moliets",
+"a_m_du_spot": 2295
+},
+{
+"id": "c0361",
+"lat": 43.8695,
+"lon": -1.3905,
+"large": 281,
+"spot_proche": "Moliets",
+"a_m_du_spot": 1726
+},
+{
+"id": "c0362",
+"lat": 43.8655,
+"lon": -1.3915,
+"large": 281,
+"spot_proche": "Moliets",
+"a_m_du_spot": 1277
+},
+{
+"id": "c0363",
+"lat": 43.8605,
+"lon": -1.3925,
+"large": 283,
+"spot_proche": "Moliets",
+"a_m_du_spot": 720
+},
+{
+"id": "c0364",
+"lat": 43.8565,
+"lon": -1.3935,
+"large": 283,
+"spot_proche": "Moliets",
+"a_m_du_spot": 279
+},
+{
+"id": "c0365",
+"lat": 43.8515,
+"lon": -1.3965,
+"large": 285,
+"spot_proche": "Moliets",
+"a_m_du_spot": 394
+},
+{
+"id": "c0366",
+"lat": 43.8475,
+"lon": -1.3975,
+"large": 285,
+"spot_proche": "Moliets",
+"a_m_du_spot": 804
+},
+{
+"id": "c0367",
+"lat": 43.8425,
+"lon": -1.3995,
+"large": 282,
+"spot_proche": "Moliets",
+"a_m_du_spot": 1375
+},
+{
+"id": "c0368",
+"lat": 43.8385,
+"lon": -1.4005,
+"large": 282,
+"spot_proche": "Moliets",
+"a_m_du_spot": 1817
+},
+{
+"id": "c0369",
+"lat": 43.8335,
+"lon": -1.4025,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 1945
+},
+{
+"id": "c0370",
+"lat": 43.8295,
+"lon": -1.4025,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 1506
+},
+{
+"id": "c0371",
+"lat": 43.8245,
+"lon": -1.4055,
+"large": 284,
+"spot_proche": "Messanges",
+"a_m_du_spot": 941
+},
+{
+"id": "c0372",
+"lat": 43.8205,
+"lon": -1.4055,
+"large": 284,
+"spot_proche": "Messanges",
+"a_m_du_spot": 499
+},
+{
+"id": "c0373",
+"lat": 43.8155,
+"lon": -1.4085,
+"large": 283,
+"spot_proche": "Messanges",
+"a_m_du_spot": 287
+},
+{
+"id": "c0374",
+"lat": 43.8105,
+"lon": -1.4095,
+"large": 284,
+"spot_proche": "Messanges",
+"a_m_du_spot": 707
+},
+{
+"id": "c0375",
+"lat": 43.8065,
+"lon": -1.4105,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 1140
+},
+{
+"id": "c0376",
+"lat": 43.8015,
+"lon": -1.4125,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 1713
+},
+{
+"id": "c0377",
+"lat": 43.7975,
+"lon": -1.4135,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 2157
+},
+{
+"id": "c0378",
+"lat": 43.7925,
+"lon": -1.4155,
+"large": 281,
+"spot_proche": "Messanges",
+"a_m_du_spot": 2732
+},
+{
+"id": "c0379",
+"lat": 43.7885,
+"lon": -1.4155,
+"large": 281,
+"spot_proche": "Messanges",
+"a_m_du_spot": 3156
+},
+{
+"id": "c0380",
+"lat": 43.7835,
+"lon": -1.4175,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 3731
+},
+{
+"id": "c0381",
+"lat": 43.7795,
+"lon": -1.4185,
+"large": 282,
+"spot_proche": "Messanges",
+"a_m_du_spot": 4179
+},
+{
+"id": "c0382",
+"lat": 43.7745,
+"lon": -1.4205,
+"large": 281,
+"spot_proche": "Messanges",
+"a_m_du_spot": 4755
+},
+{
+"id": "c0383",
+"lat": 43.7705,
+"lon": -1.4215,
+"large": 281,
+"spot_proche": "Messanges",
+"a_m_du_spot": 5203
+},
+{
+"id": "c0384",
+"lat": 43.7655,
+"lon": -1.4225,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 4741
+},
+{
+"id": "c0385",
+"lat": 43.7615,
+"lon": -1.4235,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 4291
+},
+{
+"id": "c0386",
+"lat": 43.7565,
+"lon": -1.4255,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 3719
+},
+{
+"id": "c0387",
+"lat": 43.7525,
+"lon": -1.4265,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 3270
+},
+{
+"id": "c0388",
+"lat": 43.7475,
+"lon": -1.4275,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 2711
+},
+{
+"id": "c0389",
+"lat": 43.7435,
+"lon": -1.4285,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 2261
+},
+{
+"id": "c0390",
+"lat": 43.7385,
+"lon": -1.4305,
+"large": 283,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 1692
+},
+{
+"id": "c0391",
+"lat": 43.7345,
+"lon": -1.4315,
+"large": 283,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 1244
+},
+{
+"id": "c0392",
+"lat": 43.7295,
+"lon": -1.4325,
+"large": 282,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 686
+},
+{
+"id": "c0393",
+"lat": 43.7255,
+"lon": -1.4345,
+"large": 282,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 275
+},
+{
+"id": "c0394",
+"lat": 43.7205,
+"lon": -1.4355,
+"large": 281,
+"spot_proche": "Les Casernes",
+"a_m_du_spot": 374
+},
+{
+"id": "c0395",
+"lat": 43.7165,
+"lon": -1.4365,
+"large": 281,
+"spot_proche": "Le Penon",
+"a_m_du_spot": 796
+},
+{
+"id": "c0396",
+"lat": 43.7115,
+"lon": -1.4375,
+"large": 280,
+"spot_proche": "Le Penon",
+"a_m_du_spot": 254
+},
+{
+"id": "c0397",
+"lat": 43.7065,
+"lon": -1.4395,
+"large": 279,
+"spot_proche": "Le Penon",
+"a_m_du_spot": 388
+},
+{
+"id": "c0398",
+"lat": 43.7025,
+"lon": -1.4395,
+"large": 278,
+"spot_proche": "Les Bourdaines",
+"a_m_du_spot": 312
+},
+{
+"id": "c0399",
+"lat": 43.6975,
+"lon": -1.4405,
+"large": 278,
+"spot_proche": "Les Bourdaines",
+"a_m_du_spot": 272
+},
+{
+"id": "c0400",
+"lat": 43.6935,
+"lon": -1.4415,
+"large": 278,
+"spot_proche": "Seignosse",
+"a_m_du_spot": 666
+},
+{
+"id": "c0401",
+"lat": 43.6885,
+"lon": -1.4425,
+"large": 275,
+"spot_proche": "Les Estagnots",
+"a_m_du_spot": 246
+},
+{
+"id": "c0402",
+"lat": 43.6845,
+"lon": -1.4435,
+"large": 275,
+"spot_proche": "Les Estagnots",
+"a_m_du_spot": 332
+},
+{
+"id": "c0403",
+"lat": 43.6795,
+"lon": -1.4425,
+"large": 274,
+"spot_proche": "Les Culs Nus",
+"a_m_du_spot": 163
+},
+{
+"id": "c0404",
+"lat": 43.6755,
+"lon": -1.4435,
+"large": 274,
+"spot_proche": "La Nord",
+"a_m_du_spot": 209
+},
+{
+"id": "c0405",
+"lat": 43.6705,
+"lon": -1.4445,
+"large": 280,
+"spot_proche": "La Gravière",
+"a_m_du_spot": 283
+},
+{
+"id": "c0406",
+"lat": 43.6665,
+"lon": -1.4445,
+"large": 280,
+"spot_proche": "Hossegor",
+"a_m_du_spot": 261
+},
+{
+"id": "c0407",
+"lat": 43.6615,
+"lon": -1.4465,
+"large": 277,
+"spot_proche": "La Sud",
+"a_m_du_spot": 228
+},
+{
+"id": "c0408",
+"lat": 43.6575,
+"lon": -1.4485,
+"large": 277,
+"spot_proche": "La Sud",
+"a_m_du_spot": 465
+},
+{
+"id": "c0409",
+"lat": 43.6525,
+"lon": -1.4475,
+"large": 275,
+"spot_proche": "Le Prévent",
+"a_m_du_spot": 315
+},
+{
+"id": "c0410",
+"lat": 43.6485,
+"lon": -1.4475,
+"large": 275,
+"spot_proche": "Santocha",
+"a_m_du_spot": 177
+},
+{
+"id": "c0411",
+"lat": 43.6435,
+"lon": -1.4485,
+"large": 282,
+"spot_proche": "La Piste",
+"a_m_du_spot": 305
+},
+{
+"id": "c0412",
+"lat": 43.6395,
+"lon": -1.4505,
+"large": 285,
+"spot_proche": "Les Océanides",
+"a_m_du_spot": 322
+},
+{
+"id": "c0413",
+"lat": 43.6345,
+"lon": -1.4525,
+"large": 290,
+"spot_proche": "Les Océanides",
+"a_m_du_spot": 380
+},
+{
+"id": "c0414",
+"lat": 43.6305,
+"lon": -1.4555,
+"large": 292,
+"spot_proche": "Les Océanides",
+"a_m_du_spot": 872
+},
+{
+"id": "c0415",
+"lat": 43.6255,
+"lon": -1.4575,
+"large": 294,
+"spot_proche": "Les Océanides",
+"a_m_du_spot": 1425
+},
+{
+"id": "c0416",
+"lat": 43.6215,
+"lon": -1.4605,
+"large": 294,
+"spot_proche": "Les Océanides",
+"a_m_du_spot": 1929
+},
+{
+"id": "c0417",
+"lat": 43.6165,
+"lon": -1.4635,
+"large": 299,
+"spot_proche": "Labenne",
+"a_m_du_spot": 2019
+},
+{
+"id": "c0418",
+"lat": 43.6125,
+"lon": -1.4665,
+"large": 299,
+"spot_proche": "Labenne",
+"a_m_du_spot": 1518
+},
+{
+"id": "c0419",
+"lat": 43.6075,
+"lon": -1.4715,
+"large": 300,
+"spot_proche": "Labenne",
+"a_m_du_spot": 875
+},
+{
+"id": "c0420",
+"lat": 43.6025,
+"lon": -1.4745,
+"large": 298,
+"spot_proche": "Labenne",
+"a_m_du_spot": 324
+},
+{
+"id": "c0421",
+"lat": 43.5985,
+"lon": -1.4775,
+"large": 296,
+"spot_proche": "Labenne",
+"a_m_du_spot": 364
+},
+{
+"id": "c0422",
+"lat": 43.5935,
+"lon": -1.4805,
+"large": 296,
+"spot_proche": "Labenne",
+"a_m_du_spot": 898
+},
+{
+"id": "c0423",
+"lat": 43.5895,
+"lon": -1.4835,
+"large": 294,
+"spot_proche": "Labenne",
+"a_m_du_spot": 1396
+},
+{
+"id": "c0424",
+"lat": 43.5845,
+"lon": -1.4865,
+"large": 295,
+"spot_proche": "Labenne",
+"a_m_du_spot": 1989
+},
+{
+"id": "c0425",
+"lat": 43.5805,
+"lon": -1.4885,
+"large": 296,
+"spot_proche": "Labenne",
+"a_m_du_spot": 2451
+},
+{
+"id": "c0426",
+"lat": 43.5755,
+"lon": -1.4925,
+"large": 297,
+"spot_proche": "Labenne",
+"a_m_du_spot": 3092
+},
+{
+"id": "c0427",
+"lat": 43.5715,
+"lon": -1.4955,
+"large": 297,
+"spot_proche": "Labenne",
+"a_m_du_spot": 3596
+},
+{
+"id": "c0428",
+"lat": 43.5665,
+"lon": -1.4985,
+"large": 297,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 3789
+},
+{
+"id": "c0429",
+"lat": 43.5625,
+"lon": -1.5015,
+"large": 298,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 3288
+},
+{
+"id": "c0430",
+"lat": 43.5575,
+"lon": -1.5055,
+"large": 298,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 2655
+},
+{
+"id": "c0431",
+"lat": 43.5535,
+"lon": -1.5085,
+"large": 297,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 2158
+},
+{
+"id": "c0432",
+"lat": 43.5485,
+"lon": -1.5115,
+"large": 297,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 1557
+},
+{
+"id": "c0433",
+"lat": 43.5445,
+"lon": -1.5145,
+"large": 297,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 1070
+},
+{
+"id": "c0434",
+"lat": 43.5395,
+"lon": -1.5185,
+"large": 299,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 512
+},
+{
+"id": "c0435",
+"lat": 43.5355,
+"lon": -1.5205,
+"large": 297,
+"spot_proche": "Tarnos",
+"a_m_du_spot": 288
+},
+{
+"id": "c0436",
+"lat": 43.5305,
+"lon": -1.5255,
+"large": 295,
+"spot_proche": "Boucau",
+"a_m_du_spot": 395
+},
+{
+"id": "c0437",
+"lat": 43.5265,
+"lon": -1.5265,
+"large": 293,
+"spot_proche": "Boucau",
+"a_m_du_spot": 399
+},
+{
+"id": "c0438",
+"lat": 43.5215,
+"lon": -1.5295,
+"large": 294,
+"spot_proche": "Boucau",
+"a_m_du_spot": 940
+},
+{
+"id": "c0439",
+"lat": 43.5175,
+"lon": -1.5315,
+"large": 298,
+"spot_proche": "Boucau",
+"a_m_du_spot": 1391
+},
+{
+"id": "c0440",
+"lat": 43.5125,
+"lon": -1.5365,
+"large": 300,
+"spot_proche": "Anglet",
+"a_m_du_spot": 941
+},
+{
+"id": "c0441",
+"lat": 43.5085,
+"lon": -1.5395,
+"large": 300,
+"spot_proche": "Anglet",
+"a_m_du_spot": 572
+},
+{
+"id": "c0442",
+"lat": 43.5035,
+"lon": -1.5435,
+"large": 298,
+"spot_proche": "Anglet",
+"a_m_du_spot": 608
+},
+{
+"id": "c0443",
+"lat": 43.4985,
+"lon": -1.5465,
+"large": 311,
+"spot_proche": "Anglet",
+"a_m_du_spot": 1043
+},
+{
+"id": "c0444",
+"lat": 43.4945,
+"lon": -1.5575,
+"large": 319,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 1288
+},
+{
+"id": "c0445",
+"lat": 43.4895,
+"lon": -1.5595,
+"large": 314,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 720
+},
+{
+"id": "c0446",
+"lat": 43.4855,
+"lon": -1.5695,
+"large": 300,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 816
+},
+{
+"id": "c0447",
+"lat": 43.4805,
+"lon": -1.5685,
+"large": 296,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 740
+},
+{
+"id": "c0448",
+"lat": 43.4765,
+"lon": -1.5695,
+"large": 291,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 1051
+},
+{
+"id": "c0449",
+"lat": 43.4715,
+"lon": -1.5735,
+"large": 295,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 1675
+},
+{
+"id": "c0450",
+"lat": 43.4865,
+"lon": -1.5645,
+"large": 300,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 531
+},
+{
+"id": "c0451",
+"lat": 43.4655,
+"lon": -1.5775,
+"large": 298,
+"spot_proche": "Biarritz",
+"a_m_du_spot": 2397
+},
+{
+"id": "c0452",
+"lat": 43.4575,
+"lon": -1.5835,
+"large": 299,
+"spot_proche": "Bidart",
+"a_m_du_spot": 2348
+},
+{
+"id": "c0453",
+"lat": 43.4495,
+"lon": -1.5895,
+"large": 300,
+"spot_proche": "Bidart",
+"a_m_du_spot": 1347
+},
+{
+"id": "c0454",
+"lat": 43.4425,
+"lon": -1.5955,
+"large": 302,
+"spot_proche": "Bidart",
+"a_m_du_spot": 499
+},
+{
+"id": "c0455",
+"lat": 43.4345,
+"lon": -1.6025,
+"large": 313,
+"spot_proche": "Bidart",
+"a_m_du_spot": 719
+},
+{
+"id": "c0456",
+"lat": 43.4295,
+"lon": -1.6085,
+"large": 327,
+"spot_proche": "Guéthary",
+"a_m_du_spot": 641
+},
+{
+"id": "c0457",
+"lat": 43.4285,
+"lon": -1.6145,
+"large": 322,
+"spot_proche": "Guéthary",
+"a_m_du_spot": 572
+},
+{
+"id": "c0458",
+"lat": 43.4255,
+"lon": -1.6205,
+"large": 322,
+"spot_proche": "Guéthary",
+"a_m_du_spot": 786
+},
+{
+"id": "c0459",
+"lat": 43.4195,
+"lon": -1.6265,
+"large": 318,
+"spot_proche": "Guéthary",
+"a_m_du_spot": 1348
+},
+{
+"id": "c0460",
+"lat": 43.4145,
+"lon": -1.6335,
+"large": 321,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 876
+},
+{
+"id": "c0461",
+"lat": 43.4135,
+"lon": -1.6395,
+"large": 325,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 747
+},
+{
+"id": "c0462",
+"lat": 43.4075,
+"lon": -1.6455,
+"large": 335,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 690
+},
+{
+"id": "c0463",
+"lat": 43.4075,
+"lon": -1.6515,
+"large": 336,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 1174
+},
+{
+"id": "c0464",
+"lat": 43.4065,
+"lon": -1.6575,
+"large": 347,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 1659
+},
+{
+"id": "c0465",
+"lat": 43.4045,
+"lon": -1.6635,
+"large": 347,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 2161
+},
+{
+"id": "c0466",
+"lat": 43.3885,
+"lon": -1.6705,
+"large": 19,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 3395
+},
+{
+"id": "c0467",
+"lat": 43.3895,
+"lon": -1.6765,
+"large": 31,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 3736
+},
+{
+"id": "c0468",
+"lat": 43.3915,
+"lon": -1.6825,
+"large": 28,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 4060
+},
+{
+"id": "c0469",
+"lat": 43.3965,
+"lon": -1.6885,
+"large": 17,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 4324
+},
+{
+"id": "c0470",
+"lat": 43.3965,
+"lon": -1.6945,
+"large": 358,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 4794
+},
+{
+"id": "c0471",
+"lat": 43.3935,
+"lon": -1.7015,
+"large": 338,
+"spot_proche": "Saint-Jean-de-Luz",
+"a_m_du_spot": 5427
+},
+{
+"id": "c0472",
+"lat": 43.3925,
+"lon": -1.7075,
+"large": 334,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 5795
+},
+{
+"id": "c0473",
+"lat": 43.3895,
+"lon": -1.7135,
+"large": 336,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 5223
+},
+{
+"id": "c0474",
+"lat": 43.3875,
+"lon": -1.7195,
+"large": 336,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 4691
+},
+{
+"id": "c0475",
+"lat": 43.3865,
+"lon": -1.7255,
+"large": 339,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 4198
+},
+{
+"id": "c0476",
+"lat": 43.3845,
+"lon": -1.7315,
+"large": 347,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 3666
+},
+{
+"id": "c0477",
+"lat": 43.3825,
+"lon": -1.7385,
+"large": 360,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 3058
+},
+{
+"id": "c0478",
+"lat": 43.3845,
+"lon": -1.7445,
+"large": 6,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 2704
+},
+{
+"id": "c0479",
+"lat": 43.3855,
+"lon": -1.7505,
+"large": 349,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 2351
+},
+{
+"id": "c0480",
+"lat": 43.3855,
+"lon": -1.7565,
+"large": 341,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 1979
+},
+{
+"id": "c0481",
+"lat": 43.3785,
+"lon": -1.7625,
+"large": 322,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 1112
+},
+{
+"id": "c0482",
+"lat": 43.3765,
+"lon": -1.7695,
+"large": 315,
+"spot_proche": "Hendaye",
+"a_m_du_spot": 531
+}
+]
