@@ -9,7 +9,10 @@ SWAN n'a rien rendu pour ce point (point à terre dans la grille, par exemple).
 import sys, os, json, glob, math
 
 def main(src, pts_json, out, png):
-    rec = [r for f in sorted(glob.glob(os.path.join(src, "**", "*.json"), recursive=True)) for r in json.load(open(f))]
+    files = sorted(glob.glob(os.path.join(src, "**", "*.json"), recursive=True))
+    # Les zones de vérification (V…) ne vont pas dans le tableau : on les compare aux zones principales.
+    verif = [r for f in files if os.path.basename(f).startswith("V") for r in json.load(open(f))]
+    rec = [r for f in files if not os.path.basename(f).startswith("V") for r in json.load(open(f))]
     pts = json.load(open(pts_json))
     dirs = sorted({r["dir"] for r in rec}); tps = sorted({r["tp"] for r in rec}); hss = sorted({r["hs"] for r in rec})
     by = {}
@@ -42,6 +45,13 @@ def main(src, pts_json, out, png):
     json.dump(res, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for q in res["points"] if "c6" in q)
     print(len(rec), "relevés ;", ok, "points sur", len(pts), "avec des coefficients à 6 m")
+    if verif:
+        main = {(r["pic"], r["fond"], r["dir"], r["tp"], r["hs"]): r["coef"] for r in rec}
+        comp = [{"point": r["pic"], "lat": r["lat"], "dir": r["dir"], "tp": r["tp"], "hs": r["hs"], "zone_verif": r["coef"],
+                 "zone_principale": main.get((r["pic"], r["fond"], r["dir"], r["tp"], r["hs"]))} for r in verif if r["fond"] == 6.0]
+        ec = [abs(c["zone_verif"] - c["zone_principale"]) for c in comp if c["zone_principale"] is not None]
+        json.dump(comp, open(os.path.join(os.path.dirname(out), "verification.json"), "w"), ensure_ascii=False)
+        if ec: print(f"vérification : {len(ec)} comparaisons, écart moyen {sum(ec)/len(ec):.3f}, écart max {max(ec):.3f}")
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     cas = [(310, 12), (270, 12), (290, 16)]
     fig, axs = plt.subplots(1, len(cas), figsize=(15, 12), dpi=120, sharey=True)

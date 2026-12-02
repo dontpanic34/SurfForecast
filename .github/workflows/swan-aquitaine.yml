@@ -45,11 +45,37 @@ jobs:
           7z x -oshom -y shom.7z > /dev/null
           python3 scripts/houle/fonds_shom.py shom -2.45 43.25 -0.9 45.70 aquitaine.tif outils/fonds_journal.txt
           python3 scripts/houle/cote_points.py aquitaine.tif scripts/houle/spots_aquitaine.json outils
+          # Carte du golfe pour le grand calcul (bords des zones fines) : de 5° O jusqu'à la côte, de l'Espagne à la Loire.
+          python3 scripts/houle/fonds_shom.py shom -5.0 43.25 -0.9 47.0 large.tif outils/fonds_journal_golfe.txt
+          python3 scripts/houle/swan_mere.py grossir large.tif outils/mere.tif
       - uses: actions/upload-artifact@v4
         with: { name: outils, path: outils, retention-days: 3 }
 
-  calculer:
+  golfe:
     needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(inputs.dirs || '[240,250,260,270,280,290,300,310,320,330,340]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: outils, path: outils }
+      - name: Outils
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gfortran
+          pip install -q rasterio numpy
+      - name: Grand calcul du golfe (une direction)
+        run: |
+          chmod +x outils/swan.exe && export OMP_NUM_THREADS=4
+          python3 scripts/houle/swan_mere.py calcul outils/mere.tif outils "$PWD/outils/swan.exe" ${{ matrix.dir }} nest
+      - uses: actions/upload-artifact@v4
+        with: { name: "nest-${{ matrix.dir }}", path: nest, retention-days: 3 }
+
+  calculer:
+    needs: [preparer, golfe]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -62,6 +88,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: outils, path: outils }
+      - uses: actions/download-artifact@v4
+        with: { name: "nest-${{ matrix.dir }}", path: nest }
       - name: Outils
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q gfortran
@@ -69,7 +97,7 @@ jobs:
       - name: Calculs SWAN (une zone, une direction)
         run: |
           chmod +x outils/swan.exe && export OMP_NUM_THREADS=4 && mkdir -p res
-          export SWAN_VARIANTE="${{ matrix.var }}" SWAN_CAS="${{ inputs.cas }}"
+          export SWAN_VARIANTE="${{ matrix.var }}" SWAN_CAS="${{ inputs.cas }}" SWAN_NEST_DIR="$PWD/nest"
           [ "${{ inputs.enregistrer }}" = "non" ] && export SWAN_AFFICHER=1 || true
           export SWAN_DIFFRACTION="${{ inputs.diffraction || 'DIFFRACTION' }}"
           python3 scripts/houle/swan_tableau.py calcul outils/${{ matrix.zone }}.tif "$PWD/outils/swan.exe" outils/${{ matrix.zone }}.json ${{ matrix.dir }} res/${{ matrix.zone }}_${{ matrix.dir }}.json
@@ -78,7 +106,7 @@ jobs:
         with: { name: "res-${{ matrix.zone }}-${{ matrix.dir }}-${{ strategy.job-index }}", path: res, retention-days: 3 }
 
   assembler:
-    needs: [preparer, calculer]
+    needs: [preparer, golfe, calculer]
     if: always() && needs.preparer.result == 'success' && (inputs.enregistrer || 'oui') == 'oui'
     runs-on: ubuntu-latest
     steps:

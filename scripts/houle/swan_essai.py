@@ -44,6 +44,17 @@ def prepare(tif, d, hs, tp, ddir, pts_json):
             rows.append(f"{plo:.5f} {pla:.5f}"); names.append([name, want, k * 10])
     open(os.path.join(d, "points.txt"), "w").write("\n".join(rows) + "\n")
     json.dump(names, open(os.path.join(d, "points_noms.json"), "w"))
+    # Houle aux bords : par défaut la houle du large, la même tout le long des bords ouest, nord et sud ; avec SWAN_NEST, la houle
+    # calculée par le grand calcul du golfe (swan_mere.py) le long des bords de la zone (calcul imbriqué).
+    nest = os.environ.get("SWAN_NEST")
+    if nest:
+        import shutil; shutil.copy(nest, os.path.join(d, "bord.nest"))
+        bord = "BOUNDNEST1 NEST 'bord.nest' CLOSED"
+    else:
+        bord = f"""BOUND SHAPESPEC JONSWAP 3.3 PEAK DSPR DEGREES
+BOUNDSPEC SIDE WEST CCW CONSTANT PAR {hs} {tp} {ddir} 20.
+BOUNDSPEC SIDE NORTH CCW CONSTANT PAR {hs} {tp} {ddir} 20.
+BOUNDSPEC SIDE SOUTH CCW CONSTANT PAR {hs} {tp} {ddir} 20."""
     diffr = os.environ.get("SWAN_DIFFRACTION", "DIFFRACTION")   # réglage de la diffraction (lissage ou arrêt) pour les essais
     inp = f"""PROJECT 'essai' '01'
 SET NAUTICAL
@@ -52,10 +63,7 @@ COORDINATES SPHERICAL
 CGRID REGULAR {x0:.6f} {y0:.6f} 0. {xlen:.6f} {ylen:.6f} {nx-1} {ny-1} CIRCLE 72 0.04 0.5 30
 INPGRID BOTTOM REGULAR {x0:.6f} {y0:.6f} 0. {nx-1} {ny-1} {dx:.8f} {dy:.8f} EXC -99.
 READINP BOTTOM 1. 'bottom.txt' 1 0 FREE
-BOUND SHAPESPEC JONSWAP 3.3 PEAK DSPR DEGREES
-BOUNDSPEC SIDE WEST CCW CONSTANT PAR {hs} {tp} {ddir} 20.
-BOUNDSPEC SIDE NORTH CCW CONSTANT PAR {hs} {tp} {ddir} 20.
-BOUNDSPEC SIDE SOUTH CCW CONSTANT PAR {hs} {tp} {ddir} 20.
+{bord}
 OFF QUADRUPL
 OFF WCAPPING
 BREAKING

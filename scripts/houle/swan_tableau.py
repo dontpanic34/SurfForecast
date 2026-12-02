@@ -22,6 +22,12 @@ def calcul(tif, exe, pics, ddir, out):
         for tp in PERIODES:
             if cas and (tp, hs) not in cas: continue
             d = f"run_{ddir}_{tp}_{hs}"
+            nd = os.environ.get("SWAN_NEST_DIR")     # calcul imbriqué : bords donnés par le grand calcul du golfe
+            if nd:
+                zone = os.path.splitext(os.path.basename(tif))[0]
+                os.environ["SWAN_NEST"] = os.path.join(nd, f"{ddir}_{tp}_{hs}", f"{zone}.nest")
+                if not os.path.exists(os.environ["SWAN_NEST"]):
+                    print("bord manquant :", os.environ["SWAN_NEST"]); continue
             swan_essai.prepare(tif, d, str(hs), str(tp), str(ddir), pics)
             t = time.time()
             subprocess.run([exe], cwd=d, stdout=open(os.path.join(d, "swan.log"), "w"), stderr=subprocess.STDOUT)
