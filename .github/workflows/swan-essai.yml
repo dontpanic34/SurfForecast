@@ -9,9 +9,6 @@ on:
       tp: { description: "Période (s)", default: "13" }
       dir: { description: "Direction d'où vient la houle (°)", default: "310" }
       fonds: { description: "Carte des fonds : shom ou emodnet", default: "shom" }
-  push:
-    branches: [main]
-    paths: [".github/workflows/swan-essai.yml", "scripts/houle/swan_essai.py", "scripts/houle/fonds_shom.py", "scripts/houle/points_capbreton.json"]
 
 permissions:
   contents: write

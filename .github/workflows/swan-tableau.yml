@@ -5,9 +5,6 @@ name: SWAN tableau des coefficients par pic
 # par pic dans la branche `data` (data/swan/tableau/). Lancé à la demande du propriétaire.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [".github/workflows/swan-tableau.yml", "scripts/houle/swan_tableau.py", "scripts/houle/pics_seignosse_capbreton.json"]
 
 permissions:
   contents: write

@@ -12,9 +12,6 @@ on:
       variantes: { description: "Variantes d'essai (liste JSON)", default: '["base"]' }
       cas: { description: "Cas d'essai période:taille (vide = tous)", default: "" }
       enregistrer: { description: "Enregistrer le résultat dans la branche data (oui/non)", default: "oui" }
-  push:
-    branches: [main]
-    paths: [".github/workflows/swan-aquitaine.yml", "scripts/houle/cote_points.py", "scripts/houle/swan_aquitaine.py"]
 
 permissions:
   contents: write
