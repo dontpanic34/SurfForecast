@@ -8,9 +8,10 @@ on:
       hs: { description: "Houle du large (m)", default: "2.1" }
       tp: { description: "Période (s)", default: "13" }
       dir: { description: "Direction d'où vient la houle (°)", default: "310" }
+      fonds: { description: "Carte des fonds : shom ou emodnet", default: "shom" }
   push:
     branches: [main]
-    paths: [".github/workflows/swan-essai.yml", "scripts/houle/swan_essai.py", "scripts/houle/points_capbreton.json"]
+    paths: [".github/workflows/swan-essai.yml", "scripts/houle/swan_essai.py", "scripts/houle/fonds_shom.py", "scripts/houle/points_capbreton.json"]
 
 permissions:
   contents: write
@@ -27,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Outils
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q gfortran cmake perl
+          sudo apt-get update -q && sudo apt-get install -y -q gfortran cmake perl p7zip-full
           pip install -q rasterio numpy matplotlib
       - name: Compiler SWAN
         run: |
@@ -38,7 +39,15 @@ jobs:
           find swan-build swan-src -name swan.exe -type f | head -1 > swan_path.txt; cat swan_path.txt
       - name: Carte des fonds et préparation
         run: |
-          curl -s -o bathy.tif "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=emodnet__mean&format=image/tiff&subset=Long(-1.75,-1.425)&subset=Lat(43.55,43.78)"
+          mkdir -p ../data-out
+          if [ "${{ inputs.fonds || 'shom' }}" = "shom" ]; then
+            # Shom, MNT bathymétrique de façade Atlantique (projet Homonim), 100 m, référence niveau moyen, Licence Ouverte 2.0.
+            curl -sL -o shom.7z "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_NM/file/MNT_FACADE_ATLANTIQUE_HOMONIM_NM.7z"
+            ls -la shom.7z && 7z x -oshom -y shom.7z > /dev/null
+            python3 scripts/houle/fonds_shom.py shom -1.75 43.55 -1.425 43.78 bathy.tif ../data-out/fonds_journal.txt
+          else
+            curl -s -o bathy.tif "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=emodnet__mean&format=image/tiff&subset=Long(-1.75,-1.425)&subset=Lat(43.55,43.78)"
+          fi
           python3 scripts/houle/swan_essai.py prepare bathy.tif run "${{ inputs.hs || '2.1' }}" "${{ inputs.tp || '13' }}" "${{ inputs.dir || '310' }}" scripts/houle/points_capbreton.json
       - name: Calcul SWAN
         run: |
@@ -49,8 +58,10 @@ jobs:
           git config user.name "surflog-collecte"; git config user.email "collecte@users.noreply.github.com"
           git fetch origin data && git worktree add ../data-wt origin/data && cd ../data-wt && git checkout -B data && cd -
           mkdir -p ../data-wt/data/swan
-          python3 scripts/houle/swan_essai.py lire run ../data-wt/data/swan/capbreton.json ../data-wt/data/swan/capbreton.png || true
-          cp run/swan.log ../data-wt/data/swan/swan.log 2>/dev/null || true
-          tail -60 run/PRINT > ../data-wt/data/swan/PRINT_fin.txt 2>/dev/null || true
+          F="${{ inputs.fonds || 'shom' }}"
+          python3 scripts/houle/swan_essai.py lire run ../data-wt/data/swan/capbreton_$F.json ../data-wt/data/swan/capbreton_$F.png || true
+          cp ../data-out/fonds_journal.txt ../data-wt/data/swan/fonds_journal_$F.txt 2>/dev/null || true
+          cp run/swan.log ../data-wt/data/swan/swan_$F.log 2>/dev/null || true
+          tail -60 run/PRINT > ../data-wt/data/swan/PRINT_fin_$F.txt 2>/dev/null || true
           cd ../data-wt && git add -A && (git diff --cached --quiet || git commit -qm "Essai SWAN $(date -u +%Y-%m-%dT%H:%MZ)")
           for i in 1 2 3; do git push origin HEAD:data && break; git pull --rebase origin data; done
