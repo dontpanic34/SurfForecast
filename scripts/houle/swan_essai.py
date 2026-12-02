@@ -14,7 +14,16 @@ def prepare(tif, d, hs, tp, ddir, pts_json):
     os.makedirs(d, exist_ok=True)
     r = rasterio.open(tif); a = r.read(1).astype(float); b = r.bounds
     ny, nx = a.shape; dx, dy = r.res
-    depth = np.where(a < -0.3, -a, -99.0)
+    # Variantes d'essai : « profmin:X » traite comme terre l'eau de moins de X m ; « estuaire » ferme l'estuaire de la Gironde
+    # à l'est de la pointe de Grave. Par défaut, terre au-dessus de 0,3 m sous le niveau moyen.
+    var = os.environ.get("SWAN_VARIANTE", "base")
+    seuil = 0.3
+    for v in var.split("+"):
+        if v.startswith("profmin:"): seuil = float(v.split(":")[1])
+    depth = np.where(a < -seuil, -a, -99.0)
+    if "estuaire" in var:
+        yy = b.top - (np.arange(a.shape[0]) + 0.5) * r.res[1]; xx = b.left + (np.arange(a.shape[1]) + 0.5) * r.res[0]
+        depth[np.ix_(yy > 45.545, xx > -1.075)] = -99.0
     np.savetxt(os.path.join(d, "bottom.txt"), depth, fmt="%.1f")          # du nord au sud, d'ouest en est (idla=1)
     x0, y0 = b.left + dx / 2, b.bottom + dy / 2
     xlen, ylen = (nx - 1) * dx, (ny - 1) * dy

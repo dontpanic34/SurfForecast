@@ -9,6 +9,8 @@ on:
       zones: { description: "Zones à calculer (liste JSON)", default: '["Z1","Z2","Z3","Z4","Z5","Z6","Z7","Z8"]' }
       dirs: { description: "Directions (liste JSON)", default: "[240,250,260,270,280,290,300,310,320,330,340]" }
       diffraction: { description: "Ligne de diffraction de SWAN (essai)", default: "DIFFRACTION" }
+      variantes: { description: "Variantes d'essai (liste JSON)", default: '["base"]' }
+      cas: { description: "Cas d'essai période:taille (vide = tous)", default: "" }
       enregistrer: { description: "Enregistrer le résultat dans la branche data (oui/non)", default: "oui" }
   push:
     branches: [main]
@@ -57,6 +59,7 @@ jobs:
       fail-fast: false
       matrix:
         zone: ${{ fromJSON(inputs.zones || '["Z1","Z2","Z3","Z4","Z5","Z6","Z7","Z8"]') }}
+        var: ${{ fromJSON(inputs.variantes || '["base"]') }}
         dir: ${{ fromJSON(inputs.dirs || '[240,250,260,270,280,290,300,310,320,330,340]') }}
     steps:
       - uses: actions/checkout@v4
@@ -69,11 +72,12 @@ jobs:
       - name: Calculs SWAN (une zone, une direction)
         run: |
           chmod +x outils/swan.exe && export OMP_NUM_THREADS=4 && mkdir -p res
+          export SWAN_VARIANTE="${{ matrix.var }}" SWAN_CAS="${{ inputs.cas }}"
           export SWAN_DIFFRACTION="${{ inputs.diffraction || 'DIFFRACTION' }}"
           python3 scripts/houle/swan_tableau.py calcul outils/${{ matrix.zone }}.tif "$PWD/outils/swan.exe" outils/${{ matrix.zone }}.json ${{ matrix.dir }} res/${{ matrix.zone }}_${{ matrix.dir }}.json
           cat res/*_journal.txt 2>/dev/null | head -400 || true
       - uses: actions/upload-artifact@v4
-        with: { name: "res-${{ matrix.zone }}-${{ matrix.dir }}", path: res, retention-days: 3 }
+        with: { name: "res-${{ matrix.zone }}-${{ matrix.dir }}-${{ strategy.job-index }}", path: res, retention-days: 3 }
 
   assembler:
     needs: [preparer, calculer]

@@ -16,8 +16,11 @@ TAILLES = [1.0, 2.5]
 
 def calcul(tif, exe, pics, ddir, out):
     rec = []
+    cas = os.environ.get("SWAN_CAS", "")      # essai : seulement certains cas « période:taille », séparés par des virgules
+    cas = {(int(c.split(":")[0]), float(c.split(":")[1])) for c in cas.split(",") if c}
     for hs in TAILLES:
         for tp in PERIODES:
+            if cas and (tp, hs) not in cas: continue
             d = f"run_{ddir}_{tp}_{hs}"
             swan_essai.prepare(tif, d, str(hs), str(tp), str(ddir), pics)
             t = time.time()
