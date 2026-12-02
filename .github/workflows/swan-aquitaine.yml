@@ -69,6 +69,7 @@ jobs:
         run: |
           chmod +x outils/swan.exe && export OMP_NUM_THREADS=4 && mkdir -p res
           python3 scripts/houle/swan_tableau.py calcul outils/${{ matrix.zone }}.tif "$PWD/outils/swan.exe" outils/${{ matrix.zone }}.json ${{ matrix.dir }} res/${{ matrix.zone }}_${{ matrix.dir }}.json
+          cat res/*_journal.txt 2>/dev/null | head -400 || true
       - uses: actions/upload-artifact@v4
         with: { name: "res-${{ matrix.zone }}-${{ matrix.dir }}", path: res, retention-days: 3 }
 

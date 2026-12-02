@@ -39,7 +39,10 @@ def calcul(tif, exe, pics, ddir, out):
                 msgs = [l.rstrip() for l in open(pr, errors="replace") if any(k in l for k in ("rror", "arning", "SEVERE", "accuracy OK", "iteration"))]
                 os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
                 with open(out.replace(".json", "_journal.txt"), "a") as f:
-                    f.write(f"== dir {ddir} tp {tp} hs {hs}\n" + "\n".join(msgs[-25:]) + "\n")
+                    tail = [l.rstrip() for l in open(pr, errors="replace")][-12:]
+                    vals = [float(l.split()[3]) for l in lines if len(l.split()) >= 6]
+                    f.write(f"== dir {ddir} tp {tp} hs {hs} : Hs aux points min {min(vals, default=-1):.2f} max {max(vals, default=-1):.2f}\n"
+                            + "\n".join(msgs[-25:]) + "\n-- fin de PRINT --\n" + "\n".join(tail) + "\n")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     json.dump(rec, open(out, "w"), ensure_ascii=False)
 
