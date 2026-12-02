@@ -10,6 +10,10 @@
 
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
+## 3 décembre 2026
+
+- **Essai du modèle de vagues IBI (Copernicus Marine)** (état : collecte d'essai sur `main`, rien dans l'appli) : compte et identifiants du propriétaire en secrets GitHub ; tâche `collect-ibi.yml` + `scripts/collect/ibi.py`, résultats dans `data/ibi/`. Lundi 30 novembre et mardi 1er décembre, 8 h à 16 h : 2,0 à 2,2 m, 13 à 14 s, nord-ouest, **identique à Capbreton, Hossegor et Seignosse** (cases de mer à 0,3 à 0,9 km des plages). La grille de 3 km ne rend pas l'abri de la fosse de Capbreton. Ce sont des « meilleures estimations » après coup, pas la prévision faite la veille.
+
 ## 1er décembre 2026
 
 - **Plus de spots au sud des Landes et houle propre à Capbreton** (état : **branche** seulement ; **coefficients de Capbreton retirés le 2 décembre** à la demande du propriétaire : ce n'étaient pas de vraies données ; piste retenue : prévisions par commune avec le modèle de vagues IBI de Copernicus Marine, et liste « commune → pics » à maquetter ; testé par les tests unitaires et la compilation web). Constat : les modèles de vagues travaillent sur des cases de 8 à 25 km ; Capbreton, Hossegor et Seignosse tombent dans la même case (vérifié chez Open-Meteo : Hossegor et Capbreton ramenés aux mêmes points de grille) et recevaient exactement les mêmes chiffres. Ajouts :
