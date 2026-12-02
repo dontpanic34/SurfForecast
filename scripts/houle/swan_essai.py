@@ -3,7 +3,7 @@
   python3 swan_essai.py prepare <bathy.tif> <dossier> <hs> <tp> <dir> <points.json>
   python3 swan_essai.py lire <dossier> <sortie.json> <carte.png>
 
-La carte des fonds (EMODnet, environ 100 m) donne la profondeur ; la houle entre par les bords ouest et nord ; on relève la houle
+La carte des fonds (EMODnet, environ 100 m) donne la profondeur ; la houle entre par les bords ouest, nord et sud (SWAN ne garde que ce qui entre dans la zone) ; on relève la houle
 calculée à 10 m et à 6 m de fond devant chaque plage, et on dessine la carte de la hauteur des vagues.
 """
 import sys, os, json, math
@@ -42,6 +42,7 @@ READINP BOTTOM 1. 'bottom.txt' 1 0 FREE
 BOUND SHAPESPEC JONSWAP 3.3 PEAK DSPR DEGREES
 BOUNDSPEC SIDE WEST CCW CONSTANT PAR {hs} {tp} {ddir} 20.
 BOUNDSPEC SIDE NORTH CCW CONSTANT PAR {hs} {tp} {ddir} 20.
+BOUNDSPEC SIDE SOUTH CCW CONSTANT PAR {hs} {tp} {ddir} 20.
 OFF QUADRUPL
 OFF WCAPPING
 BREAKING

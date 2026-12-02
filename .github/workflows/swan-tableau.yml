@@ -1,0 +1,86 @@
+name: SWAN tableau des coefficients par pic
+
+# Lance SWAN (université de Delft, GPL) pour toutes les houles du large : 11 directions × 6 périodes × 2 tailles, sur
+# Seignosse–Capbreton avec la carte des fonds du Shom (100 m, Licence Ouverte 2.0). Résultat : un tableau de coefficients
+# par pic dans la branche `data` (data/swan/tableau/). Lancé à la demande du propriétaire.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/swan-tableau.yml", "scripts/houle/swan_tableau.py", "scripts/houle/pics_seignosse_capbreton.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swan-tableau
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gfortran cmake perl p7zip-full
+          pip install -q rasterio numpy
+      - name: Compiler SWAN
+        timeout-minutes: 20
+        run: |
+          # Dossiers sans tiret : switch.pl de SWAN prend pour une option tout argument qui contient « - ».
+          curl -fsSL --max-time 300 "https://gitlab.tudelft.nl/api/v4/projects/7470/repository/archive.tar.gz?sha=main" -o swan.tgz
+          mkdir swansrc && tar xzf swan.tgz -C swansrc --strip-components=1
+          cmake -S swansrc -B swanbuild -DCMAKE_BUILD_TYPE=Release -DOPENMP=ON
+          cmake --build swanbuild -j4
+          mkdir -p outils && cp "$(find swanbuild swansrc -name swan.exe -type f | head -1)" outils/swan.exe
+      - name: Carte des fonds du Shom
+        run: |
+          curl -fsSL --max-time 900 -o shom.7z "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_NM/file/MNT_FACADE_ATLANTIQUE_HOMONIM_NM.7z"
+          7z x -oshom -y shom.7z > /dev/null
+          python3 scripts/houle/fonds_shom.py shom -1.75 43.55 -1.425 43.78 outils/bathy.tif outils/fonds_journal.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: outils, path: outils, retention-days: 3 }
+
+  calculer:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: outils, path: outils }
+      - name: Outils
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gfortran
+          pip install -q rasterio numpy
+      - name: Calculs SWAN pour une direction
+        run: |
+          chmod +x outils/swan.exe && export OMP_NUM_THREADS=4 && mkdir -p res
+          python3 scripts/houle/swan_tableau.py calcul outils/bathy.tif "$PWD/outils/swan.exe" scripts/houle/pics_seignosse_capbreton.json ${{ matrix.dir }} res/dir_${{ matrix.dir }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "res-${{ matrix.dir }}", path: res, retention-days: 3 }
+
+  assembler:
+    needs: calculer
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "res-*", path: res }
+      - name: Assembler et enregistrer
+        run: |
+          pip install -q numpy matplotlib rasterio
+          git config user.name "surflog-collecte"; git config user.email "collecte@users.noreply.github.com"
+          git fetch origin data && git worktree add ../data-wt origin/data && cd ../data-wt && git checkout -B data && cd -
+          O=../data-wt/data/swan/tableau; mkdir -p $O
+          python3 scripts/houle/swan_tableau.py assembler res $O/seignosse_capbreton.json $O/seignosse_capbreton.png
+          cp -r res $O/releves_bruts
+          cd ../data-wt && git add -A && (git diff --cached --quiet || git commit -qm "SWAN : tableau des coefficients par pic $(date -u +%Y-%m-%dT%H:%MZ)")
+          for i in 1 2 3; do git push origin HEAD:data && break; git pull --rebase origin data; done
