@@ -5,6 +5,10 @@ name: SWAN côte aquitaine (coefficients tous les 500 m)
 # à 6 m et 10 m de fond. Résultat dans la branche `data` (data/swan/aquitaine/). Lancé à la demande du propriétaire.
 on:
   workflow_dispatch:
+    inputs:
+      zones: { description: "Zones à calculer (liste JSON)", default: '["Z1","Z2","Z3","Z4","Z5","Z6","Z7","Z8"]' }
+      dirs: { description: "Directions (liste JSON)", default: "[240,250,260,270,280,290,300,310,320,330,340]" }
+      enregistrer: { description: "Enregistrer le résultat dans la branche data (oui/non)", default: "oui" }
   push:
     branches: [main]
     paths: [".github/workflows/swan-aquitaine.yml", "scripts/houle/cote_points.py", "scripts/houle/swan_aquitaine.py"]
@@ -51,8 +55,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        zone: [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8]
-        dir: [240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340]
+        zone: ${{ fromJSON(inputs.zones || '["Z1","Z2","Z3","Z4","Z5","Z6","Z7","Z8"]') }}
+        dir: ${{ fromJSON(inputs.dirs || '[240,250,260,270,280,290,300,310,320,330,340]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -70,7 +74,7 @@ jobs:
 
   assembler:
     needs: [preparer, calculer]
-    if: always() && needs.preparer.result == 'success'
+    if: always() && needs.preparer.result == 'success' && (inputs.enregistrer || 'oui') == 'oui'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

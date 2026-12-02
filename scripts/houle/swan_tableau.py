@@ -33,6 +33,13 @@ def calcul(tif, exe, pics, ddir, out):
                             "hs_bord": h, "coef": round(h / hs, 3), "tp_bord": float(v[4]), "dir_bord": float(v[5])})
                 ok += 1
             print(f"dir {ddir} tp {tp} hs {hs} : {ok} points, {time.time() - t:.0f} s", flush=True)
+            # Garder les messages d'erreur ou d'alerte de SWAN (fichier PRINT) pour comprendre un calcul raté.
+            pr = os.path.join(d, "PRINT")
+            if os.path.exists(pr):
+                msgs = [l.rstrip() for l in open(pr, errors="replace") if any(k in l for k in ("rror", "arning", "SEVERE", "accuracy OK", "iteration"))]
+                os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+                with open(out.replace(".json", "_journal.txt"), "a") as f:
+                    f.write(f"== dir {ddir} tp {tp} hs {hs}\n" + "\n".join(msgs[-25:]) + "\n")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     json.dump(rec, open(out, "w"), ensure_ascii=False)
 
