@@ -3,7 +3,7 @@ et la houle du large, pour une houle donnée (direction, période, étalement). 
 import numpy as np, rasterio, math, sys, json
 STEP=0.2
 r=rasterio.open(sys.argv[1]); a=r.read(1).astype(float)
-lat0=43.67; mx=111320*math.cos(math.radians(lat0)); my=110574
+lat0=(r.bounds.top+r.bounds.bottom)/2; mx=111320*math.cos(math.radians(lat0)); my=110574
 west,north=r.bounds.left,r.bounds.top; d=r.res[0]
 h=-a; h[h<0.5]=0.0                      # profondeur (m), 0 = terre
 def smooth(z,s):
