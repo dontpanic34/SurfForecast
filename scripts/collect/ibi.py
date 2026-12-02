@@ -1,4 +1,5 @@
 """Prévisions de vagues du modèle IBI de Copernicus Marine (IBI_ANALYSISFORECAST_WAV_005_005, grille de 1/36°, environ 3 km,
+# Relance : 3 décembre 2026 (identifiants corrigés).
 une valeur par heure, 10 jours de prévision, deux ans d'historique) pour quelques points de la côte.
 
 Usage : python3 ibi.py <dossier de sortie> <date début AAAA-MM-JJ> <date fin AAAA-MM-JJ>
