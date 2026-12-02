@@ -1,0 +1,35 @@
+
+ SWAN is preparing computation
+
+ iteration    1; sweep 1
++iteration    1; sweep 2
++iteration    1; sweep 3
++iteration    1; sweep 4
+ not possible to compute, first iteration
+
+ iteration    2; sweep 1
++iteration    2; sweep 2
++iteration    2; sweep 3
++iteration    2; sweep 4
+ accuracy OK in   7.92 % of wet grid points ( 99.50 % required)
+
+ iteration    3; sweep 1
++iteration    3; sweep 2
++iteration    3; sweep 3
++iteration    3; sweep 4
+ accuracy OK in  94.43 % of wet grid points ( 99.50 % required)
+
+ iteration    4; sweep 1
++iteration    4; sweep 2
++iteration    4; sweep 3
++iteration    4; sweep 4
+ accuracy OK in  98.54 % of wet grid points ( 99.50 % required)
+
+ iteration    5; sweep 1
++iteration    5; sweep 2
++iteration    5; sweep 3
++iteration    5; sweep 4
+ accuracy OK in  99.72 % of wet grid points ( 99.50 % required)
+
++SWAN is processing output request    1
++SWAN is processing output request    2

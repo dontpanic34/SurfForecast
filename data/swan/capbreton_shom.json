@@ -1,0 +1,189 @@
+{
+ "houle_du_large": {
+  "hs": "2.1",
+  "tp": "13",
+  "dir": "310"
+ },
+ "points": [
+  {
+   "spot": "Seignosse Les Bourdaines",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 820,
+   "profondeur": 9.795,
+   "hs": 2.233,
+   "rapport": 1.06,
+   "tp": 12.94,
+   "dir": 289.9
+  },
+  {
+   "spot": "Seignosse Les Bourdaines",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 410,
+   "profondeur": 5.947,
+   "hs": 2.411,
+   "rapport": 1.15,
+   "tp": 12.96,
+   "dir": 285.8
+  },
+  {
+   "spot": "Hossegor Les Culs Nus",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 600,
+   "profondeur": 9.079,
+   "hs": 2.322,
+   "rapport": 1.11,
+   "tp": 13.02,
+   "dir": 276.8
+  },
+  {
+   "spot": "Hossegor Les Culs Nus",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 360,
+   "profondeur": 5.886,
+   "hs": 2.513,
+   "rapport": 1.2,
+   "tp": 13.04,
+   "dir": 277.2
+  },
+  {
+   "spot": "Hossegor La Nord",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 650,
+   "profondeur": 9.896,
+   "hs": 2.367,
+   "rapport": 1.13,
+   "tp": 12.97,
+   "dir": 278.5
+  },
+  {
+   "spot": "Hossegor La Nord",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 410,
+   "profondeur": 5.316,
+   "hs": 2.495,
+   "rapport": 1.19,
+   "tp": 12.99,
+   "dir": 281.2
+  },
+  {
+   "spot": "Hossegor La Gravière",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 700,
+   "profondeur": 11.16,
+   "hs": 2.29,
+   "rapport": 1.09,
+   "tp": 12.91,
+   "dir": 281.6
+  },
+  {
+   "spot": "Hossegor La Gravière",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 380,
+   "profondeur": 6.47,
+   "hs": 2.52,
+   "rapport": 1.2,
+   "tp": 12.94,
+   "dir": 274.9
+  },
+  {
+   "spot": "Hossegor La Centrale",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 420,
+   "profondeur": 17.1,
+   "hs": 1.207,
+   "rapport": 0.57,
+   "tp": 12.55,
+   "dir": 274.1
+  },
+  {
+   "spot": "Hossegor La Centrale",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 240,
+   "profondeur": 5.941,
+   "hs": 1.189,
+   "rapport": 0.57,
+   "tp": 12.59,
+   "dir": 275.8
+  },
+  {
+   "spot": "Capbreton Santocha",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 790,
+   "profondeur": 10.29,
+   "hs": 1.354,
+   "rapport": 0.64,
+   "tp": 12.61,
+   "dir": 309.9
+  },
+  {
+   "spot": "Capbreton Santocha",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 370,
+   "profondeur": 5.557,
+   "hs": 1.229,
+   "rapport": 0.59,
+   "tp": 12.61,
+   "dir": 291.6
+  },
+  {
+   "spot": "Capbreton La Piste",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 850,
+   "profondeur": 9.947,
+   "hs": 1.747,
+   "rapport": 0.83,
+   "tp": 12.64,
+   "dir": 305.5
+  },
+  {
+   "spot": "Capbreton La Piste",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 430,
+   "profondeur": 6.158,
+   "hs": 1.848,
+   "rapport": 0.88,
+   "tp": 12.65,
+   "dir": 298.9
+  },
+  {
+   "spot": "Capbreton Les Océanides",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 780,
+   "profondeur": 9.973,
+   "hs": 1.835,
+   "rapport": 0.87,
+   "tp": 12.68,
+   "dir": 303.2
+  },
+  {
+   "spot": "Capbreton Les Océanides",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 520,
+   "profondeur": 5.572,
+   "hs": 2.058,
+   "rapport": 0.98,
+   "tp": 12.69,
+   "dir": 295.5
+  },
+  {
+   "spot": "Labenne",
+   "profondeur_visee": 10.0,
+   "a_m_de_la_plage": 600,
+   "profondeur": 10.09,
+   "hs": 2.094,
+   "rapport": 1.0,
+   "tp": 12.88,
+   "dir": 301.8
+  },
+  {
+   "spot": "Labenne",
+   "profondeur_visee": 6.0,
+   "a_m_de_la_plage": 330,
+   "profondeur": 7.611,
+   "hs": 2.214,
+   "rapport": 1.05,
+   "tp": 12.88,
+   "dir": 302.0
+  }
+ ]
+}
