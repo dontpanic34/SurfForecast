@@ -35,13 +35,13 @@
  iteration    2; sweep 2
  iteration    2; sweep 3
  iteration    2; sweep 4
- accuracy OK in   7.92 % of wet grid points ( 99.50 % required)
+ accuracy OK in   8.69 % of wet grid points ( 99.50 % required)
 
  iteration    3; sweep 1
  iteration    3; sweep 2
  iteration    3; sweep 3
  iteration    3; sweep 4
- accuracy OK in  94.43 % of wet grid points ( 99.50 % required)
+ accuracy OK in  94.39 % of wet grid points ( 99.50 % required)
 
  iteration    4; sweep 1
  iteration    4; sweep 2
