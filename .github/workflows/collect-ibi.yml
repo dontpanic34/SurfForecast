@@ -1,0 +1,49 @@
+name: Prévisions IBI (Copernicus Marine)
+
+# Vagues du modèle IBI de Copernicus Marine (environ 3 km) pour quelques points de la côte, rangées dans la branche `data`
+# (data/ibi/). Identifiants : secrets COPERNICUSMARINE_USERNAME et COPERNICUSMARINE_PASSWORD, jamais dans le dépôt.
+on:
+  workflow_dispatch:
+    inputs:
+      debut: { description: "Date de début (AAAA-MM-JJ)", required: false, default: "2026-11-30" }
+      fin: { description: "Date de fin (AAAA-MM-JJ)", required: false, default: "2026-12-01" }
+  push:
+    branches: [main]
+    paths: [".github/workflows/collect-ibi.yml", "scripts/collect/ibi.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-forecasts
+  cancel-in-progress: false
+
+jobs:
+  ibi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Outils
+        run: pip install -q copernicusmarine
+      - name: Branche data
+        run: |
+          git config user.name "surflog-collecte"
+          git config user.email "collecte@users.noreply.github.com"
+          git fetch origin data
+          git worktree add ../data-wt origin/data
+          cd ../data-wt && git checkout -B data
+      - name: Relever IBI
+        env:
+          COPERNICUSMARINE_USERNAME: ${{ secrets.COPERNICUSMARINE_USERNAME }}
+          COPERNICUSMARINE_PASSWORD: ${{ secrets.COPERNICUSMARINE_PASSWORD }}
+        run: python3 scripts/collect/ibi.py ../data-wt/data "${{ inputs.debut || '2026-11-30' }}" "${{ inputs.fin || '2026-12-01' }}"
+      - name: Enregistrer
+        run: |
+          cd ../data-wt
+          git add -A
+          if git diff --cached --quiet; then echo "rien à enregistrer"; exit 0; fi
+          git commit -qm "IBI $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git push origin HEAD:data && break; git pull --rebase origin data; done
