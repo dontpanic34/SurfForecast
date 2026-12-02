@@ -72,13 +72,19 @@ def lire(d, out, png):
     json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
     try:
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-        H = np.loadtxt(os.path.join(d, "hs.txt")).reshape(cadre["ny"], cadre["nx"])
+        # SWAN écrit le bloc par lignes de 6 valeurs au plus : on lit toutes les valeurs à la suite.
+        H = np.array(open(os.path.join(d, "hs.txt")).read().split(), dtype=float).reshape(cadre["ny"], cadre["nx"])
         H = np.where(H <= 0, np.nan, H)
         l, bo, rgt, t = cadre["bounds"]
         fig, ax = plt.subplots(figsize=(7, 7), dpi=150)
-        im = ax.imshow(H[::-1] if False else H, extent=[l, rgt, bo, t], origin="lower", cmap="turbo", vmin=0, vmax=float(cadre["hs"]) * 1.6)
-        for p in res["points"]:
-            pass
+        # Comme la carte des fonds (idla=1), SWAN écrit la ligne du nord en premier.
+        im = ax.imshow(H, extent=[l, rgt, bo, t], origin="upper", cmap="turbo", vmin=0, vmax=float(cadre["hs"]) * 1.6)
+        pts = [(float(b), float(a)) for a, b in (l.split() for l in open(os.path.join(d, "points.txt")) if l.strip())]
+        for (name, want, dist), (plat, plon), p in zip(names, pts, res["points"]):
+            if want != 6.0: continue
+            ax.plot(plon, plat, "o", ms=4, mfc="white", mec="black")
+            ax.annotate(f"{name.split(' ', 1)[-1]} {p['hs']:.1f} m", (plon, plat), xytext=(6, 0), textcoords="offset points", fontsize=7,
+                        color="black", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
         fig.colorbar(im, ax=ax, fraction=0.04, label="hauteur des vagues Hs (m)")
         ax.set_title(f"SWAN : houle {cadre['hs']} m, {cadre['tp']} s, {cadre['dir']}°")
         ax.set_aspect(1 / math.cos(math.radians((t + bo) / 2)))
