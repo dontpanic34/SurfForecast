@@ -19,6 +19,8 @@ PAS_M = 500
 # Zones SWAN : cœur (latitudes où les points sont gardés) ; le domaine de calcul déborde de 0,04° au nord et au sud.
 ZONES = [("Z1", 45.27, 45.575), ("Z2", 44.97, 45.27), ("Z3", 44.67, 44.97), ("Z4", 44.37, 44.67),
          ("Z5", 44.07, 44.37), ("Z6", 43.78, 44.07), ("Z7", 43.56, 43.78), ("Z8", 43.30, 43.56)]
+# Zones de vérification : à cheval sur une jonction entre deux zones, pour voir si un saut au raccord est réel (calculées à part).
+VERIF = [("V12", 45.20, 45.34)]
 LIGNES = (43.47, 45.57)        # latitudes balayées ligne par ligne
 COLONNES = (-1.775, -1.565)    # longitudes balayées colonne par colonne (Pays basque)
 LON_MIN = -1.95                # pas de terre à chercher plus à l'ouest
@@ -76,7 +78,7 @@ def main(tif, spots_json, out):
     json.dump(res, open(os.path.join(out, "points.json"), "w"), ensure_ascii=False, indent=0)
     print(len(res), "points de côte")
     # Zones : un point va dans la zone dont le cœur contient sa latitude ; le Pays basque (colonnes) va dans Z8.
-    for zid, s, nlat in ZONES:
+    for zid, s, nlat in ZONES + VERIF:
         mine = [p for p in res if s <= p["lat"] < nlat]
         if not mine: continue
         w = min(p["lon"] for p in mine) - DEBORD_LARGE; e = max(p["lon"] for p in mine) + 0.04

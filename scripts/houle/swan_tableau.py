@@ -35,6 +35,8 @@ def calcul(tif, exe, pics, ddir, out):
                 rec.append({"dir": ddir, "tp": tp, "hs": hs, "pic": name, "fond": want, "a_m": dist, "lon": float(v[0]), "lat": float(v[1]),
                             "hs_bord": h, "coef": round(h / hs, 3), "tp_bord": float(v[4]), "dir_bord": float(v[5])})
                 ok += 1
+                if os.environ.get("SWAN_AFFICHER") and want == 6.0:
+                    print(f"  {name} {float(v[1]):.4f} {float(v[0]):.4f} coef {h / hs:.2f}")
             print(f"dir {ddir} tp {tp} hs {hs} : {ok} points, {time.time() - t:.0f} s", flush=True)
             # Garder les messages d'erreur ou d'alerte de SWAN (fichier PRINT) pour comprendre un calcul raté.
             pr = os.path.join(d, "PRINT")

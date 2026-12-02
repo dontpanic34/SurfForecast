@@ -73,6 +73,7 @@ jobs:
         run: |
           chmod +x outils/swan.exe && export OMP_NUM_THREADS=4 && mkdir -p res
           export SWAN_VARIANTE="${{ matrix.var }}" SWAN_CAS="${{ inputs.cas }}"
+          [ "${{ inputs.enregistrer }}" = "non" ] && export SWAN_AFFICHER=1 || true
           export SWAN_DIFFRACTION="${{ inputs.diffraction || 'DIFFRACTION' }}"
           python3 scripts/houle/swan_tableau.py calcul outils/${{ matrix.zone }}.tif "$PWD/outils/swan.exe" outils/${{ matrix.zone }}.json ${{ matrix.dir }} res/${{ matrix.zone }}_${{ matrix.dir }}.json
           cat res/*_journal.txt 2>/dev/null | head -400 || true
