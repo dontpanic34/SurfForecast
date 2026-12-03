@@ -77,7 +77,7 @@ jobs:
   calculer:
     needs: [preparer, golfe]
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:

@@ -14,7 +14,11 @@ def main(src, pts_json, out, png):
     verif = [r for f in files if os.path.basename(f).startswith("V") for r in json.load(open(f))]
     rec = [r for f in files if not os.path.basename(f).startswith("V") for r in json.load(open(f))]
     pts = json.load(open(pts_json))
-    dirs = sorted({r["dir"] for r in rec}); tps = sorted({r["tp"] for r in rec}); hss = sorted({r["hs"] for r in rec})
+    # Relance partielle (quelques zones ou quelques directions) : le tableau existant complète les cases non recalculées.
+    ancien = json.load(open(out)) if os.path.exists(out) else None
+    dirs = sorted({r["dir"] for r in rec} | set(ancien["directions"] if ancien else []))
+    tps = sorted({r["tp"] for r in rec} | set(ancien["periodes"] if ancien else []))
+    hss = sorted({r["hs"] for r in rec} | set(ancien["tailles"] if ancien else []))
     by = {}
     first = {}
     for r in rec:
@@ -31,17 +35,26 @@ def main(src, pts_json, out, png):
             q[key + "_pos"] = [ex["lat"], ex["lon"], ex["a_m"]]
             q[key] = {f"{h}": [[(by.get((p["id"], fond, d, t, h)) or {}).get("coef") for t in tps] for d in dirs] for h in hss}
         res["points"].append(q)
-    # Relance partielle (quelques zones) : les points non recalculés gardent les coefficients du tableau existant.
-    if os.path.exists(out):
-        old = {q["id"]: q for q in json.load(open(out)).get("points", [])}
-        gardes = 0
+    if ancien:
+        old = {q["id"]: q for q in ancien.get("points", [])}
+        od, ot, oh = ancien["directions"], ancien["periodes"], ancien["tailles"]
+        cases = 0
         for q in res["points"]:
             o = old.get(q["id"])
-            if "c6" not in q and o and "c6" in o:
-                for k in ("c6", "c6_pos", "c10", "c10_pos"):
-                    if k in o: q[k] = o[k]
-                gardes += 1
-        print(gardes, "points repris du tableau existant")
+            if not o: continue
+            for key in ("c6", "c10"):
+                if key not in o: continue
+                if key not in q:
+                    q[key + "_pos"] = o.get(key + "_pos")
+                    q[key] = {f"{h}": [[None for t in tps] for d in dirs] for h in hss}
+                for h in hss:
+                    if f"{h}" not in o[key] or h not in oh: continue
+                    for a, d in enumerate(dirs):
+                        for b, t in enumerate(tps):
+                            if q[key][f"{h}"][a][b] is None and d in od and t in ot:
+                                v = o[key][f"{h}"][od.index(d)][ot.index(t)]
+                                if v is not None: q[key][f"{h}"][a][b] = v; cases += 1
+        print(cases, "cases reprises du tableau existant")
     json.dump(res, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for q in res["points"] if "c6" in q)
     print(len(rec), "relevés ;", ok, "points sur", len(pts), "avec des coefficients à 6 m")
