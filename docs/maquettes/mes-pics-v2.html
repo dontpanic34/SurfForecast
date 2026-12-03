@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes pics et favoris</title>
+<style>
+/* Maquette v2 « Mes pics » : ajout depuis le choix du spot, 4 ou 5 favoris aux noms courts. Couleurs = AppColors. */
+:root{
+  --page:#EDF1F6; --bg:#C5D3E2; --card:#D9E3EE; --card2:#C9D6E4; --ink:#0C2433; --muted:#5A7686; --line:#B9C8D8;
+  --accent:#134B73; --accent-ink:#fff; --good:#1E9E8A; --warn:#C25E00; --star:#E0A100;
+  --sea3:#3F7FB0; --sea2:#6FA3C8; --sand:#E8DDBF; --land:#CFD8B8; --frame:#0C1820;
+  --f-text:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0B121A; --bg:#0D1B22; --card:#14262F; --card2:#1B333D; --ink:#ECEFF1; --muted:#90A4AE; --line:#23404C;
+  --accent:#7FC3E6; --accent-ink:#06202C; --good:#4FD1C5; --warn:#FF9A1F; --star:#FFC940;
+  --sea3:#112E40; --sea2:#173C52; --sand:#5A5442; --land:#3B4634; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#0B121A; --bg:#0D1B22; --card:#14262F; --card2:#1B333D; --ink:#ECEFF1; --muted:#90A4AE; --line:#23404C;
+  --accent:#7FC3E6; --accent-ink:#06202C; --good:#4FD1C5; --warn:#FF9A1F; --star:#FFC940;
+  --sea3:#112E40; --sea2:#173C52; --sand:#5A5442; --land:#3B4634; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font-family:var(--f-text);margin:0;line-height:1.4;padding:20px 16px 60px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+h1{font-size:22px;margin:0;text-wrap:balance}
+.lead{color:var(--muted);font-size:14px;margin:4px 0 0;max-width:72ch}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button,.var button{all:unset;cursor:pointer;padding:8px 13px;border-radius:99px;background:var(--card);font-size:13.5px;font-weight:700}
+.steps button[aria-pressed="true"],.var button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.var{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.var span{font-size:13px;color:var(--muted);margin-right:2px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:380px;max-width:100%;min-width:0;height:790px;border-radius:34px;background:var(--frame);padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:26px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.status{height:24px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:11.5px;font-weight:700}
+/* En-tête du spot (comme SpotHeader) */
+.hdr{flex:none;padding:2px 4px 6px}
+.hrow{display:flex;align-items:center}
+.ico{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ico svg{width:21px;height:21px}
+.pills{flex:1;min-width:0;display:flex;justify-content:center;gap:4px}
+.pills.line2{padding:2px 8px 0}
+.pill{all:unset;cursor:pointer;padding:7px 8px;border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500;white-space:nowrap;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.pill.on{background:var(--accent);color:var(--accent-ink);font-weight:800}
+.pill .lk{font-size:9px;margin-right:1px}
+.ghost{background:var(--card);border-radius:14px;opacity:.55}
+.body{flex:1;min-height:0;overflow:hidden;padding:4px 12px;display:flex;flex-direction:column;gap:10px}
+.spotname{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-2px}
+/* Écrans de liste */
+.top{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 8px}
+.top b{font-size:17px;flex:1}
+.back{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:10px}
+.scroll>*{flex:none}
+.scroll::-webkit-scrollbar{width:0}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:14.5px}
+.sec{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:6px 4px 0}
+.list{background:var(--card);border-radius:14px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;font-size:14.5px}
+.row .nm span{font-size:12px;color:var(--muted)}
+.st{all:unset;cursor:pointer;font-size:23px;line-height:1;color:color-mix(in srgb,var(--muted) 70%,transparent);position:relative}
+.st.on{color:var(--star)}
+.add{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--card);font-weight:700;font-size:14.5px;color:var(--accent)}
+.add i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:19px;line-height:1}
+.count{font-size:12px;color:var(--muted);margin:0 4px}
+.regions{display:flex;gap:6px;overflow:hidden}
+.regions span{flex:none;padding:6px 11px;border-radius:99px;background:var(--card);font-size:12.5px;font-weight:700}
+.regions span.on{background:var(--accent);color:var(--accent-ink)}
+.menu{position:absolute;right:10px;top:34px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);min-width:200px;padding:4px 0;font-size:14px;text-align:left}
+.menu small{display:block;padding:4px 14px;font-size:11.5px;color:var(--muted)}
+.menu div{padding:8px 14px}
+.menu div.free{font-weight:700}
+/* Formulaire */
+.chips{display:flex;gap:6px}
+.chip{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 0;border-radius:99px;background:var(--card);font-size:13px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+label.f{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+label.f input{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink);width:100%}
+label.f input:focus{outline:none;border-color:var(--accent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+.map{position:relative;height:170px;border-radius:14px;overflow:hidden;background:var(--sea3)}
+.map svg{display:block;width:100%;height:100%}
+.info{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.info .ic{width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;flex:none;font-weight:700;font-size:13px}
+.info.warn .ic{background:var(--warn)}
+.info b{display:block;font-size:13.5px}
+.info span{color:var(--muted)}
+.tog{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}
+.sw{width:40px;height:24px;border-radius:99px;background:var(--accent);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--accent-ink)}
+.btn{all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14.5px}
+.notes{flex:1 1 280px;min-width:0;max-width:560px;display:grid;gap:12px;align-content:start}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px}
+.note h2{font-size:15.5px;margin:0 0 6px}
+.note ul,.note ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.note p{margin:0 0 6px}
+.note .q{color:var(--accent);font-weight:700}
+table.ab{border-collapse:collapse;font-size:13px;width:100%}
+table.ab td{padding:3px 6px;border-top:1px solid var(--line)}
+table.ab td:last-child{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Mes pics et favoris aux noms courts</h1>
+    <p class="lead">Maquette v2, après tes retours : pas de niveaux de marée ; « Ajouter mon pic » directement dans le choix du spot ; 4 ou 5 favoris en haut, avec des noms courts. Touche les étapes, les variantes et les pastilles.</p>
+  </div>
+  <div class="steps" role="group" aria-label="Écrans">
+    <button data-s="1" aria-pressed="true">1. En-tête</button>
+    <button data-s="2" aria-pressed="false">2. Choix du spot</button>
+    <button data-s="3" aria-pressed="false">3. Ajouter mon pic</button>
+  </div>
+  <div class="var" id="vars" role="group" aria-label="Variantes de l'en-tête">
+    <span>En-tête :</span>
+    <button data-v="A" aria-pressed="true">A · 4 favoris, une ligne</button>
+    <button data-v="B" aria-pressed="false">B · 5 favoris, deuxième ligne</button>
+    <button data-v="C" aria-pressed="false">C · 5 favoris, thème dans Réglages</button>
+  </div>
+
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>●●● 82 %</span></div>
+
+      <!-- 1. En-tête -->
+      <section data-scr="1" style="display:contents">
+        <div class="hdr">
+          <div class="hrow">
+            <button class="ico" data-go="2" aria-label="Choisir un spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+            <div class="pills" id="pills1"></div>
+            <button class="ico" id="compass" aria-label="Où surfer ?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></button>
+            <button class="ico" id="theme" aria-label="Thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+          </div>
+          <div class="pills line2" id="pills2" hidden></div>
+        </div>
+        <div class="spotname" id="fullname">Montalivet</div>
+        <div class="body">
+          <div class="ghost" style="height:150px"></div>
+          <div class="ghost" style="height:110px"></div>
+          <div class="ghost" style="height:180px"></div>
+          <div class="ghost" style="height:120px"></div>
+        </div>
+      </section>
+
+      <!-- 2. Choix du spot -->
+      <section data-scr="2" style="display:none">
+        <div class="top"><button class="back" data-go="1" aria-label="Retour">‹</button><b>Choisir un spot</b></div>
+        <div class="scroll">
+          <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher un spot</div>
+          <button class="add" data-go="3"><i>+</i>Ajouter mon pic<span style="font-weight:400;font-size:12px;color:var(--muted);margin-left:auto">position ou point GPS</span></button>
+          <div class="sec">Mes pics · sur ce téléphone</div>
+          <div class="list">
+            <div class="row"><div class="nm"><b>Le virage de l'impasse</b><span>« Vira. » · × 0,95 par houle du 290°</span></div><button class="st on" data-menu>★</button></div>
+            <div class="row"><div class="nm"><b>Les impasses</b><span>« Imp. » · × 0,92</span></div><button class="st" data-menu>☆</button></div>
+          </div>
+          <div class="count" id="count">Favoris 4 sur 4 · touche ★ pour choisir la place ou retirer</div>
+          <div class="regions"><span class="on">Gironde</span><span>Landes</span><span>Pays basque</span><span>Bretagne</span></div>
+          <div class="list">
+            <div class="row"><div class="nm"><b>Montalivet</b><span>Gironde</span></div><button class="st on" data-menu>★</button></div>
+            <div class="row"><div class="nm"><b>Lacanau</b><span>Gironde</span></div><button class="st on" data-menu>★</button></div>
+            <div class="row"><div class="nm"><b>Hourtin</b><span>Gironde</span></div><button class="st" data-menu>☆</button></div>
+            <div class="row"><div class="nm"><b>Le Gurp</b><span>Gironde</span></div><button class="st" data-menu>☆</button></div>
+            <div class="row"><div class="nm"><b>Carcans</b><span>Gironde</span></div><button class="st" data-menu>☆</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Ajouter mon pic -->
+      <section data-scr="3" style="display:none">
+        <div class="top"><button class="back" data-go="2" aria-label="Retour">‹</button><b>Ajouter mon pic</b></div>
+        <div class="scroll">
+          <div class="chips" role="group" aria-label="Source de la position">
+            <button class="chip" data-src="pos" aria-pressed="true">Ma position</button>
+            <button class="chip" data-src="gps" aria-pressed="false">Point GPS</button>
+          </div>
+          <label class="f" id="gpsfield" hidden>Coordonnées ou lien Google Maps
+            <input value="45.3255, -1.1615">
+          </label>
+          <div class="map" aria-label="Aperçu de la position">
+            <svg viewBox="0 0 340 170" preserveAspectRatio="none">
+              <rect width="340" height="170" fill="var(--sea2)"/>
+              <path d="M0 0H210C200 40 215 80 205 120 200 140 208 160 206 170H0Z" fill="var(--sea3)"/>
+              <path d="M235 0C228 50 240 110 232 170H340V0Z" fill="var(--land)"/>
+              <path d="M226 0C220 50 232 110 224 170H232C240 110 228 50 235 0Z" fill="var(--sand)"/>
+              <g transform="translate(222 84)"><circle r="11" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M0-17V-5M0 5V17M-17 0H-5M5 0H17" stroke="#fff" stroke-width="2.5"/></g>
+            </svg>
+          </div>
+          <div class="two">
+            <label class="f">Nom<input value="Le virage de l'impasse"></label>
+            <label class="f">Nom court<input value="Vira."></label>
+          </div>
+          <div class="info"><div class="ic">✓</div><div><b>Calculé ici</b><span>Au bord, × 0,95 de la houle du large par houle du 290° (× 0,79 par 310°). Houle du large, vent et marée : ceux de Montalivet.</span></div></div>
+          <div class="tog"><span>Mettre en favori</span><span class="sw" aria-hidden="true"></span></div>
+          <div class="info"><div class="ic" style="background:var(--muted)">🔒</div><div><b>Gardé sur ce téléphone</b><span>Le nom et la position ne partent nulle part.</span></div></div>
+          <button class="btn" data-go="1" id="save">Enregistrer</button>
+          <div class="info warn" id="horszone" hidden><div class="ic">!</div><div><b>Hors de la zone calculée</b><span>Le calcul au bord existe pour la côte aquitaine. Ailleurs, ton pic prend la prévision du spot le plus proche, sans coefficient.</span></div></div>
+        </div>
+      </section>
+    </div></div>
+
+    <div class="notes">
+      <div class="note">
+        <h2>Ce qui change par rapport à la v1</h2>
+        <ul>
+          <li>Plus d'écran « Mes spots » à part : <b>« Ajouter mon pic »</b> est en haut du choix du spot (la loupe), et tes pics sont listés juste dessous, avec une étoile comme les autres spots.</li>
+          <li>Ajouter un pic : <b>ta position</b> ou <b>un point GPS</b> (coordonnées ou lien Google Maps), un nom, un nom court, et c'est enregistré.</li>
+          <li>Plus de niveaux de marée : ce sont les bancs de sable qui décident, l'appli ne peut pas les connaître.</li>
+          <li>Les favoris en haut passent de 3 à 4 ou 5, avec des <b>noms courts</b>. Le nom en entier du spot ouvert est rappelé en petit sous les pastilles.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h2>La place sur un téléphone</h2>
+        <p>Loupe, boussole « Où surfer ? » et thème prennent environ 130 px. Il reste environ 225 px pour les pastilles : 4 noms courts tiennent, 5 non.</p>
+        <ul>
+          <li><b>A</b> : 4 favoris sur la même ligne, rien d'autre ne bouge.</li>
+          <li><b>B</b> : 5 favoris sur une deuxième ligne sous les icônes (l'en-tête grandit d'environ 34 px).</li>
+          <li><b>C</b> : 5 favoris sur une ligne, le bouton de thème part dans Réglages.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h2>Les noms courts</h2>
+        <p>Écrits à la main pour les spots du catalogue (comme tes exemples), choisis par toi pour tes pics (pré-rempli avec les premières lettres).</p>
+        <table class="ab">
+          <tr><td>Montalivet</td><td>Monta.</td></tr><tr><td>Lacanau</td><td>Lac.</td></tr><tr><td>Capbreton</td><td>Cap.</td></tr>
+          <tr><td>Hossegor</td><td>Hosse.</td></tr><tr><td>Les Océanides</td><td>Océa.</td></tr><tr><td>Le virage de l'impasse</td><td>Vira.</td></tr>
+        </table>
+      </div>
+      <div class="note">
+        <h2>À trancher</h2>
+        <ol>
+          <li><span class="q">En-tête :</span> A, B ou C ?</li>
+          <li><span class="q">Noms courts :</span> d'accord pour une liste écrite à la main pour le catalogue, et un nom court que tu choisis pour tes pics ?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const FAV = {A:["Monta.","Vira.","Lac.","Cap."], B:["Monta.","Vira.","Lac.","Cap.","Océa."], C:["Monta.","Vira.","Lac.","Cap.","Océa."]};
+const FULL = {"Monta.":"Montalivet","Vira.":"Le virage de l'impasse","Lac.":"Lacanau","Cap.":"Capbreton","Océa.":"Les Océanides"};
+const PRIV = new Set(["Vira."]);
+let v = "A", active = "Monta.";
+function render(){
+  const p1 = document.getElementById("pills1"), p2 = document.getElementById("pills2");
+  const box = v === "B" ? p2 : p1;
+  p1.innerHTML = ""; p2.innerHTML = ""; p2.hidden = v !== "B";
+  document.getElementById("theme").hidden = v === "C";
+  FAV[v].forEach(n => {
+    const b = document.createElement("button");
+    b.className = "pill" + (n === active ? " on" : "");
+    b.innerHTML = (PRIV.has(n) ? '<span class="lk" aria-hidden="true">🔒</span>' : "") + n;
+    b.setAttribute("aria-label", FULL[n]);
+    b.onclick = () => { active = n; render(); };
+    box.appendChild(b);
+  });
+  if (!FAV[v].includes(active)) active = FAV[v][0];
+  document.getElementById("fullname").textContent = FULL[active];
+  const max = v === "A" ? 4 : 5;
+  document.getElementById("count").textContent = `Favoris ${Math.min(4, max)} sur ${max} · touche ★ pour choisir la place ou retirer`;
+}
+function show(s){
+  document.querySelectorAll("[data-scr]").forEach(e => e.style.display = e.dataset.scr === s ? "contents" : "none");
+  document.querySelectorAll(".steps button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+}
+document.querySelectorAll(".steps button").forEach(b => b.onclick = () => show(b.dataset.s));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+document.querySelectorAll("#vars button").forEach(b => b.onclick = () => {
+  v = b.dataset.v; document.querySelectorAll("#vars button").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+});
+document.querySelectorAll("[data-src]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-src]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("gpsfield").hidden = b.dataset.src !== "gps";
+});
+// Menu des places de favori sous l'étoile.
+document.querySelectorAll("[data-menu]").forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  document.querySelectorAll(".menu").forEach(m => m.remove());
+  const m = document.createElement("div"); m.className = "menu";
+  const max = v === "A" ? 4 : 5, names = FAV[v];
+  let h = "<small>Mettre en favori</small>";
+  for (let i = 0; i < max; i++) h += names[i] ? `<div>Favori ${i+1} · ${names[i]}</div>` : `<div class="free">Favori ${i+1} · place libre</div>`;
+  m.innerHTML = h; b.parentElement.style.position = "relative"; b.parentElement.appendChild(m);
+});
+document.addEventListener("click", () => document.querySelectorAll(".menu").forEach(m => m.remove()));
+render();
+</script>
+</body>
+</html>
