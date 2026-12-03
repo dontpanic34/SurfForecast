@@ -12,6 +12,7 @@
 - **Le ressenti avant le prévu** (règle générale, 11 octobre 2026) : l'appli montre et note ce qu'on sent sur place, pas la valeur brute de la prévision. Vaut pour le vent (déjà fait : vent ressenti), les nuages, la température, la houle, etc. À chaque chiffre affiché, se demander « qu'est-ce qu'on ressent vraiment ? » et, si c'est différent du prévu, afficher le ressenti (le prévu au plus en détail). Les cas restants sont dans `A_FAIRE.md`. **Exception tranchée : la houle reste la donnée brute** (hauteur et période comme sur tous les sites) ; la marée et son effet sur le spot, c'est au surfeur de les connaître. Le ressenti vaut pour le vent, la température et la couverture nuageuse.
 
 ## Règles de produit déjà tranchées
+- **Spots nommés par leur pic** (2 décembre 2026) : la liste montre directement les pics (La Piste, Les Océanides, Santocha, Le Prévent, La Gravière…), comme Il y a du surf, sans passer par un nom de ville ni par un niveau « commune → pics ». Un pic n'entre dans la liste que s'il a sa **vraie** prévision (coefficients SWAN calculés avec la carte des fonds pour sa plage), jamais une copie de la prévision du voisin.
 - **Pluie** : on garde le dessin actuel, seulement plus visible, avec des fondus d'apparition et de disparition. Pas de gouttes ni de traînées.
 - **Vent** : toujours heure par heure, aucune option de pas. Même flèche (pointe fine du déroulé, agrandie) dans le déroulé et la semaine. L'heure choisie descend un peu et est soulignée.
 - **Échelle de houle** : fixe (2 m à une hauteur fixe, resserrée au-delà), jamais ajustée à la houle du jour ; les graduations s'arrêtent à la houle atteinte.
@@ -178,3 +179,9 @@ Pour l'outil « Ce que ça donne au bord » (encart Houle, maquette `docs/maquet
 
 ## Rafales et houle ajustées d'après le bilan (14 novembre 2026)
 Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la fin du test : les **rafales** affichées sont le milieu entre la médiane des modèles et la moyenne des deux plus fortes (avant : la moyenne des deux plus fortes) ; **GFS Wave** compte pour un sixième au plus dans la houle dès 60 h (avant : un tiers). Le vent moyen reste la médiane des modèles : donner plus de poids aux AROME par vent fort a été testé sur les relevés et n'apporte rien. À revoir au bilan de fin novembre (`scripts/collect/analyse.py`).
+
+## Mes pics et marée (3 décembre 2026)
+- **Pas de niveaux de marée** (basse, mi-marée, haute) dans les coefficients SWAN : ce qui fait qu'une vague casse bien, ce sont les bancs de sable, qui bougent et que l'appli ne peut pas connaître. Ne pas surcharger l'appli.
+- **Mes pics** : l'ajout se fait depuis le choix du spot (« Ajouter mon pic »), avec la position du téléphone ou un point GPS, puis un nom. Plus d'écran « Mes spots » à part. Les pics restent sur le téléphone.
+- **Favoris** : de 1 à 5 en haut, au choix, en pastilles de même largeur. Le nom s'adapte à la place : entier s'il tient, sinon sans article, sinon les premiers mots entiers, sinon le début et un point (au moins 3 lettres ; à 5 favoris, « Mon. », « Lac. », « Cap. »). Pareil pour ses pics, sans nom court à saisir.
+- **« Où surfer ? »** : la boussole quitte l'en-tête et passe dans le choix du spot, pour faire de la place aux 5 favoris.

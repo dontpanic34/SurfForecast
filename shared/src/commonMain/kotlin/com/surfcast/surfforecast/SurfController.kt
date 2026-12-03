@@ -149,7 +149,8 @@ class SurfController(
     var isRefreshing by mutableStateOf(false)
         private set
 
-    var favoriteSpots = mutableStateListOf<String?>("Montalivet", "Lacanau", "Capbreton")
+    // Jusqu'à 5 favoris (décision du 3 décembre 2026) ; une place vide = null.
+    var favoriteSpots = mutableStateListOf<String?>("Montalivet", "Lacanau", "Capbreton", null, null)
         private set
 
     var activeFavoriteIndex by mutableIntStateOf(0)
@@ -354,13 +355,13 @@ class SurfController(
     }
 
     private fun loadPreferences() {
-        val savedFav0 = prefs.getString("fav_0", "Montalivet")
-        val savedFav1 = prefs.getString("fav_1", "Lacanau")
-        val savedFav2 = prefs.getString("fav_2", "Capbreton")
+        // Une place vidée est enregistrée vide ("") : sans cela, le favori par défaut revenait au redémarrage.
+        val defaults = listOf("Montalivet", "Lacanau", "Capbreton", null, null)
         favoriteSpots.clear()
-        favoriteSpots.addAll(listOf(savedFav0, savedFav1, savedFav2))
+        favoriteSpots.addAll(defaults.mapIndexed { i, d -> prefs.getString("fav_$i", d)?.takeIf { it.isNotEmpty() } })
+        MyPeaks.load(prefs)
 
-        activeFavoriteIndex = prefs.getInt("active_fav_index", 0).coerceIn(0, 2)
+        activeFavoriteIndex = prefs.getInt("active_fav_index", 0).coerceIn(0, FAVORITE_SLOTS - 1)
 
         val savedOrder = prefs.getString("cards_order", null)
         if (savedOrder != null) {
@@ -405,17 +406,14 @@ class SurfController(
     }
 
     private fun saveFavorites() {
-        prefs.putString("fav_0", favoriteSpots.getOrNull(0))
-        prefs.putString("fav_1", favoriteSpots.getOrNull(1))
-        prefs.putString("fav_2", favoriteSpots.getOrNull(2))
+        for (i in 0 until FAVORITE_SLOTS) prefs.putString("fav_$i", favoriteSpots.getOrNull(i) ?: "")
         prefs.putInt("active_fav_index", activeFavoriteIndex)
     }
 
     /** Première ouverture : le spot choisi devient le premier favori et s'affiche. */
     fun chooseFirstSpot(name: String) {
         favoriteSpots[0] = name
-        favoriteSpots[1] = null
-        favoriteSpots[2] = null
+        for (i in 1 until favoriteSpots.size) favoriteSpots[i] = null
         activeFavoriteIndex = 0
         saveFavorites()
         spotChosen = true
@@ -445,6 +443,35 @@ class SurfController(
         if (slotIndex in favoriteSpots.indices) {
             favoriteSpots[slotIndex] = null
             saveFavorites()
+        }
+    }
+
+    /** Ajoute un pic sur le téléphone ; [favorite] = le mettre aussi à la première place de favori libre. */
+    fun addPeak(peak: MyPeak, favorite: Boolean) {
+        val clean = peak.copy(name = MyPeaks.cleanName(peak.name))
+        MyPeaks.items.removeAll { it.name.equals(clean.name, ignoreCase = true) }
+        MyPeaks.items.add(clean)
+        MyPeaks.save(prefs)
+        if (favorite) {
+            val free = favoriteSpots.indexOfFirst { it == null }
+            if (free >= 0) { favoriteSpots[free] = clean.name; activeFavoriteIndex = free; saveFavorites() }
+        }
+        if (favorite || favoriteSpots.getOrNull(activeFavoriteIndex) == clean.name) loadActiveSpot(initialLoad = false)
+    }
+
+    /** Supprime un pic du téléphone (et sa place de favori). */
+    fun deletePeak(name: String) {
+        MyPeaks.items.removeAll { it.name.equals(name, ignoreCase = true) }
+        MyPeaks.save(prefs)
+        val slot = favoriteSpots.indexOfFirst { it.equals(name, ignoreCase = true) }
+        if (slot >= 0) {
+            favoriteSpots[slot] = null
+            if (activeFavoriteIndex == slot) {
+                activeFavoriteIndex = favoriteSpots.indexOfFirst { it != null }.coerceAtLeast(0)
+                if (favoriteSpots[activeFavoriteIndex] == null) favoriteSpots[activeFavoriteIndex] = "Montalivet"
+                saveFavorites()
+                loadActiveSpot(initialLoad = false)
+            } else saveFavorites()
         }
     }
 
@@ -557,7 +584,8 @@ class SurfController(
             scope.launch { observedNow = runCatching { repository.fetchObservedNow(spot.latitude, spot.longitude) }.getOrNull() }
             val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
             offlineSinceMillis = repository.staleSinceMillis
-            val forecast = forecastResult.hourly
+            // Un pic du téléphone : la houle du spot de référence, corrigée par le rapport des coefficients SWAN.
+            val forecast = MyPeaks.adjust(spot.name, forecastResult.hourly)
             val grouped = forecast.groupBy { it.rawTime.date }
 
             val summaries = grouped.mapValues { (_, hours) ->
