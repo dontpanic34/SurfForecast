@@ -115,13 +115,18 @@ table.ab td:last-child{font-weight:700}
 <body>
 <div class="wrap">
   <div>
-    <h1>Mes pics et favoris : 5 pastilles de 3 lettres</h1>
-    <p class="lead">Maquette v2, deuxième version, d'après tes retours : la boussole « Où surfer ? » passe dans le choix du spot, ce qui libère la place pour 5 favoris en pastilles de même taille, 3 lettres et un point. Touche les étapes, les pastilles et la loupe.</p>
+    <h1>Mes pics et favoris : de 1 à 5, le nom s'adapte à la place</h1>
+    <p class="lead">Maquette v2, troisième version : tu mets de 1 à 5 favoris ; moins il y en a, plus les pastilles sont larges et plus le nom est long. La boussole « Où surfer ? » est dans le choix du spot. Touche « Nombre de favoris », les pastilles et la loupe.</p>
   </div>
   <div class="steps" role="group" aria-label="Écrans">
     <button data-s="1" aria-pressed="true">1. En-tête</button>
     <button data-s="2" aria-pressed="false">2. Choix du spot</button>
     <button data-s="3" aria-pressed="false">3. Ajouter mon pic</button>
+  </div>
+
+  <div class="var" id="nb" role="group" aria-label="Nombre de favoris">
+    <span>Nombre de favoris :</span>
+    <button data-n="1" aria-pressed="false">1</button><button data-n="2" aria-pressed="false">2</button><button data-n="3" aria-pressed="false">3</button><button data-n="4" aria-pressed="false">4</button><button data-n="5" aria-pressed="true">5</button>
   </div>
 
   <div class="stage">
@@ -154,8 +159,8 @@ table.ab td:last-child{font-weight:700}
           <div class="acts2"><button class="add" data-go="3"><i>+</i>Ajouter mon pic</button><button class="add"><i style="background:var(--good)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i>Où surfer ?<span class="dot"></span></button></div>
           <div class="sec">Mes pics · sur ce téléphone</div>
           <div class="list">
-            <div class="row"><div class="nm"><b>Le virage de l'impasse</b><span>« Vir. » · × 0,95 par houle du 290°</span></div><button class="st on" data-menu>★</button></div>
-            <div class="row"><div class="nm"><b>Les impasses</b><span>« Imp. » · × 0,92</span></div><button class="st" data-menu>☆</button></div>
+            <div class="row"><div class="nm"><b>Le virage de l'impasse</b><span>× 0,95 par houle du 290°</span></div><button class="st on" data-menu>★</button></div>
+            <div class="row"><div class="nm"><b>Les impasses</b><span>× 0,92</span></div><button class="st" data-menu>☆</button></div>
           </div>
           <div class="count" id="count">Favoris 4 sur 5 · touche ★ pour choisir la place ou retirer</div>
           <div class="regions"><span class="on">Gironde</span><span>Landes</span><span>Pays basque</span><span>Bretagne</span></div>
@@ -189,10 +194,7 @@ table.ab td:last-child{font-weight:700}
               <g transform="translate(222 84)"><circle r="11" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M0-17V-5M0 5V17M-17 0H-5M5 0H17" stroke="#fff" stroke-width="2.5"/></g>
             </svg>
           </div>
-          <div class="two">
-            <label class="f">Nom<input value="Le virage de l'impasse"></label>
-            <label class="f">Nom court<input value="Vir." maxlength="4"></label>
-          </div>
+          <label class="f">Nom<input value="Le virage de l'impasse"></label>
           <div class="info"><div class="ic">✓</div><div><b>Calculé ici</b><span>Au bord, × 0,95 de la houle du large par houle du 290° (× 0,79 par 310°). Houle du large, vent et marée : ceux de Montalivet.</span></div></div>
           <div class="tog"><span>Mettre en favori</span><span class="sw" aria-hidden="true"></span></div>
           <div class="info"><div class="ic" style="background:var(--muted)">🔒</div><div><b>Gardé sur ce téléphone</b><span>Le nom et la position ne partent nulle part.</span></div></div>
@@ -208,47 +210,76 @@ table.ab td:last-child{font-weight:700}
         <ul>
           <li><b>La boussole « Où surfer ? » quitte l'en-tête</b> et devient un bouton à côté de « Ajouter mon pic », en haut du choix du spot.</li>
           <li>Le <b>point orange</b> (semaine mauvaise ici, « Où surfer ? » a une idée) passe sur la loupe, pour ne pas perdre l'alerte.</li>
-          <li>L'en-tête garde la loupe, <b>5 favoris</b> et le thème. Les 5 pastilles ont <b>la même largeur</b>, avec 3 lettres et un point. Mesuré à 360 px : chaque pastille fait environ 50 px, « Mon. » en prend 30.</li>
+          <li>L'en-tête garde la loupe, <b>de 1 à 5 favoris</b> et le thème. Les pastilles ont <b>la même largeur</b> ; le nom s'adapte à cette largeur (5 favoris : 3 lettres et un point, environ 50 px par pastille à 360 px).</li>
           <li>Un pic à toi a un <b>petit point vert</b> dans le coin de sa pastille, à la place du cadenas qui prenait de la place.</li>
           <li>Le nom en entier du spot ouvert reste écrit en petit sous les pastilles.</li>
         </ul>
       </div>
       <div class="note">
-        <h2>Les noms courts : 3 lettres et un point</h2>
-        <p>Règle automatique pour tout le monde : on saute « Le », « La », « Les », « L' », puis on garde les 3 premières lettres. Pour tes pics, c'est pré-rempli de la même façon et tu peux le changer.</p>
+        <h2>Le nom s'adapte à la place</h2>
+        <p>Tu choisis de 1 à 5 favoris. Les pastilles se partagent la largeur à parts égales, et chacune affiche le nom le plus long qui tient :</p>
+        <ol>
+          <li>le nom en entier s'il tient (« Montalivet ») ;</li>
+          <li>sinon le nom sans « Le », « La », « Les », « L' » (« Océanides ») ;</li>
+          <li>sinon les premiers mots entiers (« Virage ») ;</li>
+          <li>sinon le début du nom et un point, avec au moins 3 lettres (« Montal. », « Mon. »).</li>
+        </ol>
         <table class="ab">
-          <tr><td>Montalivet</td><td>Mon.</td></tr><tr><td>Lacanau</td><td>Lac.</td></tr><tr><td>Capbreton</td><td>Cap.</td></tr>
-          <tr><td>Les Océanides</td><td>Océ.</td></tr><tr><td>Le virage de l'impasse</td><td>Vir.</td></tr><tr><td>Hossegor / Hourtin</td><td>Hos. / Hou.</td></tr>
+          <tr><td>5 favoris</td><td>Mon. · Vir. · Lac. · Cap. · Océ.</td></tr>
+          <tr><td>3 favoris</td><td>Montalivet · Virage · Lacanau</td></tr>
+          <tr><td>2 favoris</td><td>noms en entier ou presque</td></tr>
         </table>
-        <p style="margin-top:8px">Si deux de tes favoris tombent sur les mêmes lettres (rare), le second prend une lettre de plus.</p>
+        <p style="margin-top:8px">Le nom en entier du spot ouvert reste écrit en petit sous les pastilles. Pour tes pics, plus besoin de nom court : le nom que tu donnes est raccourci de la même façon.</p>
       </div>
       <div class="note">
         <h2>À trancher</h2>
         <ol>
           <li><span class="q">Point orange :</span> sur la loupe, ça te va ?</li>
-          <li><span class="q">Règle des noms courts :</span> d'accord avec la règle automatique (articles sautés, 3 lettres) ?</li>
+          <li><span class="q">Go</span> pour coder le tout (favoris de 1 à 5, noms qui s'adaptent, « Ajouter mon pic » et « Où surfer ? » dans le choix du spot) ?</li>
         </ol>
       </div>
     </div>
   </div>
 </div>
 <script>
-const FAV = ["Mon.","Vir.","Lac.","Cap.","Océ."];
-const FULL = {"Mon.":"Montalivet","Vir.":"Le virage de l'impasse","Lac.":"Lacanau","Cap.":"Capbreton","Océ.":"Les Océanides"};
-const PRIV = new Set(["Vir."]);
-let active = "Mon.";
+const ALL = ["Montalivet","Le virage de l'impasse","Lacanau","Capbreton","Les Océanides"];
+const PRIV = new Set(["Le virage de l'impasse"]);
+let n = 5, active = "Montalivet";
+const ctx = document.createElement("canvas").getContext("2d");
+function fits(t, w, bold){ ctx.font = (bold ? "800 " : "500 ") + "12.5px Roboto, system-ui, sans-serif"; return ctx.measureText(t).width <= w; }
+// Le nom le plus long qui tient : entier, puis sans article, puis le début et un point (au moins 3 lettres).
+function court(name, w){
+  if (fits(name, w, true)) return name;
+  let sans = name.replace(/^(Les |Le |La |L')/, ""); sans = sans.charAt(0).toUpperCase() + sans.slice(1);
+  if (fits(sans, w, true)) return sans;
+  // Mots entiers d'abord (sans finir par « de », « du », « l' »…), puis le début du premier mot et un point.
+  const mots = sans.split(" ");
+  for (let k = mots.length - 1; k >= 1; k--) {
+    let t = mots.slice(0, k).join(" ").replace(/( (de|du|des|la|le|les|d'|l'))+$/i, "");
+    if (t !== sans && fits(t, w, true)) return t;
+  }
+  const m = mots[0];
+  for (let k = m.length - 1; k > 3; k--) { const t = m.slice(0, k) + "."; if (fits(t, w, true)) return t; }
+  return m.slice(0, 3) + ".";
+}
 function render(){
   const box = document.getElementById("pills1"); box.innerHTML = "";
-  FAV.forEach(n => {
+  const favs = ALL.slice(0, n); if (!favs.includes(active)) active = favs[0];
+  const w = (box.clientWidth - 5 * (n - 1)) / n - 14;
+  favs.forEach(name => {
     const b = document.createElement("button");
-    b.className = "pill" + (n === active ? " on" : "");
-    b.innerHTML = n + (PRIV.has(n) ? '<span class="pv" aria-hidden="true"></span>' : "");
-    b.setAttribute("aria-label", FULL[n] + (PRIV.has(n) ? " (mon pic)" : ""));
-    b.onclick = () => { active = n; render(); };
+    b.className = "pill" + (name === active ? " on" : "");
+    b.innerHTML = court(name, w) + (PRIV.has(name) ? '<span class="pv" aria-hidden="true"></span>' : "");
+    b.setAttribute("aria-label", name + (PRIV.has(name) ? " (mon pic)" : ""));
+    b.onclick = () => { active = name; render(); };
     box.appendChild(b);
   });
-  document.getElementById("fullname").textContent = FULL[active];
+  document.getElementById("fullname").textContent = active;
+  document.getElementById("count").textContent = `Favoris ${n} sur 5 · touche ★ pour choisir la place ou retirer`;
 }
+document.querySelectorAll("#nb button").forEach(b => b.onclick = () => {
+  n = +b.dataset.n; document.querySelectorAll("#nb button").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+});
 function show(s){
   document.querySelectorAll("[data-scr]").forEach(e => e.style.display = e.dataset.scr === s ? "contents" : "none");
   document.querySelectorAll(".steps button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
@@ -264,7 +295,7 @@ document.querySelectorAll("[data-menu]").forEach(b => b.onclick = e => {
   document.querySelectorAll(".menu").forEach(m => m.remove());
   const m = document.createElement("div"); m.className = "menu";
   let h = "<small>Mettre en favori</small>";
-  for (let i = 0; i < 5; i++) h += FAV[i] && i < 4 ? `<div>Favori ${i+1} · ${FAV[i]}</div>` : `<div class="free">Favori ${i+1} · place libre</div>`;
+  for (let i = 0; i < 5; i++) h += i < n ? `<div>Favori ${i+1} · ${ALL[i]}</div>` : `<div class="free">Favori ${i+1} · place libre</div>`;
   m.innerHTML = h; b.parentElement.style.position = "relative"; b.parentElement.appendChild(m);
 });
 document.addEventListener("click", () => document.querySelectorAll(".menu").forEach(m => m.remove()));
