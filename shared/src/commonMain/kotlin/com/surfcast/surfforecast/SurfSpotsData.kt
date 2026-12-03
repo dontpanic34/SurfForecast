@@ -375,6 +375,8 @@ object SurfDatabase {
     }
 
     fun findSpotByName(name: String): SurfSpotItem? {
+        // Un pic du téléphone (« Mes pics ») passe avant le catalogue : il se comporte comme un spot.
+        MyPeaks.find(name)?.let { return MyPeaks.asSpot(it) }
         return getAllSpots().firstOrNull { it.name.equals(name, ignoreCase = true) }
     }
 }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +32,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.material3.Icon
 import androidx.compose.ui.unit.dp
@@ -38,8 +41,9 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 /**
- * L'en-tête du spot, épinglé en haut : une loupe (choix du spot), les favoris en pastilles (l'actif est plein, un tap passe à un
- * autre, un balayage de l'en-tête aussi) et le thème. Le spot ouvert qui n'est pas un favori prend une pastille active.
+ * L'en-tête du spot, épinglé en haut : une loupe (choix du spot, et « Où surfer ? » dedans), de 1 à 5 favoris en pastilles de même
+ * largeur (l'actif est plein, un tap passe à un autre, un balayage de l'en-tête aussi) et le thème. Le spot ouvert qui n'est pas un
+ * favori prend une pastille active. Chaque pastille montre le nom le plus long qui tient (voir [shortSpotLabel]).
  */
 @Composable
 fun SpotHeader(
@@ -52,7 +56,7 @@ fun SpotHeader(
     onSelectIndex: (Int) -> Unit,
     onOpenSpots: () -> Unit,
     onToggleFavorite: () -> Unit,
-    onOpenWhereToSurf: (() -> Unit)? = null,
+    // Point orange sur la loupe : la semaine est mauvaise ici, « Où surfer ? » (dans le choix du spot) a une idée.
     whereToSurfDot: Boolean = false,
     themeToggle: @Composable () -> Unit
 ) {
@@ -93,37 +97,47 @@ fun SpotHeader(
         ) {
             Box(modifier = Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onOpenSpots), contentAlignment = Alignment.Center) {
                 Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = colors.onBackground, modifier = Modifier.size(22.dp))
+                if (whereToSurfDot) Box(
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 9.dp, end = 8.dp).size(9.dp).clip(CircleShape)
+                        .background(colors.background).padding(1.5.dp).clip(CircleShape).background(Color(0xFFF29A1A))
+                )
             }
-            Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                val names = filled.map { favorites[it]!! to (it == activeIndex && favorites[it] == spotName) }.toMutableList()
-                // Le spot ouvert n'est pas un favori : on l'ajoute, actif, pour toujours voir où on est.
-                if (names.none { it.second }) { if (names.size >= 3) names.removeAt(names.lastIndex); names += spotName to true }
-                names.forEach { (name, on) ->
-                    val idx = filled.firstOrNull { favorites[it] == name }
-                    Box(modifier = Modifier.weight(1f, fill = false)) {
-                        Text(
-                            name, fontSize = 13.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Medium, maxLines = 1,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            color = if (on) colors.onPrimary else colors.onBackground.copy(alpha = 0.7f),
-                            modifier = Modifier.clip(RoundedCornerShape(50))
-                                .background(if (on) colors.primary else colors.surfaceVariant)
-                                // Le spot actif ouvre un petit menu (changer de spot, voir où l'appli le place) ; un autre favori s'ouvre directement.
-                                .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }
-                                .padding(horizontal = 11.dp, vertical = 7.dp)
-                        )
-                        if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
+            val names = filled.map { favorites[it]!! to (it == activeIndex && favorites[it] == spotName) }.toMutableList()
+            // Le spot ouvert n'est pas un favori : on l'ajoute, actif, pour toujours voir où on est.
+            if (names.none { it.second }) { if (names.size >= FAVORITE_SLOTS) names.removeAt(names.lastIndex); names += spotName to true }
+            val measurer = rememberTextMeasurer()
+            // Mesuré avec la police de l'appli (Inter), en gras comme la pastille active : le nom choisi tient dans toutes.
+            val pillStyle = androidx.compose.material3.LocalTextStyle.current.merge(TextStyle(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold))
+            BoxWithConstraints(modifier = Modifier.weight(1f)) {
+                val gap = 5.dp
+                val pad = 7.dp
+                // Les pastilles se partagent la largeur à parts égales ; le nom s'adapte à la place de chacune.
+                val textWidthPx = with(density) { ((maxWidth - gap * (names.size - 1)) / names.size - pad * 2).toPx() }
+                Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+                    names.forEach { (name, on) ->
+                        val idx = filled.firstOrNull { favorites[it] == name }
+                        val label = remember(name, textWidthPx) {
+                            shortSpotLabel(name) { t -> measurer.measure(t, pillStyle, maxLines = 1, softWrap = false).size.width <= textWidthPx }
+                        }
+                        Box(modifier = Modifier.weight(1f)) {
+                            Text(
+                                label, fontSize = 13.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Medium, maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Clip, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                color = if (on) colors.onPrimary else colors.onBackground.copy(alpha = 0.7f),
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(50))
+                                    .background(if (on) colors.primary else colors.surfaceVariant)
+                                    // Le spot actif ouvre un petit menu (changer de spot, voir où l'appli le place) ; un autre favori s'ouvre directement.
+                                    .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }
+                                    .padding(horizontal = pad, vertical = 7.dp)
+                            )
+                            // Un pic à soi : un petit point vert dans le coin de la pastille.
+                            if (MyPeaks.find(name) != null) Box(
+                                modifier = Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 6.dp).size(6.dp).clip(CircleShape)
+                                    .background(if (on) colors.onPrimary else Color(0xFF1E9E8A))
+                            )
+                            if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
+                        }
                     }
-                }
-            }
-            // « Où surfer ? » : une boussole discrète, toujours là ; un point orange quand la semaine est mauvaise ici et que
-            // la carte n'a pas encore été ouverte cette semaine (remplace l'encart sous la vue semaine, jugé trop présent).
-            if (onOpenWhereToSurf != null) {
-                Box(modifier = Modifier.size(40.dp).clip(CircleShape).clickable(onClick = onOpenWhereToSurf), contentAlignment = Alignment.Center) {
-                    Icon(SurfIcons.Explore, contentDescription = tr("Où surfer ?"), tint = colors.onBackground, modifier = Modifier.size(22.dp))
-                    if (whereToSurfDot) Box(
-                        modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 7.dp).size(9.dp).clip(CircleShape)
-                            .background(colors.background).padding(1.5.dp).clip(CircleShape).background(Color(0xFFF29A1A))
-                    )
                 }
             }
             Box(modifier = Modifier.width(44.dp), contentAlignment = Alignment.Center) { themeToggle() }
@@ -139,7 +153,11 @@ fun SpotHeader(
 private fun SpotMenu(spotName: String, open: Boolean, onClose: () -> Unit, onOpenSpots: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
-    val spot = SurfDatabase.findSpotByName(spotName)
+    // Un pic du téléphone : sa vraie position (la prévision, elle, vient du spot de référence).
+    val spot = SurfDatabase.findSpotByName(spotName)?.let { sp ->
+        MyPeaks.find(spotName)?.let { sp.copy(latitude = it.latitude, longitude = it.longitude) } ?: sp
+    }
+    val peakRef = MyPeaks.find(spotName)?.let { MyPeaks.info(it.latitude, it.longitude).reference.name }
     androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = onClose) {
         androidx.compose.material3.DropdownMenuItem(text = { Text(tr("Changer de spot")) }, onClick = { onClose(); onOpenSpots() })
         if (spot != null) {
@@ -154,6 +172,10 @@ private fun SpotMenu(spotName: String, open: Boolean, onClose: () -> Unit, onOpe
                 "${formatDecimal(spot.latitude, 4).replace('.', ',')} ; ${formatDecimal(spot.longitude, 4).replace('.', ',')}" +
                     (spot.idealSwellDirection?.let { " · " + tr("plage tournée vers") + " $it°" } ?: ""),
                 fontSize = 11.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+            )
+            if (peakRef != null) Text(
+                tr("Mon pic · vent, marée et houle du large de") + " " + peakRef,
+                fontSize = 11.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp)
             )
         }
     }

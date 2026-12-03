@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes pics privés</title>
+<style>
+/* Maquette « Mes pics » : poser un point, le nommer, voir sa prévision et son coefficient SWAN. Couleurs = AppColors. Chiffres d'exemple. */
+:root{
+  --page:#EDF1F6; --bg:#C5D3E2; --card:#D9E3EE; --card2:#C9D6E4; --ink:#0C2433; --muted:#5A7686; --line:#B9C8D8;
+  --accent:#134B73; --accent-ink:#fff; --chip:#D9E3EE; --swell:#1565C0; --good:#1E9E8A; --warn:#C25E00;
+  --sea1:#9EC3DE; --sea2:#6FA3C8; --sea3:#3F7FB0; --sand:#E8DDBF; --land:#CFD8B8;
+  --frame:#0C1820; --scrim:rgba(0,0,0,.45);
+  --f-text:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0B121A; --bg:#0D1B22; --card:#14262F; --card2:#1B333D; --ink:#ECEFF1; --muted:#90A4AE; --line:#23404C;
+  --accent:#7FC3E6; --accent-ink:#06202C; --chip:#1B333D; --swell:#4FC3F7; --good:#4FD1C5; --warn:#FF9A1F;
+  --sea1:#1D4A63; --sea2:#173C52; --sea3:#112E40; --sand:#5A5442; --land:#3B4634; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#0B121A; --bg:#0D1B22; --card:#14262F; --card2:#1B333D; --ink:#ECEFF1; --muted:#90A4AE; --line:#23404C;
+  --accent:#7FC3E6; --accent-ink:#06202C; --chip:#1B333D; --swell:#4FC3F7; --good:#4FD1C5; --warn:#FF9A1F;
+  --sea1:#1D4A63; --sea2:#173C52; --sea3:#112E40; --sand:#5A5442; --land:#3B4634; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--ink);font-family:var(--f-text);margin:0;line-height:1.4;padding:20px 16px 60px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+h1{font-size:22px;margin:0;text-wrap:balance}
+.lead{color:var(--muted);font-size:14px;margin:4px 0 0;max-width:72ch}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{all:unset;cursor:pointer;padding:8px 13px;border-radius:99px;background:var(--card);font-size:13.5px;font-weight:700}
+.steps button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.steps button:focus-visible,.btn:focus-visible,.chip:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:380px;max-width:100%;min-width:0;height:790px;border-radius:34px;background:var(--frame);padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:26px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.status{height:24px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:11.5px;font-weight:700}
+.top{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 8px}
+.top b{font-size:17px;flex:1}
+.back{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:10px}
+.scroll>*{flex:none}
+.scroll::-webkit-scrollbar{width:0}
+.sec{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:6px 4px 0;display:flex;align-items:center;gap:6px}
+.card{background:var(--card);border-radius:14px;padding:12px}
+.list{background:var(--card);border-radius:14px;overflow:hidden}
+.row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;width:100%;box-sizing:border-box;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .nm{flex:1;min-width:0}
+.row .nm b{display:block;font-size:14.5px}
+.row .nm span{font-size:12px;color:var(--muted)}
+.row .val{text-align:right;font-variant-numeric:tabular-nums}
+.row .val b{display:block;font-size:15px}
+.row .val span{font-size:11.5px;color:var(--muted)}
+.lock{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--card2);flex:none}
+.add{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;border:1.5px dashed var(--accent);color:var(--accent);font-weight:700;font-size:14px}
+.btn{all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14.5px}
+.btn.alt{background:var(--card2);color:var(--ink)}
+.chips{display:flex;gap:6px}
+.chip{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 0;border-radius:99px;background:var(--chip);font-size:12.5px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.map{position:relative;height:250px;border-radius:14px;overflow:hidden;background:var(--sea3)}
+.map svg{display:block;width:100%;height:100%}
+.map svg.cross{width:34px;height:34px}
+.cross{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);pointer-events:none}
+.hint{position:absolute;left:8px;bottom:8px;right:8px;font-size:11.5px;background:rgba(12,36,51,.72);color:#fff;border-radius:8px;padding:6px 8px}
+label.f{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+label.f input{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink)}
+label.f input:focus{outline:none;border-color:var(--accent)}
+.info{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.info .ic{width:26px;height:26px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;flex:none;font-weight:700}
+.info.warn .ic{background:var(--warn)}
+.info b{display:block;font-size:13.5px;margin-bottom:1px}
+.info span{color:var(--muted)}
+.big{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.big span{color:var(--muted);font-size:13px}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:var(--card2);border-radius:12px;padding:10px;text-align:center}
+.duo small{display:block;font-size:11px;color:var(--muted)}
+.duo b{font-size:16px;font-variant-numeric:tabular-nums}
+.duo .x{font-size:13px;font-weight:700;color:var(--good);background:var(--card);border-radius:99px;padding:4px 8px}
+.hours{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;margin-top:8px}
+.hours::-webkit-scrollbar{height:0}
+.h{flex:none;width:46px;border-radius:10px;padding:6px 0;text-align:center;display:grid;gap:1px;font-variant-numeric:tabular-nums;background:var(--card2)}
+.h small{font-size:11px;color:var(--muted)}
+.h b{font-size:13px}
+.h span{font-size:10.5px;color:var(--muted)}
+.h.on{background:var(--accent);color:var(--accent-ink)}
+.h.on small,.h.on span{color:var(--accent-ink)}
+.bars{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;align-items:end;height:90px;margin-top:8px}
+.bars i{display:block;background:var(--swell);border-radius:3px 3px 0 0;opacity:.85}
+.bars i.on{background:var(--good);opacity:1}
+.axis{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;font-size:9.5px;color:var(--muted);text-align:center;margin-top:3px}
+.mini{font-size:12px;color:var(--muted);margin:6px 0 0}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.acts .btn{padding:10px 0;font-size:13px}
+.notes{flex:1 1 280px;min-width:0;max-width:560px;display:grid;gap:12px;align-content:start}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;font-size:14px}
+.note h2{font-size:15.5px;margin:0 0 6px}
+.note ul,.note ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.note p{margin:0 0 6px}
+.note .q{color:var(--accent);font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--muted);vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Mes pics privés : poser un point, le nommer, avoir sa vraie prévision</h1>
+    <p class="lead">Maquette. Les chiffres sont des exemples (le calcul SWAN de toute la côte est en cours). Les quatre écrans se suivent : touche les étapes ou les éléments du téléphone.</p>
+  </div>
+  <div class="steps" role="group" aria-label="Écrans">
+    <button data-s="1" aria-pressed="true">1. Mes spots</button>
+    <button data-s="2" aria-pressed="false">2. Poser un pic</button>
+    <button data-s="3" aria-pressed="false">3. Fiche du pic</button>
+    <button data-s="4" aria-pressed="false">4. Hors zone</button>
+  </div>
+
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>●●● 82 %</span></div>
+
+      <!-- 1. Mes spots -->
+      <section data-v="1" style="display:contents">
+        <div class="top"><b>Mes spots</b></div>
+        <div class="scroll">
+          <div class="sec"><span class="lock" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Mes pics · sur ce téléphone</div>
+          <div class="list">
+            <button class="row" data-go="3"><div class="nm"><b>Le virage de l'impasse</b><span>au bord × 1,12 · houle du 290°</span></div><div class="val"><b>1,6 m</b><span>12 s</span></div></button>
+            <button class="row" data-go="3"><div class="nm"><b>Les impasses</b><span>au bord × 1,05</span></div><div class="val"><b>1,5 m</b><span>12 s</span></div></button>
+            <button class="row" data-go="3"><div class="nm"><b>CHM</b><span>au bord × 0,98</span></div><div class="val"><b>1,4 m</b><span>12 s</span></div></button>
+          </div>
+          <button class="add" data-go="2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Poser un pic</button>
+          <div class="sec">Spots</div>
+          <div class="list">
+            <div class="row"><div class="nm"><b>Montalivet</b><span>au bord × 0,94</span></div><div class="val"><b>1,3 m</b><span>12 s</span></div></div>
+            <div class="row"><div class="nm"><b>Lacanau</b><span>au bord × 1,02</span></div><div class="val"><b>1,4 m</b><span>12 s</span></div></div>
+            <div class="row"><div class="nm"><b>La Gravière</b><span>au bord × 1,20</span></div><div class="val"><b>1,7 m</b><span>13 s</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Poser un pic -->
+      <section data-v="2" style="display:contents" hidden>
+        <div class="top"><button class="back" data-go="1" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button><b>Poser un pic</b></div>
+        <div class="scroll">
+          <div class="chips" role="group" aria-label="Comment poser le point">
+            <button class="chip" data-src="gps" aria-pressed="false">Ma position</button>
+            <button class="chip" data-src="map" aria-pressed="true">Sur la carte</button>
+            <button class="chip" data-src="txt" aria-pressed="false">Lien GPS</button>
+          </div>
+          <div class="map" id="map">
+            <svg viewBox="0 0 340 250" preserveAspectRatio="xMidYMid slice" aria-label="Vue satellite avec courbes de profondeur">
+              <rect width="340" height="250" fill="var(--sea3)"/>
+              <path d="M150 0 C165 60 140 120 165 180 C175 215 160 235 168 250 L340 250 L340 0 Z" fill="var(--sea2)"/>
+              <path d="M205 0 C212 60 196 120 214 180 C222 215 212 235 216 250 L340 250 L340 0 Z" fill="var(--sea1)"/>
+              <path d="M150 0 C165 60 140 120 165 180 C175 215 160 235 168 250" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M205 0 C212 60 196 120 214 180 C222 215 212 235 216 250" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="146" y="22" font-size="9" fill="#fff" fill-opacity=".8" text-anchor="end">10 m</text>
+              <text x="201" y="22" font-size="9" fill="#fff" fill-opacity=".8" text-anchor="end">5 m</text>
+              <path d="M262 0 C266 60 255 125 266 180 C272 215 266 235 268 250 L340 250 L340 0 Z" fill="var(--sand)"/>
+              <path d="M286 0 C290 60 280 125 290 180 C295 215 290 235 292 250 L340 250 L340 0 Z" fill="var(--land)"/>
+              <g fill="#fff" fill-opacity=".55"><circle cx="255" cy="30" r="2.5"/><circle cx="250" cy="80" r="2.5"/><circle cx="251" cy="128" r="2.5"/><circle cx="258" cy="176" r="2.5"/><circle cx="260" cy="224" r="2.5"/></g>
+            </svg>
+            <svg class="cross" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="9" fill="none" stroke="#E53935" stroke-width="2.4"/><path d="M17 0v9M17 25v9M0 17h9M25 17h9" stroke="#E53935" stroke-width="2.4"/></svg>
+            <div class="hint" id="hint">Fais glisser la carte pour mettre la croix sur ton pic. Les points blancs : les points de calcul (un tous les 500 m).</div>
+          </div>
+          <label class="f" id="txt" hidden>Lien Google Maps ou coordonnées<input placeholder="45.3612, -1.1598  ou  maps.app.goo.gl/…"></label>
+          <label class="f">Nom du pic<input id="nom" value="Le virage de l'impasse"></label>
+          <div class="info"><div class="ic">✓</div><div><b>Calculé ici : au bord × 1,12 aujourd'hui</b><span>Entre deux points de calcul SWAN (à 180 m et 320 m), même plage. Le coefficient change avec la houle du jour.</span></div></div>
+          <div class="info"><div class="ic" style="background:var(--accent)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+            <div><b>Gardé sur ce téléphone</b><span>Ni le nom ni la position ne sont envoyés. La prévision vient du spot public le plus proche (Montalivet), corrigée chez toi.</span></div></div>
+          <button class="btn" data-go="3">Enregistrer le pic</button>
+        </div>
+      </section>
+
+      <!-- 3. Fiche du pic -->
+      <section data-v="3" style="display:contents" hidden>
+        <div class="top"><button class="back" data-go="1" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button><b>Le virage de l'impasse</b><span class="tag">privé</span></div>
+        <div class="scroll">
+          <div class="card">
+            <div style="font-size:13px;color:var(--muted);font-weight:700">Houle au bord · maintenant</div>
+            <div class="big"><b>1,6 m</b><span>12 s · du 285°</span></div>
+            <div class="duo">
+              <div><small>au large</small><b>1,4 m</b><small>12 s · 290°</small></div>
+              <div class="x">× 1,12</div>
+              <div><small>chez toi</small><b>1,6 m</b><small>6 m de fond</small></div>
+            </div>
+            <div class="hours">
+              <div class="h"><small>8 h</small><b>1,5</b><span>× 1,10</span></div>
+              <div class="h on"><small>10 h</small><b>1,6</b><span>× 1,12</span></div>
+              <div class="h"><small>12 h</small><b>1,6</b><span>× 1,12</span></div>
+              <div class="h"><small>14 h</small><b>1,7</b><span>× 1,14</span></div>
+              <div class="h"><small>16 h</small><b>1,7</b><span>× 1,15</span></div>
+              <div class="h"><small>18 h</small><b>1,5</b><span>× 1,08</span></div>
+              <div class="h"><small>20 h</small><b>1,4</b><span>× 1,05</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-size:13.5px;font-weight:700">Ce pic selon la direction de la houle</div>
+            <div class="bars" aria-label="Coefficient par direction">
+              <i style="height:48%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:74%"></i><i style="height:84%"></i><i style="height:93%" class="on"></i><i style="height:100%"></i><i style="height:96%"></i><i style="height:86%"></i><i style="height:72%"></i><i style="height:58%"></i>
+            </div>
+            <div class="axis"><span>SO</span><span></span><span></span><span>O</span><span></span><span></span><span>ONO</span><span></span><span>NO</span><span></span><span>NNO</span></div>
+            <p class="mini">Houle de 12 s. En vert, la houle d'aujourd'hui. Ce pic prend le mieux les houles d'ouest-nord-ouest (× 1,18), le moins celles de sud-ouest (× 0,70).</p>
+          </div>
+          <div class="card" style="display:grid;gap:4px">
+            <div style="font-size:13.5px;font-weight:700">Vent et marée</div>
+            <div class="mini" style="margin:0">Les mêmes que Montalivet (à 2,1 km) : le vent et la marée ne changent pas d'un pic à l'autre à cette distance.</div>
+          </div>
+          <div class="acts"><button class="btn alt">Renommer</button><button class="btn alt" data-go="2">Déplacer</button><button class="btn alt">Supprimer</button></div>
+        </div>
+      </section>
+
+      <!-- 4. Hors zone -->
+      <section data-v="4" style="display:contents" hidden>
+        <div class="top"><button class="back" data-go="1" aria-label="Retour">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button><b>Poser un pic</b></div>
+        <div class="scroll">
+          <label class="f">Lien Google Maps ou coordonnées<input value="43.2210, -2.0105"></label>
+          <label class="f">Nom du pic<input value="Mon pic en Espagne"></label>
+          <div class="info warn"><div class="ic">!</div><div><b>Pas de calcul pour cet endroit</b><span>Le calcul du fond n'existe que sur la côte aquitaine, du Verdon à Hendaye. Ce pic aura la houle du large, sans correction : la même que le spot le plus proche (Zarautz, à 6 km).</span></div></div>
+          <div class="info warn"><div class="ic">!</div><div><b>Et si le point est à terre ou loin du bord</b><span>« Ce point est à 2,3 km de la côte : rapproche la croix du bord pour avoir le calcul au pic. »</span></div></div>
+          <button class="btn">Enregistrer quand même</button>
+          <button class="btn alt" data-go="2">Déplacer le point</button>
+        </div>
+      </section>
+    </div></div>
+
+    <div class="notes">
+      <div class="note">
+        <h2>Ce que fait l'appli</h2>
+        <ol>
+          <li>Tu poses un point : ta position sur la plage, la croix sur la carte (vue satellite avec les courbes de profondeur), ou un lien Google Maps ou des coordonnées.</li>
+          <li>Tu lui donnes un nom.</li>
+          <li>L'appli prend la houle du large du spot public le plus proche et la multiplie par le coefficient SWAN de l'endroit exact, pour la direction, la période et la taille de l'heure. Entre deux points de calcul, elle fait la moyenne pondérée par la distance.</li>
+        </ol>
+      </div>
+      <div class="note">
+        <h2>Pour que ça reste secret</h2>
+        <ul>
+          <li>Le nom et la position restent sur le téléphone, comme les points de la vue satellite aujourd'hui.</li>
+          <li>Aucun service extérieur ne reçoit la position : la prévision demandée est celle du spot public le plus proche.</li>
+          <li>Le tableau des coefficients (un point tous les 500 m, sans nom) est public et identique pour tout le monde.</li>
+          <li>Les rapports d'erreur n'emportent ni nom ni position.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h2>À trancher</h2>
+        <p><span class="q">1.</span> Mes pics au-dessus des spots publics dans la liste (comme ici), ou mélangés avec eux ?</p>
+        <p><span class="q">2.</span> Montrer le coefficient (« × 1,12 ») dans la liste, ou seulement dans la fiche ?</p>
+        <p><span class="q">3.</span> Dans la fiche, garder le bloc « au large → chez toi », ou montrer seulement la taille au bord ?</p>
+        <p><span class="q">4.</span> Le graphique « selon la direction de la houle » : utile ou trop technique ?</p>
+        <p style="margin:0"><span class="q">5.</span> Sur le site (sans compte), les pics restent dans le navigateur : si on change de téléphone, ils sont perdus. On ajoute plus tard un export par lien ?</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const steps=[...document.querySelectorAll('.steps button')];
+function show(n){
+  document.querySelectorAll('section[data-v]').forEach(s=>s.hidden=s.dataset.v!==String(n));
+  steps.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===String(n)));
+}
+steps.forEach(b=>b.onclick=()=>show(b.dataset.s));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const hint=document.getElementById('hint'),txt=document.getElementById('txt');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  txt.hidden=c.dataset.src!=='txt';
+  hint.textContent={gps:"Position du téléphone : la croix se met là où tu es (précision ± 10 m). Fais glisser pour corriger.",
+    map:"Fais glisser la carte pour mettre la croix sur ton pic. Les points blancs : les points de calcul (un tous les 500 m).",
+    txt:"Colle un lien Google Maps ou des coordonnées : la croix s'y place, tu peux corriger en glissant."}[c.dataset.src];
+});
+</script>
+</body>
+</html>

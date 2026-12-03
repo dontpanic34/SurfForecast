@@ -32,14 +32,16 @@ class WidgetRefreshWorker(
             // Si le spot favori ne correspond plus à rien de connu, on ne sait pas quoi
             // rafraîchir : inutile de gaspiller un appel réseau pour un autre spot, dont
             // le nom ne matchera de toute façon jamais fav_0 dans WidgetDataCache.push().
+            val store = SharedPreferencesStore(prefs)
+            // Un pic du téléphone en premier favori : il faut connaître ses pics pour le retrouver et corriger sa houle.
+            MyPeaks.load(store)
             val spot = SurfDatabase.findSpotByName(spotName) ?: return Result.success()
             val windUnit = prefs.getString("wind_unit", "kmh") ?: "kmh"
-            val store = SharedPreferencesStore(prefs)
             val engineConfig = loadEngineConfigFromPrefs(store)
 
             val repository = SurfRepository()
             val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
-            val forecast = forecastResult.hourly
+            val forecast = MyPeaks.adjust(spotName, forecastResult.hourly)
             val grouped = forecast.groupBy { it.rawTime.date }
 
             val fromDate = grouped.keys.minOrNull()?.toString() ?: nowLocalDateTime().date.toString()

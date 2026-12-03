@@ -105,6 +105,9 @@ fun MainScreen(
     // « Où surfer ? » : l'écran ouvert, et les étoiles de la vue semaine d'ici (posées à chaque dessin, lues à l'ouverture).
     var showWhereToSurf by remember { mutableStateOf(false) }
     val weekStarsHolder = remember { arrayOf<Map<LocalDate, Float?>>(emptyMap()) }
+    // Le point orange de « Où surfer ? » (calculé avec la semaine), repris dans le choix du spot.
+    val whereDotHolder = remember { booleanArrayOf(false) }
+    var showAddPeak by remember { mutableStateOf(false) }
     var showSessionLogEntry by remember { mutableStateOf(false) }
     // Jour proposé à l'ouverture de la saisie : 1 quand on répond « Noter ma session » à « Tu as surfé ? » (hier).
     var entryInitialOffset by remember { mutableStateOf(0) }
@@ -201,7 +204,21 @@ fun MainScreen(
             onSpotSelected = { newSpot -> viewModel.updateActiveSpotFavorite(newSpot) },
             onAssignToSlot = { spotName, slotIndex -> viewModel.assignSpotToFavoriteSlot(spotName, slotIndex) },
             onRemoveFromSlot = { slotIndex -> viewModel.removeFavoriteSlot(slotIndex) },
-            onOpenLiveCam = { spotWithCam -> openLiveCam(spotWithCam) }
+            onOpenLiveCam = { spotWithCam -> openLiveCam(spotWithCam) },
+            // « Où surfer ? » est maintenant dans le choix du spot (décision du 3 décembre 2026), avec son point orange.
+            onOpenWhereToSurf = { showSpotDialog = false; viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
+            whereToSurfDot = whereDotHolder[0],
+            onAddPeak = { showAddPeak = true },
+            onDeletePeak = { viewModel.deletePeak(it) }
+        )
+    }
+
+    if (showAddPeak) {
+        AddPeakDialog(
+            platform = satellitePlatform?.invoke() ?: SatellitePlatform(),
+            freeFavorite = viewModel.favoriteSpots.any { it == null },
+            onSave = { peak, favorite -> viewModel.addPeak(peak, favorite); showAddPeak = false; showSpotDialog = false },
+            onDismiss = { showAddPeak = false }
         )
     }
 
@@ -661,20 +678,19 @@ fun MainScreen(
                                     val darkTop = isDarkSurfaceTheme()
                                     SpotHeader(
                                         spotName = state.spotName,
-                                        favorites = viewModel.favoriteSpots.take(3),
+                                        favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS),
                                         activeIndex = viewModel.activeFavoriteIndex,
                                         showHint = !viewModel.spotHintDone,
                                         onHintShown = { viewModel.markSpotHintDone() },
                                         onSelectIndex = { viewModel.selectFavoriteIndex(it) },
                                         onOpenSpots = { showSpotDialog = true },
-                                        onOpenWhereToSurf = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
-                                        whereToSurfDot = WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                            nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
+                                        whereToSurfDot = (WhereToSurf.needsWhereToSurf(dailyStars) &&
+                                            nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it },
                                         onToggleFavorite = {
                                             val slot = viewModel.favoriteSpots.indexOf(state.spotName)
                                             if (slot >= 0) viewModel.removeFavoriteSlot(slot)
                                             else {
-                                                val free = viewModel.favoriteSpots.take(3).indexOfFirst { it == null }
+                                                val free = viewModel.favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
                                                 if (free >= 0) viewModel.assignSpotToFavoriteSlot(state.spotName, free) else showSpotDialog = true
                                             }
                                         },
