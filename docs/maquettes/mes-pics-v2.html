@@ -42,11 +42,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hrow{display:flex;align-items:center}
 .ico{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
 .ico svg{width:21px;height:21px}
-.pills{flex:1;min-width:0;display:flex;justify-content:center;gap:4px}
-.pills.line2{padding:2px 8px 0}
-.pill{all:unset;cursor:pointer;padding:7px 8px;border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500;white-space:nowrap;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.pills{flex:1;min-width:0;display:flex;gap:5px;padding:0 2px}
+.pill{all:unset;cursor:pointer;flex:1 1 0;min-width:0;text-align:center;position:relative;padding:7px 0;border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500;white-space:nowrap;color:color-mix(in srgb,var(--ink) 72%,transparent)}
 .pill.on{background:var(--accent);color:var(--accent-ink);font-weight:800}
-.pill .lk{font-size:9px;margin-right:1px}
+.pill .pv{position:absolute;right:5px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--good)}
+.pill.on .pv{background:var(--accent-ink)}
+.dot{position:absolute;right:7px;top:8px;width:9px;height:9px;border-radius:50%;background:#F29A1A;border:1.5px solid var(--bg)}
+.ico{position:relative}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts2 .add{position:relative;padding:11px 10px;font-size:14px}
+.acts2 .add .dot{top:9px;right:9px}
 .ghost{background:var(--card);border-radius:14px;opacity:.55}
 .body{flex:1;min-height:0;overflow:hidden;padding:4px 12px;display:flex;flex-direction:column;gap:10px}
 .spotname{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-2px}
@@ -110,19 +115,13 @@ table.ab td:last-child{font-weight:700}
 <body>
 <div class="wrap">
   <div>
-    <h1>Mes pics et favoris aux noms courts</h1>
-    <p class="lead">Maquette v2, après tes retours : pas de niveaux de marée ; « Ajouter mon pic » directement dans le choix du spot ; 4 ou 5 favoris en haut, avec des noms courts. Touche les étapes, les variantes et les pastilles.</p>
+    <h1>Mes pics et favoris : 5 pastilles de 3 lettres</h1>
+    <p class="lead">Maquette v2, deuxième version, d'après tes retours : la boussole « Où surfer ? » passe dans le choix du spot, ce qui libère la place pour 5 favoris en pastilles de même taille, 3 lettres et un point. Touche les étapes, les pastilles et la loupe.</p>
   </div>
   <div class="steps" role="group" aria-label="Écrans">
     <button data-s="1" aria-pressed="true">1. En-tête</button>
     <button data-s="2" aria-pressed="false">2. Choix du spot</button>
     <button data-s="3" aria-pressed="false">3. Ajouter mon pic</button>
-  </div>
-  <div class="var" id="vars" role="group" aria-label="Variantes de l'en-tête">
-    <span>En-tête :</span>
-    <button data-v="A" aria-pressed="true">A · 4 favoris, une ligne</button>
-    <button data-v="B" aria-pressed="false">B · 5 favoris, deuxième ligne</button>
-    <button data-v="C" aria-pressed="false">C · 5 favoris, thème dans Réglages</button>
   </div>
 
   <div class="stage">
@@ -133,12 +132,10 @@ table.ab td:last-child{font-weight:700}
       <section data-scr="1" style="display:contents">
         <div class="hdr">
           <div class="hrow">
-            <button class="ico" data-go="2" aria-label="Choisir un spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+            <button class="ico" data-go="2" aria-label="Choisir un spot ou Où surfer ?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="dot" title="La semaine est mauvaise ici : Où surfer ? a une idée"></span></button>
             <div class="pills" id="pills1"></div>
-            <button class="ico" id="compass" aria-label="Où surfer ?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></button>
             <button class="ico" id="theme" aria-label="Thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
           </div>
-          <div class="pills line2" id="pills2" hidden></div>
         </div>
         <div class="spotname" id="fullname">Montalivet</div>
         <div class="body">
@@ -154,13 +151,13 @@ table.ab td:last-child{font-weight:700}
         <div class="top"><button class="back" data-go="1" aria-label="Retour">‹</button><b>Choisir un spot</b></div>
         <div class="scroll">
           <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher un spot</div>
-          <button class="add" data-go="3"><i>+</i>Ajouter mon pic<span style="font-weight:400;font-size:12px;color:var(--muted);margin-left:auto">position ou point GPS</span></button>
+          <div class="acts2"><button class="add" data-go="3"><i>+</i>Ajouter mon pic</button><button class="add"><i style="background:var(--good)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i>Où surfer ?<span class="dot"></span></button></div>
           <div class="sec">Mes pics · sur ce téléphone</div>
           <div class="list">
-            <div class="row"><div class="nm"><b>Le virage de l'impasse</b><span>« Vira. » · × 0,95 par houle du 290°</span></div><button class="st on" data-menu>★</button></div>
+            <div class="row"><div class="nm"><b>Le virage de l'impasse</b><span>« Vir. » · × 0,95 par houle du 290°</span></div><button class="st on" data-menu>★</button></div>
             <div class="row"><div class="nm"><b>Les impasses</b><span>« Imp. » · × 0,92</span></div><button class="st" data-menu>☆</button></div>
           </div>
-          <div class="count" id="count">Favoris 4 sur 4 · touche ★ pour choisir la place ou retirer</div>
+          <div class="count" id="count">Favoris 4 sur 5 · touche ★ pour choisir la place ou retirer</div>
           <div class="regions"><span class="on">Gironde</span><span>Landes</span><span>Pays basque</span><span>Bretagne</span></div>
           <div class="list">
             <div class="row"><div class="nm"><b>Montalivet</b><span>Gironde</span></div><button class="st on" data-menu>★</button></div>
@@ -194,7 +191,7 @@ table.ab td:last-child{font-weight:700}
           </div>
           <div class="two">
             <label class="f">Nom<input value="Le virage de l'impasse"></label>
-            <label class="f">Nom court<input value="Vira."></label>
+            <label class="f">Nom court<input value="Vir." maxlength="4"></label>
           </div>
           <div class="info"><div class="ic">✓</div><div><b>Calculé ici</b><span>Au bord, × 0,95 de la houle du large par houle du 290° (× 0,79 par 310°). Houle du large, vent et marée : ceux de Montalivet.</span></div></div>
           <div class="tog"><span>Mettre en favori</span><span class="sw" aria-hidden="true"></span></div>
@@ -207,63 +204,50 @@ table.ab td:last-child{font-weight:700}
 
     <div class="notes">
       <div class="note">
-        <h2>Ce qui change par rapport à la v1</h2>
+        <h2>Ce qui change</h2>
         <ul>
-          <li>Plus d'écran « Mes spots » à part : <b>« Ajouter mon pic »</b> est en haut du choix du spot (la loupe), et tes pics sont listés juste dessous, avec une étoile comme les autres spots.</li>
-          <li>Ajouter un pic : <b>ta position</b> ou <b>un point GPS</b> (coordonnées ou lien Google Maps), un nom, un nom court, et c'est enregistré.</li>
-          <li>Plus de niveaux de marée : ce sont les bancs de sable qui décident, l'appli ne peut pas les connaître.</li>
-          <li>Les favoris en haut passent de 3 à 4 ou 5, avec des <b>noms courts</b>. Le nom en entier du spot ouvert est rappelé en petit sous les pastilles.</li>
+          <li><b>La boussole « Où surfer ? » quitte l'en-tête</b> et devient un bouton à côté de « Ajouter mon pic », en haut du choix du spot.</li>
+          <li>Le <b>point orange</b> (semaine mauvaise ici, « Où surfer ? » a une idée) passe sur la loupe, pour ne pas perdre l'alerte.</li>
+          <li>L'en-tête garde la loupe, <b>5 favoris</b> et le thème. Les 5 pastilles ont <b>la même largeur</b>, avec 3 lettres et un point. Mesuré à 360 px : chaque pastille fait environ 50 px, « Mon. » en prend 30.</li>
+          <li>Un pic à toi a un <b>petit point vert</b> dans le coin de sa pastille, à la place du cadenas qui prenait de la place.</li>
+          <li>Le nom en entier du spot ouvert reste écrit en petit sous les pastilles.</li>
         </ul>
       </div>
       <div class="note">
-        <h2>La place sur un téléphone</h2>
-        <p>Loupe, boussole « Où surfer ? » et thème prennent environ 130 px. Il reste environ 225 px pour les pastilles : 4 noms courts tiennent, 5 non.</p>
-        <ul>
-          <li><b>A</b> : 4 favoris sur la même ligne, rien d'autre ne bouge.</li>
-          <li><b>B</b> : 5 favoris sur une deuxième ligne sous les icônes (l'en-tête grandit d'environ 34 px).</li>
-          <li><b>C</b> : 5 favoris sur une ligne, le bouton de thème part dans Réglages.</li>
-        </ul>
-      </div>
-      <div class="note">
-        <h2>Les noms courts</h2>
-        <p>Écrits à la main pour les spots du catalogue (comme tes exemples), choisis par toi pour tes pics (pré-rempli avec les premières lettres).</p>
+        <h2>Les noms courts : 3 lettres et un point</h2>
+        <p>Règle automatique pour tout le monde : on saute « Le », « La », « Les », « L' », puis on garde les 3 premières lettres. Pour tes pics, c'est pré-rempli de la même façon et tu peux le changer.</p>
         <table class="ab">
-          <tr><td>Montalivet</td><td>Monta.</td></tr><tr><td>Lacanau</td><td>Lac.</td></tr><tr><td>Capbreton</td><td>Cap.</td></tr>
-          <tr><td>Hossegor</td><td>Hosse.</td></tr><tr><td>Les Océanides</td><td>Océa.</td></tr><tr><td>Le virage de l'impasse</td><td>Vira.</td></tr>
+          <tr><td>Montalivet</td><td>Mon.</td></tr><tr><td>Lacanau</td><td>Lac.</td></tr><tr><td>Capbreton</td><td>Cap.</td></tr>
+          <tr><td>Les Océanides</td><td>Océ.</td></tr><tr><td>Le virage de l'impasse</td><td>Vir.</td></tr><tr><td>Hossegor / Hourtin</td><td>Hos. / Hou.</td></tr>
         </table>
+        <p style="margin-top:8px">Si deux de tes favoris tombent sur les mêmes lettres (rare), le second prend une lettre de plus.</p>
       </div>
       <div class="note">
         <h2>À trancher</h2>
         <ol>
-          <li><span class="q">En-tête :</span> A, B ou C ?</li>
-          <li><span class="q">Noms courts :</span> d'accord pour une liste écrite à la main pour le catalogue, et un nom court que tu choisis pour tes pics ?</li>
+          <li><span class="q">Point orange :</span> sur la loupe, ça te va ?</li>
+          <li><span class="q">Règle des noms courts :</span> d'accord avec la règle automatique (articles sautés, 3 lettres) ?</li>
         </ol>
       </div>
     </div>
   </div>
 </div>
 <script>
-const FAV = {A:["Monta.","Vira.","Lac.","Cap."], B:["Monta.","Vira.","Lac.","Cap.","Océa."], C:["Monta.","Vira.","Lac.","Cap.","Océa."]};
-const FULL = {"Monta.":"Montalivet","Vira.":"Le virage de l'impasse","Lac.":"Lacanau","Cap.":"Capbreton","Océa.":"Les Océanides"};
-const PRIV = new Set(["Vira."]);
-let v = "A", active = "Monta.";
+const FAV = ["Mon.","Vir.","Lac.","Cap.","Océ."];
+const FULL = {"Mon.":"Montalivet","Vir.":"Le virage de l'impasse","Lac.":"Lacanau","Cap.":"Capbreton","Océ.":"Les Océanides"};
+const PRIV = new Set(["Vir."]);
+let active = "Mon.";
 function render(){
-  const p1 = document.getElementById("pills1"), p2 = document.getElementById("pills2");
-  const box = v === "B" ? p2 : p1;
-  p1.innerHTML = ""; p2.innerHTML = ""; p2.hidden = v !== "B";
-  document.getElementById("theme").hidden = v === "C";
-  FAV[v].forEach(n => {
+  const box = document.getElementById("pills1"); box.innerHTML = "";
+  FAV.forEach(n => {
     const b = document.createElement("button");
     b.className = "pill" + (n === active ? " on" : "");
-    b.innerHTML = (PRIV.has(n) ? '<span class="lk" aria-hidden="true">🔒</span>' : "") + n;
-    b.setAttribute("aria-label", FULL[n]);
+    b.innerHTML = n + (PRIV.has(n) ? '<span class="pv" aria-hidden="true"></span>' : "");
+    b.setAttribute("aria-label", FULL[n] + (PRIV.has(n) ? " (mon pic)" : ""));
     b.onclick = () => { active = n; render(); };
     box.appendChild(b);
   });
-  if (!FAV[v].includes(active)) active = FAV[v][0];
   document.getElementById("fullname").textContent = FULL[active];
-  const max = v === "A" ? 4 : 5;
-  document.getElementById("count").textContent = `Favoris ${Math.min(4, max)} sur ${max} · touche ★ pour choisir la place ou retirer`;
 }
 function show(s){
   document.querySelectorAll("[data-scr]").forEach(e => e.style.display = e.dataset.scr === s ? "contents" : "none");
@@ -271,21 +255,16 @@ function show(s){
 }
 document.querySelectorAll(".steps button").forEach(b => b.onclick = () => show(b.dataset.s));
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
-document.querySelectorAll("#vars button").forEach(b => b.onclick = () => {
-  v = b.dataset.v; document.querySelectorAll("#vars button").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
-});
 document.querySelectorAll("[data-src]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-src]").forEach(x => x.setAttribute("aria-pressed", x === b));
   document.getElementById("gpsfield").hidden = b.dataset.src !== "gps";
 });
-// Menu des places de favori sous l'étoile.
 document.querySelectorAll("[data-menu]").forEach(b => b.onclick = e => {
   e.stopPropagation();
   document.querySelectorAll(".menu").forEach(m => m.remove());
   const m = document.createElement("div"); m.className = "menu";
-  const max = v === "A" ? 4 : 5, names = FAV[v];
   let h = "<small>Mettre en favori</small>";
-  for (let i = 0; i < max; i++) h += names[i] ? `<div>Favori ${i+1} · ${names[i]}</div>` : `<div class="free">Favori ${i+1} · place libre</div>`;
+  for (let i = 0; i < 5; i++) h += FAV[i] && i < 4 ? `<div>Favori ${i+1} · ${FAV[i]}</div>` : `<div class="free">Favori ${i+1} · place libre</div>`;
   m.innerHTML = h; b.parentElement.style.position = "relative"; b.parentElement.appendChild(m);
 });
 document.addEventListener("click", () => document.querySelectorAll(".menu").forEach(m => m.remove()));

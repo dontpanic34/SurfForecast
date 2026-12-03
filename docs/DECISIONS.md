@@ -183,4 +183,5 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 ## Mes pics et marée (3 décembre 2026)
 - **Pas de niveaux de marée** (basse, mi-marée, haute) dans les coefficients SWAN : ce qui fait qu'une vague casse bien, ce sont les bancs de sable, qui bougent et que l'appli ne peut pas connaître. Ne pas surcharger l'appli.
 - **Mes pics** : l'ajout se fait depuis le choix du spot (« Ajouter mon pic »), avec la position du téléphone ou un point GPS, puis un nom. Plus d'écran « Mes spots » à part. Les pics restent sur le téléphone.
-- **Favoris** : passer de 3 à 4 ou 5 en haut, avec des noms courts (Montalivet → « Monta. », Lacanau → « Lac. », Capbreton → « Cap. »). Détail à trancher sur la maquette v2.
+- **Favoris** : 5 en haut, en pastilles de même largeur, nom court de 3 lettres et un point, y compris pour ses pics (Montalivet → « Mon. », Lacanau → « Lac. », Capbreton → « Cap. »).
+- **« Où surfer ? »** : la boussole quitte l'en-tête et passe dans le choix du spot, pour faire de la place aux 5 favoris.
