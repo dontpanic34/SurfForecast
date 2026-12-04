@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-version" content="dev">
     <title>Surf Log</title>
+    <script>
+        // Safari : une fonction Kotlin passée telle quelle à requestAnimationFrame peut ne jamais afficher son image ; enveloppée dans
+        // une fonction JavaScript ordinaire, si (constat du dépôt MarcinMoskala/compose-safari-drag-repro). diag.js le faisait déjà,
+        // sauf avec ?nodiag : c'est maintenant fait pour tout le monde.
+        (function () {
+            var raf = window.requestAnimationFrame;
+            if (!raf) return;
+            window.requestAnimationFrame = function (cb) { return raf.call(window, function (t) { return cb(t); }); };
+        })();
+    </script>
     <script src="diag.js"></script>
     <meta name="description" content="Prévisions surf : houle, vent, marées, journal de bord.">
     <meta name="theme-color" content="#0D1B22">
