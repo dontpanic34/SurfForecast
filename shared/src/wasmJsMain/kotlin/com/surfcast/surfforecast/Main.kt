@@ -85,6 +85,8 @@ fun main() {
 
     document.getElementById("loading")?.remove()
     ComposeViewport(document.body!!) {
-        SurfLogApp(prefs = prefs, sessionLogStore = sessionLogStore, appVersion = version, backup = backup, install = install)
+        KeepFramesAfterTouch {
+            SurfLogApp(prefs = prefs, sessionLogStore = sessionLogStore, appVersion = version, backup = backup, install = install)
+        }
     }
 }
