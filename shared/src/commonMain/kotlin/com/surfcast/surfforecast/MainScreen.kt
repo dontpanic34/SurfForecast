@@ -732,49 +732,64 @@ fun MainScreen(
                                     }
 
                                     if (showSessionLogEntry) {
-                                        val todayHours = groupedByDate[today] ?: state.hourlyForecast
-                                        val todayTide = state.dailyTides[today]
+                                        // Spot de la session : celui affiché, ou un autre choisi en touchant le titre (l'écran principal ne change pas).
+                                        var sessionSpot by remember { mutableStateOf(state.spotName) }
+                                        val isShownSpot = sessionSpot == state.spotName
+                                        val todayHours = if (isShownSpot) groupedByDate[today] ?: state.hourlyForecast else emptyList()
+                                        val todayTide = if (isShownSpot) state.dailyTides[today] else null
                                         val quiverBoards by viewModel.quiverBoards.collectAsState()
-                                        val microSpots by remember(state.spotName) { viewModel.microSpotsFor(state.spotName) }
-                                            .collectAsState(initial = emptyList())
+                                        // null tant que les pics du spot choisi ne sont pas lus.
+                                        val microSpots by produceState<List<MicroSpot>?>(null, sessionSpot) {
+                                            value = null
+                                            viewModel.microSpotsFor(sessionSpot).collect { value = it }
+                                        }
 
                                         // J-1 / J-2 : conditions gardees par le journal des previsions
                                         // (la derniere prevision faite pour ce jour-la).
-                                        val pastConditions = remember(state.spotName, today) {
+                                        val pastConditions = remember(sessionSpot, today) {
                                             (1..14).associateWith { offset ->
-                                                viewModel.pastConditions(state.spotName, today.minus(offset, DateTimeUnit.DAY))
+                                                viewModel.pastConditions(sessionSpot, today.minus(offset, DateTimeUnit.DAY))
                                             }.filterValues { it != null && it.first.isNotEmpty() }
                                         }
 
-                                        // Jours sans prévision gardée : conditions cherchées chez Open-Meteo à la demande.
-                                        val fetchedPast = remember(state.spotName) { mutableStateMapOf<Int, Pair<List<HourlyUiModel>, DailyTideInfo?>>() }
-                                        val loadingPast = remember(state.spotName) { mutableStateMapOf<Int, Boolean>() }
+                                        // Jours sans prévision gardée (et aujourd'hui pour un autre spot) : conditions cherchées chez Open-Meteo à la demande.
+                                        val fetchedPast = remember { mutableStateMapOf<String, Pair<List<HourlyUiModel>, DailyTideInfo?>>() }
+                                        val loadingPast = remember { mutableStateMapOf<String, Boolean>() }
                                         val pastScope = rememberCoroutineScope()
-                                        fun pastFor(offset: Int) = pastConditions[offset] ?: fetchedPast[offset]
+                                        fun pastKey(offset: Int) = "$sessionSpot|$offset"
+                                        fun pastFor(offset: Int) = (if (offset == 0) null else pastConditions[offset]) ?: fetchedPast[pastKey(offset)]
+                                        fun hoursAt(offset: Int) = if (offset == 0 && isShownSpot) todayHours else pastFor(offset)?.first.orEmpty()
+                                        fun tideAt(offset: Int) = if (offset == 0 && isShownSpot) todayTide else pastFor(offset)?.second
                                         SessionLogEntryDialog(
-                                            spotName = state.spotName,
-                                            hoursFor = { offset -> if (offset == 0) todayHours else pastFor(offset)?.first.orEmpty() },
+                                            spotName = sessionSpot,
+                                            hoursFor = { offset -> hoursAt(offset) },
                                             onNeedConditions = { offset ->
-                                                if (pastFor(offset) == null && loadingPast[offset] != true && loadingPast[offset] != false) {
-                                                    loadingPast[offset] = true
+                                                val key = pastKey(offset)
+                                                val spot = sessionSpot
+                                                if (!(offset == 0 && isShownSpot) && pastFor(offset) == null && loadingPast[key] == null) {
+                                                    loadingPast[key] = true
                                                     pastScope.launch {
-                                                        viewModel.fetchPastConditions(state.spotName, today.minus(offset, DateTimeUnit.DAY))?.let { fetchedPast[offset] = it }
-                                                        loadingPast[offset] = false
+                                                        viewModel.fetchPastConditions(spot, today.minus(offset, DateTimeUnit.DAY))?.let { fetchedPast[key] = it }
+                                                        loadingPast[key] = false
                                                     }
                                                 }
                                             },
-                                            conditionsLoading = { offset -> loadingPast[offset] == true },
-                                            tideFor = { offset -> if (offset == 0) todayTide else pastFor(offset)?.second },
+                                            conditionsLoading = { offset -> loadingPast[pastKey(offset)] == true },
+                                            tideFor = { offset -> tideAt(offset) },
                                             sunFor = { offset ->
                                                 state.dailySunInfo[today.minus(offset, DateTimeUnit.DAY)] ?: state.dailySunInfo[today]
                                             },
-                                            ratingOf = { h -> calculateSlotRating(h, idealSwellDirection, viewModel.surferLevel) },
-                                            beachFacing = idealSwellDirection,
+                                            ratingOf = { h -> calculateSlotRating(h, viewModel.facingFor(sessionSpot), viewModel.surferLevel) },
+                                            beachFacing = viewModel.facingFor(sessionSpot),
                                             nowHour = clock.hour,
                                             quiverBoards = quiverBoards,
                                             onAddBoard = { name -> viewModel.addQuiverBoard(name, "autre", "", "", null, false) },
-                                            microSpots = microSpots,
-                                            onAddMicroSpot = { name -> viewModel.addMicroSpot(state.spotName, name) },
+                                            microSpots = microSpots.orEmpty(),
+                                            microSpotsReady = microSpots != null,
+                                            onAddMicroSpot = { name -> viewModel.addMicroSpot(sessionSpot, name) },
+                                            favoriteSpots = viewModel.favoriteSpots.filterNotNull(),
+                                            allSpotNames = remember { SurfDatabase.getAllSpots().map { it.name }.distinct().sorted() },
+                                            onSpotChange = { sessionSpot = it },
                                             onUpdateMicroSpot = { viewModel.updateMicroSpot(it) },
                                             showTips = viewModel.showJournalTips,
                                             onDismissTips = { viewModel.dismissJournalTips() },
@@ -782,9 +797,8 @@ fun MainScreen(
                                             availableDayOffsets = (0..14).toList(),
                                             initialDayOffset = entryInitialOffset,
                                             onSave = { dayOffset, startMin, endMin, microSpotId, quiverId, rating, comment, mediaUri, forecastScore ->
-                                                val past = pastFor(dayOffset)
-                                                val dayHours = if (dayOffset == 0) todayHours else past?.first.orEmpty()
-                                                val dayTide = if (dayOffset == 0) todayTide else past?.second
+                                                val dayHours = hoursAt(dayOffset)
+                                                val dayTide = tideAt(dayOffset)
                                                 val midpointHour = (startMin + endMin) / 2 / 60
                                                 val hourlyModel = dayHours.minByOrNull { abs(it.rawTime.hour - midpointHour) }
                                                 run {
