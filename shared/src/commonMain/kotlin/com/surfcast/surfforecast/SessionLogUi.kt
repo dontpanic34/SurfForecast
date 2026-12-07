@@ -226,6 +226,12 @@ fun SessionLogEntryDialog(
     onAddBoard: (name: String) -> Unit,
     microSpots: List<MicroSpot>,
     onAddMicroSpot: (name: String) -> Unit,
+    // false tant que les pics du spot choisi ne sont pas lus (on ne crée pas de pic par défaut en attendant).
+    microSpotsReady: Boolean = true,
+    // Choix du spot de la session en touchant le titre : favoris, puis recherche dans tout le catalogue. null = titre fixe.
+    favoriteSpots: List<String> = emptyList(),
+    allSpotNames: List<String> = emptyList(),
+    onSpotChange: ((String) -> Unit)? = null,
     onUpdateMicroSpot: (MicroSpot) -> Unit = {},
     // Astuces affichées en tête la première fois qu'on ouvre le journal.
     showTips: Boolean = false,
@@ -250,10 +256,15 @@ fun SessionLogEntryDialog(
     var newBoard by remember { mutableStateOf("") }
     var pendingBoardName by remember { mutableStateOf<String?>(null) }
     var selectedMicroSpotId by remember { mutableStateOf<Long?>(null) }
-    var askedDefaultSpot by remember { mutableStateOf(false) }
+    var askedDefaultFor by remember { mutableStateOf<String?>(null) }
+    var showSpotPicker by remember { mutableStateOf(false) }
+    var spotQuery by remember { mutableStateOf("") }
+    // Seulement les pics du spot choisi (la liste peut encore être celle du spot d'avant pendant un instant).
+    val spotPics = microSpots.filter { it.parentSpotName == spotName }
 
     val dayHours = hoursFor(dayOffset)
-    LaunchedEffect(dayOffset, dayHours.isEmpty()) { if (dayHours.isEmpty() && dayOffset > 0) onNeedConditions(dayOffset) }
+    // Jour sans conditions (jour passé, ou autre spot que celui affiché) : on les demande.
+    LaunchedEffect(spotName, dayOffset, dayHours.isEmpty()) { if (dayHours.isEmpty()) onNeedConditions(dayOffset) }
     val sun = sunFor(dayOffset)
     val cells = remember(dayHours, sun) { buildTimeCells(dayHours, sun) }
 
@@ -265,9 +276,10 @@ fun SessionLogEntryDialog(
         }
     }
     // Un seul banc, ou aucun : on ne le demande pas ; on en crée un au nom du spot et on le choisit.
-    LaunchedEffect(microSpots) {
-        if (microSpots.isEmpty() && !askedDefaultSpot) { askedDefaultSpot = true; onAddMicroSpot(spotName) }
-        if (selectedMicroSpotId == null || microSpots.none { it.id == selectedMicroSpotId }) selectedMicroSpotId = microSpots.firstOrNull()?.id
+    LaunchedEffect(spotName, spotPics, microSpotsReady) {
+        if (!microSpotsReady) return@LaunchedEffect
+        if (spotPics.isEmpty() && askedDefaultFor != spotName) { askedDefaultFor = spotName; onAddMicroSpot(spotName) }
+        if (selectedMicroSpotId == null || spotPics.none { it.id == selectedMicroSpotId }) selectedMicroSpotId = spotPics.firstOrNull()?.id
     }
     // Une planche tout juste ajoutée : on la choisit dès qu'elle apparaît.
     LaunchedEffect(quiverBoards, pendingBoardName) {
@@ -288,7 +300,7 @@ fun SessionLogEntryDialog(
     val window = sessionWindowHours(dayHours, startMin, endMin)
     val sentence = sessionSentence(window, beachFacing, tidePhaseAt(kotlinx.datetime.LocalTime(((startMin + endMin) / 2 / 60).coerceIn(0, 23), (startMin + endMin) / 2 % 60), tideFor(dayOffset)))
     val forecastScore = windowForecastScore(window, ratingOf)
-    val canSave = startTotal != null && selectedMicroSpotId != null && selectedQuiverId != null && feel != null
+    val canSave = startTotal != null && spotPics.any { it.id == selectedMicroSpotId } && selectedQuiverId != null && feel != null
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
@@ -297,8 +309,63 @@ fun SessionLogEntryDialog(
         ) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 12.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("Session") + " · " + spotName, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface)
+                    Text(
+                        tr("Session") + " · " + spotName + (if (onSpotChange != null) (if (showSpotPicker) " ▴" else " ▾") else ""),
+                        fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface,
+                        modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(8.dp))
+                            .then(if (onSpotChange != null) Modifier.clickable { showSpotPicker = !showSpotPicker; spotQuery = "" } else Modifier)
+                            .padding(vertical = 4.dp, horizontal = 2.dp)
+                    )
                     Text("✕", fontSize = 16.sp, color = colors.onSurfaceVariant, modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onDismiss).padding(horizontal = 8.dp, vertical = 2.dp))
+                }
+                // Choix du spot (titre touché) : favoris en pastilles, puis recherche dans tout le catalogue.
+                if (showSpotPicker && onSpotChange != null) {
+                    fun choose(name: String) { showSpotPicker = false; spotQuery = ""; if (name != spotName) onSpotChange(name) }
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        (favoriteSpots + spotName).distinct().forEach { name ->
+                            val on = name == spotName
+                            Text(
+                                name, fontSize = 13.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium, maxLines = 1,
+                                color = if (on) colors.onPrimary else colors.onSurface,
+                                modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) colors.primary else colors.surfaceVariant)
+                                    .clickable { choose(name) }.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+                    OutlinedTextField(
+                        value = spotQuery, onValueChange = { spotQuery = it }, singleLine = true,
+                        placeholder = { Text(tr("Chercher un spot"), fontSize = 12.sp) },
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
+                    )
+                    val q = spotQuery.trim()
+                    if (q.length >= 2) {
+                        val found = allSpotNames.filter { it.contains(q, ignoreCase = true) }.take(6)
+                        if (found.isEmpty()) Text(tr("Aucun spot trouvé"), fontSize = 12.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+                        found.forEach { name ->
+                            Text(
+                                name, fontSize = 14.sp, color = colors.onSurface,
+                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { choose(name) }.padding(horizontal = 6.dp, vertical = 9.dp)
+                            )
+                        }
+                    }
+                }
+                // Plusieurs pics sur ce spot : on choisit lequel.
+                if (spotPics.size > 1) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(tr("PIC"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        spotPics.forEach { pic ->
+                            val on = pic.id == selectedMicroSpotId
+                            Text(
+                                pic.name, fontSize = 13.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium, maxLines = 1,
+                                color = if (on) colors.onPrimary else colors.onSurface,
+                                modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) colors.primary else colors.surfaceVariant)
+                                    .clickable { selectedMicroSpotId = pic.id }.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
                 }
                 if (showTips) {
                     Spacer(modifier = Modifier.height(8.dp))
