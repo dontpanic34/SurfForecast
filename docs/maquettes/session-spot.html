@@ -1,0 +1,118 @@
+<title>Session : choix du spot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : maquette d'écran de l'appli, fidèle à la fenêtre actuelle
+   IDEA la vraie fenêtre « Session » de SurfLog, avec une ligne Spot en plus
+   PICTURE le téléphone avec la fenêtre, cliquable
+   COLOUR fond gris bleu de l'appli, bleu marine des pastilles, jaune « Correct »
+   TYPE Inter
+   LAYOUT ordinateur : téléphone à gauche, explications à droite ; téléphone : maquette puis explications */
+:root{color-scheme:light;--bg:#eef3f7;--sheet:#dbe6ef;--chip:#c9d7e3;--navy:#154a72;--ink:#1c2a36;--muted:#5b7084;--line:#b9c9d6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding-block:24px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.wrap{grid-template-columns:400px minmax(0,1fr);align-items:start}}
+h1{font:800 clamp(28px,4vw,40px)/1.08 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.phone{background:#7d8c99;border-radius:34px;padding:14px;max-width:400px;width:100%;margin:0 auto}
+.sheet{background:var(--sheet);border-radius:22px;padding:16px 14px 18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:18px;font-weight:800}
+.x{font-size:24px;color:var(--muted)}
+.lab{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;background:var(--chip);color:var(--ink);font:600 15px Inter,sans-serif;padding:9px 15px;min-height:40px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+.chip.add{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;margin-top:12px}
+.seg span{flex:1;text-align:center;padding:8px 0;font-size:14px;color:var(--muted);border-radius:10px}
+.seg span.on{background:var(--navy);color:#fff;font-weight:600}
+.time{display:flex;align-items:center;gap:10px;margin-top:12px}
+.time .box{background:var(--chip);border-radius:12px;font:600 28px Inter,sans-serif;padding:8px 16px}
+.time small{margin-left:auto;color:var(--muted)}
+.cond{background:var(--chip);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px;margin-top:14px}
+.cond small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.search{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.search input{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.search ul{list-style:none;margin:6px 0 0;padding:0}
+.search li{padding:9px 6px;border-top:1px solid #e3eaf0;cursor:pointer}
+.search li small{color:var(--muted)}
+.save{margin-top:16px;background:var(--navy);color:#fff;text-align:center;border-radius:999px;padding:13px;font-weight:600}
+.txt p{max-width:60ch;margin:0 0 12px}
+.txt ul{padding-left:20px;margin:0 0 12px}
+.txt li{margin-bottom:6px}
+.note{color:var(--muted);font-size:14px}
+.opt{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.opt button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.opt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+
+<div class="wrap">
+  <div class="phone"><div class="sheet">
+    <div class="top"><b id="title">Session · Montalivet</b><span class="x">✕</span></div>
+
+    <div class="lab">SPOT</div>
+    <div class="chips" id="spots"></div>
+    <div class="search" id="search" hidden>
+      <input id="q" placeholder="Chercher un spot" autocomplete="off">
+      <ul id="res"></ul>
+    </div>
+
+    <div id="picsRow" hidden>
+      <div class="lab">PIC</div>
+      <div class="chips" id="pics"></div>
+    </div>
+
+    <div class="seg"><span>Avant-hier</span><span>Hier</span><span class="on">Aujourd'hui</span></div>
+    <div class="time"><span class="lab" style="margin:0">DÉBUT</span><span class="box">20</span>:<span class="box">00</span><small>Fin 21 h 20</small></div>
+    <div class="lab">PLANCHE</div>
+    <div class="chips"><button class="chip on">Demi-Bu</button><button class="chip">G-Skate</button><button class="chip">Single</button><button class="chip">Spun</button></div>
+    <div class="cond" id="cond">0,7 m à 11 s · Side-off modéré · Descendant<small>Conditions de Montalivet à cette heure-là</small></div>
+    <div class="save">Enregistrer</div>
+  </div></div>
+
+  <div class="txt">
+    <h1>Choisir le spot de la session</h1>
+    <p>Aujourd'hui, la session est toujours notée au spot affiché en haut de l'écran. Proposition : une ligne <b>Spot</b> en tête de la fenêtre.</p>
+    <ul>
+      <li>Tes favoris en pastilles, celui affiché en haut est choisi d'office.</li>
+      <li><b>+ Autre spot</b> ouvre une recherche dans tous les spots de l'appli.</li>
+      <li>Changer de spot change le titre, les <b>conditions</b> (houle, vent, marée de ce spot à l'heure de la session) et la liste des pics.</li>
+      <li>Si le spot a plusieurs pics (Mes pics), une ligne <b>Pic</b> apparaît en dessous ; avec un seul pic, rien ne change.</li>
+      <li>Le spot affiché sur l'écran principal ne change pas.</li>
+    </ul>
+    <p class="note">Essaie : touche Hourtin, Lacanau (qui a 2 pics dans cet exemple) ou « + Autre spot ». Les conditions affichées sont des exemples.</p>
+    <p><b>Une question :</b> où ranger la ligne Spot ?</p>
+    <div class="opt"><button class="on" data-p="top">En haut (proposé)</button><button data-p="title">Dans le titre, en touchant le nom</button></div>
+    <p class="note" id="optNote">En haut : visible tout de suite, un toucher suffit.</p>
+  </div>
+</div>
+
+<script>
+{
+const favs=['Montalivet','Hourtin','Hossegor'];
+const all=[['Lacanau','Gironde'],['Le Porge','Gironde'],['Carcans','Gironde'],['Biscarrosse','Landes'],['Capbreton','Landes'],['La Gravière','Landes'],['Soulac','Gironde'],['Vieux-Boucau','Landes']];
+const cond={Montalivet:'0,7 m à 11 s · Side-off modéré · Descendant',Hourtin:'0,8 m à 11 s · Side-off léger · Descendant',Hossegor:'1,1 m à 12 s · Offshore léger · Montant',Lacanau:'0,8 m à 11 s · Side-off modéré · Descendant'};
+const pics={Lacanau:['Lacanau Nord','Lacanau Centre']};
+let cur='Montalivet',extra=null,pic=null,place='top';
+const $=id=>document.getElementById(id);
+function render(){
+  const list=extra&&!favs.includes(extra)?[...favs,extra]:favs;
+  $('spots').innerHTML=list.map(s=>'<button class="chip'+(s===cur?' on':'')+'" data-s="'+s+'">'+s+'</button>').join('')+'<button class="chip add" data-s="+">+ Autre spot</button>';
+  $('title').textContent='Session · '+cur+(place==='title'?' ▾':'');
+  $('cond').innerHTML=(cond[cur]||'0,9 m à 11 s · Side-off léger · Montant')+'<small>Conditions de '+cur+' à cette heure-là</small>';
+  const p=pics[cur];$('picsRow').hidden=!p;
+  if(p){if(!p.includes(pic))pic=p[0];$('pics').innerHTML=p.map(n=>'<button class="chip'+(n===pic?' on':'')+'" data-p="'+n+'">'+n+'</button>').join('')}
+  const show=place==='top';$('spots').hidden=!show;document.querySelector('.lab').hidden=!show;
+}
+function results(){const q=$('q').value.toLowerCase();$('res').innerHTML=all.filter(([n])=>n.toLowerCase().includes(q)).slice(0,5).map(([n,r])=>'<li data-s="'+n+'">'+n+' <small>'+r+'</small></li>').join('')}
+$('spots').addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;if(s==='+'){$('search').hidden=!$('search').hidden;results();return}cur=s;$('search').hidden=true;render()});
+$('title').addEventListener('click',()=>{if(place==='title'){$('search').hidden=!$('search').hidden;results()}});
+$('res').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;cur=extra=li.dataset.s;$('search').hidden=true;$('q').value='';render()});
+$('q').addEventListener('input',results);
+$('pics').addEventListener('click',e=>{if(e.target.dataset.p){pic=e.target.dataset.p;render()}});
+document.querySelectorAll('.opt button').forEach(b=>b.addEventListener('click',()=>{place=b.dataset.p;document.querySelectorAll('.opt button').forEach(x=>x.classList.toggle('on',x===b));$('optNote').textContent=place==='top'?'En haut : visible tout de suite, un toucher suffit.':'Dans le titre : la fenêtre reste comme aujourd\'hui ; touche « Session · Montalivet ▾ » pour changer.';$('search').hidden=true;render()}));
+render();
+}
+</script>
