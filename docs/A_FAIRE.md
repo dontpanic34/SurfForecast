@@ -3,7 +3,7 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 ## À trancher / valider par le propriétaire
-- **Journal de session : choix du spot** (codé le 7 décembre, choix dans le titre) : « go » pour publier, puis essai sur téléphone (enregistrer une session à un autre spot et la retrouver dans le journal).
+- **Journal de session : choix du spot** (en ligne le 7 décembre, choix dans le titre) : essai sur téléphone (enregistrer une session à un autre spot et la retrouver dans le journal).
 - **Safari 27 (iPhone), écrans dessinés au mauvais endroit** : correctif prêt le 4 décembre (réécriture des fonctions de passage de skiko). À confirmer sur un vrai iPhone : choisir un autre spot que celui touché d'abord, puis le questionnaire. Retirer le contournement quand skiko ou Safari le corrigeront.
 - **Safari (iPhone), écran figé** : correctif publié le 4 décembre. À vérifier sur ton iPhone : premier lancement (choix du spot puis questionnaire), changement de spot, retour sur l'onglet. Plus tard : passer à Compose 1.13 (refonte des images sur le web) et retirer le contournement s'il n'est plus utile.
 - **Mes pics et favoris de 1 à 5** : codé et publié le 3 décembre. À suivre : essai sur téléphone par le propriétaire (« Ma position » sur la plage, noms des pastilles) ; les points GPS de CHM, CM, virage de l'impasse, les impasses et Le Pin Sec pour vérifier les rapports.
