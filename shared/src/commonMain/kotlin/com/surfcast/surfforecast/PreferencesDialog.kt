@@ -608,6 +608,8 @@ private fun waveModelLabel(model: WaveModel): String = when (model) {
     WaveModel.MFWAM -> "MF-WAM"
     WaveModel.ECMWF_WAM -> "ECMWF Wave"
     WaveModel.GFS_WAVE -> "GFS Wave"
+    WaveModel.DWD_EWAM -> "DWD EWAM"
+    WaveModel.DWD_GWAM -> "DWD GWAM"
 }
 
 private fun waveModelFromLabel(label: String): WaveModel =
