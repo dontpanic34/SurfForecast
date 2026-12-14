@@ -443,9 +443,11 @@ class SurfRepository(
      * un fondu, pour ne pas voir un saut. Clapot et houle secondaire : du modèle le plus pesant qui les donne.
      */
     private suspend fun buildConsensusMarine(lat: Double, lon: Double, today: LocalDate): RawMarineHourly = coroutineScope {
-        val models = listOf(WaveModel.MFWAM, WaveModel.ECMWF_WAM, WaveModel.GFS_WAVE)
-        val blocks = models.map { m -> async { runCatching { fetchMarineBlock(lat, lon, m, 7) }.getOrNull() } }.map { it.await() }
-        val ok = models.indices.filter { blocks[it] != null }
+        // Les trois premiers font le consensus ; EWAM et GWAM (DWD) sont seulement montrés dans la fenêtre « Modèles ».
+        val models = listOf(WaveModel.MFWAM, WaveModel.ECMWF_WAM, WaveModel.GFS_WAVE, WaveModel.DWD_EWAM, WaveModel.DWD_GWAM)
+        val consensusCount = 3
+        val blocks = models.mapIndexed { k, m -> async { runCatching { fetchMarineBlock(lat, lon, m, 7, essential = k < consensusCount) }.getOrNull() } }.map { it.await() }
+        val ok = (0 until consensusCount).filter { blocks[it] != null }
         if (ok.isEmpty()) throw IllegalStateException("aucun modèle de vagues disponible")
         val base = blocks[ok.first()]!!
         val maps = blocks.map { b -> b?.times?.indices?.associateBy { b.times[it] } }
@@ -456,7 +458,7 @@ class SurfRepository(
         val spreads = ArrayList<Double>()
         val periodMins = ArrayList<Double>(); val periodMaxs = ArrayList<Double>()
         val voices = ArrayList<List<ModelVoice>>()
-        val voiceLabels = listOf("MF-WAM", "ECMWF", "GFS")
+        val voiceLabels = listOf("MF-WAM", "ECMWF", "GFS", "EWAM", "GWAM")
         for (t in times) {
             val leadHours = ((t.date.toEpochDays() - today.toEpochDays()) * 24L + t.hour).toDouble()
             val weights = waveConsensusWeights(leadHours)
@@ -471,6 +473,7 @@ class SurfRepository(
                 val h = b.waveHeights.getOrNull(idx) ?: continue
                 if (h.isNaN() || h <= 0.0) continue
                 hourVoices += ModelVoice(voiceLabels[k], h, b.wavePeriods.getOrNull(idx) ?: 0.0, b.waveDirections.getOrNull(idx) ?: Float.NaN)
+                if (k >= consensusCount) continue   // affiché seulement : ni poids, ni écart entre modèles
                 val w = weights[k]
                 if (w > 0.0) {
                     sw += w; hSum += w * h

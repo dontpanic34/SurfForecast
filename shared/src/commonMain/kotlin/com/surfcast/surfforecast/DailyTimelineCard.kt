@@ -137,7 +137,11 @@ fun DailyTimelineCard(
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
             if (selectedIndex in ratings.indices) {
                 var showVoices by remember { mutableStateOf(false) }
-                if (showVoices) ModelVoicesDialog(curveHours[selectedIndex], windUnit, onOpenModelSettings) { showVoices = false }
+                if (showVoices) ModelsExplorerDialog(
+                    groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
+                    idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = curveHours[selectedIndex],
+                    onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
+                )
                 val shownRating = ratings[selectedIndex]
                 val shownBand = conditionBand(shownRating)
                 Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 60.dp, top = 2.dp, bottom = 2.dp)) {
@@ -228,6 +232,44 @@ fun DailyTimelineCard(
         }
         }
     }
+}
+
+/**
+ * La bande du « Déroulé de la journée » seule (vent, courbe sur fond météo, marée, ligne des heures), pour un jour donné :
+ * même dessin et même geste que dans l'encart. Sert à la fenêtre « Modèles ».
+ */
+@Composable
+internal fun DayTimelineStrip(
+    selectedDate: LocalDate,
+    groupedByDate: Map<LocalDate, List<HourlyUiModel>>,
+    dailySunInfo: Map<LocalDate, DailySunInfo>,
+    dailyTides: Map<LocalDate, DailyTideInfo>,
+    windUnit: String,
+    idealSwellDirection: Int?,
+    surferLevel: String,
+    selectedHour: HourlyUiModel?,
+    onHourSelected: (HourlyUiModel) -> Unit
+) {
+    val hours = (groupedByDate[selectedDate] ?: emptyList()).sortedBy { it.rawTime }
+    if (hours.size < 2) return
+    val sun = dailySunInfo[selectedDate]
+    val sunrise = sun?.let { it.sunrise.hour + it.sunrise.minute / 60f } ?: 7f
+    val sunset = sun?.let { it.sunset.hour + it.sunset.minute / 60f } ?: 20f
+    val dayTides = dailyTides[selectedDate]?.let { tidesForDay(it, 0f, 24f) } ?: emptyList()
+    val tideCurve = dailyTides[selectedDate]?.let { tideCurveMarks(it) } ?: emptyList()
+    val scoring = hoursWithWindMemory(selectedDate, groupedByDate).associateBy { it.rawTime }
+    val ratings = hours.map { shown -> calculateSlotRating(scoring[shown.rawTime] ?: shown, idealSwellDirection, surferLevel, displayedWind = shown) }
+    val selectedIndex = selectedHour?.let { sel ->
+        val exact = hours.indexOfFirst { it.rawTime == sel.rawTime }
+        if (exact >= 0) exact else hours.indices.minByOrNull { abs(hours[it].rawTime.hour - sel.rawTime.hour) } ?: -1
+    } ?: -1
+    DailyTimelineBody(
+        hours = hours, ratings = ratings, selectedIndex = selectedIndex, onHourSelected = onHourSelected,
+        sunrise = sunrise, sunset = sunset, sunInfo = sun, ax0 = 0f, ax1 = 24f, windUnit = windUnit,
+        isDark = isDarkSurfaceTheme(), onSurfaceColor = MaterialTheme.colorScheme.onSurface, tideMarks = tideMarks(dayTides, 0f, 24f), tideCurve = tideCurve,
+        coefValue = dailyTides[selectedDate]?.coefficient, tidesEstimated = dailyTides[selectedDate]?.estimated == true, tidesAbroad = dailyTides[selectedDate]?.abroad == true,
+        beachFacing = idealSwellDirection, surferLevel = surferLevel
+    )
 }
 
 /** Position horizontale d'une heure (décimale) sur la largeur [w] (px), avec une petite marge de chaque côté. */

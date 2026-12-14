@@ -133,6 +133,19 @@ enum class WaveModel(
         displayName = "NOAA GFS Wave (WaveWatch III)",
         resolution = "16 km",
         description = "Le modèle de vagues américain, celui de Windguru : il voit loin, mais surestime souvent la période près de nos côtes."
+    ),
+    // Les deux modèles du service météo allemand : affichés dans la fenêtre « Modèles », pas comptés dans le consensus.
+    DWD_EWAM(
+        apiParam = "dwd_ewam",
+        displayName = "DWD EWAM",
+        resolution = "5 km",
+        description = "Le modèle de vagues européen du service météo allemand, maille fine, environ 3 jours et demi."
+    ),
+    DWD_GWAM(
+        apiParam = "dwd_gwam",
+        displayName = "DWD GWAM",
+        resolution = "25 km",
+        description = "Le modèle de vagues mondial du service météo allemand, 7 jours."
     )
 }
 

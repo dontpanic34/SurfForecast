@@ -84,6 +84,7 @@ fun MainScreen(
     // "clock" = heure pleine la plus proche (10h44 -> 11h), qui avance toute seule : avant,
     // "maintenant" n'était calculé qu'au chargement.
     var clock by remember { mutableStateOf(nearestHourLocalDateTime()) }
+    var showModels by remember { mutableStateOf(false) }
     LaunchedEffect(appVersion, viewModel.levelAnswers, viewModel.levelShift) { viewModel.reportStats(appVersion) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -722,6 +723,17 @@ fun MainScreen(
                                         )
                                     }
 
+                                    if (showModels) {
+                                        val now = nowLocalDateTime()
+                                        ModelsExplorerDialog(
+                                            groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
+                                            windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
+                                            initialHour = groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
+                                            onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
+                                            onDismiss = { showModels = false }
+                                        )
+                                    }
+
                                     if (showWeatherDetail) {
                                         WeatherDetailScreen(
                                             spotName = state.spotName,
@@ -979,6 +991,7 @@ fun MainScreen(
                                 hasWebcam = SurfWebcamHelper.hasCamera(state.spotName),
                                 onWebcam = { if (SurfWebcamHelper.hasCamera(state.spotName)) openLiveCam(state.spotName) else showNoWebcam = true },
                                 onSatellite = { showSatellite = true },
+                                onModels = { showModels = true },
                                 coachTargets = coachTargets
                             )
                         }
@@ -1531,6 +1544,7 @@ private fun BottomNavBar(
     hasWebcam: Boolean,
     onWebcam: () -> Unit,
     onSatellite: (() -> Unit)? = null,
+    onModels: (() -> Unit)? = null,
     coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1572,6 +1586,8 @@ private fun BottomNavBar(
                         contentAlignment = Alignment.Center
                     ) { Text("+", fontSize = 26.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
                 }
+                // « Modèles » : ce que dit chaque modèle, à l'heure qu'on veut (bouton fixe, demandé le 14 décembre).
+                if (onModels != null) Item(tr("Modèles"), false, onModels) { ModelsIcon(color = colors.onSurface, modifier = Modifier.size(20.dp)) }
                 Item(tr("Journal"), false, onJournal, Modifier.coachTarget("journal", coachTargets)) {
                     JournalIcon(color = colors.onSurface, modifier = Modifier.size(20.dp))
                 }
