@@ -196,6 +196,11 @@ fun ModelsExplorerDialog(
                         windUnit = windUnit, idealSwellDirection = idealSwellDirection, surferLevel = surferLevel,
                         selectedHour = shown, onHourSelected = { hour = it }
                     )
+                    // La barre d'ensoleillement d'« Actuellement » (même dessin, même geste) : on touche ou on glisse pour changer d'heure.
+                    if (shown != null && dayHours.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        TimeRuler(hours = dayHours, sun = dailySunInfo[date], selected = shown, onHourSelected = { hour = it })
+                    }
                     if (onOpenSettings != null) {
                         Text(
                             tr("Pour changer de modèle : Réglages."), fontSize = 13.sp, color = colors.primary,
