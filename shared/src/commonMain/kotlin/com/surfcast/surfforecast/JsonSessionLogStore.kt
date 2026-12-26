@@ -25,9 +25,25 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     private val json = Json { ignoreUnknownKeys = true }
     private val state = MutableStateFlow(load())
 
-    private fun load(): Data = prefs.getString(KEY, null)
+    private fun load(): Data = (prefs.getString(KEY, null)
         ?.let { runCatching { json.decodeFromString(Data.serializer(), it) }.getOrNull() }
-        ?: Data()
+        ?: Data()).withoutDuplicatePics()
+
+    /** Pics en double (même spot, même nom) : on garde le premier et on y rattache les sessions. */
+    private fun Data.withoutDuplicatePics(): Data {
+        val keep = mutableMapOf<Pair<String, String>, Long>()
+        val remap = mutableMapOf<Long, Long>()
+        val pics = microSpots.filter { pic ->
+            val key = pic.parentSpotName to pic.name.lowercase()
+            val first = keep[key]
+            if (first == null) { keep[key] = pic.id; true } else { remap[pic.id] = first; false }
+        }
+        if (remap.isEmpty()) return this
+        return copy(
+            microSpots = pics,
+            sessions = sessions.map { s -> remap[s.microSpotId]?.let { s.copy(microSpotId = it) } ?: s }
+        ).also { prefs.putString(KEY, json.encodeToString(Data.serializer(), it)) }
+    }
 
     private fun save(data: Data) {
         prefs.putString(KEY, json.encodeToString(Data.serializer(), data))

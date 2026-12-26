@@ -751,10 +751,13 @@ fun MainScreen(
                                         val todayTide = if (isShownSpot) state.dailyTides[today] else null
                                         val quiverBoards by viewModel.quiverBoards.collectAsState()
                                         // null tant que les pics du spot choisi ne sont pas lus.
-                                        val microSpots by produceState<List<MicroSpot>?>(null, sessionSpot) {
-                                            value = null
-                                            viewModel.microSpotsFor(sessionSpot).collect { value = it }
+                                        // La liste est marquée du spot pour lequel elle a été lue : juste après un
+                                        // changement de spot, l'ancienne liste ne doit pas passer pour « aucun pic ».
+                                        val loadedPics by produceState<Pair<String, List<MicroSpot>>?>(null, sessionSpot) {
+                                            val spot = sessionSpot
+                                            viewModel.microSpotsFor(spot).collect { value = spot to it }
                                         }
+                                        val microSpots = loadedPics?.takeIf { it.first == sessionSpot }?.second
 
                                         // J-1 / J-2 : conditions gardees par le journal des previsions
                                         // (la derniere prevision faite pour ce jour-la).

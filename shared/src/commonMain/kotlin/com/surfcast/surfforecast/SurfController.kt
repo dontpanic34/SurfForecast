@@ -1,6 +1,8 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import kotlinx.coroutines.flow.first
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -947,7 +949,13 @@ class SurfController(
 
     fun addMicroSpot(parentSpotName: String, name: String) {
         val dao = sessionLogStore ?: return
-        scope.launch { dao.insertMicroSpot(MicroSpot(parentSpotName = parentSpotName, name = name)) }
+        scope.launch {
+            // Jamais deux pics du même nom sur un même spot.
+            val existing = dao.getMicroSpotsForSpot(parentSpotName).first()
+            if (existing.none { it.name.equals(name, ignoreCase = true) }) {
+                dao.insertMicroSpot(MicroSpot(parentSpotName = parentSpotName, name = name))
+            }
+        }
     }
 
     fun updateMicroSpot(spot: MicroSpot) {
