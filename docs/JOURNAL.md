@@ -11,6 +11,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 26 décembre 2026
+- **Maquette « écran spot épuré » et carte « Où surfer ? »** (état : maquette en attente de validation) : `docs/maquettes/spot-epure.html`, idées tirées de l'ergonomie de Duckrew sans reprendre son écran : trio Au large / Période / Au bord avec repère humain, une seule frise (ensoleillement, houle, vent, marée) sous un curseur, phrase d'état de la mer, jours en barres colorées ; carte 2D des spots avec couches Houle et Vent et curseur d'heure.
 - **Pics « Montalivet » en double dans la fenêtre de session** (état : **en ligne** 1.0.582) : capture du propriétaire avec une quarantaine de pastilles « Montalivet ». Cause : après un changement de spot dans la fenêtre, la liste des pics restait un instant celle de l'ancien spot ; filtrée sur le nouveau, elle paraissait vide et la fenêtre créait le pic par défaut, à chaque changement. Corrigé à trois niveaux : la liste lue est marquée du spot pour lequel elle a été lue (`MainScreen.kt`) ; `addMicroSpot` ne crée jamais deux pics du même nom sur un spot ; au chargement, le journal du site fusionne les doublons existants (même spot, même nom) en gardant le premier et en y rattachant les sessions (`JsonSessionLogStore.kt`). Compilé pour le web, pas vu sur téléphone.
 
 ## 14 décembre 2026

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette écran spot épuré</title>
+<meta name="claude:search" content="Maquette de deux écrans de téléphone pour une appli de prévisions de surf : une fiche de spot épurée avec gros chiffres, frise horaire unique et barres de jours, et une carte des spots avec les couches houle et vent. On fait glisser le curseur d'heure et tout se met à jour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe8f0,#0b1622);--card:light-dark(#f4f8fb,#13212f);--ink:light-dark(#0f2233,#e9f1f7);--mute:light-dark(#5c7182,#8ea3b4);--navy:light-dark(#15466e,#5fa8dc);--sea:#1fa7a0;--sun:#f2b43c;--line:light-dark(#c9d6e0,#24384a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1100px;margin:auto;padding:28px 16px 8px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;color:var(--mute);max-width:68ch}
+.row{max-width:1100px;margin:auto;padding:16px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center}
+.col{width:360px;max-width:100%}
+.col h2{font-size:18px;margin:0 0 4px}.col>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.phone{background:var(--card);border-radius:34px;padding:18px 16px 14px;box-shadow:0 20px 50px #0b1f3a33;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top b{font-size:26px;font-weight:800}
+.chip{font-size:13px;color:var(--mute);background:var(--bg);border-radius:20px;padding:4px 10px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 6px}
+.trio small{display:block;color:var(--mute);font-size:13px}
+.trio strong{font-size:40px;font-weight:800;line-height:1}.trio strong i{font-size:16px;font-style:normal;font-weight:600;margin-left:2px}
+.trio em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.trio div:last-child{text-align:right}
+.profil{height:70px;margin:6px -16px 0}
+.phrase{font-size:16px;font-weight:600;margin:8px 0 14px}
+.frise{position:relative;margin-top:30px;user-select:none;touch-action:none;cursor:ew-resize}
+.lane{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:6px;height:34px}
+.lane span{font-size:13px;color:var(--mute);text-align:center}
+.lane svg,.lane .sun{height:26px;width:100%;display:block}
+.sun{border-radius:6px;background:linear-gradient(90deg,#26364a 0 8%,var(--sun) 14% 62%,#e98b3c 68%,#26364a 74% 100%)}
+.cur{position:absolute;top:-26px;bottom:18px;width:2px;background:var(--ink);pointer-events:none}
+.cur b{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);font-size:12px;padding:3px 8px;border-radius:12px;white-space:nowrap}
+.hours{display:flex;justify-content:space-between;padding-left:28px;font-size:12px;color:var(--mute)}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0;font-size:14px}
+.vals div{background:var(--bg);border-radius:10px;padding:6px 10px}.vals b{display:block;font-size:16px}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;align-items:end;margin-top:8px}
+.days button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:10px}
+.days i{display:block;width:70%;border-radius:4px}
+.days button[aria-pressed=true]{background:var(--navy);color:#fff}
+.days button:focus-visible{outline:2px solid var(--navy)}
+.map{height:470px;margin:10px -16px 0;position:relative;background:linear-gradient(160deg,#0f3550,#0b2436)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;transform:translate(-100%,-50%);background:#0e1d2bcc;color:#fff;font-size:13px;padding:4px 10px;border-radius:14px;white-space:nowrap;cursor:pointer;border:1px solid #ffffff22}
+.tag b{margin-right:5px}.tag.on{background:#fff;color:#0f2233}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:20px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:5px 12px;border-radius:16px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.legend{position:absolute;right:12px;bottom:12px;background:#0e1d2bcc;color:#fff;font-size:11px;border-radius:12px;padding:6px 10px;width:170px}
+.legend i{display:block;height:6px;border-radius:3px;margin-bottom:3px}
+.legend div{display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--navy);height:32px}
+.when{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:8px}
+.note{max-width:1100px;margin:auto;padding:0 16px 32px;color:var(--mute);font-size:14px}
+.note ul{padding-left:20px;margin:6px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.swell{animation:drift 6s linear infinite}@keyframes drift{to{stroke-dashoffset:-60}}
+</style>
+</head>
+<body>
+<header>
+<h1>Un écran spot qui se lit d'un coup d'œil</h1>
+<p>Deux propositions pour SurfLog, inspirées par l'ergonomie de Duckrew sans reprendre leur écran. Fais glisser la frise ou le curseur d'heure : tout bouge ensemble.</p>
+</header>
+
+<div class="row">
+<section class="col">
+<h2>1. Fiche du spot</h2>
+<p>Trio en gros, une seule frise pour tout, une phrase, les jours en barres.</p>
+<div class="phone">
+ <div class="top"><b>‹ Montalivet ›</b><span class="chip" id="meteo">☀ 9° · eau 15°</span></div>
+ <div class="trio">
+  <div><small>Au large</small><strong id="large">2<i>m</i></strong><em id="dir">ouest-nord-ouest</em></div>
+  <div><small>Période</small><strong id="per">13<i>s</i></strong><em>&nbsp;</em></div>
+  <div><small>Au bord</small><strong id="bord">1,6<i>m</i></strong><em id="corps">à l'épaule</em></div>
+ </div>
+ <svg class="profil" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 40 Q40 30 80 40 T160 40 T240 36 Q290 20 315 44 L360 52 L360 70 L0 70Z" fill="#1fa7a033"/>
+  <path id="vague" d="M0 40 Q40 30 80 40 T160 40 T240 36 Q290 20 315 44" fill="none" stroke="#1fa7a0" stroke-width="3"/>
+  <path d="M250 70 Q300 56 360 50 L360 70Z" fill="#d8c79a"/>
+  <circle cx="315" cy="44" r="5" fill="#fff"/>
+ </svg>
+ <p class="phrase" id="phrase">Vent de mer léger, mer ridée.</p>
+ <div class="frise" id="frise">
+  <div class="lane"><span>☀</span><div class="sun"></div></div>
+  <div class="lane"><span>≋</span><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path id="lh" fill="#1fa7a055" stroke="#1fa7a0"/></svg></div>
+  <div class="lane"><span>≈</span><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path id="lv" fill="#8ea3b433" stroke="#8ea3b4"/></svg></div>
+  <div class="lane"><span>⇅</span><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path id="lm" fill="#15466e44" stroke="#5fa8dc"/></svg></div>
+  <div class="cur" id="cur"><b id="heure">16 h</b></div>
+ </div>
+ <div class="hours"><span>6 h</span><span>9 h</span><span>12 h</span><span>15 h</span><span>18 h</span><span>21 h</span></div>
+ <div class="vals">
+  <div>Vent<b id="vent">9 km/h · mer</b></div>
+  <div>Marée<b id="maree">montante · PM 18 h 53</b></div>
+ </div>
+ <div class="days" id="days"></div>
+</div>
+</section>
+
+<section class="col">
+<h2>2. Carte « Où surfer ? »</h2>
+<p>Toute la côte, une étiquette par spot, couche Houle ou Vent.</p>
+<div class="phone">
+ <div class="top"><div class="seg" id="couche"><button aria-pressed="true" data-c="h">Houle</button><button aria-pressed="false" data-c="v">Vent</button></div><span class="chip">🔍</span></div>
+ <div class="map" id="map">
+  <svg viewBox="0 0 360 470" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M260 0 L250 60 L300 80 L285 130 L250 150 L262 210 L250 300 L238 360 L230 420 L150 445 L60 440 L0 450 L0 470 L360 470 L360 0Z" fill="#2d3b2e"/>
+   <g id="couchesvg" fill="none" stroke-width="2"></g>
+  </svg>
+  <div id="tags"></div>
+  <div class="legend"><i id="lg"></i><div id="lgt"></div></div>
+ </div>
+ <div class="when"><span id="quand">Samedi 16 h</span><span class="chip">Toucher un spot = sa fiche</span></div>
+ <input type="range" id="h2" min="6" max="21" value="16" aria-label="Heure">
+</div>
+</section>
+</div>
+
+<div class="note">
+<b>Ce qui change par rapport à SurfLog aujourd'hui</b>
+<ul>
+<li>Le trio Au large / Période / Au bord remplace les encarts en haut, avec la taille en repère humain (genou, taille, épaule, tête).</li>
+<li>Une seule frise : ensoleillement, houle, vent, marée sous un même curseur. Notre barre d'ensoleillement devient la première ligne.</li>
+<li>Les jours deviennent des barres colorées par taille : on repère jeudi tout de suite.</li>
+<li>La carte reprend « Où surfer ? » en 2D, sans la 3D.</li>
+</ul>
+Valeurs d'exemple (Montalivet, samedi 26 décembre).
+</div>
+
+<script>
+{
+const H=[...Array(16)].map((_,i)=>i+6);
+const large=[1.9,1.9,2,2,2,2,2,2,2,2,2.1,2.1,2.2,2.2,2.3,2.3];
+const per=[13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12];
+const vent=[6,6,7,7,8,8,8,9,9,9,10,12,14,13,12,11];
+const mer=[1,1,1,1,0,0,1,1,1,1,1,1,1,0,0,0];
+const tide=H.map(h=>-Math.cos((h-12.47)/12.42*2*Math.PI));
+const corps=b=>b<0.6?'aux genoux':b<1?'à la taille':b<1.4?'à la poitrine':b<1.8?"à l'épaule":b<2.2?'à la tête':'au-dessus de la tête';
+const fr=x=>String(x).replace('.',',');
+const path=(a,max)=>{const p=a.map((v,i)=>`${i/(a.length-1)*100} ${26-v/max*22}`);return `M0 26 L${p.join(' L')} L100 26Z`};
+document.getElementById('lh').setAttribute('d',path(large,3));
+document.getElementById('lv').setAttribute('d',path(vent,30));
+document.getElementById('lm').setAttribute('d',path(tide.map(t=>t+1),2.2));
+const frise=document.getElementById('frise'),cur=document.getElementById('cur');
+function show(i){
+ const b=Math.round(large[i]*0.78*10)/10;
+ document.getElementById('large').innerHTML=fr(large[i])+'<i>m</i>';
+ document.getElementById('per').innerHTML=per[i]+'<i>s</i>';
+ document.getElementById('bord').innerHTML=fr(b)+'<i>m</i>';
+ document.getElementById('corps').textContent=corps(b);
+ document.getElementById('heure').textContent=H[i]+' h';
+ document.getElementById('vent').textContent=vent[i]+' km/h · '+(mer[i]?'de mer':'de terre');
+ const up=tide[Math.min(i+1,15)]>tide[i];
+ document.getElementById('maree').textContent=(up?'montante':'descendante')+(up?' · PM 18 h 53':' · BM 12 h 28');
+ document.getElementById('phrase').textContent=mer[i]?(vent[i]<10?'Vent de mer léger, mer ridée.':'Vent de mer qui forcit, ça se hache.'):'Vent de terre, c\u2019est propre.';
+ const w=frise.clientWidth-28;cur.style.left=(28+i/15*w)+'px';
+}
+function pick(e){const r=frise.getBoundingClientRect();const x=(e.clientX-r.left-28)/(r.width-28);show(Math.max(0,Math.min(15,Math.round(x*15))))}
+frise.addEventListener('pointerdown',e=>{frise.setPointerCapture(e.pointerId);pick(e)});
+frise.addEventListener('pointermove',e=>{if(e.buttons)pick(e)});
+const ro=new ResizeObserver(()=>show(10));ro.observe(frise);
+const days=[['Sam.',26,1.6],['Dim.',27,2.1],['Lun.',28,2.1],['Mar.',29,1.8],['Mer.',30,2.1],['Jeu.',31,3.8],['Ven.',1,3.4],['Sam.',2,2.8]];
+const col=v=>v<2?'#1fa7a0':v<3?'#3fb6d8':'#5b8def';
+const dd=document.getElementById('days');
+dd.innerHTML=days.map((d,i)=>`<button aria-pressed="${i==0}"><i style="height:${8+d[2]*7}px;background:${col(d[2])}"></i>${d[0]}<b>${d[1]}</b></button>`).join('');
+dd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dd.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+const spots=[['La Torche',160,22,2,29],['La Sauzaie',255,155,1.5,27],['Montalivet',262,215,1.6,12],['Lacanau',258,262,1.7,11],['Biscarrosse',250,320,1.5,10],['Hossegor',236,400,1.5,10],['Mundaka',120,442,1.3,9]];
+let couche='h';
+const tags=document.getElementById('tags'),g=document.getElementById('couchesvg'),h2=document.getElementById('h2');
+function draw(){
+ const k=(+h2.value-6)/15;
+ document.getElementById('quand').textContent='Samedi '+h2.value+' h';
+ tags.innerHTML=spots.map(s=>{const v=couche=='h'?fr(Math.round((s[3]+k*0.5)*10)/10)+' m':Math.round(s[4]*(0.8+k*0.5))+' km/h';return `<span class="tag${s[0]=='Montalivet'?' on':''}" style="left:${s[1]/360*100}%;top:${s[2]/470*100}%"><b>${v}</b>${s[0]}</span>`}).join('');
+ if(couche=='h'){g.innerHTML=[...Array(12)].map((_,i)=>`<path class="swell" d="M-40 ${i*40-60} Q120 ${i*40-20} 300 ${i*40+60}" stroke="#2fd0c4" stroke-opacity="${0.25+0.04*i}" stroke-dasharray="40 20"/>`).join('');
+  document.getElementById('lg').style.background='linear-gradient(90deg,#0d3b4f,#1fa7a0,#5b8def,#b07cf0)';document.getElementById('lgt').innerHTML='<span>0</span><span>2</span><span>4</span><span>8 m</span>'}
+ else{g.innerHTML=[...Array(40)].map((_,i)=>{const x=(i*53)%240,y=(i*97)%440;return `<path class="swell" d="M${x} ${y} l${18+k*10} -4" stroke="#fff" stroke-opacity=".5" stroke-dasharray="10 50"/>`}).join('');
+  document.getElementById('lg').style.background='linear-gradient(90deg,#14223a,#6f8fb0,#e8d9a6,#f2b43c)';document.getElementById('lgt').innerHTML='<span>0</span><span>20</span><span>40</span><span>90 km/h</span>'}
+}
+document.getElementById('couche').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;couche=b.dataset.c;document.querySelectorAll('#couche button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+h2.addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>
