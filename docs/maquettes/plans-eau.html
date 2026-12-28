@@ -73,7 +73,7 @@ function card(el){
   // la crête de la houle
   s+=`<path d="${path(crestY)}" fill="none" stroke="#ff9a3c" stroke-width="3"/>`;
   // la nuit
-  s+=`<rect width="360" height="${H}" fill="url(#n${id})"/>`;
+  
   // axe A
   if(mode==='A')[1,2,3].forEach(v=>s+=`<text x="4" y="${baseA-v*k+4}" font-size="11" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.6" paint-order="stroke">${v}</text>`);
   // marée : étiquettes sur la ligne de l'eau
