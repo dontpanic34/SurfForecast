@@ -81,19 +81,60 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                     view?.evaluateJavascript(if (c.isViewsurfPlayer) INLINE_AUTOPLAY_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS, null)
                 }
             }
-            // Un toucher simple : caméra suivante. Le reste (deux doigts, glisser) n'est pas gardé ici.
+        }
+    }
+    // Le cadre qui découpe l'image : la webcam y zoome à deux doigts (de ×1 à ×4) et se déplace d'un doigt une fois zoomée,
+    // sans toucher au zoom de l'appli. Un toucher : caméra suivante ; deux touchers : retour à ×1.
+    val frame = remember {
+        // Le cadre intercepte tous les touchers (sinon la page de la webcam les prendrait avant lui).
+        object : android.widget.FrameLayout(context) {
+            override fun onInterceptTouchEvent(ev: MotionEvent): Boolean = true
+        }.apply {
+            clipChildren = true
+            clipToOutline = true
+            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            addView(webView)
+            fun clampPan() {
+                val s = webView.scaleX
+                val mx = width * (s - 1f) / 2f
+                val my = height * (s - 1f) / 2f
+                webView.translationX = webView.translationX.coerceIn(-mx, mx)
+                webView.translationY = webView.translationY.coerceIn(-my, my)
+            }
+            val scaler = android.view.ScaleGestureDetector(context, object : android.view.ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                override fun onScale(d: android.view.ScaleGestureDetector): Boolean {
+                    val s = (webView.scaleX * d.scaleFactor).coerceIn(1f, 4f)
+                    webView.scaleX = s; webView.scaleY = s
+                    clampPan()
+                    return true
+                }
+            })
             val taps = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
                 override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
                     if (countState.value > 1) index = (index + 1) % countState.value
                     return true
                 }
+                override fun onDoubleTap(e: MotionEvent): Boolean {
+                    webView.scaleX = 1f; webView.scaleY = 1f; webView.translationX = 0f; webView.translationY = 0f
+                    return true
+                }
+                override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+                    if (webView.scaleX <= 1f || e2.pointerCount > 1) return false
+                    webView.translationX -= dx; webView.translationY -= dy
+                    clampPan()
+                    return true
+                }
             })
-            setOnTouchListener { _, event -> taps.onTouchEvent(event); false }
+            // Le cadre garde tous les gestes : la page de la webcam ne reçoit plus les touchers (elle n'en a pas besoin).
+            setOnTouchListener { v, event ->
+                v.parent?.requestDisallowInterceptTouchEvent(true)
+                scaler.onTouchEvent(event); taps.onTouchEvent(event); true
+            }
         }
     }
     DisposableEffect(Unit) {
         onDispose {
-            (webView.parent as? ViewGroup)?.removeView(webView)
+            AppZoom.camRect = null
             webView.destroy()
         }
     }
@@ -101,8 +142,8 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
 
     Box(modifier = modifier.background(Color.Black)) {
         AndroidView(modifier = Modifier.fillMaxSize(), factory = {
-            (webView.parent as? ViewGroup)?.removeView(webView)
-            webView
+            (frame.parent as? ViewGroup)?.removeView(frame)
+            frame
         })
         val chip = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xB3081018)).padding(horizontal = 7.dp, vertical = 3.dp)
         Text("● LIVE", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color.White,

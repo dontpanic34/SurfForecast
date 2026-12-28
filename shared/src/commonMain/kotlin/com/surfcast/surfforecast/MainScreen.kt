@@ -37,6 +37,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextOverflow
@@ -1470,13 +1471,15 @@ fun DynamicCardsSection(
                                 val density = androidx.compose.ui.platform.LocalDensity.current
                                 var camTop by remember { mutableStateOf(0f) }
                                 BoxWithConstraints(modifier = Modifier.padding(top = 6.dp).fillMaxWidth()
-                                    .onGloballyPositioned { camTop = it.positionInRoot().y }) {
+                                    // Position lue sans zoom de l'appli : la taille de la webcam ne bouge pas pendant un zoom (sinon elle rechargeait).
+                                    .onGloballyPositioned { if (AppZoom.scale == 1f) camTop = it.positionInRoot().y }) {
                                     val wanted = maxWidth / ratio
                                     val viewport = CardGear.listState?.layoutInfo?.viewportSize?.height ?: 0
                                     val left = with(density) { (CardGear.listTopY + viewport - camTop).toDp() } - 22.dp
                                     val h = if (viewport > 0 && camTop > 0f) minOf(wanted, left) else wanted
                                     if (h >= 80.dp) cam(spotName, { InlineCamHost.openFull(spotName) },
-                                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp)))
+                                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp))
+                                            .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
                                 }
                             }
                         }

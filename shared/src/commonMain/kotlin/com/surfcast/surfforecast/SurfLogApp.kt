@@ -21,6 +21,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -130,9 +132,12 @@ private fun PinchZoomBox(content: @Composable () -> Unit) {
             .fillMaxSize()
             .clipToBounds()
             .onSizeChanged { size = it }
+            .onGloballyPositioned { AppZoom.origin = it.positionInRoot() }
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    // Sur la webcam intégrée, c'est l'image qui zoome, pas l'appli.
+                    if (AppZoom.camRect?.contains(down.position + AppZoom.origin) == true) return@awaitEachGesture
                     do {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         if (event.changes.count { it.pressed } >= 2) {
@@ -147,11 +152,13 @@ private fun PinchZoomBox(content: @Composable () -> Unit) {
                                 moved.y.coerceIn(size.height * (1f - newScale), 0f)
                             )
                             scale = newScale
+                            AppZoom.scale = newScale
                             event.changes.forEach { if (it.positionChanged()) it.consume() }
                         }
                     } while (event.changes.any { it.pressed })
                     if (scale < 1.05f) {
                         scale = 1f
+                        AppZoom.scale = 1f
                         offset = Offset.Zero
                     }
                 }

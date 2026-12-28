@@ -109,3 +109,10 @@ object InlineCamHost {
     var content: (@androidx.compose.runtime.Composable (spotName: String, onFullscreen: () -> Unit, modifier: androidx.compose.ui.Modifier) -> Unit)? = null
     var openFull: (String) -> Unit = {}
 }
+
+/** Zoom à deux doigts de toute l'appli : son échelle, et la zone de la webcam intégrée, qui a son zoom à elle. */
+object AppZoom {
+    var scale by mutableStateOf(1f)
+    var camRect: androidx.compose.ui.geometry.Rect? = null
+    var origin: androidx.compose.ui.geometry.Offset = androidx.compose.ui.geometry.Offset.Zero
+}
