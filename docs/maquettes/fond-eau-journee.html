@@ -18,7 +18,7 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>Le fond de l'eau suit la journée</h1>
-<p class="i">Notre courbe ne change pas. <b>La journée est coupée en 4 blocs</b> (matin, midi, après-midi, soir ; la nuit prend le bloc voisin). Chaque bloc a <b>un seul plan d'eau en photo</b>, choisi selon le vent : glassy, ridé, haché ou démonté, fondus sur environ 25 px aux limites. Pas de vague collée par-dessus : la taille des vagues, c'est la courbe ; le vent, ce sont les flèches. Règle la houle et le vent de chaque bloc à droite.</p>
+<p class="i">Notre courbe ne change pas. <b>La journée est coupée en 4 blocs</b> (matin, midi, après-midi, soir ; la nuit prend le bloc voisin). Chaque bloc a <b>un seul plan d'eau en photo</b>, choisi selon le vent : glassy, ridé, haché ou démonté, fondus selon une règle fixe : les plans d'eau ont la même couleur ligne par ligne (seule la texture change), le fondu est centré sur la limite, large d'une heure de jour, en courbe douce. Deux blocs voisins avec la même mer ne font qu'un. Pas de vague collée par-dessus : la taille des vagues, c'est la courbe ; le vent, ce sont les flèches. Règle la houle et le vent de chaque bloc à droite.</p>
 <div class="wrap"><div class="col"><h2>La mer suit la prévision</h2><div class="card" data-mode="A"></div></div>
 <div class="notes"><b>Régler chaque bloc</b><div id="ctl"></div><b>Ce que ça choisit</b><ul id="blocs"></ul><b>La règle</b><ul><li>Vent de mer : glassy &lt; 5 km/h (ou vent de terre), ridée &lt; 12, hachée &lt; 22, démontée au-delà.</li></ul></div></div>
 <script>
@@ -85,8 +85,10 @@ function card(el){
     const eau=O<5?'glassy':O<12?'ridee':O<22?'hachee':'demontee';
     return {a,b,S,taille,periode,eau,vague:`vague-${taille}-${periode}`}});
   window.__BL=BL;
-  const XB=BND.map(xOf), F=12;                                // fondu : 12 px de chaque côté d'une limite
-  const wOf=(i,x)=>(i===0?1:cl((x-(XB[i-1]-F))/(2*F)))*(i===3?1:cl(((XB[i]+F)-x)/(2*F)));
+  // Règle du fondu : centré sur la limite, large d'une heure de jour (une case, ±1/2 case), courbe douce (smoothstep),
+  // les deux poids font toujours 1 ; les plans d'eau ont la même couleur ligne par ligne, seule la texture change.
+  const XB=BND.map(xOf), F=360/CELLS.length/2, ss=u=>{u=cl(u);return u*u*(3-2*u)};
+  const wOf=(i,x)=>(i===0?1:ss((x-(XB[i-1]-F))/(2*F)))*(i===3?1:1-ss((x-(XB[i]-F))/(2*F)));
   // Les vagues restent dans le graphe de la houle (au-dessus du zéro de l'axe) ; en dessous, la marée n'est que le plan d'eau.
   // Aucune déformation : par bloc, le plan d'eau et la vague gardent leurs proportions et se répètent côte à côte.
   // La vague est posée à plat, son horizon à la hauteur moyenne de la courbe dans le bloc ; sa taille suit la houle du bloc.
@@ -95,13 +97,13 @@ function card(el){
   BL.forEach((B,i)=>{const gid=`bk${id}${i}`;let st='';for(let x=0;x<=360;x+=3)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${wOf(i,x).toFixed(3)}"/>`;
     // hauteur moyenne de la courbe dans le bloc (la nuit comprise pour le premier et le dernier)
     const a=i===0?0:B.a,b=i===3?24:B.b;let cy=0,n=0;for(let h=a;h<=b;h+=0.25){cy+=crestY(h);n++}cy/=n;
-    const PH=150,PW=PH*1808/512;                                      // plan d'eau : proportions d'origine
+    const PH=150,PW=PH*1808/512,PY=Math.min(...[...Array(97)].map((_,k)=>crestY(k/4)));   // même position de motif pour tous les blocs                                      // plan d'eau : proportions d'origine
     const VH=28+B.S*30,VW=VH*1029/398,HZ=45/398;                      // vague : proportions d'origine, taille selon la houle
     const vy=cy-HZ*VH;
     s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
-      <pattern id="pe${gid}" patternUnits="userSpaceOnUse" x="0" y="${cy}" width="${PW}" height="${PH}"><image href="img/b-eau-${B.eau}.webp" width="${PW}" height="${PH}"/></pattern>
+      <pattern id="pe${gid}" patternUnits="userSpaceOnUse" x="0" y="${PY}" width="${PW}" height="${PH}"><image href="img/b-eau-${B.eau}.webp" width="${PW}" height="${PH}"/></pattern>
       <pattern id="pv${gid}" patternUnits="userSpaceOnUse" x="${i*97}" y="${vy}" width="${VW}" height="${VH}"><image href="img/b-${B.vague}.webp" width="${VW}" height="${VH}"/></pattern></defs>`;
-    s+=`<g mask="url(#m${gid})"><rect x="0" y="${cy}" width="360" height="${H-cy}" fill="url(#pe${gid})"/></g>`;});
+    s+=`<g mask="url(#m${gid})"><rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#pe${gid})"/></g>`;});
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
