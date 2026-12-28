@@ -99,6 +99,11 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .dcard .sky .sunb{position:absolute;width:90px;height:90px;right:30px;top:-20px;border-radius:50%;background:radial-gradient(circle,#ffd98a88 0,#ffd98a22 45%,transparent 70%)}
 .dcard .dt,.dcard .verdict,.dcard .big,.dcard .mot{text-shadow:0 1px 3px #0009}
 .dcard .big>div{border-color:#ffffff22}.dcard .seg{background:#0b162488!important}
+
+/* Note et météo sur la 1re ligne, phrase et marée sur la 2e. */
+.v1{display:flex;align-items:baseline;gap:8px;padding:8px 14px 0}.v1 b{font-size:18px;color:var(--or);font-weight:800;white-space:nowrap}.v1 .wx{margin-left:auto}
+.v2{display:flex;align-items:baseline;gap:8px;padding:1px 14px 2px;font-size:12.5px;color:#d5dee8}.v2 #vt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard .v1,.dcard .v2{text-shadow:0 1px 3px #0009}
 </style>
 </head>
 <body>
@@ -110,8 +115,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
  <div class="dcard" id="dcard"><div class="sky" id="skyl" aria-hidden="true"></div>
- <div class="dt"><b id="dtl">Lun. 28 déc. · 17 h</b><div class="wx" id="wx"></div></div>
- <div class="verdict"><b id="vh">17 h · Challengeant</b><div class="vl"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div></div>
+ <div class="v1"><b id="vh">17 h · Challengeant</b><div class="wx" id="wx"></div></div>
+ <div class="v2"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div><b id="dtl" hidden></b>
  <div class="big">
   <div id="harw" class="arw"><small>Houle <span class="kjt">1277 kJ</span></small><b id="bh">2,0<i>m</i></b><span class="ar1" style="color:var(--sky);transform:rotate(26deg)">➤</span><span class="ln2 v2">0,6 m <span class="ar2" style="transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh"></em></div>
   <div><small>Période</small><b id="bp">12<i>s</i></b><span class="ln2 v2">8 s</span><em></em></div>
@@ -156,7 +161,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Un seul encart</b> : plus de rectangle du graphique posé dans un encart. Le ciel de la journée (nuages, soleil, pluie, comme dans l'appli) passe derrière tout, de la date jusqu'à la marée, dans un encart aux coins arrondis.</li>
 <li><b>Mer et plage texturées</b> : en attendant des images générées (Gemini ou ChatGPT), un reflet sur l'eau et un grain de sable remplacent les aplats.</li>
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
-<li><b>Ligne date et météo</b> : « Lun. 28 · 17 h  ⛅ 15°  ☁ 65 %  UV 1 » (la pluie en mm remplace les nuages quand il pleut).</li>
+<li><b>Deux lignes au lieu de trois</b> : « 17 h · Challengeant » et la météo sur la 1re ligne, la phrase et la marée sur la 2e. Le jour se lit dans la bande des 7 jours.</li>
+<li><b>Météo</b> (ancienne ligne date) : « Lun. 28 · 17 h  ⛅ 15°  ☁ 65 %  UV 1 » (la pluie en mm remplace les nuages quand il pleut).</li>
 <li><b>Température de l'eau dans la mer</b> du graphique, en bas à droite (« 🌡 13° »), là où on la cherche.</li>
 <li><b>Ligne date et météo</b> : « Lun. 28 déc. · 17 h », puis la météo de l'heure choisie (ciel et ressenti, eau, nuages ou pluie, UV). Le titre en orange ne garde que la note (« Challengeant »).</li>
 <li><b>Actuellement réduit</b> : la barre des heures (plus fine) et la phrase en entier, sur deux lignes au plus (« 🌙 Cette nuit : … » la nuit, la phrase de l'heure en cours le jour). Plus de titre « Actuellement 18 h · Nuit », plus de grande marge.</li>
@@ -295,7 +301,7 @@ function draw(){
  document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='rafales '+cv(gust[sel]);
  // la mesure en direct ne vaut que pour maintenant
  const isNow=H[sel]==now;document.getElementById('lh').innerHTML=isNow?'bouée 3,1 m · 12 s':'';document.getElementById('lv').innerHTML=isNow?'station 6 km/h NO':'';
- document.getElementById('vh').textContent=(wind[sel]>=16?'Venté':'Challengeant');
+ document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
  document.getElementById('dtl').textContent=DAYS[dsel].l+' · '+H[sel]+' h';
  document.getElementById('vt').textContent=wind[sel]>=16?'Gros et venté':'Gros, accessible';
 }
