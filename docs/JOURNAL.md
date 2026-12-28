@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Maquette `fond-eau-journee.html` : raccord vagues/eau refait. L'eau part maintenant du liseré, sous les vagues. Le pied des vagues se fond dans cette eau (masque vertical, seule la crête reste photo), et le clapot et les moutons passent par-dessus les vagues : la même écume partout, sans ligne au niveau de la mer.
 - Maquette `fond-eau-journee.html` : les vagues de profil remplacent la courbe. Dans chaque bloc, des vagues posées sur la mer (zéro de l'axe), à la taille de la houle, sans déformation, propres ou ventées selon le vent, dessinées de droite à gauche. Le liseré orange suit leur contour, relevé au pixel. En dessous, la même eau avec son écume. Images détourées dans `img/p-*.webp`, avec le reste de magenta retiré et le pied fondu dans l'eau.
 - Vagues de profil (Gemini) : première reçue, `images-generees/profil-petite-propre.webp` (petite, propre). Puis les 7 autres (`profil-{petite,moyenne,grosse,enorme}-{propre,ventee}.webp`) : série complète. Le niveau de la mer est au même endroit sur les 8 (514 px sur 704), et la taille monte bien de la petite à l'énorme.
 - Maquette `fond-eau-journee.html` : quand la houle est grosse, l'image d'eau se répétait en hauteur et laissait une bande claire dans la marée. Elle couvre maintenant toujours toute la hauteur de l'eau : la même eau partout, de la courbe au sable.

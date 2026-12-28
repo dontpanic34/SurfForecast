@@ -67,7 +67,6 @@ function card(el){
   const id=mode;let s=`<defs>
    <linearGradient id="n${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR-.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR+.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS-.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS+.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="1" stop-color="#0b1624" stop-opacity=".55"/></linearGradient>
    <linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8aa3"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
-   <clipPath id="wv${id}"><path d="M0,${baseA-14} L360,${baseA-14} L360,${waterY(24)} ${(()=>{let d='';for(let h=24;h>=0;h-=0.25)d+=' L'+xOf(h).toFixed(1)+' '+waterY(h).toFixed(1);return d})()} Z"/></clipPath>
    <clipPath id="wt${id}"><path d="${path(waterY)} L360,${BOT} L0,${BOT}Z"/></clipPath>
   </defs>`;
   s+=`<rect width="360" height="${H}" fill="url(#sk${id})"/>`;
@@ -105,13 +104,15 @@ function card(el){
   const calque=(k,img,f,dx,dy,op=1)=>{const gid=`cq${id}${k}`;let st='';for(let x=0;x<=360;x+=3)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${(f(hOf(x))*op).toFixed(3)}"/>`;
     s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
       <pattern id="p${gid}" patternUnits="userSpaceOnUse" x="${dx}" y="${PY+dy}" width="${TW}" height="${TH}"><image href="img/${img}.webp" width="${TW}" height="${TH}"/></pattern></defs>`;
-    s+=`<rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#p${gid})" mask="url(#m${gid})" style="mix-blend-mode:screen"/>`;};
+    s+=`<rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#p${gid})" mask="url(#m${gid})" clip-path="url(#wv${id})" style="mix-blend-mode:screen"/>`;};
+  const s0=s;s='';
   calque(0,'c-clapot',fC,0,0);
   calque(1,'c-moutons',fM,0,0);
   // démontée : les couches en plus ne tombent jamais au même endroit (décalées, une sur deux retournée)
   calque(2,'c-moutons',fD,-TW*0.34,TH*0.37);
   calque(3,'c-moutons-inv',fD,-TW*0.63,TH*0.64);
   calque(4,'c-moutons-inv',fD,-TW*0.17,TH*0.18);
+  const CQ=s;s=s0;
   s+=`</g>`;
   // Les vagues de profil, posées sur la mer (zéro de l'axe), à la taille de la houle du bloc, sans déformation.
   // Elles se suivent dans chaque bloc ; on les dessine de droite à gauche pour que la lèvre de chaque vague passe devant la suivante.
@@ -121,10 +122,15 @@ function card(el){
     const xa=i===0?0:xOf(B.a), xb=i===3?360:xOf(B.b), step=Math.max(28,w*0.42), n=Math.max(1,Math.round((xb-xa)/step));
     for(let j=0;j<n;j++){const c=xa+(j+0.5)*(xb-xa)/n, left=c-w*0.55;WV.push({img:`p-${taille}-${vent}`,left,w,hh,top:baseA-(P.h-2)*sc,P,S:B.S});
       for(let x=Math.max(0,Math.ceil(left));x<=Math.min(360,left+w);x++){const f=(x-left)/w*100,a=Math.floor(f),u=f-a,pp=P.p[Math.min(100,a)]*(1-u)+P.p[Math.min(100,a+1)]*u;env[x]=Math.max(env[x],pp*B.S*k)}}});
-  WV.sort((a,b)=>b.left-a.left).forEach(v=>s+=`<image href="img/${v.img}.webp" x="${v.left.toFixed(1)}" y="${v.top.toFixed(1)}" width="${v.w.toFixed(1)}" height="${v.hh.toFixed(1)}"/>`);
+  s+=`<defs><linearGradient id="fw${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".97" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mw${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fw${id})"/></mask></defs>`;
+  // seul le haut des vagues (crête et face) reste photo ; leur pied se fond dans l'eau de l'appli
+  WV.sort((a,b)=>b.left-a.left).forEach(v=>s+=`<image href="img/${v.img}.webp" x="${v.left.toFixed(1)}" y="${v.top.toFixed(1)}" width="${v.w.toFixed(1)}" height="${v.hh.toFixed(1)}" mask="url(#mw${id})"/>`);
   // le liseré épouse le contour des vagues
   const lisY=x=>baseA-env[Math.max(0,Math.min(360,Math.round(x)))];
   let ld='';for(let x=0;x<=360;x++)ld+=(x?' L':'M')+x+' '+lisY(x).toFixed(1);
+  s+=`<defs><clipPath id="wv${id}"><path d="${ld} L360,${waterY(24)} ${(()=>{let d='';for(let h=24;h>=0;h-=0.25)d+=' L'+xOf(h).toFixed(1)+' '+waterY(h).toFixed(1);return d})()} Z"/></clipPath></defs>`;
+  // le clapot et les moutons passent aussi sur les vagues : la même écume partout, aucun raccord
+  s+=CQ;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
   // la ligne de l'eau, et l'écume au bord
