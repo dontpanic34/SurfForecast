@@ -64,12 +64,12 @@ function card(el){
   // nuages simples
   [[60,52,40],[190,40,55],[300,64,36]].forEach(([x,y,r])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.32}" fill="#fff" opacity=".35"/>`);
   // le sable (la plage en pente douce vers la gauche)
-  s+=`<image href="img/sable.webp" x="0" y="${baseA}" width="360" height="${BOT-baseA}" preserveAspectRatio="xMidYMid slice"/>`;
+  s+=`<image href="img/sable.webp" x="${(360-(BOT-baseA)*8)/2}" y="${baseA}" width="${(BOT-baseA)*8}" height="${BOT-baseA}" preserveAspectRatio="xMidYMid slice"/>`;
   // les vagues : texture de surface selon le vent, par tranches d'heures
   s+=`<g clip-path="url(#wv${id})">`;
   // une seule mer pour toute la journée : celle des conditions du jour (le vent le plus fréquent de jour), fixe
   {const cnt={};for(let h=Math.ceil(SR);h<SS;h++)cnt[kind(h)]=(cnt[kind(h)]||0)+1;const kd=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-6;
-   s+=`<image href="img/surface-${kd}.webp" x="0" y="${y0}" width="360" height="${H}" preserveAspectRatio="xMidYMin slice"/>`;}
+   {const ih=kd==='lisse'?335:400,ww=900*Math.max(1,(H-y0)/(900*ih/2000));s+=`<image href="img/surface-${kd}.webp" x="${(360-ww)/2}" y="${y0}" width="${ww}" height="${ww*ih/2000}" preserveAspectRatio="none"/>`;}}
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
