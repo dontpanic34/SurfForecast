@@ -18,14 +18,14 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>La journée en « plage vue de côté »</h1>
-<p class="i">Une seule bande de 0 h à 24 h. <b>Le sable</b> en bas. <b>L'eau monte et descend sur le sable</b> : c'est la marée. <b>Les vagues</b> sont posées sur l'eau, et leur hauteur suit la houle (le haut est la courbe orange). <b>Une seule mer pour toute la journée</b> : celle de l'heure choisie (lisse si tu regardes le matin offshore, hachée l'après-midi onshore) ; elle change quand tu glisses le doigt. Le vent de chaque heure reste lisible par les flèches colorées. Le trait de l'heure suit le doigt ; l'heure est juste sous le point de la houle. Deux façons de régler l'échelle, côte à côte. Glisse le doigt ou la souris.</p>
+<p class="i">Une seule bande de 0 h à 24 h. <b>Le sable</b> en bas. <b>L'eau monte et descend sur le sable</b> : c'est la marée. <b>Les vagues</b> sont posées sur l'eau, et leur hauteur suit la houle (le haut est la courbe orange). <b>Une seule mer pour toute la journée</b> : celle des conditions du jour (le vent le plus fréquent entre le lever et le coucher) ; elle ne change pas quand tu glisses le doigt. Le vent de chaque heure reste lisible par les flèches colorées. Le trait de l'heure suit le doigt ; l'heure est juste sous le point de la houle. Deux façons de régler l'échelle, côte à côte. Glisse le doigt ou la souris.</p>
 <div class="wrap">
  <div class="col"><h2>A. Axe de la houle fixe</h2><p class="s">En bas, la plage : l'eau monte sur le sable (marée haute, plus de sable) ou se retire (marée basse, la plage se découvre). Au-dessus, les vagues sur un axe fixe (1, 2, 3 m), comme aujourd'hui.</p><div class="card" data-mode="A"></div></div>
  <div class="col"><h2>B. Houle posée sur l'eau</h2><p class="s">La marée bouge plus (40 % de la hauteur) et les vagues partent de la surface de l'eau. Pas d'axe : une petite toise au curseur dit la hauteur.</p><div class="card" data-mode="B"></div></div>
  <div class="notes"><b>À regarder</b><ul>
   <li><b>La marée</b> : plus de courbe à part ; c'est le niveau de l'eau sur le sable. Pleine et basse mer, et le coef, sont écrits sur la ligne de l'eau.</li>
   <li><b>La houle</b> : la bande de vagues gonfle quand la houle monte (ici vers 14 h).</li>
-  <li><b>Le vent</b> : une seule texture pour toute la bande, celle de l'heure choisie (pas de patchwork). Pour la journée entière, ce sont les flèches colorées en haut.</li>
+  <li><b>Le vent</b> : une seule texture pour toute la bande, celle des conditions du jour (pas de patchwork). Pour la journée entière, ce sont les flèches colorées en haut.</li>
   <li><b>Le ciel</b> reste le fond (nuages, pluie).</li>
   <li>Le ruban du jour et la bande de marée disparaissent : la nuit est un voile sombre sur toute la bande.</li>
   <li>Le choix entre A et B : A garde une lecture précise de la houle ; B montre mieux que la marée change le spot.</li>
@@ -68,8 +68,8 @@ function card(el){
   s+=`<image href="img/sable.webp" x="0" y="${mode==='A'?baseA:BOT-tideRange-30}" width="360" height="${mode==='A'?BOT-baseA:tideRange+30}" preserveAspectRatio="xMidYMid slice"/>`;
   // les vagues : texture de surface selon le vent, par tranches d'heures
   s+=`<g clip-path="url(#wv${id})">`;
-  // une seule mer pour toute la journée : celle de l'heure choisie (elle change quand on glisse le doigt)
-  {const kd=kind(sel),y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-6;
+  // une seule mer pour toute la journée : celle des conditions du jour (le vent le plus fréquent de jour), fixe
+  {const cnt={};for(let h=Math.ceil(SR);h<SS;h++)cnt[kind(h)]=(cnt[kind(h)]||0)+1;const kd=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-6;
    s+=`<image href="img/surface-${kd}.webp" x="0" y="${y0}" width="360" height="${H}" preserveAspectRatio="xMidYMin slice"/>`;}
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
