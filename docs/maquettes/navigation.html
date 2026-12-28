@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : la navigation</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 16px;max-width:900px}
+.row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.ph{width:300px;background:#0d1620;border-radius:26px;padding:12px 10px;box-sizing:border-box;border:1px solid #1d2a38}
+.ph h2{font-size:14px;margin:4px 6px 10px}
+.top{display:flex;align-items:center;gap:6px;font-size:12px}
+.pill{padding:5px 10px;border-radius:99px;background:#1a2836;color:#9fb2c2;font-weight:700}.pill.on{background:#7cc7f0;color:#0b1624}
+.ic{width:26px;height:26px;border-radius:50%;background:#1a2836;display:flex;align-items:center;justify-content:center;font-size:13px}
+.sp{flex:1}
+.blk{border-radius:12px;margin:8px 0;display:flex;align-items:center;justify-content:center;color:#cfe0ec;font-weight:700;font-size:12px}
+.cam{height:120px;background:#111}.day{height:250px;background:linear-gradient(#56708a,#2f8f99 60%,#5f4d31 85%)}
+.nav{display:flex;justify-content:space-around;align-items:center;border-top:1px solid #1d2a38;padding:8px 0 2px;font-size:10.5px;color:#9fb2c2;text-align:center}
+.nav div span{display:block;font-size:17px}
+.plus{width:42px;height:42px;border-radius:50%;background:#7cc7f0;color:#0b1624;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:auto}
+.notes{max-width:300px;color:#c6d3de;font-size:13px}.notes li{margin:0 0 6px}
+.tabs{display:flex;gap:6px;margin:4px 0 8px}.tabs span{flex:1;text-align:center;padding:5px;border-radius:9px;background:#1a2836;font-weight:800;font-size:12px}.tabs .on{background:#7cc7f0;color:#0b1624}
+.lst div{background:#152230;border-radius:10px;padding:8px 10px;margin:0 0 6px;font-size:12px;display:flex;justify-content:space-between}
+.map{height:150px;border-radius:12px;background:radial-gradient(circle at 60% 40%,#2c6f7a,#0e2b36);position:relative;margin-bottom:8px}
+.map i{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.add{background:#7cc7f0;color:#0b1624;border-radius:12px;padding:10px;text-align:center;font-weight:900;margin:4px 0 10px}
+</style></head><body>
+<h1>La navigation, simplifiée</h1>
+<p class="i">L'écran des prévisions a déjà la webcam et la journée : les onglets Prévisions et Webcam ne servent plus. Proposition : une barre du bas à 3 boutons seulement. <b>Où surfer ?</b> (avec la vue satellite dedans, en Jour et Semaine), le <b>+</b> qui ouvre le journal, et <b>Réglages</b>. Les modèles passent dans l'engrenage de la journée. L'écran gagne de la hauteur.</p>
+<div class="row">
+ <div class="ph"><h2>1. Prévisions (écran d'accueil)</h2>
+  <div class="top"><span class="ic">🔍</span><span class="pill on">Montalivet</span><span class="pill">Hourtin</span><span class="sp"></span><span class="ic">☀</span></div>
+  <div class="blk cam">Webcam</div>
+  <div class="blk day">Semaine + journée</div>
+  <div class="nav"><div><span>🧭</span>Où surfer ?</div><div><div class="plus">+</div></div><div><span>⚙</span>Réglages</div></div>
+ </div>
+ <div class="ph"><h2>2. Où surfer ? (Jour / Semaine)</h2>
+  <div class="tabs"><span class="on">Jour</span><span>Semaine</span></div>
+  <div class="map"><i style="left:30%;top:30%;background:#38c976"></i><i style="left:55%;top:55%;background:#ffd34d"></i><i style="left:72%;top:25%;background:#ff9a3c"></i></div>
+  <div class="lst"><div><b>Hourtin</b><span>14 h · Très bon</span></div><div><b>Montalivet</b><span>10 h · Bon</span></div><div><b>Hossegor</b><span>16 h · Moyen</span></div></div>
+  <p style="color:#8ea3b4;font-size:12px;margin:6px 2px 0">La vue satellite (le film et tes pics) est la carte du haut. En Semaine : le meilleur jour de chaque spot.</p>
+ </div>
+ <div class="ph"><h2>3. Le + ouvre le journal</h2>
+  <div class="add">＋ Nouvelle session</div>
+  <div class="lst"><div><b>Dim 27</b><span>Montalivet · 4/5</span></div><div><b>Sam 26</b><span>Hourtin · 3/5</span></div><div><b>Mer 23</b><span>Montalivet · 5/5</span></div></div>
+  <p style="color:#8ea3b4;font-size:12px;margin:6px 2px 0">Le bouton « Nouvelle session » en haut fait ce que fait le + aujourd'hui ; dessous, tes sessions.</p>
+ </div>
+ <div class="notes"><b>Ce qui change</b><ul>
+  <li><b>Prévisions</b> et <b>Webcam</b> : plus d'onglet. La webcam plein écran s'ouvre avec ⛶ sur la webcam.</li>
+  <li><b>Satellite</b> : dans Où surfer ?, en carte au-dessus de la liste des spots.</li>
+  <li><b>Où surfer ?</b> : deux vues, Jour (le meilleur spot et l'heure aujourd'hui) et Semaine (le meilleur jour de chaque spot).</li>
+  <li><b>Journal</b> : plus d'onglet, le + l'ouvre.</li>
+  <li><b>Modèles</b> : dans l'engrenage de la journée (« Comparer les modèles »).</li>
+  <li><b>Réglages</b> : reste dans la barre, à droite.</li>
+ </ul></div>
+</div>
+</body></html>
