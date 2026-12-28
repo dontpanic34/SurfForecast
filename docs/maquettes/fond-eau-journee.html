@@ -87,17 +87,21 @@ function card(el){
   window.__BL=BL;
   const XB=BND.map(xOf), F=12;                                // fondu : 12 px de chaque côté d'une limite
   const wOf=(i,x)=>(i===0?1:cl((x-(XB[i-1]-F))/(2*F)))*(i===3?1:cl(((XB[i]+F)-x)/(2*F)));
-  s+=`<defs><linearGradient id="fv${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mv${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fv${id})"/></mask></defs>`;
-  const CW=2, TWe=560, TWv=300, HZ=45/398;                    // largeur d'une tuile de plan d'eau, de vague ; horizon dans la tuile vague
-  for(let cx=0;cx<360;cx+=CW){const h=hOf(cx+CW/2),c0=crestY(h),wy=waterY(h);let col='',first=true;
-    for(let i=0;i<4;i++){const w=wOf(i,cx+CW/2);if(w<0.01)continue;const B=BL[i],op=first?1:w;first=false;
-      const tile=(href,TW,y,hh,mask)=>[-(cx%TW),-(cx%TW)+TW].map(x=>`<image href="img/${href}.webp" x="${x}" y="${y.toFixed(1)}" width="${TW}" height="${hh.toFixed(1)}" preserveAspectRatio="none" ${mask?`mask="url(#mv${id})"`:''} ${op<1?`opacity="${op.toFixed(2)}"`:''}/>`).join('');
-      // plan d'eau : de la courbe jusqu'au sable
-      col+=tile('b-eau-'+B.eau,TWe,c0,Math.max(60,wy-c0+12),false);
-      // vague : son horizon sur la courbe, sa hauteur selon la houle du moment, fondue vers le bas dans le plan d'eau
-      const D=45+sw(h)*42, ih=D/(1-HZ);
-      col+=tile('b-'+B.vague,TWv,c0-HZ*ih,ih,true);}
-    s+=`<svg x="${cx}" y="0" width="${CW+0.6}" height="${H}" overflow="hidden">${col}</svg>`;}
+  // Aucune déformation : par bloc, le plan d'eau et la vague gardent leurs proportions et se répètent côte à côte.
+  // La vague est posée à plat, son horizon à la hauteur moyenne de la courbe dans le bloc ; sa taille suit la houle du bloc.
+  s+=`<rect x="0" y="0" width="360" height="${H}" fill="#2f6a72"/>`;
+  s+=`<defs><linearGradient id="fv${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mv${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fv${id})"/></mask></defs>`;
+  BL.forEach((B,i)=>{const gid=`bk${id}${i}`;let st='';for(let x=0;x<=360;x+=3)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${wOf(i,x).toFixed(3)}"/>`;
+    // hauteur moyenne de la courbe dans le bloc (la nuit comprise pour le premier et le dernier)
+    const a=i===0?0:B.a,b=i===3?24:B.b;let cy=0,n=0;for(let h=a;h<=b;h+=0.25){cy+=crestY(h);n++}cy/=n;
+    const PH=150,PW=PH*1808/512;                                      // plan d'eau : proportions d'origine
+    const VH=28+B.S*30,VW=VH*1029/398,HZ=45/398;                      // vague : proportions d'origine, taille selon la houle
+    const vy=cy-HZ*VH;
+    s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
+      <pattern id="pe${gid}" patternUnits="userSpaceOnUse" x="0" y="${cy}" width="${PW}" height="${PH}"><image href="img/b-eau-${B.eau}.webp" width="${PW}" height="${PH}"/></pattern>
+      <pattern id="pv${gid}" patternUnits="userSpaceOnUse" x="${i*97}" y="${vy}" width="${VW}" height="${VH}"><image href="img/b-${B.vague}.webp" width="${VW}" height="${VH}"/></pattern></defs>`;
+    s+=`<g mask="url(#m${gid})"><rect x="0" y="${cy}" width="360" height="${H-cy}" fill="url(#pe${gid})"/>
+      <rect x="0" y="${vy}" width="360" height="${VH}" fill="url(#pv${gid})" mask="url(#mv${id})"/></g>`;});
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
