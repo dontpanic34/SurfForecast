@@ -52,11 +52,11 @@ function card(el){
  const g=el.querySelector('.g');
  const SAND_TOP=H-62, BOT=H;                    // haut du sable (là où arrive la pleine mer en A)
  const tideRange=mode==='A'?0.25*(H-40):0.40*(H-40);
- // La marée se dessine sur la ligne de temps de l'écran : une valeur par case (la moyenne de la case, la nuit
- // comprise), puis une courbe douce qui passe par le milieu des cases. Les blocs de nuit de 3 h ne font plus de pente brutale.
- const TV=CELLS.map(([a,b])=>{let m=0;for(let i=0;i<=12;i++)m+=tide(a+(b-a)*i/12);return m/13});
- const tideScr=h=>{const f=xOf(h)/360*CELLS.length-0.5,i=Math.floor(f),u=f-i,v=j=>TV[Math.max(0,Math.min(TV.length-1,j))];
-   const p0=v(i-1),p1=v(i),p2=v(i+1),p3=v(i+2);return Math.max(0,Math.min(1,0.5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u)))};
+ // La marée se dessine sur la ligne de temps de l'écran : on la relève à chaque pixel, puis on la lisse SUR L'ÉCRAN
+ // (moyenne glissante en cloche de ±30 px). La nuit, 3 h tiennent dans une case : sans ce lissage, la courbe s'y plie en V.
+ const TR=[...Array(361)].map((_,x)=>tide(hOf(x))), SG=13;
+ const TS=TR.map((_,x)=>{let s=0,w=0;for(let d=-30;d<=30;d++){const k=Math.exp(-d*d/(2*SG*SG));s+=TR[Math.max(0,Math.min(360,x+d))]*k;w+=k}return s/w});
+ const tideScr=h=>{const x=Math.max(0,Math.min(360,xOf(h))),i=Math.min(359,Math.floor(x)),u=x-i;return TS[i]*(1-u)+TS[i+1]*u};
  const waterY=h=>baseA+8+tideScr(h)*(BOT-baseA-30);   // bord de l'eau sur le sable : plus bas quand la marée est haute
  const k=mode==='A'?38:30;                       // px par mètre de houle
  const baseA=BOT-18-tideRange-10;                // zéro de l'axe de la houle = le haut du sable
@@ -124,13 +124,13 @@ function card(el){
       for(let x=Math.max(0,Math.ceil(left));x<=Math.min(360,left+w);x++){const f=(x-left)/w*100,a=Math.floor(f),u=f-a,pp=P.p[Math.min(100,a)]*(1-u)+P.p[Math.min(100,a+1)]*u;env[x]=Math.max(env[x],pp*B.S*k)}}});
   s+=`<defs><linearGradient id="fw${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".97" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mw${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fw${id})"/></mask></defs>`;
   // seul le haut des vagues (crête et face) reste photo ; leur pied se fond dans l'eau de l'appli
+  s+=CQ;   // le clapot et les moutons texturent l'eau ; les vagues passent par-dessus, sans écume ajoutée
   WV.sort((a,b)=>b.left-a.left).forEach(v=>s+=`<image href="img/${v.img}.webp" x="${v.left.toFixed(1)}" y="${v.top.toFixed(1)}" width="${v.w.toFixed(1)}" height="${v.hh.toFixed(1)}" mask="url(#mw${id})"/>`);
   // le liseré épouse le contour des vagues
   const lisY=x=>baseA-env[Math.max(0,Math.min(360,Math.round(x)))];
   let ld='';for(let x=0;x<=360;x++)ld+=(x?' L':'M')+x+' '+lisY(x).toFixed(1);
   s+=`<defs><clipPath id="wv${id}"><path d="${ld} L360,${waterY(24)} ${(()=>{let d='';for(let h=24;h>=0;h-=0.25)d+=' L'+xOf(h).toFixed(1)+' '+waterY(h).toFixed(1);return d})()} Z"/></clipPath></defs>`;
   // le clapot et les moutons passent aussi sur les vagues : la même écume partout, aucun raccord
-  s+=CQ;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
   // la ligne de l'eau, et l'écume au bord
