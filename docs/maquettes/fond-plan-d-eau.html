@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : un fond qui montre le plan d'eau</title>
+<style>
+:root{--bg:#0b121a;--card:#132131;--mute:#8ea3b4;--sky:#7cc7f0;--or:#f5a623;--grn:#3fcb7e}
+*{box-sizing:border-box}body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:19px;margin:16px 16px 4px}p.i{margin:0 16px 10px;color:var(--mute);max-width:900px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;margin:0 16px 14px}
+.ctl div{display:flex;gap:4px;align-items:center;background:var(--card);border-radius:18px;padding:3px}
+.ctl small{color:var(--mute);padding:0 6px 0 8px;font-weight:700}
+.ctl button{background:none;border:0;color:#cfd9e2;padding:5px 11px;border-radius:14px;font:inherit;font-size:13px;cursor:pointer}
+.ctl button.on{background:var(--sky);color:#0b1622;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:18px;padding:0 16px 24px}
+.col{width:360px}.col h2{font-size:15px;margin:0 0 4px}.col p{margin:0 0 8px;color:var(--mute);font-size:12.5px;min-height:52px}
+.ph{width:360px;background:var(--bg);border-radius:26px;overflow:hidden;border:1px solid #1d2b3b}
+.hero{position:relative;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.over{position:relative;padding:12px 14px 12px}
+.top{display:flex;align-items:center;gap:8px}.top b{font-size:22px;font-weight:800;text-shadow:0 1px 4px #000a}.top span{margin-left:auto;font-size:12px;background:#0b1624aa;border-radius:12px;padding:3px 9px}
+.dt{font-size:13px;color:#e6eef5;text-shadow:0 1px 3px #000a;margin-top:2px}
+.nt{font-size:22px;font-weight:800;margin-top:8px;text-shadow:0 1px 4px #000c}.ph2{font-size:13px;text-shadow:0 1px 3px #000c}
+.wxr{display:flex;gap:10px;font-size:12.5px;font-weight:700;margin-top:4px;text-shadow:0 1px 3px #000c}
+.box{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 0;background:#0b1624b0;border:1px solid #ffffff26;border-radius:16px;padding:8px 6px;backdrop-filter:blur(4px)}
+.box div{text-align:center;border-left:1px solid #ffffff1f}.box div:first-child{border:0}
+.box small{display:block;color:#b9c7d3;font-size:11px;font-weight:700}.box b{font-size:24px;font-weight:800;color:var(--sky)}.box b i{font-style:normal;font-size:13px;margin-left:2px}
+.box .w b{color:#ffd35a}
+.rest{padding:10px 14px 14px;color:var(--mute);font-size:12px}
+.rest .bar{height:70px;border-radius:12px;background:#132131;display:grid;place-items:center;margin-bottom:8px}
+ul{margin:0 16px 30px;max-width:900px;color:#c9d4de}li{margin:4px 0}
+</style></head><body>
+<h1>Un fond qui montre le plan d'eau prévu</h1>
+<p class="i">Idée tirée de la capture ChatGPT : derrière le haut de l'écran, une vague vue de côté et le plan d'eau, plus discrets que la photo. Le fond change avec la prévision de l'heure choisie : la taille de la vague suit la houle, la surface de l'eau suit le vent (lisse, ridée, hachée), le ciel suit la météo. Change les conditions ci-dessous pour voir les quatre propositions réagir.</p>
+<div class="ctl">
+ <div id="cH"><small>Houle</small><button data-v="0.6">0,6 m</button><button data-v="1.4">1,4 m</button><button data-v="2.4" class="on">2,4 m</button></div>
+ <div id="cW"><small>Vent</small><button data-v="off" class="on">Offshore</button><button data-v="side">Travers</button><button data-v="on">Onshore</button></div>
+ <div id="cS"><small>Ciel</small><button data-v="sun">Soleil</button><button data-v="cloud" class="on">Nuages</button><button data-v="rain">Pluie</button><button data-v="night">Nuit</button></div>
+</div>
+<div class="row">
+ <div class="col"><h2>A · La scène derrière tout le haut</h2><p>Comme la capture, mais adoucie : la scène passe derrière le spot, la note et les chiffres, avec un voile sombre pour la lecture. Le plus d'ambiance, prend le plus de hauteur.</p><div class="ph" id="pA"></div></div>
+ <div class="col"><h2>B · Un bandeau de scène, net</h2><p>La scène n'occupe qu'un bandeau sous la note ; les chiffres sont posés à cheval dessus dans leur cadre arrondi. On voit bien la vague et la surface de l'eau, ça prend moins de place.</p><div class="ph" id="pB"></div></div>
+ <div class="col"><h2>C · La scène fondue dans le graphique</h2><p>Pas de scène en haut : c'est le graphique lui-même qui devient la scène (le ciel, la vague de côté à l'heure choisie, la surface de l'eau). Le plus compact, la webcam garde sa place.</p><div class="ph" id="pC"></div></div>
+ <div class="col"><h2>D · Seulement la météo de l'heure</h2><p>Pas de vague : derrière le haut, juste le ciel de l'heure choisie (soleil à sa hauteur, nuages, pluie, nuit). Le plan d'eau reste lu dans le graphique. Le plus sobre, comme aujourd'hui mais sur tout le haut.</p><div class="ph" id="pD"></div></div>
+</div>
+<ul>
+<li><b>Tout est dessiné par l'appli</b>, heure par heure : pas besoin d'une image par condition. Si tu préfères un rendu photo, on peut faire générer 9 images (3 tailles de houle × 3 états de l'eau) et l'appli ajoute le ciel, le soleil et la pluie par-dessus.</li>
+<li><b>Lecture du plan d'eau</b> : offshore = eau lisse et embruns qui partent vers l'arrière de la vague ; travers = rides obliques ; onshore = moutons blancs partout et vague écrasée.</li>
+<li>Les couleurs de la note restent les mêmes (vert bon, orange moyen, rouge mauvais, bleu parfait).</li>
+</ul>
+<script>
+let st={H:2.4,W:'off',S:'cloud'};
+const notes={off:['Favorable','#3fcb7e','Gros, offshore : plan d\'eau propre'],side:['Challengeant','#f5a623','Gros, vent de travers : un peu ridé'],on:['Médiocre','#e2433a','Onshore : plan d\'eau haché']};
+function scene(w,h,horizonF,opt={}){
+ const {H,W,S}=st;const hz=h*horizonF;let s='';const id=Math.random().toString(36).slice(2,7);
+ const sky={sun:['#2f6fa8','#9cc4e4','#f4cf94'],cloud:['#3a4656','#6b7786','#9aa4ae'],rain:['#232c38','#465260','#66717c'],night:['#060b14','#0f1a2c','#1d2a40']}[S];
+ s+=`<defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".75" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+ <linearGradient id="m${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S=='night'?'#0d2a33':'#2f8f99'}"/><stop offset="1" stop-color="${S=='night'?'#04121a':'#0a3442'}"/></linearGradient>
+ <linearGradient id="v${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S=='night'?'#10424c':'#3fb6b8'}"/><stop offset=".6" stop-color="${S=='night'?'#0a2a33':'#137080'}"/><stop offset="1" stop-color="#062530"/></linearGradient>
+ <filter id="b${id}"><feGaussianBlur stdDeviation="${opt.blur||0}"/></filter>
+ <filter id="n${id}"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 ${W=='off'?.25:W=='side'?.45:.7} -.2"/></filter></defs><g filter="url(#b${id})">`;
+ s+=`<rect width="${w}" height="${hz+2}" fill="url(#k${id})"/>`;
+ if(S=='sun')s+=`<circle cx="${w*.2}" cy="${hz-26}" r="16" fill="#fff3c4"/><circle cx="${w*.2}" cy="${hz-26}" r="44" fill="#ffe7a055"/>`;
+ if(S=='night')s+=`<circle cx="${w*.78}" cy="${hz*.35}" r="9" fill="#e8eef8"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%w}" cy="${(i*29)%(hz*.7)}" r=".9" fill="#fff9"/>`).join('');
+ if(S!='sun'&&S!='night')for(let i=0;i<5;i++)s+=`<ellipse cx="${(i*97+30)%w}" cy="${hz*(.2+.13*(i%3))}" rx="${70+i*9}" ry="${14+i%2*6}" fill="${S=='rain'?'#7d8794':'#c3ccd5'}" opacity=".35"/>`;
+ if(opt.skyOnly){if(S=='rain')for(let i=0;i<70;i++){const x=(i*41)%w,y=(i*23)%h;s+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+12}" stroke="#cfe3f5" stroke-opacity=".5" stroke-width="1"/>`}s+='</g>';if(opt.veil)s+=`<rect width="${w}" height="${h}" fill="#05101a" opacity="${opt.veil}"/>`;return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${s}</svg>`}
+ // la mer et sa surface
+ s+=`<rect y="${hz}" width="${w}" height="${h-hz}" fill="url(#m${id})"/><rect y="${hz}" width="${w}" height="${h-hz}" filter="url(#n${id})"/>`;
+ if(W=='side')for(let i=0;i<26;i++){const y=hz+6+((i*37)%(h-hz-8)),x=(i*53)%w;s+=`<line x1="${x}" y1="${y}" x2="${x+16}" y2="${y-3}" stroke="#ffffff55" stroke-width="1"/>`}
+ if(W=='on')for(let i=0;i<34;i++){const y=hz+5+((i*29)%(h-hz-6)),x=(i*47)%w,k=1+(y-hz)/(h-hz)*2;s+=`<path d="M${x},${y} q${4*k},${-3*k} ${8*k},0" stroke="#fff" stroke-opacity=".75" stroke-width="${1.2*k}" fill="none"/>`}
+ // la vague de côté (à droite), hauteur selon la houle
+ const by=opt.base?h*opt.base:h,vh=Math.min(by-hz*.35,(18+H*34)*(opt.wave||1)),bx=w*.5,lip=W=='on'?.55:1;
+ s+=`<path d="M${bx-40},${by} C${bx+20},${by-vh*.25} ${bx+60},${by-vh*.85} ${bx+120},${by-vh} C${bx+150},${by-vh*1.04*lip} ${bx+175},${by-vh*.9*lip} ${bx+180},${by-vh*.72*lip} C${bx+168},${by-vh*.78} ${bx+150},${by-vh*.7} ${bx+142},${by-vh*.55} C${bx+160},${by-vh*.3} ${w},${by-vh*.12} ${w},${by-vh*.1} L${w},${h}L${bx-40},${h}Z" fill="url(#v${id})"/>`;
+ s+=`<path d="M${bx+120},${by-vh} C${bx+150},${by-vh*1.04*lip} ${bx+175},${by-vh*.9*lip} ${bx+180},${by-vh*.72*lip}" stroke="#eaf6f6" stroke-width="${W=='on'?5:2.5}" fill="none" opacity=".85"/>`;
+ if(W=='off')for(let i=0;i<14;i++)s+=`<circle cx="${bx+122+i*6}" cy="${by-vh-4-i*1.6}" r="${2.2-i*.12}" fill="#fff" opacity="${.7-i*.045}"/>`;
+ if(W=='on')for(let i=0;i<10;i++)s+=`<circle cx="${bx+150+i*4}" cy="${by-vh*.7+i*3}" r="3" fill="#fff" opacity=".6"/>`;
+ if(S=='rain')for(let i=0;i<60;i++){const x=(i*41)%w,y=(i*23)%h;s+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+12}" stroke="#cfe3f5" stroke-opacity=".45" stroke-width="1"/>`}
+ s+='</g>';if(opt.veil)s+=`<rect width="${w}" height="${h}" fill="#05101a" opacity="${opt.veil}"/>`;
+ if(opt.fade)s+=`<defs><linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#0b121a" stop-opacity="0"/><stop offset="1" stop-color="#0b121a"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#f${id})"/>`;
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${s}</svg>`;
+}
+const wxTxt=()=>({sun:'☀️ 15°',cloud:'⛅ 13°',rain:'🌧️ 11° · 1,2 mm',night:'🌙 9°'})[st.S]+'  🌡️13°  UV '+(st.S=='sun'?3:1);
+function head(){const n=notes[st.W];return `<div class="top"><b>Montalivet</b><span>Journée ▾</span></div><div class="dt">Lun. 28 déc. · 17 h</div><div class="nt" style="color:${n[1]}">${n[0]}</div><div class="ph2">${n[2]}</div><div class="wxr">${wxTxt()}</div>`}
+function box(){return `<div class="box"><div><small>Houle</small><b>${String(st.H).replace('.',',')}<i>m</i></b></div><div><small>Période</small><b>12<i>s</i></b></div><div class="w"><small>Vent ${st.W=='off'?'E':st.W=='side'?'N':'O'}</small><b>${st.W=='on'?24:14}<i>km/h</i></b></div></div>`}
+const rest='<div class="rest"><div class="bar">graphique de la journée</div><div class="bar" style="height:110px">webcam</div></div>';
+function draw(){
+ document.getElementById('pA').innerHTML=`<div class="hero" style="height:300px">${scene(360,300,.5,{blur:.4,veil:.3,fade:1,base:.6,wave:1.25})}<div class="over">${head()}<div style="height:40px"></div>${box()}</div></div>`+rest;
+ document.getElementById('pB').innerHTML=`<div class="over" style="padding-bottom:0">${head()}</div><div class="hero" style="height:140px;margin:8px 10px 0;border-radius:16px">${scene(340,140,.4,{wave:.85,veil:.05,base:.88})}</div><div class="over" style="margin-top:-22px;padding-top:0">${box()}</div>`+rest;
+ document.getElementById('pD').innerHTML=`<div class="hero">${scene(360,230,1,{skyOnly:1,veil:.2})}<div class="over">${head()}${box()}</div></div>`+rest;
+ document.getElementById('pC').innerHTML=`<div class="over">${head()}${box()}</div><div class="hero" style="height:150px;margin:0 10px;border-radius:16px">${scene(340,150,.45,{wave:.9,base:.9})}<div style="position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:800;text-shadow:0 1px 3px #000">courbe de houle, vent et marée par-dessus, comme aujourd'hui</div></div><div class="rest"><div class="bar" style="height:110px">webcam</div></div>`;
+}
+document.querySelectorAll('.ctl div').forEach(d=>d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));const k=d.id[1];st[k]=k=='H'?+b.dataset.v:b.dataset.v;draw()}));
+draw();
+</script>
+</body></html>
