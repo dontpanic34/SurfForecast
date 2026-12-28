@@ -99,3 +99,12 @@ Il y a 2 + 3 + 12 + 9 = **26 images indispensables** (avec les nuages), plus 5 f
 ## Une fois générées
 
 Envoie-les dans la conversation, même quelques-unes à la fois. Je les mets d'abord dans la maquette pour voir le rendu, puis dans l'appli. En attendant, l'appli dessine des formes simples à la place.
+
+---
+
+## Où on en est (28 décembre 2026, images Gemini)
+
+- Gardées : 1 sable, 2 eau, 4 ridée, 5 hachée, 6 démontée, 7 vague petite off, 9 vague petite on.
+- À refaire : 3 (pas assez lisse), 8 (trop proche de la 7).
+- Choix : les vagues sont **vues de face depuis la plage**, dans le style de la 7 (plus de profil). Le fond Graphique garde des formes simples de profil.
+- Sautées : les vagues moyennes (10 à 12), obtenues en mélangeant petite et grosse. Restent 13 à 15 (grosses), 16 à 18 (massives, facultatives), les nuages (23 à 31) et les reflets (facultatifs).
