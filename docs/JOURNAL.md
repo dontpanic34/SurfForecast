@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **APK 1.0.1007 : rendu jugé raté** par le propriétaire (dessins par-dessus l'eau, bande de mer collée derrière les chiffres en Scène, ruban en barre de chargement, curseur sur le vent). **Maquette `journee-propre.html`** : Graphique avec seulement la vraie eau et le vrai sable, Scène retirée du choix, ruban en dégradé doux avec le lever et le coucher dedans, trait sous le vent, heure au pied du trait, pluie légère. À valider.
 - **Maquette `navigation.html`** (refaite) : barre du bas Jour, +, Semaine ; Semaine = la semaine en grand puis Où surfer ? avec la vue satellite ; + ouvre le journal ; Réglages en haut à droite ; modèles dans l'engrenage de la journée. À valider.
 - **Maquette `journee-curseur.html`** : la barre des heures du bas intégrée à la journée (trait vertical qui suit le doigt, heure sous le point de la houle, ruban du jour fin sous la mer), rangée du vent réservée (la houle ne monte plus dedans), axe à 3 graduations sans pointillés, phrase Actuellement seulement aujourd'hui. À valider.
 - **Reflets ChatGPT** reçus (`reflet-matin`, `reflet-jour`, `reflet-couvert`, fond transparent) ; la nuit reprendra le reflet du jour assombri.
