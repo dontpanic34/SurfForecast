@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Reflets ChatGPT** reçus (`reflet-matin`, `reflet-jour`, `reflet-couvert`, fond transparent) ; la nuit reprendra le reflet du jour assombri.
 - **Voile couvert** reçu (`voile-couvert.webp`) : toutes les images indispensables sont là ; seuls les reflets (facultatifs) manquent.
 - **Nuages Gemini** : planche de 8 nuages découpée en `nuage-*.webp` dans `docs/maquettes/images-generees/` (fond transparent, 240 à 310 px de large). Reste le voile couvert.
 - **Images Gemini rangées** dans `docs/maquettes/images-generees/` (sable, eau, 4 plans d'eau, 9 vagues petites, grosses et massives, plus une grosse offshore de rechange). Intégration dans l'appli quand les nuages seront arrivés (choix du propriétaire : tout à la fin).
