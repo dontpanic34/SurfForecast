@@ -191,3 +191,8 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **Le vent garde ses couleurs dans le graphique** (flèches et chiffres, selon sa force).
 - **Houle, période et vent d'une seule couleur** dans les gros chiffres, en blanc ; tout ce qui est secondaire (kJ, houle et période secondaires, rafales, direction) en gris léger.
 - **Un seul bleu pour l'interface** (onglets, choix). La marée et l'UV en blanc (la flèche ↗ ou ↘ suffit). Restent le jaune du jour dans la barre des heures et le rouge LIVE.
+
+## Une seule phrase au lieu d'un titre et d'une phrase (28 décembre 2026)
+- **Affichage Simple** : plus de titre (« Challengeant », « Bon »…) au-dessus de la phrase. La phrase seule, dans la couleur de la note, sous l'heure.
+- **Les 45 phrases validées** sont dans `docs/maquettes/phrases.html` (colonne « Proposé »). Les cas à part sont dits dans la phrase (« Trop gros pour toi, à voir sur place », « Trop petit pour toi »), et chaque niveau a sa phrase quand rien ne gêne (« Conditions parfaites, fonce ! », « Très bon : bonne taille, vent propre », « Bonne taille, vent propre »).
+- **Chaque phrase tient sur une ligne** : tester la longueur à chaque nouvelle phrase.
