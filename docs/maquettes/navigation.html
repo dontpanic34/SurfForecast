@@ -23,20 +23,22 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 16px;max-width:900
 .map i{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
 .add{background:#7cc7f0;color:#0b1624;border-radius:12px;padding:10px;text-align:center;font-weight:900;margin:4px 0 10px}
 </style></head><body>
-<h1>La navigation, simplifiée</h1>
-<p class="i">L'écran des prévisions a déjà la webcam et la journée : les onglets Prévisions et Webcam ne servent plus. Proposition : une barre du bas à 3 boutons seulement. <b>Où surfer ?</b> (avec la vue satellite dedans, en Jour et Semaine), le <b>+</b> qui ouvre le journal, et <b>Réglages</b>. Les modèles passent dans l'engrenage de la journée. L'écran gagne de la hauteur.</p>
+<h1>La navigation : Jour, +, Semaine</h1>
+<p class="i">Une barre du bas à 3 boutons : <b>Jour</b> (la webcam et la journée), le <b>+</b> qui ouvre le journal, et <b>Semaine</b>. La Semaine n'a pas de webcam : elle a la place pour la semaine en grand, puis <b>Où surfer ?</b> avec la vue satellite. Réglages passe en haut à droite, à côté du thème ; les modèles dans l'engrenage de la journée.</p>
 <div class="row">
- <div class="ph"><h2>1. Prévisions (écran d'accueil)</h2>
-  <div class="top"><span class="ic">🔍</span><span class="pill on">Montalivet</span><span class="pill">Hourtin</span><span class="sp"></span><span class="ic">☀</span></div>
+ <div class="ph"><h2>1. Jour (écran d'accueil)</h2>
+  <div class="top"><span class="ic">🔍</span><span class="pill on">Montalivet</span><span class="pill">Hourtin</span><span class="sp"></span><span class="ic">☀</span><span class="ic">⚙</span></div>
   <div class="blk cam">Webcam</div>
-  <div class="blk day">Semaine + journée</div>
-  <div class="nav"><div><span>🧭</span>Où surfer ?</div><div><div class="plus">+</div></div><div><span>⚙</span>Réglages</div></div>
+  <div class="blk day">Semaine (bandeau) + journée</div>
+  <div class="nav"><div style="color:#7cc7f0"><span>☀</span>Jour</div><div><div class="plus">+</div></div><div><span>📅</span>Semaine</div></div>
  </div>
- <div class="ph"><h2>2. Où surfer ? (Jour / Semaine)</h2>
-  <div class="tabs"><span class="on">Jour</span><span>Semaine</span></div>
-  <div class="map"><i style="left:30%;top:30%;background:#38c976"></i><i style="left:55%;top:55%;background:#ffd34d"></i><i style="left:72%;top:25%;background:#ff9a3c"></i></div>
-  <div class="lst"><div><b>Hourtin</b><span>14 h · Très bon</span></div><div><b>Montalivet</b><span>10 h · Bon</span></div><div><b>Hossegor</b><span>16 h · Moyen</span></div></div>
-  <p style="color:#8ea3b4;font-size:12px;margin:6px 2px 0">La vue satellite (le film et tes pics) est la carte du haut. En Semaine : le meilleur jour de chaque spot.</p>
+ <div class="ph"><h2>2. Semaine</h2>
+  <div class="top"><span class="ic">🔍</span><span class="pill on">Montalivet</span><span class="pill">Hourtin</span><span class="sp"></span><span class="ic">☀</span><span class="ic">⚙</span></div>
+  <div class="blk" style="height:150px;background:linear-gradient(#56708a,#2f8f99 70%,#16222f)">La semaine en grand (7 jours, houle, vent, ciel)</div>
+  <div style="font-weight:800;margin:10px 4px 6px">Où surfer cette semaine ?</div>
+  <div class="map" style="height:110px"><i style="left:30%;top:30%;background:#38c976"></i><i style="left:55%;top:55%;background:#ffd34d"></i><i style="left:72%;top:25%;background:#ff9a3c"></i></div>
+  <div class="lst"><div><b>Jeu · Hourtin</b><span>14 h · Très bon</span></div><div><b>Ven · Montalivet</b><span>10 h · Bon</span></div><div><b>Sam · Hossegor</b><span>16 h · Bon</span></div></div>
+  <div class="nav"><div><span>☀</span>Jour</div><div><div class="plus">+</div></div><div style="color:#7cc7f0"><span>📅</span>Semaine</div></div>
  </div>
  <div class="ph"><h2>3. Le + ouvre le journal</h2>
   <div class="add">＋ Nouvelle session</div>
@@ -44,12 +46,12 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 16px;max-width:900
   <p style="color:#8ea3b4;font-size:12px;margin:6px 2px 0">Le bouton « Nouvelle session » en haut fait ce que fait le + aujourd'hui ; dessous, tes sessions.</p>
  </div>
  <div class="notes"><b>Ce qui change</b><ul>
-  <li><b>Prévisions</b> et <b>Webcam</b> : plus d'onglet. La webcam plein écran s'ouvre avec ⛶ sur la webcam.</li>
-  <li><b>Satellite</b> : dans Où surfer ?, en carte au-dessus de la liste des spots.</li>
-  <li><b>Où surfer ?</b> : deux vues, Jour (le meilleur spot et l'heure aujourd'hui) et Semaine (le meilleur jour de chaque spot).</li>
-  <li><b>Journal</b> : plus d'onglet, le + l'ouvre.</li>
+  <li><b>Jour</b> : l'écran d'aujourd'hui (webcam, bandeau de la semaine, journée).</li>
+  <li><b>Semaine</b> : la semaine en grand, puis Où surfer ? : la carte satellite (film et tes pics) et le meilleur moment de chaque spot dans la semaine. Toucher une ligne ouvre ce spot et ce jour dans Jour.</li>
+  <li><b>+</b> : ouvre le journal, avec « Nouvelle session » en haut.</li>
+  <li><b>Réglages</b> : l'engrenage en haut à droite, à côté du thème.</li>
   <li><b>Modèles</b> : dans l'engrenage de la journée (« Comparer les modèles »).</li>
-  <li><b>Réglages</b> : reste dans la barre, à droite.</li>
+  <li>Plus d'onglets Prévisions, Webcam, Satellite, Modèles, Journal.</li>
  </ul></div>
 </div>
 </body></html>

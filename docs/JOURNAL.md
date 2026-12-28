@@ -12,7 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
-- **Maquette `navigation.html`** : barre du bas à 3 boutons (Où surfer ? avec la vue satellite et des vues Jour / Semaine, + qui ouvre le journal, Réglages) ; plus d'onglets Prévisions, Webcam, Satellite, Modèles, Journal ; les modèles dans l'engrenage de la journée. À valider.
+- **Maquette `navigation.html`** (refaite) : barre du bas Jour, +, Semaine ; Semaine = la semaine en grand puis Où surfer ? avec la vue satellite ; + ouvre le journal ; Réglages en haut à droite ; modèles dans l'engrenage de la journée. À valider.
 - **Maquette `journee-curseur.html`** : la barre des heures du bas intégrée à la journée (trait vertical qui suit le doigt, heure sous le point de la houle, ruban du jour fin sous la mer), rangée du vent réservée (la houle ne monte plus dedans), axe à 3 graduations sans pointillés, phrase Actuellement seulement aujourd'hui. À valider.
 - **Reflets ChatGPT** reçus (`reflet-matin`, `reflet-jour`, `reflet-couvert`, fond transparent) ; la nuit reprendra le reflet du jour assombri.
 - **Voile couvert** reçu (`voile-couvert.webp`) : toutes les images indispensables sont là ; seuls les reflets (facultatifs) manquent.
