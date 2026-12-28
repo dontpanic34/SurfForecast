@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : la vue depuis la dune, le vent par une manche à air</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.card{width:360px;border-radius:18px;overflow:hidden;position:relative;background:#000}
+.card svg{display:block;width:360px;height:203px}
+.lab{position:absolute;left:10px;top:8px;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 3px #000a}
+.ctl{width:340px}.ctl .b{background:#0f1a26;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.ctl h3{margin:0 0 6px;font-size:14px}.row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.row span{width:70px;color:#8ea3b4}.row input[type=range]{flex:1}.row select{flex:1;background:#0b1520;color:#e6eef5;border:1px solid #2a3b4c;border-radius:8px;padding:4px}
+.row output{width:64px;text-align:right}
+ul{margin:4px 0 0 18px;padding:0;color:#b9c8d4}li{margin:2px 0}
+</style></head><body>
+<h1>La vue depuis la dune : le vent par une manche à air</h1>
+<p class="i">La scène montre <b>l'heure choisie</b> sur toute la largeur. Le vent est donné par une <b>manche à air plantée sur la dune</b> : elle pointe là où va le vent et se tend avec la force. Vers la mer = vent de terre (offshore), vers nous = vent de mer (onshore), de côté = side-shore. La manche à air dessinée ici est <b>provisoire</b>, pour juger l'effet ; elle sera remplacée par des images photo.</p>
+<div class="wrap">
+ <div>
+  <div class="card"><svg id="sc" viewBox="0 0 360 203"><image href="img/dune-base.webp" width="360" height="203" preserveAspectRatio="xMidYMid slice"/><g id="ma"></g></svg><div class="lab" id="lab"></div></div>
+  <div class="row" style="width:360px"><span>Heure</span><input id="hr" type="range" min="0" max="23" step="1" value="10"><output id="ho"></output></div>
+ </div>
+ <div class="ctl">
+  <div class="b"><h3>Le vent à cette heure</h3>
+   <div class="row"><span>Direction</span><select id="dir">
+    <option value="0">Vent de terre (offshore)</option><option value="45">Side-off, vers la droite</option><option value="90">Side-shore, vers la droite</option><option value="135">Side-on, vers la droite</option>
+    <option value="180">Vent de mer (onshore)</option><option value="225">Side-on, vers la gauche</option><option value="270">Side-shore, vers la gauche</option><option value="315">Side-off, vers la gauche</option></select></div>
+   <div class="row"><span>Force</span><input id="fo" type="range" min="0" max="40" step="1"><output id="fv"></output></div>
+  </div>
+  <div class="b"><h3>Ce que montre la manche</h3><ul>
+   <li>0 à 5 km/h : molle, elle pend le long du mât.</li>
+   <li>5 à 15 km/h : à moitié gonflée, elle penche.</li>
+   <li>15 à 25 km/h : tendue, presque à l'horizontale.</li>
+   <li>25 km/h et plus : tendue à l'horizontale, elle claque vite.</li></ul>
+   <p style="color:#8ea3b4;margin:8px 0 0">Le curseur Heure reprend la journée de test (venté de mer le matin, glassy le soir) ; tu peux ensuite changer la direction et la force à la main.</p></div>
+ </div>
+</div>
+<script>
+// Journée de test : vent signé (>0 vent de mer, <0 vent de terre), comme dans la maquette du fond de l'eau.
+const DAY=h=>h<9?30:h<12?27:h<14?18:h<17?18:h<19?-4:-5;
+const dir=document.getElementById('dir'),fo=document.getElementById('fo'),hr=document.getElementById('hr');
+function fromHour(){const v=DAY(+hr.value);dir.value=v>=0?'180':'0';fo.value=Math.abs(v);upd()}
+function upd(){document.getElementById('ho').textContent=String(hr.value).padStart(2,'0')+':00';
+ document.getElementById('fv').textContent=fo.value+' km/h';
+ document.getElementById('lab').textContent=String(hr.value).padStart(2,'0')+':00 · '+dir.options[dir.selectedIndex].text.split(' (')[0]+' · '+fo.value+' km/h'}
+hr.oninput=fromHour;dir.oninput=dir.onchange=upd;fo.oninput=upd;fromHour();
+// Manche à air : mât planté sur la dune, la manche suit un axe en 3D (x droite, y haut, z vers nous) projeté en perspective.
+const PX=300,PY=168,MAST=54,L=46,R0=5.8,N=5;
+function draw(t){const th=(+dir.value)*Math.PI/180,f=+fo.value,s=Math.min(1,f/28);
+ const droop=(88-83*Math.pow(s,0.8))*Math.PI/180;                       // angle sous l'horizontale
+ const fl=f<3?0:(0.6+s*2.4), amp=f<3?0.02:0.10*(1-s*0.5);                  // battement : plus rapide quand ça souffle
+ const hx=Math.sin(th),hz=-Math.cos(th);                                   // direction où va le vent (au sol)
+ const top=[PX,PY-MAST];let g=`<line x1="${PX}" y1="${PY}" x2="${PX}" y2="${PY-MAST-2}" stroke="#d9dde0" stroke-width="1.6"/><line x1="${PX+0.6}" y1="${PY}" x2="${PX+0.6}" y2="${PY-MAST-2}" stroke="#7d868c" stroke-width="0.6"/>`;
+ const segs=[];let P={x:0,y:0,z:0};
+ for(let i=0;i<N;i++){const a=droop+(i/N)*(0.25*(1-s))+amp*Math.sin(t*fl*6.3-i*1.1), w=0.08*Math.sin(t*fl*5.1-i*0.9)*(1-s*0.3);
+   const d={x:(hx*Math.cos(w)-hz*Math.sin(w))*Math.cos(a),y:-Math.sin(a),z:(hz*Math.cos(w)+hx*Math.sin(w))*Math.cos(a)};
+   const Q={x:P.x+d.x*L/N,y:P.y+d.y*L/N,z:P.z+d.z*L/N};
+   const r0=R0*(1-0.42*i/N)*(0.55+0.45*Math.min(1,s*1.6)),r1=R0*(1-0.42*(i+1)/N)*(0.55+0.45*Math.min(1,s*1.6));
+   segs.push({P,Q,r0,r1,i});P=Q}
+ const pr=p=>{const k=1+p.z*0.005;return[top[0]+(p.x-p.z*0.55)*k,top[1]+(-p.y+p.z*0.42)*k,k]};
+ segs.sort((a,b)=>(a.P.z+a.Q.z)-(b.P.z+b.Q.z)).forEach(S=>{const[a0,b0,k0]=pr(S.P),[a1,b1,k1]=pr(S.Q);
+   let dx=a1-a0,dy=b1-b0,n=Math.hypot(dx,dy)||1;const nx=-dy/n,ny=dx/n;
+   const c=S.i%2?'#f4f1ea':'#e4572e',sh=S.i%2?'#c9c4b8':'#a8361a';
+   g+=`<path d="M${a0+nx*S.r0*k0},${b0+ny*S.r0*k0} L${a1+nx*S.r1*k1},${b1+ny*S.r1*k1} L${a1-nx*S.r1*k1},${b1-ny*S.r1*k1} L${a0-nx*S.r0*k0},${b0-ny*S.r0*k0}Z" fill="${c}"/>`
+    +`<path d="M${a0-nx*S.r0*k0*0.2},${b0-ny*S.r0*k0*0.2} L${a1-nx*S.r1*k1*0.2},${b1-ny*S.r1*k1*0.2} L${a1-nx*S.r1*k1},${b1-ny*S.r1*k1} L${a0-nx*S.r0*k0},${b0-ny*S.r0*k0}Z" fill="${sh}" opacity=".55"/>`});
+ // l'embouchure (côté mât) : on la voit ouverte quand la manche part vers la mer
+ const[m0,m1,mk]=pr({x:0,y:0,z:0}),f0=segs.find(S=>S.i===0);const[e0,e1]=pr(f0.Q);const ang=Math.atan2(e1-m1,e0-m0)*180/Math.PI;
+ const open=Math.max(0,-(f0.Q.z)/(L/N))*R0*0.45+0.5;
+ g+=`<ellipse cx="${m0}" cy="${m1}" rx="${open.toFixed(2)}" ry="${(0.85*R0*(0.55+0.45*Math.min(1,s*1.6))).toFixed(2)}" transform="rotate(${ang.toFixed(1)} ${m0} ${m1})" fill="#7a2a14" stroke="#e8e8e4" stroke-width="0.9"/>`;
+ document.getElementById('ma').innerHTML=g;requestAnimationFrame(t2=>draw(t2/1000))}
+requestAnimationFrame(t=>draw(t/1000));
+</script></body></html>
