@@ -44,7 +44,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .days .ch{height:16px;display:flex;align-items:flex-end}.days .ch i{display:block;width:14px;border-radius:3px 3px 1px 1px}
 .days em{font-style:normal;font-size:10px;font-weight:800;line-height:1}
 .dt{display:flex;align-items:center;gap:8px;padding:6px 14px 0}.dt b{font-size:13.5px;color:#e6eef5;font-weight:800;white-space:nowrap}
-.wx{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:#e6eef5;margin-left:auto;white-space:nowrap}.wx .t{font-size:14px;font-weight:800}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wx .m{color:#b9c7d3;font-weight:700}.wx{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:#e6eef5;margin-left:auto;white-space:nowrap}.wx .t{font-size:14px;font-weight:800}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sun{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:2px;height:11px}
 .sun i{border-radius:3px;background:#17222e}
 .sun i.n{background:repeating-linear-gradient(135deg,#23304a 0 3px,#17222e 3px 6px)}
@@ -156,6 +156,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Un seul encart</b> : plus de rectangle du graphique posé dans un encart. Le ciel de la journée (nuages, soleil, pluie, comme dans l'appli) passe derrière tout, de la date jusqu'à la marée, dans un encart aux coins arrondis.</li>
 <li><b>Mer et plage texturées</b> : en attendant des images générées (Gemini ou ChatGPT), un reflet sur l'eau et un grain de sable remplacent les aplats.</li>
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
+<li><b>Ligne date et météo allégée</b> : « Lun. 28 · 17 h  ⛅ 15°  eau 13° » ; la pluie (mm) seulement s'il pleut, l'UV seulement à partir de 3 ; plus de pourcentage de nuages (le ciel du fond le montre déjà).</li>
 <li><b>Ligne date et météo</b> : « Lun. 28 déc. · 17 h », puis la météo de l'heure choisie (ciel et ressenti, eau, nuages ou pluie, UV). Le titre en orange ne garde que la note (« Challengeant »).</li>
 <li><b>Actuellement réduit</b> : la barre des heures (plus fine) et la phrase en entier, sur deux lignes au plus (« 🌙 Cette nuit : … » la nuit, la phrase de l'heure en cours le jour). Plus de titre « Actuellement 18 h · Nuit », plus de grande marge.</li>
 <li><b>Marée couleur plage</b> : sous la mer, une bande de sable avec la courbe de marée en clair ; l'eau ne sert plus qu'à la houle.</li>
@@ -193,7 +194,7 @@ let toff=0,tvar='S';const tide=h=>Math.cos((h-8.22-toff)/12.42*2*Math.PI);
 const band=['#f5a623','#f5a623','#e0503b','#e0503b','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#3fd0b0','#3fd0b0','#3fd0b0','#ffd54a','#ffd54a','#ffd54a'];
 let sel=13; const now=11;
 // Les 7 jours : nom, houle max (m), note (couleur comme d'habitude : rouge mauvais, orange moyen, vert bon, bleu parfait).
-const DAYS=[{n:'Lun',d:28,l:'Lun. 28 déc.',h:2.0,c:'#f5a623'},{n:'Mar',d:29,l:'Mar. 29 déc.',h:1.6,c:'#3fcb7e'},{n:'Mer',d:30,l:'Mer. 30 déc.',h:1.3,c:'#4fc3f7'},{n:'Jeu',d:31,l:'Jeu. 31 déc.',h:0.8,c:'#3fcb7e'},{n:'Ven',d:1,l:'Ven. 1 janv.',h:2.6,c:'#e2433a'},{n:'Sam',d:2,l:'Sam. 2 janv.',h:3.1,c:'#e2433a'},{n:'Dim',d:3,l:'Dim. 3 janv.',h:1.9,c:'#f5a623'}];
+const DAYS=[{n:'Lun',d:28,l:'Lun. 28',h:2.0,c:'#f5a623'},{n:'Mar',d:29,l:'Mar. 29',h:1.6,c:'#3fcb7e'},{n:'Mer',d:30,l:'Mer. 30',h:1.3,c:'#4fc3f7'},{n:'Jeu',d:31,l:'Jeu. 31',h:0.8,c:'#3fcb7e'},{n:'Ven',d:1,l:'Ven. 1',h:2.6,c:'#e2433a'},{n:'Sam',d:2,l:'Sam. 2',h:3.1,c:'#e2433a'},{n:'Dim',d:3,l:'Dim. 3',h:1.9,c:'#f5a623'}];
 let dsel=0,fond='D';
 function scene(w,h,horizonF,opt={}){
  const {H,W,S}=opt.st;const hz=h*horizonF;let s='';const id=Math.random().toString(36).slice(2,7);
@@ -285,7 +286,7 @@ function draw(){
  drawDays();document.getElementById('selh').textContent=H[sel]+':00';
  {const h=H[sel],air=[9,9,9,10,11,12,13,14,15,15,16,16,15,15,14,13,12,11,10][sel],uv=[0,0,0,0,1,1,2,2,3,3,2,2,1,1,0,0,0,0,0][sel],rain=h>=19&&h<=20?0.6:0,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];
   const ic=h<9||h>17?'🌙':rain?'🌧️':cl>70?'☁️':cl>40?'⛅':'☀️';
-  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span>🌡️13°</span><span>${rain?'💧 '+String(rain).replace('.',',')+' mm':'☁ '+cl+' %'}</span><span class="uv" style="color:${uv>=3?'#f2c14e':'#8fd18f'}">UV ${uv}</span>`;}
+  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span class="m">eau 13°</span>${rain?`<span>💧 ${String(rain).replace('.',',')} mm</span>`:''}${uv>=3?`<span style="color:#f2c14e">UV ${uv}</span>`:''}`;}
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=cv(wind[sel])+'<i>'+WU[wu][0]+'</i>';document.getElementById('br').textContent='rafales '+cv(gust[sel]);document.getElementById('bv').style.color=wcol(wind[sel]);
