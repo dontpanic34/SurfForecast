@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Maquette `fond-eau-journee.html` : plan d'eau seul par bloc, choisi selon le vent (glassy, ridé, haché, démonté) et fondu aux limites. Les vagues photo sont abandonnées (illisibles sur 100 px de haut) : la taille, c'est la courbe ; le vent, ce sont les flèches. Le réglage de période est retiré, il ne servait plus.
 - Maquette `fond-eau-journee.html` : les vagues restent dans le graphe de la houle (au-dessus du zéro de l'axe) et se fondent avant lui. Dans la zone de la marée, il n'y a plus que le plan d'eau.
 - Maquette `fond-eau-journee.html` : fini l'étirement colonne par colonne (déformé, refusé). Dans chaque bloc, le plan d'eau et la vague gardent leurs proportions d'origine et se répètent côte à côte. La vague est posée à plat, à la hauteur moyenne de la courbe dans le bloc, et sa taille suit la houle du bloc.
 - Maquette `fond-eau-journee.html` : journée en 4 blocs (rendu vérifié ; réglages par bloc ajoutés à la demande : houle, période, vent ; la courbe et le vent suivent ces réglages) (le jour coupé en 4, la nuit prend le bloc voisin). Chaque bloc a un plan d'eau choisi selon le vent et une vague choisie selon la taille et la période, avec un fondu aux limites. Images préparées dans `img/b-*.webp` : bords raccordés, magenta détouré, milieu de l'image gardé.

@@ -18,9 +18,9 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>Le fond de l'eau suit la journée</h1>
-<p class="i">Notre courbe ne change pas. <b>La journée est coupée en 4 blocs</b> (matin, midi, après-midi, soir ; la nuit prend le bloc voisin). Chaque bloc a <b>un plan d'eau</b> choisi selon le vent et <b>une vague</b> choisie selon la taille et la période, fondus sur environ 25 px aux limites. L'horizon de la vague est sur la courbe, et sa hauteur suit la houle. Journée simulée : 2 m venté courte période le matin, 1,5 m vers midi, 1 m onshore longue période l'après-midi, 1 m glassy le soir.</p>
+<p class="i">Notre courbe ne change pas. <b>La journée est coupée en 4 blocs</b> (matin, midi, après-midi, soir ; la nuit prend le bloc voisin). Chaque bloc a <b>un seul plan d'eau en photo</b>, choisi selon le vent : glassy, ridé, haché ou démonté, fondus sur environ 25 px aux limites. Pas de vague collée par-dessus : la taille des vagues, c'est la courbe ; le vent, ce sont les flèches. Règle la houle et le vent de chaque bloc à droite.</p>
 <div class="wrap"><div class="col"><h2>La mer suit la prévision</h2><div class="card" data-mode="A"></div></div>
-<div class="notes"><b>Régler chaque bloc</b><div id="ctl"></div><b>Ce que ça choisit</b><ul id="blocs"></ul><b>Les règles</b><ul><li>Taille : petite &lt; 1 m, moyenne &lt; 1,8 m, grosse &lt; 3 m, énorme au-delà.</li><li>Période : longue à partir de 10 s (une seule ligne), courte en dessous (lignes serrées).</li><li>Vent de mer : glassy &lt; 5 km/h (ou vent de terre), ridée &lt; 12, hachée &lt; 22, démontée au-delà.</li></ul></div></div>
+<div class="notes"><b>Régler chaque bloc</b><div id="ctl"></div><b>Ce que ça choisit</b><ul id="blocs"></ul><b>La règle</b><ul><li>Vent de mer : glassy &lt; 5 km/h (ou vent de terre), ridée &lt; 12, hachée &lt; 22, démontée au-delà.</li></ul></div></div>
 <script>
 const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
 // Ligne de temps de l'appli : heures de jour une par une, nuit par blocs de 3 heures.
@@ -101,8 +101,7 @@ function card(el){
     s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
       <pattern id="pe${gid}" patternUnits="userSpaceOnUse" x="0" y="${cy}" width="${PW}" height="${PH}"><image href="img/b-eau-${B.eau}.webp" width="${PW}" height="${PH}"/></pattern>
       <pattern id="pv${gid}" patternUnits="userSpaceOnUse" x="${i*97}" y="${vy}" width="${VW}" height="${VH}"><image href="img/b-${B.vague}.webp" width="${VW}" height="${VH}"/></pattern></defs>`;
-    s+=`<g mask="url(#m${gid})"><rect x="0" y="${cy}" width="360" height="${H-cy}" fill="url(#pe${gid})"/>
-      <rect x="0" y="${vy}" width="360" height="${Math.max(1,baseA-vy)}" fill="url(#pv${gid})" mask="url(#mv${id})"/></g>`;});
+    s+=`<g mask="url(#m${gid})"><rect x="0" y="${cy}" width="360" height="${H-cy}" fill="url(#pe${gid})"/></g>`;});
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
@@ -138,13 +137,12 @@ function card(el){
 }
 document.querySelectorAll('.card').forEach(card);
 
-function liste(){const L=document.getElementById('blocs');if(L&&window.__BL)L.innerHTML=window.__BL.map((B,i)=>`<li><b>${['Matin','Midi','Après-midi','Soir'][i]}</b> : houle ${B.S.toFixed(1).replace('.',',')} m → vague ${({petite:'petite',moyenne:'moyenne',grosse:'grosse',enorme:'énorme'})[B.taille]}, ${B.periode} période ; mer ${({glassy:'glassy',ridee:'ridée',hachee:'hachée',demontee:'démontée'})[B.eau]}</li>`).join('')}
+function liste(){const L=document.getElementById('blocs');if(L&&window.__BL)L.innerHTML=window.__BL.map((B,i)=>`<li><b>${['Matin','Midi','Après-midi','Soir'][i]}</b> : houle ${B.S.toFixed(1).replace('.',',')} m (la courbe) ; mer ${({glassy:'glassy',ridee:'ridée',hachee:'hachée',demontee:'démontée'})[B.eau]}</li>`).join('')}
 // Réglages : pour chaque bloc, la houle, la période et le vent
 (function(){const N=['Matin','Midi','Après-midi','Soir'],C=document.getElementById('ctl');
  const VENTS=[[-5,'Vent de terre (glassy)'],[0,'Pas de vent (glassy)'],[10,'Vent de mer 10 km/h (ridée)'],[18,'Vent de mer 18 km/h (hachée)'],[30,'Vent de mer 30 km/h (démontée)']];
  C.innerHTML=CFG.map((c,i)=>`<div class="bl"><b>${N[i]}</b>
   <label>Houle <input type="range" min="0.5" max="4" step="0.1" value="${c.S}" data-i="${i}" data-k="S"><span>${c.S.toFixed(1).replace('.',',')} m</span></label>
-  <label>Période <select data-i="${i}" data-k="P"><option value="8" ${c.P<10?'selected':''}>courte (8 s)</option><option value="12" ${c.P>=10?'selected':''}>longue (12 s)</option></select></label>
   <label>Vent <select data-i="${i}" data-k="V">${VENTS.map(([v,l])=>`<option value="${v}" ${v===c.V?'selected':''}>${l}</option>`).join('')}</select></label></div>`).join('');
  C.addEventListener('input',e=>{const x=e.target;if(!x.dataset.k)return;CFG[+x.dataset.i][x.dataset.k]=+x.value;
    if(x.dataset.k==='S')x.nextElementSibling.textContent=(+x.value).toFixed(1).replace('.',',')+' m';
