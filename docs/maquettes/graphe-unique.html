@@ -35,7 +35,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .houle{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid #1e2e3e}
 .houle small{display:block;color:var(--mute);font-size:12px}.houle b{font-size:17px}
 .houle .e{color:var(--or);font-weight:700}
-.bord{padding:0 14px 10px;color:var(--mute);font-size:13px}.bord b{color:var(--ink)}
+.bord{padding:10px 14px;border-top:1px solid #1e2e3e;cursor:pointer;color:var(--mute);font-size:13px}.bord b{color:var(--ink)}
 .fold{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #1e2e3e;font-size:14px}.fold span{color:var(--mute)}
 .band{background:var(--card);padding:10px 12px}
 .sun{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;height:28px}
@@ -67,9 +67,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
   <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
   <div class="d">Mar. 29 à 11 h ↔ 30 nov. à Hossegor<br>14 h 05 – 16 h 10 · Xero</div>
  </div>
- <div class="houle"><div><small>Houle</small><b id="hh">2,1 m · 12 s</b></div><b style="text-align:center">ONO 296° <span style="color:var(--sky)">➤</span></b><span class="e">1277 kJ</span><span>›</span></div>
- <div class="bord">Au bord <b>séries double overhead</b></div>
- <div class="fold"><span>Vent</span><b id="fv">NO 11 km/h · rafales 16</b><span>▾</span></div>
+ <div class="bord" id="bord">Au bord <b>séries double overhead</b> <span style="float:right">›</span></div>
  <div class="band">
   <div class="sun" id="sun"></div>
   <div class="lab"><span>8 h 42</span><b id="selh">17:00</b><span>17 h 28</span></div>
@@ -83,8 +81,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée. Pas de ligne d'heures ni de trait vertical : la barre d'ensoleillement du bas donne l'heure choisie (case entourée avec un point, heure écrite dessous).</li><li>À l'heure choisie, la météo et le vent descendent d'un cran et grossissent ; la météo montre la température. Le point sur la houle marque aussi l'heure ; pas de trait sous le vent choisi, il est déjà décalé.</li>
 <li>Pas de titres de rangée : les icônes, les mètres, les km/h et la courbe de marée parlent d'eux-mêmes ; la place gagnée élargit le graphique. Chaque rangée garde sa propre échelle.</li>
 <li>Vent : une flèche toutes les 2 heures, plus grande, avec son chiffre coloré. L'heure choisie a toujours sa propre flèche, avec sa direction et sa force en clair, même à une heure impaire : les flèches voisines s'effacent pour lui laisser la place.</li>
-<li>Rafales : un petit chiffre gris sous la force du vent, sans légende.</li><li>Marée : plus de courbe, une seule ligne : sens, coefficient, puis les 3 ou 4 marées du jour (▲ pleine mer, ▼ basse mer) ; la prochaine après l'heure choisie est en surbrillance (jaune, en gras, un peu plus grande) et change quand on fait glisser l'heure.</li><li>Sous l'encart Houle, l'encart Vent replié (rafales et le reste à un appui). Plus d'encart Marée : la ligne de marée du graphique le remplace.</li><li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
-<li>C'est l'affichage « Avancé », au choix dans les Réglages ; l'affichage actuel reste par défaut.</li>
+<li>Rafales : un petit chiffre gris sous la force du vent, sans légende.</li><li>Marée : plus de courbe, une seule ligne : sens, coefficient, puis les 3 ou 4 marées du jour (▲ pleine mer, ▼ basse mer) ; la prochaine après l'heure choisie est en surbrillance (jaune, en gras, un peu plus grande) et change quand on fait glisser l'heure.</li><li>Plus d'encarts Houle, Vent ni Marée : la direction de la houle est écrite à côté de la période (« 12 s · ONO »), et une ligne « Au bord » sous le graphique ouvre la fiche « Ce que ça donne au bord ». L'énergie et le clapot restent dans l'affichage avancé.</li><li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
+<li>C'est l'affichage « Simple », au choix dans les Réglages ; l'affichage actuel devient « Avancé » et reste par défaut.</li>
 </ul>
 Valeurs d'exemple (Montalivet).
 </div>
@@ -121,8 +119,8 @@ function draw(){
  
  [3,2.5,2,1.5,1,0.5].forEach(v=>s+=`<text x="${X0+4}" y="${yW(v)+4}" fill="#e9f1f7" font-size="11" stroke="#0b121a" stroke-width="2.5" paint-order="stroke">${String(v).replace('.',',')}</text>`);
  if(sel!=now-4){const xn=x(now);s+=`<rect x="${xn-18}" y="${yW(wave[now-4])-34}" width="36" height="18" rx="9" fill="#0e1d2bdd" stroke="#ffffff44"/><text x="${xn}" y="${yW(wave[now-4])-21}" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Now</text><circle cx="${xn}" cy="${yW(wave[now-4])}" r="5" fill="#0e1d2b" stroke="#fff" stroke-width="1.5"/>`}
- const ry=yW(wave[sel]);const lx=xs>300?xs-62:xs+10;
- s+=`<text x="${lx}" y="${ry-20}" fill="#fff" font-size="16" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${wave[sel].toFixed(1).replace('.',',')} m</text><text x="${lx}" y="${ry+26}" fill="#fff" font-size="15" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${per[sel]} s</text>`;
+ const ry=yW(wave[sel]);const lx=xs>290?xs-88:xs+10;
+ s+=`<text x="${lx}" y="${ry-20}" fill="#fff" font-size="16" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${wave[sel].toFixed(1).replace('.',',')} m</text><text x="${lx}" y="${ry+26}" fill="#fff" font-size="15" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${per[sel]} s · ONO</text>`;
  // vent
  s+=`<line x1="0" y1="280" x2="390" y2="280" stroke="#1e2e3e"/>`;
  // Une flèche toutes les 2 heures, plus celle de l'heure choisie ; ses voisines à moins de 2 h s'effacent pour lui laisser la place.
@@ -140,8 +138,6 @@ function draw(){
  document.getElementById('selh').textContent=H[sel]+':00';
  document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
  document.getElementById('vt').textContent=wind[sel]>=16?'Gros et venté':'Gros, accessible';
- document.getElementById('fv').textContent=wdir[sel]+' '+wind[sel]+' km/h · rafales '+gust[sel];
- document.getElementById('hh').textContent=wave[sel].toFixed(1).replace('.',',')+' m · '+per[sel]+' s';
 }
 function pick(e){const r=g.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*390;sel=Math.max(0,Math.min(18,Math.round((px-X0)/(X1-X0)*18)));draw()}
 g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);pick(e)});
