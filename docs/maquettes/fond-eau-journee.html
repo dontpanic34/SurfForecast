@@ -18,14 +18,13 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>Le fond de l'eau suit la journée</h1>
-<p class="i">Notre courbe ne change pas. <b>Le fond de l'eau suit la prévision heure par heure</b>, sans photo de vague : trois couches de la même mer (lisse, hachée, démontée) sont empilées, et la part de chacune change en continu selon le vent prévu à chaque heure. Pas de coupure, pas de patchwork : la mer se « salit » quand le vent de mer forcit et redevient propre quand il tombe. Glisse le doigt ou la souris.</p>
+<p class="i">Notre courbe ne change pas. <b>Le fond de l'eau suit la prévision heure par heure</b>, avec les 5 nouvelles images qui se répètent sans couture : la <b>taille des vagues</b> (petite, moyenne, grosse houle) se mélange selon la hauteur prévue, et le <b>vent</b> se pose par-dessus (clapot puis moutons) selon le vent de mer prévu. Journée simulée : 2 m venté le matin, 1,5 m vers midi, 1 m onshore l'après-midi, 1 m glassy le soir. Glisse le doigt ou la souris.</p>
 <div class="wrap"><div class="col"><h2>La mer suit la prévision</h2><div class="card" data-mode="A"></div></div>
 <div class="notes"><b>Comment ça marche</b><ul>
-<li><b>Lisse</b> en dessous, toujours là (glassy, vent de terre).</li>
-<li><b>Hachée</b> par-dessus, de plus en plus visible quand le vent de mer passe de 10 à 22 km/h.</li>
-<li><b>Démontée</b> par-dessus, quand il dépasse 22 km/h (plein à 30).</li>
-<li>Journée simulée : 30 km/h de mer le matin (démontée), 20 vers midi (hachée), puis vent de terre 5 le soir (lisse).</li>
-<li>La taille des vagues reste la courbe (2 m → 1,5 m → 1 m). Si on veut aussi la voir dans le fond, il faudrait des textures « longue houle » et « courte houle » qui se répètent sans couture (je peux te faire le prompt).</li>
+<li><b>Taille</b> : petite houle jusqu'à 1 m, moyenne vers 1,6 m, grosse à partir de 2,4 m ; entre deux, les images se fondent.</li>
+<li><b>Vent de mer</b> : clapot de 8 à 18 km/h, moutons au-delà (pleins à 28). Vent de terre ou pas de vent : la houle reste propre.</li>
+<li>Chaque heure a son mélange, calculé tous les 4 px : pas de coupure.</li>
+<li>Les bords des images ont été raccordés pour qu'elles se répètent sans couture.</li>
 </ul></div></div>
 <script>
 const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
@@ -71,19 +70,19 @@ function card(el){
   s+=`<image href="img/sable.webp" x="${(360-(BOT-baseA)*8)/2}" y="${baseA}" width="${(BOT-baseA)*8}" height="${BOT-baseA}" preserveAspectRatio="xMidYMid slice"/>`;
   // les vagues : texture de surface selon le vent, par tranches d'heures
   s+=`<g clip-path="url(#wv${id})">`;
-  // Trois couches de la même mer, empilées ; leur part change heure par heure selon les conditions prévues :
-  //  - lisse : la mer propre (glassy, vent de terre) ;
-  //  - hachée : vent de mer moyen ; - démontée : vent de mer fort.
-  // Chaque couche a un masque horizontal calculé tous les 4 px : pas de coupure, ça suit la prévision.
-  const on=h=>dirOf(h)===270?wind(h):0;
-  const wH=h=>Math.max(0,Math.min(1,(on(h)-10)/12))*(1-Math.max(0,Math.min(1,(on(h)-24)/8)));   // hachée
-  const wD=h=>Math.max(0,Math.min(1,(on(h)-22)/8));                                              // démontée
-  const y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-6;
-  function layer(kd,f,i){const gid='ly'+id+i;let st='';for(let x=0;x<=360;x+=4)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${f?f(hOf(x)).toFixed(3):1}"/>`;
-    const ih=kd==='lisse'?335:400,ww=900*Math.max(1,(H-y0)/(900*ih/2000));
-    s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask></defs>`;
-    s+=`<image href="img/surface-${kd}.webp" x="${(360-ww)/2}" y="${y0}" width="${ww}" height="${ww*ih/2000}" preserveAspectRatio="none" ${f?`mask="url(#m${gid})"`:''}/>`;}
-  layer('lisse',null,0);layer('hachee',wH,1);layer('demontee',wD,2);
+  // La mer en couches qui se répètent sans couture, mélangées heure par heure selon la prévision :
+  //  taille des vagues (houle petite → moyenne → grosse) puis le vent par-dessus (clapot, moutons) en mode « éclaircir ».
+  const on=h=>dirOf(h)===270?wind(h):0, cl=x=>Math.max(0,Math.min(1,x));
+  const fM=h=>cl((sw(h)-1.0)/0.6), fG=h=>cl((sw(h)-1.6)/0.8);              // part de la houle moyenne, de la grosse
+  const fC=h=>cl((on(h)-8)/10)*(1-cl((on(h)-18)/10)), fW=h=>cl((on(h)-18)/10);   // clapot, moutons
+  const y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-4, R=1952/724;
+  function layer(img,f,i,blend,TH){const TW=TH*R;const gid='ly'+id+i;let st='';for(let x=0;x<=360;x+=4)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${f?f(hOf(x)).toFixed(3):1}"/>`;
+    s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
+      <pattern id="p${gid}" patternUnits="userSpaceOnUse" x="0" y="${y0}" width="${TW}" height="${TH}"><image href="img/${img}.webp" width="${TW}" height="${TH}" preserveAspectRatio="none"/></pattern></defs>`;
+    s+=`<rect x="0" y="${y0}" width="360" height="${H-y0}" fill="url(#p${gid})" ${f?`mask="url(#m${gid})"`:''} ${blend?'style="mix-blend-mode:screen" opacity=".8"':''}/>`;}
+  // plus la houle est grosse, plus la tuile est grande : les lignes de houle s'espacent vraiment
+  layer('houle-petite',null,0,false,110);layer('houle-moyenne',fM,1,false,170);layer('houle-grosse',fG,2,false,250);
+  layer('vent-clapot',fC,3,true,130);layer('vent-moutons',fW,4,true,150);
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
