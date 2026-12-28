@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : les 4 plans d'eau</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.col h2{font-size:14px;margin:0 0 2px;color:#cfe0ec}.col .s{font-size:12px;color:#8ea3b4;margin:0 0 6px;max-width:360px}
+.card{width:360px;border-radius:18px;overflow:hidden;background:linear-gradient(#5d7890,#8aa5ba);position:relative;user-select:none}
+.hd{display:flex;align-items:center;gap:8px;padding:10px 12px 0;font-weight:800}
+.mb{font-size:11.5px;background:#0b1624cc;border:1px solid #fff2;border-radius:99px;padding:2px 9px;color:#fff}
+.sp{flex:1}.m{font-size:13px;color:#fff}
+.ph{padding:2px 12px 0;font-size:18px;font-weight:900;color:#ffd34d}
+.big{display:flex;padding:4px 8px 0;text-align:center}.big div{flex:1}.big small{display:block;font-size:12px;color:#eef3f7;font-weight:600}
+.big b{font-size:28px;font-weight:900;color:#fff}.big i{font-style:normal;font-size:13px;color:#fff}
+.t{text-shadow:0 1px 2px #000c}
+.notes{max-width:340px;color:#c6d3de;font-size:13px}.notes li{margin:0 0 7px}
+svg{display:block;touch-action:none}
+</style></head><body>
+<h1>Les plans d'eau possibles</h1>
+<p class="i">Les 4 plans d'eau dans la même journée (mer qui descend sur le sable). L'appli choisit celui des conditions du jour ; ici on les force pour les comparer. Tout le reste est identique.</p>
+<div class="wrap">
+ <div class="col"><h2>Lisse</h2><p class="s">Pas de vent ou offshore léger (glassy)</p><div class="card" data-mode="A" data-kind="lisse"></div></div>
+ <div class="col"><h2>Ridée</h2><p class="s">Vent faible, un peu de risée</p><div class="card" data-mode="A" data-kind="ridee"></div></div>
+ <div class="col"><h2>Hachée</h2><p class="s">Vent de mer moyen à fort</p><div class="card" data-mode="A" data-kind="hachee"></div></div>
+ <div class="col"><h2>Démontée</h2><p class="s">Vent de mer très fort, tempête</p><div class="card" data-mode="A" data-kind="demontee"></div></div>
+ </div>
+<script>
+const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
+const xOf=h=>X0+(X1-X0)*h/24;
+const sw=h=>1.3+0.9*Math.exp(-(((h-14)/4.5)**2));               // houle
+const wind=h=>h<10?8:h<13?16:30;                                  // vent km/h
+const kind=h=>h<10?'lisse':h<13?'ridee':'hachee';
+const tide=h=>0.5-0.5*Math.cos((h-1.0)/12.4*2*Math.PI);           // 0 basse, 1 pleine (pleine vers 7:12 et 19:36)
+const dirOf=h=>h<10?90:270;                                        // vers la mer le matin, vers la terre l'après-midi
+function card(el){
+ const mode=el.dataset.mode;let sel=7.5,drag=false;
+ el.innerHTML=`<div class="hd"><span class="mb">Motivation ▮▮▯</span><span class="sp"></span><span class="m t">⛅ 12° · 60 % · UV 1 ⚙</span></div>
+ <div class="ph t">Bon le matin, haché l'après-midi</div>
+ <div class="big t"><div><small>Houle</small><b class="hv"></b><i> m</i></div><div><small>Période</small><b>11</b><i> s</i></div><div><small>Vent</small><b class="wv"></b><i> km/h</i></div></div>
+ <svg class="g" width="360" height="${H}"></svg>`;
+ const g=el.querySelector('.g');
+ const SAND_TOP=H-62, BOT=H;                    // haut du sable (là où arrive la pleine mer en A)
+ const tideRange=mode==='A'?0.25*(H-40):0.40*(H-40);
+ const waterY=h=>baseA+8+tide(h)*(BOT-baseA-30);   // bord de l'eau sur le sable : plus bas quand la marée est haute
+ const k=mode==='A'?38:30;                       // px par mètre de houle
+ const baseA=BOT-18-tideRange-10;                // zéro de l'axe de la houle = le haut du sable
+ const crestY=h=>mode==='A'?baseA-sw(h)*k:waterY(h)-sw(h)*k;
+ const waveBot=h=>mode==='A'?baseA:BOT;
+ function path(f,step=0.25){let d='';for(let h=0;h<=24.001;h+=step)d+=(h?' L':'M')+xOf(h).toFixed(1)+' '+f(h).toFixed(1);return d}
+ function draw(){
+  const id=mode;let s=`<defs>
+   <linearGradient id="n${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR-.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR+.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS-.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS+.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="1" stop-color="#0b1624" stop-opacity=".55"/></linearGradient>
+   <linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8aa3"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
+   <clipPath id="wv${id}"><path d="${path(crestY)} L360,${waterY(24)} ${(()=>{let d='';for(let h=24;h>=0;h-=0.25)d+=' L'+xOf(h).toFixed(1)+' '+waterY(h).toFixed(1);return d})()} Z"/></clipPath>
+   <clipPath id="wt${id}"><path d="${path(waterY)} L360,${BOT} L0,${BOT}Z"/></clipPath>
+  </defs>`;
+  s+=`<rect width="360" height="${H}" fill="url(#sk${id})"/>`;
+  // nuages simples
+  [[60,52,40],[190,40,55],[300,64,36]].forEach(([x,y,r])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.32}" fill="#fff" opacity=".35"/>`);
+  // le sable (la plage en pente douce vers la gauche)
+  s+=`<image href="img/sable.webp" x="0" y="${baseA}" width="360" height="${BOT-baseA}" preserveAspectRatio="xMidYMid slice"/>`;
+  // les vagues : texture de surface selon le vent, par tranches d'heures
+  s+=`<g clip-path="url(#wv${id})">`;
+  // une seule mer pour toute la journée : celle des conditions du jour (le vent le plus fréquent de jour), fixe
+  {const cnt={};for(let h=Math.ceil(SR);h<SS;h++)cnt[kind(h)]=(cnt[kind(h)]||0)+1;const kd=el.dataset.kind||Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-6;
+   s+=`<image href="img/surface-${kd}.webp" x="0" y="${y0}" width="360" height="${H}" preserveAspectRatio="xMidYMin slice"/>`;}
+  s+=`</g>`;
+  // l'eau (la marée) : le corps de la mer, sous les vagues
+  
+  // la ligne de l'eau, et l'écume au bord
+  s+=`<path d="${path(waterY)}" fill="none" stroke="#f4fdff" stroke-width="3.5" opacity=".55"/><path d="${path(waterY)}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>`;
+  // la crête de la houle
+  s+=`<path d="${path(crestY)}" fill="none" stroke="#ff9a3c" stroke-width="3"/>`;
+  // la nuit
+  s+=`<rect width="360" height="${H}" fill="url(#n${id})"/>`;
+  // axe A
+  if(mode==='A')[1,2,3].forEach(v=>s+=`<text x="4" y="${baseA-v*k+4}" font-size="11" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.6" paint-order="stroke">${v}</text>`);
+  // marée : étiquettes sur la ligne de l'eau
+  [[7.2,'7:12 pleine'],[13.4,'13:24 basse'],[19.6,'19:36 pleine']].forEach(([h,t])=>{const lab=t.split(' ');s+=`<text x="${xOf(h)}" y="${Math.min(waterY(h)+14,H-16)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f2fbff" stroke="#08303a" stroke-width="2.4" paint-order="stroke">${lab[0]}</text>`});
+  s+=`<text x="354" y="${H-5}" text-anchor="end" font-size="11.5" font-weight="900" fill="#fff" stroke="#3a2a12" stroke-width="2.6" paint-order="stroke">coef 72</text>`;
+  s+=`<text x="${xOf(SR)}" y="${H-5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#3a2a12" stroke-width="2.4" paint-order="stroke">↑ 8:38</text><text x="${xOf(SS)}" y="${H-5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#3a2a12" stroke-width="2.4" paint-order="stroke">17:36 ↓</text>`;
+  // le vent en haut
+  for(let h=1.5;h<24;h+=3){if(Math.abs(h-sel)<1.6)continue;const c=wind(h)<12?'#38c976':wind(h)<20?'#ffd34d':'#ff7a5a';s+=`<g transform="translate(${xOf(h)},11) rotate(${dirOf(h)})"><path d="M-8,-5 L8,0 L-8,5 L-4,0Z" fill="${c}"/></g><text x="${xOf(h)}" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.6" paint-order="stroke">${wind(h)}</text>`}
+  {const h=sel,c=wind(h)<12?'#38c976':wind(h)<20?'#ffd34d':'#ff7a5a';s+=`<g transform="translate(${xOf(h)},11) rotate(${dirOf(h)}) scale(1.25)"><path d="M-8,-5 L8,0 L-8,5 L-4,0Z" fill="${c}"/></g><text x="${xOf(h)}" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" stroke="#0b1624" stroke-width="3" paint-order="stroke">${wind(h)}</text>`}
+  // le curseur
+  const cx=xOf(sel),cy=crestY(sel),wy=waterY(sel);
+  s+=`<line x1="${cx}" y1="40" x2="${cx}" y2="${H}" stroke="#0b1624" stroke-width="3" opacity=".3"/><line x1="${cx}" y1="40" x2="${cx}" y2="${H}" stroke="#fff" stroke-width="1.4" opacity=".9"/>`;
+  if(mode==='B'){s+=`<line x1="${cx+9}" y1="${cy}" x2="${cx+9}" y2="${wy}" stroke="#fff" stroke-width="1.6"/><line x1="${cx+5}" y1="${cy}" x2="${cx+13}" y2="${cy}" stroke="#fff" stroke-width="1.6"/><line x1="${cx+5}" y1="${wy}" x2="${cx+13}" y2="${wy}" stroke="#fff" stroke-width="1.6"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="#0b1624" stroke-width="1.6"/><circle cx="${cx}" cy="${wy}" r="3.2" fill="#e9fbff" stroke="#08303a" stroke-width="1.2"/>`;
+  const hh=Math.floor(sel),tx=Math.min(Math.max(cx,22),W-22);
+  s+=`<text x="${tx}" y="${cy+22}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="#0b1624" stroke-width="3" paint-order="stroke">${hh}:00</text>`;
+  g.innerHTML=s;
+  el.querySelector('.hv').textContent=sw(sel).toFixed(1).replace('.',',');el.querySelector('.wv').textContent=wind(sel);
+ }
+ draw();
+ function mv(e){const r=g.getBoundingClientRect();sel=Math.min(23.99,Math.max(0,(e.clientX-r.left)*360/r.width/360*24));draw()}
+ g.addEventListener('pointerdown',e=>{drag=true;g.setPointerCapture(e.pointerId);mv(e)});g.addEventListener('pointermove',e=>{if(drag)mv(e)});
+ g.addEventListener('pointerup',()=>{drag=false;sel=Math.floor(sel)+.5;draw()});
+}
+document.querySelectorAll('.card').forEach(card);
+</script></body></html>
