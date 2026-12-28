@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Nouvelle piste pour le fond de l'eau : une seule eau (glassy) avec deux calques posés par-dessus en mode éclaircir, plus ou moins visibles selon le vent de mer. Calques Gemini rangés : `images-generees/calque-clapot.webp`, `calque-moutons.webp` (fond à remettre en vrai noir par niveaux). Testés sur l'eau glassy : convenables.
 - Maquette `fond-eau-journee.html`, règle du fondu entre blocs : les 4 plans d'eau ont la même couleur moyenne ligne par ligne (seule la texture change) et leur motif est aligné ; le fondu est centré sur la limite, large d'une heure de jour, en courbe douce, et les deux poids font toujours 1.
 - Maquette `fond-eau-journee.html` : plan d'eau seul par bloc, choisi selon le vent (glassy, ridé, haché, démonté) et fondu aux limites. Les vagues photo sont abandonnées (illisibles sur 100 px de haut) : la taille, c'est la courbe ; le vent, ce sont les flèches. Le réglage de période est retiré, il ne servait plus.
 - Maquette `fond-eau-journee.html` : les vagues restent dans le graphe de la houle (au-dessus du zéro de l'axe) et se fondent avant lui. Dans la zone de la marée, il n'y a plus que le plan d'eau.
