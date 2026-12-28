@@ -30,15 +30,15 @@ ul{margin:4px 0 0 18px;padding:0;color:#b9c8d4}li{margin:3px 0}
   <h3>Afficher les couches</h3>
   <div class="layers"><label><input type="checkbox" id="c1" checked> 1. La météo (ciel)</label><label><input type="checkbox" id="c2" checked> 2. La mer (photo de l'heure)</label><label><input type="checkbox" id="c3" checked> 3. La plage (marée)</label><label><input type="checkbox" id="c4" checked> Les infos par-dessus</label></div>
   <h3 style="margin-top:12px">La journée de test</h3>
-  <ul><li>Matin : 2 m, onshore 30 km/h, couvert et pluie.</li><li>Fin de matinée : 1,5 m, side-shore 18 km/h, nuages.</li><li>Après-midi : 1,2 m, offshore 12 km/h, éclaircies.</li><li>Soir : 0,6 m, vent nul (glassy), ciel clair.</li></ul>
-  <p style="color:#8ea3b4">Pour l'instant, les photos « petite » et « moyenne » existent : pour une mer plus grosse, la moyenne sert en attendant les autres lots. Glisse le doigt sur la carte pour changer d'heure.</p>
+  <ul><li>Matin : 2,5 m, onshore 30 km/h, couvert et pluie.</li><li>Fin de matinée : 1,5 m, side-shore 18 km/h, nuages.</li><li>Après-midi : 1,2 m, offshore 12 km/h, éclaircies.</li><li>Soir : 0,6 m, vent nul (glassy), ciel clair.</li></ul>
+  <p style="color:#8ea3b4">Pour l'instant, les photos « petite », « moyenne » et « grosse » existent : pour une mer énorme, la grosse sert en attendant le dernier lot. Glisse le doigt sur la carte pour changer d'heure.</p>
  </div>
 </div>
 <script>
 const W=360,H=300,HZ=100,TOP=244,AMP=28,SR=8.6,SS=17.6;
 // --- La journée de test, heure par heure ---
 const D=[...Array(24)].map((_,h)=>{
- const S=h<9?2.0:h<13?2.0-(h-8)*0.12:h<18?1.5-(h-12)*0.06:0.6;
+ const S=h<9?2.5:h<13?2.5-(h-8)*0.2:h<18?1.5-(h-12)*0.06:0.6;
  const w=h<10?{dir:'onshore',v:30}:h<13?{dir:'sideshore',v:18}:h<18?{dir:'offshore',v:12}:{dir:'glassy',v:2};
  const cover=h<10?0.95:h<13?0.6:h<18?0.3:0.1, rain=h>=5&&h<10?1:0;
  return {h,S,...w,cover,rain}});
@@ -50,7 +50,7 @@ const xh=h=>(h+0.5)/24*W, yS=s=>HZ-6-s*13;
 const lineT=(dy=0)=>{let d='';for(let x=0;x<=W;x+=2)d+=(x?' L':'M')+x+' '+(yX(x)+dy).toFixed(1);return d};
 let sel=8,curSea='',t0=performance.now();
 const tailleDe=s=>s<0.8?'petite':s<1.8?'moyenne':s<3.2?'grosse':'enorme';
-const DISPO=['petite','moyenne'];
+const DISPO=['petite','moyenne','grosse'];
 const photoDe=s=>{const t=tailleDe(s),o=['petite','moyenne','grosse','enorme'];let i=o.indexOf(t);while(!DISPO.includes(o[i]))i--;return o[i]};
 const NOM={glassy:'Glassy',offshore:'Offshore',onshore:'Onshore',sideshore:'Side-shore'};
 // --- Couche 1 : la météo ---

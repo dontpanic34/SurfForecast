@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Photos de mer, lot 3 sur 4 : les 4 grosses dans `images-generees/mer/`, branchées dans `trois-couches.html` (matin de test à 2,5 m). Idée en discussion : ajouter la période (courte, moyenne, longue) et séparer side-off / side-on ; les photos actuelles deviendraient la « période moyenne ».
 - Photos de mer, lot 2 sur 4 : les 4 moyennes (glassy, offshore, onshore, side-shore) dans `images-generees/mer/`, branchées dans `trois-couches.html` (une mer plus grosse prend la plus grande taille disponible en attendant).
 - Nouvelle maquette `docs/maquettes/trois-couches.html` : la journée en 3 couches indépendantes. La météo (ciel selon nuages, pluie, soleil de l'heure), la mer (une des photos de ChatGPT selon taille et vent de l'heure, fondu de 0,4 s quand elle change), la plage (sable fixe, bord de mer qui suit la marée). Par-dessus : courbe de houle, point et heure, vent (heure choisie sur sa ligne), heures des marées. Cases à cocher pour voir chaque couche seule. Seules les 4 photos « petite » existent pour l'instant (`img/m-petite-*.webp`).
 - Photos de mer (ChatGPT), lot 1 sur 4 : les 4 petites (glassy, offshore, onshore, side-shore) dans `images-generees/mer/`. Le format (1440 × 640) est respecté, sans ciel, et les 4 lignes sont au même endroit sur les 4 photos (y ≈ 110, 210, 327, 455).
