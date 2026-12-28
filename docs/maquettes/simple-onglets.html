@@ -53,7 +53,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .note ul{padding-left:20px;margin:6px 0}.note b{color:var(--ink)}
 .jt{display:flex;margin:6px 12px 2px;background:var(--card);border-radius:22px;padding:3px}
 .jt span{flex:1;text-align:center;padding:7px 0;border-radius:18px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}.jt span.on{background:var(--sky);color:#0b1622}
-.big{display:grid;grid-template-columns:1.45fr 0.8fr 1fr;padding:8px 14px 4px}
+.big{display:grid;grid-template-columns:1.75fr 0.65fr 1fr;padding:8px 14px 4px}
 .big>div{padding:0 8px;border-left:1px solid #22344a}.big>div:first-child{border:0;padding-left:0}
 .big small{display:block;color:var(--mute);font-size:12px}.big b{font-size:30px;font-weight:800;color:var(--sky);line-height:1.1}.big b i{font-style:normal;font-size:14px;margin-left:2px}
 .big em{display:block;font-style:normal;color:var(--live);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -75,7 +75,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div id="vt">Gros, accessible</div></div>
  <div class="big">
-  <div><b id="bh">2,0<i>m</i></b><span class="dg">ONO 296°</span><span class="sc">0,6 m <span class="dg2">SO 225°</span> <span class="kj">1277 kJ</span></span><em id="lh">bouée 3,1 m · 12 s</em></div>
+  <div><b id="bh">2,0<i>m</i></b><span class="dg">ONO 296° <span class="kj">1277 kJ</span></span><span class="sc">0,6 m <span class="dg2">SO 225°</span></span><em id="lh">bouée 3,1 m · 12 s</em></div>
   <div><b id="bp">12<i>s</i></b><span class="sc">8 s</span><em>&nbsp;</em></div>
   <div><b id="bv">11<i>km/h</i></b><span class="dg" id="bvl">NO</span><span class="rf" id="br">rafales 17</span><em id="lv">station 6 km/h NO</em></div>
  </div>
@@ -97,7 +97,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Onglets Journée / Semaine</b> en haut : un seul graphique à l'écran. Semaine montre l'encart de la semaine actuel ; toucher un jour revient sur Journée, à ce jour.</li>
 <li><b>Trois gros chiffres</b> pour l'heure choisie : Houle, Période, Vent avec sa direction (le chiffre du vent prend sa couleur). Ils suivent le doigt. Sur le graphique, il ne reste que le point : les étiquettes « 2,0 m / 12 s » font doublon.</li>
 <li><b>Plus d'encart « Actuellement »</b> en bas. La barre d'ensoleillement reste (elle donne l'heure choisie). La mesure en direct passe en vert sous les gros chiffres (« bouée 3,1 m · 12 s », « station 6 km/h NO »), seulement quand l'heure choisie est l'heure actuelle : touche la case de maintenant pour la voir. La prochaine marée est déjà dans la ligne de marée.</li>
-<li>Les gros chiffres portent tout le détail, sans ligne en plus : à côté de la houle, sa direction en gris (« ONO 296° ») ; dessous, en violet et plus petit, la houle secondaire (taille et direction) et sa période sous celle de la primaire ; sous le vent, les rafales en gris ; l'énergie (kJ) en orange au bout de la ligne de la houle secondaire. Pas de titres « Houle / Période / Vent » : tout tient sur deux lignes. Le clapot reste dans l'affichage Avancé.</li><li>Le vent monte dans le ciel du graphique, au-dessus de la mer : plus de rangée à part. L'heure choisie garde sa flèche, un peu plus bas, sans texte : sa force et sa direction sont dans les gros chiffres.</li>
+<li>Les gros chiffres portent tout le détail, sans ligne en plus : à côté de la houle, sa direction en gris (« ONO 296° ») ; dessous, en violet et plus petit, la houle secondaire (taille et direction) et sa période sous celle de la primaire ; sous le vent, les rafales en gris ; l'énergie (kJ) en orange à côté de la direction de la houle. Pas de titres « Houle / Période / Vent » : tout tient sur deux lignes. Le clapot reste dans l'affichage Avancé.</li><li>Le vent monte dans le ciel du graphique, au-dessus de la mer : plus de rangée à part. L'heure choisie garde sa flèche, un peu plus bas, sans texte : sa force et sa direction sont dans les gros chiffres.</li>
 <li>Plus d'icônes météo au-dessus du graphique : le ciel dessine déjà les nuages, le soleil et la pluie.</li><li>Le reste ne bouge pas : ciel et mer, liseré coloré, vent toutes les 2 heures (flèches de même taille), ligne de marée.</li>
 </ul>
 Valeurs d'exemple (Montalivet). Touche « Semaine » pour voir l'onglet.
