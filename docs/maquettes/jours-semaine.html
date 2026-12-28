@@ -24,6 +24,7 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:var(--mute);margin:0 0 14px;max-width
 .over{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#0b121acc;border-radius:12px;padding:3px}
 .dtabs{display:flex;gap:2px;margin-bottom:6px;background:var(--card);border-radius:14px;padding:2px;align-items:stretch}.dtabs .d{flex:1;padding:2px 0}.dtabs .w{flex:1.25;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;color:var(--mute);border-left:1px solid #2a3a4c}
 .dtabs .d.on{background:var(--sky);color:#0b1622}
+.chb{height:12px;display:flex;align-items:flex-end;margin:1px 0}.chb i{margin:0}.d small{font-size:10px;font-weight:800;opacity:.85}
 </style></head><body>
 <h1>Où mettre les 7 jours ?</h1>
 <p class="i">Aujourd'hui, les jours s'étalent sur toute la largeur sous la webcam : c'est espacé et ça prend une ligne entière. Quatre propositions. Dans chacune, la cheminée a toujours la même hauteur maxi, sa couleur est la meilleure note du jour, et on touche un jour pour le choisir.</p>
@@ -42,8 +43,8 @@ const O=[
   ()=>tabs()+`<div class="side"><div class="cam"><span class="lv">● LIVE</span></div><div class="vcol">${D.map((d,i)=>day(d,i,d=>`<span>${d[0]}</span>${ch(d[2],d[3])}`)).join('')}</div></div>`+card],
  ['3. Posés sur la webcam','Les jours en bandeau sombre transparent, posés en bas de l\'image de la webcam. Aucune place en plus, mais ils cachent un peu le bas de l\'image (souvent la plage).',
   ()=>tabs()+`<div class="cam"><span class="lv">● LIVE</span><div class="row over">${D.map((d,i)=>day(d,i,d=>`${d[0]}${ch(d[2],d[3],10)}`)).join('')}</div></div>`+card],
- ['4. À la place des onglets','Les 7 jours remplacent l\'onglet « Journée » : toucher un jour, c\'est voir sa journée ; « Semaine » reste au bout. Une ligne de moins : on gagne environ 75 px. Mon préféré : on choisit le jour là où on choisissait déjà l\'onglet.',
-  ()=>`<div class="dtabs">${D.map((d,i)=>day(d,i,d=>`${d[0]}${ch(d[2],d[3],10)}`)).join('')}<span class="w">Semaine</span></div><div class="tabs" style="justify-content:flex-end"><em>💪 Normal</em><b>⚙</b></div>`.replace('<div class="tabs" style="justify-content:flex-end"><em>💪 Normal</em><b>⚙</b></div>','')+`<div class="cam"><span class="lv">● LIVE</span><span style="position:absolute;right:8px;top:6px;font-size:11.5px;font-weight:800;background:#0b121acc;border-radius:12px;padding:3px 8px">💪 Normal ⚙</span></div>`+card]
+ ['4. À la place des onglets','Les 7 jours remplacent l\'onglet « Journée » : toucher un jour, c\'est voir sa journée ; « Semaine » reste au bout. Choisie (28 décembre). Chaque jour : son nom, sa cheminée qui monte depuis une même ligne de base (plus haute = plus de houle), et la houle maxi écrite dessous. En vue Semaine, toucher un jour ramène à sa journée. Une ligne de moins : environ 65 px de gagnés.',
+  ()=>`<div class="dtabs">${D.map((d,i)=>day(d,i,d=>`${d[0]}<span class="chb">${ch(d[2],d[3],12)}</span><small>${d[2].toFixed(1).replace('.',',')}</small>`)).join('')}<span class="w">Semaine</span></div><div class="tabs" style="justify-content:flex-end"><em>💪 Normal</em><b>⚙</b></div>`.replace('<div class="tabs" style="justify-content:flex-end"><em>💪 Normal</em><b>⚙</b></div>','')+`<div class="cam"><span class="lv">● LIVE</span><span style="position:absolute;right:8px;top:6px;font-size:11.5px;font-weight:800;background:#0b121acc;border-radius:12px;padding:3px 8px">💪 Normal ⚙</span></div>`+card]
 ];
 function draw(){document.getElementById('g').innerHTML=O.map(o=>`<div class="opt"><h2>${o[0]}</h2><p>${o[1]}</p><div class="ph">${o[2]()}</div></div>`).join('')}
 document.addEventListener('click',e=>{const t=e.target.closest('.d');if(!t)return;sel=+t.dataset.i;draw()});draw();
