@@ -1,6 +1,12 @@
 # Journal des modifications
 
 
+## APK 1.0.1009 (unified) : page Jour sans la semaine, journée qui remplit l'écran
+
+- La semaine n'est plus dans la page Jour (elle a sa page Semaine ; toucher un jour y revient sur Jour).
+- Page Jour : le graphique de la journée grandit tout seul pour que l'encart descende jusqu'à la barre du bas (plus de vide). Le réglage « Hauteur de l'encart » devient la hauteur minimale.
+- État : compile, non vérifié sur téléphone.
+
 ## APK 1.0.1008 (unified) : pages Jour et Semaine
 
 - **Barre du bas en Simple : Jour, +, Semaine** (maquette `navigation.html`). Le + ouvre le journal (avec « Nouvelle session » en haut).

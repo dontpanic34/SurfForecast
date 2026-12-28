@@ -688,7 +688,7 @@ fun MainScreen(
                             PullToRefreshBox(
                                 isRefreshing = viewModel.isRefreshing && pulledByUser,
                                 onRefresh = { pulledByUser = true; viewModel.refreshActiveSpot() },
-                                modifier = Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { CardGear.listTopY = it.positionInRoot().y }
+                                modifier = Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { CardGear.listTopY = it.positionInRoot().y; DayFill.listBottomY = it.boundsInRoot().bottom }
                             ) {
                             CardGear.listState = mainListState
                             // Simple, onglet Journée : tout tient sur l'écran, on ne défile plus (sauf tiroir de réglages ouvert).

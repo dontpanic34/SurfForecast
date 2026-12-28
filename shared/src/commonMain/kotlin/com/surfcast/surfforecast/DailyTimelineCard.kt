@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.border
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -143,19 +144,21 @@ fun DailyTimelineCard(
     val graphTopY = SimpleDayBg.graphTopY.value
     val graphLeftX = SimpleDayBg.graphLeftX.value
     val graphBottomY = SimpleDayBg.graphBottomY.value
+    val fillDensity = LocalDensity.current
     Card(
-        modifier = modifier.fillMaxWidth(),
+        // Simple, page Jour : la journée descend jusqu'à la barre du bas (le graphique prend la place qui restait vide).
+        modifier = modifier.fillMaxWidth().onGloballyPositioned { c ->
+            if (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab != "day" || CardGear.open != null || DayFill.listBottomY <= 0f) return@onGloballyPositioned
+            val gapPx = DayFill.listBottomY - c.boundsInRoot().bottom - with(fillDensity) { 22.dp.toPx() }
+            val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
+            if (abs(next - DayFill.extraDp) > 1.5f) DayFill.extraDp = next
+        },
         colors = CardDefaults.cardColors(containerColor = surfaceColor),
         shape = RoundedCornerShape(if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
       Column {
-        // Simple : la semaine collée en haut de la journée (on choisit un jour, sa journée est juste dessous).
-        if (SkyGraphSettings.simpleView && onSelectDate != null)
-            SimpleWeekStrip(
-                selectedDate = selectedDate, groupedByDate = groupedByDate, dailySunInfo = dailySunInfo,
-                idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, windUnit = windUnit, isDark = isDark, onSelectDate = onSelectDate
-            )
+        // Simple : plus de semaine dans la page Jour (elle a sa page, Semaine ; toucher un jour y revient ici).
         Box(modifier = Modifier.onGloballyPositioned { if (AppZoom.scale == 1f) { cardTopY = it.positionInRoot().y; cardLeftX = it.positionInRoot().x } }) {
         if (SkyGraphSettings.simpleView) {
             val f = SimpleDayBg.scene.takeIf { bgVersion >= 0 }
@@ -448,7 +451,7 @@ private fun DailyTimelineBody(
                 } }
                 val simpleSky = SkyGraphSettings.simpleView
                 // Simple : le vent est posé juste au-dessus de la ligne des 3 m ; on n'ajoute du ciel que s'il n'y tient pas.
-                val baseH = SkyGraphSettings.dayPlotDp()
+                val baseH = SkyGraphSettings.dayPlotDp() + (if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day") DayFill.extraDp else 0f)
                 val dayMax = (hours.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(3.0)
                 // Le haut de la courbe (houle la plus haute, au moins 3 m) avec une petite marge : le vent reste toujours au-dessus.
                 val y3Base = PLOT_TOP + (baseH - PLOT_TOP) * (1f - swellAxisFraction(dayMax)) - (if (SkyGraphSettings.simpleView && dayMax > 3.0) 6f else 0f)
@@ -462,7 +465,7 @@ private fun DailyTimelineBody(
                 val gridValues = swellAxisGrid(rawMax)
                 // Part du graphique prise par l'eau, à la houle la plus haute de la journée ; au-dessus, c'est du ciel.
                 val waterF = swellAxisFraction(rawMax)
-                val plotHdp = SkyGraphSettings.dayPlotDp() + skyExtra
+                val plotHdp = baseH + skyExtra
                 val plotBottomDp = if (SkyGraphSettings.simpleView) plotHdp else plotHdp - PLOT_BOTTOM_MARGIN
                 // Simple : seulement 3, 2, 1 m (les demi-mètres chargeaient la marge).
                 val gridShown = if (simpleSky) {
@@ -1249,4 +1252,10 @@ private fun MotivationButton(onSelect: (Int) -> Unit) {
             }
         }
     }
+}
+
+/** Simple, page Jour : la hauteur ajoutée au graphique pour que la journée remplisse l'écran jusqu'à la barre du bas. */
+internal object DayFill {
+    var extraDp by mutableStateOf(0f)
+    var listBottomY by mutableStateOf(0f)
 }
