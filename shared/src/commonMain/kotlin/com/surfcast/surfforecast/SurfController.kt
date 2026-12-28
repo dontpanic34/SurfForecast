@@ -229,6 +229,7 @@ class SurfController(
         SkyGraphSettings.loadNowOpen(prefs.getInt("now_card_open", 1))
         SkyGraphSettings.loadTideOpen(prefs.getInt("tide_card_open", 1))
         SkyGraphSettings.loadCamBrave(prefs.getInt("cam_brave", 0))
+        SkyGraphSettings.loadSimpleView(prefs.getInt("simple_view", 0))
         SkyGraphSettings.loadCurve(prefs.getInt("graph_curve_dp", SkyGraphSettings.DEFAULT_CURVE))
         SkyGraphSettings.loadShowChop(prefs.getInt("show_chop", 1) == 1)
         SkyGraphSettings.persist = { k, v -> prefs.putInt(k, v) }

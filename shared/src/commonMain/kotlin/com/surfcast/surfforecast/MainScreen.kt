@@ -1239,10 +1239,11 @@ fun DynamicCardsSection(
         when (key) {
             "weekly" -> viewModel.showWeeklyCard
             "dailyTimeline" -> viewModel.showDailyTimelineCard
-            "surf" -> viewModel.showSurfCard
-            "wind" -> viewModel.showWindCard
-            "weather" -> viewModel.showWeatherCard
-            "hourly" -> viewModel.showHourlyCard
+            // Affichage « Simple » : tout est dans le graphique de la journée.
+            "surf" -> viewModel.showSurfCard && !SkyGraphSettings.simpleView
+            "wind" -> viewModel.showWindCard && !SkyGraphSettings.simpleView
+            "weather" -> viewModel.showWeatherCard && !SkyGraphSettings.simpleView
+            "hourly" -> viewModel.showHourlyCard && !SkyGraphSettings.simpleView
             else -> true
         }
     }
@@ -1412,7 +1413,8 @@ fun DynamicCardsSection(
                                 modifier = Modifier.fillMaxWidth(),
                                 boardOf = if (GearPrefs.boardDayMode == "none") null else { h -> boardOfTheDay(h, boardsForBar, idealSwellDirection)?.model },
                                 motivationLabel = ToleranceSettings.label(viewModel.toleranceMode),
-                                onMotivationSelect = { viewModel.setTolerance(it) }
+                                onMotivationSelect = { viewModel.setTolerance(it) },
+                                shoreSpotName = spotName.takeIf { it.isNotBlank() }
                             )
                         }
                         "surf" -> {

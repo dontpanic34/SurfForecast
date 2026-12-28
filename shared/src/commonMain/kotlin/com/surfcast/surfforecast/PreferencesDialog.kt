@@ -342,6 +342,9 @@ fun SurfPreferencesDialog(
                             SettingsField("Taille du texte", DISPLAY_SIZE_CHOICES.firstOrNull { it.first == displaySize }?.second) {
                                 SettingsSegments(DISPLAY_SIZE_CHOICES, displaySize, onDisplaySizeChanged)
                             }
+                            SettingsField("Affichage", if (SkyGraphSettings.simpleView) "Simple" else "Avancé", hint = "Simple : un seul graphique pour la journée, sans les encarts Houle, Vent et Météo.") {
+                                SettingsSegments(listOf("advanced" to "Avancé", "simple" to "Simple"), if (SkyGraphSettings.simpleView) "simple" else "advanced") { SkyGraphSettings.chooseSimpleView(it == "simple") }
+                            }
                         }
                         if (backup != null || (install != null && (!install.isInstalled() || install.platform == "android")) || onPinWidget != null) {
                             SettingsSection("Application") {

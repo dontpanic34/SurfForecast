@@ -10,6 +10,9 @@
 
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
+## 28 décembre 2026
+- **Affichage « Simple » (APK seulement, à l'essai)** : Réglages › Prévisions › Affichage : Avancé (par défaut, l'affichage habituel) ou Simple, d'après la maquette `docs/maquettes/graphe-unique.html`. En Simple : plus d'encarts Houle, Vent, Météo ni heure par heure ; dans le graphique de la journée, une flèche de vent toutes les 2 heures plus celle de l'heure choisie (sans trait dessous), la direction de la houle à côté de la période (« 12 s · O »), la marée en une ligne sans courbe (sens, coefficient, marées du jour, la prochaine en surbrillance), et la ligne « Au bord » sous le graphique. Sur `unified` seulement : le propriétaire l'essaie sur son téléphone avant de décider pour le site. Pas encore vu sur un vrai téléphone.
+
 ## 26 décembre 2026
 - **Pics « Montalivet » en double dans la fenêtre de session** (état : **en ligne** 1.0.582) : capture du propriétaire avec une quarantaine de pastilles « Montalivet ». Cause : après un changement de spot dans la fenêtre, la liste des pics restait un instant celle de l'ancien spot ; filtrée sur le nouveau, elle paraissait vide et la fenêtre créait le pic par défaut, à chaque changement. Corrigé à trois niveaux : la liste lue est marquée du spot pour lequel elle a été lue (`MainScreen.kt`) ; `addMicroSpot` ne crée jamais deux pics du même nom sur un spot ; au chargement, le journal du site fusionne les doublons existants (même spot, même nom) en gardant le premier et en y rattachant les sessions (`JsonSessionLogStore.kt`). Compilé pour le web, pas vu sur téléphone.
 

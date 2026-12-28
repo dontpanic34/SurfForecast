@@ -61,6 +61,11 @@ object SkyGraphSettings {
     var tideOpen by mutableStateOf(true)
     fun loadTideOpen(v: Int) { tideOpen = v != 0 }
     fun chooseTideOpen(v: Boolean) { tideOpen = v; persist("tide_card_open", if (v) 1 else 0) }
+    /** Affichage « Simple » (Réglages) : un seul graphique (vent toutes les 2 h, marée en une ligne, direction de la houle),
+     *  sans les encarts Houle, Vent et Météo. L'affichage habituel (« Avancé ») reste celui par défaut. */
+    var simpleView by mutableStateOf(false)
+    fun loadSimpleView(v: Int) { simpleView = v != 0 }
+    fun chooseSimpleView(v: Boolean) { simpleView = v; persist("simple_view", if (v) 1 else 0) }
     /** Ouvrir les webcams dans Brave (Android) quand il est installé. */
     var camBrave by mutableStateOf(false)
     fun loadCamBrave(v: Int) { camBrave = v != 0 }

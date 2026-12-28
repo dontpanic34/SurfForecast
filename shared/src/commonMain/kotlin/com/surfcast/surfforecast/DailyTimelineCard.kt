@@ -94,6 +94,8 @@ fun DailyTimelineCard(
     // Motivation du jour (« Prudent » / « Normal » / « Motivé »), un tap la change ; null = pas de réglage affiché.
     motivationLabel: String? = null,
     onMotivationSelect: (Int) -> Unit = {},
+    // Affichage « Simple » : la ligne « Au bord » sous le graphique (l'encart Houle n'est pas affiché).
+    shoreSpotName: String? = null,
     // La planche conseillée pour une heure (d'après les réponses du matériel) ; null = pas d'affichage.
     boardOf: ((HourlyUiModel) -> String?)? = null
 ) {
@@ -227,6 +229,12 @@ fun DailyTimelineCard(
                         beachFacing = idealSwellDirection, surferLevel = surferLevel
                     )
                 }
+            }
+            if (!isCollapsed && SkyGraphSettings.simpleView && shoreSpotName != null && selectedIndex in curveHours.indices) {
+                var shoreHour by remember { mutableStateOf<HourlyUiModel?>(null) }
+                val h = curveHours[selectedIndex]
+                Box(modifier = Modifier.padding(top = 4.dp)) { SwellAtShoreLine(spotName = shoreSpotName, hour = h, onOpen = { shoreHour = h }) }
+                shoreHour?.let { sh -> SwellAtShoreSheet(spotName = shoreSpotName, hour = sh, onDismiss = { shoreHour = null }) }
             }
             if (!isCollapsed) CardSettingsPanel("day")
         }
@@ -368,10 +376,14 @@ private fun DailyTimelineBody(
                 Box(modifier = Modifier.fillMaxWidth().height(WIND_ROW_H.dp)) {
                     val inner = wPx - 2 * pad
                     val cellW = if (cells.isEmpty()) 0f else inner / cells.size
+                    val simple = SkyGraphSettings.simpleView
+                    val selK = cells.indexOfFirst { selectedIndex in it.first..it.last }
                     for ((k, cell) in cells.withIndex()) {
                         val idx = cell.representativeIndex()
                         val hourly = hours.getOrNull(idx) ?: continue
                         val isSel = selectedIndex in cell.first..cell.last
+                        // Simple : une flèche toutes les 2 heures, plus celle de l'heure choisie (ses voisines s'effacent).
+                        if (simple && !isSel && (hourly.rawTime.hour % 2 != 0 || (selK >= 0 && abs(k - selK) <= 1))) continue
                         key(k) {
                             val dirFr = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
                             val color = windFeelColor(hourly, beachFacing, surferLevel)
@@ -392,7 +404,7 @@ private fun DailyTimelineBody(
                                     SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = fs.sp,
                                     fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, softWrap = false, lineHeight = (fs + 2f).sp
                                 )
-                                if (isSel) Box(modifier = Modifier.padding(top = 2.dp).width(16.dp).height(2.dp).background(textColor, RoundedCornerShape(1.dp)))
+                                if (isSel && !simple) Box(modifier = Modifier.padding(top = 2.dp).width(16.dp).height(2.dp).background(textColor, RoundedCornerShape(1.dp)))
                             }
                         }
                     }
@@ -453,7 +465,8 @@ private fun DailyTimelineBody(
                 // --- Encart Marée : une ligne (sens, coefficient ou hauteur d'eau, prochaine marée), repliable ; dessous, la courbe sur 24 h
                 // régulières (son axe à elle, pas celui du graphique : la nuit n'y est pas comprimée). ---
                 if (tideCurve.size >= 2) {
-                    val open = SkyGraphSettings.tideOpen
+                    val simpleTide = SkyGraphSettings.simpleView
+                    val open = SkyGraphSettings.tideOpen && !simpleTide
                     val rising = Color(0xFF4A9BF0)
                     val falling = Color(0xFF38C976)
                     val curveColor = if (isDark) Color(0xFF9FD3FF) else Color(0xFF2F6EA8)
@@ -494,7 +507,26 @@ private fun DailyTimelineBody(
                             }
                         }
                     }
-                    Row(
+                    if (simpleTide) {
+                        // Simple : une seule ligne, sans courbe : sens, coefficient, puis les marées du jour ; la prochaine après l'heure choisie ressort.
+                        val approx = if (tidesEstimated || tidesAbroad) "≈" else ""
+                        val nextMark = tideMarks.firstOrNull { it.hour > at }
+                        val highlight = if (isDark) Color(0xFFFFD54A) else Color(0xFFB07A00)
+                        val line = buildAnnotatedString {
+                            withStyle(SpanStyle(color = if (up) rising else falling)) { append(tr(if (up) "Montant" else "Descendant")) }
+                            coefValue?.let { append(" · $approx$it") }
+                            waterM?.let { append(" · $approx" + formatDecimal(it, 1).replace('.', ',') + " m") }
+                            for (m in tideMarks) {
+                                val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
+                                val txt = (if (m.high) "▲ " else "▼ ") + approx + mh + ":" + mm.toString().padStart(2, '0')
+                                withStyle(SpanStyle(color = onSurfaceColor.copy(alpha = 0.5f), fontWeight = FontWeight.Medium)) { append(" · ") }
+                                if (m === nextMark) withStyle(SpanStyle(color = highlight, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)) { append(txt) }
+                                else withStyle(SpanStyle(color = onSurfaceColor.copy(alpha = 0.6f), fontWeight = FontWeight.SemiBold)) { append(txt) }
+                            }
+                        }
+                        Text(line, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 1, softWrap = false,
+                            modifier = Modifier.fillMaxWidth().padding(start = SIDE_PAD.dp, end = 2.dp, top = 2.dp))
+                    } else Row(
                         modifier = Modifier.fillMaxWidth().clickable { SkyGraphSettings.chooseTideOpen(!open) }.padding(start = SIDE_PAD.dp, end = 2.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -682,7 +714,7 @@ private fun DailyCurveCanvas(
             // Même style que la vue semaine (heightTextPaint / periodTextPaint) : blanc avec contour sombre, dans les deux thèmes.
             // La taille est au-dessus de la courbe (sur le ciel), la période dessous (sur l'eau).
             haloText(formatDecimal(hourly.waveHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
-            haloText("${hourly.wavePeriod.roundToInt()} s", p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
+            haloText("${hourly.wavePeriod.roundToInt()} s" + (if (SkyGraphSettings.simpleView) " · " + compassName(hourly.waveDirection.roundToInt()) else ""), p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
             drawCircle(nacre.copy(alpha = 0.9f), radius = 3.6.dp.toPx(), center = p)
             drawCircle(nacre.copy(alpha = 0.35f), radius = 6.dp.toPx(), center = p, style = Stroke(1.2.dp.toPx()))
         }
