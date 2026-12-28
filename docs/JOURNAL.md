@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Maquette `fond-eau-journee.html` (en cours, non vérifiée) : la vague n'occupe plus qu'une bande sous la courbe (face proportionnelle à la houle, fondue vers le bas dans la mer plate), au lieu d'être étirée jusqu'au sable.
 - Maquette `fond-eau-journee.html` : la mer est une ligne de vague photo (`images-generees/ligne-vague-{propre,onshore}.webp`, fond magenta détouré, bords raccordés, couleurs harmonisées), dessinée en colonnes de 3 px : la crête suit la courbe de houle, le pied suit la marée, et la vague propre se fond dans la vague qui écume selon le vent de mer (moyenne sur ±1 h).
 - Maquette `fond-eau-journee.html` : la marée suit maintenant la ligne de temps de l'écran (une valeur moyenne par case, courbe douce passant par le milieu des cases). Les blocs de nuit de 3 h ne font plus de crochet brutal en fin de journée.
 - **5 textures ChatGPT** (`images-generees/houle-{petite,moyenne,grosse}.webp`, `vent-{clapot,moutons}.webp`) : bords raccordés pour une répétition sans couture, fond noir pur pour les couches de vent. Maquette `fond-eau-journee.html` refaite avec : la taille (houle) et le vent (clapot, moutons en mode éclaircir) se mélangent heure par heure selon la prévision.
