@@ -18,9 +18,9 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>Le fond de l'eau suit la journée</h1>
-<p class="i">Notre courbe ne change pas. <b>La journée est coupée en 4 blocs</b> (matin, midi, après-midi, soir ; la nuit prend le bloc voisin). Chaque bloc a <b>un seul plan d'eau en photo</b>, choisi selon le vent : glassy, ridé, haché ou démonté, fondus selon une règle fixe : les plans d'eau ont la même couleur ligne par ligne (seule la texture change), le fondu est centré sur la limite, large d'une heure de jour, en courbe douce. Deux blocs voisins avec la même mer ne font qu'un. Pas de vague collée par-dessus : la taille des vagues, c'est la courbe ; le vent, ce sont les flèches. Règle la houle et le vent de chaque bloc à droite.</p>
+<p class="i">Notre courbe ne change pas. <b>Une seule eau sur toute la journée</b>, et par-dessus de l'écume dont la quantité suit le vent de mer <b>heure par heure</b> : glassy (rien), ridée (clapot), hachée (moutons), démontée (4 couches de moutons décalées). Aucune coupure, puisque l'eau ne change jamais. Règle la houle et le vent de chaque bloc à droite.</p>
 <div class="wrap"><div class="col"><h2>La mer suit la prévision</h2><div class="card" data-mode="A"></div></div>
-<div class="notes"><b>Régler chaque bloc</b><div id="ctl"></div><b>Ce que ça choisit</b><ul id="blocs"></ul><b>La règle</b><ul><li>Vent de mer : glassy &lt; 5 km/h (ou vent de terre), ridée &lt; 12, hachée &lt; 22, démontée au-delà.</li></ul></div></div>
+<div class="notes"><b>Régler chaque bloc</b><div id="ctl"></div><b>Ce que ça choisit</b><ul id="blocs"></ul><b>La règle</b><ul><li>Vent de terre ou nul : glassy (aucune écume).</li><li>Vent de mer 3 → 15 km/h : le clapot apparaît.</li><li>14 → 22 km/h : les moutons s'ajoutent (hachée).</li><li>22 → 30 km/h : 3 couches de moutons en plus, décalées (démontée).</li></ul></div></div>
 <script>
 const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
 // Ligne de temps de l'appli : heures de jour une par une, nuit par blocs de 3 heures.
@@ -92,18 +92,23 @@ function card(el){
   // Les vagues restent dans le graphe de la houle (au-dessus du zéro de l'axe) ; en dessous, la marée n'est que le plan d'eau.
   // Aucune déformation : par bloc, le plan d'eau et la vague gardent leurs proportions et se répètent côte à côte.
   // La vague est posée à plat, son horizon à la hauteur moyenne de la courbe dans le bloc ; sa taille suit la houle du bloc.
-  s+=`<rect x="0" y="0" width="360" height="${H}" fill="#2f6a72"/>`;
-  s+=`<defs><linearGradient id="fv${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mv${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fv${id})"/></mask></defs>`;
-  BL.forEach((B,i)=>{const gid=`bk${id}${i}`;let st='';for(let x=0;x<=360;x+=3)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${wOf(i,x).toFixed(3)}"/>`;
-    // hauteur moyenne de la courbe dans le bloc (la nuit comprise pour le premier et le dernier)
-    const a=i===0?0:B.a,b=i===3?24:B.b;let cy=0,n=0;for(let h=a;h<=b;h+=0.25){cy+=crestY(h);n++}cy/=n;
-    const PH=150,PW=PH*1808/512,PY=Math.min(...[...Array(97)].map((_,k)=>crestY(k/4)));   // même position de motif pour tous les blocs                                      // plan d'eau : proportions d'origine
-    const VH=28+B.S*30,VW=VH*1029/398,HZ=45/398;                      // vague : proportions d'origine, taille selon la houle
-    const vy=cy-HZ*VH;
+  // Une seule eau (glassy) sur toute la journée ; par-dessus, des calques d'écume en mode « éclaircir »,
+  // dont la quantité suit le vent de mer heure par heure (calculée tous les 3 px : aucune coupure).
+  //  clapot : de 3 à 15 km/h ; moutons : de 14 à 22 ; démontée : 3 couches de moutons en plus, décalées, de 22 à 30.
+  const PY=Math.min(...[...Array(97)].map((_,k)=>crestY(k/4))), TH=170, TW=TH*2048/512, EW=TH*1808/512;
+  const fC=h=>cl((on(h)-3)/12), fM=h=>cl((on(h)-14)/8), fD=h=>cl((on(h)-22)/8);
+  s+=`<defs><pattern id="eau${id}" patternUnits="userSpaceOnUse" x="0" y="${PY}" width="${EW}" height="${TH}"><image href="img/b-eau-glassy.webp" width="${EW}" height="${TH}"/></pattern></defs>`;
+  s+=`<rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#eau${id})"/>`;
+  const calque=(k,img,f,dx,dy,op=1)=>{const gid=`cq${id}${k}`;let st='';for(let x=0;x<=360;x+=3)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${(f(hOf(x))*op).toFixed(3)}"/>`;
     s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
-      <pattern id="pe${gid}" patternUnits="userSpaceOnUse" x="0" y="${PY}" width="${PW}" height="${PH}"><image href="img/b-eau-${B.eau}.webp" width="${PW}" height="${PH}"/></pattern>
-      <pattern id="pv${gid}" patternUnits="userSpaceOnUse" x="${i*97}" y="${vy}" width="${VW}" height="${VH}"><image href="img/b-${B.vague}.webp" width="${VW}" height="${VH}"/></pattern></defs>`;
-    s+=`<g mask="url(#m${gid})"><rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#pe${gid})"/></g>`;});
+      <pattern id="p${gid}" patternUnits="userSpaceOnUse" x="${dx}" y="${PY+dy}" width="${TW}" height="${TH}"><image href="img/${img}.webp" width="${TW}" height="${TH}"/></pattern></defs>`;
+    s+=`<rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#p${gid})" mask="url(#m${gid})" style="mix-blend-mode:screen"/>`;};
+  calque(0,'c-clapot',fC,0,0);
+  calque(1,'c-moutons',fM,0,0);
+  // démontée : les couches en plus ne tombent jamais au même endroit (décalées, une sur deux retournée)
+  calque(2,'c-moutons',fD,-TW*0.34,TH*0.37);
+  calque(3,'c-moutons-inv',fD,-TW*0.63,TH*0.64);
+  calque(4,'c-moutons-inv',fD,-TW*0.17,TH*0.18);
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
