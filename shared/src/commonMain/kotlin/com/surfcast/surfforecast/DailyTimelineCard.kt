@@ -607,7 +607,7 @@ private fun DailyCurveCanvas(
     val clock = rememberRainClock(rainActive)
     val halo = if (isDark) Color(0xFF0B121A) else Color.White
     val weekTextHalo = Color(0xFF0B121A)
-    val nowLabel = tr("Maintenant")
+    val nowLabel = "Now"
     val labelColor = if (isDark) Color.White else Color(0xFF14202B)
     Canvas(modifier = modifier) {
         val top = PLOT_TOP.dp.toPx()
