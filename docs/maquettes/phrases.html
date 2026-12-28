@@ -14,6 +14,7 @@ td.k{color:var(--mute);font-size:12px;width:190px}td.old{color:#8ea3b4;width:250
 .lg{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px;font-size:12px}.lg span b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 </style></head><body>
 <h1>Les phrases de l'heure (elles remplacent le titre)</h1>
+<p><b>Parfait</b> : aujourd'hui, quand rien ne gêne, Bon, Très bon et Parfait ont la même phrase ; seul le titre les séparait. Proposé : une phrase par niveau (ci-dessous). Parfait n'arrive que quand rien ne gêne : dès qu'un vent, des rafales ou du clapot pèsent, la note descend et c'est leur phrase qui s'affiche.</p>
 <p>Plus de titre « Challengeant » : la phrase seule, dans la couleur de la note, dit ce qui compte. Colonne de gauche : la phrase d'aujourd'hui ; à droite : la reformulation proposée, dans la largeur réelle de la ligne (18 px en gras ; contrôle fait sur 318 px de texte, 20 px de moins que la vraie ligne, pour garder une marge si la police du téléphone est plus large). Le contrôle dit si elle tient sans être coupée.</p>
 <div class="lg"><span><b style="background:#4fc3f7"></b>Parfait</span><span><b style="background:#3fcb7e"></b>Très bon, Bon</span><span><b style="background:#ffd54a"></b>Correct</span><span><b style="background:#f5a623"></b>Challengeant, trop petit, trop gros</span><span><b style="background:#ff7468"></b>Médiocre, trop de vent</span><span><b style="background:#c0392b"></b>Mauvais</span></div>
 <div id="t"></div>
@@ -21,7 +22,9 @@ td.k{color:var(--mute);font-size:12px;width:190px}td.old{color:#8ea3b4;width:250
 const C={par:'#4fc3f7',bon:'#3fcb7e',cor:'#ffd54a',or:'#f5a623',med:'#ff7468',mau:'#e2574c'};
 const G=[
  ['Rien ne gêne',[
-  ['Note Bon, Très bon ou Parfait','Bonne taille, vent propre','Bonne taille, vent propre','bon']]],
+  ['Parfait (rien ne gêne)','Bonne taille, vent propre','Conditions parfaites, fonce !','par'],
+  ['Très bon (rien ne gêne)','Bonne taille, vent propre','Très bon : bonne taille, vent propre','bon'],
+  ['Bon (rien ne gêne)','Bonne taille, vent propre','Bonne taille, vent propre','bon']]],
  ['Cas à part (avant, un titre à part)',[
   ['Challengeant · offshore','Creux et puissant','Gros, creux et puissant','or'],
   ['Challengeant · onshore','Gros, accessible','Gros, adouci par l\'onshore','or'],
@@ -77,6 +80,6 @@ G.forEach(([t,rows])=>{h+=`<h2>${t}</h2><table><tr><th>Quand</th><th>Aujourd'hui
  rows.forEach(r=>h+=`<tr><td class="k">${r[0]}</td><td class="old">${r[1]}</td><td><div class="line" style="color:${C[r[3]]}">${r[2]}</div></td><td class="fit"></td></tr>`);h+='</table>'});
 document.getElementById('t').innerHTML=h;
 let n=0,ko=0;document.querySelectorAll('tr').forEach(tr=>{const l=tr.querySelector('.line');if(!l)return;n++;const f=l.scrollWidth<=l.clientWidth;if(!f)ko++;tr.querySelector('.fit').innerHTML=f?'<span class="ok">tient</span>':'<span class="ko">trop long</span>'});
-document.querySelector('p').insertAdjacentHTML('beforeend',` <b>${n} phrases, ${n-ko} tiennent${ko?', '+ko+' trop longues':''}.</b>`);
+document.querySelectorAll('p')[1].insertAdjacentHTML('beforeend',` <b>${n} phrases, ${n-ko} tiennent${ko?', '+ko+' trop longues':''}.</b>`);
 </script>
 </body></html>
