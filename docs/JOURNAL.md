@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Maquette `jours-courbe.html`, bandeau de la semaine** : le ciel de chaque jour en fond (fondu d'un jour à l'autre), le vent du jour en haut (flèche et force dans sa couleur), la tendance de la houle, le jour et sa houle maxi sur une ligne. Plus bas (54 px) et sur toute la largeur : plus d'onglet « Semaine » dans l'affichage Simple. À valider.
 - **Maquette `jours-courbe.html`, courbe de la semaine** : une seule ligne lisse qui donne la tendance de la houle d'un jour à l'autre (ni bosse par jour, ni détail heure par heure), couleur fondue d'une note à l'autre, le jour choisi glisse quand on change.
 - **Maquette `jours-courbe.html`, bouton Motivation** : un seul bouton écrit « Motivation » sur la ligne de l'heure, avec une jauge à 3 barres qui montre toujours le niveau (1 Flemme, 2 Normal, 3 Motivé). Un appui passe au niveau suivant, le bouton écrit le niveau une seconde puis revient à « Motivation ». **Validé par le propriétaire.** Pas encore codé.
 - **Maquette `jours-courbe.html`** : la semaine en petite courbe de houle (colorée selon la note, jours et houle maxi dessous, « Semaine » au bout) à la place des cheminées, et la Motivation écrite avec ses trois niveaux visibles (Flemme, Normal, Motivé), à deux places possibles : A dans la journée sous les gros chiffres, B tout en bas sous la barre des heures. À choisir.

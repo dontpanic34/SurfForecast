@@ -30,10 +30,13 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:var(--mute);margin:0 0 14px;max-width
 .hl{transition:x .35s ease}
 </style></head><body>
 <h1>La semaine en courbe, et la place de la Motivation</h1>
-<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : une seule ligne lisse qui donne la tendance de la houle d'un jour à l'autre (sans détail heure par heure), sa couleur passe en douceur d'une note à l'autre ; le jour choisi glisse quand on change, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. « Semaine » reste au bout. Puis deux places pour la Motivation : le mot écrit et les trois niveaux visibles.</p>
+<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : le ciel de chaque jour en fond (soleil, nuages, pluie, fondu d'un jour à l'autre), le vent du jour en haut (flèche et force, dans sa couleur), et une seule ligne lisse pour la tendance de la houle, dont la couleur passe en douceur d'une note à l'autre ; le jour choisi glisse quand on change, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. plus d'onglet « Semaine » : ce bandeau donne déjà la semaine (ciel, vent, houle) et sert à choisir le jour. Puis deux places pour la Motivation : le mot écrit et les trois niveaux visibles.</p>
 <div class="grid" id="g"></div>
 <script>
-const D=[['Lun',2.0,'#f5a623'],['Mar',1.6,'#3fcb7e'],['Mer',1.3,'#4fc3f7'],['Jeu',0.8,'#3fcb7e'],['Ven',2.6,'#ff7468'],['Sam',3.1,'#ff7468'],['Dim',1.9,'#f5a623']];
+const D=[['Lun',2.0,'#f5a623','cloud',18,300],['Mar',1.6,'#3fcb7e','sun',9,80],['Mer',1.3,'#4fc3f7','sun',6,100],['Jeu',0.8,'#3fcb7e','cloud',11,200],['Ven',2.6,'#ff7468','rain',32,250],['Sam',3.1,'#ff7468','rain',27,270],['Dim',1.9,'#f5a623','cloud',15,290]];
+// le ciel de chaque jour (la tendance de la journée) et la couleur du vent
+const SKY={sun:['#2f6fa8','#7fb3dc'],cloud:['#46525f','#6d7885'],rain:['#272f3a','#454f5b']};
+const wc=v=>v<12?'#3fcb7e':v<20?'#ffd54a':v<28?'#f5a623':'#ff7468';
 let sel=0,prevSel=null,mot=1,flash='',ft=0;const ML=['😴 Flemme','💪 Normal','🔥 Motivé'];
 // la tendance de la houle : une seule courbe lisse qui passe par la houle de chaque jour, sans détail heure par heure ni bosse par jour.
 const HH=(()=>{const a=[];const anc=D.map((d,i)=>[i*24+12,d[1]]);anc.unshift([-12,D[0][1]]);anc.push([180,D[6][1]]);
@@ -41,14 +44,19 @@ const HH=(()=>{const a=[];const anc=D.map((d,i)=>[i*24+12,d[1]]);anc.unshift([-1
   const t=(h-p1[0])/(p2[0]-p1[0]),t2=t*t,t3=t2*t;
   let v=.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
   a.push(Math.max(.2,v))}return a})();
-function week(){const W=296,H=62,top=4,base=40,dw=W/7,x=h=>h/168*W,y=v=>base-(v/3.4)*(base-top);let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" id="wk"><defs><linearGradient id="wsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8c97" stop-opacity=".75"/><stop offset="1" stop-color="#0d3a47" stop-opacity=".9"/></linearGradient></defs>`;
+function week(){const W=350,H=54,top=15,base=40,dw=W/7,x=h=>h/168*W,y=v=>base-(v/3.4)*(base-top);let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" id="wk"><defs><linearGradient id="wsk0" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">${D.map((d,i)=>`<stop offset="${((i+.5)/7).toFixed(3)}" stop-color="${SKY[d[3]][0]}"/>`).join('')}</linearGradient><linearGradient id="wsk1" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">${D.map((d,i)=>`<stop offset="${((i+.5)/7).toFixed(3)}" stop-color="${SKY[d[3]][1]}"/>`).join('')}</linearGradient><linearGradient id="wfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="wm"><rect width="${W}" height="${base}" fill="url(#wfade)"/></mask><linearGradient id="wsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8c97" stop-opacity=".75"/><stop offset="1" stop-color="#0d3a47" stop-opacity=".9"/></linearGradient></defs>`;
+ // le ciel du jour, fondu d'un jour à l'autre, avec un soleil ou de la pluie
+ s+=`<rect width="${W}" height="${base}" fill="url(#wsk1)"/><rect width="${W}" height="${base}" fill="url(#wsk0)" mask="url(#wm)"/>`;
+ D.forEach((d,i)=>{const cx=i*dw+dw/2;if(d[3]=='sun')s+=`<circle cx="${cx+16}" cy="${top+4}" r="3.5" fill="#ffe8a3" opacity=".9"/>`;if(d[3]=='rain')for(let k=0;k<6;k++)s+=`<line x1="${i*dw+6+k*7}" y1="${top+2+(k%2)*5}" x2="${i*dw+4+k*7}" y2="${top+9+(k%2)*5}" stroke="#cfe3f5" stroke-opacity=".55"/>`;
+  // le vent du jour : flèche dans le sens où il souffle, et sa force, dans sa couleur
+  const c=wc(d[4]);s+=`<g transform="translate(${cx-9},7.5) rotate(${d[5]+90})"><path d="M-5,0 L4,0 M1,-3 L4,0 L1,3" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><text x="${cx+1}" y="11" fill="${c}" font-size="9.5" font-weight="800">${d[4]}</text>`});
  s+=`<rect class="hl" x="${(prevSel??sel)*dw}" data-x="${sel*dw}" y="0" width="${dw}" height="${H}" rx="10" fill="#7cc7f0" opacity=".18"/>`;
  // la nuit un peu plus sombre, comme dans le graphique de la semaine
  s+=`<path d="M0,${base} ${HH.map((v,h)=>`L${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} L${W},${base}Z" fill="url(#wsea)"/>`;
  s+=`<defs><linearGradient id="wcol" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">${D.map((d,i)=>`<stop offset="${((i+.5)/7).toFixed(3)}" stop-color="${d[2]}"/>`).join('')}</linearGradient></defs><polyline points="${HH.map((v,h)=>`${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="url(#wcol)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
- D.forEach((d,i)=>{const cx=i*dw+dw/2,on=i==sel;s+=`<text x="${cx}" y="51" fill="${on?'#fff':'#c9d6e0'}" font-size="10.5" font-weight="${on?800:700}" text-anchor="middle">${d[0]}</text><text x="${cx}" y="61" fill="${on?'#fff':'#9fb1c0'}" font-size="9.5" font-weight="700" text-anchor="middle">${d[1].toFixed(1).replace('.',',')}</text>`;if(i)s+=`<line x1="${i*dw}" y1="${top}" x2="${i*dw}" y2="${base}" stroke="#fff" stroke-opacity=".12"/>`});
+ D.forEach((d,i)=>{const cx=i*dw+dw/2,on=i==sel;s+=`<text x="${cx}" y="51" fill="${on?'#fff':'#c9d6e0'}" font-size="10.5" font-weight="${on?800:700}" text-anchor="middle">${d[0]} <tspan fill="${on?'#fff':'#9fb1c0'}" font-weight="700" font-size="9.5">${d[1].toFixed(1).replace('.',',')}</tspan></text>`;if(i)s+=`<line x1="${i*dw}" y1="${top}" x2="${i*dw}" y2="${base}" stroke="#fff" stroke-opacity=".12"/>`});
  return s+`</svg>`}
-const head=()=>`<div class="wk">${week()}<span class="w">Semaine</span></div><div class="cam"><span class="lv">● LIVE</span></div>`;
+const head=()=>`<div class="wk">${week()}</div><div class="cam"><span class="lv">● LIVE</span></div>`;
 const big=`<div class="big"><span><small>Houle</small>2,0 m</span><span><small>Période</small>12 s</span><span><small>Vent</small>11 km/h</span></div>`;
 const met=`<span class="met">⛅ 15° ☁ 65 % UV 1</span>`;
 const band=`<div class="band"><div class="sun"></div><div class="lab"><span>8 h 42</span><span>17:00</span><span>17 h 28</span></div></div>`;
