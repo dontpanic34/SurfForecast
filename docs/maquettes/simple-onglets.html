@@ -37,7 +37,14 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .houle .e{color:var(--or);font-weight:700}
 .bord{padding:10px 14px;border-top:1px solid #1e2e3e;cursor:pointer;color:var(--mute);font-size:13px}.bord b{color:var(--ink)}
 .fold{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #1e2e3e;font-size:14px}.fold span{color:var(--mute)}
-.band{background:var(--card);padding:6px 12px 6px}.wx{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:700;color:#e6eef5;margin:0 0 3px}.wx .t{font-size:16px;font-weight:800}.wx .m{color:#8ea3b4;font-weight:600;font-size:11px}.wx .uv{margin-left:auto}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.band{background:var(--card);padding:6px 12px 6px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 12px 0}
+.days div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0 2px;border-radius:9px;cursor:pointer;border:1.5px solid transparent}
+.days div.on{background:#18324a;border-color:#7cc7f0}
+.days small{font-size:10.5px;color:#8ea3b4;font-weight:700;line-height:1}.days div.on small{color:#fff}
+.days .ch{height:22px;display:flex;align-items:flex-end}.days .ch i{display:block;width:14px;border-radius:3px 3px 1px 1px}
+.days em{font-style:normal;font-size:10px;font-weight:800;line-height:1}
+.dt{display:flex;align-items:center;gap:8px;padding:6px 14px 0}.dt b{font-size:14px;color:#e6eef5;font-weight:800;white-space:nowrap}
+.wx{display:flex;gap:9px;align-items:center;font-size:12.5px;font-weight:700;color:#e6eef5;margin-left:auto;white-space:nowrap}.wx .t{font-size:14px;font-weight:800}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sun{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;height:20px}
 .sun i{border-radius:4px;background:#17222e}
 .sun i.n{background:repeating-linear-gradient(135deg,#23304a 0 3px,#17222e 3px 6px)}
@@ -60,7 +67,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .drw input{width:100%}.sg{display:flex;background:#0e1a26;border-radius:16px;padding:2px}.sg i{flex:1;text-align:center;font-style:normal;padding:4px 0;border-radius:14px;cursor:pointer;color:var(--mute)}.sg i.on{background:var(--sky);color:#0b1622}
 .cam .fs{position:absolute;right:8px;top:8px;background:rgba(8,16,24,.7);color:#e9f1f7;font-size:13px;border-radius:6px;padding:1px 7px;cursor:pointer}
 .cam .zm{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(8,16,24,.7);color:#e9f1f7;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
-.cam{position:relative;margin:8px 12px 0;border-radius:12px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#0e1a26}
+.cam{position:relative;margin:8px 12px 0;border-radius:12px;overflow:hidden;aspect-ratio:16/6;cursor:pointer;background:#0e1a26}
 .scene{position:absolute;inset:0;background:linear-gradient(#9cb8cc 0%,#c9d6de 38%,#6f93a6 39%,#3d6b80 60%,#2b5466 100%);transition:filter .3s}
 .scene .sea{position:absolute;left:0;right:0;top:52%;height:6%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 18px,rgba(255,255,255,.15) 18px 34px)}
 .scene .foam{position:absolute;left:0;right:0;top:66%;height:4%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 30px,transparent 30px 52px)}
@@ -92,6 +99,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="wrap"><div class="ph">
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
+ <div class="days" id="days"></div>
+ <div class="dt"><b id="dtl">Lun. 28 déc. · 17 h</b><div class="wx" id="wx"></div></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div class="vl"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div></div>
  <div class="big">
   <div id="harw" class="arw"><small>Houle <span class="kjt">1277 kJ</span></small><b id="bh">2,0<i>m</i></b><span class="ar1" style="color:var(--sky);transform:rotate(26deg)">➤</span><span class="ln2 v2">0,6 m <span class="ar2" style="transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh"></em></div>
@@ -104,7 +113,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
   <div class="dl"><span>Unité du vent</span><div class="sg" id="su"><i data-v="kmh" class="on">km/h</i><i data-v="kt">nœuds</i><i data-v="mph">mph</i><i data-v="bft">Bft</i></div></div>
   <div class="dl"><span>Hauteur du graphique <em id="ghv">100 %</em></span><input type="range" id="gh" min="80" max="140" value="100"></div>
   <div class="dl"><span>Hauteur de l'eau <em id="whv">100 %</em></span><input type="range" id="wh" min="60" max="140" value="100"></div>
-  <div class="dl"><span>Taille de la webcam</span><div class="sg" id="sc"><i data-v="16/6">Petite</i><i data-v="16/9" class="on">Moyenne</i><i data-v="4/3">Grande</i><i data-v="0">Masquée</i></div></div>
+  <div class="dl"><span>Taille de la webcam</span><div class="sg" id="sc"><i data-v="16/6" class="on">Petite</i><i data-v="16/9">Moyenne</i><i data-v="4/3">Grande</i><i data-v="0">Masquée</i></div></div>
   <div class="dl" style="color:var(--mute);font-size:12px">Les autres unités (houle en m ou ft, température) restent dans Réglages › Unités, comme aujourd'hui.</div>
  </div>
  <svg id="g" viewBox="0 128 390 194" aria-label="Graphique de la journée"></svg>
@@ -118,7 +127,6 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="band">
   <div class="sun" id="sun"></div>
   <div class="lab"><span>8 h 42</span><b id="selh">17:00</b><span>17 h 28</span></div>
-  <div class="wx" id="wx"></div>
   <div class="actl">🌙 Cette nuit : houle stable autour de 2,0 m, onshore ; au lever, onshore modéré.</div>
  </div>
  <div class="nav" id="nav"></div>
@@ -129,7 +137,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="note">
 <b>Retouches du 28 décembre (après l'APK 1.0.1001)</b>
 <ul><li><b>Tout sur un écran</b> (onglet Journée, sans défiler) : moins de ciel vide en haut du graphique, la webcam en taille moyenne, l'encart Actuellement réduit.</li>
-<li><b>Météo de l'heure choisie</b> (retour) : une ligne sous la barre des heures, comme l'encart Météo : ciel et ressenti, eau, nuages ou pluie en mm, UV. Elle suit l'heure touchée.</li>
+<li><b>Les 7 jours sous Journée / Semaine</b> : toucher un jour change de journée sans passer par Semaine. Chaque jour a sa petite cheminée, haute comme la houle maximale du jour, dans la couleur de sa meilleure note (rouge mauvais, orange moyen, vert bon, bleu parfait), avec la hauteur écrite dessous. Le jour choisi est encadré.</li>
+<li><b>Ligne date et météo</b> : « Lun. 28 déc. · 17 h », puis la météo de l'heure choisie (ciel et ressenti, eau, nuages ou pluie, UV). Le titre en orange ne garde que la note (« Challengeant »).</li>
 <li><b>Actuellement réduit</b> : la barre des heures (plus fine) et la phrase en entier, sur deux lignes au plus (« 🌙 Cette nuit : … » la nuit, la phrase de l'heure en cours le jour). Plus de titre « Actuellement 18 h · Nuit », plus de grande marge.</li>
 <li><b>Marée couleur plage</b> : sous la mer, une bande de sable avec la courbe de marée en clair ; l'eau ne sert plus qu'à la houle.</li>
 <li><b>Vent plus bas</b> : les flèches descendent dans le ciel, juste au-dessus de la ligne des 3 m, au lieu de coller en haut ; une seule ligne de chiffres (les rafales sont dans la case Vent) ; l'heure choisie écrit « NO 11 ».</li>
@@ -165,6 +174,11 @@ const temp=H.map(h=>Math.round(8+5*Math.sin((h-8)/12*Math.PI)));
 let toff=0,tvar='S';const tide=h=>Math.cos((h-8.22-toff)/12.42*2*Math.PI);
 const band=['#f5a623','#f5a623','#e0503b','#e0503b','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#3fd0b0','#3fd0b0','#3fd0b0','#ffd54a','#ffd54a','#ffd54a'];
 let sel=13; const now=11;
+// Les 7 jours : nom, houle max (m), note (couleur comme d'habitude : rouge mauvais, orange moyen, vert bon, bleu parfait).
+const DAYS=[{n:'Lun',d:28,l:'Lun. 28 déc.',h:2.0,c:'#f5a623'},{n:'Mar',d:29,l:'Mar. 29 déc.',h:1.6,c:'#3fcb7e'},{n:'Mer',d:30,l:'Mer. 30 déc.',h:1.3,c:'#4fc3f7'},{n:'Jeu',d:31,l:'Jeu. 31 déc.',h:0.8,c:'#3fcb7e'},{n:'Ven',d:1,l:'Ven. 1 janv.',h:2.6,c:'#e2433a'},{n:'Sam',d:2,l:'Sam. 2 janv.',h:3.1,c:'#e2433a'},{n:'Dim',d:3,l:'Dim. 3 janv.',h:1.9,c:'#f5a623'}];
+let dsel=0;
+function drawDays(){document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<div class="${i==dsel?'on':''}" data-i="${i}"><small>${d.n} ${d.d}</small><span class="ch"><i style="height:${Math.max(3,Math.min(22,d.h/3.2*22)).toFixed(0)}px;background:${d.c}"></i></span><em style="color:${d.c}">${d.h.toFixed(1).replace('.',',')}</em></div>`).join('');}
+document.addEventListener('click',e=>{const t=e.target.closest('#days div');if(!t)return;dsel=+t.dataset.i;drawDays();document.getElementById('dtl').textContent=DAYS[dsel].l+' · '+H[sel]+' h';});
 const g=document.getElementById('g');
 const yW=h=>270-(h/3.2*100)*wsc; // houle 0..3.2 m sur 120-270
 function draw(){
@@ -210,7 +224,7 @@ function draw(){
  s=`<rect width="390" height="520" fill="#0e1a26"/>`+s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
  g.innerHTML=s;
  document.getElementById('sun').innerHTML=H.map((h,i)=>{const c=h<8||h>=18?'n':h<10||h>=16?'d':'d2';return `<i class="${c}${i==sel?' s':''}">${i==sel?'<u></u>':''}</i>`}).join('');
- document.getElementById('selh').textContent=H[sel]+':00';
+ drawDays();document.getElementById('selh').textContent=H[sel]+':00';
  {const h=H[sel],air=[9,9,9,10,11,12,13,14,15,15,16,16,15,15,14,13,12,11,10][sel],uv=[0,0,0,0,1,1,2,2,3,3,2,2,1,1,0,0,0,0,0][sel],rain=h>=19&&h<=20?0.6:0,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];
   const ic=h<9||h>17?'🌙':rain?'🌧️':cl>70?'☁️':cl>40?'⛅':'☀️';
   document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span>🌡️ eau 13°</span><span>${rain?'💧 '+String(rain).replace('.',',')+' mm':'☁ '+cl+' %'}</span><span class="uv" style="color:${uv>=3?'#f2c14e':'#8fd18f'}">UV ${uv}</span>`;}
@@ -220,7 +234,8 @@ function draw(){
  document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='rafales '+cv(gust[sel]);
  // la mesure en direct ne vaut que pour maintenant
  const isNow=H[sel]==now;document.getElementById('lh').innerHTML=isNow?'bouée 3,1 m · 12 s':'';document.getElementById('lv').innerHTML=isNow?'station 6 km/h NO':'';
- document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
+ document.getElementById('vh').textContent=(wind[sel]>=16?'Venté':'Challengeant');
+ document.getElementById('dtl').textContent=DAYS[dsel].l+' · '+H[sel]+' h';
  document.getElementById('vt').textContent=wind[sel]>=16?'Gros et venté':'Gros, accessible';
 }
 function pick(e){const r=g.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*390;sel=Math.max(0,Math.min(18,Math.round((px-X0)/(X1-X0)*18)));draw()}
