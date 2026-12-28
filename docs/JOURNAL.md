@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Maquette `jours-courbe.html`, courbe de la semaine** : la houle tracée heure par heure sur 7 × 24 h (plus de bosse par jour, qui faisait « coussins »), la nuit un peu plus sombre, couleur de la note par jour.
 - **Maquette `jours-courbe.html`, bouton Motivation** : un seul bouton écrit « Motivation » sur la ligne de l'heure, avec une jauge à 3 barres qui montre toujours le niveau (1 Flemme, 2 Normal, 3 Motivé). Un appui passe au niveau suivant, le bouton écrit le niveau une seconde puis revient à « Motivation ». À valider.
 - **Maquette `jours-courbe.html`** : la semaine en petite courbe de houle (colorée selon la note, jours et houle maxi dessous, « Semaine » au bout) à la place des cheminées, et la Motivation écrite avec ses trois niveaux visibles (Flemme, Normal, Motivé), à deux places possibles : A dans la journée sous les gros chiffres, B tout en bas sous la barre des heures. À choisir.
 - **Maquette `jours-semaine.html`** : quatre places pour les 7 jours (resserrés et centrés, en colonne à côté de la webcam, posés sur la webcam, à la place de l'onglet Journée). **Choisie : la 4**, les jours à la place de l'onglet Journée, cheminée depuis une même base et houle maxi écrite dessous. Pas encore codé.
