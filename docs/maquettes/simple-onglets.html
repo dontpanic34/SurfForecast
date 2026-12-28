@@ -63,7 +63,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .big .st{display:inline-block;line-height:1.15;vertical-align:-2px}
 .big .sc{display:block;color:#c3a6ff;font-size:13px;font-weight:800;margin-top:1px}.big .dg2{color:#9d8fc0;font-size:11px;font-weight:700}
 .big .rf{display:block;color:var(--mute);font-size:12px;font-weight:700;margin-top:1px}.big .kj{color:var(--or);font-weight:700;font-size:11px;margin-left:4px}
-.big .l2{display:block;color:var(--mute);font-size:11px;white-space:nowrap;font-weight:700;margin-top:1px}.big .l2.v2{color:#a99bd0}.big>div{text-align:center}.big .arw{cursor:pointer;font-size:19px;line-height:1}.big>div:first-child{position:relative}.bub{position:absolute;left:4px;top:-34px;z-index:5;background:#0e1d2b;border:1px solid #ffffff33;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008}.big .arw span{display:inline-block}.big .arw .sl{color:var(--mute);font-size:12px}.big .s2{color:#a99bd0;font-size:14px;font-weight:800;margin-left:6px}.big small.kj{color:var(--or);font-weight:700}.big small{font-weight:700;color:#b9c7d3}
+.big .l2{display:block;color:var(--mute);font-size:11px;white-space:nowrap;font-weight:700;margin-top:1px}.big .l2.v2{color:#a99bd0}.big>div{text-align:center}.big .arw{cursor:pointer;font-size:17px;line-height:1.1}.big .l2.kj{color:var(--or);font-weight:800;font-size:12px}.big>div:first-child{position:relative}.bub{position:absolute;left:4px;top:74px;z-index:5;background:#0e1d2b;border:1px solid #ffffff33;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008}.big .arw span{display:inline-block}.big .arw .sl{color:var(--mute);font-size:12px}.big .s2{color:#a99bd0;font-size:14px;font-weight:800;margin-left:6px}.big small.kj{color:var(--or);font-weight:700}.big small{font-weight:700;color:#b9c7d3}
 .sec{padding:0 12px 6px;color:#a99bd0;font-size:12px;font-weight:600}
 .wk{padding:30px 16px;text-align:center;color:var(--mute);border-top:1px solid #1e2e3e}
 </style>
@@ -78,9 +78,9 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div id="vt">Gros, accessible</div></div>
  <div class="big">
-  <div><small class="arw" id="harw" title="Touche pour la direction"><span style="color:var(--sky);transform:rotate(26deg)">➤</span> <span class="sl">/</span> <span style="color:#a99bd0;transform:rotate(315deg)">➤</span></small><b id="bh">2,0<i>m</i></b><span class="s2">/ 0,6 m</span><span class="l2">&nbsp;</span><span class="bub" id="hdir" hidden></span><em id="lh">bouée 3,1 m · 12 s</em></div>
-  <div><small class="kj">1277 kJ</small><b id="bp">12<i>s</i></b><span class="s2">/ 8 s</span><span class="l2">&nbsp;</span><em>&nbsp;</em></div>
-  <div><small id="bvl">Nord-Ouest</small><b id="bv">11<i>km/h</i></b><span class="l2" id="br">rafales 17</span><em id="lv">station 6 km/h NO</em></div>
+  <div><small>Houle</small><b id="bh">2,0<i>m</i></b><span class="s2">/ 0,6 m</span><span class="l2 arw" id="harw"><span style="color:var(--sky);transform:rotate(26deg)">➤</span> <span class="sl">/</span> <span style="color:#a99bd0;transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh">bouée 3,1 m · 12 s</em></div>
+  <div><small>Période</small><b id="bp">12<i>s</i></b><span class="s2">/ 8 s</span><span class="l2 kj">1277 kJ</span><em>&nbsp;</em></div>
+  <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="l2"><span id="bvl">Nord-Ouest</span> · <span id="br">raf. 17</span></span><em id="lv">station 6 km/h NO</em></div>
  </div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
  <svg id="g" viewBox="0 100 390 212" aria-label="Graphique de la journée"></svg>
@@ -100,7 +100,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Onglets Journée / Semaine</b> en haut : un seul graphique à l'écran. Semaine montre l'encart de la semaine actuel ; toucher un jour revient sur Journée, à ce jour.</li>
 <li><b>Trois gros chiffres</b> pour l'heure choisie : Houle, Période, Vent avec sa direction (le chiffre du vent prend sa couleur). Ils suivent le doigt. Sur le graphique, il ne reste que le point : les étiquettes « 2,0 m / 12 s » font doublon.</li>
 <li><b>Plus d'encart « Actuellement »</b> en bas. La barre d'ensoleillement reste (elle donne l'heure choisie). La mesure en direct passe en vert sous les gros chiffres (« bouée 3,1 m · 12 s », « station 6 km/h NO »), seulement quand l'heure choisie est l'heure actuelle : touche la case de maintenant pour la voir. La prochaine marée est déjà dans la ligne de marée.</li>
-<li>Plus de titres : à leur place une info. Au-dessus de la houle, deux flèches (primaire en bleu / secondaire en violet) qui montrent d'où elle vient ; un toucher ouvre une petite bulle « Ouest-nord-ouest 296° / Sud-ouest 225° » par-dessus, sans agrandir l'encart. Au-dessus de la période l'énergie en kJ, au-dessus du vent sa direction en toutes lettres. La houle secondaire suit la primaire après un « / », en plus petit et en violet. Contenu centré dans chaque case. Le clapot reste dans l'affichage Avancé.</li><li>Le vent monte dans le ciel du graphique, au-dessus de la mer : plus de rangée à part. L'heure choisie garde sa flèche, un peu plus bas, sans texte : sa force et sa direction sont dans les gros chiffres.</li>
+<li>Titres Houle / Période / Vent remis. Sous la taille de la houle, deux flèches (primaire en bleu / secondaire en violet) qui montrent d'où elle vient ; un toucher ouvre une petite bulle « Ouest-nord-ouest 296° / Sud-ouest 225° » par-dessus, sans agrandir l'encart. Sous la période l'énergie en kJ, sous le vent sa direction et les rafales. La houle secondaire suit la primaire après un « / », en plus petit et en violet. Contenu centré. Le clapot reste dans l'affichage Avancé.</li><li>Le vent monte dans le ciel du graphique, au-dessus de la mer : plus de rangée à part. L'heure choisie garde sa flèche, un peu plus bas, sans texte : sa force et sa direction sont dans les gros chiffres.</li>
 <li>Plus d'icônes météo au-dessus du graphique : le ciel dessine déjà les nuages, le soleil et la pluie.</li><li>Le reste ne bouge pas : ciel et mer, liseré coloré, vent toutes les 2 heures (flèches de même taille), ligne de marée.</li>
 </ul>
 Valeurs d'exemple (Montalivet). Touche « Semaine » pour voir l'onglet.
@@ -158,7 +158,7 @@ function draw(){
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=wind[sel]+'<i>km/h</i>';document.getElementById('bv').style.color=wcol(wind[sel]);
- document.getElementById('bvl').textContent={NO:'Nord-Ouest',N:'Nord',O:'Ouest'}[wdir[sel]]||wdir[sel];document.getElementById('br').textContent='rafales '+gust[sel];
+ document.getElementById('bvl').textContent={NO:'Nord-Ouest',N:'Nord',O:'Ouest'}[wdir[sel]]||wdir[sel];document.getElementById('br').textContent='raf. '+gust[sel];
  // la mesure en direct ne vaut que pour maintenant
  const isNow=H[sel]==now;document.getElementById('lh').innerHTML=isNow?'bouée 3,1 m · 12 s':'&nbsp;';document.getElementById('lv').innerHTML=isNow?'station 6 km/h NO':'&nbsp;';
  document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
