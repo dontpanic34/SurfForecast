@@ -1443,8 +1443,9 @@ fun DynamicCardsSection(
                                     sun = dailySunInfo[hourly.rawTime.date],
                                     modifier = Modifier.fillMaxWidth(),
                                     beachFacing = idealSwellDirection,
-                                    shoreSpotName = spotName.takeIf { it.isNotBlank() },
-                                    onOpenShore = { shoreSheetHour = hourly }
+                                    // L'outil « Ce que ça donne au bord » est retiré (décision du 28 décembre) : plus de ligne « Au bord ».
+                                    shoreSpotName = null,
+                                    onOpenShore = null
                                 )
                             }
                             // « Ce que ça donne au bord » pour l'heure choisie (maquette houle-au-bord.html).
