@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : le fond de l'eau suit la journée</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.col h2{font-size:14px;margin:0 0 2px;color:#cfe0ec}.col .s{font-size:12px;color:#8ea3b4;margin:0 0 6px;max-width:360px}
+.card{width:360px;border-radius:18px;overflow:hidden;background:linear-gradient(#5d7890,#8aa5ba);position:relative;user-select:none}
+.hd{display:flex;align-items:center;gap:8px;padding:10px 12px 0;font-weight:800}
+.mb{font-size:11.5px;background:#0b1624cc;border:1px solid #fff2;border-radius:99px;padding:2px 9px;color:#fff}
+.sp{flex:1}.m{font-size:13px;color:#fff}
+.ph{padding:2px 12px 0;font-size:18px;font-weight:900;color:#ffd34d}
+.big{display:flex;padding:4px 8px 0;text-align:center}.big div{flex:1}.big small{display:block;font-size:12px;color:#eef3f7;font-weight:600}
+.big b{font-size:28px;font-weight:900;color:#fff}.big i{font-style:normal;font-size:13px;color:#fff}
+.t{text-shadow:0 1px 2px #000c}
+.notes{max-width:340px;color:#c6d3de;font-size:13px}.notes li{margin:0 0 7px}
+svg{display:block;touch-action:none}
+</style></head><body>
+<h1>Le fond de l'eau suit la journée</h1>
+<p class="i">Notre courbe ne change pas. Seul <b>le fond de l'eau</b> change au fil de la journée, selon la taille des vagues et le vent : <b>grosses vagues hachées</b> le matin (2 m venté, puis 1,5 m), <b>petites vagues hachées</b> l'après-midi (1 m onshore), <b>petites vagues propres</b> le soir (1 m glassy). Les images se fondent l'une dans l'autre (pas de coupure nette). Glisse le doigt ou la souris.</p>
+<div class="wrap"><div class="col"><h2>Le fond de l'eau suit la journée</h2><div class="card" data-mode="A"></div></div>
+<div class="notes"><b>Les fonds utilisés</b><ul>
+<li><b>0 h – 13 h</b> : grosse vague, vent de mer (2 m à 30 km/h, puis 1,5 m à 20 km/h).</li>
+<li><b>13 h – 16 h 30</b> : petite vague, vent de mer (1 m onshore).</li>
+<li><b>16 h 30 – 24 h</b> : petite vague, vent de terre (1 m glassy).</li>
+<li>L'appli choisirait parmi les 9 images (petite, grosse, massive × offshore, side, onshore), comme pour la Scène.</li>
+</ul></div></div>
+<script>
+const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
+// Ligne de temps de l'appli : heures de jour une par une, nuit par blocs de 3 heures.
+const CELLS=(()=>{const c=[];const lo=Math.floor(SR),hi=Math.ceil(SS);let h=0;while(h<lo){const b=Math.min(h+3,lo);c.push([h,b]);h=b}
+ for(;h<hi;h++)c.push([h,h+1]);while(h<24){const b=Math.min(h+3,24);c.push([h,b]);h=b}return c})();
+const xOf=h=>{h=Math.max(0,Math.min(24,h));let i=CELLS.findIndex(([a,b])=>h>=a&&h<b);if(i<0)i=CELLS.length-1;const [a,b]=CELLS[i];return X0+(X1-X0)*(i+(h-a)/(b-a))/CELLS.length};
+const hOf=x=>{const f=Math.max(0,Math.min(.9999,(x-X0)/(X1-X0)))*CELLS.length,i=Math.floor(f),[a,b]=CELLS[i];return a+(f-i)*(b-a)};
+const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const sw=h=>2.0-0.5*sm(8.5,11,h)-0.5*sm(11.5,14,h);              // 2 m le matin, 1,5 m vers midi, 1 m l'après-midi
+const wind=h=>Math.round(h<14.5?30-10*sm(9,12,h):20-15*sm(15,17.5,h));
+const kind=h=>'ridee';
+const tide=h=>0.5-0.5*Math.cos((h-1.0)/12.4*2*Math.PI);           // 0 basse, 1 pleine (pleine vers 7:12 et 19:36)
+const dirOf=h=>h<16?270:90;
+// Le fond de l'eau suit la taille des vagues et le vent : une image par période, fondues l'une dans l'autre.
+const SEGS=[[0,13,'grosse-on'],[13,16.5,'petite-on'],[16.5,24,'petite-off']];
+function card(el){
+ const mode=el.dataset.mode;let sel=10.5,drag=false;
+ el.innerHTML=`<div class="hd"><span class="mb">Motivation ▮▮▯</span><span class="sp"></span><span class="m t">⛅ 12° · 60 % · UV 1 ⚙</span></div>
+ <div class="ph t">Venté le matin, glassy le soir</div>
+ <div class="big t"><div><small>Houle</small><b class="hv"></b><i> m</i></div><div><small>Période</small><b>11</b><i> s</i></div><div><small>Vent</small><b class="wv"></b><i> km/h</i></div></div>
+ <svg class="g" width="360" height="${H}"></svg>`;
+ const g=el.querySelector('.g');
+ const SAND_TOP=H-62, BOT=H;                    // haut du sable (là où arrive la pleine mer en A)
+ const tideRange=mode==='A'?0.25*(H-40):0.40*(H-40);
+ const waterY=h=>baseA+8+tide(h)*(BOT-baseA-30);   // bord de l'eau sur le sable : plus bas quand la marée est haute
+ const k=mode==='A'?38:30;                       // px par mètre de houle
+ const baseA=BOT-18-tideRange-10;                // zéro de l'axe de la houle = le haut du sable
+ const crestY=h=>mode==='A'?baseA-sw(h)*k:waterY(h)-sw(h)*k;
+ const waveBot=h=>mode==='A'?baseA:BOT;
+ function path(f,step=0.25){let d='';for(let h=0;h<=24.001;h+=step)d+=(h?' L':'M')+xOf(h).toFixed(1)+' '+f(h).toFixed(1);return d}
+ function draw(){
+  const id=mode;let s=`<defs>
+   <linearGradient id="n${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR-.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR+.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS-.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS+.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="1" stop-color="#0b1624" stop-opacity=".55"/></linearGradient>
+   <linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8aa3"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
+   <clipPath id="wv${id}"><path d="${path(crestY)} L360,${waterY(24)} ${(()=>{let d='';for(let h=24;h>=0;h-=0.25)d+=' L'+xOf(h).toFixed(1)+' '+waterY(h).toFixed(1);return d})()} Z"/></clipPath>
+   <clipPath id="wt${id}"><path d="${path(waterY)} L360,${BOT} L0,${BOT}Z"/></clipPath>
+  </defs>`;
+  s+=`<rect width="360" height="${H}" fill="url(#sk${id})"/>`;
+  // nuages simples
+  [[60,52,40],[190,40,55],[300,64,36]].forEach(([x,y,r])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.32}" fill="#fff" opacity=".35"/>`);
+  // le sable (la plage en pente douce vers la gauche)
+  s+=`<image href="img/sable.webp" x="${(360-(BOT-baseA)*8)/2}" y="${baseA}" width="${(BOT-baseA)*8}" height="${BOT-baseA}" preserveAspectRatio="xMidYMid slice"/>`;
+  // les vagues : texture de surface selon le vent, par tranches d'heures
+  s+=`<g clip-path="url(#wv${id})">`;
+  // une seule mer pour toute la journée : celle des conditions du jour (le vent le plus fréquent de jour), fixe
+  {const cnt={};for(let h=Math.ceil(SR);h<SS;h++)cnt[kind(h)]=(cnt[kind(h)]||0)+1;const kd=el.dataset.kind||Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],y0=Math.min(...[...Array(97)].map((_,i)=>crestY(i/4)))-6;
+   {const ih=kd==='lisse'?335:400,ww=900*Math.max(1,(H-y0)/(900*ih/2000));s+=`<image href="img/surface-${kd}.webp" x="${(360-ww)/2}" y="${y0}" width="${ww}" height="${ww*ih/2000}" preserveAspectRatio="none"/>`;}}
+  // les vagues de chaque période par-dessus (fondu d'environ une demi-heure de chaque côté)
+  SEGS.forEach(([a,b,img],i)=>{const xa=xOf(a),xb=xOf(b),f=14,gid='sg'+id+i;
+    s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${xa-f}" y1="0" x2="${xb+f}" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="${a===0?1:0}"/><stop offset="${(2*f)/(xb-xa+2*f)}" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="${1-(2*f)/(xb-xa+2*f)}" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="${b===24?1:0}"/></linearGradient>
+      <mask id="m${gid}"><rect x="0" y="0" width="360" height="${H}" fill="url(#${gid})"/></mask></defs>`;
+    const top=Math.min(...[...Array(41)].map((_,j)=>crestY(a+(b-a)*j/40))),big=img.startsWith('grosse'),cf=big?0.18:0.46,bot=baseA+70,ih=(bot-top)/(1-cf),iw=ih*4;
+    s+=`<image href="img/vague-${img}.webp" x="${(xa+xb)/2-iw/2}" y="${top-ih*cf}" width="${iw}" height="${ih}" preserveAspectRatio="none" mask="url(#m${gid})"/>`;});
+  s+=`</g>`;
+  // l'eau (la marée) : le corps de la mer, sous les vagues
+  
+  // la ligne de l'eau, et l'écume au bord
+  s+=`<path d="${path(waterY)}" fill="none" stroke="#f4fdff" stroke-width="3.5" opacity=".55"/><path d="${path(waterY)}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>`;
+  // la crête de la houle
+  s+=`<path d="${path(crestY)}" fill="none" stroke="#ff9a3c" stroke-width="3"/>`;
+  // la nuit
+  
+  // axe A
+  if(mode==='A')[1,2,3].forEach(v=>s+=`<text x="4" y="${baseA-v*k+4}" font-size="11" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.6" paint-order="stroke">${v}</text>`);
+  // marée : étiquettes sur la ligne de l'eau
+  [[7.2,'7:12 pleine'],[13.4,'13:24 basse'],[19.6,'19:36 pleine']].forEach(([h,t])=>{const lab=t.split(' ');s+=`<text x="${xOf(h)}" y="${Math.min(waterY(h)+14,H-16)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f2fbff" stroke="#08303a" stroke-width="2.4" paint-order="stroke">${lab[0]}</text>`});
+  s+=`<text x="6" y="${H-5}" text-anchor="start" font-size="11.5" font-weight="900" fill="#fff" stroke="#3a2a12" stroke-width="2.6" paint-order="stroke">coef 72</text>`;
+  s+=`<text x="${xOf(SR)}" y="${H-5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#3a2a12" stroke-width="2.4" paint-order="stroke">↑ 8:38</text><text x="${xOf(SS)}" y="${H-5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#3a2a12" stroke-width="2.4" paint-order="stroke">17:36 ↓</text>`;
+  // le vent en haut
+  for(const [ca,cb] of CELLS){const h=(ca+cb)/2;if(Math.abs(xOf(h)-xOf(sel))<22)continue;const c=wind(h)<12?'#38c976':wind(h)<20?'#ffd34d':'#ff7a5a';s+=`<g transform="translate(${xOf(h)},11) rotate(${dirOf(h)})"><path d="M-8,-5 L8,0 L-8,5 L-4,0Z" fill="${c}"/></g><text x="${xOf(h)}" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.6" paint-order="stroke">${wind(h)}</text>`}
+  {const h=sel,c=wind(h)<12?'#38c976':wind(h)<20?'#ffd34d':'#ff7a5a';s+=`<g transform="translate(${xOf(h)},11) rotate(${dirOf(h)}) scale(1.25)"><path d="M-8,-5 L8,0 L-8,5 L-4,0Z" fill="${c}"/></g><text x="${xOf(h)}" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" stroke="#0b1624" stroke-width="3" paint-order="stroke">${wind(h)}</text>`}
+  // le curseur
+  const cx=xOf(sel),cy=crestY(sel),wy=waterY(sel);
+  s+=`<line x1="${cx}" y1="40" x2="${cx}" y2="${H}" stroke="#0b1624" stroke-width="3" opacity=".3"/><line x1="${cx}" y1="40" x2="${cx}" y2="${H}" stroke="#fff" stroke-width="1.4" opacity=".9"/>`;
+  if(mode==='B'){s+=`<line x1="${cx+9}" y1="${cy}" x2="${cx+9}" y2="${wy}" stroke="#fff" stroke-width="1.6"/><line x1="${cx+5}" y1="${cy}" x2="${cx+13}" y2="${cy}" stroke="#fff" stroke-width="1.6"/><line x1="${cx+5}" y1="${wy}" x2="${cx+13}" y2="${wy}" stroke="#fff" stroke-width="1.6"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="#0b1624" stroke-width="1.6"/><circle cx="${cx}" cy="${wy}" r="3.2" fill="#e9fbff" stroke="#08303a" stroke-width="1.2"/>`;
+  const hh=Math.floor(sel),tx=Math.min(Math.max(cx,22),W-22);
+  s+=`<text x="${tx}" y="${cy+22}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="#0b1624" stroke-width="3" paint-order="stroke">${(()=>{const c=CELLS.find(([a,b])=>sel>=a&&sel<b);return c[1]-c[0]>1?c[0]+'–'+c[1]+' h':hh+':00'})()}</text>`;
+  g.innerHTML=s;
+  el.querySelector('.hv').textContent=sw(sel).toFixed(1).replace('.',',');el.querySelector('.wv').textContent=wind(sel);
+ }
+ draw();
+ function mv(e){const r=g.getBoundingClientRect();sel=Math.min(23.99,hOf((e.clientX-r.left)*360/r.width));draw()}
+ g.addEventListener('pointerdown',e=>{drag=true;g.setPointerCapture(e.pointerId);mv(e)});g.addEventListener('pointermove',e=>{if(drag)mv(e)});
+ g.addEventListener('pointerup',()=>{drag=false;const c=CELLS.find(([a,b])=>sel>=a&&sel<b);sel=c[1]-c[0]>1?(c[0]+c[1])/2:Math.floor(sel)+.5;draw()});
+}
+document.querySelectorAll('.card').forEach(card);
+</script></body></html>
