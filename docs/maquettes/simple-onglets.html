@@ -154,6 +154,9 @@ function draw(){
  s+=`<path d="${tp}" fill="none" stroke="#7ab8f0" stroke-opacity=".55" stroke-width="1.6"/>`;
  mar.filter(m=>m[0]>=6&&m[0]<=22).forEach(m=>{const hi=m[2]=='haut',xx=x(m[0]);s+=`<text x="${xx}" y="${hi?279:310}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
  s+=`<text x="${X0+4}" y="287" fill="#8ea3b4" font-size="9" font-weight="700" stroke="#0e1a26" stroke-width="3" paint-order="stroke">Coef</text><text x="${X0+4}" y="301" fill="#e9f1f7" font-size="12" font-weight="800" stroke="#0e1a26" stroke-width="3" paint-order="stroke">88</text>`;
+ // Now : toujours visible sur la courbe de marée, en bleu si ça monte, en vert si ça descend
+ {const nh=now+0.5,nup=tide(nh+0.2)>tide(nh),nxp=x(nh),nyp=ty(nh),nc=nup?'#4a9bf0':'#38c976';
+  s+=`<circle cx="${nxp}" cy="${nyp}" r="4" fill="${nc}" stroke="#0e1a26" stroke-width="1.5"/><text x="${nxp}" y="${nyp+15}" fill="${nc}" font-size="9" font-weight="800" text-anchor="middle" stroke="#0e1a26" stroke-width="2.5" paint-order="stroke">Now</text>`;}
  s+=`<circle cx="${xs}" cy="${ty(H[sel])}" r="4.5" fill="${up?'#4a9bf0':'#38c976'}" stroke="#fff" stroke-width="1.5"/>`;
  // la 4e case : prochaine marée, sens, coefficient
  
