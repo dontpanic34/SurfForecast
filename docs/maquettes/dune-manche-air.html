@@ -43,7 +43,7 @@ const dir=document.getElementById('dir'),fo=document.getElementById('fo'),hr=doc
 function fromHour(){const v=DAY(+hr.value);dir.value=v>=0?'180':'0';fo.value=Math.abs(v);upd()}
 function upd(){document.getElementById('ho').textContent=String(hr.value).padStart(2,'0')+':00';
  document.getElementById('fv').textContent=fo.value+' km/h';
- document.getElementById('lab').textContent=String(hr.value).padStart(2,'0')+':00 · '+dir.options[dir.selectedIndex].text.split(' (')[0]+' · '+fo.value+' km/h'}
+ document.getElementById('lab').textContent=String(hr.value).padStart(2,'0')+':00'}
 hr.oninput=fromHour;dir.oninput=dir.onchange=upd;fo.oninput=upd;fromHour();
 // Manche à air : mât planté sur la dune, la manche suit un axe en 3D (x droite, y haut, z vers nous) projeté en perspective.
 const PX=300,PY=168,MAST=54,L=46,R0=5.8,N=5;
@@ -68,6 +68,11 @@ function draw(t){const th=(+dir.value)*Math.PI/180,f=+fo.value,s=Math.min(1,f/28
  const[m0,m1,mk]=pr({x:0,y:0,z:0}),f0=segs.find(S=>S.i===0);const[e0,e1]=pr(f0.Q);const ang=Math.atan2(e1-m1,e0-m0)*180/Math.PI;
  const open=Math.max(0,-(f0.Q.z)/(L/N))*R0*0.45+0.5;
  g+=`<ellipse cx="${m0}" cy="${m1}" rx="${open.toFixed(2)}" ry="${(0.85*R0*(0.55+0.45*Math.min(1,s*1.6))).toFixed(2)}" transform="rotate(${ang.toFixed(1)} ${m0} ${m1})" fill="#7a2a14" stroke="#e8e8e4" stroke-width="0.9"/>`;
+ const NOM={0:'Offshore',45:'Side-off',90:'Side-shore',135:'Side-on',180:'Onshore',225:'Side-on',270:'Side-shore',315:'Side-off'}[+dir.value];
+ const t1=f<3?'Pas de vent':NOM, t2=f<3?'':f+' km/h', W=Math.max(t1.length,t2.length)*4.6+12, yb=PY+3;
+ g+=`<rect x="${PX-W/2}" y="${yb}" width="${W}" height="${t2?25:15}" rx="6" fill="#0b1624" fill-opacity=".72"/>`
+  +`<text x="${PX}" y="${yb+10.5}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${(+dir.value)>=135&&(+dir.value)<=225?'#ff8a65':(+dir.value)<=45||(+dir.value)>=315?'#7ee0a0':'#ffd34d'}">${t1}</text>`
+  +(t2?`<text x="${PX}" y="${yb+21}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">${t2}</text>`:'');
  document.getElementById('ma').innerHTML=g;requestAnimationFrame(t2=>draw(t2/1000))}
 requestAnimationFrame(t=>draw(t/1000));
 </script></body></html>
