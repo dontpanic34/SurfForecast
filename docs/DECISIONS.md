@@ -185,3 +185,9 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **Mes pics** : l'ajout se fait depuis le choix du spot (« Ajouter mon pic »), avec la position du téléphone ou un point GPS, puis un nom. Plus d'écran « Mes spots » à part. Les pics restent sur le téléphone.
 - **Favoris** : de 1 à 5 en haut, au choix, en pastilles de même largeur. Le nom s'adapte à la place : entier s'il tient, sinon sans article, sinon les premiers mots entiers, sinon le début et un point (au moins 3 lettres ; à 5 favoris, « Mon. », « Lac. », « Cap. »). Pareil pour ses pics, sans nom court à saisir.
 - **« Où surfer ? »** : la boussole quitte l'en-tête et passe dans le choix du spot, pour faire de la place aux 5 favoris.
+
+## Couleurs de l'affichage Simple : palette « Sobre » (28 décembre 2026)
+- **La couleur de la note** (rouge mauvais, orange moyen, vert bon, bleu parfait) ne sert qu'à la note : le titre, le liseré de la courbe, les cheminées des jours.
+- **Le vent garde ses couleurs dans le graphique** (flèches et chiffres, selon sa force).
+- **Houle, période et vent d'une seule couleur** dans les gros chiffres, en blanc ; tout ce qui est secondaire (kJ, houle et période secondaires, rafales, direction) en gris léger.
+- **Un seul bleu pour l'interface** (onglets, choix). La marée et l'UV en blanc (la flèche ↗ ou ↘ suffit). Restent le jaune du jour dans la barre des heures et le rouge LIVE.
