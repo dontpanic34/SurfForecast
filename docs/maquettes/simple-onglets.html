@@ -20,7 +20,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .tabs span.on{background:var(--sky);color:#0b1622}
 .verdict{padding:4px 14px 0}
 .verdict b{font-size:26px;color:var(--or);font-weight:800}
-.verdict div{font-size:15px}
+.verdict .vl{display:flex;align-items:baseline;gap:8px;font-size:15px}.verdict .vl #vt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdl{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}.tdl b{font-size:13px!important;color:var(--yel)!important}
 .mot{display:flex;align-items:center;gap:8px;padding:8px 14px}
 .mot small{color:var(--mute)}
 .seg{flex:1;display:flex;background:var(--card);border-radius:20px;padding:3px}
@@ -76,7 +76,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="wrap"><div class="ph">
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
- <div class="verdict"><b id="vh">17 h · Challengeant</b><div id="vt">Gros, accessible</div></div>
+ <div class="verdict"><b id="vh">17 h · Challengeant</b><div class="vl"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div></div>
  <div class="big">
   <div id="harw" class="arw"><small>Houle <span class="kjt">1277 kJ</span></small><b id="bh">2,0<i>m</i></b><span class="ar1" style="color:var(--sky);transform:rotate(26deg)">➤</span><span class="ln2 v2">0,6 m <span class="ar2" style="transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh"></em></div>
   <div><small>Période</small><b id="bp">12<i>s</i></b><span class="ln2 v2">8 s</span><em></em></div>
@@ -155,8 +155,8 @@ function draw(){
  // petite courbe ondulée : où on en est dans la marée ; la courbe passe en bleu quand ça monte, en vert quand ça descend
  const ty=h=>292-8*tide(h);let tp='';for(let k=0;k<=80;k++){const px=390*k/80,h=4+(px-X0)/(X1-X0)*18;tp+=(k?' L':'M')+px.toFixed(1)+','+ty(h).toFixed(1)}
  s+=`<path d="${tp}" fill="none" stroke="#7ab8f0" stroke-opacity=".55" stroke-width="1.6"/>`;
- mar.filter(m=>m[0]>=3&&m[0]<=23).forEach(m=>{const hi=m[2]=='haut',xr=x(m[0]),xx=Math.min(372,Math.max(X0+50,xr));if(xx!=xr)s+=`<circle cx="${Math.max(X0+28,xr)}" cy="${ty(m[0])}" r="2" fill="#8ea3b4"/>`;s+=`<text x="${xx}" y="${hi?278:316}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
- s+=`<rect x="${X0}" y="278" width="24" height="27" rx="5" fill="#0e1a26"/><text x="${X0+4}" y="287" fill="#8ea3b4" font-size="9" font-weight="700" stroke="#0e1a26" stroke-width="3" paint-order="stroke">Coef</text><text x="${X0+4}" y="301" fill="#e9f1f7" font-size="12" font-weight="800" stroke="#0e1a26" stroke-width="3" paint-order="stroke">88</text>`;
+ mar.filter(m=>m[0]>=3&&m[0]<=23).forEach(m=>{const hi=m[2]=='haut',xr=x(m[0]),xx=Math.min(372,Math.max(16,xr));s+=`<text x="${xx}" y="${hi?278:316}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
+ document.getElementById('tdl').innerHTML=`<span style="color:${up?'#4a9bf0':'#38c976'}">${up?'↗ Montante':'↘ Descendante'}</span> · 88${nx>=0?` · <b>${mar[nx][2]=='haut'?'▲':'▼'} ${mar[nx][1]}</b>`:''}`;
  // Now : toujours visible sur la courbe de marée, en bleu si ça monte, en vert si ça descend
  {const nh=now,nup=tide(nh+0.2)>tide(nh),nxp=x(nh),nyp=ty(nh),nc=nup?'#4a9bf0':'#38c976';
   s+=`<circle cx="${nxp}" cy="${nyp}" r="4" fill="${nc}" stroke="#0e1a26" stroke-width="1.5"/><text x="${nxp}" y="${tide(nh)<0?nyp-8:nyp+15}" fill="${nc}" font-size="9" font-weight="800" text-anchor="middle" stroke="#0e1a26" stroke-width="2.5" paint-order="stroke">Now</text>`;}
