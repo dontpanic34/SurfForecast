@@ -83,7 +83,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
   <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="ln2"><span id="bvl">NO</span> · <span id="br">rafales 17</span></span><em id="lv"></em></div>
  </div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
- <svg id="g" viewBox="0 100 390 214" aria-label="Graphique de la journée"></svg>
+ <svg id="g" viewBox="0 100 390 222" aria-label="Graphique de la journée"></svg>
  <div class="sim">
   <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
   <div class="d">Mar. 29 à 11 h ↔ 30 nov. à Hossegor<br>14 h 05 – 16 h 10 · Xero</div>
@@ -94,6 +94,9 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  </div>
  <div class="nav" id="nav"></div>
 </div></div>
+<div class="note sim24" style="text-align:center">
+<b>Simuler une autre marée</b> : décalage <input type="range" id="toff" min="0" max="24" step="0.25" value="0" style="width:220px;vertical-align:middle"> <span id="toffv">+0 h</span> · <button id="trnd">Au hasard</button>
+<div style="font-size:12px">Fait glisser pour faire passer les pleines et basses mers à toutes les heures et vérifier que rien ne se chevauche (heures des marées, « Coef », Now, point de l'heure choisie).</div></div>
 <div class="note">
 <b>Ce qui change par rapport à l'affichage Simple actuel</b>
 <ul>
@@ -117,7 +120,7 @@ const wdir=['NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO
 const wcol=v=>v>=15?'var(--red)':v>=12?'var(--or)':'var(--yel)';
 const wx=['☁','☁','⛅','⛅','⛅','⛅','⛅','☀','☀','☀','☀','☀','☀','☀','☀','☀','☁','☁','☁'];
 const temp=H.map(h=>Math.round(8+5*Math.sin((h-8)/12*Math.PI)));
-const tide=h=>Math.cos((h-8.22)/12.42*2*Math.PI);
+let toff=0;const tide=h=>Math.cos((h-8.22-toff)/12.42*2*Math.PI);
 const band=['#f5a623','#f5a623','#e0503b','#e0503b','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#3fd0b0','#3fd0b0','#3fd0b0','#ffd54a','#ffd54a','#ffd54a'];
 let sel=13; const now=11;
 const g=document.getElementById('g');
@@ -147,16 +150,16 @@ function draw(){
  // l'heure choisie : la flèche seule, un peu plus bas ; sa force et sa direction sont dans les gros chiffres
  // marée : une ligne, sans courbe (3 ou 4 marées selon le jour) ; la prochaine après l'heure choisie est mise en avant
  s+=`<line x1="0" y1="270" x2="390" y2="270" stroke="#1e2e3e"/>`;
- const mar=[[1.67,'1:40','bas'],[8.22,'8:13','haut'],[14.22,'14:13','bas'],[20.73,'20:44','haut']];
+ const mar=[];for(let k=-3;k<=4;k++){const t=8.22+toff+6.21*k;if(t<0||t>=24)continue;const hh=Math.floor(t),mm=Math.round((t-hh)*60)%60;mar.push([t,hh+':'+String(mm).padStart(2,'0'),k%2==0?'haut':'bas'])}mar.sort((a,b)=>a[0]-b[0]);
  const up=tide(H[sel]+0.2)>tide(H[sel]);const nx=mar.findIndex(m=>m[0]>H[sel]);
  // petite courbe ondulée : où on en est dans la marée ; la courbe passe en bleu quand ça monte, en vert quand ça descend
- const ty=h=>292-9*tide(h);let tp='';for(let k=0;k<=80;k++){const px=390*k/80,h=4+(px-X0)/(X1-X0)*18;tp+=(k?' L':'M')+px.toFixed(1)+','+ty(h).toFixed(1)}
+ const ty=h=>292-8*tide(h);let tp='';for(let k=0;k<=80;k++){const px=390*k/80,h=4+(px-X0)/(X1-X0)*18;tp+=(k?' L':'M')+px.toFixed(1)+','+ty(h).toFixed(1)}
  s+=`<path d="${tp}" fill="none" stroke="#7ab8f0" stroke-opacity=".55" stroke-width="1.6"/>`;
- mar.filter(m=>m[0]>=6&&m[0]<=22).forEach(m=>{const hi=m[2]=='haut',xx=x(m[0]);s+=`<text x="${xx}" y="${hi?279:310}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
+ mar.filter(m=>m[0]>=6&&m[0]<=22).forEach(m=>{const hi=m[2]=='haut',xx=Math.min(372,Math.max(X0+40,x(m[0])));s+=`<text x="${xx}" y="${hi?278:316}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
  s+=`<rect x="${X0}" y="277" width="26" height="29" rx="5" fill="#0e1a26"/><text x="${X0+4}" y="287" fill="#8ea3b4" font-size="9" font-weight="700" stroke="#0e1a26" stroke-width="3" paint-order="stroke">Coef</text><text x="${X0+4}" y="301" fill="#e9f1f7" font-size="12" font-weight="800" stroke="#0e1a26" stroke-width="3" paint-order="stroke">88</text>`;
  // Now : toujours visible sur la courbe de marée, en bleu si ça monte, en vert si ça descend
  {const nh=now,nup=tide(nh+0.2)>tide(nh),nxp=x(nh),nyp=ty(nh),nc=nup?'#4a9bf0':'#38c976';
-  s+=`<circle cx="${nxp}" cy="${nyp}" r="4" fill="${nc}" stroke="#0e1a26" stroke-width="1.5"/><text x="${nxp}" y="${nyp+15}" fill="${nc}" font-size="9" font-weight="800" text-anchor="middle" stroke="#0e1a26" stroke-width="2.5" paint-order="stroke">Now</text>`;}
+  s+=`<circle cx="${nxp}" cy="${nyp}" r="4" fill="${nc}" stroke="#0e1a26" stroke-width="1.5"/><text x="${nxp}" y="${tide(nh)<0?nyp-8:nyp+15}" fill="${nc}" font-size="9" font-weight="800" text-anchor="middle" stroke="#0e1a26" stroke-width="2.5" paint-order="stroke">Now</text>`;}
  s+=`<circle cx="${xs}" cy="${ty(H[sel])}" r="4.5" fill="${up?'#4a9bf0':'#38c976'}" stroke="#fff" stroke-width="1.5"/>`;
  // la 4e case : prochaine marée, sens, coefficient
  
@@ -179,6 +182,8 @@ g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);pick(e)});
 g.addEventListener('pointermove',e=>{if(e.buttons)pick(e)});
 g.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){sel=Math.max(0,sel-1);draw()}if(e.key=='ArrowRight'){sel=Math.min(18,sel+1);draw()}});
 g.setAttribute('tabindex','0');
+const tr=document.getElementById('toff');const setT=v=>{toff=+v;tr.value=v;document.getElementById('toffv').textContent='+'+String(v).replace('.',',')+' h';draw()};
+tr.oninput=e=>setT(e.target.value);document.getElementById('trnd').onclick=()=>setT(Math.round(Math.random()*96)/4);
 let dirOpen=false;document.getElementById('harw').onclick=()=>{dirOpen=!dirOpen;const d=document.getElementById('hdir');d.hidden=!dirOpen;d.innerHTML='<span style="color:var(--sky)">Ouest-nord-ouest 296°</span> / <span style="color:#a99bd0">Sud-ouest 225°</span>'};
 const day=[...document.querySelectorAll('#g, .verdict, .mot, .big, .sim')];
 const wk=document.createElement('div');wk.className='wk';wk.hidden=true;wk.innerHTML='<b style="color:#e9f1f7">Les 7 prochains jours</b><br>L’encart Semaine actuel, seul à l’écran (étoiles, vent, houle, énergie).<br>Toucher un jour revient sur l’onglet Journée.';
