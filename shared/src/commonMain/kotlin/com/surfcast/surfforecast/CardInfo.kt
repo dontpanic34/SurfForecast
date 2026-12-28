@@ -193,6 +193,16 @@ private fun CardGuideSettings(key: String) {
                 SettingsRow("Valeurs par défaut", icon = SettingsIcons.Tune, chevron = false) { SkyGraphSettings.resetWeek() }
             }
             "day" -> {
+                // Simple : plus d'encart Vent ni de webcam à part, leurs réglages passent ici.
+                if (SkyGraphSettings.simpleView) {
+                    if (c != null) GearLine("Unité du vent") {
+                        SettingsSegments(listOf("kmh" to "km/h", "knots" to "nœuds", "bft" to "Beaufort"), c.windUnit, c.onWindUnit)
+                    }
+                    GearLine("Taille de la webcam") {
+                        SettingsSegments(listOf("1" to tr("Petite"), "2" to tr("Moyenne"), "3" to tr("Grande"), "0" to tr("Masquée")), SkyGraphSettings.simpleCamSize.toString()) { SkyGraphSettings.chooseSimpleCamSize(it.toInt()) }
+                    }
+                    SettingsDivider()
+                }
                 GearSlider("Hauteur de l'encart", "${SkyGraphSettings.dayPct} %", SkyGraphSettings.dayPct.toFloat(), 25f..70f) { SkyGraphSettings.setDay(it.toInt()) }
                 SettingsDivider()
                 GearSlider("Échelle de la mer", "${SkyGraphSettings.waterPct} %", SkyGraphSettings.waterPct.toFloat(), 20f..60f) { SkyGraphSettings.setWater(it.toInt()) }

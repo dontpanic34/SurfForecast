@@ -64,6 +64,7 @@ class MainActivity : ComponentActivity() {
                         windUnit = prefs.getString("wind_unit", "kmh") ?: "kmh"
                     )
                 },
+                inlineCam = { spot, onFull, mod -> InlineSpotCam(spot, onFull, mod) },
                 liveCamOverlay = { cam ->
                     LiveCamOverlayScreen(
                         currentSpotName = cam.spotName,

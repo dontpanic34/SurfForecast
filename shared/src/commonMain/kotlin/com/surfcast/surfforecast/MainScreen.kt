@@ -73,6 +73,7 @@ fun MainScreen(
     install: AppInstall? = null,
     // Hôte (Android) : lecteur webcam intégré. null = on ouvre la page de la webcam dans le navigateur.
     liveCamOverlay: (@Composable (LiveCamContext) -> Unit)? = null,
+    inlineCam: (@Composable (spotName: String, onFullscreen: () -> Unit, modifier: Modifier) -> Unit)? = null,
     // Hôte (Android) : bandeau « nouvelle version disponible » (APK).
     updateBanner: (@Composable () -> Unit)? = null,
     // Aides de l'appareil pour la vue satellite (voir SatellitePlatform) ; null = aucune.
@@ -134,6 +135,8 @@ fun MainScreen(
         }
         SurfWebcamHelper.getCamerasForSpot(spotName).cameras.firstOrNull()?.let { uriHandler.openUri(SurfWebcamHelper.liveCamUrl(spotName, it)) }
     }
+    InlineCamHost.content = inlineCam
+    InlineCamHost.openFull = { openLiveCam(it) }
 
     var showNoWebcam by remember { mutableStateOf(false) }
     if (showNoWebcam) {
@@ -551,7 +554,8 @@ fun MainScreen(
 
                                     // Journal de session : bandeau "Pattern repere" si un creneau a venir
                                     // matche une session passee bien notee.
-                                    if (bestPatternMatch != null) {
+                                    // Simple : la ressemblance seulement dans l'onglet Semaine (elle parle d'un autre jour).
+                                    if (bestPatternMatch != null && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "week")) {
                                         val refDate = epochMillisToLocalDateTime(bestPatternMatch.referenceSession.session.startTime).date
                                         val refDateFormatted = "${refDate.day} ${frenchMonthName(refDate)}"
                                         var showCompare by remember { mutableStateOf(false) }
@@ -1453,6 +1457,14 @@ fun DynamicCardsSection(
                                 onMotivationSelect = { viewModel.setTolerance(it) },
                                 shoreSpotName = spotName.takeIf { it.isNotBlank() }
                             )
+                            // Simple : la webcam du spot sous le graphique (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
+                            val cam = InlineCamHost.content
+                            if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
+                                SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {
+                                val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
+                                cam(spotName, { InlineCamHost.openFull(spotName) },
+                                    Modifier.padding(top = 6.dp).fillMaxWidth().aspectRatio(ratio).clip(RoundedCornerShape(12.dp)))
+                            }
                         }
                         "surf" -> {
                             Spacer(modifier = Modifier.height(4.dp))

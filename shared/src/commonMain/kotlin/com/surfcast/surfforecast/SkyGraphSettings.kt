@@ -71,6 +71,11 @@ object SkyGraphSettings {
     /** Ouvrir les webcams dans Brave (Android) quand il est installé. */
     var camBrave by mutableStateOf(false)
     fun loadCamBrave(v: Int) { camBrave = v != 0 }
+    /** Affichage Simple : taille de la webcam sous le graphique (0 masquée, 1 petite, 2 moyenne, 3 grande). */
+    var simpleCamSize by mutableStateOf(2)
+    fun loadSimpleCamSize(v: Int) { simpleCamSize = v.coerceIn(0, 3) }
+    fun chooseSimpleCamSize(v: Int) { simpleCamSize = v; persist("simple_cam_size", v) }
+
     fun chooseCamBrave(v: Boolean) { camBrave = v; persist("cam_brave", if (v) 1 else 0) }
     fun loadCurve(dp: Int) { curveDp = dp.coerceIn(14, 48) }
     fun setCurve(dp: Int) { curveDp = dp.coerceIn(14, 48); persist("graph_curve_dp", curveDp) }
@@ -97,4 +102,10 @@ object SkyGraphSettings {
     // 224 dp pour le jour : la hauteur du graphique en découle pour une part donnée de l'encart.
     fun weekHeightDp(): Float = weekPct.toFloat() / (100 - weekPct) * 155f
     fun dayPlotDp(): Float = dayPct.toFloat() / (100 - dayPct) * 224f
+}
+
+/** La webcam intégrée de l'affichage Simple : fournie par la plateforme (Android), posée par l'écran principal. */
+object InlineCamHost {
+    var content: (@androidx.compose.runtime.Composable (spotName: String, onFullscreen: () -> Unit, modifier: androidx.compose.ui.Modifier) -> Unit)? = null
+    var openFull: (String) -> Unit = {}
 }

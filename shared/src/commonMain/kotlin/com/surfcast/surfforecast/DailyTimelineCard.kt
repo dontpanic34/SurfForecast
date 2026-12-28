@@ -157,7 +157,7 @@ fun DailyTimelineCard(
                         windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel,
                         isDark = isDark, onSurfaceColor = onSurfaceColor
                     )
-                    if (motivationLabel != null) MotivationRow(motivationLabel, onMotivationSelect, onSurfaceColor, big = true)
+                    MotivationRow(motivationLabel, onMotivationSelect, onSurfaceColor, big = true, gearKey = "day")
                 } else
                 Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 60.dp, top = 2.dp, bottom = 2.dp)) {
                     FlowRow(
@@ -362,7 +362,7 @@ private fun DailyTimelineBody(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 // --- Vent : une flèche par case de la ligne de temps (heure du jour ou bloc de nuit), comme la barre d'Actuellement ---
-                Box(modifier = Modifier.fillMaxWidth().height(WIND_ROW_H.dp)) {
+                val windRow: @Composable () -> Unit = { Box(modifier = Modifier.fillMaxWidth().height(WIND_ROW_H.dp)) {
                     val inner = wPx - 2 * pad
                     val cellW = if (cells.isEmpty()) 0f else inner / cells.size
                     val simple = SkyGraphSettings.simpleView
@@ -397,7 +397,10 @@ private fun DailyTimelineBody(
                             }
                         }
                     }
-                }
+                } }
+                val simpleSky = SkyGraphSettings.simpleView
+                val skyExtra = if (simpleSky) WIND_ROW_H - 4 else 0
+                if (!simpleSky) windRow()
 
                 // --- Courbe sur son fond météo ---
                 // Échelle fixe : seules les graduations changent (elles s'arrêtent à la houle la plus haute de la journée).
@@ -405,11 +408,13 @@ private fun DailyTimelineBody(
                 val gridValues = swellAxisGrid(rawMax)
                 // Part du graphique prise par l'eau, à la houle la plus haute de la journée ; au-dessus, c'est du ciel.
                 val waterF = swellAxisFraction(rawMax)
-                val plotHdp = SkyGraphSettings.dayPlotDp()
+                val plotHdp = SkyGraphSettings.dayPlotDp() + skyExtra
                 val plotBottomDp = if (SkyGraphSettings.simpleView) plotHdp else plotHdp - PLOT_BOTTOM_MARGIN
+                // Simple : seulement 3, 2, 1 m (les demi-mètres chargeaient la marge).
+                val gridShown = if (simpleSky) gridValues.filter { it >= 1.0 && it % 1.0 == 0.0 } else gridValues
                 Box(modifier = Modifier.fillMaxWidth().height(plotHdp.dp)) {
                     val extPx = 0f
-                    val topPx = with(density) { PLOT_TOP.dp.toPx() }
+                    val topPx = with(density) { (PLOT_TOP + skyExtra).dp.toPx() }
                     val bottomPx = with(density) { plotBottomDp.dp.toPx() }
                     SkyCanvas(
                         modifier = Modifier.fillMaxWidth().height(plotHdp.dp),
@@ -438,17 +443,19 @@ private fun DailyTimelineBody(
                             }
                         }
                         SkyScene(
-                            left = pad, right = size.width - pad, top = extPx + topPx, bottom = extPx + bottomPx,
+                            left = pad, right = size.width - pad, top = if (simpleSky) 0f else extPx + topPx, bottom = extPx + bottomPx,
                             cover = cover, rain = rain, snow = snow, suns = suns,
                             animate = hours.any { rainAmountForCode(it.weatherCode) > 0f || snowAmountForCode(it.weatherCode) > 0f },
-                            skyHeight = (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() }
+                            skyHeight = (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx else 0f)
                         )
                     }
                     DailyCurveCanvas(
                         modifier = Modifier.fillMaxSize(), hours = hours, ratings = ratings, selectedIndex = selectedIndex,
-                        gridValues = gridValues, plotBottomDp = plotBottomDp, onSurfaceColor = onSurfaceColor, isDark = isDark,
-                        nacre = nacre, textMeasurer = textMeasurer, xOf = ::xOf, edgeLeft = xOf(ax0), edgeRight = xOf(ax1), nowHour = nowHour
+                        gridValues = gridShown, plotBottomDp = plotBottomDp, onSurfaceColor = onSurfaceColor, isDark = isDark,
+                        nacre = nacre, textMeasurer = textMeasurer, xOf = ::xOf, edgeLeft = xOf(ax0), edgeRight = xOf(ax1), nowHour = nowHour,
+                        topExtraDp = skyExtra
                     )
+                    if (simpleSky) windRow()
                 }
 
                 // --- Encart Marée : une ligne (sens, coefficient ou hauteur d'eau, prochaine marée), repliable ; dessous, la courbe sur 24 h
@@ -538,7 +545,7 @@ private fun DailyTimelineBody(
                                 val ty = if (level(nowHour) < 0.5f) c.y - 6.dp.toPx() - lay.size.height else c.y + 5.dp.toPx()
                                 drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, ty))
                             }
-                            if (selH != null) {
+                            if (selH != null && (nowHour == null || nowHour.toInt() != selH.toInt())) {
                                 val h = selH + 0.5f
                                 val c = Offset(xOf(h), yAt(h))
                                 drawCircle(if (upAt(h)) rising else falling, 4.5.dp.toPx(), c)
@@ -619,7 +626,9 @@ private fun DailyCurveCanvas(
     edgeLeft: Float,
     edgeRight: Float,
     nowHour: Float? = null,
-    tideMarks: List<TideMark> = emptyList()
+    tideMarks: List<TideMark> = emptyList(),
+    // Simple : le ciel monte derrière le vent, la courbe commence plus bas d'autant.
+    topExtraDp: Int = 0
 ) {
     val skyImages = LocalSkyImages.current
     val rainActive = hours.any { rainAmountForCode(it.weatherCode) > 0f }
@@ -629,7 +638,7 @@ private fun DailyCurveCanvas(
     val nowLabel = "Now"
     val labelColor = if (isDark) Color.White else Color(0xFF14202B)
     Canvas(modifier = modifier) {
-        val top = PLOT_TOP.dp.toPx()
+        val top = (PLOT_TOP + topExtraDp).dp.toPx()
         val bottom = plotBottomDp.dp.toPx()
         fun yOf(v: Double): Float = bottom - (bottom - top) * swellAxisFraction(v)
 
@@ -685,7 +694,8 @@ private fun DailyCurveCanvas(
                 drawPath(seg, color = conditionBand(rating).color(), style = Stroke(2.6.dp.toPx(), cap = StrokeCap.Round))
             }
             // L'heure qu'il est : un petit point discret, sans texte, qui glisse sur la courbe. Le toucher choisit l'heure comme ailleurs.
-            if (nowHour != null) {
+            // Heure choisie = heure actuelle : un seul point, celui de l'heure choisie.
+            if (nowHour != null && hours.getOrNull(selectedIndex)?.rawTime?.hour != nowHour.toInt()) {
                 val nx = xOf(nowHour)
                 if (nx >= line.first().x && nx <= line.last().x) {
                     val c = Offset(nx, curveYAt(line, nx))
@@ -734,7 +744,7 @@ private fun DailyCurveCanvas(
             // Même style que la vue semaine (heightTextPaint / periodTextPaint) : blanc avec contour sombre, dans les deux thèmes.
             // La taille est au-dessus de la courbe (sur le ciel), la période dessous (sur l'eau).
             haloText(formatDecimal(hourly.waveHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
-            haloText("${hourly.wavePeriod.roundToInt()} s" + (if (SkyGraphSettings.simpleView) " · " + compassName(hourly.waveDirection.roundToInt()) else ""), p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
+            haloText("${hourly.wavePeriod.roundToInt()} s", p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
             drawCircle(nacre.copy(alpha = 0.9f), radius = 3.6.dp.toPx(), center = p)
             drawCircle(nacre.copy(alpha = 0.35f), radius = 6.dp.toPx(), center = p, style = Stroke(1.2.dp.toPx()))
         }
@@ -896,9 +906,10 @@ private const val MODELS_SPLIT_SPREAD = 0.4
 
 /** Flemme / Normal / Motivé : trois états visibles d'un coup, on touche celui qu'on veut. [big] : la version de l'affichage Simple. */
 @Composable
-private fun MotivationRow(motivationLabel: String, onMotivationSelect: (Int) -> Unit, onSurfaceColor: Color, big: Boolean) {
+private fun MotivationRow(motivationLabel: String?, onMotivationSelect: (Int) -> Unit, onSurfaceColor: Color, big: Boolean, gearKey: String? = null) {
     val fs = if (big) 13.sp else 11.sp
     Row(modifier = Modifier.padding(top = 6.dp, start = if (big) 4.dp else 0.dp, end = if (big) 4.dp else 0.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (motivationLabel != null) {
         Text(tr("Motivation"), fontSize = fs, fontWeight = FontWeight.Bold, color = onSurfaceColor.copy(alpha = 0.55f))
         Spacer(modifier = Modifier.width(8.dp))
         Row(modifier = (if (big) Modifier.weight(1f) else Modifier).clip(RoundedCornerShape(50)).background(onSurfaceColor.copy(alpha = 0.08f)).padding(2.dp)) {
@@ -913,6 +924,9 @@ private fun MotivationRow(motivationLabel: String, onMotivationSelect: (Int) -> 
                 )
             }
         }
+        } else Spacer(modifier = Modifier.weight(1f))
+        // Simple : l'engrenage du graphique (taille, etc.) au bout de la ligne, pour ne pas gêner le gros titre.
+        if (gearKey != null) { Spacer(modifier = Modifier.width(4.dp)); CardInfoButton(gearKey) }
     }
 }
 
@@ -966,13 +980,14 @@ private fun SimpleHeader(
                     append(tr("Houle") + "  ")
                     withStyle(SpanStyle(color = Color(0xFFFF9A1F))) { append("${hourly.energyKj} kJ") }
                 }, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                // La flèche se pose en bas, au niveau de l'unité « m » (centrée, elle flottait plus haut que le « m »).
+                Row(verticalAlignment = Alignment.Bottom) {
                     Text(buildAnnotatedString {
                         append(m1(hourly.waveHeight))
                         withStyle(SpanStyle(fontSize = 14.sp)) { append(" m") }
                     }, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1)
                     Spacer(modifier = Modifier.width(3.dp))
-                    NavArrow(sky, (hourly.waveDirection.toFloat() + 180f) % 360f, 17.dp)
+                    Box(modifier = Modifier.padding(bottom = 7.dp)) { NavArrow(sky, (hourly.waveDirection.toFloat() + 180f) % 360f, 15.dp) }
                 }
                 if (hasSecondary) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(m1(hourly.secondaryHeight) + " m", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = violet, maxLines = 1)

@@ -58,6 +58,8 @@ fun SurfLogApp(
     onForecastLoaded: (SurfUiState.Success, SurfRepository.TidesBundle) -> Unit = { _, _ -> },
     // Hôte (Android) : lecteur webcam intégré (spot, fermeture, changement de spot) ; null = page web.
     liveCamOverlay: (@Composable (LiveCamContext) -> Unit)? = null,
+    // Affichage Simple : la webcam du spot dans l'écran, sous le graphique (Android seulement pour l'instant).
+    inlineCam: (@Composable (spotName: String, onFullscreen: () -> Unit, modifier: Modifier) -> Unit)? = null,
     // Hôte (Android) : bandeau « nouvelle version disponible ».
     updateBanner: (@Composable () -> Unit)? = null,
     // Hôte (Android) : « Ma position », photo, liens courts Maps et bouton retour de la vue satellite ; null = rien de tout cela.
@@ -93,6 +95,7 @@ fun SurfLogApp(
                         backup = backup,
                         install = install,
                         liveCamOverlay = liveCamOverlay,
+                        inlineCam = inlineCam,
                         updateBanner = updateBanner,
                         satellitePlatform = satellitePlatform
                     )
