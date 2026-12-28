@@ -91,6 +91,15 @@ fun NowTideCard(
         if (timeHours.isNotEmpty() && pickedHour != null && onPickHour != null) {
             TimeRuler(hours = timeHours, sun = timeSun, selected = pickedHour, onHourSelected = onPickHour)
         }
+        if (SkyGraphSettings.simpleView) {
+            // Simple (maquette simple-onglets) : la barre des heures et la phrase seule, en entier sur deux lignes au plus.
+            val phrase = (if (isNight) nightText else null) ?: dawnText ?: rating?.why
+            if (!phrase.isNullOrBlank()) Text(
+                (if (isNight) "🌙 " else "") + phrase, fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.8f), maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, lineHeight = 15.sp
+            )
+            return@Column
+        }
         // La nuit, l'encart est plié par défaut (la phrase du matin) ; le déplier ne change pas le réglage du jour (nowOpen).
         val nightMode = isNight && nightText != null
         var nightOpen by androidx.compose.runtime.remember(nightMode) { androidx.compose.runtime.mutableStateOf(false) }

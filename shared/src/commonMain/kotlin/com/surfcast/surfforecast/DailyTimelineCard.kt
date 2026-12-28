@@ -399,7 +399,11 @@ private fun DailyTimelineBody(
                     }
                 } }
                 val simpleSky = SkyGraphSettings.simpleView
-                val skyExtra = if (simpleSky) WIND_ROW_H - 4 else 0
+                // Simple : le vent est posé juste au-dessus de la ligne des 3 m ; on n'ajoute du ciel que s'il n'y tient pas.
+                val baseH = SkyGraphSettings.dayPlotDp()
+                val y3Base = PLOT_TOP + (baseH - PLOT_TOP) * (1f - swellAxisFraction(3.0))
+                val skyExtra = if (simpleSky) (WIND_ROW_H + 2 - y3Base.toInt()).coerceAtLeast(0) else 0
+                val windTopDp = if (simpleSky) (y3Base + skyExtra - WIND_ROW_H - 2).coerceAtLeast(0f) else 0f
                 if (!simpleSky) windRow()
 
                 // --- Courbe sur son fond météo ---
@@ -455,7 +459,7 @@ private fun DailyTimelineBody(
                         nacre = nacre, textMeasurer = textMeasurer, xOf = ::xOf, edgeLeft = xOf(ax0), edgeRight = xOf(ax1), nowHour = nowHour,
                         topExtraDp = skyExtra
                     )
-                    if (simpleSky) windRow()
+                    if (simpleSky) Box(modifier = Modifier.offset(y = windTopDp.dp)) { windRow() }
                 }
 
                 // --- Encart Marée : une ligne (sens, coefficient ou hauteur d'eau, prochaine marée), repliable ; dessous, la courbe sur 24 h
@@ -508,12 +512,13 @@ private fun DailyTimelineBody(
                         // que la houle ; les heures des marées, le point Now (toujours) et le point de l'heure choisie, bleus si ça
                         // monte, verts si ça descend.
                         val approx = if (tidesEstimated || tidesAbroad) "≈" else ""
-                        val markStyle = TextStyle(color = Color(0xFFA9C7D0), fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
+                        val markStyle = TextStyle(color = Color(0xFFF1E2C0), fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
                         val nowStyle = TextStyle(fontSize = 9.sp, fontWeight = FontWeight.ExtraBold)
                         Canvas(modifier = Modifier.fillMaxWidth().height(46.dp)) {
                             val left = pad; val right = size.width - pad
                             drawRect(
-                                Brush.verticalGradient(listOf(Color(0xFF093244), Color(0xFF05202C))),
+                                // Couleur sable : la marée n'est pas de l'eau de houle (retour du propriétaire).
+                                Brush.verticalGradient(listOf(Color(0xFF7A6646), Color(0xFF4F4029))),
                                 Offset(left, 0f), androidx.compose.ui.geometry.Size(right - left, size.height)
                             )
                             val top = 15.dp.toPx(); val amp = 13.dp.toPx()
@@ -524,7 +529,7 @@ private fun DailyTimelineBody(
                                 val x = xOf(h).coerceIn(left, right)
                                 if (i == 0) line.moveTo(x, yAt(h)) else line.lineTo(x, yAt(h))
                             }
-                            drawPath(line, Color(0xFFBFE9EE).copy(alpha = 0.7f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx()))
+                            drawPath(line, Color(0xFFF6E7C6).copy(alpha = 0.8f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx()))
                             for (m in tideMarks) {
                                 val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
                                 val txt = approx + mh + ":" + mm.toString().padStart(2, '0')

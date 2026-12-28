@@ -690,8 +690,12 @@ fun MainScreen(
                                 modifier = Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { CardGear.listTopY = it.positionInRoot().y }
                             ) {
                             CardGear.listState = mainListState
+                            // Simple, onglet Journée : tout tient sur l'écran, on ne défile plus (sauf tiroir de réglages ouvert).
+                            val simpleDay = SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day"
+                            LaunchedEffect(simpleDay) { if (simpleDay) mainListState.scrollToItem(0) }
                             LazyColumn(
                                 state = mainListState,
+                                userScrollEnabled = !simpleDay || CardGear.open != null,
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .padding(horizontal = 6.dp),
@@ -1462,8 +1466,18 @@ fun DynamicCardsSection(
                             if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
                                 SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {
                                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
-                                cam(spotName, { InlineCamHost.openFull(spotName) },
-                                    Modifier.padding(top = 6.dp).fillMaxWidth().aspectRatio(ratio).clip(RoundedCornerShape(12.dp)))
+                                // La webcam prend au plus la place qui reste jusqu'en bas de la liste : la journée tient sur un écran.
+                                val density = androidx.compose.ui.platform.LocalDensity.current
+                                var camTop by remember { mutableStateOf(0f) }
+                                BoxWithConstraints(modifier = Modifier.padding(top = 6.dp).fillMaxWidth()
+                                    .onGloballyPositioned { camTop = it.positionInRoot().y }) {
+                                    val wanted = maxWidth / ratio
+                                    val viewport = CardGear.listState?.layoutInfo?.viewportSize?.height ?: 0
+                                    val left = with(density) { (CardGear.listTopY + viewport - camTop).toDp() } - 22.dp
+                                    val h = if (viewport > 0 && camTop > 0f) minOf(wanted, left) else wanted
+                                    if (h >= 80.dp) cam(spotName, { InlineCamHost.openFull(spotName) },
+                                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp)))
+                                }
                             }
                         }
                         "surf" -> {
