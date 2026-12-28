@@ -447,8 +447,8 @@ fun MainScreen(
                 // Journal de session : meilleur "Pattern repere" dans les previsions a 7 jours
                 // par rapport aux sessions passees notees >= 4/5.
                 val referenceSessions by viewModel.referenceSessions.collectAsState()
-                val bestPatternMatch = remember(state.hourlyForecast, state.dailyTides, state.dailySunInfo, idealSwellDirection, referenceSessions) {
-                    viewModel.computePatternMatches(state.hourlyForecast, state.dailyTides, idealSwellDirection)
+                val bestPatternMatch = remember(state.hourlyForecast, state.dailyTides, state.dailySunInfo, idealSwellDirection, referenceSessions, state.spotName) {
+                    viewModel.computePatternMatches(state.hourlyForecast, state.dailyTides, idealSwellDirection, state.spotName)
                         // Seulement les heures où l'on peut surfer : entre le lever et le coucher du soleil (pas à minuit).
                         .filter { m ->
                             val sun = state.dailySunInfo[m.hourlyModel.rawTime.date]
@@ -570,7 +570,7 @@ fun MainScreen(
                                                 drawCircle(color = AppColors.TideLow, radius = size.minDimension / 2f)
                                             }
                                             Spacer(modifier = Modifier.width(6.dp))
-                                            // Trois lignes : le score en gras et « Comparer › » à droite, puis la prévision, puis la session.
+                                            // Deux lignes : le score en gras et « Comparer › » à droite, puis la prévision et la session (heure de début seule).
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                                     Text(
@@ -581,13 +581,10 @@ fun MainScreen(
                                                     Text(tr("Comparer") + " ›", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = AppColors.TideLow, maxLines = 1)
                                                 }
                                                 Text(
-                                                    tr("Prévision du") + " $matchDateFormatted · ${bestPatternMatch.hourlyModel.rawTime.hour} h",
-                                                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = onSurfaceColor.copy(alpha = 0.85f)
-                                                )
-                                                Text(
-                                                    tr("Session du") + " $refDateFormatted · ${bestPatternMatch.referenceSession.microSpot.name} · " +
-                                                        "${hmFr(bestPatternMatch.referenceSession.session.startTime)} – ${hmFr(bestPatternMatch.referenceSession.session.endTime)} · ${bestPatternMatch.referenceSession.quiverBoard.model}",
-                                                    fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.7f)
+                                                    "$matchDateFormatted · ${bestPatternMatch.hourlyModel.rawTime.hour} h ↔ " + tr("ta session du") + " $refDateFormatted · " +
+                                                        "${hmFr(bestPatternMatch.referenceSession.session.startTime)} · ${bestPatternMatch.referenceSession.quiverBoard.model}",
+                                                    fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.75f),
+                                                    maxLines = 1, overflow = TextOverflow.Ellipsis
                                                 )
                                             }
                                         }

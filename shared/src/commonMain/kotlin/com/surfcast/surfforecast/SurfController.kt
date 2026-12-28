@@ -129,9 +129,11 @@ class SurfController(
     fun computePatternMatches(
         hourlyForecast: List<HourlyUiModel>,
         dailyTides: Map<LocalDate, DailyTideInfo>,
-        idealSwellDirection: Int?
+        idealSwellDirection: Int?,
+        spotName: String? = null
     ): List<PatternMatch> {
-        val refs = referenceSessions.value
+        // Seulement les sessions du même spot : Hossegor et Montalivet ne réagissent pas pareil à la même houle.
+        val refs = referenceSessions.value.filter { spotName == null || it.microSpot.parentSpotName.equals(spotName, ignoreCase = true) }
         if (refs.isEmpty()) return emptyList()
 
         return hourlyForecast.mapNotNull { hour ->

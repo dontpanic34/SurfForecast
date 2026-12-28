@@ -151,6 +151,7 @@ private val CORE: Map<String, List<String>> = mapOf(
     "station" to t("station", "Station", "station", "estación"),
     "Prévision du" to t("Forecast for", "Vorhersage für", "Voorspelling voor", "Previsión del"),
     "Session du" to t("Session of", "Session vom", "Sessie van", "Sesión del"),
+    "ta session du" to t("your session of", "deine Session vom", "je sessie van", "tu sesión del"),
     "Comparer" to t("Compare", "Vergleichen", "Vergelijken", "Comparar"),
     "Prévision à gauche, ta session à droite" to t("Forecast on the left, your session on the right", "Vorhersage links, deine Session rechts", "Voorspelling links, jouw sessie rechts", "Previsión a la izquierda, tu sesión a la derecha"),
     "Prévision" to t("Forecast", "Vorhersage", "Voorspelling", "Previsión"),
