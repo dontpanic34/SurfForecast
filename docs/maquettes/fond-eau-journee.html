@@ -51,7 +51,7 @@ function card(el){
  <svg class="g" width="360" height="${H}"></svg>`;
  const g=el.querySelector('.g');
  const SAND_TOP=H-62, BOT=H;                    // haut du sable (là où arrive la pleine mer en A)
- const tideRange=mode==='A'?0.25*(H-40):0.40*(H-40);
+ const tideRange=mode==='A'?30:0.40*(H-40);   // hauteur fixe de la marée (px), quel que soit le coef : elle ne montre que le sens et les heures
  // La marée se dessine sur la ligne de temps de l'écran : on la relève à chaque pixel, puis on la lisse SUR L'ÉCRAN
  // (moyenne glissante en cloche de ±30 px). La nuit, 3 h tiennent dans une case : sans ce lissage, la courbe s'y plie en V.
  const TR=[...Array(361)].map((_,x)=>tide(hOf(x))), SG=13;
