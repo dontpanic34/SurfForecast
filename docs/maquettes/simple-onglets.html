@@ -15,18 +15,18 @@ h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
 header p{color:var(--mute);margin:0;max-width:66ch}
 .wrap{display:flex;justify-content:center;padding:16px}
 .ph{width:390px;max-width:100%;background:var(--bg);border-radius:30px;overflow:hidden;box-shadow:0 18px 40px #0008}
-.tabs{display:flex;gap:6px;align-items:center;padding:14px 12px 8px}
-.tabs span{flex:1;text-align:center;padding:8px 0;border-radius:20px;background:var(--card);color:var(--mute);font-weight:600;font-size:14px}
+.tabs{display:flex;gap:6px;align-items:center;padding:8px 12px 3px}
+.tabs span{flex:1;text-align:center;padding:4px 0;border-radius:16px;background:var(--card);color:var(--mute);font-weight:600;font-size:13px}
 .tabs span.on{background:var(--sky);color:#0b1622}
 .verdict{padding:4px 14px 0}
-.verdict b{font-size:21px;color:var(--or);font-weight:800}.verdict{display:flex;align-items:baseline;gap:8px}.verdict .vl{flex:1;min-width:0}.verdict .vl #vt{font-size:12px;line-height:1.2;color:#b9c7d3}
+.verdict b{font-size:20px;color:var(--or);font-weight:800}.verdict{display:flex;align-items:baseline;gap:8px}.verdict .vl{flex:1;min-width:0}.verdict .vl{flex-direction:column;align-items:flex-end!important;gap:0!important}.verdict .vl #vt{flex:none!important;font-size:12px;line-height:1.25;color:#d5dee8;white-space:nowrap}.verdict .vl .tdl,.verdict .vl .tdl b{font-size:12px!important}
 .verdict .vl{display:flex;align-items:flex-start;gap:8px;font-size:15px}.verdict .vl #vt{flex:1;line-height:1.3}.verdict .vl .tdl{line-height:1.3}.tdl{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}.tdl b{font-size:13px!important;color:var(--yel)!important}
 .mot{display:flex;align-items:center;gap:8px;padding:2px 14px}.mot small{font-size:11.5px}
 .mot small{color:var(--mute)}
 .seg{flex:1;display:flex;background:var(--card);border-radius:20px;padding:3px}
 .seg span{flex:1;text-align:center;padding:1px 0;border-radius:14px;font-size:12px}.seg{padding:2px!important}
 .seg .on{background:var(--sky);color:#0b1622;font-weight:700}
-#g{display:block;width:calc(100% - 24px);margin:0 12px;border-radius:8px;touch-action:none;cursor:ew-resize;user-select:none}
+#g{display:block;width:100%;margin:0;border-radius:0;touch-action:none;cursor:ew-resize;user-select:none}
 .sim{margin:0;padding:10px 14px;border-top:1px solid #1e2e3e}
 .sim .r1{display:flex;align-items:center;gap:8px}
 .sim .r1 b{font-size:17px}.sim .r1 .d1{flex:1;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sim .r1 a{color:var(--sky);font-weight:700;text-decoration:none}
@@ -43,8 +43,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .days small{font-size:10.5px;color:#8ea3b4;font-weight:700;line-height:1}.days div.on small{color:#fff}
 .days .ch{height:16px;display:flex;align-items:flex-end}.days .ch i{display:block;width:14px;border-radius:3px 3px 1px 1px}
 .days em{font-style:normal;font-size:10px;font-weight:800;line-height:1}
-.dt{display:flex;align-items:center;gap:8px;padding:6px 14px 0}.dt b{font-size:14px;color:#e6eef5;font-weight:800;white-space:nowrap}
-.wx{display:flex;gap:9px;align-items:center;font-size:12.5px;font-weight:700;color:#e6eef5;margin-left:auto;white-space:nowrap}.wx .t{font-size:14px;font-weight:800}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dt{display:flex;align-items:center;gap:8px;padding:6px 14px 0}.dt b{font-size:13.5px;color:#e6eef5;font-weight:800;white-space:nowrap}
+.wx{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:#e6eef5;margin-left:auto;white-space:nowrap}.wx .t{font-size:14px;font-weight:800}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sun{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:2px;height:11px}
 .sun i{border-radius:3px;background:#17222e}
 .sun i.n{background:repeating-linear-gradient(135deg,#23304a 0 3px,#17222e 3px 6px)}
@@ -58,7 +58,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .nav b{display:block;font-size:16px}
 .note{max-width:900px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:14px}
 .note ul{padding-left:20px;margin:6px 0}.note b{color:var(--ink)}
-.jt{display:flex;margin:6px 12px 2px;background:var(--card);border-radius:22px;padding:3px}
+.jt{display:flex;margin:4px 12px 0;background:var(--card);border-radius:16px;padding:2px}
 [hidden]{display:none!important}
 .mot{position:relative}.gearb{background:none;border:0;color:var(--mute);font-size:19px;cursor:pointer;padding:0 0 0 6px}
 .drw{margin:8px 12px 0;background:#1b2c3c;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:9px}
@@ -75,7 +75,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .cam .live{position:absolute;left:8px;top:8px;background:#e2433a;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px}
 .cam .cn{position:absolute;left:8px;bottom:8px;background:rgba(8,16,24,.7);color:#e9f1f7;font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px}
 .cam .src{position:absolute;right:8px;bottom:8px;background:rgba(8,16,24,.7);color:#7cc7f0;font-size:12px;font-weight:800;border-radius:6px;padding:3px 7px}
-.jt span{flex:1;text-align:center;padding:7px 0;border-radius:18px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}.jt span.on{background:var(--sky);color:#0b1622}
+.jt span{flex:1;text-align:center;padding:2px 0;border-radius:14px;font-weight:700;font-size:12.5px;color:var(--mute);cursor:pointer}.jt span.on{background:var(--sky);color:#0b1622}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 12px 2px}.big b.tn{color:var(--yel);font-size:21px}.big>div{padding:0 4px}
 .big>div{padding:0 7px;border-left:1px solid #22344a}.big>div:first-child{border:0;padding-left:0}
 .big small{display:block;color:var(--mute);font-size:11px;line-height:1.2}.big b{font-size:23px;font-weight:800;color:var(--sky);line-height:1.05}.big b i{font-style:normal;font-size:14px;margin-left:2px}
@@ -89,6 +89,16 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .big .l2{display:block;color:var(--mute);font-size:11px;white-space:nowrap;font-weight:700;margin-top:1px}.big .l2.v2{color:#a99bd0}.big>div{text-align:center}.big .arw{cursor:pointer}.big .ar1{display:inline-block;font-size:18px;margin-left:6px}.big .ar2{display:inline-block;font-size:13px;margin-left:3px}.big .ln2{display:block;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}.big .ln2.v2{color:#a99bd0}.big .kjt{color:var(--or);font-weight:700;margin-left:4px}.big em:empty{display:none}.bub[hidden]{display:none!important}.big .l2.kj{color:var(--or);font-weight:800;font-size:12px}.big>div:first-child{position:relative}.bub{position:absolute;left:4px;top:70px;z-index:5;background:#0e1d2b;border:1px solid #ffffff33;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008}.big .arw span{display:inline-block}.big .arw .sl{color:var(--mute);font-size:12px}.big .s2{color:#a99bd0;font-size:14px;font-weight:800;margin-left:6px}.big small.kj{color:var(--or);font-weight:700}.big small{font-weight:700;color:#b9c7d3}
 .sec{padding:0 12px 6px;color:#a99bd0;font-size:12px;font-weight:600}
 .wk{padding:30px 16px;text-align:center;color:var(--mute);border-top:1px solid #1e2e3e}
+
+/* Un seul encart : le ciel de la journée derrière tout (date, note, chiffres, motivation, graphique), coins arrondis. */
+.dcard{position:relative;margin:6px 10px 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1d2b3d 0%,#33445a 45%,#56657a 100%);box-shadow:0 6px 18px #0006}
+.dcard>*:not(.sky){position:relative}
+.dcard .sky{position:absolute;inset:0;pointer-events:none}
+.dcard .sky i{position:absolute;border-radius:50%;filter:blur(14px);background:#9aa8b866}
+.dcard .sky .c1{width:240px;height:70px;left:-40px;top:40px}.dcard .sky .c2{width:200px;height:60px;right:-30px;top:110px;background:#8794a466}.dcard .sky .c3{width:280px;height:80px;left:60px;top:230px;background:#a7b3c055}
+.dcard .sky .sunb{position:absolute;width:90px;height:90px;right:30px;top:-20px;border-radius:50%;background:radial-gradient(circle,#ffd98a88 0,#ffd98a22 45%,transparent 70%)}
+.dcard .dt,.dcard .verdict,.dcard .big,.dcard .mot{text-shadow:0 1px 3px #0009}
+.dcard .big>div{border-color:#ffffff22}.dcard .seg{background:#0b162488!important}
 </style>
 </head>
 <body>
@@ -100,6 +110,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
  <div class="days" id="days"></div>
+ <div class="dcard" id="dcard"><div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><b class="sunb"></b></div>
  <div class="dt"><b id="dtl">Lun. 28 déc. · 17 h</b><div class="wx" id="wx"></div></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div class="vl"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div></div>
  <div class="big">
@@ -117,6 +128,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
   <div class="dl" style="color:var(--mute);font-size:12px">Les autres unités (houle en m ou ft, température) restent dans Réglages › Unités, comme aujourd'hui.</div>
  </div>
  <svg id="g" viewBox="0 128 390 194" aria-label="Graphique de la journée"></svg>
+ </div>
  <div class="cam" id="cam" title="Toucher : caméra suivante">
   <div class="scene" id="scene"><i class="sea"></i><i class="foam"></i></div>
   <span class="live">● LIVE</span><span class="cn" id="cn">Montalivet · Centre</span><span class="src" id="src">1/2 ›</span><span class="fs" id="fs" title="Plein écran">⛶</span><span class="zm" id="zm" hidden>×1</span>
@@ -138,6 +150,9 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <b>Retouches du 28 décembre (après l'APK 1.0.1001)</b>
 <ul><li><b>Tout sur un écran</b> (onglet Journée, sans défiler) : moins de ciel vide en haut du graphique, la webcam en taille moyenne, l'encart Actuellement réduit.</li>
 <li><b>Les 7 jours sous Journée / Semaine</b> : toucher un jour change de journée sans passer par Semaine. Chaque jour a sa petite cheminée, haute comme la houle maximale du jour, dans la couleur de sa meilleure note (rouge mauvais, orange moyen, vert bon, bleu parfait), avec la hauteur écrite dessous. Le jour choisi est encadré.</li>
+<li><b>Haut plus fin</b> : pastilles des spots et onglets Journée / Semaine moins hauts (environ 34 px gagnés), rendus à la webcam.</li>
+<li><b>Un seul encart</b> : plus de rectangle du graphique posé dans un encart. Le ciel de la journée (nuages, soleil, pluie, comme dans l'appli) passe derrière tout, de la date jusqu'à la marée, dans un encart aux coins arrondis.</li>
+<li><b>Mer et plage texturées</b> : en attendant des images générées (Gemini ou ChatGPT), un reflet sur l'eau et un grain de sable remplacent les aplats.</li>
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
 <li><b>Ligne date et météo</b> : « Lun. 28 déc. · 17 h », puis la météo de l'heure choisie (ciel et ressenti, eau, nuages ou pluie, UV). Le titre en orange ne garde que la note (« Challengeant »).</li>
 <li><b>Actuellement réduit</b> : la barre des heures (plus fine) et la phrase en entier, sur deux lignes au plus (« 🌙 Cette nuit : … » la nuit, la phrase de l'heure en cours le jour). Plus de titre « Actuellement 18 h · Nuit », plus de grande marge.</li>
@@ -190,10 +205,10 @@ function draw(){
  // pas d'icônes météo : le ciel du graphique montre déjà les nuages et la pluie
  
  // houle : ciel + mer
- s+=`<line x1="0" y1="100" x2="390" y2="100" stroke="#1e2e3e"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#596473"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0"/><stop offset="1" stop-color="#0c3846"/></linearGradient></defs>`;
- s+=`<rect x="0" y="100" width="390" height="170" fill="url(#sky)"/>`;
+ s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#596473"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0"/><stop offset="1" stop-color="#0c3846"/></linearGradient></defs>`;
+ 
  const pts=H.map((h,i)=>`${x(h)},${yW(wave[i])}`);
- const seaB=tvar=='A'?322:270;if(tvar=='S')s+=`<defs><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6646"/><stop offset="1" stop-color="#4f4029"/></linearGradient></defs><rect x="0" y="270" width="390" height="52" fill="url(#sand)"/>`;s+=`<path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z" fill="url(#sea)"/>`;
+ const seaB=tvar=='A'?322:270;if(tvar=='S')s+=`<defs><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6646"/><stop offset="1" stop-color="#4f4029"/></linearGradient></defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .22 0"/></filter><filter id="ripl"><feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18"/></filter><clipPath id="seaclip"><path id="seap"/></clipPath><rect x="0" y="270" width="390" height="52" fill="url(#sand)"/><rect x="0" y="270" width="390" height="52" filter="url(#grain)"/>`;s+=`<path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z" fill="url(#sea)"/><clipPath id="sc2"><path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z"/></clipPath><rect x="0" y="150" width="390" height="${seaB-150}" filter="url(#ripl)" clip-path="url(#sc2)"/>`;
  for(let i=0;i<18;i++)s+=`<line x1="${x(H[i])}" y1="${yW(wave[i])}" x2="${x(H[i+1])}" y2="${yW(wave[i+1])}" stroke="${band[i]}" stroke-width="3.2" stroke-linecap="round"/>`;
  
  [3,2,1].forEach(v=>s+=`<text x="${X0+4}" y="${yW(v)+4}" fill="#e9f1f7" font-size="10" stroke="#0b121a" stroke-width="2.5" paint-order="stroke">${String(v).replace('.',',')}</text>`);
@@ -222,13 +237,13 @@ function draw(){
  // la 4e case : prochaine marée, sens, coefficient
  
  // curseur
- s=`<rect width="390" height="520" fill="#0e1a26"/>`+s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
+ s=s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
  g.innerHTML=s;
  document.getElementById('sun').innerHTML=H.map((h,i)=>{const c=h<8||h>=18?'n':h<10||h>=16?'d':'d2';return `<i class="${c}${i==sel?' s':''}">${i==sel?'<u></u>':''}</i>`}).join('');
  drawDays();document.getElementById('selh').textContent=H[sel]+':00';
  {const h=H[sel],air=[9,9,9,10,11,12,13,14,15,15,16,16,15,15,14,13,12,11,10][sel],uv=[0,0,0,0,1,1,2,2,3,3,2,2,1,1,0,0,0,0,0][sel],rain=h>=19&&h<=20?0.6:0,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];
   const ic=h<9||h>17?'🌙':rain?'🌧️':cl>70?'☁️':cl>40?'⛅':'☀️';
-  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span>🌡️ eau 13°</span><span>${rain?'💧 '+String(rain).replace('.',',')+' mm':'☁ '+cl+' %'}</span><span class="uv" style="color:${uv>=3?'#f2c14e':'#8fd18f'}">UV ${uv}</span>`;}
+  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span>🌡️13°</span><span>${rain?'💧 '+String(rain).replace('.',',')+' mm':'☁ '+cl+' %'}</span><span class="uv" style="color:${uv>=3?'#f2c14e':'#8fd18f'}">UV ${uv}</span>`;}
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=cv(wind[sel])+'<i>'+WU[wu][0]+'</i>';document.getElementById('br').textContent='rafales '+cv(gust[sel]);document.getElementById('bv').style.color=wcol(wind[sel]);
