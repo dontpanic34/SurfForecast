@@ -35,6 +35,7 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -135,7 +136,7 @@ fun DailyTimelineCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Box {
-        Row(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 4.dp)) { CardInfoButton("day"); CollapseChevron(isCollapsed, onToggleCollapse) }
+        if (!SkyGraphSettings.simpleView) Row(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 4.dp)) { CardInfoButton("day"); CollapseChevron(isCollapsed, onToggleCollapse) }
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
             if (selectedIndex in ratings.indices) {
                 var showVoices by remember { mutableStateOf(false) }
@@ -146,6 +147,18 @@ fun DailyTimelineCard(
                 )
                 val shownRating = ratings[selectedIndex]
                 val shownBand = conditionBand(shownRating)
+                if (SkyGraphSettings.simpleView) {
+                    // Simple (maquette simple-onglets) : l'heure et la note en gros, la phrase avec la marée à droite, trois gros chiffres.
+                    SimpleHeader(
+                        hourly = curveHours[selectedIndex], label = bandLabelWithTrend(shownRating, ratings.getOrNull(selectedIndex - 1)),
+                        labelColor = shownBand.textColor(), why = shownRating.why, tideCurve = tideCurve,
+                        coef = dailyTides[selectedDate]?.coefficient,
+                        approx = dailyTides[selectedDate]?.let { it.estimated || it.abroad } == true,
+                        windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel,
+                        isDark = isDark, onSurfaceColor = onSurfaceColor
+                    )
+                    if (motivationLabel != null) MotivationRow(motivationLabel, onMotivationSelect, onSurfaceColor, big = true)
+                } else
                 Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 60.dp, top = 2.dp, bottom = 2.dp)) {
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
@@ -186,25 +199,7 @@ fun DailyTimelineCard(
                         val others = if (SkyGraphSettings.tideAll) info.extrema.filter { e -> dayTides.none { it.time == e.time } } else emptyList()
                         TideLine(dayTides, info.coefficient, onSurfaceColor, others)
                     }
-                    if (motivationLabel != null) {
-                        Row(modifier = Modifier.padding(top = 6.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Motivation", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = onSurfaceColor.copy(alpha = 0.55f))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            // Trois états visibles d'un coup : on touche celui qu'on veut (Flemme, Normal, Motivé).
-                            Row(modifier = Modifier.clip(RoundedCornerShape(50)).background(onSurfaceColor.copy(alpha = 0.08f)).padding(2.dp)) {
-                                listOf(-1, 0, 1).forEach { m ->
-                                    val on = ToleranceSettings.label(m) == motivationLabel
-                                    Text(
-                                        ToleranceSettings.label(m), fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                                        color = if (on) MaterialTheme.colorScheme.onPrimaryContainer else onSurfaceColor.copy(alpha = 0.7f),
-                                        modifier = Modifier.clip(RoundedCornerShape(50))
-                                            .background(if (on) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
-                                            .clickable { onMotivationSelect(m) }.padding(horizontal = 10.dp, vertical = 3.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
+                    if (motivationLabel != null) MotivationRow(motivationLabel, onMotivationSelect, onSurfaceColor, big = false)
                 }
             } else {
                 Text(
@@ -230,28 +225,7 @@ fun DailyTimelineCard(
                     )
                 }
             }
-            if (!isCollapsed && SkyGraphSettings.simpleView && selectedIndex in curveHours.indices) {
-                // Simple : sous le graphique, le détail de la houle de l'heure choisie (ce qu'on lisait dans l'encart Houle).
-                val h = curveHours[selectedIndex]
-                fun m1(v: Double) = formatDecimal(v, 1).replace('.', ',') + " m"
-                val dim = onSurfaceColor.copy(alpha = 0.6f)
-                val swell = buildAnnotatedString {
-                    withStyle(SpanStyle(color = dim, fontWeight = FontWeight.Bold)) { append(tr("Houle") + " ") }
-                    append(compassName(h.waveDirection.roundToInt()) + " " + h.waveDirection.roundToInt() + "°")
-                    withStyle(SpanStyle(color = Color(0xFFFF9A1F))) { append(" · " + h.energyKj + " kJ") }
-                    if (h.secondaryHeight >= 0.2 && h.secondaryPeriod > 0.0) {
-                        withStyle(SpanStyle(color = dim, fontWeight = FontWeight.Bold)) { append(" · " + tr("secondaire") + " ") }
-                        append(m1(h.secondaryHeight) + " " + h.secondaryPeriod.roundToInt() + " s " + compassName(h.secondaryDirection.roundToInt()))
-                    }
-                    if (h.windWaveHeight >= 0.1) {
-                        withStyle(SpanStyle(color = dim, fontWeight = FontWeight.Bold)) { append(" · " + tr("clapot") + " ") }
-                        append(m1(h.windWaveHeight))
-                    }
-                }
-                Text(swell, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 2,
-                    modifier = Modifier.fillMaxWidth().padding(start = SIDE_PAD.dp, end = 2.dp, top = 4.dp))
-            }
-            if (!isCollapsed) CardSettingsPanel("day")
+            if (!isCollapsed && !SkyGraphSettings.simpleView) CardSettingsPanel("day")
         }
         }
     }
@@ -432,7 +406,7 @@ private fun DailyTimelineBody(
                 // Part du graphique prise par l'eau, à la houle la plus haute de la journée ; au-dessus, c'est du ciel.
                 val waterF = swellAxisFraction(rawMax)
                 val plotHdp = SkyGraphSettings.dayPlotDp()
-                val plotBottomDp = plotHdp - PLOT_BOTTOM_MARGIN
+                val plotBottomDp = if (SkyGraphSettings.simpleView) plotHdp else plotHdp - PLOT_BOTTOM_MARGIN
                 Box(modifier = Modifier.fillMaxWidth().height(plotHdp.dp)) {
                     val extPx = 0f
                     val topPx = with(density) { PLOT_TOP.dp.toPx() }
@@ -523,24 +497,54 @@ private fun DailyTimelineBody(
                         }
                     }
                     if (simpleTide) {
-                        // Simple : une seule ligne, sans courbe : sens, coefficient, puis les marées du jour ; la prochaine après l'heure choisie ressort.
+                        // Simple : la mer de la houle continue en dessous, avec la courbe de marée en clair, sur le même axe des heures
+                        // que la houle ; les heures des marées, le point Now (toujours) et le point de l'heure choisie, bleus si ça
+                        // monte, verts si ça descend.
                         val approx = if (tidesEstimated || tidesAbroad) "≈" else ""
-                        val nextMark = tideMarks.firstOrNull { it.hour > at }
-                        val highlight = if (isDark) Color(0xFFFFD54A) else Color(0xFFB07A00)
-                        val line = buildAnnotatedString {
-                            withStyle(SpanStyle(color = if (up) rising else falling)) { append(tr(if (up) "Montant" else "Descendant")) }
-                            coefValue?.let { append(" · $approx$it") }
-                            waterM?.let { append(" · $approx" + formatDecimal(it, 1).replace('.', ',') + " m") }
+                        val markStyle = TextStyle(color = Color(0xFFA9C7D0), fontSize = 9.5.sp, fontWeight = FontWeight.Bold)
+                        val nowStyle = TextStyle(fontSize = 9.sp, fontWeight = FontWeight.ExtraBold)
+                        Canvas(modifier = Modifier.fillMaxWidth().height(46.dp)) {
+                            val left = pad; val right = size.width - pad
+                            drawRect(
+                                Brush.verticalGradient(listOf(Color(0xFF093244), Color(0xFF05202C))),
+                                Offset(left, 0f), androidx.compose.ui.geometry.Size(right - left, size.height)
+                            )
+                            val top = 15.dp.toPx(); val amp = 13.dp.toPx()
+                            fun yAt(h: Float) = top + amp * (1f - level(h.coerceIn(0f, 24f)))
+                            val line = Path()
+                            for (i in 0..160) {
+                                val h = 24f * i / 160
+                                val x = xOf(h).coerceIn(left, right)
+                                if (i == 0) line.moveTo(x, yAt(h)) else line.lineTo(x, yAt(h))
+                            }
+                            drawPath(line, Color(0xFFBFE9EE).copy(alpha = 0.7f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx()))
                             for (m in tideMarks) {
                                 val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
-                                val txt = (if (m.high) "▲ " else "▼ ") + approx + mh + ":" + mm.toString().padStart(2, '0')
-                                withStyle(SpanStyle(color = onSurfaceColor.copy(alpha = 0.5f), fontWeight = FontWeight.Medium)) { append(" · ") }
-                                if (m === nextMark) withStyle(SpanStyle(color = highlight, fontWeight = FontWeight.ExtraBold, fontSize = 13.5.sp)) { append(txt) }
-                                else withStyle(SpanStyle(color = onSurfaceColor.copy(alpha = 0.6f), fontWeight = FontWeight.SemiBold)) { append(txt) }
+                                val txt = approx + mh + ":" + mm.toString().padStart(2, '0')
+                                val w = textMeasurer.measure(txt, markStyle).size.width.toFloat()
+                                val tx = (xOf(m.hour) - w / 2f).coerceIn(left + 2.dp.toPx(), right - w - 2.dp.toPx())
+                                val y = if (m.high) yAt(m.hour) - 4.dp.toPx() else yAt(m.hour) + 12.dp.toPx()
+                                drawText(textMeasurer, txt, Offset(tx, y - textMeasurer.measure(txt, markStyle).firstBaseline), style = markStyle)
+                            }
+                            fun upAt(h: Float) = tideCurve[seg(h) + 1].high
+                            if (nowHour != null) {
+                                val c = Offset(xOf(nowHour), yAt(nowHour))
+                                val col = if (upAt(nowHour)) rising else falling
+                                drawCircle(col, 4.dp.toPx(), c)
+                                drawCircle(Color.White, 4.dp.toPx(), c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+                                val st = nowStyle.copy(color = col)
+                                val lay = textMeasurer.measure("Now", st)
+                                // Le mot du côté opposé à l'heure de marée voisine : au-dessus près d'une basse mer, dessous près d'une pleine mer.
+                                val ty = if (level(nowHour) < 0.5f) c.y - 6.dp.toPx() - lay.size.height else c.y + 5.dp.toPx()
+                                drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, ty))
+                            }
+                            if (selH != null) {
+                                val h = selH + 0.5f
+                                val c = Offset(xOf(h), yAt(h))
+                                drawCircle(if (upAt(h)) rising else falling, 4.5.dp.toPx(), c)
+                                drawCircle(Color.White, 4.5.dp.toPx(), c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
                             }
                         }
-                        Text(line, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 1, softWrap = false,
-                            modifier = Modifier.fillMaxWidth().padding(start = SIDE_PAD.dp, end = 2.dp, top = 2.dp))
                     } else Row(
                         modifier = Modifier.fillMaxWidth().clickable { SkyGraphSettings.chooseTideOpen(!open) }.padding(start = SIDE_PAD.dp, end = 2.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -889,3 +893,126 @@ private fun TideLine(tides: List<MareeExtremum>, coef: Int?, onSurfaceColor: Col
 
 /** Écart moyen (en part de la hauteur) entre les modèles de vagues au-delà duquel on écrit « Modèles partagés ». */
 private const val MODELS_SPLIT_SPREAD = 0.4
+
+/** Flemme / Normal / Motivé : trois états visibles d'un coup, on touche celui qu'on veut. [big] : la version de l'affichage Simple. */
+@Composable
+private fun MotivationRow(motivationLabel: String, onMotivationSelect: (Int) -> Unit, onSurfaceColor: Color, big: Boolean) {
+    val fs = if (big) 13.sp else 11.sp
+    Row(modifier = Modifier.padding(top = 6.dp, start = if (big) 4.dp else 0.dp, end = if (big) 4.dp else 0.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(tr("Motivation"), fontSize = fs, fontWeight = FontWeight.Bold, color = onSurfaceColor.copy(alpha = 0.55f))
+        Spacer(modifier = Modifier.width(8.dp))
+        Row(modifier = (if (big) Modifier.weight(1f) else Modifier).clip(RoundedCornerShape(50)).background(onSurfaceColor.copy(alpha = 0.08f)).padding(2.dp)) {
+            listOf(-1, 0, 1).forEach { m ->
+                val on = ToleranceSettings.label(m) == motivationLabel
+                Text(
+                    ToleranceSettings.label(m), fontSize = fs, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                    color = if (on) MaterialTheme.colorScheme.onPrimaryContainer else onSurfaceColor.copy(alpha = 0.7f),
+                    modifier = (if (big) Modifier.weight(1f) else Modifier).clip(RoundedCornerShape(50))
+                        .background(if (on) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                        .clickable { onMotivationSelect(m) }.padding(horizontal = 10.dp, vertical = if (big) 5.dp else 3.dp)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * En-tête de l'affichage Simple (maquette `simple-onglets.html`) : « 17 h · Challengeant » en gros ; la phrase avec, à droite,
+ * la marée (flèche bleue si ça monte, verte si ça descend, coefficient, heure de la prochaine marée) ; trois gros chiffres :
+ * Houle (kJ à côté du titre, taille et flèche, la secondaire en plus petit ; toucher donne les directions en clair), Période, Vent.
+ */
+@Composable
+private fun SimpleHeader(
+    hourly: HourlyUiModel, label: String, labelColor: Color, why: String, tideCurve: List<TideMark>, coef: Int?, approx: Boolean,
+    windUnit: String, beachFacing: Int?, surferLevel: String, isDark: Boolean, onSurfaceColor: Color
+) {
+    val rising = Color(0xFF4A9BF0)
+    val falling = Color(0xFF38C976)
+    val sky = if (isDark) Color(0xFF7CC7F0) else Color(0xFF1F6FA8)
+    val violet = if (isDark) Color(0xFFA99BD0) else Color(0xFF6A58A8)
+    val mute = onSurfaceColor.copy(alpha = 0.6f)
+    val ax = if (approx) "≈" else ""
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
+        Text(hourly.rawTime.hour.toString() + " h · " + label, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = labelColor, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
+            Text(why, fontSize = 15.sp, color = onSurfaceColor.copy(alpha = 0.9f), modifier = Modifier.weight(1f), lineHeight = 19.sp)
+            if (tideCurve.size >= 2) {
+                val at = hourly.rawTime.hour + 0.5f
+                val i = tideCurve.indexOfLast { it.hour <= at }.coerceIn(0, tideCurve.size - 2)
+                val up = tideCurve[i + 1].high
+                val col = if (up) rising else falling
+                val next = tideCurve.firstOrNull { it.hour > at }
+                val t = buildAnnotatedString {
+                    withStyle(SpanStyle(color = col, fontSize = 17.sp, fontWeight = FontWeight.Black)) { append(if (up) "↗" else "↘") }
+                    coef?.let { withStyle(SpanStyle(color = onSurfaceColor)) { append(" $ax$it") } }
+                    if (next != null) {
+                        val nh = next.hour.toInt(); val nm = ((next.hour - nh) * 60).roundToInt().coerceAtMost(59)
+                        withStyle(SpanStyle(color = mute)) { append(" · ") }
+                        withStyle(SpanStyle(color = col)) { append(ax + nh + ":" + nm.toString().padStart(2, '0')) }
+                    }
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(t, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+            }
+        }
+        var dirOpen by remember { mutableStateOf(false) }
+        fun m1(v: Double) = formatDecimal(v, 1).replace('.', ',')
+        val hasSecondary = hourly.secondaryHeight >= 0.2 && hourly.secondaryPeriod > 0.0
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(IntrinsicSize.Min)) {
+            // Houle
+            Column(modifier = Modifier.weight(1f).clickable { dirOpen = !dirOpen }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(buildAnnotatedString {
+                    append(tr("Houle") + "  ")
+                    withStyle(SpanStyle(color = Color(0xFFFF9A1F))) { append("${hourly.energyKj} kJ") }
+                }, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(buildAnnotatedString {
+                        append(m1(hourly.waveHeight))
+                        withStyle(SpanStyle(fontSize = 14.sp)) { append(" m") }
+                    }, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1)
+                    Spacer(modifier = Modifier.width(3.dp))
+                    NavArrow(sky, (hourly.waveDirection.toFloat() + 180f) % 360f, 17.dp)
+                }
+                if (hasSecondary) Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(m1(hourly.secondaryHeight) + " m", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = violet, maxLines = 1)
+                    Spacer(modifier = Modifier.width(3.dp))
+                    NavArrow(violet, (hourly.secondaryDirection.toFloat() + 180f) % 360f, 12.dp)
+                }
+            }
+            Box(modifier = Modifier.width(1.dp).fillMaxHeight().background(onSurfaceColor.copy(alpha = 0.12f)))
+            // Période
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(tr("Période"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
+                Text(buildAnnotatedString {
+                    append("${hourly.wavePeriod.roundToInt()}")
+                    withStyle(SpanStyle(fontSize = 14.sp)) { append(" s") }
+                }, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1)
+                if (hasSecondary) Text("${hourly.secondaryPeriod.roundToInt()} s", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = violet, maxLines = 1)
+            }
+            Box(modifier = Modifier.width(1.dp).fillMaxHeight().background(onSurfaceColor.copy(alpha = 0.12f)))
+            // Vent
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                val wc = windFeelColor(hourly, beachFacing, surferLevel)
+                val wt = SurfUnitsHelper.windTextColor(wc, isDark)
+                Text(tr("Vent"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
+                Text(buildAnnotatedString {
+                    append(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit))
+                    withStyle(SpanStyle(fontSize = 14.sp)) { append(" " + SurfUnitsHelper.getWindUnitSymbol(windUnit)) }
+                }, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, color = wt, maxLines = 1)
+                val gust = hourly.windGustKmh.takeIf { it > hourly.windSpeedKmh }?.let { " · " + tr("rafales") + " " + SurfUnitsHelper.formatWindValue(it, windUnit) }.orEmpty()
+                Text(SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr) + gust, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
+            }
+        }
+        if (dirOpen) {
+            Text(buildAnnotatedString {
+                withStyle(SpanStyle(color = sky)) { append(compassName(hourly.waveDirection.roundToInt()) + " " + hourly.waveDirection.roundToInt() + "°") }
+                if (hasSecondary) {
+                    withStyle(SpanStyle(color = mute)) { append(" / ") }
+                    withStyle(SpanStyle(color = violet)) { append(compassName(hourly.secondaryDirection.roundToInt()) + " " + hourly.secondaryDirection.roundToInt() + "°") }
+                }
+                if (hourly.windWaveHeight >= 0.1) withStyle(SpanStyle(color = mute)) { append(" · " + tr("clapot") + " " + m1(hourly.windWaveHeight) + " m") }
+            }, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+        }
+    }
+}

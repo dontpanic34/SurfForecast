@@ -15,7 +15,8 @@ android {
         targetSdk = 37
         // Numero de build = numero du run GitHub Actions (surf-log-debug-<n>) : la version
         // affichee dans l'app correspond directement a l'artifact telecharge. 0 = build local.
-        val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
+        // SURFLOG_BUILD_NUMBER : numéro imposé par la construction APK seule de `unified` (1000 + son numéro, pour rester au-dessus des APK du site).
+        val buildNumber = (System.getenv("SURFLOG_BUILD_NUMBER") ?: System.getenv("GITHUB_RUN_NUMBER"))?.toIntOrNull() ?: 0
         versionCode = buildNumber.coerceAtLeast(1)
         versionName = "2.0.$buildNumber"
 

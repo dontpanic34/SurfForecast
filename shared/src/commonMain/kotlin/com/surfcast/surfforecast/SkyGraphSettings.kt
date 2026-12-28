@@ -66,6 +66,8 @@ object SkyGraphSettings {
     var simpleView by mutableStateOf(false)
     fun loadSimpleView(v: Int) { simpleView = v != 0 }
     fun chooseSimpleView(v: Boolean) { simpleView = v; persist("simple_view", if (v) 1 else 0) }
+    /** Onglet de l'affichage Simple : « day » (Journée, le graphique) ou « week » (Semaine). Pas gardé d'une ouverture à l'autre. */
+    var simpleTab by mutableStateOf("day")
     /** Ouvrir les webcams dans Brave (Android) quand il est installé. */
     var camBrave by mutableStateOf(false)
     fun loadCamBrave(v: Int) { camBrave = v != 0 }

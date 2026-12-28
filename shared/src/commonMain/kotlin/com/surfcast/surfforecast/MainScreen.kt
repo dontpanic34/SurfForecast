@@ -571,6 +571,18 @@ fun MainScreen(
                                             }
                                             Spacer(modifier = Modifier.width(6.dp))
                                             // Deux lignes : le score en gras et « Comparer › » à droite, puis la prévision et la session (heure de début seule).
+                                            if (SkyGraphSettings.simpleView) {
+                                                // Simple : tout sur une ligne, « 90 % mar. 29, 11 h › 30 nov. 14 h  Comparer › » (même spot, heure de début seule).
+                                                val st = bestPatternMatch.referenceSession.session.startTime
+                                                Text("${bestPatternMatch.score} %", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 1)
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text(
+                                                    "$matchDateFormatted, ${bestPatternMatch.hourlyModel.rawTime.hour} h › $refDateFormatted ${hmFr(st)}",
+                                                    fontSize = 13.sp, color = onSurfaceColor.copy(alpha = 0.65f), maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
+                                                )
+                                                Text(tr("Comparer") + " ›", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = AppColors.TideLow, maxLines = 1)
+                                            } else
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                                     Text(
@@ -1246,8 +1258,9 @@ fun DynamicCardsSection(
 
     fun renderableCardKeys(): List<String> = viewModel.cardsOrder.filter { key ->
         when (key) {
-            "weekly" -> viewModel.showWeeklyCard
-            "dailyTimeline" -> viewModel.showDailyTimelineCard
+            // Simple : un onglet à la fois, Journée (le graphique) ou Semaine.
+            "weekly" -> viewModel.showWeeklyCard && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "week")
+            "dailyTimeline" -> viewModel.showDailyTimelineCard && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "day")
             // Affichage « Simple » : tout est dans le graphique de la journée.
             "surf" -> viewModel.showSurfCard && !SkyGraphSettings.simpleView
             "wind" -> viewModel.showWindCard && !SkyGraphSettings.simpleView
@@ -1346,6 +1359,20 @@ fun DynamicCardsSection(
     val afterKey = if ("dailyTimeline" in orderedKeys) "dailyTimeline" else orderedKeys.lastOrNull()
 
     Column(modifier = Modifier.fillMaxWidth()) {
+        if (SkyGraphSettings.simpleView) {
+            // Onglets Journée / Semaine (maquette simple-onglets) : un seul graphique à l'écran.
+            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp).clip(RoundedCornerShape(50))
+                .background(onSurfaceColor.copy(alpha = 0.08f)).padding(3.dp)) {
+                listOf("day" to tr("Journée"), "week" to tr("Semaine")).forEach { (k, l) ->
+                    val on = SkyGraphSettings.simpleTab == k
+                    Text(l, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1,
+                        color = if (on) MaterialTheme.colorScheme.onPrimaryContainer else onSurfaceColor.copy(alpha = 0.6f),
+                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
+                            .background(if (on) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                            .clickable { SkyGraphSettings.simpleTab = k }.padding(vertical = 7.dp))
+                }
+            }
+        }
         orderedKeys.forEach { cardKey ->
           androidx.compose.runtime.key(cardKey) {
             val isCollapsed = viewModel.isCardCollapsed(cardKey)
@@ -1373,7 +1400,8 @@ fun DynamicCardsSection(
                                 availableDates = availableDates,
                                 groupedByDate = groupedByDate,
                                 selectedDate = selectedDate,
-                                onSelectDate = onSelectDate,
+                                // Simple : toucher un jour de la semaine revient sur Journée, à ce jour.
+                                onSelectDate = { onSelectDate(it); if (SkyGraphSettings.simpleView) SkyGraphSettings.simpleTab = "day" },
                                 dailyTides = dailyTides,
                                 dailyPeriods = dailyPeriods,
                                 dailyHeights = dailyHeights,

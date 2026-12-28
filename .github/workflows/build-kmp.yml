@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - web
-      - unified
+  # unified : plus de site ici, seulement l'APK d'essai (build-apk-unified.yml), décision du 28 décembre 2026.
   workflow_dispatch: {}
 
 permissions:
