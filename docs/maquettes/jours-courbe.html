@@ -27,7 +27,7 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:var(--mute);margin:0 0 14px;max-width
 .mrow small{color:var(--mute);font-weight:700;font-size:11.5px}
 </style></head><body>
 <h1>La semaine en courbe, et la place de la Motivation</h1>
-<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : la ligne suit la houle heure par heure, colorée selon la note, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. « Semaine » reste au bout. Puis trois places pour la Motivation, hors de la webcam.</p>
+<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : la ligne suit la houle heure par heure, colorée selon la note, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. « Semaine » reste au bout. Puis deux places pour la Motivation : le mot écrit et les trois niveaux visibles.</p>
 <div class="grid" id="g"></div>
 <script>
 const D=[['Lun',2.0,'#f5a623'],['Mar',1.6,'#3fcb7e'],['Mer',1.3,'#4fc3f7'],['Jeu',0.8,'#3fcb7e'],['Ven',2.6,'#ff7468'],['Sam',3.1,'#ff7468'],['Dim',1.9,'#f5a623']];
@@ -47,12 +47,10 @@ const big=`<div class="big"><span><small>Houle</small>2,0 m</span><span><small>P
 const met=`<span class="met">⛅ 15° ☁ 65 % UV 1</span>`;
 const band=`<div class="band"><div class="sun"></div><div class="lab"><span>8 h 42</span><span>17:00</span><span>17 h 28</span></div></div>`;
 const O=[
- ['A. Sur la ligne de l\'heure','Dans la journée, à côté de « 17 h » : « 💪 Normal » (un toucher change), l\'engrenage au bout. C\'est là qu\'on lit la note, et la Motivation change la note : c\'est le plus logique. Pas de ligne en plus.',
-  ()=>head()+`<div class="card"><div class="l1">17 h <span class="mp" data-m>${ML[mot]}</span>${met}<span class="gear">⚙</span></div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="graph"></div></div>`+band],
- ['B. Sous les gros chiffres, en plus fin','Comme avant (« Flemme / Normal / Motivé » visibles d\'un coup), mais en ligne fine sous les gros chiffres, dans la journée. Prend environ 22 px.',
+ ['A. Dans la journée, sous les gros chiffres','Le mot « Motivation » écrit, et les trois niveaux visibles d\'un coup (Flemme, Normal, Motivé) : on touche celui qu\'on veut. Ligne fine sous les gros chiffres, juste au-dessus du graphique dont elle change les couleurs. L\'engrenage au bout. Environ 22 px.',
   ()=>head()+`<div class="card"><div class="l1">17 h${met}</div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="mrow"><small>Motivation</small><div class="seg">${ML.map((m,i)=>`<span class="${i==mot?'on':''}" data-i="${i}">${m.split(' ')[1]}</span>`).join('')}</div><span class="gear">⚙</span></div><div class="graph"></div></div>`+band],
- ['C. Avec la barre des heures','En bas, au bout de la barre des heures : « 💪 Normal » et l\'engrenage. Le haut de la journée reste libre, mais c\'est loin de la note.',
-  ()=>head()+`<div class="card"><div class="l1">17 h${met}</div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="graph"></div></div><div class="band" style="display:flex;gap:8px;align-items:center"><div style="flex:1"><div class="sun"></div><div class="lab"><span>8 h 42</span><span>17:00</span><span>17 h 28</span></div></div><span class="mp" data-m>${ML[mot]}</span><span class="gear">⚙</span></div>`]
+ ['B. Tout en bas, sous la barre des heures','La même ligne « Motivation : Flemme, Normal, Motivé », mais en bas, sous la barre des heures. La journée garde toute sa place, mais le réglage est loin de la phrase qu\'il change.',
+  ()=>head()+`<div class="card"><div class="l1">17 h${met}</div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="graph"></div></div>`+band+`<div class="mrow" style="margin-top:6px"><small>Motivation</small><div class="seg" style="background:var(--card)">${ML.map((m,k)=>`<span class="${k==mot?'on':''}" data-i="${k}">${m.split(' ')[1]}</span>`).join('')}</div><span class="gear">⚙</span></div>`]
 ];
 function draw(){document.getElementById('g').innerHTML=O.map(o=>`<div class="opt"><h2>${o[0]}</h2><p>${o[1]}</p><div class="ph">${o[2]()}</div></div>`).join('')}
 document.addEventListener('click',e=>{
