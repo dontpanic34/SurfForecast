@@ -199,7 +199,7 @@ private fun CardGuideSettings(key: String) {
                         SettingsSegments(listOf("kmh" to "km/h", "knots" to "nœuds", "bft" to "Beaufort"), c.windUnit, c.onWindUnit)
                     }
                     GearLine("Fond") {
-                        SettingsSegments(listOf("A" to tr("Scène"), "C" to tr("Graphique"), "D" to tr("Météo seule")), SkyGraphSettings.simpleBg) { SkyGraphSettings.chooseSimpleBg(it) }
+                        SettingsSegments(listOf("P" to tr("Photos"), "A" to tr("Scène"), "C" to tr("Graphique"), "D" to tr("Météo seule")), SkyGraphSettings.simpleBg) { SkyGraphSettings.chooseSimpleBg(it) }
                     }
                     GearLine("Taille de la semaine") {
                         SettingsSegments(listOf("1" to tr("Petite"), "2" to tr("Moyenne"), "3" to tr("Grande")), SkyGraphSettings.simpleWeekSize.toString()) { SkyGraphSettings.chooseSimpleWeekSize(it.toInt()) }

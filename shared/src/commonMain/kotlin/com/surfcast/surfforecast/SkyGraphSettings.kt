@@ -74,10 +74,11 @@ object SkyGraphSettings {
     /** Affichage Simple : taille de la webcam sous le graphique (0 masquée, 1 petite, 2 moyenne, 3 grande). */
     // Simple : le fond de l'encart de la journée. "A" Scène (la vague et le plan d'eau de l'heure choisie derrière le haut),
     // "C" Graphique (la vague de l'heure choisie dans la mer du graphique), "D" Météo seule (le ciel derrière tout).
-    var simpleBg by mutableStateOf("D")
-    private val BGS = listOf("A", "C", "D")
-    fun loadSimpleBg(i: Int) { simpleBg = BGS.getOrElse(i) { "D" } }
-    fun chooseSimpleBg(v: String) { simpleBg = v; persist("simple_bg", BGS.indexOf(v).coerceAtLeast(0)) }
+    // "P" Photos : la photo de mer de l'heure choisie (taille × vent) sous l'horizon, le ciel au-dessus, la plage en bas.
+    var simpleBg by mutableStateOf("P")
+    private val BGS = listOf("A", "C", "D", "P")
+    fun loadSimpleBg(i: Int) { simpleBg = BGS.getOrElse(i) { "P" } }
+    fun chooseSimpleBg(v: String) { simpleBg = v; persist("simple_bg2", BGS.indexOf(v).coerceAtLeast(0)) }
     // Simple : la hauteur du bandeau de la semaine (1 petite, 2 moyenne, 3 grande).
     var simpleWeekSize by mutableStateOf(2)
     fun loadSimpleWeekSize(v: Int) { simpleWeekSize = v.coerceIn(1, 3) }

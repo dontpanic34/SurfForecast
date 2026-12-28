@@ -4,6 +4,13 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -165,5 +172,57 @@ internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, n
         }
         // Un voile pour garder les chiffres lisibles.
         drawRect(Color(0xFF05101A).copy(alpha = 0.28f))
+    }
+}
+
+/**
+ * Fond Photos (P) : la photo de mer de l'heure choisie (docs/maquettes/images-generees/mer, ChatGPT), choisie selon la taille
+ * des vagues (petite < 0,8 m, moyenne < 1,8 m, grosse < 3,2 m, énorme) et le vent (glassy sous 8 km/h, sinon offshore,
+ * side-shore ou onshore selon l'orientation de la plage). L'horizon est tout en haut de chaque photo.
+ */
+internal fun seaPhotoKey(hour: HourlyUiModel, beachFacing: Int?): String {
+    val h = hour.waveHeight
+    val size = when { h < 0.8 -> "petite"; h < 1.8 -> "moyenne"; h < 3.2 -> "grosse"; else -> "enorme" }
+    val wind = if (windFeelKmh(hour) < 8) "glassy"
+        else when (windDirectionClass(hour.windDirectionStr, beachFacing)) { 0 -> "offshore"; 1 -> "sideshore"; else -> "onshore" }
+    return "${size}_$wind"
+}
+
+private fun seaRes(key: String) = when (key) {
+    "petite_glassy" -> Res.drawable.mer_petite_glassy; "petite_offshore" -> Res.drawable.mer_petite_offshore
+    "petite_onshore" -> Res.drawable.mer_petite_onshore; "petite_sideshore" -> Res.drawable.mer_petite_sideshore
+    "moyenne_glassy" -> Res.drawable.mer_moyenne_glassy; "moyenne_offshore" -> Res.drawable.mer_moyenne_offshore
+    "moyenne_onshore" -> Res.drawable.mer_moyenne_onshore; "moyenne_sideshore" -> Res.drawable.mer_moyenne_sideshore
+    "grosse_glassy" -> Res.drawable.mer_grosse_glassy; "grosse_offshore" -> Res.drawable.mer_grosse_offshore
+    "grosse_onshore" -> Res.drawable.mer_grosse_onshore; "grosse_sideshore" -> Res.drawable.mer_grosse_sideshore
+    "enorme_glassy" -> Res.drawable.mer_enorme_glassy; "enorme_offshore" -> Res.drawable.mer_enorme_offshore
+    "enorme_onshore" -> Res.drawable.mer_enorme_onshore; else -> Res.drawable.mer_enorme_sideshore
+}
+
+/** La photo de mer affichée, la précédente pendant le fondu (0,4 s) et l'avancée du fondu (1 = fini). */
+internal class SeaPhotos(val cur: ImageBitmap, val prev: ImageBitmap?, val t: Float)
+
+@Composable
+internal fun rememberSeaPhotos(key: String): SeaPhotos {
+    var shown by remember { mutableStateOf(key) }
+    var prev by remember { mutableStateOf<String?>(null) }
+    val t = remember { Animatable(1f) }
+    LaunchedEffect(key) {
+        if (key != shown) { prev = shown; shown = key; t.snapTo(0f); t.animateTo(1f, tween(400)); prev = null }
+    }
+    val cur = imageResource(seaRes(shown))
+    val pv = prev?.let { imageResource(seaRes(it)) }
+    return SeaPhotos(cur, pv, t.value)
+}
+
+/** Une image qui couvre le rectangle, calée EN HAUT (l'horizon de la photo reste sur le haut du rectangle). */
+internal fun DrawScope.drawCoverTop(img: ImageBitmap, left: Float, top: Float, w: Float, h: Float, alpha: Float = 1f) {
+    if (img.width < 2 || w < 1f || h < 1f) return
+    val sc = maxOf(w / img.width, h / img.height)
+    val dw = img.width * sc; val dh = img.height * sc
+    clipRect(left, top, left + w, top + h) {
+        drawImage(img, IntOffset.Zero, IntSize(img.width, img.height),
+            IntOffset((left + (w - dw) / 2f).roundToInt(), top.roundToInt()), IntSize(dw.roundToInt(), dh.roundToInt()),
+            alpha = alpha, filterQuality = FilterQuality.Medium)
     }
 }

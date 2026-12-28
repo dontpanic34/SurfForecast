@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.border
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.text.TextMeasurer
@@ -490,6 +491,9 @@ private fun DailyTimelineBody(
                     val extPx = 0f
                     val topPx = with(density) { (PLOT_TOP + skyExtra).dp.toPx() }
                     val bottomPx = with(density) { plotBottomDp.dp.toPx() }
+                    // Fond Photos : la photo de mer de l'heure choisie sous un horizon fixe, la courbe dans le ciel au-dessus.
+                    val photoBg = simpleSky && SkyGraphSettings.simpleBg == "P"
+                    val photoHz = photoHorizon(topPx, bottomPx, with(density) { (plotHdp + tideDp).dp.toPx() })
                     // La scène du ciel ; [ey] et [ex] la décalent quand elle est dessinée derrière tout l'encart (Simple).
                     val sceneFor: (androidx.compose.ui.geometry.Size, Float, Float) -> SkyScene = { size, ey, ex ->
                         val xs = FloatArray(hours.size) { ex + xHr(hours[it].rawTime.hour.toFloat()) }
@@ -507,7 +511,7 @@ private fun DailyTimelineBody(
                             if (alt >= 0f) {
                                 val sizePx = with(density) { 30.dp.toPx() }
                                 // Le soleil reste dans le ciel : au plus bas, juste au-dessus de la ligne d'eau.
-                                val waterline = bottomPx - (bottomPx - topPx) * waterF
+                                val waterline = if (photoBg) photoHz else bottomPx - (bottomPx - topPx) * waterF
                                 val horizon = waterline - with(density) { 18.dp.toPx() }
                                 val zenith = topPx + with(density) { 6.dp.toPx() }
                                 val cy = horizon - (horizon - zenith) * alt
@@ -519,7 +523,8 @@ private fun DailyTimelineBody(
                             top = if (simpleSky) 0f else extPx + topPx, bottom = ey + extPx + bottomPx,
                             cover = cover, rain = rain, snow = snow, suns = suns,
                             animate = hours.any { rainAmountForCode(it.weatherCode) > 0f || snowAmountForCode(it.weatherCode) > 0f },
-                            skyHeight = (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx + ey else 0f)
+                            skyHeight = if (photoBg) photoHz + with(density) { 8.dp.toPx() } + ey
+                                else (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx + ey else 0f)
                         )
                     }
                     if (simpleSky) {
@@ -534,7 +539,8 @@ private fun DailyTimelineBody(
                         topExtraDp = skyExtra,
                         bgKind = if (simpleSky && SkyGraphSettings.simpleBg == "C") hours.getOrNull(selectedIndex)?.let { surfaceKind(it, beachFacing) } else null,
                         graphImages = if (simpleSky && SkyGraphSettings.simpleBg == "C") rememberGraphBgImages() else null,
-                        cursorX = if (simpleSky) dragX.value else null
+                        cursorX = if (simpleSky) dragX.value else null,
+                        seaPhotos = if (photoBg) rememberSeaPhotos(hours.getOrNull(selectedIndex)?.let { seaPhotoKey(it, beachFacing) } ?: "moyenne_glassy") else null
                     )
                     if (simpleSky) Box(modifier = Modifier.offset(y = windTopDp.dp)) { windRow() }
                     // Simple : la température de l'eau en bas à droite de la mer (plus de « eau 13° » dans le haut).
@@ -598,7 +604,8 @@ private fun DailyTimelineBody(
                         val markStyle = TextStyle(color = Color.White, fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, shadow = androidx.compose.ui.graphics.Shadow(Color(0xF02E1F0A), Offset(0f, 1f), 4f))
                         val nowStyle = TextStyle(fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, shadow = androidx.compose.ui.graphics.Shadow(Color(0xF02E1F0A), Offset(0f, 1f), 4f))
                         // Fond Graphique : le vrai sable (image générée) au lieu de l'aplat couleur sable.
-                        val sandImg = if (SkyGraphSettings.simpleBg == "C") rememberGraphBgImages().sand else null
+                        val sandImg = if (SkyGraphSettings.simpleBg == "C" || SkyGraphSettings.simpleBg == "P") rememberGraphBgImages().sand else null
+                        val shore = SkyGraphSettings.simpleBg == "P"
                         // Posée sur le bas de la mer (hauteur nulle dans la colonne, dessinée vers le haut) : l'eau de la houle continue
                         // au-dessus, et descend sur un sable fixe ; plus la mer est haute, plus l'eau couvre le sable (retour du propriétaire).
                         Canvas(modifier = Modifier.fillMaxWidth().height(SIMPLE_TIDE_DP.dp).layout { m, c ->
@@ -625,10 +632,32 @@ private fun DailyTimelineBody(
                             for (x in 0..n step 2) { val y = yX(x.toFloat()); if (x == 0) line.moveTo(0f, y) else line.lineTo(x.toFloat(), y) }
                             line.lineTo(right, yX(right))
                             val sand = Path().apply { addPath(line); lineTo(right, size.height); lineTo(left, size.height); close() }
+                            if (shore) {
+                                // Le bord de mer (maquette bord-de-mer.html) : l'eau peu profonde, plus claire, juste avant le bord.
+                                val water = Path().apply { addPath(line); lineTo(right, -40.dp.toPx()); lineTo(left, -40.dp.toPx()); close() }
+                                clipPath(water) {
+                                    for ((dy, w, a) in listOf(Triple(-10f, 22f, 0.08f), Triple(-7f, 14f, 0.10f), Triple(-4f, 8f, 0.12f), Triple(-2f, 4f, 0.16f)))
+                                        translate(top = dy.dp.toPx()) { drawPath(line, Color(0xFFBFE6DE).copy(alpha = a), style = androidx.compose.ui.graphics.drawscope.Stroke(w.dp.toPx())) }
+                                }
+                            }
                             clipPath(sand) {
                                 drawRect(Brush.verticalGradient(listOf(Color(0xFFCDB487), Color(0xFFA88B5E))))
                                 if (sandImg != null) drawCover(sandImg, left, 0f, right - left, size.height)
+                                if (shore) {
+                                    // Le sable mouillé, plus foncé, contre l'eau ; un reflet clair juste sous le bord.
+                                    for ((dy, w, a) in listOf(Triple(9f, 18f, 0.14f), Triple(6f, 12f, 0.16f), Triple(3f, 6f, 0.18f)))
+                                        translate(top = dy.dp.toPx()) { drawPath(line, Color(0xFF5E4626).copy(alpha = a), style = androidx.compose.ui.graphics.drawscope.Stroke(w.dp.toPx())) }
+                                    translate(top = 2.5f.dp.toPx()) { drawPath(line, Color(0xFFE9F2EF).copy(alpha = 0.22f), style = androidx.compose.ui.graphics.drawscope.Stroke(3.dp.toPx())) }
+                                }
                             }
+                            if (shore) {
+                                // Le ressac : une fine ligne d'écume, et une seconde, plus légère et irrégulière, juste devant.
+                                drawPath(line, Color.White.copy(alpha = 0.92f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.7.dp.toPx()))
+                                translate(top = -3.5f.dp.toPx()) {
+                                    drawPath(line, Color.White.copy(alpha = 0.55f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.1.dp.toPx(),
+                                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(7.dp.toPx(), 4.dp.toPx(), 3.dp.toPx(), 6.dp.toPx(), 11.dp.toPx(), 5.dp.toPx()))))
+                                }
+                            } else
                             // Le bord de l'eau sur le sable : un liseré clair.
                             drawPath(line, Color.White.copy(alpha = 0.85f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx()))
                             for (m in tideMarks) {
@@ -787,6 +816,7 @@ private fun DailyCurveCanvas(
     // Fond Graphique (C) : l'état du plan d'eau de l'heure choisie (0 lisse, 1 ridé, 2 haché) ; null = rien.
     bgKind: Int? = null,
     graphImages: GraphBgImages? = null,
+    seaPhotos: SeaPhotos? = null,
     // Simple : la position du doigt quand il glisse (le trait suit le doigt) ; null = le trait est sur l'heure choisie.
     cursorX: Float? = null
 ) {
@@ -802,7 +832,15 @@ private fun DailyCurveCanvas(
         val bottom = plotBottomDp.dp.toPx()
         // Simple : l'eau continue sous le zéro de la houle jusqu'en bas (la marée s'y pose sur le sable).
         val fillBottom = if (SkyGraphSettings.simpleView) size.height else bottom
-        fun yOf(v: Double): Float = bottom - (bottom - top) * swellAxisFraction(v)
+        // Fond Photos : la courbe va de l'horizon (0 m) à la ligne des 3 m, toujours dans le ciel.
+        val photoHz = if (seaPhotos != null) photoHorizon(top, bottom, size.height) else 0f
+        val y3 = bottom - (bottom - top) * swellAxisFraction(3.0)
+        fun yOf(v: Double): Float = if (seaPhotos == null) bottom - (bottom - top) * swellAxisFraction(v)
+            else (photoHz - 8.dp.toPx() - (photoHz - 8.dp.toPx() - y3) * swellAxisFraction(v) / swellAxisFraction(3.0)).coerceAtLeast(y3 - 6.dp.toPx())
+        if (seaPhotos != null) {
+            seaPhotos.prev?.let { drawCoverTop(it, 0f, photoHz, size.width, size.height - photoHz) }
+            drawCoverTop(seaPhotos.cur, 0f, photoHz, size.width, size.height - photoHz, if (seaPhotos.prev != null) seaPhotos.t else 1f)
+        }
 
         if (!SkyGraphSettings.simpleView) gridValues.forEach { v ->
             val y = yOf(v)
@@ -831,7 +869,7 @@ private fun DailyCurveCanvas(
                 lineTo(line.last().x, fillBottom)
                 close()
             }
-            if (skyImages != null) {
+            if (skyImages != null && seaPhotos == null) {
                 val rainCurve = SkyCurve(
                     FloatArray(hours.size) { pts[it].x }, FloatArray(hours.size) { rainAmountForCode(hours[it].weatherCode) },
                     0.75f * (if (pts.size > 1) (pts.last().x - pts.first().x) / (pts.size - 1) else 30.dp.toPx())
@@ -976,6 +1014,15 @@ internal fun hourIndexAt(x: Float, width: Float, count: Int): Int {
  * se resserre : de 2 à 6 m, moitié moins de hauteur par mètre ; au-delà de 6 m, un quart. Renvoie la position de [v] mètres
  * entre 0 (bas du graphique) et 1 (haut).
  */
+/**
+ * Fond Photos : l'horizon de la photo de mer. La courbe de houle reste dans le ciel, entre la ligne des 3 m ([top] à [bottom] :
+ * la zone de la courbe) et l'horizon, posé à 40 % de la hauteur sous la ligne des 3 m.
+ */
+internal fun photoHorizon(top: Float, bottom: Float, fullH: Float): Float {
+    val y3 = bottom - (bottom - top) * swellAxisFraction(3.0)
+    return y3 + (fullH - y3) * 0.40f
+}
+
 internal fun swellAxisFraction(v: Double, fraction: Float = SkyGraphSettings.waterFraction): Float {
     val a = fraction / 2.0
     val f = when {

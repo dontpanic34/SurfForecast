@@ -1,6 +1,15 @@
 # Journal des modifications
 
 
+## APK 1.0.1011 (unified) : la journée en 3 couches avec les 16 photos de mer
+
+- Nouveau fond « Photos » (⚙ › Fond, choisi par défaut ; le réglage repart de zéro sous une nouvelle clé `simple_bg2`) : la photo de mer de l'heure choisie sous un horizon fixe (40 % sous la ligne des 3 m), choisie selon la taille (petite < 0,8 m, moyenne < 1,8 m, grosse < 3,2 m, énorme) et le vent (glassy sous 8 km/h, sinon offshore, side-shore ou onshore selon la plage), avec un fondu de 0,4 s quand elle change. 16 images (ChatGPT, réduites à 1080 × 480, 835 Ko) dans `composeResources/drawable/mer_*.webp`.
+- Le ciel de l'appli (nuages, pluie, soleil) reste au-dessus et descend jusqu'à l'horizon ; le soleil se couche sur l'horizon de la photo.
+- La courbe de houle reste dans le ciel, de l'horizon (0 m) à la ligne des 3 m, sous la rangée du vent.
+- La marée : le bord de mer de la maquette `bord-de-mer.html` (eau peu profonde plus claire, ressac en écume fine, sable mouillé plus foncé) sur le vrai sable.
+- Le vent de côté ne retourne pas encore l'image selon qu'il vient de gauche ou de droite.
+- État : compile, non vérifié sur téléphone.
+
 ## APK 1.0.1010 (unified) : vent choisi sur sa ligne, plus de trait vertical, marée sur le sable
 
 - Rangée du vent (Simple) : le vent de l'heure choisie est seul sur une ligne au-dessus ; les autres heures (une sur deux) restent sur la ligne du dessous, sans voisines effacées.
