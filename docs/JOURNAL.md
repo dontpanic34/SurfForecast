@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Photos de mer (ChatGPT), lot 1 sur 4 : les 4 petites (glassy, offshore, onshore, side-shore) dans `images-generees/mer/`. Le format (1440 × 640) est respecté, sans ciel, et les 4 lignes sont au même endroit sur les 4 photos (y ≈ 110, 210, 327, 455).
 - APK 1.0.1010 poussée sur unified (run 52406394490) : vent de l'heure choisie sur sa ligne, plus de trait vertical, marée posée sur le sable. Le propriétaire a fait faire par ChatGPT un prototype (une photo de mer par heure choisie, la courbe dans le ciel, la marée sur le sable) ; les 16 photos de mer (4 tailles × glassy, offshore, onshore, side-shore) sont demandées à ChatGPT.
 - Nouvelle maquette `docs/maquettes/bord-de-mer.html` : le bord de l'eau sur le sable comme une vraie plage (eau peu profonde plus claire, ressac en écume fine, sable mouillé plus foncé), comparé au trait blanc actuel, sur 3 mers découpées dans les captures du prototype (`img/bm-mer-*.webp`).
 - Maquette `dune-manche-air.html` : la manche à air est remplacée par des traînées de vent animées en perspective (vers l'horizon par vent de terre, vers nous par vent de mer), avec la direction et la force écrites en bas à droite. C'est un premier jet : les traînées proches sont encore trop longues. Le propriétaire consulte ChatGPT avec un prompt qui résume ce qu'on cherche.
