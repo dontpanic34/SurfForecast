@@ -71,7 +71,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div id="vt">Gros, accessible</div></div>
  <div class="big"><div><small>Houle</small><b id="bh">2,0<i>m</i></b><em id="lh">bouée 3,1 m · 12 s</em></div><div><small>Période</small><b id="bp">12<i>s</i></b><em>&nbsp;</em></div><div><small id="bvl">Vent NO</small><b id="bv">11<i>km/h</i></b><em id="lv">station 6 km/h NO</em></div></div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
- <svg id="g" viewBox="0 40 390 386" aria-label="Graphique de la journée"></svg>
+ <svg id="g" viewBox="0 100 390 326" aria-label="Graphique de la journée"></svg>
  <div class="sim">
   <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
   <div class="d">Mar. 29 à 11 h ↔ 30 nov. à Hossegor<br>14 h 05 – 16 h 10 · Xero</div>
@@ -90,7 +90,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Trois gros chiffres</b> pour l'heure choisie : Houle, Période, Vent avec sa direction (le chiffre du vent prend sa couleur). Ils suivent le doigt. Sur le graphique, il ne reste que le point : les étiquettes « 2,0 m / 12 s » font doublon.</li>
 <li><b>Plus d'encart « Actuellement »</b> en bas. La barre d'ensoleillement reste (elle donne l'heure choisie). La mesure en direct passe en vert sous les gros chiffres (« bouée 3,1 m · 12 s », « station 6 km/h NO »), seulement quand l'heure choisie est l'heure actuelle : touche la case de maintenant pour la voir. La prochaine marée est déjà dans la ligne de marée.</li>
 <li>Sous le graphique, le détail de la houle remplace « Au bord » : direction, kJ, houle secondaire, clapot.</li>
-<li>Le reste ne bouge pas : ciel et mer, liseré coloré, vent toutes les 2 heures (flèches de même taille), ligne de marée.</li>
+<li>Plus d'icônes météo au-dessus du graphique : le ciel dessine déjà les nuages, le soleil et la pluie.</li><li>Le reste ne bouge pas : ciel et mer, liseré coloré, vent toutes les 2 heures (flèches de même taille), ligne de marée.</li>
 </ul>
 Valeurs d'exemple (Montalivet). Touche « Semaine » pour voir l'onglet.
 </div>
@@ -116,7 +116,7 @@ function draw(){
  let s='';
  // météo
  s+=`<line x1="0" y1="44" x2="390" y2="44" stroke="#1e2e3e"/>`;
- H.forEach((h,i)=>{if(i==sel){s+=`<text x="${x(h)}" y="78" font-size="20" text-anchor="middle">${wx[i]}</text><text x="${x(h)}" y="96" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">${temp[i]}°</text>`;return}if(h%2==1||Math.abs(i-sel)<2)return;s+=`<text x="${x(h)}" y="66" font-size="17" text-anchor="middle">${wx[i]}</text>`});
+ // pas d'icônes météo : le ciel du graphique montre déjà les nuages et la pluie
  
  // houle : ciel + mer
  s+=`<line x1="0" y1="100" x2="390" y2="100" stroke="#1e2e3e"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#596473"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0"/><stop offset="1" stop-color="#0c3846"/></linearGradient></defs>`;
