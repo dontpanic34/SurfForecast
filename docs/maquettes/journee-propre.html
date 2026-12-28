@@ -19,7 +19,7 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:820
 svg{display:block}
 </style></head><body>
 <h1>La journée, version propre</h1>
-<p class="i">Plus aucun dessin par-dessus les images : dans le fond Graphique, la mer est ta vraie eau et la marée ton vrai sable. Le ruban du jour devient un dégradé fin et doux, avec le lever et le coucher écrits dedans. Le ciel passe derrière toute la carte. Le trait de l'heure s'arrête sous le vent, et l'heure s'écrit au pied du trait, en bas de la mer. La pluie est légère. Glisse le doigt ou la souris sur une carte.</p>
+<p class="i">Plus aucun dessin par-dessus les images : dans le fond Graphique, la mer est ta vraie eau et la marée ton vrai sable. Le ruban du jour devient un dégradé fin et doux, avec le lever et le coucher écrits dedans. Le ciel passe derrière toute la carte. Le trait de l'heure s'arrête sous le vent, et l'heure s'écrit juste sous le point de la houle. La pluie est légère. Glisse le doigt ou la souris sur une carte.</p>
 <div class="wrap">
  <div class="col"><h2>Fond Graphique</h2><div class="card" data-mode="C"></div></div>
  <div class="col"><h2>Fond Météo seule</h2><div class="card" data-mode="D"></div></div>
@@ -27,7 +27,7 @@ svg{display:block}
   <li><b>Graphique</b> : plus de petits arcs ni de vague en triangle ; seulement la vraie eau dans la mer et le vrai sable dans la marée.</li>
   <li><b>Scène</b> : retirée du choix pour l'instant (la bande de mer collée derrière les chiffres). Elle reviendra avec sa propre maquette.</li>
   <li><b>Ruban du jour</b> : fin, un dégradé doux nuit, aube, jour, crépuscule, sans cases ; le lever et le coucher écrits dedans, dans la partie claire.</li>
-  <li><b>Curseur</b> : le trait part sous la rangée du vent (il ne coupe plus le chiffre) ; l'heure est écrite en bas de la mer, au pied du trait.</li>
+  <li><b>Curseur</b> : le trait part sous la rangée du vent (il ne coupe plus le chiffre) ; l'heure est écrite juste sous le point de la houle.</li>
   <li><b>Pluie</b> : quelques traits fins et pâles, qui ne gênent plus les chiffres.</li>
   <li>La semaine reste collée en haut de la journée.</li>
  </ul></div>
@@ -90,7 +90,7 @@ function card(el){
   s+=`<line x1="${cx}" y1="${WIND_BOT+6}" x2="${cx}" y2="268" stroke="#0b1624" stroke-width="3" opacity=".3"/><line x1="${cx}" y1="${WIND_BOT+6}" x2="${cx}" y2="268" stroke="#fff" stroke-width="1.4" opacity=".9"/>`;
   s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="#0b1624" stroke-width="1.6"/>`;
   const lab=`${selH}:00`,tx=Math.min(Math.max(cx,22),W-22);
-  s+=`<text x="${tx}" y="${SEA_BOT-7}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="#0b1624" stroke-width="3" paint-order="stroke">${lab}</text>`;
+  s+=`<text x="${tx}" y="${cy+22}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="#0b1624" stroke-width="3" paint-order="stroke">${lab}</text>`;
   g.innerHTML=s;
   el.querySelector('.hv').textContent=o.sw.toFixed(1).replace('.',',');el.querySelector('.wv').textContent=o.w;
  }
