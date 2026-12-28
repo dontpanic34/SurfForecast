@@ -61,9 +61,33 @@ fun WhereToSurfDialog(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxWidth(0.96f).clip(RoundedCornerShape(16.dp)), color = colors.surface) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 12.dp)) {
+                WhereToSurfPanel(homeName, homeLat, homeLon, radiusKm, state, onRadius, onRetry, onPickSpot, onDismiss)
+            }
+        }
+    }
+}
+
+/** Le contenu d'« Où surfer ? », dans la fenêtre ou dans la page Semaine (sans ✕ quand [onDismiss] est null). */
+@Composable
+fun WhereToSurfPanel(
+    homeName: String,
+    homeLat: Double,
+    homeLon: Double,
+    radiusKm: Int,
+    state: WhereState,
+    onRadius: (Int) -> Unit,
+    onRetry: () -> Unit,
+    onPickSpot: (String) -> Unit,
+    onDismiss: (() -> Unit)?,
+    title: String = "Où surfer ?",
+    extra: @Composable () -> Unit = {}
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier = Modifier.fillMaxWidth()) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("Où surfer ?"), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface)
-                    Text("✕", fontSize = 16.sp, color = colors.onSurfaceVariant, modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onDismiss).padding(horizontal = 10.dp, vertical = 4.dp))
+                    Text(tr(title), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface)
+                    extra()
+                    if (onDismiss != null) Text("✕", fontSize = 16.sp, color = colors.onSurfaceVariant, modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onDismiss).padding(horizontal = 10.dp, vertical = 4.dp))
                 }
                 Text(
                     tr("Depuis") + " $homeName · " + tr("les spots du rayon, notés comme tes étoiles"),
@@ -95,8 +119,6 @@ fun WhereToSurfDialog(
                     }
                     is WhereState.Ready -> ReadyContent(state.result, homeName, homeLat, homeLon, onPickSpot)
                 }
-            }
-        }
     }
 }
 

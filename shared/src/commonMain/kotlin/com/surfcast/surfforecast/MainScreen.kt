@@ -725,6 +725,7 @@ fun MainScreen(
                                             }
                                         },
                                         themeToggle = {
+                                          Row(verticalAlignment = Alignment.CenterVertically) {
                                             Column(
                                                 modifier = Modifier.clip(RoundedCornerShape(10.dp))
                                                     .clickable { viewModel.changeThemeMode(if (darkTop) "light" else "dark") }.padding(horizontal = 8.dp, vertical = 6.dp),
@@ -732,6 +733,13 @@ fun MainScreen(
                                             ) {
                                                 ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = MaterialTheme.colorScheme.background, iconColor = onSurfaceColor, modifier = Modifier.size(24.dp))
                                             }
+                                            if (SkyGraphSettings.simpleView) {
+                                                Box(
+                                                    modifier = Modifier.coachTarget("settings", coachTargets).clip(RoundedCornerShape(10.dp))
+                                                        .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 6.dp, vertical = 6.dp)
+                                                ) { Icon(imageVector = SurfIcons.Settings, contentDescription = tr("Réglages"), tint = onSurfaceColor, modifier = Modifier.size(22.dp)) }
+                                            }
+                                          }
                                         }
                                     )
                                 }
@@ -916,6 +924,40 @@ fun MainScreen(
                                             onOpenProfile = { preferencesStartPage = "profileQuiz"; showPreferencesDialog = true },
                                             onOpenModelSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
                                             onOpenWhereToSurf = { showWhereToSurf = true },
+                                            weekExtras = {
+                                                val home = SurfDatabase.findSpotByName(state.spotName)
+                                                if (home != null) {
+                                                    LaunchedEffect(state.spotName) { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) }
+                                                    Surface(
+                                                        color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(16.dp),
+                                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                                    ) {
+                                                        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                                                            WhereToSurfPanel(
+                                                                homeName = state.spotName, homeLat = home.latitude, homeLon = home.longitude,
+                                                                radiusKm = viewModel.whereRadius, state = viewModel.whereState,
+                                                                onRadius = { viewModel.loadWhereToSurf(it, state.spotName, weekStarsHolder[0]) },
+                                                                onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) },
+                                                                onPickSpot = { viewModel.updateActiveSpotFavorite(it); SkyGraphSettings.simpleTab = "day" },
+                                                                onDismiss = null,
+                                                                title = "Où surfer cette semaine ?",
+                                                                extra = {
+                                                                    // La vue satellite du spot, depuis la page Semaine.
+                                                                    Row(
+                                                                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
+                                                                            .clickable { showSatellite = true }.padding(horizontal = 10.dp, vertical = 6.dp),
+                                                                        verticalAlignment = Alignment.CenterVertically
+                                                                    ) {
+                                                                        SatelliteIcon(color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(16.dp))
+                                                                        Spacer(Modifier.width(6.dp))
+                                                                        Text(tr("Satellite"), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                                                    }
+                                                                }
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                            },
                                             afterTimeline = bestInfo,
                                             hoursForSelectedDay = hoursForSelectedDay,
                                             boardOfDay = if (GearPrefs.boardDayMode == "header" || GearPrefs.boardDayMode == "both")
@@ -1022,7 +1064,13 @@ fun MainScreen(
 
                             // Barre du bas : Prévisions, Journal, Météo, Réglages (toujours visible, à portée de pouce).
                             // Journal et Météo s'ouvrent depuis le haut de la liste : on y remonte d'abord.
-                            BottomNavBar(
+                            if (SkyGraphSettings.simpleView) SimpleNavBar(
+                                tab = SkyGraphSettings.simpleTab,
+                                onDay = { SkyGraphSettings.simpleTab = "day"; navScope.launch { mainListState.scrollToItem(0) } },
+                                onWeek = { SkyGraphSettings.simpleTab = "week"; navScope.launch { mainListState.scrollToItem(0) } },
+                                onPlus = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
+                                coachTargets = coachTargets
+                            ) else BottomNavBar(
                                 onForecast = { navScope.launch { mainListState.animateScrollToItem(0) } },
                                 onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
                                 onAddSession = { entryInitialOffset = 0; navScope.launch { mainListState.scrollToItem(0); showSessionLogEntry = true } },
@@ -1231,6 +1279,7 @@ fun DynamicCardsSection(
     onOpenProfile: () -> Unit = {},
     onOpenModelSettings: () -> Unit = {},
     onOpenWhereToSurf: (() -> Unit)? = null,
+    weekExtras: @Composable () -> Unit = {},
     hoursForSelectedDay: List<HourlyUiModel>,
     dailyTideInfo: DailyTideInfo?,
     isToday: Boolean,
@@ -1274,8 +1323,9 @@ fun DynamicCardsSection(
     fun renderableCardKeys(): List<String> = viewModel.cardsOrder.filter { key ->
         when (key) {
             // Simple : un onglet à la fois, Journée (le graphique) ou Semaine.
-            "weekly" -> viewModel.showWeeklyCard && !SkyGraphSettings.simpleView
-            "dailyTimeline" -> viewModel.showDailyTimelineCard || SkyGraphSettings.simpleView
+            // Simple : la page Jour montre la journée, la page Semaine la semaine en grand.
+            "weekly" -> if (SkyGraphSettings.simpleView) SkyGraphSettings.simpleTab == "week" else viewModel.showWeeklyCard
+            "dailyTimeline" -> if (SkyGraphSettings.simpleView) SkyGraphSettings.simpleTab == "day" else viewModel.showDailyTimelineCard
             // Affichage « Simple » : tout est dans le graphique de la journée.
             "surf" -> viewModel.showSurfCard && !SkyGraphSettings.simpleView
             "wind" -> viewModel.showWindCard && !SkyGraphSettings.simpleView
@@ -1375,11 +1425,9 @@ fun DynamicCardsSection(
 
     Column(modifier = Modifier.fillMaxWidth()) {
         if (SkyGraphSettings.simpleView) {
-            // La semaine est collée en haut de la journée (dans la carte de la journée), sous la webcam.
-            if (SkyGraphSettings.simpleTab != "day") SkyGraphSettings.simpleTab = "day"
             // Simple : la webcam du spot tout en haut (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
             val cam = InlineCamHost.content
-            if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
+            if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day" && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
                 SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
@@ -1446,8 +1494,8 @@ fun DynamicCardsSection(
                                 boardOfDay = boardOfDay,
                                 toleranceLabel = null
                             )
-                            // « Où surfer ? » n'a plus d'encart ici (trop présent) : c'est la boussole de l'en-tête, avec un point orange
-                            // les semaines mauvaises (décision du 12 novembre).
+                            // Simple, page Semaine : « Où surfer cette semaine ? » sous la semaine (il n'y a pas de webcam, il y a la place).
+                            if (SkyGraphSettings.simpleView) weekExtras()
                         }
                         "dailyTimeline" -> {
                             Spacer(modifier = Modifier.height(4.dp))
@@ -1595,6 +1643,48 @@ fun DynamicCardsSection(
     }
 }
 
+
+/** Barre du bas en Simple : Jour, le + (le journal, avec « Nouvelle session » en haut) et Semaine. */
+@Composable
+private fun SimpleNavBar(
+    tab: String,
+    onDay: () -> Unit,
+    onWeek: () -> Unit,
+    onPlus: () -> Unit,
+    coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.surface, modifier = Modifier.fillMaxWidth()) {
+        Column {
+            HorizontalDivider(color = colors.onSurface.copy(alpha = 0.1f))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.SpaceAround,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                @Composable
+                fun Item(label: String, selected: Boolean, onClick: () -> Unit, icon: @Composable (Color) -> Unit) {
+                    val c = if (selected) colors.primary else colors.onSurface.copy(alpha = 0.75f)
+                    Column(
+                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(modifier = Modifier.height(22.dp), contentAlignment = Alignment.Center) { icon(c) }
+                        Text(label, fontSize = 11.sp, maxLines = 1, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = c)
+                    }
+                }
+                Item(tr("Jour"), tab == "day", onDay) { c -> WaveIcon(color = c, modifier = Modifier.size(20.dp)) }
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    Box(
+                        modifier = Modifier.coachTarget("add", coachTargets).size(46.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onPlus),
+                        contentAlignment = Alignment.Center
+                    ) { Text("+", fontSize = 28.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
+                }
+                Item(tr("Semaine"), tab == "week", onWeek) { c -> JournalIcon(color = c, modifier = Modifier.size(20.dp)) }
+            }
+        }
+    }
+}
 
 /** Barre de navigation du bas : l'écran des prévisions, le journal, la météo détaillée et les réglages, avec leur nom. */
 @Composable

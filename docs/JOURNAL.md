@@ -1,6 +1,15 @@
 # Journal des modifications
 
 
+## APK 1.0.1008 (unified) : pages Jour et Semaine
+
+- **Barre du bas en Simple : Jour, +, Semaine** (maquette `navigation.html`). Le + ouvre le journal (avec « Nouvelle session » en haut).
+- **Jour** : la webcam, le bandeau de la semaine et la journée, comme avant.
+- **Semaine** : la semaine en grand (l'encart Semaine), puis « Où surfer cette semaine ? » dans la page, avec un bouton Satellite. Toucher un jour ou un spot revient sur Jour.
+- **Réglages** : l'engrenage en haut, à côté du thème.
+- Reste à faire : la place des Modèles (pas de bouton en Simple pour l'instant), la journée version propre (maquette `journee-propre.html`, à valider).
+- État : compile, non vérifié sur téléphone.
+
 ## État au passage de relais (11 octobre 2026, fin de soirée)
 - **En ligne** (site `web` et appli `unified`, publiés le 11 octobre) : nuages en sprites corrigés, vent ressenti dans le déroulé et la semaine (35 % des rafales), phrases sans « pour toi », graduations de houle visibles, marées dans l'eau. Déploiements vérifiés verts (runs 269 et 270) : **en ligne** sur le site et l’appli.
 - **Sur la branche `claude/new-session-pume8w`, pas en ligne** : « ressenti partout » (commit `6dabadc`) : température ressentie, mot du ciel dans Maintenant, vent ressenti dans Maintenant / carte Vent / heures / détail, « i » du vent en trois lignes, `Ressenti.kt` et `RessentiTest.kt`. Run 271 : les tests Android et partagés passent, le job `web` a échoué sur une erreur réseau (502 de Google Maven), pas sur le code : **relancer `build-kmp.yml` sur la branche**, puis demander le go.
