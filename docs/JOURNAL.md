@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Maquette `fond-eau-journee.html` : quand la houle est grosse, l'image d'eau se répétait en hauteur et laissait une bande claire dans la marée. Elle couvre maintenant toujours toute la hauteur de l'eau : la même eau partout, de la courbe au sable.
 - Maquette `fond-eau-journee.html` : une seule eau (glassy) sur toute la journée. Par-dessus, les calques d'écume en mode éclaircir (`img/c-clapot`, `c-moutons`, `c-moutons-inv`), dont la quantité suit le vent de mer heure par heure : clapot de 3 à 15 km/h, moutons de 14 à 22 km/h, et pour la démontée 4 couches de moutons décalées (dont 2 retournées) de 22 à 30 km/h. Plus aucun collage entre blocs.
 - Nouvelle piste pour le fond de l'eau : une seule eau (glassy) avec deux calques posés par-dessus en mode éclaircir, plus ou moins visibles selon le vent de mer. Calques Gemini rangés : `images-generees/calque-clapot.webp`, `calque-moutons.webp` (fond à remettre en vrai noir par niveaux). Testés sur l'eau glassy : convenables.
 - Maquette `fond-eau-journee.html`, règle du fondu entre blocs : les 4 plans d'eau ont la même couleur moyenne ligne par ligne (seule la texture change) et leur motif est aligné ; le fondu est centré sur la limite, large d'une heure de jour, en courbe douce, et les deux poids font toujours 1.

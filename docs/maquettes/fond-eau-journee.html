@@ -95,7 +95,8 @@ function card(el){
   // Une seule eau (glassy) sur toute la journée ; par-dessus, des calques d'écume en mode « éclaircir »,
   // dont la quantité suit le vent de mer heure par heure (calculée tous les 3 px : aucune coupure).
   //  clapot : de 3 à 15 km/h ; moutons : de 14 à 22 ; démontée : 3 couches de moutons en plus, décalées, de 22 à 30.
-  const PY=Math.min(...[...Array(97)].map((_,k)=>crestY(k/4))), TH=170, TW=TH*2048/512, EW=TH*1808/512;
+  const PY=Math.min(...[...Array(97)].map((_,k)=>crestY(k/4))), TH=Math.max(170,H-PY+4),   // l'image couvre toujours toute la hauteur de l'eau : jamais répétée en hauteur
+    TW=TH*2048/512, EW=TH*1808/512;
   const fC=h=>cl((on(h)-3)/12), fM=h=>cl((on(h)-14)/8), fD=h=>cl((on(h)-22)/8);
   s+=`<defs><pattern id="eau${id}" patternUnits="userSpaceOnUse" x="0" y="${PY}" width="${EW}" height="${TH}"><image href="img/b-eau-glassy.webp" width="${EW}" height="${TH}"/></pattern></defs>`;
   s+=`<rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#eau${id})"/>`;
