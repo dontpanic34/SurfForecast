@@ -53,7 +53,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .note ul{padding-left:20px;margin:6px 0}.note b{color:var(--ink)}
 .jt{display:flex;margin:6px 12px 2px;background:var(--card);border-radius:22px;padding:3px}
 .jt span{flex:1;text-align:center;padding:7px 0;border-radius:18px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}.jt span.on{background:var(--sky);color:#0b1622}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px 4px}
+.big{display:grid;grid-template-columns:1.2fr .8fr 1.05fr 1.05fr;padding:8px 8px 4px}.big b.tn{color:var(--yel);font-size:21px}.big>div{padding:0 4px}
 .big>div{padding:0 7px;border-left:1px solid #22344a}.big>div:first-child{border:0;padding-left:0}
 .big small{display:block;color:var(--mute);font-size:12px}.big b{font-size:27px;font-weight:800;color:var(--sky);line-height:1.1}.big b i{font-style:normal;font-size:14px;margin-left:2px}
 .big em{display:block;font-style:normal;color:var(--live);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -80,10 +80,11 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="big">
   <div id="harw" class="arw"><small>Houle <span class="kjt">1277 kJ</span></small><b id="bh">2,0<i>m</i></b><span class="ar1" style="color:var(--sky);transform:rotate(26deg)">➤</span><span class="ln2 v2">0,6 m <span class="ar2" style="transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh"></em></div>
   <div><small>Période</small><b id="bp">12<i>s</i></b><span class="ln2 v2">8 s</span><em></em></div>
-  <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="ln2"><span id="bvl">NO</span> · <span id="br">rafales 17</span></span><em id="lv"></em></div>
+  <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="ln2"><span id="bvl">NO</span> · <span id="br">raf. 17</span></span><em id="lv"></em></div>
+  <div><small>Marée</small><b id="tn" class="tn">▲20:44</b><span class="ln2" id="ts2">Montante · 88</span></div>
  </div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
- <svg id="g" viewBox="0 100 390 212" aria-label="Graphique de la journée"></svg>
+ <svg id="g" viewBox="0 100 390 214" aria-label="Graphique de la journée"></svg>
  <div class="sim">
   <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
   <div class="d">Mar. 29 à 11 h ↔ 30 nov. à Hossegor<br>14 h 05 – 16 h 10 · Xero</div>
@@ -121,7 +122,7 @@ const tide=h=>Math.cos((h-8.22)/12.42*2*Math.PI);
 const band=['#f5a623','#f5a623','#e0503b','#e0503b','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#f5a623','#3fd0b0','#3fd0b0','#3fd0b0','#ffd54a','#ffd54a','#ffd54a'];
 let sel=13; const now=11;
 const g=document.getElementById('g');
-const yW=h=>178+(3.2-h)/3.2*100; // houle 0..3.2 m sur 120-270
+const yW=h=>170+(3.2-h)/3.2*100; // houle 0..3.2 m sur 120-270
 function draw(){
  const xs=x(H[sel]);
  let s='';
@@ -131,9 +132,9 @@ function draw(){
  
  // houle : ciel + mer
  s+=`<line x1="0" y1="100" x2="390" y2="100" stroke="#1e2e3e"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#596473"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0"/><stop offset="1" stop-color="#0c3846"/></linearGradient></defs>`;
- s+=`<rect x="0" y="100" width="390" height="180" fill="url(#sky)"/>`;
+ s+=`<rect x="0" y="100" width="390" height="170" fill="url(#sky)"/>`;
  const pts=H.map((h,i)=>`${x(h)},${yW(wave[i])}`);
- s+=`<path d="M0,280 L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,280Z" fill="url(#sea)"/>`;
+ s+=`<path d="M0,270 L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,270Z" fill="url(#sea)"/>`;
  for(let i=0;i<18;i++)s+=`<line x1="${x(H[i])}" y1="${yW(wave[i])}" x2="${x(H[i+1])}" y2="${yW(wave[i+1])}" stroke="${band[i]}" stroke-width="3.2" stroke-linecap="round"/>`;
  
  [3,2,1].forEach(v=>s+=`<text x="${X0+4}" y="${yW(v)+4}" fill="#e9f1f7" font-size="11" stroke="#0b121a" stroke-width="2.5" paint-order="stroke">${String(v).replace('.',',')}</text>`);
@@ -146,10 +147,16 @@ function draw(){
  H.forEach((h,i)=>{const show=i==sel||(h%2==0&&Math.abs(i-sel)>=2);if(!show)return;const c=wcol(wind[i]);const big=i==sel,yy=big?136:128;s+=`<text x="${x(h)}" y="${yy}" fill="${c}" font-size="${big?24:20}" text-anchor="middle" transform="rotate(-40 ${x(h)} ${yy-7})">➤</text>`+(big?'':`<text x="${x(h)}" y="${yy+18}" fill="${c}" font-size="13" font-weight="800" text-anchor="middle">${wind[i]}</text><text x="${x(h)}" y="${yy+30}" fill="#8ea3b4" font-size="10" text-anchor="middle">${gust[i]}</text>`)});
  // l'heure choisie : la flèche seule, un peu plus bas ; sa force et sa direction sont dans les gros chiffres
  // marée : une ligne, sans courbe (3 ou 4 marées selon le jour) ; la prochaine après l'heure choisie est mise en avant
- s+=`<line x1="0" y1="280" x2="390" y2="280" stroke="#1e2e3e"/>`;
+ s+=`<line x1="0" y1="270" x2="390" y2="270" stroke="#1e2e3e"/>`;
  const mar=[[1.67,'1:40','bas'],[8.22,'8:13','haut'],[14.22,'14:13','bas'],[20.73,'20:44','haut']];
  const up=tide(H[sel]+0.2)>tide(H[sel]);const nx=mar.findIndex(m=>m[0]>H[sel]);
- s+=`<text x="12" y="302" font-size="13" font-weight="700"><tspan fill="var(--sky)">${up?'Montante':'Descendante'}</tspan><tspan fill="#e9f1f7"> · 88</tspan>`+mar.map((m,i)=>`<tspan fill="#8ea3b4" font-weight="500"> · </tspan><tspan fill="${i==nx?'#ffd54a':'#8ea3b4'}" font-weight="${i==nx?800:500}" font-size="${i==nx?14.5:13}">${m[2]=='haut'?'▲':'▼'} ${m[1]}</tspan>`).join('')+`</text>`;
+ // petite courbe ondulée : où on en est dans la marée ; la courbe passe en bleu quand ça monte, en vert quand ça descend
+ const ty=h=>292-9*tide(h);let tp='';for(let k=0;k<=72;k++){const h=4+18*k/72;tp+=(k?' L':'M')+x(h).toFixed(1)+','+ty(h).toFixed(1)}
+ s+=`<path d="${tp}" fill="none" stroke="#7ab8f0" stroke-opacity=".55" stroke-width="1.6"/>`;
+ mar.filter(m=>m[0]>=4&&m[0]<=22).forEach(m=>{const hi=m[2]=='haut',xx=x(m[0]);s+=`<text x="${xx}" y="${hi?279:310}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
+ s+=`<circle cx="${xs}" cy="${ty(H[sel])}" r="4.5" fill="${up?'#4a9bf0':'#38c976'}" stroke="#fff" stroke-width="1.5"/>`;
+ // la 4e case : prochaine marée, sens, coefficient
+ document.getElementById('tn').innerHTML=nx>=0?(mar[nx][2]=='haut'?'▲':'▼')+mar[nx][1]:'';document.getElementById('ts2').innerHTML=`<span style="color:${up?'#4a9bf0':'#38c976'}">${up?'Montante':'Descendante'}</span> · 88`;
  // curseur
  s=`<rect width="390" height="520" fill="#0e1a26"/>`+s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
  g.innerHTML=s;
@@ -158,7 +165,7 @@ function draw(){
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=wind[sel]+'<i>km/h</i>';document.getElementById('bv').style.color=wcol(wind[sel]);
- document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='rafales '+gust[sel];
+ document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='raf. '+gust[sel];
  // la mesure en direct ne vaut que pour maintenant
  const isNow=H[sel]==now;document.getElementById('lh').innerHTML=isNow?'bouée 3,1 m · 12 s':'';document.getElementById('lv').innerHTML=isNow?'station 6 km/h NO':'';
  document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
