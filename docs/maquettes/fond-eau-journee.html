@@ -87,6 +87,7 @@ function card(el){
   window.__BL=BL;
   const XB=BND.map(xOf), F=12;                                // fondu : 12 px de chaque côté d'une limite
   const wOf=(i,x)=>(i===0?1:cl((x-(XB[i-1]-F))/(2*F)))*(i===3?1:cl(((XB[i]+F)-x)/(2*F)));
+  // Les vagues restent dans le graphe de la houle (au-dessus du zéro de l'axe) ; en dessous, la marée n'est que le plan d'eau.
   // Aucune déformation : par bloc, le plan d'eau et la vague gardent leurs proportions et se répètent côte à côte.
   // La vague est posée à plat, son horizon à la hauteur moyenne de la courbe dans le bloc ; sa taille suit la houle du bloc.
   s+=`<rect x="0" y="0" width="360" height="${H}" fill="#2f6a72"/>`;
@@ -101,7 +102,7 @@ function card(el){
       <pattern id="pe${gid}" patternUnits="userSpaceOnUse" x="0" y="${cy}" width="${PW}" height="${PH}"><image href="img/b-eau-${B.eau}.webp" width="${PW}" height="${PH}"/></pattern>
       <pattern id="pv${gid}" patternUnits="userSpaceOnUse" x="${i*97}" y="${vy}" width="${VW}" height="${VH}"><image href="img/b-${B.vague}.webp" width="${VW}" height="${VH}"/></pattern></defs>`;
     s+=`<g mask="url(#m${gid})"><rect x="0" y="${cy}" width="360" height="${H-cy}" fill="url(#pe${gid})"/>
-      <rect x="0" y="${vy}" width="360" height="${VH}" fill="url(#pv${gid})" mask="url(#mv${id})"/></g>`;});
+      <rect x="0" y="${vy}" width="360" height="${Math.max(1,baseA-vy)}" fill="url(#pv${gid})" mask="url(#mv${id})"/></g>`;});
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
