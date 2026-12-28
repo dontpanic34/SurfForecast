@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : les phrases de l'heure</title>
+<style>
+:root{--bg:#0b121a;--card:#132131;--mute:#8ea3b4}
+*{box-sizing:border-box}body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p{color:var(--mute);margin:0 0 12px;max-width:820px}
+h2{font-size:15px;margin:22px 0 6px;color:#cfd9e2}
+table{border-collapse:collapse;width:100%;max-width:1060px}td,th{padding:6px 8px;border-bottom:1px solid #1d2b3b;vertical-align:middle;text-align:left}
+th{color:var(--mute);font-size:12px;font-weight:700}
+td.k{color:var(--mute);font-size:12px;width:190px}td.old{color:#8ea3b4;width:250px}
+.line{width:338px;background:linear-gradient(180deg,#33445a,#56657a);border-radius:8px;padding:4px 10px;font-weight:800;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000a}
+.ok{color:#3fcb7e;font-weight:800;font-size:12px}.ko{color:#ff7468;font-weight:800;font-size:12px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px;font-size:12px}.lg span b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<h1>Les phrases de l'heure (elles remplacent le titre)</h1>
+<p>Plus de titre « Challengeant » : la phrase seule, dans la couleur de la note, dit ce qui compte. Colonne de gauche : la phrase d'aujourd'hui ; à droite : la reformulation proposée, dans la largeur réelle de la ligne (18 px en gras ; contrôle fait sur 318 px de texte, 20 px de moins que la vraie ligne, pour garder une marge si la police du téléphone est plus large). Le contrôle dit si elle tient sans être coupée.</p>
+<div class="lg"><span><b style="background:#4fc3f7"></b>Parfait</span><span><b style="background:#3fcb7e"></b>Très bon, Bon</span><span><b style="background:#ffd54a"></b>Correct</span><span><b style="background:#f5a623"></b>Challengeant, trop petit, trop gros</span><span><b style="background:#ff7468"></b>Médiocre, trop de vent</span><span><b style="background:#c0392b"></b>Mauvais</span></div>
+<div id="t"></div>
+<script>
+const C={par:'#4fc3f7',bon:'#3fcb7e',cor:'#ffd54a',or:'#f5a623',med:'#ff7468',mau:'#e2574c'};
+const G=[
+ ['Rien ne gêne',[
+  ['Note Bon, Très bon ou Parfait','Bonne taille, vent propre','Bonne taille, vent propre','bon']]],
+ ['Cas à part (avant, un titre à part)',[
+  ['Challengeant · offshore','Creux et puissant','Gros, creux et puissant','or'],
+  ['Challengeant · onshore','Gros, accessible','Gros, adouci par l\'onshore','or'],
+  ['Challengeant · autre vent','Gros, vent de travers','Gros, avec du vent de travers','or'],
+  ['Gros jour (trop gros pour toi)','Gros jour, à jauger sur place','Trop gros pour toi, à voir sur place','or'],
+  ['Petit jour (trop petit pour toi)','Taille limite','Trop petit pour toi','or'],
+  ['Massif (3 m et plus)','Massif, sors le jet !','Massif, sors le jet !','or'],
+  ['Flat (moins de 0,4 m)','Flat, va pêcher !','Flat, va pêcher !','mau'],
+  ['Abrité de la houle','Abrité de la houle (titre et phrase)','Le spot ne prend pas cette houle','mau']]],
+ ['Ce qui pèse (note normale)',[
+  ['Taille, un peu','Taille un peu juste','Taille un peu juste','cor'],
+  ['Taille, beaucoup','Taille limite','Trop petit pour bien marcher','med'],
+  ['Rafales, un peu','Des rafales gênent','Quelques rafales gênent','cor'],
+  ['Rafales, beaucoup','Rafales fortes','Rafales fortes, ça gêne','med'],
+  ['Clapot, un peu','Un peu de clapot','Un peu de clapot','cor'],
+  ['Clapot, beaucoup','Beaucoup de clapot','Beaucoup de clapot, mer hachée','med'],
+  ['Période, un peu','Houle un peu courte','Houle un peu courte','cor'],
+  ['Période, beaucoup','Houle trop courte','Houle trop courte, vagues molles','med'],
+  ['Direction de la houle','Houle de travers','Houle mal orientée pour le spot','cor'],
+  ['Vent des heures d\'avant','Mer encore marquée par le vent d\'avant','Mer encore agitée du vent d\'avant','cor']]],
+ ['Le vent onshore (de la mer vers la plage)',[
+  ['Léger','Un peu d\'onshore','Un peu d\'onshore','bon'],
+  ['Gêne (note Bon ou mieux)','Onshore gêne un peu','L\'onshore gêne un peu','bon'],
+  ['Gêne (note Correct ou moins)','Onshore dégrade la vague','L\'onshore abîme la vague','cor'],
+  ['Fort','Onshore fort, ça sectionne','Onshore fort, ça ferme','med'],
+  ['Très fort','Onshore très fort, c\'est démonté','Onshore très fort, mer démontée','mau']]],
+ ['Le vent side-on (de travers, plutôt de la mer)',[
+  ['Léger','Un peu de side-on','Un peu de side-on','bon'],
+  ['Gêne (Bon ou mieux)','Side-on gêne un peu','Le side-on gêne un peu','bon'],
+  ['Gêne (Correct ou moins)','Side-on dégrade la vague','Le side-on abîme la vague','cor'],
+  ['Fort','Side-on fort, ça sectionne','Side-on fort, ça ferme','med'],
+  ['Très fort','Side-on très fort, c\'est démonté','Side-on très fort, mer démontée','mau']]],
+ ['Le vent de travers (side)',[
+  ['Léger','Un peu de side','Léger vent de travers','bon'],
+  ['Gêne (Bon ou mieux)','Side gêne un peu','Le vent de travers gêne un peu','bon'],
+  ['Gêne (Correct ou moins)','Side dégrade la vague','Le vent de travers abîme la vague','cor'],
+  ['Fort','Side fort, ça sectionne','Fort vent de travers, ça ferme','med'],
+  ['Très fort','Side très fort, c\'est démonté','Vent de travers très fort','mau']]],
+ ['Le vent side-off (de travers, plutôt de la terre)',[
+  ['Léger','Un peu de side-off','Un peu de side-off','bon'],
+  ['Gêne (Bon ou mieux)','Side-off gêne un peu','Le side-off gêne un peu','bon'],
+  ['Gêne (Correct ou moins)','Side-off dégrade la vague','Le side-off abîme la vague','cor'],
+  ['Fort','Side-off fort, ça sectionne','Side-off fort, ça ferme','med'],
+  ['Très fort','Side-off très fort, c\'est démonté','Side-off très fort, mer démontée','mau']]],
+ ['Le vent offshore (de la terre vers la mer)',[
+  ['Soutenu','Offshore soutenu','Offshore soutenu','bon'],
+  ['Un peu fort','Offshore un peu fort','Offshore un peu fort','cor'],
+  ['Fort','Offshore fort','Offshore fort, dur de rentrer','med'],
+  ['Très fort','Offshore très fort','Offshore très fort, ça souffle','mau']]]
+];
+let h='';
+G.forEach(([t,rows])=>{h+=`<h2>${t}</h2><table><tr><th>Quand</th><th>Aujourd'hui</th><th>Proposé (sur la ligne)</th><th></th></tr>`;
+ rows.forEach(r=>h+=`<tr><td class="k">${r[0]}</td><td class="old">${r[1]}</td><td><div class="line" style="color:${C[r[3]]}">${r[2]}</div></td><td class="fit"></td></tr>`);h+='</table>'});
+document.getElementById('t').innerHTML=h;
+let n=0,ko=0;document.querySelectorAll('tr').forEach(tr=>{const l=tr.querySelector('.line');if(!l)return;n++;const f=l.scrollWidth<=l.clientWidth;if(!f)ko++;tr.querySelector('.fit').innerHTML=f?'<span class="ok">tient</span>':'<span class="ko">trop long</span>'});
+document.querySelector('p').insertAdjacentHTML('beforeend',` <b>${n} phrases, ${n-ko} tiennent${ko?', '+ko+' trop longues':''}.</b>`);
+</script>
+</body></html>
