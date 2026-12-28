@@ -37,7 +37,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .houle .e{color:var(--or);font-weight:700}
 .bord{padding:10px 14px;border-top:1px solid #1e2e3e;cursor:pointer;color:var(--mute);font-size:13px}.bord b{color:var(--ink)}
 .fold{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #1e2e3e;font-size:14px}.fold span{color:var(--mute)}
-.band{background:var(--card);padding:6px 12px 6px}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.band{background:var(--card);padding:6px 12px 6px}.wx{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:700;color:#e6eef5;margin:0 0 3px}.wx .t{font-size:16px;font-weight:800}.wx .m{color:#8ea3b4;font-weight:600;font-size:11px}.wx .uv{margin-left:auto}.actl{font-size:12px;color:#b9c7d3;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sun{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;height:20px}
 .sun i{border-radius:4px;background:#17222e}
 .sun i.n{background:repeating-linear-gradient(135deg,#23304a 0 3px,#17222e 3px 6px)}
@@ -118,6 +118,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="band">
   <div class="sun" id="sun"></div>
   <div class="lab"><span>8 h 42</span><b id="selh">17:00</b><span>17 h 28</span></div>
+  <div class="wx" id="wx"></div>
   <div class="actl">🌙 Cette nuit : houle stable autour de 2,0 m, onshore ; au lever, onshore modéré.</div>
  </div>
  <div class="nav" id="nav"></div>
@@ -128,6 +129,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="note">
 <b>Retouches du 28 décembre (après l'APK 1.0.1001)</b>
 <ul><li><b>Tout sur un écran</b> (onglet Journée, sans défiler) : moins de ciel vide en haut du graphique, la webcam en taille moyenne, l'encart Actuellement réduit.</li>
+<li><b>Météo de l'heure choisie</b> (retour) : une ligne sous la barre des heures, comme l'encart Météo : ciel et ressenti, eau, nuages ou pluie en mm, UV. Elle suit l'heure touchée.</li>
 <li><b>Actuellement réduit</b> : la barre des heures (plus fine) et la phrase en entier, sur deux lignes au plus (« 🌙 Cette nuit : … » la nuit, la phrase de l'heure en cours le jour). Plus de titre « Actuellement 18 h · Nuit », plus de grande marge.</li>
 <li><b>Marée couleur plage</b> : sous la mer, une bande de sable avec la courbe de marée en clair ; l'eau ne sert plus qu'à la houle.</li>
 <li><b>Vent plus bas</b> : les flèches descendent dans le ciel, juste au-dessus de la ligne des 3 m, au lieu de coller en haut ; une seule ligne de chiffres (les rafales sont dans la case Vent) ; l'heure choisie écrit « NO 11 ».</li>
@@ -209,6 +211,9 @@ function draw(){
  g.innerHTML=s;
  document.getElementById('sun').innerHTML=H.map((h,i)=>{const c=h<8||h>=18?'n':h<10||h>=16?'d':'d2';return `<i class="${c}${i==sel?' s':''}">${i==sel?'<u></u>':''}</i>`}).join('');
  document.getElementById('selh').textContent=H[sel]+':00';
+ {const h=H[sel],air=[9,9,9,10,11,12,13,14,15,15,16,16,15,15,14,13,12,11,10][sel],uv=[0,0,0,0,1,1,2,2,3,3,2,2,1,1,0,0,0,0,0][sel],rain=h>=19&&h<=20?0.6:0,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];
+  const ic=h<9||h>17?'🌙':rain?'🌧️':cl>70?'☁️':cl>40?'⛅':'☀️';
+  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span>🌡️ eau 13°</span><span>${rain?'💧 '+String(rain).replace('.',',')+' mm':'☁ '+cl+' %'}</span><span class="uv" style="color:${uv>=3?'#f2c14e':'#8fd18f'}">UV ${uv}</span>`;}
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=cv(wind[sel])+'<i>'+WU[wu][0]+'</i>';document.getElementById('br').textContent='rafales '+cv(gust[sel]);document.getElementById('bv').style.color=wcol(wind[sel]);
