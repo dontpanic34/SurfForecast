@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marée : trois propositions</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1622;--card:#13212f;--ink:#e9f1f7;--mute:#8ea3b4;--sky:#7cc7f0;--or:#f5a623;--yel:#ffd54a;--vio:#a99bd0;--up:#4a9bf0;--down:#38c976}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06101a;color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+header{max-width:1240px;margin:auto;padding:24px 16px 4px}h1{font-size:clamp(24px,3.4vw,34px);margin:0 0 6px}header p{color:var(--mute);margin:0;max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:18px 12px}
+.col{width:370px;max-width:100%}.col h2{font-size:17px;margin:0 0 2px}.col p{color:var(--mute);font-size:13px;margin:0 0 10px;min-height:54px}
+.ph{background:var(--bg);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px #0008}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 10px 8px;text-align:center}
+.big.four{grid-template-columns:1.15fr .9fr 1fr 1.05fr}
+.big>div{border-left:1px solid #22344a;padding:0 4px}.big>div:first-child{border:0}
+.big small{display:block;color:#b9c7d3;font-size:12px;font-weight:700}.big b{font-size:26px;font-weight:800;color:var(--sky);line-height:1.1}.big b i{font-style:normal;font-size:13px;margin-left:1px}
+.big .l2{display:block;font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}.v{color:var(--vio)!important}.kj{color:var(--or);margin-left:3px}
+.ar{display:inline-block;color:var(--sky);font-size:16px;margin-left:4px}
+.graph{height:150px;background:linear-gradient(#3b4654,#596473 45%,#3fb6c0 46%,#0c3846);position:relative}
+.graph .w{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-around;color:#ff7468;font-size:12px;font-weight:800}
+.tl{position:relative;height:46px;border-top:1px solid #1e2e3e}
+.tl .ax{position:absolute;left:14px;right:14px;top:22px;height:2px;background:#22344a;border-radius:2px}
+.tl .mk{position:absolute;top:6px;transform:translateX(-50%);text-align:center;font-size:12px;font-weight:700;color:var(--mute);line-height:1.15}
+.tl .mk.n{color:var(--yel);font-weight:800;font-size:13px}
+.tl .cf{position:absolute;left:12px;top:27px;font-size:11px;color:var(--mute);font-weight:700}
+.tl .sel{position:absolute;top:16px;width:2px;height:14px;background:#fff;border-radius:1px}
+.chips{display:flex;gap:6px;align-items:center;padding:9px 10px;border-top:1px solid #1e2e3e;flex-wrap:nowrap}
+.chip{border-radius:14px;padding:4px 8px;background:#18283a;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.chip.c{background:transparent;color:var(--up);padding-left:2px}.chip.n{background:var(--yel);color:#0b1622;font-weight:800}
+.sim{padding:9px 12px;border-top:1px solid #1e2e3e;color:var(--mute);font-size:12.5px}.sim b{color:var(--ink)}
+.note{max-width:1240px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:14px}.note b{color:var(--ink)}
+</style></head><body>
+<header><h1>Marée : trois propositions</h1><p>Pour remplacer la ligne « Montante · 88 · ▼ 1:40 · ▲ 8:13 · ▼ 14:13 · ▲ 20:44 » sous le graphique. Exemple : Montalivet, 17 h choisie, prochaine marée pleine mer à 20:44.</p></header>
+<div class="row">
+
+<div class="col"><h2>A · Une 4e case « Marée »</h2><p>La marée rejoint les gros chiffres : la prochaine marée en grand, le sens et le coefficient dessous. Toucher la case donne les 4 marées du jour. Plus rien sous le graphique.</p>
+<div class="ph">
+ <div class="big four">
+  <div><small>Houle <span class="kj">1277 kJ</span></small><b>2,0<i>m</i></b><span class="ar" style="transform:rotate(26deg)">➤</span><span class="l2 v">0,6 m ➤</span></div>
+  <div><small>Période</small><b>12<i>s</i></b><span class="l2 v">8 s</span></div>
+  <div><small>Vent</small><b style="color:var(--yel)">11<i>km/h</i></b><span class="l2">NO · raf. 17</span></div>
+  <div><small>Marée</small><b style="color:var(--yel);font-size:22px">▲20:44</b><span class="l2"><span style="color:var(--up)">Montante</span> · 88</span></div>
+ </div>
+ <div class="graph"><div class="w"><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span style="color:var(--yel)">➤</span><span style="color:var(--yel)">➤</span></div></div>
+ <div class="sim">● <b>90 % de ressemblance</b> · Comparer ›</div>
+</div></div>
+
+<div class="col"><h2>B · Une frise alignée sur le graphique</h2><p>Sous la mer, une fine ligne de temps : chaque marée est posée à son heure, juste sous le graphique, avec son triangle. La prochaine ressort en jaune ; un petit trait blanc marque l'heure choisie.</p>
+<div class="ph">
+ <div class="big">
+  <div><small>Houle <span class="kj">1277 kJ</span></small><b>2,0<i>m</i></b><span class="ar" style="transform:rotate(26deg)">➤</span><span class="l2 v">0,6 m ➤</span></div>
+  <div><small>Période</small><b>12<i>s</i></b><span class="l2 v">8 s</span></div>
+  <div><small>Vent</small><b style="color:var(--yel)">11<i>km/h</i></b><span class="l2">NO · rafales 17</span></div>
+ </div>
+ <div class="graph"><div class="w"><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span style="color:var(--yel)">➤</span><span style="color:var(--yel)">➤</span></div></div>
+ <div class="tl"><div class="ax"></div>
+  <div class="mk" style="left:21%">▲<br>8:13</div><div class="mk" style="left:52%">▼<br>14:13</div><div class="mk n" style="left:88%">▲<br>20:44</div>
+  <div class="sel" style="left:71%"></div><div class="cf"><span style="color:var(--up)">↗</span> 88</div></div>
+ <div class="sim">● <b>90 % de ressemblance</b> · Comparer ›</div>
+</div></div>
+
+<div class="col"><h2>C · Des pastilles</h2><p>Même contenu que la ligne actuelle, mais rangé : le sens et le coefficient à gauche, puis une pastille par marée. La prochaine est une pastille jaune pleine, les autres sont discrètes.</p>
+<div class="ph">
+ <div class="big">
+  <div><small>Houle <span class="kj">1277 kJ</span></small><b>2,0<i>m</i></b><span class="ar" style="transform:rotate(26deg)">➤</span><span class="l2 v">0,6 m ➤</span></div>
+  <div><small>Période</small><b>12<i>s</i></b><span class="l2 v">8 s</span></div>
+  <div><small>Vent</small><b style="color:var(--yel)">11<i>km/h</i></b><span class="l2">NO · rafales 17</span></div>
+ </div>
+ <div class="graph"><div class="w"><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span style="color:var(--yel)">➤</span><span style="color:var(--yel)">➤</span></div></div>
+ <div class="chips"><span class="chip c">↗ Montante 88</span><span class="chip">▼ 1:40</span><span class="chip">▲ 8:13</span><span class="chip">▼ 14:13</span><span class="chip n">▲ 20:44</span></div>
+ <div class="sim">● <b>90 % de ressemblance</b> · Comparer ›</div>
+</div></div>
+
+</div>
+<div class="note"><b>Mon avis :</b> B. La marée se lit au même endroit que la houle et le vent, à son heure, sans phrase à déchiffrer ; c'est aussi la plus légère. A est la plus compacte mais serre les gros chiffres sur quatre cases. C est la plus proche de l'actuel, juste plus propre.</div>
+</body></html>
