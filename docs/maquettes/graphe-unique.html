@@ -79,7 +79,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <b>Ce qui change</b>
 <ul>
 <li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée : un seul axe des heures en haut et en bas, un seul curseur vertical.</li>
-<li>Chaque rangée garde son titre à gauche (Météo, Houle, Vent, Marée) et sa propre échelle : rien ne se superpose.</li>
+<li>Pas de titres de rangée : les icônes, les mètres, les km/h et la courbe de marée parlent d'eux-mêmes ; la place gagnée élargit le graphique. Chaque rangée garde sa propre échelle.</li>
 <li>Le vent garde ses flèches et ses chiffres colorés pour chaque heure, et l'heure choisie montre la direction et la force en clair.</li>
 <li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
 <li>Dessous : session similaire, encart Houle et bandeau du bas, inchangés.</li>
@@ -89,7 +89,7 @@ Valeurs d'exemple (Montalivet).
 <script>
 {
 const H=[...Array(19)].map((_,i)=>i+4); // 4 h à 22 h
-const X0=60,X1=382,x=h=>X0+(h-4)/18*(X1-X0);
+const X0=34,X1=380,x=h=>X0+(h-4)/18*(X1-X0);
 const wave=H.map(h=>2.05+0.05*Math.sin((h-4)/4)-(h>14?0.03*(h-14):0));
 const per=H.map(h=>h<15?12:12);
 const wind=[20,20,24,21,20,21,21,20,22,19,16,14,12,11,12,16,14,14,13];
@@ -109,22 +109,22 @@ function draw(){
  [5,8,11,14,17,20].forEach(h=>{s+=`<text x="${x(h)}" y="22" fill="${h==H[sel]?'#0b1622':'#c9d6e0'}" font-size="13" text-anchor="middle" font-weight="${h==H[sel]?800:500}">${h} h</text><line x1="${x(h)}" y1="28" x2="${x(h)}" y2="36" stroke="#5c7182"/>`});
  s+=`<rect x="${xs-24}" y="6" width="48" height="22" rx="11" fill="var(--sky)"/><text x="${xs}" y="22" fill="#0b1622" font-size="13" text-anchor="middle" font-weight="800">${H[sel]} h</text>`;
  // météo
- s+=`<line x1="0" y1="44" x2="390" y2="44" stroke="#1e2e3e"/><text x="10" y="76" fill="#e9f1f7" font-size="13" font-weight="700">Météo</text>`;
- H.forEach((h,i)=>{if(i%2==1||i==sel||i==0)return;s+=`<text x="${x(h)}" y="80" font-size="17" text-anchor="middle">${wx[i]}</text>`});
+ s+=`<line x1="0" y1="44" x2="390" y2="44" stroke="#1e2e3e"/>`;
+ H.forEach((h,i)=>{if(i%2==1||i==sel)return;s+=`<text x="${x(h)}" y="80" font-size="17" text-anchor="middle">${wx[i]}</text>`});
  s+=`<rect x="${xs-18}" y="62" width="36" height="24" rx="6" fill="#0b1622"/><text x="${xs}" y="79" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">${temp[sel]}°</text>`;
  // houle : ciel + mer
  s+=`<line x1="0" y1="100" x2="390" y2="100" stroke="#1e2e3e"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#596473"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0"/><stop offset="1" stop-color="#0c3846"/></linearGradient></defs>`;
- s+=`<rect x="${X0}" y="100" width="${390-X0}" height="180" fill="url(#sky)"/>`;
+ s+=`<rect x="0" y="100" width="390" height="180" fill="url(#sky)"/>`;
  const pts=H.map((h,i)=>`${x(h)},${yW(wave[i])}`);
- s+=`<path d="M${X0},280 L${pts.join(' L')} L390,${yW(wave[18])} L390,280Z" fill="url(#sea)"/>`;
+ s+=`<path d="M0,280 L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,280Z" fill="url(#sea)"/>`;
  for(let i=0;i<18;i++)s+=`<line x1="${x(H[i])}" y1="${yW(wave[i])}" x2="${x(H[i+1])}" y2="${yW(wave[i+1])}" stroke="${band[i]}" stroke-width="3.2" stroke-linecap="round"/>`;
- s+=`<text x="10" y="120" fill="#e9f1f7" font-size="13" font-weight="700">Houle (m)</text>`;
- [3,2.5,2,1.5,1,0.5].forEach(v=>s+=`<text x="44" y="${yW(v)+4}" fill="#e9f1f7" font-size="12" text-anchor="end">${String(v).replace('.',',')}</text><line x1="48" y1="${yW(v)}" x2="56" y2="${yW(v)}" stroke="#8ea3b4"/>`);
+ 
+ [3,2.5,2,1.5,1,0.5].forEach(v=>s+=`<text x="${X0+4}" y="${yW(v)+4}" fill="#e9f1f7" font-size="11" stroke="#0b121a" stroke-width="2.5" paint-order="stroke">${String(v).replace('.',',')}</text>`);
  if(sel!=now-4){const xn=x(now);s+=`<rect x="${xn-18}" y="${yW(wave[now-4])-34}" width="36" height="18" rx="9" fill="#0e1d2bdd" stroke="#ffffff44"/><text x="${xn}" y="${yW(wave[now-4])-21}" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Now</text><circle cx="${xn}" cy="${yW(wave[now-4])}" r="5" fill="#0e1d2b" stroke="#fff" stroke-width="1.5"/>`}
  const ry=yW(wave[sel]);const lx=xs>300?xs-62:xs+10;
  s+=`<text x="${lx}" y="${ry-20}" fill="#fff" font-size="16" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${wave[sel].toFixed(1).replace('.',',')} m</text><text x="${lx}" y="${ry+26}" fill="#fff" font-size="15" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${per[sel]} s</text>`;
  // vent
- s+=`<line x1="0" y1="280" x2="390" y2="280" stroke="#1e2e3e"/><text x="10" y="316" fill="#e9f1f7" font-size="13" font-weight="700">Vent</text><text x="10" y="332" fill="#8ea3b4" font-size="11">(km/h)</text>`;
+ s+=`<line x1="0" y1="280" x2="390" y2="280" stroke="#1e2e3e"/>`;
  H.forEach((h,i)=>{const c=wcol(wind[i]);const yy=i==sel?318:304;s+=`<text x="${x(h)}" y="${yy}" fill="${c}" font-size="${i==sel?16:13}" text-anchor="middle" transform="rotate(-40 ${x(h)} ${yy-5})">➤</text><text x="${x(h)}" y="${yy+18}" fill="${c}" font-size="${i==sel?0:10.5}" font-weight="800" text-anchor="middle">${wind[i]}</text>`});
  s+=`<text x="${xs}" y="352" fill="var(--or)" font-size="12" font-weight="800" text-anchor="middle">${wdir[sel]}</text><text x="${xs}" y="368" fill="${wcol(wind[sel])}" font-size="13" font-weight="800" text-anchor="middle">${wind[sel]} km/h</text><line x1="${xs-20}" y1="374" x2="${xs+20}" y2="374" stroke="${wcol(wind[sel])}" stroke-width="2"/>`;
  // marée
@@ -132,7 +132,7 @@ function draw(){
  const yT=v=>445-v*25;let tp=[];for(let h=4;h<=22.01;h+=0.25)tp.push(`${x(h)},${yT(tide(h))}`);
  s+=`<path d="M${tp.join(' L')}" fill="none" stroke="var(--tide)" stroke-width="2.2"/>`;
  const up=tide(H[sel]+0.2)>tide(H[sel]);
- s+=`<text x="10" y="408" fill="#e9f1f7" font-size="13" font-weight="700">Marée</text><text x="10" y="425" fill="var(--sky)" font-size="13" font-weight="700">${up?'montante':'descendante'}<tspan fill="#e9f1f7"> · 88</tspan></text>`;
+ s+=`<text x="10" y="404" fill="var(--sky)" font-size="13" font-weight="700">${up?'montante':'descendante'}<tspan fill="#e9f1f7"> · 88</tspan></text>`;
  [[8.22,'8:13',1],[20.73,'20:44',1],[14.22,'14:13',-1],[4.2,'',0]].forEach(([h,t,k])=>{if(!t)return;const v=tide(h);s+=`<circle cx="${x(h)}" cy="${yT(v)}" r="4.5" fill="${k>0?'#5fa8f0':'#3fd08a'}" stroke="#fff"/><text x="${x(h)}" y="${yT(v)+(k>0?-10:20)}" fill="#e9f1f7" font-size="11" text-anchor="middle">${t}</text>`});
  s+=`<circle cx="${xs}" cy="${yT(tide(H[sel]))}" r="6" fill="#fff"/>`;
  // axe bas
