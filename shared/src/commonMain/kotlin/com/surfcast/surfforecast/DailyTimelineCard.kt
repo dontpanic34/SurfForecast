@@ -398,7 +398,7 @@ private fun DailyTimelineBody(
                                 modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt(), drop.roundToPx()) }.width(itemW),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                NavArrow(color, rotation, (fs * 1.5f * windArrowScale(windFeelKmh(hourly))).dp)
+                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * windArrowScale(windFeelKmh(hourly))).dp)
                                 if (isSel) Text(dirFr, fontSize = fs.sp, fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, lineHeight = (fs + 2f).sp)
                                 Text(
                                     SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = fs.sp,
@@ -607,6 +607,7 @@ private fun DailyCurveCanvas(
     val clock = rememberRainClock(rainActive)
     val halo = if (isDark) Color(0xFF0B121A) else Color.White
     val weekTextHalo = Color(0xFF0B121A)
+    val nowLabel = tr("Maintenant")
     val labelColor = if (isDark) Color.White else Color(0xFF14202B)
     Canvas(modifier = modifier) {
         val top = PLOT_TOP.dp.toPx()
@@ -662,7 +663,7 @@ private fun DailyCurveCanvas(
                 val seg = Path().apply { moveTo(p.x, p.y); cubicTo(mx, p.y, mx, c.y, c.x, c.y) }
                 val ri = (i - 2).coerceIn(0, (ratings.size - 1).coerceAtLeast(0))
                 val rating = ratings.getOrElse(ri) { SlotRating(50, false) }
-                drawPath(seg, color = conditionBand(rating).color(), style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round))
+                drawPath(seg, color = conditionBand(rating).color(), style = Stroke(2.6.dp.toPx(), cap = StrokeCap.Round))
             }
             // L'heure qu'il est : un petit point discret, sans texte, qui glisse sur la courbe. Le toucher choisit l'heure comme ailleurs.
             if (nowHour != null) {
@@ -675,11 +676,11 @@ private fun DailyCurveCanvas(
                     // taille et la période qui s'affichent à sa place. On l'omet s'il toucherait la taille de l'heure choisie.
                     val nowIdx = hours.indices.minByOrNull { kotlin.math.abs(hours[it].rawTime.hour - nowHour) }
                     val selX = pts.getOrNull(selectedIndex)?.x
-                    if (selectedIndex != nowIdx && (selX == null || kotlin.math.abs(selX - nx) > 26.dp.toPx())) {
-                        val style = TextStyle(color = Color.White, fontSize = 8.5.sp, fontWeight = FontWeight.Bold)
-                        val w = textMeasurer.measure("Now", style).size.width
+                    val style = TextStyle(color = Color.White, fontSize = 8.5.sp, fontWeight = FontWeight.Bold)
+                    val w = textMeasurer.measure(nowLabel, style).size.width
+                    if (selectedIndex != nowIdx && (selX == null || kotlin.math.abs(selX - nx) > w / 2f + 14.dp.toPx())) {
                         val tx = (nx - w / 2f).coerceIn(2.dp.toPx(), size.width - w - 2.dp.toPx())
-                        drawHaloTextAtBaseline(textMeasurer, "Now", style, weekTextHalo, tx, c.y - 8.dp.toPx())
+                        drawHaloTextAtBaseline(textMeasurer, nowLabel, style, weekTextHalo, tx, c.y - 8.dp.toPx())
                     }
                 }
             }

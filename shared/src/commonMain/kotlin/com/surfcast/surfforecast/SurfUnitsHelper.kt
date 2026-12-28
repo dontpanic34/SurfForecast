@@ -97,7 +97,8 @@ object SurfUnitsHelper {
 
     /** Teinte du texte du vent : les mêmes paliers, assombris sur fond clair pour rester lisibles. */
     fun windTextColor(windColor: Color, isDarkTheme: Boolean): Color {
-        if (isDarkTheme) return windColor
+        // Sur fond sombre, le rouge pur se lit mal : on l'éclaircit (chiffres et flèches).
+        if (isDarkTheme) return if (windColor == WIND_RED) WIND_RED_ON_DARK else windColor
         return when (windColor) {
             WIND_YELLOW -> Color(0xFFBF8F00)
             WIND_ORANGE -> Color(0xFFE65100)
@@ -111,6 +112,7 @@ object SurfUnitsHelper {
     val WIND_YELLOW = Color(0xFFFDD835)
     val WIND_ORANGE = Color(0xFFFF9800)
     val WIND_RED = Color(0xFFE53935)
+    val WIND_RED_ON_DARK = Color(0xFFFF7468)
 
     fun calculateWaveEnergy(heightMeters: Double, periodSeconds: Double): Int {
         val energy = 10.76 * (heightMeters * heightMeters) * periodSeconds

@@ -570,15 +570,26 @@ fun MainScreen(
                                                 drawCircle(color = AppColors.TideLow, radius = size.minDimension / 2f)
                                             }
                                             Spacer(modifier = Modifier.width(6.dp))
-                                            Text(
-                                                text = "$matchDateFormatted ${bestPatternMatch.hourlyModel.rawTime.hour} h ressemble à ta session du $refDateFormatted " +
-                                                    "(${sessionHoursLabel(bestPatternMatch.referenceSession.session)}, ${bestPatternMatch.referenceSession.microSpot.name}, ${bestPatternMatch.referenceSession.quiverBoard.model}), " +
-                                                    "ressemblance ${bestPatternMatch.score} % · " + tr("Comparer") + " ›",
-                                                fontSize = 12.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                color = onSurfaceColor.copy(alpha = 0.75f),
-                                                maxLines = 2
-                                            )
+                                            // Trois lignes : le score en gras et « Comparer › » à droite, puis la prévision, puis la session.
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                                    Text(
+                                                        "${bestPatternMatch.score} % " + tr("de ressemblance"),
+                                                        fontSize = 13.sp, fontWeight = FontWeight.Bold, color = onSurfaceColor,
+                                                        modifier = Modifier.weight(1f), maxLines = 1
+                                                    )
+                                                    Text(tr("Comparer") + " ›", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = AppColors.TideLow, maxLines = 1)
+                                                }
+                                                Text(
+                                                    tr("Prévision du") + " $matchDateFormatted · ${bestPatternMatch.hourlyModel.rawTime.hour} h",
+                                                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = onSurfaceColor.copy(alpha = 0.85f)
+                                                )
+                                                Text(
+                                                    tr("Session du") + " $refDateFormatted · ${bestPatternMatch.referenceSession.microSpot.name} · " +
+                                                        "${hmFr(bestPatternMatch.referenceSession.session.startTime)} – ${hmFr(bestPatternMatch.referenceSession.session.endTime)} · ${bestPatternMatch.referenceSession.quiverBoard.model}",
+                                                    fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.7f)
+                                                )
+                                            }
                                         }
                                     }
                     }
@@ -728,7 +739,8 @@ fun MainScreen(
                                         ModelsExplorerDialog(
                                             groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
                                             windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
-                                            initialHour = groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
+                                            // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
+                                            initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
                                             onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
                                             onDismiss = { showModels = false }
                                         )

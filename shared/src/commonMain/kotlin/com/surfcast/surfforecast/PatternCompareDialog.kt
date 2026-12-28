@@ -34,7 +34,7 @@ import kotlin.math.roundToInt
 /** La proximité d'une ligne : vert = proche, jaune = un peu différent, rouge = différent. */
 private enum class Gap(val color: Color) { Close(Color(0xFF38C976)), Near(Color(0xFFE8B43A)), Far(Color(0xFFE5533D)) }
 
-private fun hmFr(ms: Long): String {
+internal fun hmFr(ms: Long): String {
     val t = epochMillisToLocalDateTime(ms)
     return t.hour.toString() + " h" + (if (t.minute != 0) " " + t.minute.toString().padStart(2, '0') else "")
 }
