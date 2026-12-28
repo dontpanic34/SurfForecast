@@ -1,6 +1,13 @@
 # Journal des modifications
 
 
+## APK 1.0.1010 (unified) : vent choisi sur sa ligne, plus de trait vertical, marée sur le sable
+
+- Rangée du vent (Simple) : le vent de l'heure choisie est seul sur une ligne au-dessus ; les autres heures (une sur deux) restent sur la ligne du dessous, sans voisines effacées.
+- Curseur : plus de trait vertical, seulement le point sur la courbe et l'heure dessous.
+- Marée (Simple) : elle n'est plus une bande à part. L'eau de la houle continue jusqu'en bas et descend sur un sable fixe (plus la mer est haute, plus elle couvre le sable), avec un liseré clair au bord de l'eau. La courbe est lissée sur l'écran (plus de V sous les blocs de nuit) et sa hauteur est fixe, quel que soit le coefficient. Le ruban lever/coucher passe sous le sable. Textes de marée en blanc ombré.
+- État : compile, non vérifié sur téléphone.
+
 ## APK 1.0.1009 (unified) : page Jour sans la semaine, journée qui remplit l'écran
 
 - La semaine n'est plus dans la page Jour (elle a sa page Semaine ; toucher un jour y revient sur Jour).
