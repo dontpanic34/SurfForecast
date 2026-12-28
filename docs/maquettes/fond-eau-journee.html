@@ -50,7 +50,12 @@ function card(el){
  const g=el.querySelector('.g');
  const SAND_TOP=H-62, BOT=H;                    // haut du sable (là où arrive la pleine mer en A)
  const tideRange=mode==='A'?0.25*(H-40):0.40*(H-40);
- const waterY=h=>baseA+8+tide(h)*(BOT-baseA-30);   // bord de l'eau sur le sable : plus bas quand la marée est haute
+ // La marée se dessine sur la ligne de temps de l'écran : une valeur par case (la moyenne de la case, la nuit
+ // comprise), puis une courbe douce qui passe par le milieu des cases. Les blocs de nuit de 3 h ne font plus de pente brutale.
+ const TV=CELLS.map(([a,b])=>{let m=0;for(let i=0;i<=12;i++)m+=tide(a+(b-a)*i/12);return m/13});
+ const tideScr=h=>{const f=xOf(h)/360*CELLS.length-0.5,i=Math.floor(f),u=f-i,v=j=>TV[Math.max(0,Math.min(TV.length-1,j))];
+   const p0=v(i-1),p1=v(i),p2=v(i+1),p3=v(i+2);return Math.max(0,Math.min(1,0.5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u)))};
+ const waterY=h=>baseA+8+tideScr(h)*(BOT-baseA-30);   // bord de l'eau sur le sable : plus bas quand la marée est haute
  const k=mode==='A'?38:30;                       // px par mètre de houle
  const baseA=BOT-18-tideRange-10;                // zéro de l'axe de la houle = le haut du sable
  const crestY=h=>mode==='A'?baseA-sw(h)*k:waterY(h)-sw(h)*k;
