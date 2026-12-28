@@ -99,7 +99,7 @@ function card(el){
   const PY=Math.min(...[...Array(97)].map((_,k)=>crestY(k/4))), TH=Math.max(170,H-PY+4),   // l'image couvre toujours toute la hauteur de l'eau : jamais répétée en hauteur
     TW=TH*2048/512, EW=TH*1808/512;
   const fC=h=>cl((on(h)-3)/12), fM=h=>cl((on(h)-14)/8), fD=h=>cl((on(h)-22)/8);
-  s+=`<defs><pattern id="eau${id}" patternUnits="userSpaceOnUse" x="0" y="${PY}" width="${EW}" height="${TH}"><image href="img/b-eau-glassy.webp" width="${EW}" height="${TH}"/></pattern></defs>`;
+  s+=`<defs><pattern id="eau${id}" patternUnits="userSpaceOnUse" x="0" y="${baseA-2}" width="360" height="${H-baseA+2}"><image href="img/p-eau.webp" width="360" height="${H-baseA+2}" preserveAspectRatio="none"/></pattern></defs>`;
   s+=`<rect x="0" y="${PY}" width="360" height="${H-PY}" fill="url(#eau${id})"/>`;
   const calque=(k,img,f,dx,dy,op=1)=>{const gid=`cq${id}${k}`;let st='';for(let x=0;x<=360;x+=3)st+=`<stop offset="${x/360}" stop-color="#fff" stop-opacity="${(f(hOf(x))*op).toFixed(3)}"/>`;
     s+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">${st}</linearGradient><mask id="m${gid}"><rect width="360" height="${H}" fill="url(#${gid})"/></mask>
@@ -124,8 +124,8 @@ function card(el){
       for(let x=Math.max(0,Math.ceil(left));x<=Math.min(360,left+w);x++){const f=(x-left)/w*100,a=Math.floor(f),u=f-a,pp=P.p[Math.min(100,a)]*(1-u)+P.p[Math.min(100,a+1)]*u;env[x]=Math.max(env[x],pp*B.S*k)}}});
   s+=`<defs><linearGradient id="fw${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".97" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mw${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fw${id})"/></mask></defs>`;
   // seul le haut des vagues (crête et face) reste photo ; leur pied se fond dans l'eau de l'appli
-  s+=CQ;   // le clapot et les moutons texturent l'eau ; les vagues passent par-dessus, sans écume ajoutée
-  WV.sort((a,b)=>b.left-a.left).forEach(v=>s+=`<image href="img/${v.img}.webp" x="${v.left.toFixed(1)}" y="${v.top.toFixed(1)}" width="${v.w.toFixed(1)}" height="${v.hh.toFixed(1)}" mask="url(#mw${id})"/>`);
+  // vue en coupe : le vent se lit sur les vagues (propres, ridées, ventées), pas dans l'eau sous la surface
+  WV.sort((a,b)=>b.left-a.left).forEach(v=>s+=`<image href="img/${v.img}.webp" x="${v.left.toFixed(1)}" y="${v.top.toFixed(1)}" width="${v.w.toFixed(1)}" height="${v.hh.toFixed(1)}"/>`);
   // le liseré épouse le contour des vagues
   const lisY=x=>baseA-env[Math.max(0,Math.min(360,Math.round(x)))];
   let ld='';for(let x=0;x<=360;x++)ld+=(x?' L':'M')+x+' '+lisY(x).toFixed(1);
