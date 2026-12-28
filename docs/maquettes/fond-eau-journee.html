@@ -18,13 +18,13 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>Le fond de l'eau suit la journée</h1>
-<p class="i">Notre courbe ne change pas. <b>Le fond de l'eau suit la prévision heure par heure</b>, avec les 5 nouvelles images qui se répètent sans couture : la <b>taille des vagues</b> (petite, moyenne, grosse houle) se mélange selon la hauteur prévue, et le <b>vent</b> se pose par-dessus (clapot puis moutons) selon le vent de mer prévu. Journée simulée : 2 m venté le matin, 1,5 m vers midi, 1 m onshore l'après-midi, 1 m glassy le soir. Glisse le doigt ou la souris.</p>
+<p class="i">Notre courbe ne change pas. <b>Une vraie ligne de vague photo</b> remplit la mer : sa crête suit la courbe de houle (plus c'est gros, plus la face est haute) et elle écume quand le vent vient de la mer. Journée simulée : 2 m venté le matin, 1,5 m vers midi, 1 m onshore l'après-midi, 1 m glassy le soir. Glisse le doigt ou la souris.</p>
 <div class="wrap"><div class="col"><h2>La mer suit la prévision</h2><div class="card" data-mode="A"></div></div>
 <div class="notes"><b>Comment ça marche</b><ul>
-<li><b>Taille</b> : petite houle jusqu'à 1 m, moyenne vers 1,6 m, grosse à partir de 2,4 m ; entre deux, les images se fondent.</li>
-<li><b>Vent de mer</b> : clapot de 8 à 18 km/h, moutons au-delà (pleins à 28). Vent de terre ou pas de vent : la houle reste propre.</li>
-<li>Chaque heure a son mélange, calculé tous les 4 px : pas de coupure.</li>
-<li>Les bords des images ont été raccordés pour qu'elles se répètent sans couture.</li>
+<li>Une <b>ligne de vague photo</b> (Gemini/ChatGPT), détourée et répétée sans couture sur toute la largeur.</li>
+<li>Elle est dessinée en colonnes de 3 px : <b>sa crête suit la courbe de houle</b>, son pied suit la marée. Plus la houle est haute, plus la face est grande.</li>
+<li><b>Vent de mer</b> : la vague propre se fond dans la même vague qui écume (pleine à 22 km/h). Vent de terre : elle reste propre.</li>
+<li>Pas de coupure : chaque colonne a sa hauteur et son mélange.</li>
 </ul></div></div>
 <script>
 const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
@@ -86,8 +86,15 @@ function card(el){
       <pattern id="p${gid}" patternUnits="userSpaceOnUse" x="0" y="${y0}" width="${TW}" height="${TH}"><image href="img/${img}.webp" width="${TW}" height="${TH}" preserveAspectRatio="none"/></pattern></defs>`;
     s+=`<rect x="0" y="${y0}" width="360" height="${H-y0}" fill="url(#p${gid})" ${f?`mask="url(#m${gid})"`:''} ${blend?'style="mix-blend-mode:screen" opacity=".8"':''}/>`;}
   // plus la houle est grosse, plus la tuile est grande : les lignes de houle s'espacent vraiment
-  layer('houle-petite',null,0,false,110);layer('houle-moyenne',fM,1,false,170);layer('houle-grosse',fG,2,false,250);
-  layer('vent-clapot',fC,3,true,130);layer('vent-moutons',fW,4,true,150);
+  layer('houle-petite',null,0,false,110);
+  // La ligne de vague détourée, répétée sans couture, dessinée en colonnes de 3 px :
+  // chaque colonne est étirée en hauteur pour que la crête tombe sur la courbe de houle et le bas sur l'eau.
+  // Plus la houle est grosse, plus la face est haute. Le vent de mer fond la vague propre dans la vague qui écume.
+  const CF=0.185, TW=330, CW=3, fOn0=h=>cl((on(h)-8)/14), fOn=h=>{let m=0;for(let i=-6;i<=6;i++)m+=fOn0(h+i/6);return m/13};   // moyenne sur ±1 h : pas de coupure quand le vent tourne
+  for(let cx=0;cx<360;cx+=CW){const h=hOf(cx+CW/2),top0=crestY(h),bot=waterY(h)+8,ih=(bot-top0)/(1-CF),top=top0-CF*ih,ox=-(cx%TW),o=fOn(h);
+    const img=(n,op)=>`<image href="img/ligne-vague-${n}.webp" x="${ox}" y="${top.toFixed(1)}" width="${TW}" height="${ih.toFixed(1)}" preserveAspectRatio="none" ${op<1?`opacity="${op.toFixed(2)}"`:''}/><image href="img/ligne-vague-${n}.webp" x="${ox+TW}" y="${top.toFixed(1)}" width="${TW}" height="${ih.toFixed(1)}" preserveAspectRatio="none" ${op<1?`opacity="${op.toFixed(2)}"`:''}/>`;
+    s+=`<svg x="${cx}" y="0" width="${CW+0.6}" height="${H}" overflow="hidden">${img('propre',1)}${o>0.01?img('onshore',o):''}</svg>`;}
+
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
