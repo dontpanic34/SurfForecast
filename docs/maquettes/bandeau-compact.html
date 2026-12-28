@@ -57,7 +57,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <b class="h">Ce qui change dans la proposition</b>
 <ul>
 <li>Les marges et les espaces du bandeau sont réduits : environ un tiers de hauteur en moins, donc plus de prévision visible au-dessus.</li>
-<li>Houle, Vent et Marée restent toujours visibles, en trois cases.</li>
+<li>Houle, Vent et Marée restent toujours visibles, en trois cases, sans titre : les chiffres suffisent (mètres et secondes, km/h et direction, coefficient et flèche de marée).</li>
 <li>La ligne « LIVE » séparée disparaît : la mesure en direct est écrite en vert sous la prévision, avec sa source (« bouée Cap Ferret », « station Soulac »). On comprend que c'est une mesure et d'où elle vient. Toucher la case ouvre la fiche de la bouée ou de la station, comme aujourd'hui.</li>
 <li>Barre d'ensoleillement, heure choisie, lever et coucher : inchangés.</li>
 </ul>
@@ -72,9 +72,9 @@ const band=(old)=>`
  <div class="lab"><span>8 h 42</span><b>17:00</b><span>17 h 28</span></div>
  <div class="l1"><b>Actuellement 11 h</b><span>·</span><span class="v">Challengeant</span><span class="t">10:52 ↻</span></div>
  <div class="cells">
-  <div><small>Houle</small><b>2,3 m · 12 s</b>${old?'':'<em>bouée 3,1 m · 12 s</em>'}</div>
-  <div><small>Vent</small><b>20 km/h NO</b>${old?'':'<em>station 6 km/h NO</em>'}</div>
-  <div><small>Marée</small><b><span class="dot"></span>88 ▼ 14:13</b>${old?'':'<em style="color:var(--mute)">basse dans 3 h</em>'}</div>
+  <div>${old?'<small>Houle</small>':''}<b>2,3 m · 12 s</b>${old?'':'<em>bouée 3,1 m · 12 s</em>'}</div>
+  <div>${old?'<small>Vent</small>':''}<b>20 km/h NO</b>${old?'':'<em>station 6 km/h NO</em>'}</div>
+  <div>${old?'<small>Marée</small>':''}<b><span class="dot"></span>88 ▼ 14:13</b>${old?'':'<em style="color:var(--mute)">basse dans 3 h</em>'}</div>
  </div>
  ${old?'<div class="live"><span>LIVE</span><button>⚓ 3,1 m · 12 s</button><button>✈ 6 km/h NO</button></div>':''}
 </div>`;
