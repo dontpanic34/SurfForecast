@@ -53,7 +53,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .note ul{padding-left:20px;margin:6px 0}.note b{color:var(--ink)}
 .jt{display:flex;margin:6px 12px 2px;background:var(--card);border-radius:22px;padding:3px}
 .jt span{flex:1;text-align:center;padding:7px 0;border-radius:18px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}.jt span.on{background:var(--sky);color:#0b1622}
-.big{display:grid;grid-template-columns:1.2fr .8fr 1.05fr 1.05fr;padding:8px 8px 4px}.big b.tn{color:var(--yel);font-size:21px}.big>div{padding:0 4px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px 4px}.big b.tn{color:var(--yel);font-size:21px}.big>div{padding:0 4px}
 .big>div{padding:0 7px;border-left:1px solid #22344a}.big>div:first-child{border:0;padding-left:0}
 .big small{display:block;color:var(--mute);font-size:12px}.big b{font-size:27px;font-weight:800;color:var(--sky);line-height:1.1}.big b i{font-style:normal;font-size:14px;margin-left:2px}
 .big em{display:block;font-style:normal;color:var(--live);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -80,8 +80,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="big">
   <div id="harw" class="arw"><small>Houle <span class="kjt">1277 kJ</span></small><b id="bh">2,0<i>m</i></b><span class="ar1" style="color:var(--sky);transform:rotate(26deg)">➤</span><span class="ln2 v2">0,6 m <span class="ar2" style="transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh"></em></div>
   <div><small>Période</small><b id="bp">12<i>s</i></b><span class="ln2 v2">8 s</span><em></em></div>
-  <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="ln2"><span id="bvl">NO</span> · <span id="br">raf. 17</span></span><em id="lv"></em></div>
-  <div><small>Marée</small><b id="tn" class="tn">▲20:44</b><span class="ln2" id="ts2">Montante · 88</span></div>
+  <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="ln2"><span id="bvl">NO</span> · <span id="br">rafales 17</span></span><em id="lv"></em></div>
  </div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
  <svg id="g" viewBox="0 100 390 214" aria-label="Graphique de la journée"></svg>
@@ -151,12 +150,12 @@ function draw(){
  const mar=[[1.67,'1:40','bas'],[8.22,'8:13','haut'],[14.22,'14:13','bas'],[20.73,'20:44','haut']];
  const up=tide(H[sel]+0.2)>tide(H[sel]);const nx=mar.findIndex(m=>m[0]>H[sel]);
  // petite courbe ondulée : où on en est dans la marée ; la courbe passe en bleu quand ça monte, en vert quand ça descend
- const ty=h=>292-9*tide(h);let tp='';for(let k=0;k<=72;k++){const h=4+18*k/72;tp+=(k?' L':'M')+x(h).toFixed(1)+','+ty(h).toFixed(1)}
+ const ty=h=>292-9*tide(h);let tp='';for(let k=0;k<=72;k++){const h=7.6+14.4*k/72;tp+=(k?' L':'M')+x(h).toFixed(1)+','+ty(h).toFixed(1)}
  s+=`<path d="${tp}" fill="none" stroke="#7ab8f0" stroke-opacity=".55" stroke-width="1.6"/>`;
  mar.filter(m=>m[0]>=4&&m[0]<=22).forEach(m=>{const hi=m[2]=='haut',xx=x(m[0]);s+=`<text x="${xx}" y="${hi?279:310}" fill="#8ea3b4" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
  s+=`<circle cx="${xs}" cy="${ty(H[sel])}" r="4.5" fill="${up?'#4a9bf0':'#38c976'}" stroke="#fff" stroke-width="1.5"/>`;
  // la 4e case : prochaine marée, sens, coefficient
- document.getElementById('tn').innerHTML=nx>=0?(mar[nx][2]=='haut'?'▲':'▼')+mar[nx][1]:'';document.getElementById('ts2').innerHTML=`<span style="color:${up?'#4a9bf0':'#38c976'}">${up?'Montante':'Descendante'}</span> · 88`;
+ s+=`<text x="10" y="288" fill="#8ea3b4" font-size="10.5" font-weight="700">Marée</text><text x="10" y="302" fill="${up?'#4a9bf0':'#38c976'}" font-size="11.5" font-weight="800">${up?'montante':'descendante'} <tspan fill="#e9f1f7">88</tspan></text>`;
  // curseur
  s=`<rect width="390" height="520" fill="#0e1a26"/>`+s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
  g.innerHTML=s;
@@ -165,7 +164,7 @@ function draw(){
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=wind[sel]+'<i>km/h</i>';document.getElementById('bv').style.color=wcol(wind[sel]);
- document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='raf. '+gust[sel];
+ document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='rafales '+gust[sel];
  // la mesure en direct ne vaut que pour maintenant
  const isNow=H[sel]==now;document.getElementById('lh').innerHTML=isNow?'bouée 3,1 m · 12 s':'';document.getElementById('lv').innerHTML=isNow?'station 6 km/h NO':'';
  document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
