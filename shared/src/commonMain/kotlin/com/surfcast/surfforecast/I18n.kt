@@ -145,6 +145,8 @@ private val CORE: Map<String, List<String>> = mapOf(
     "cette semaine" to t("this week", "diese Woche", "deze week", "esta semana"),
     "ressenti" to t("felt", "gefühlt", "gevoeld", "sensación"),
     "de ressemblance" to t("match", "Ähnlichkeit", "gelijkenis", "de parecido"),
+    "bouée" to t("buoy", "Boje", "boei", "boya"),
+    "station" to t("station", "Station", "station", "estación"),
     "Prévision du" to t("Forecast for", "Vorhersage für", "Voorspelling voor", "Previsión del"),
     "Session du" to t("Session of", "Session vom", "Sessie van", "Sesión del"),
     "Comparer" to t("Compare", "Vergleichen", "Vergelijken", "Comparar"),
