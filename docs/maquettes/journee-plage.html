@@ -18,17 +18,16 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>La journée en « plage vue de côté »</h1>
-<p class="i">Une seule bande de 0 h à 24 h. <b>Le sable</b> en bas. <b>L'eau monte et descend sur le sable</b> : c'est la marée. <b>Les vagues</b> sont posées sur l'eau, et leur hauteur suit la houle (le haut est la courbe orange). <b>Une seule mer pour toute la journée</b> : celle des conditions du jour (le vent le plus fréquent entre le lever et le coucher) ; elle ne change pas quand tu glisses le doigt. Le vent de chaque heure reste lisible par les flèches colorées. Le trait de l'heure suit le doigt ; l'heure est juste sous le point de la houle. Deux façons de régler l'échelle, côte à côte. Glisse le doigt ou la souris.</p>
+<p class="i">Une seule bande de 0 h à 24 h. <b>Le sable est fixe</b>, en bas. <b>La mer part des vagues et descend sur le sable</b> : le bord de l'eau est la marée (marée haute : l'eau arrive presque en bas, peu de sable ; marée basse : la plage se découvre). Le haut des vagues suit la houle (la courbe orange). Une seule mer pour la journée, celle des conditions du jour. L'heure est juste sous le point de la houle. Glisse le doigt ou la souris.</p>
 <div class="wrap">
- <div class="col"><h2>A. Axe de la houle fixe</h2><p class="s">En bas, la plage : l'eau monte sur le sable (marée haute, plus de sable) ou se retire (marée basse, la plage se découvre). Au-dessus, les vagues sur un axe fixe (1, 2, 3 m), comme aujourd'hui.</p><div class="card" data-mode="A"></div></div>
- <div class="col"><h2>B. Houle posée sur l'eau</h2><p class="s">La marée bouge plus (40 % de la hauteur) et les vagues partent de la surface de l'eau. Pas d'axe : une petite toise au curseur dit la hauteur.</p><div class="card" data-mode="B"></div></div>
+ <div class="col"><h2>La mer descend sur le sable</h2><p class="s">Le sable est fixe, en bas. La mer part des vagues et descend dessus : marée haute, l'eau arrive presque en bas et il reste peu de sable ; marée basse, elle remonte et la plage se découvre.</p><div class="card" data-mode="A"></div></div>
  <div class="notes"><b>À regarder</b><ul>
-  <li><b>La marée</b> : plus de courbe à part ; c'est le niveau de l'eau sur le sable. Pleine et basse mer, et le coef, sont écrits sur la ligne de l'eau.</li>
+  <li><b>La marée</b> : le bord de l'eau sur le sable. Il descend quand la marée monte (pleine mer à 7:12 et 19:36 : presque plus de sable) et remonte à la basse mer (13:24 : grande plage).</li>
   <li><b>La houle</b> : la bande de vagues gonfle quand la houle monte (ici vers 14 h).</li>
   <li><b>Le vent</b> : une seule texture pour toute la bande, celle des conditions du jour (pas de patchwork). Pour la journée entière, ce sont les flèches colorées en haut.</li>
   <li><b>Le ciel</b> reste le fond (nuages, pluie).</li>
   <li>Le ruban du jour et la bande de marée disparaissent : la nuit est un voile sombre sur toute la bande.</li>
-  <li>Le choix entre A et B : A garde une lecture précise de la houle ; B montre mieux que la marée change le spot.</li>
+  
  </ul></div>
 </div>
 <script>
@@ -48,9 +47,9 @@ function card(el){
  const g=el.querySelector('.g');
  const SAND_TOP=H-62, BOT=H;                    // haut du sable (là où arrive la pleine mer en A)
  const tideRange=mode==='A'?0.25*(H-40):0.40*(H-40);
- const waterY=h=>BOT-18-tide(h)*tideRange;      // surface de l'eau (marée)
+ const waterY=h=>baseA+8+tide(h)*(BOT-baseA-30);   // bord de l'eau sur le sable : plus bas quand la marée est haute
  const k=mode==='A'?38:30;                       // px par mètre de houle
- const baseA=BOT-18-tideRange;                   // A : zéro de l'axe = la pleine mer
+ const baseA=BOT-18-tideRange-10;                // zéro de l'axe de la houle = le haut du sable
  const crestY=h=>mode==='A'?baseA-sw(h)*k:waterY(h)-sw(h)*k;
  const waveBot=h=>mode==='A'?baseA:BOT;
  function path(f,step=0.25){let d='';for(let h=0;h<=24.001;h+=step)d+=(h?' L':'M')+xOf(h).toFixed(1)+' '+f(h).toFixed(1);return d}
@@ -58,14 +57,14 @@ function card(el){
   const id=mode;let s=`<defs>
    <linearGradient id="n${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR-.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="${(SR+.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS-.6)/24}" stop-color="#0b1624" stop-opacity="0"/><stop offset="${(SS+.8)/24}" stop-color="#0b1624" stop-opacity=".55"/><stop offset="1" stop-color="#0b1624" stop-opacity=".55"/></linearGradient>
    <linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8aa3"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
-   <clipPath id="wv${id}"><path d="${path(crestY)} L360,${waveBot(24)} L0,${waveBot(0)}Z"/></clipPath>
+   <clipPath id="wv${id}"><path d="${path(crestY)} L360,${waterY(24)} ${(()=>{let d='';for(let h=24;h>=0;h-=0.25)d+=' L'+xOf(h).toFixed(1)+' '+waterY(h).toFixed(1);return d})()} Z"/></clipPath>
    <clipPath id="wt${id}"><path d="${path(waterY)} L360,${BOT} L0,${BOT}Z"/></clipPath>
   </defs>`;
   s+=`<rect width="360" height="${H}" fill="url(#sk${id})"/>`;
   // nuages simples
   [[60,52,40],[190,40,55],[300,64,36]].forEach(([x,y,r])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.32}" fill="#fff" opacity=".35"/>`);
   // le sable (la plage en pente douce vers la gauche)
-  s+=`<image href="img/sable.webp" x="0" y="${mode==='A'?baseA:BOT-tideRange-30}" width="360" height="${mode==='A'?BOT-baseA:tideRange+30}" preserveAspectRatio="xMidYMid slice"/>`;
+  s+=`<image href="img/sable.webp" x="0" y="${baseA}" width="360" height="${BOT-baseA}" preserveAspectRatio="xMidYMid slice"/>`;
   // les vagues : texture de surface selon le vent, par tranches d'heures
   s+=`<g clip-path="url(#wv${id})">`;
   // une seule mer pour toute la journée : celle des conditions du jour (le vent le plus fréquent de jour), fixe
@@ -73,9 +72,9 @@ function card(el){
    s+=`<image href="img/surface-${kd}.webp" x="0" y="${y0}" width="360" height="${H}" preserveAspectRatio="xMidYMin slice"/>`;}
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
-  s+=`<g clip-path="url(#wt${id})"><image href="img/eau.webp" x="0" y="${BOT-tideRange-24}" width="360" height="${tideRange+24}" preserveAspectRatio="none" opacity=".9"/></g>`;
+  
   // la ligne de l'eau, et l'écume au bord
-  s+=`<path d="${path(waterY)}" fill="none" stroke="#e9fbff" stroke-width="1.4" opacity=".75"/>`;
+  s+=`<path d="${path(waterY)}" fill="none" stroke="#f4fdff" stroke-width="3.5" opacity=".55"/><path d="${path(waterY)}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>`;
   // la crête de la houle
   s+=`<path d="${path(crestY)}" fill="none" stroke="#ff9a3c" stroke-width="3"/>`;
   // la nuit
@@ -83,7 +82,7 @@ function card(el){
   // axe A
   if(mode==='A')[1,2,3].forEach(v=>s+=`<text x="4" y="${baseA-v*k+4}" font-size="11" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.6" paint-order="stroke">${v}</text>`);
   // marée : étiquettes sur la ligne de l'eau
-  [[7.2,'7:12 pleine'],[13.4,'13:24 basse'],[19.6,'19:36 pleine']].forEach(([h,t])=>{const lab=t.split(' ');s+=`<text x="${xOf(h)}" y="${waterY(h)+14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f2fbff" stroke="#08303a" stroke-width="2.4" paint-order="stroke">${lab[0]}</text>`});
+  [[7.2,'7:12 pleine'],[13.4,'13:24 basse'],[19.6,'19:36 pleine']].forEach(([h,t])=>{const lab=t.split(' ');s+=`<text x="${xOf(h)}" y="${Math.min(waterY(h)+14,H-16)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f2fbff" stroke="#08303a" stroke-width="2.4" paint-order="stroke">${lab[0]}</text>`});
   s+=`<text x="354" y="${H-5}" text-anchor="end" font-size="11.5" font-weight="900" fill="#fff" stroke="#3a2a12" stroke-width="2.6" paint-order="stroke">coef 72</text>`;
   s+=`<text x="${xOf(SR)}" y="${H-5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#3a2a12" stroke-width="2.4" paint-order="stroke">↑ 8:38</text><text x="${xOf(SS)}" y="${H-5}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#3a2a12" stroke-width="2.4" paint-order="stroke">17:36 ↓</text>`;
   // le vent en haut
