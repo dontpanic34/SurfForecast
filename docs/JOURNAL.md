@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Nuages Gemini** : planche de 8 nuages découpée en `nuage-*.webp` dans `docs/maquettes/images-generees/` (fond transparent, 240 à 310 px de large). Reste le voile couvert.
 - **Images Gemini rangées** dans `docs/maquettes/images-generees/` (sable, eau, 4 plans d'eau, 9 vagues petites, grosses et massives, plus une grosse offshore de rechange). Intégration dans l'appli quand les nuages seront arrivés (choix du propriétaire : tout à la fin).
 - **Images Gemini, premier lot** : sable, eau, plans d'eau et 3 petites vagues reçus ; vagues vues de face retenues ; 3 et 8 à refaire ; prompt de la suite dans `textures-a-generer.md`.
 - **Maquette `nuages.html`** : cinq états nets de couverture (dégagé, quelques nuages, éclaircies, très nuageux, couvert) ; nuages séparés jusqu'à 80 %, ciel qui passe du bleu au gris, soleil éclatant puis voilé puis caché. Prompt des nuages ajouté (images 23 à 31). À valider.
