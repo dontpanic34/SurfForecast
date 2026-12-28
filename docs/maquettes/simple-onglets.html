@@ -29,7 +29,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 #g{display:block;width:calc(100% - 24px);margin:0 12px;border-radius:8px;touch-action:none;cursor:ew-resize;user-select:none}
 .sim{margin:0;padding:10px 14px;border-top:1px solid #1e2e3e}
 .sim .r1{display:flex;align-items:center;gap:8px}
-.sim .r1 b{font-size:17px;flex:1}.sim .r1 a{color:var(--sky);font-weight:700;text-decoration:none}
+.sim .r1 b{font-size:17px}.sim .r1 .d1{flex:1;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sim .r1 a{color:var(--sky);font-weight:700;text-decoration:none}
 .sim .d{color:var(--mute);font-size:13px;padding-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--live);display:inline-block}
 .houle{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid #1e2e3e}
@@ -85,8 +85,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
  <svg id="g" viewBox="0 100 390 222" aria-label="Graphique de la journée"></svg>
  <div class="sim">
-  <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
-  <div class="d">Mar. 29 à 11 h ↔ ta session du 30 nov. à 14 h · Xero</div>
+  <div class="r1"><span class="dot"></span><b>90 %</b><span class="d1">mar. 29, 11 h › 30 nov. 14 h</span><a href="#">Comparer ›</a></div>
  </div>
  <div class="band">
   <div class="sun" id="sun"></div>
