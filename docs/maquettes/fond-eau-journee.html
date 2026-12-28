@@ -14,13 +14,13 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860
 .big{display:flex;padding:4px 8px 0;text-align:center}.big div{flex:1}.big small{display:block;font-size:12px;color:#eef3f7;font-weight:600}
 .big b{font-size:28px;font-weight:900;color:#fff}.big i{font-style:normal;font-size:13px;color:#fff}
 .t{text-shadow:0 1px 2px #000c}
-.notes{max-width:340px;color:#c6d3de;font-size:13px}.notes li{margin:0 0 7px}
+.notes{max-width:380px;color:#c6d3de;font-size:13px}.bl{background:#111c29;border-radius:10px;padding:8px 10px;margin:8px 0 10px}.bl b{display:block;margin-bottom:4px;color:#fff}.bl label{display:flex;align-items:center;gap:8px;margin:4px 0}.bl input{flex:1}.bl select{flex:1;background:#0b1624;color:#dfe8f0;border:1px solid #2a3a4c;border-radius:6px;padding:3px}.notes li{margin:0 0 7px}
 svg{display:block;touch-action:none}
 </style></head><body>
 <h1>Le fond de l'eau suit la journée</h1>
 <p class="i">Notre courbe ne change pas. <b>La journée est coupée en 4 blocs</b> (matin, midi, après-midi, soir ; la nuit prend le bloc voisin). Chaque bloc a <b>un plan d'eau</b> choisi selon le vent et <b>une vague</b> choisie selon la taille et la période, fondus sur environ 25 px aux limites. L'horizon de la vague est sur la courbe, et sa hauteur suit la houle. Journée simulée : 2 m venté courte période le matin, 1,5 m vers midi, 1 m onshore longue période l'après-midi, 1 m glassy le soir.</p>
 <div class="wrap"><div class="col"><h2>La mer suit la prévision</h2><div class="card" data-mode="A"></div></div>
-<div class="notes"><b>Les 4 blocs de cette journée</b><ul id="blocs"></ul><b>Les règles</b><ul><li>Taille : petite &lt; 1 m, moyenne &lt; 1,8 m, grosse &lt; 3 m, énorme au-delà.</li><li>Période : longue à partir de 10 s (une seule ligne), courte en dessous (lignes serrées).</li><li>Vent de mer : glassy &lt; 5 km/h (ou vent de terre), ridée &lt; 12, hachée &lt; 22, démontée au-delà.</li></ul></div></div>
+<div class="notes"><b>Régler chaque bloc</b><div id="ctl"></div><b>Ce que ça choisit</b><ul id="blocs"></ul><b>Les règles</b><ul><li>Taille : petite &lt; 1 m, moyenne &lt; 1,8 m, grosse &lt; 3 m, énorme au-delà.</li><li>Période : longue à partir de 10 s (une seule ligne), courte en dessous (lignes serrées).</li><li>Vent de mer : glassy &lt; 5 km/h (ou vent de terre), ridée &lt; 12, hachée &lt; 22, démontée au-delà.</li></ul></div></div>
 <script>
 const W=360,H=250,X0=0,X1=360,SR=8.6,SS=17.6;
 // Ligne de temps de l'appli : heures de jour une par une, nuit par blocs de 3 heures.
@@ -29,11 +29,16 @@ const CELLS=(()=>{const c=[];const lo=Math.floor(SR),hi=Math.ceil(SS);let h=0;wh
 const xOf=h=>{h=Math.max(0,Math.min(24,h));let i=CELLS.findIndex(([a,b])=>h>=a&&h<b);if(i<0)i=CELLS.length-1;const [a,b]=CELLS[i];return X0+(X1-X0)*(i+(h-a)/(b-a))/CELLS.length};
 const hOf=x=>{const f=Math.max(0,Math.min(.9999,(x-X0)/(X1-X0)))*CELLS.length,i=Math.floor(f),[a,b]=CELLS[i];return a+(f-i)*(b-a)};
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-const sw=h=>2.0-0.5*sm(8.5,11,h)-0.5*sm(11.5,14,h);              // 2 m le matin, 1,5 m vers midi, 1 m l'après-midi
-const wind=h=>Math.round(h<14.5?30-10*sm(9,12,h):20-15*sm(15,17.5,h));
+// Les 4 blocs du jour (le jour coupé en 4 parts égales ; la nuit prend le bloc voisin) et leurs réglages (modifiables à droite).
+const BND=[SR+(SS-SR)/4,SR+(SS-SR)/2,SR+3*(SS-SR)/4];
+// S : houle (m) ; P : période (s) ; V : vent en km/h, positif = vent de mer, négatif = vent de terre
+const CFG=[{S:2.0,P:8,V:30},{S:1.5,P:8,V:18},{S:1.0,P:12,V:18},{S:1.0,P:12,V:-5}];
+const blend=f=>h=>{let v=f(CFG[0]);for(let i=0;i<3;i++)v+=(f(CFG[i+1])-f(CFG[i]))*sm(BND[i]-0.9,BND[i]+0.9,h);return v};
+const sw=blend(c=>c.S), perH=blend(c=>c.P), windS=blend(c=>c.V);
+const wind=h=>Math.round(Math.abs(windS(h)));
 const kind=h=>'ridee';
 const tide=h=>0.5-0.5*Math.cos((h-1.0)/12.4*2*Math.PI);           // 0 basse, 1 pleine (pleine vers 7:12 et 19:36)
-const dirOf=h=>h<16?270:90;
+const dirOf=h=>windS(h)>=0?270:90;
 // Le fond de l'eau suit la taille des vagues et le vent : une image par période, fondues l'une dans l'autre.
 const SEGS=[[0,13,'grosse-on'],[13,16.5,'petite-on'],[16.5,24,'petite-off']];
 function card(el){
@@ -73,8 +78,7 @@ function card(el){
   // La journée en 4 blocs (le jour coupé en 4 parts égales ; la nuit prend le bloc voisin).
   // Chaque bloc : UN plan d'eau (le vent) + UNE vague (la taille et la période), choisis sur la moyenne du bloc.
   const on=h=>dirOf(h)===270?wind(h):0, cl=x=>Math.max(0,Math.min(1,x));
-  const per=h=>h<12.5?8:12;                                   // courte période le matin venté, longue ensuite
-  const BND=[SR+(SS-SR)/4,SR+(SS-SR)/2,SR+3*(SS-SR)/4];
+  const per=perH;
   const BL=[[SR,BND[0]],[BND[0],BND[1]],[BND[1],BND[2]],[BND[2],SS]].map(([a,b])=>{
     let S=0,P=0,O=0,n=0;for(let h=a;h<=b;h+=0.25){S+=sw(h);P+=per(h);O+=on(h);n++}S/=n;P/=n;O/=n;
     const taille=S<1.05?'petite':S<1.8?'moyenne':S<3?'grosse':'enorme', periode=P>=10?'longue':'courte';
@@ -84,7 +88,7 @@ function card(el){
   const XB=BND.map(xOf), F=12;                                // fondu : 12 px de chaque côté d'une limite
   const wOf=(i,x)=>(i===0?1:cl((x-(XB[i-1]-F))/(2*F)))*(i===3?1:cl(((XB[i]+F)-x)/(2*F)));
   s+=`<defs><linearGradient id="fv${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mv${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fv${id})"/></mask></defs>`;
-  const CW=3, TWe=560, TWv=300, HZ=45/398;                    // largeur d'une tuile de plan d'eau, de vague ; horizon dans la tuile vague
+  const CW=2, TWe=560, TWv=300, HZ=45/398;                    // largeur d'une tuile de plan d'eau, de vague ; horizon dans la tuile vague
   for(let cx=0;cx<360;cx+=CW){const h=hOf(cx+CW/2),c0=crestY(h),wy=waterY(h);let col='',first=true;
     for(let i=0;i<4;i++){const w=wOf(i,cx+CW/2);if(w<0.01)continue;const B=BL[i],op=first?1:w;first=false;
       const tile=(href,TW,y,hh,mask)=>[-(cx%TW),-(cx%TW)+TW].map(x=>`<image href="img/${href}.webp" x="${x}" y="${y.toFixed(1)}" width="${TW}" height="${hh.toFixed(1)}" preserveAspectRatio="none" ${mask?`mask="url(#mv${id})"`:''} ${op<1?`opacity="${op.toFixed(2)}"`:''}/>`).join('');
@@ -94,8 +98,6 @@ function card(el){
       const D=45+sw(h)*42, ih=D/(1-HZ);
       col+=tile('b-'+B.vague,TWv,c0-HZ*ih,ih,true);}
     s+=`<svg x="${cx}" y="0" width="${CW+0.6}" height="${H}" overflow="hidden">${col}</svg>`;}
-  // limites des blocs (repère discret)
-  BL.forEach((B,i)=>{const xa=Math.max(0,xOf(B.a)),xb=xOf(B.b);s+=`<text x="${(xa+xb)/2}" y="${waterY((B.a+B.b)/2)-6}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="#0b1624" stroke-width="2.5" paint-order="stroke" opacity=".85">${['Matin','Midi','Après-midi','Soir'][i]}</text>`});
   s+=`</g>`;
   // l'eau (la marée) : le corps de la mer, sous les vagues
   
@@ -124,12 +126,23 @@ function card(el){
   g.innerHTML=s;
   el.querySelector('.hv').textContent=sw(sel).toFixed(1).replace('.',',');el.querySelector('.wv').textContent=wind(sel);
  }
- draw();
+ el.__draw=draw;draw();
  function mv(e){const r=g.getBoundingClientRect();sel=Math.min(23.99,hOf((e.clientX-r.left)*360/r.width));draw()}
  g.addEventListener('pointerdown',e=>{drag=true;g.setPointerCapture(e.pointerId);mv(e)});g.addEventListener('pointermove',e=>{if(drag)mv(e)});
  g.addEventListener('pointerup',()=>{drag=false;const c=CELLS.find(([a,b])=>sel>=a&&sel<b);sel=c[1]-c[0]>1?(c[0]+c[1])/2:Math.floor(sel)+.5;draw()});
 }
 document.querySelectorAll('.card').forEach(card);
 
-setTimeout(()=>{const L=document.getElementById('blocs');if(L&&window.__BL)L.innerHTML=window.__BL.map((B,i)=>`<li><b>${['Matin','Midi','Après-midi','Soir'][i]}</b> : houle ${B.S.toFixed(1)} m → vague ${B.taille} ${B.periode} période, mer ${B.eau}</li>`).join('')},50);
+function liste(){const L=document.getElementById('blocs');if(L&&window.__BL)L.innerHTML=window.__BL.map((B,i)=>`<li><b>${['Matin','Midi','Après-midi','Soir'][i]}</b> : houle ${B.S.toFixed(1).replace('.',',')} m → vague ${({petite:'petite',moyenne:'moyenne',grosse:'grosse',enorme:'énorme'})[B.taille]}, ${B.periode} période ; mer ${({glassy:'glassy',ridee:'ridée',hachee:'hachée',demontee:'démontée'})[B.eau]}</li>`).join('')}
+// Réglages : pour chaque bloc, la houle, la période et le vent
+(function(){const N=['Matin','Midi','Après-midi','Soir'],C=document.getElementById('ctl');
+ const VENTS=[[-5,'Vent de terre (glassy)'],[0,'Pas de vent (glassy)'],[10,'Vent de mer 10 km/h (ridée)'],[18,'Vent de mer 18 km/h (hachée)'],[30,'Vent de mer 30 km/h (démontée)']];
+ C.innerHTML=CFG.map((c,i)=>`<div class="bl"><b>${N[i]}</b>
+  <label>Houle <input type="range" min="0.5" max="4" step="0.1" value="${c.S}" data-i="${i}" data-k="S"><span>${c.S.toFixed(1).replace('.',',')} m</span></label>
+  <label>Période <select data-i="${i}" data-k="P"><option value="8" ${c.P<10?'selected':''}>courte (8 s)</option><option value="12" ${c.P>=10?'selected':''}>longue (12 s)</option></select></label>
+  <label>Vent <select data-i="${i}" data-k="V">${VENTS.map(([v,l])=>`<option value="${v}" ${v===c.V?'selected':''}>${l}</option>`).join('')}</select></label></div>`).join('');
+ C.addEventListener('input',e=>{const x=e.target;if(!x.dataset.k)return;CFG[+x.dataset.i][x.dataset.k]=+x.value;
+   if(x.dataset.k==='S')x.nextElementSibling.textContent=(+x.value).toFixed(1).replace('.',',')+' m';
+   document.querySelectorAll('.card').forEach(c=>c.__draw&&c.__draw());liste()});})();
+setTimeout(liste,50);
 </script></body></html>
