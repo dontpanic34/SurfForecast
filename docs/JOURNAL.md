@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Maquette `journee-curseur.html`** : la barre des heures du bas intégrée à la journée (trait vertical qui suit le doigt, heure sous le point de la houle, ruban du jour fin sous la mer), rangée du vent réservée (la houle ne monte plus dedans), axe à 3 graduations sans pointillés, phrase Actuellement seulement aujourd'hui. À valider.
 - **Reflets ChatGPT** reçus (`reflet-matin`, `reflet-jour`, `reflet-couvert`, fond transparent) ; la nuit reprendra le reflet du jour assombri.
 - **Voile couvert** reçu (`voile-couvert.webp`) : toutes les images indispensables sont là ; seuls les reflets (facultatifs) manquent.
 - **Nuages Gemini** : planche de 8 nuages découpée en `nuage-*.webp` dans `docs/maquettes/images-generees/` (fond transparent, 240 à 310 px de large). Reste le voile couvert.
