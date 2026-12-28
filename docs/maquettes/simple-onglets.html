@@ -156,7 +156,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Un seul encart</b> : plus de rectangle du graphique posé dans un encart. Le ciel de la journée (nuages, soleil, pluie, comme dans l'appli) passe derrière tout, de la date jusqu'à la marée, dans un encart aux coins arrondis.</li>
 <li><b>Mer et plage texturées</b> : en attendant des images générées (Gemini ou ChatGPT), un reflet sur l'eau et un grain de sable remplacent les aplats.</li>
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
-<li><b>Ligne date et météo allégée</b> : « Lun. 28 · 17 h  ⛅ 15°  eau 13° » ; la pluie (mm) seulement s'il pleut, l'UV seulement à partir de 3 ; plus de pourcentage de nuages (le ciel du fond le montre déjà).</li>
+<li><b>Ligne date et météo</b> : « Lun. 28 · 17 h  ⛅ 15°  ☁ 65 %  UV 1 » (la pluie en mm remplace les nuages quand il pleut).</li>
+<li><b>Température de l'eau dans la mer</b> du graphique, en bas à droite (« 🌡 13° »), là où on la cherche.</li>
 <li><b>Ligne date et météo</b> : « Lun. 28 déc. · 17 h », puis la météo de l'heure choisie (ciel et ressenti, eau, nuages ou pluie, UV). Le titre en orange ne garde que la note (« Challengeant »).</li>
 <li><b>Actuellement réduit</b> : la barre des heures (plus fine) et la phrase en entier, sur deux lignes au plus (« 🌙 Cette nuit : … » la nuit, la phrase de l'heure en cours le jour). Plus de titre « Actuellement 18 h · Nuit », plus de grande marge.</li>
 <li><b>Marée couleur plage</b> : sous la mer, une bande de sable avec la courbe de marée en clair ; l'eau ne sert plus qu'à la houle.</li>
@@ -246,6 +247,7 @@ function draw(){
  
  const pts=H.map((h,i)=>`${x(h)},${yW(wave[i])}`);
  const seaB=tvar=='A'?322:270;if(tvar=='S')s+=`<defs><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6646"/><stop offset="1" stop-color="#4f4029"/></linearGradient></defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .22 0"/></filter><filter id="ripl"><feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18"/></filter><clipPath id="seaclip"><path id="seap"/></clipPath><rect x="0" y="270" width="390" height="52" fill="url(#sand)"/><rect x="0" y="270" width="390" height="52" filter="url(#grain)"/>`;s+=`<path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z" fill="url(#sea)"/><clipPath id="sc2"><path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z"/></clipPath><rect x="0" y="150" width="390" height="${seaB-150}" filter="url(#ripl)" clip-path="url(#sc2)"/>`;
+ s+=`<text x="382" y="${seaB-7}" fill="#d8f1f4" font-size="10.5" font-weight="800" text-anchor="end" stroke="#0a3442" stroke-width="2.5" paint-order="stroke">🌡 13°</text>`;
  if(fond=='C'){const c=cond(),xv=x(H[sel]),top=yW(wave[sel]),vh=seaB-top,bx=xv-70;
   s+=`<g clip-path="url(#sc2)" opacity=".75">`;
   if(c.W=='side')for(let i=0;i<30;i++){const yy=top+8+((i*37)%(vh-10)),xx=(i*53)%390;s+=`<line x1="${xx}" y1="${yy}" x2="${xx+14}" y2="${yy-3}" stroke="#fff" stroke-opacity=".45"/>`}
@@ -286,7 +288,7 @@ function draw(){
  drawDays();document.getElementById('selh').textContent=H[sel]+':00';
  {const h=H[sel],air=[9,9,9,10,11,12,13,14,15,15,16,16,15,15,14,13,12,11,10][sel],uv=[0,0,0,0,1,1,2,2,3,3,2,2,1,1,0,0,0,0,0][sel],rain=h>=19&&h<=20?0.6:0,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];
   const ic=h<9||h>17?'🌙':rain?'🌧️':cl>70?'☁️':cl>40?'⛅':'☀️';
-  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span class="m">eau 13°</span>${rain?`<span>💧 ${String(rain).replace('.',',')} mm</span>`:''}${uv>=3?`<span style="color:#f2c14e">UV ${uv}</span>`:''}`;}
+  document.getElementById('wx').innerHTML=`<span class="t">${ic} ${air}°</span><span>${rain?'💧 '+String(rain).replace('.',',')+' mm':'☁ '+cl+' %'}</span><span style="color:${uv>=3?'#f2c14e':'#8fd18f'}">UV ${uv}</span>`;}
  document.getElementById('bh').innerHTML=wave[sel].toFixed(1).replace('.',',')+'<i>m</i>';
  document.getElementById('bp').innerHTML=per[sel]+'<i>s</i>';
  document.getElementById('bv').innerHTML=cv(wind[sel])+'<i>'+WU[wu][0]+'</i>';document.getElementById('br').textContent='rafales '+cv(gust[sel]);document.getElementById('bv').style.color=wcol(wind[sel]);
