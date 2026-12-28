@@ -38,10 +38,10 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .bord{padding:0 14px 10px;color:var(--mute);font-size:13px}.bord b{color:var(--ink)}
 .fold{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid #1e2e3e;font-size:14px}.fold span{color:var(--mute)}
 .band{background:var(--card);padding:10px 12px}
-.sun{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px;height:28px}
+.sun{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;height:28px}
 .sun i{border-radius:4px;background:#17222e}
 .sun i.n{background:repeating-linear-gradient(135deg,#23304a 0 3px,#17222e 3px 6px)}
-.sun i.d{background:#c9a14a}.sun i.d2{background:#f2c14e}.sun i.s{outline:2px solid #fff;outline-offset:-2px;background:#7a6438}
+.sun i.d{background:#c9a14a}.sun i.d2{background:#f2c14e}.sun i.s{outline:2px solid #fff;outline-offset:-2px;display:grid;place-items:center}.sun u{width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #0b1622}
 .lab{display:flex;justify-content:space-between;font-size:12px;color:#f2c14e;margin:3px 0 6px}.lab b{color:#fff}
 .act{display:flex;align-items:center;gap:8px;font-size:13px}
 .act .v{color:var(--or);font-weight:700}
@@ -62,7 +62,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div id="vt">Gros, accessible</div></div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
- <svg id="g" viewBox="0 0 390 520" aria-label="Graphique de la journée"></svg>
+ <svg id="g" viewBox="0 40 390 458" aria-label="Graphique de la journée"></svg>
  <div class="sim">
   <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
   <div class="d">Mar. 29 à 11 h ↔ 30 nov. à Hossegor<br>14 h 05 – 16 h 10 · Xero</div>
@@ -73,7 +73,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="fold"><span>Marée</span><b>Plein haut dans 3 h 44 à 20:44</b><span>▾</span></div>
  <div class="band">
   <div class="sun" id="sun"></div>
-  <div class="lab"><span>8 h 42</span><b>17:00</b><span>17 h 28</span></div>
+  <div class="lab"><span>8 h 42</span><b id="selh">17:00</b><span>17 h 28</span></div>
   <div class="act"><div style="flex:1">Actuellement 11 h<br><span class="v">Challengeant</span></div><span class="lv">LIVE</span><button>⚓ 3,1 m · 12 s</button><button>✈ 6 km/h NO</button><span>⌄</span></div>
  </div>
  <div class="nav" id="nav"></div>
@@ -81,7 +81,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="note">
 <b>Ce qui change</b>
 <ul>
-<li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée : un seul axe des heures en haut et en bas. Pas de trait vertical : l'heure choisie est marquée en haut, par le point sur la houle, le vent mis en avant et le point sur la marée.</li>
+<li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée. Pas de ligne d'heures ni de trait vertical : la barre d'ensoleillement du bas donne l'heure choisie (case entourée avec un point, heure écrite dessous).</li><li>À l'heure choisie, la météo et le vent descendent d'un cran et grossissent ; la météo montre la température. Le point sur la houle et sur la marée marque aussi l'heure.</li>
 <li>Pas de titres de rangée : les icônes, les mètres, les km/h et la courbe de marée parlent d'eux-mêmes ; la place gagnée élargit le graphique. Chaque rangée garde sa propre échelle.</li>
 <li>Vent : une flèche toutes les 2 heures, plus grande, avec son chiffre coloré. L'heure choisie a toujours sa propre flèche, avec sa direction et sa force en clair, même à une heure impaire : les flèches voisines s'effacent pour lui laisser la place.</li>
 <li>Rafales : un petit chiffre gris sous la force du vent, sans légende.</li><li>Sous l'encart Houle, les encarts Vent et Marée repliés : rafales, prochaine marée et le reste à un appui.</li><li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
@@ -109,13 +109,10 @@ const yW=h=>120+(3.2-h)/3.2*150; // houle 0..3.2 m sur 120-270
 function draw(){
  const xs=x(H[sel]);
  let s='';
- // axe haut
- [5,8,11,14,17,20].forEach(h=>{s+=`<text x="${x(h)}" y="22" fill="${h==H[sel]?'#0b1622':'#c9d6e0'}" font-size="13" text-anchor="middle" font-weight="${h==H[sel]?800:500}">${h} h</text><line x1="${x(h)}" y1="28" x2="${x(h)}" y2="36" stroke="#5c7182"/>`});
- s+=`<rect x="${xs-24}" y="6" width="48" height="22" rx="11" fill="var(--sky)"/><text x="${xs}" y="22" fill="#0b1622" font-size="13" text-anchor="middle" font-weight="800">${H[sel]} h</text>`;
  // météo
  s+=`<line x1="0" y1="44" x2="390" y2="44" stroke="#1e2e3e"/>`;
- H.forEach((h,i)=>{if(i%2==1||i==sel)return;s+=`<text x="${x(h)}" y="80" font-size="17" text-anchor="middle">${wx[i]}</text>`});
- s+=`<rect x="${xs-18}" y="62" width="36" height="24" rx="6" fill="#0b1622"/><text x="${xs}" y="79" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">${temp[sel]}°</text>`;
+ H.forEach((h,i)=>{if(i==sel){s+=`<text x="${x(h)}" y="78" font-size="20" text-anchor="middle">${wx[i]}</text><text x="${x(h)}" y="96" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">${temp[i]}°</text>`;return}if(h%2==1||Math.abs(i-sel)<2)return;s+=`<text x="${x(h)}" y="66" font-size="17" text-anchor="middle">${wx[i]}</text>`});
+ 
  // houle : ciel + mer
  s+=`<line x1="0" y1="100" x2="390" y2="100" stroke="#1e2e3e"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#596473"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0"/><stop offset="1" stop-color="#0c3846"/></linearGradient></defs>`;
  s+=`<rect x="0" y="100" width="390" height="180" fill="url(#sky)"/>`;
@@ -140,12 +137,11 @@ function draw(){
  s+=`<text x="10" y="404" fill="var(--sky)" font-size="13" font-weight="700">${up?'montante':'descendante'}<tspan fill="#e9f1f7"> · 88</tspan></text>`;
  [[8.22,'8:13',1],[20.73,'20:44',1],[14.22,'14:13',-1],[4.2,'',0]].forEach(([h,t,k])=>{if(!t)return;const v=tide(h);s+=`<circle cx="${x(h)}" cy="${yT(v)}" r="4.5" fill="${k>0?'#5fa8f0':'#3fd08a'}" stroke="#fff"/><text x="${x(h)}" y="${yT(v)+(k>0?-10:20)}" fill="#e9f1f7" font-size="11" text-anchor="middle">${t}</text>`});
  s+=`<circle cx="${xs}" cy="${yT(tide(H[sel]))}" r="6" fill="#fff"/>`;
- // axe bas
- s+=`<line x1="0" y1="484" x2="390" y2="484" stroke="#1e2e3e"/>`;
- [5,8,11,14,17,20].forEach(h=>s+=`<line x1="${x(h)}" y1="484" x2="${x(h)}" y2="492" stroke="#5c7182"/><text x="${x(h)}" y="510" fill="#c9d6e0" font-size="13" text-anchor="middle" font-weight="${h==H[sel]?800:500}">${h} h</text>`);
  // curseur
  s=`<rect width="390" height="520" fill="#0e1a26"/>`+s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
  g.innerHTML=s;
+ document.getElementById('sun').innerHTML=H.map((h,i)=>{const c=h<8||h>=18?'n':h<10||h>=16?'d':'d2';return `<i class="${c}${i==sel?' s':''}">${i==sel?'<u></u>':''}</i>`}).join('');
+ document.getElementById('selh').textContent=H[sel]+':00';
  document.getElementById('vh').textContent=H[sel]+' h · '+(wind[sel]>=16?'Venté':'Challengeant');
  document.getElementById('vt').textContent=wind[sel]>=16?'Gros et venté':'Gros, accessible';
  document.getElementById('fv').textContent=wdir[sel]+' '+wind[sel]+' km/h · rafales '+gust[sel];
@@ -156,7 +152,7 @@ g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);pick(e)});
 g.addEventListener('pointermove',e=>{if(e.buttons)pick(e)});
 g.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){sel=Math.max(0,sel-1);draw()}if(e.key=='ArrowRight'){sel=Math.min(18,sel+1);draw()}});
 g.setAttribute('tabindex','0');
-document.getElementById('sun').innerHTML=[...'nnnnndDDDDDDsnnnn'].map(c=>`<i class="${c=='n'?'n':c=='d'?'d':c=='D'?'d2':'s'}"></i>`).join('');
+
 document.getElementById('nav').innerHTML=['≋ Prévisions','▶ Webcam','✦ Satellite','＋','☰ Modèles','▤ Journal','⚙ Réglages'].map(t=>{const [a,...b]=t.split(' ');return `<span><b>${a}</b>${b.join(' ')}</span>`}).join('');
 draw();
 }
