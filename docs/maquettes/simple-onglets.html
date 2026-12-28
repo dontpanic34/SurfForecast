@@ -52,6 +52,15 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .note{max-width:900px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:14px}
 .note ul{padding-left:20px;margin:6px 0}.note b{color:var(--ink)}
 .jt{display:flex;margin:6px 12px 2px;background:var(--card);border-radius:22px;padding:3px}
+[hidden]{display:none!important}
+.cam{position:relative;margin:8px 12px 0;border-radius:12px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#0e1a26}
+.scene{position:absolute;inset:0;background:linear-gradient(#9cb8cc 0%,#c9d6de 38%,#6f93a6 39%,#3d6b80 60%,#2b5466 100%);transition:filter .3s}
+.scene .sea{position:absolute;left:0;right:0;top:52%;height:6%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 18px,rgba(255,255,255,.15) 18px 34px)}
+.scene .foam{position:absolute;left:0;right:0;top:66%;height:4%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 30px,transparent 30px 52px)}
+.scene.b{background:linear-gradient(#8aa6bd 0%,#b8c8d2 30%,#56809a 31%,#335f75 58%,#d9c7a2 59%,#c8b38a 100%)}
+.cam .live{position:absolute;left:8px;top:8px;background:#e2433a;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px}
+.cam .cn{position:absolute;left:8px;bottom:8px;background:rgba(8,16,24,.7);color:#e9f1f7;font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px}
+.cam .src{position:absolute;right:8px;bottom:8px;background:rgba(8,16,24,.7);color:#7cc7f0;font-size:12px;font-weight:800;border-radius:6px;padding:3px 7px}
 .jt span{flex:1;text-align:center;padding:7px 0;border-radius:18px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}.jt span.on{background:var(--sky);color:#0b1622}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px 4px}.big b.tn{color:var(--yel);font-size:21px}.big>div{padding:0 4px}
 .big>div{padding:0 7px;border-left:1px solid #22344a}.big>div:first-child{border:0;padding-left:0}
@@ -84,6 +93,10 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  </div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
  <svg id="g" viewBox="0 100 390 222" aria-label="Graphique de la journée"></svg>
+ <div class="cam" id="cam" title="Toucher : caméra suivante">
+  <div class="scene" id="scene"><i class="sea"></i><i class="foam"></i></div>
+  <span class="live">● LIVE</span><span class="cn" id="cn">Montalivet · Centre</span><span class="src" id="src">1/2 ›</span>
+ </div>
  <div class="sim">
   <div class="r1"><span class="dot"></span><b>90 %</b><span class="d1">mar. 29, 11 h › 30 nov. 14 h</span><a href="#">Comparer ›</a></div>
  </div>
@@ -96,6 +109,12 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="note sim24" style="text-align:center">
 <b>Simuler une autre marée</b> : décalage <input type="range" id="toff" min="0" max="24" step="0.25" value="0" style="width:220px;vertical-align:middle"> <span id="toffv">+0 h</span> · <button id="trnd">Au hasard</button>
 <div style="font-size:12px">Fait glisser pour faire passer les pleines et basses mers à toutes les heures et vérifier que rien ne se chevauche (heures des marées, « Coef », Now, point de l'heure choisie).</div></div>
+<div class="note">
+<b>Retouches du 28 décembre (après l'APK 1.0.1001)</b>
+<ul><li><b>Caméra du spot</b> sous le graphique, dans l'onglet Journée, à la place du vide : l'image en direct, « LIVE », le nom de la caméra. S'il y en a plusieurs, toucher l'image passe à la suivante (« 1/2 › »). Sans caméra pour le spot, rien : l'encart Actuellement remonte.</li>
+<li><b>Ressemblance</b> seulement dans l'onglet Semaine (elle parle d'un autre jour, elle n'a pas sa place sur la journée).</li>
+<li><b>Vent</b> : le fond météo (le ciel) monte derrière les flèches du vent, sans vide entre le vent et le graphique ; l'heure choisie garde sa direction écrite (« ONO ») et descend un peu.</li>
+<li>Graphique : « 2,1 m » et « 12 s » restent, sans la direction ; flèche de la houle au niveau du « m » dans la case.</li></ul></div>
 <div class="note">
 <b>Ce qui change par rapport à l'affichage Simple actuel</b>
 <ul>
@@ -185,10 +204,13 @@ g.setAttribute('tabindex','0');
 const tr=document.getElementById('toff');const setT=v=>{toff=+v;tr.value=v;document.getElementById('toffv').textContent='+'+String(v).replace('.',',')+' h';draw()};
 tr.oninput=e=>setT(e.target.value);document.querySelectorAll('input[name=tv]').forEach(r=>r.onchange=()=>{tvar=r.value;draw()});document.getElementById('trnd').onclick=()=>setT(Math.round(Math.random()*96)/4);
 let dirOpen=false;document.getElementById('harw').onclick=()=>{dirOpen=!dirOpen;const d=document.getElementById('hdir');d.hidden=!dirOpen;d.innerHTML='<span style="color:var(--sky)">Ouest-nord-ouest 296°</span> / <span style="color:#a99bd0">Sud-ouest 225°</span>'};
-const day=[...document.querySelectorAll('#g, .verdict, .mot, .big, .sim')];
+const cams=[['Montalivet · Centre',''],['Montalivet · Nord','b']];let ci=0;
+document.getElementById('cam').onclick=()=>{ci=(ci+1)%cams.length;document.getElementById('cn').textContent=cams[ci][0];document.getElementById('scene').className='scene '+cams[ci][1];document.getElementById('src').textContent=(ci+1)+'/'+cams.length+' ›'};
+const day=[...document.querySelectorAll('#g, .verdict, .mot, .big, .cam')];
+const sim=document.querySelector('.sim');sim.hidden=true;
 const wk=document.createElement('div');wk.className='wk';wk.hidden=true;wk.innerHTML='<b style="color:#e9f1f7">Les 7 prochains jours</b><br>L’encart Semaine actuel, seul à l’écran (étoiles, vent, houle, énergie).<br>Toucher un jour revient sur l’onglet Journée.';
-document.querySelector('.sim').before(wk);
-const tab=j=>{document.getElementById('tj').classList.toggle('on',j);document.getElementById('ts').classList.toggle('on',!j);day.forEach(e=>e.hidden=!j);wk.hidden=j};
+document.querySelector('.cam').before(wk);
+const tab=j=>{document.getElementById('tj').classList.toggle('on',j);document.getElementById('ts').classList.toggle('on',!j);day.forEach(e=>{e.hidden=!j;e.style.display=j?'':'none'});wk.hidden=j;sim.hidden=j};
 document.getElementById('tj').onclick=()=>tab(true);document.getElementById('ts').onclick=()=>tab(false);
 
 document.getElementById('nav').innerHTML=['≋ Prévisions','▶ Webcam','✦ Satellite','＋','☰ Modèles','▤ Journal','⚙ Réglages'].map(t=>{const [a,...b]=t.split(' ');return `<span><b>${a}</b>${b.join(' ')}</span>`}).join('');
