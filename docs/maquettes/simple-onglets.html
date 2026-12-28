@@ -121,6 +121,9 @@ div.v2{display:flex!important;align-items:baseline}div.v2 .tdl{display:none!impo
 [data-pal="3"] #bh,[data-pal="3"] #bp,[data-pal="3"] .big>div:nth-child(2) b{color:var(--sky)!important}
 [data-pal="3"] #bv,[data-pal="3"] .big>div:nth-child(3) b{color:#ffbf66!important}
 [data-pal="3"] .wx span{color:#ffd9a0!important}[data-pal="3"] .tdl,[data-pal="3"] .tdl *{color:var(--sky)!important}
+.jt{display:flex;align-items:center;gap:4px}.jt span{flex:1}
+.motp{font-style:normal;font-size:12px;font-weight:800;color:#e6eef5;background:var(--card);border-radius:14px;padding:4px 9px;white-space:nowrap;cursor:pointer}
+.cam{margin-top:6px}.days{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -130,16 +133,20 @@ div.v2{display:flex!important;align-items:baseline}div.v2 .tdl{display:none!impo
 </header>
 <div class="wrap"><div class="ph">
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
- <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
+ <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span><em class="motp" id="motp" title="Motivation : toucher pour changer">💪 Normal</em><button class="gearb" id="gearb" title="Réglages du graphique">⚙</button></div>
+ <div class="cam" id="cam" title="Toucher : caméra suivante">
+  <div class="scene" id="scene"><i class="sea"></i><i class="foam"></i></div>
+  <span class="live">● LIVE</span><span class="cn" id="cn">Montalivet · Centre</span><span class="src" id="src">1/2 ›</span><span class="fs" id="fs" title="Plein écran">⛶</span><span class="zm" id="zm" hidden>×1</span>
+ </div>
+ <div class="days" id="days"></div>
  <div class="dcard" id="dcard"><div class="sky" id="skyl" aria-hidden="true"></div>
  <div class="v1"><b id="vh">17 h · Challengeant</b><div class="wx" id="wx"></div></div>
- <div class="v2"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div><b id="dtl" hidden></b>
+ <div class="v2"><span id="vt">Gros, adouci par l'onshore</span><span class="tdl" id="tdl"></span></div><b id="dtl" hidden></b>
  <div class="big">
   <div id="harw" class="arw"><small>Houle <span class="kjt">1277 kJ</span></small><b id="bh">2,0<i>m</i></b><span class="ar1" style="color:var(--sky);transform:rotate(26deg)">➤</span><span class="ln2 v2">0,6 m <span class="ar2" style="transform:rotate(315deg)">➤</span></span><span class="bub" id="hdir" hidden></span><em id="lh"></em></div>
   <div><small>Période</small><b id="bp">12<i>s</i></b><span class="ln2 v2">8 s</span><em></em></div>
   <div><small>Vent</small><b id="bv">11<i>km/h</i></b><span class="ln2"><span id="bvl">NO</span> · <span id="br">rafales 17</span></span><em id="lv"></em></div>
  </div>
- <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div><button class="gearb" id="gearb" title="Réglages du graphique">⚙</button></div>
  <div class="drw" id="drw" hidden>
   <div class="dh"><b>Réglages de la journée</b><span id="drwx">✕</span></div>
   <div class="dl"><span>Unité du vent</span><div class="sg" id="su"><i data-v="kmh" class="on">km/h</i><i data-v="kt">nœuds</i><i data-v="mph">mph</i><i data-v="bft">Bft</i></div></div>
@@ -152,18 +159,13 @@ div.v2{display:flex!important;align-items:baseline}div.v2 .tdl{display:none!impo
  </div>
  <svg id="g" viewBox="0 128 390 194" aria-label="Graphique de la journée"></svg>
  </div>
- <div class="days" id="days"></div>
- <div class="cam" id="cam" title="Toucher : caméra suivante">
-  <div class="scene" id="scene"><i class="sea"></i><i class="foam"></i></div>
-  <span class="live">● LIVE</span><span class="cn" id="cn">Montalivet · Centre</span><span class="src" id="src">1/2 ›</span><span class="fs" id="fs" title="Plein écran">⛶</span><span class="zm" id="zm" hidden>×1</span>
- </div>
- <div class="sim">
-  <div class="r1"><span class="dot"></span><b>90 %</b><span class="d1">mar. 29, 11 h › 30 nov. 14 h</span><a href="#">Comparer ›</a></div>
- </div>
  <div class="band">
   <div class="sun" id="sun"></div>
   <div class="lab"><span>8 h 42</span><b id="selh">17:00</b><span>17 h 28</span></div>
   <div class="actl">🌙 Cette nuit : houle stable autour de 2,0 m, onshore ; au lever, onshore modéré.</div>
+ </div>
+ <div class="sim">
+  <div class="r1"><span class="dot"></span><b>90 %</b><span class="d1">mar. 29, 11 h › 30 nov. 14 h</span><a href="#">Comparer ›</a></div>
  </div>
  <div class="nav" id="nav"></div>
 </div></div>
@@ -172,7 +174,7 @@ div.v2{display:flex!important;align-items:baseline}div.v2 .tdl{display:none!impo
 <div style="font-size:12px">Fait glisser pour faire passer les pleines et basses mers à toutes les heures et vérifier que rien ne se chevauche (heures des marées, « Coef », Now, point de l'heure choisie).</div></div>
 <div class="note">
 <b>Retouches du 28 décembre (après l'APK 1.0.1001)</b>
-<ul><li><b>Tout sur un écran</b> (onglet Journée, sans défiler) : moins de ciel vide en haut du graphique, la webcam en taille moyenne, l'encart Actuellement réduit.</li>
+<ul><li><b>Nouvel ordre</b> (28 décembre) : la webcam en haut, puis les 7 jours, puis la journée, et la barre des heures juste sous la marée, en bas, sur le même axe des heures que le graphique.</li><li><b>Motivation</b> : plus de ligne à elle. Une petite pastille à droite des onglets (« 💪 Normal ») : un toucher passe à 😴 Flemme, 🔥 Motivé, puis revient. L'engrenage est à côté.</li><li><b>Tout sur un écran</b> (onglet Journée, sans défiler) : moins de ciel vide en haut du graphique, la webcam en taille moyenne, l'encart Actuellement réduit.</li>
 <li><b>Les 7 jours sous la marée</b> (plus en haut : le haut était trop chargé) : toucher un jour change de journée sans passer par Semaine. Chaque jour a sa petite cheminée, haute comme la houle maximale du jour, dans la couleur de sa meilleure note (rouge mauvais, orange moyen, vert bon, bleu parfait), avec la hauteur écrite dessous. Le jour choisi est encadré.</li>
 <li><b>Haut plus fin</b> : pastilles des spots et onglets Journée / Semaine moins hauts (environ 34 px gagnés), rendus à la webcam.</li>
 <li><b>Fond au choix (⚙ › Fond)</b> : Scène (A, la vague et le plan d'eau de l'heure choisie derrière le haut, ciel compris), Graphique (C, le ciel en haut et la vague de l'heure choisie dans la mer du graphique, avec la surface de l'eau selon le vent), Météo seule (D, le ciel de l'heure choisie derrière tout). Tout suit l'heure touchée : houle, vent (lisse, ridé, haché) et météo (soleil, nuages, pluie, nuit).</li>
@@ -181,7 +183,7 @@ div.v2{display:flex!important;align-items:baseline}div.v2 .tdl{display:none!impo
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
 <li><b>Quatre palettes à comparer</b> (⚙ › Couleurs) : <b>Avant</b> (toutes les couleurs) ; <b>Sobre</b> (la couleur de la note pour la note, le vent en couleur dans le graphique, le reste en blanc et gris) ; <b>Une teinte</b> (blanc et un seul bleu, la note réduite à une pastille, son liseré et ses cheminées, le vent en blanc plus ou moins appuyé) ; <b>Eau et air</b> (l'eau en bleu : houle, période, marée ; l'air en tons chauds : vent, météo ; la note garde ses couleurs).</li>
 <li><b>Couleurs sobres</b> (⚙ › Couleurs, pour comparer avec « Toutes ») : la couleur de la note (rouge mauvais, orange moyen, vert bon, bleu parfait) ne sert plus qu'à la note : le titre, le liseré de la courbe et les cheminées des jours. Un seul bleu pour l'interface (onglets, choix). Le vent garde ses couleurs dans le graphique (flèches et chiffres). Les trois gros chiffres (houle, période, vent) d'une seule couleur, en blanc ; tout ce qui est secondaire (kJ, houle et période secondaires, rafales, direction) en gris léger. La marée en blanc (la flèche ↗ ou ↘ suffit), l'UV en blanc. Restent en couleur le jaune du jour dans la barre des heures et le rouge LIVE.</li>
-<li><b>Une seule phrase au lieu d'un titre et d'une phrase</b> : « 17 h » et la météo sur la 1re ligne, dessous la phrase en entier (« Gros, accessible ») dans la couleur de la note (le mot « Challengeant » disparaît, la couleur et les cheminées des jours le disent). La marée se lit dans sa bande sous le graphique : le sens et le coefficient en bas à droite (« ↗ coef 88 »), les heures des marées sur la courbe.</li>
+<li><b>Une seule phrase au lieu d'un titre et d'une phrase</b> : « 17 h » et la météo sur la 1re ligne, dessous la phrase en entier (« Gros, adouci par l'onshore ») dans la couleur de la note (le mot « Challengeant » disparaît, la couleur et les cheminées des jours le disent). La marée se lit dans sa bande sous le graphique : le sens et le coefficient en bas à droite (« ↗ coef 88 »), les heures des marées sur la courbe.</li>
 <li><b>Deux lignes au lieu de trois</b> : « 17 h · Challengeant » et la météo sur la 1re ligne, la phrase et la marée sur la 2e. Le jour se lit dans la bande des 7 jours.</li>
 <li><b>Météo</b> (ancienne ligne date) : « Lun. 28 · 17 h  ⛅ 15°  ☁ 65 %  UV 1 » (la pluie en mm remplace les nuages quand il pleut).</li>
 <li><b>Température de l'eau dans la mer</b> du graphique, en bas à droite (« 🌡 13° »), là où on la cherche.</li>
@@ -206,6 +208,8 @@ div.v2{display:flex!important;align-items:baseline}div.v2 .tdl{display:none!impo
 Tailles à l'échelle de l'appli (graphique d'environ 170 dp de haut dans l'encart, vent en 9,5 sp, flèches de 16 dp). Valeurs d'exemple (Montalivet). Touche « Semaine » pour voir l'onglet.
 </div>
 <script>
+document.addEventListener('click',e=>{const m=e.target.closest('#motp');if(!m)return;const L=['😴 Flemme','💪 Normal','🔥 Motivé'];m.textContent=L[(L.indexOf(m.textContent)+1)%3];});
+
 {
 const H=[...Array(19)].map((_,i)=>i+4); // 4 h à 22 h
 const X0=34,X1=380,x=h=>X0+(h-4)/18*(X1-X0);
@@ -325,9 +329,9 @@ function draw(){
  document.getElementById('bvl').textContent=wdir[sel];document.getElementById('br').textContent='rafales '+cv(gust[sel]);
  // la mesure en direct ne vaut que pour maintenant
  const isNow=H[sel]==now;document.getElementById('lh').innerHTML=isNow?'bouée 3,1 m · 12 s':'';document.getElementById('lv').innerHTML=isNow?'station 6 km/h NO':'';
- document.getElementById('vh').textContent=H[sel]+' h';{const vt=document.getElementById('vt');vt.textContent=wind[sel]>=16?'Onshore dégrade la vague':'Gros, accessible';vt.style.color=wind[sel]>=16?'var(--red)':'var(--or)';}
+ document.getElementById('vh').textContent=H[sel]+' h';{const vt=document.getElementById('vt');vt.textContent=wind[sel]>=16?'L\'onshore abîme la vague':'Gros, adouci par l\'onshore';vt.style.color=wind[sel]>=16?'var(--red)':'var(--or)';}
  document.getElementById('dtl').textContent=DAYS[dsel].l+' · '+H[sel]+' h';
- document.getElementById('vt').textContent=wind[sel]>=16?'Gros et venté':'Gros, accessible';
+ document.getElementById('vt').textContent=wind[sel]>=16?'Gros et venté':'Gros, adouci par l\'onshore';
 }
 function pick(e){const r=g.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*390;sel=Math.max(0,Math.min(18,Math.round((px-X0)/(X1-X0)*18)));draw()}
 g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);pick(e)});
