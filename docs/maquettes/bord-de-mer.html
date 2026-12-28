@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : le bord de mer de la marée</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.card{width:360px;border-radius:18px;overflow:hidden;background:#000}.card svg{display:block;width:360px;height:250px}
+.cap{font-size:13px;font-weight:700;margin:0 0 6px;color:#cfe0ec}
+.btns{display:flex;gap:6px;margin:10px 0}.btns button{flex:1;background:#0f1a26;color:#e6eef5;border:1px solid #2a3b4c;border-radius:10px;padding:7px 4px;font-weight:700}
+.btns button.on{border-color:#7ee0d0;color:#7ee0d0}
+ul{margin:4px 0 0 18px;padding:0;color:#b9c8d4;max-width:360px}li{margin:3px 0}
+</style></head><body>
+<h1>Le bord de mer de la marée</h1>
+<p class="i">La mer de l'heure choisie descend sur un sable fixe. Au lieu d'un trait blanc qui coupe la photo net, le bord de l'eau ressemble à une vraie plage : <b>eau peu profonde plus claire</b> juste avant le bord, <b>fine ligne d'écume</b> (le ressac), puis <b>sable mouillé plus foncé</b> qui s'éclaircit vers le sable sec. À gauche l'actuel, à droite le nouveau, sur la même mer.</p>
+<div class="btns" style="max-width:744px" id="mers"><button data-m="agite">8 h · Agité</button><button data-m="propre" class="on">13 h · Propre</button><button data-m="lisse">18 h · Lisse</button></div>
+<div class="wrap">
+ <div><p class="cap">Actuel : trait blanc</p><div class="card"><svg id="a" viewBox="0 0 360 250"></svg></div></div>
+ <div><p class="cap">Nouveau : bord de mer</p><div class="card"><svg id="b" viewBox="0 0 360 250"></svg></div></div>
+</div>
+<ul><li>Les photos de mer sont découpées dans les captures du prototype de ChatGPT, en attendant les vraies.</li>
+<li>Le bord de l'eau reste une courbe lisible sur toute la journée, avec les heures des marées et le coef.</li></ul>
+<script>
+const W=360,H=250,HZ=62,TOP=190,AMP=30;
+const tide=h=>0.5+0.5*Math.cos((h-7.2)/12.4*2*Math.PI);   // 1 = pleine mer (7:12 et 19:36)
+// lissé à l'écran comme dans l'appli
+const RAW=[...Array(W+1)].map((_,x)=>tide(x/W*24)),SG=13;
+const LV=RAW.map((_,x)=>{let s=0,w=0;for(let d=-30;d<=30;d++){const k=Math.exp(-d*d/(2*SG*SG));s+=RAW[Math.max(0,Math.min(W,x+d))]*k;w+=k}return s/w});
+const yX=x=>TOP+AMP*LV[Math.max(0,Math.min(W,Math.round(x)))];
+let sea='propre';
+function line(dy=0){let d='';for(let x=0;x<=W;x+=2)d+=(x?' L':'M')+x+' '+(yX(x)+dy).toFixed(1);return d}
+function scene(id,nouveau){
+ const L=line(), sand=L+` L${W},${H} L0,${H} Z`;
+ let s=`<defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f97ad"/><stop offset="1" stop-color="#c3d1dc"/></linearGradient>
+  <clipPath id="sd${id}"><path d="${sand}"/></clipPath><clipPath id="wt${id}"><path d="${L} L${W},0 L0,0 Z"/></clipPath>
+  <filter id="bl6${id}" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="bl3${id}" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter>
+  <filter id="bl1${id}"><feGaussianBlur stdDeviation="0.7"/></filter>
+  <pattern id="sa${id}" patternUnits="userSpaceOnUse" width="240" height="160"><image href="img/sable.webp" width="240" height="160" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+  <rect width="${W}" height="${HZ}" fill="url(#sk${id})"/>
+  <image href="img/bm-mer-${sea}.webp" x="0" y="${HZ}" width="${W}" height="${H-HZ}" preserveAspectRatio="xMidYMin slice"/>`;
+ if(nouveau){
+  // 1. eau peu profonde : plus claire et un peu transparente juste avant le bord
+  s+=`<g clip-path="url(#wt${id})"><path d="${line(-9)}" fill="none" stroke="#a9d9d0" stroke-opacity=".32" stroke-width="20" filter="url(#bl6${id})"/>
+      <path d="${line(-3)}" fill="none" stroke="#dff0ea" stroke-opacity=".35" stroke-width="6" filter="url(#bl3${id})"/></g>`;
+  // 2. sable : sec, puis mouillé (plus foncé et brillant) contre l'eau
+  s+=`<g clip-path="url(#sd${id})"><rect width="${W}" height="${H}" fill="#cfb68a"/><rect width="${W}" height="${H}" fill="url(#sa${id})" opacity=".9"/>
+      <path d="${line(7)}" fill="none" stroke="#5e4626" stroke-opacity=".6" stroke-width="16" filter="url(#bl6${id})"/>
+      <path d="${line(3)}" fill="none" stroke="#e9f2ef" stroke-opacity=".22" stroke-width="4" filter="url(#bl3${id})"/></g>`;
+  // 3. le ressac : écume fine et irrégulière, une seconde ligne plus légère juste avant
+  s+=`<path d="${L}" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="1.7" filter="url(#bl1${id})"/>
+      <path d="${line(-3.5)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="7 4 3 6 11 5" filter="url(#bl1${id})"/>`;
+ } else {
+  s+=`<g clip-path="url(#sd${id})"><rect width="${W}" height="${H}" fill="#cfb68a"/><rect width="${W}" height="${H}" fill="url(#sa${id})" opacity=".9"/></g>
+      <path d="${L}" fill="none" stroke="#fff" stroke-width="2.4"/>`;
+ }
+ const T=(t,x,y)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff" stroke="#2e1f0a" stroke-width="2.4" paint-order="stroke">${t}</text>`;
+ const xh=h=>h/24*W;
+ s+=T('7:12',xh(7.2),yX(xh(7.2))+16)+T('13:24',xh(13.4),yX(xh(13.4))-6)+T('19:36',xh(19.6),yX(xh(19.6))+16);
+ s+=`<text x="8" y="${H-8}" font-size="11.5" font-weight="900" fill="#fff" stroke="#2e1f0a" stroke-width="2.6" paint-order="stroke">↘ coef 72</text>`;
+ document.getElementById(id).innerHTML=s}
+function draw(){scene('a',false);scene('b',true)}
+document.querySelectorAll('#mers button').forEach(b=>b.onclick=()=>{sea=b.dataset.m;document.querySelectorAll('#mers button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+draw();
+</script></body></html>
