@@ -12,6 +12,6 @@
     "06403": {"name": "Saint-Jean-de-Luz", "lat": 43.4083, "lon": -1.6817},
     "02911": {"name": "Les Pierres Noires", "lat": 48.2903, "lon": -4.9683}
   },
-  "wave_models": {"MF-WAM": "meteofrance_wave", "ECMWF": "ecmwf_wam", "GFS": "ncep_gfswave016"},
+  "wave_models": {"MF-WAM": "meteofrance_wave", "ECMWF": "ecmwf_wam", "GFS": "ncep_gfswave016", "DWD-EWAM": "dwd_ewam", "DWD-GWAM": "dwd_gwam"},
   "wx_models": {"AROME_HD": "meteofrance_arome_france_hd", "AROME": "meteofrance_arome_france", "ARPEGE": "meteofrance_arpege_europe", "ECMWF": "ecmwf_ifs025", "GFS": "gfs_seamless"}
 }
