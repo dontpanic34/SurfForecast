@@ -110,7 +110,7 @@ internal fun uvColor(uv: Double): Color = when {
 
 /** Un petit nuage : la couverture nuageuse. */
 @Composable
-private fun CloudCoverIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
+internal fun CloudCoverIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
     Canvas(modifier = Modifier.size(size)) {
         val w = this.size.width; val h = this.size.height
         drawCircle(tint, w * 0.20f, Offset(w * 0.32f, h * 0.62f))
@@ -122,7 +122,7 @@ private fun CloudCoverIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
 
 /** Un petit soleil à rayons : l'indice UV. */
 @Composable
-private fun UvIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
+internal fun UvIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
     Canvas(modifier = Modifier.size(size)) {
         val w = this.size.width; val c = Offset(w / 2f, this.size.height / 2f)
         drawCircle(tint, w * 0.2f, c)
@@ -165,7 +165,7 @@ private fun WeatherInfoLine(h: HourlyUiModel, onSurface: Color) {
 
 /** Température de l'eau : un thermomètre plein, rempli de bleu, posé sur deux petites vagues (même style que la flèche). */
 @Composable
-private fun WaterTempIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
+internal fun WaterTempIcon(size: androidx.compose.ui.unit.Dp, tint: Color) {
     Canvas(modifier = Modifier.size(size)) {
         val w = this.size.width
         val h = this.size.height

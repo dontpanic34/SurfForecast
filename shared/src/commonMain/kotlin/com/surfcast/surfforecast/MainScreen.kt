@@ -1370,15 +1370,15 @@ fun DynamicCardsSection(
     Column(modifier = Modifier.fillMaxWidth()) {
         if (SkyGraphSettings.simpleView) {
             // Onglets Journée / Semaine (maquette simple-onglets) : un seul graphique à l'écran.
-            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp).clip(RoundedCornerShape(50))
-                .background(onSurfaceColor.copy(alpha = 0.08f)).padding(3.dp)) {
+            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp).clip(RoundedCornerShape(50))
+                .background(onSurfaceColor.copy(alpha = 0.08f)).padding(2.dp)) {
                 listOf("day" to tr("Journée"), "week" to tr("Semaine")).forEach { (k, l) ->
                     val on = SkyGraphSettings.simpleTab == k
-                    Text(l, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1,
+                    Text(l, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1,
                         color = if (on) MaterialTheme.colorScheme.onPrimaryContainer else onSurfaceColor.copy(alpha = 0.6f),
                         modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
                             .background(if (on) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
-                            .clickable { SkyGraphSettings.simpleTab = k }.padding(vertical = 7.dp))
+                            .clickable { SkyGraphSettings.simpleTab = k }.padding(vertical = 3.dp))
                 }
             }
         }
@@ -1460,7 +1460,8 @@ fun DynamicCardsSection(
                                 boardOf = if (GearPrefs.boardDayMode == "none") null else { h -> boardOfTheDay(h, boardsForBar, idealSwellDirection)?.model },
                                 motivationLabel = ToleranceSettings.label(viewModel.toleranceMode),
                                 onMotivationSelect = { viewModel.setTolerance(it) },
-                                shoreSpotName = spotName.takeIf { it.isNotBlank() }
+                                shoreSpotName = spotName.takeIf { it.isNotBlank() },
+                                onSelectDate = onSelectDate
                             )
                             // Simple : la webcam du spot sous le graphique (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
                             val cam = InlineCamHost.content

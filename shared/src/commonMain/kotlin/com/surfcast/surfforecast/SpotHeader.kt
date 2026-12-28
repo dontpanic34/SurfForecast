@@ -128,7 +128,7 @@ fun SpotHeader(
                                     .background(if (on) colors.primary else colors.surfaceVariant)
                                     // Le spot actif ouvre un petit menu (changer de spot, voir où l'appli le place) ; un autre favori s'ouvre directement.
                                     .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }
-                                    .padding(horizontal = pad, vertical = 7.dp)
+                                    .padding(horizontal = pad, vertical = if (SkyGraphSettings.simpleView) 4.dp else 7.dp)
                             )
                             // Un pic à soi : un petit point vert dans le coin de la pastille.
                             if (MyPeaks.find(name) != null) Box(
