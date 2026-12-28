@@ -28,7 +28,7 @@ header p{margin:0;color:var(--mute);max-width:68ch}
 .tag i{width:8px;height:8px;border-radius:50%}
 .tag.on{background:#fff;color:#0f2233}
 .tag:focus-visible{outline:2px solid #fff}
-.legend{position:absolute;right:12px;bottom:12px;background:#0e1d2bcc;color:#fff;font-size:11px;border-radius:12px;padding:6px 10px;width:170px}
+.legend{position:absolute;right:12px;bottom:12px;background:#0e1d2bcc;color:#fff;font-size:11px;border-radius:12px;padding:6px 10px;width:200px}
 .legend i{display:block;height:6px;border-radius:3px;margin-bottom:3px}
 .legend div{display:flex;justify-content:space-between}
 input[type=range]{width:100%;accent-color:var(--navy);height:32px}
@@ -60,7 +60,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:32px}
 
 <div class="row">
 <div class="phone">
- <div class="top"><div class="seg" id="couche"><button aria-pressed="true" data-c="h">Houle</button><button aria-pressed="false" data-c="v">Vent</button></div><span class="chip">🔍</span></div>
+ <div class="top"><div class="seg" id="couche"><button aria-pressed="true" data-c="v">Vent</button><button aria-pressed="false" data-c="h">Houle</button></div><span class="chip">🔍</span></div>
  <div class="map" id="map">
   <svg viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true">
    <path d="M260 0 L250 60 L300 80 L285 130 L250 150 L262 210 L250 300 L238 380 L230 450 L150 480 L60 470 L0 485 L0 520 L360 520 L360 0Z" fill="#2d3b2e"/>
@@ -83,7 +83,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:32px}
 <div class="note">
 <b>Ce que montre la carte</b>
 <ul>
-<li>Une étiquette par spot du catalogue et par pic à toi : taille au bord (couche Houle) ou vent (couche Vent) à l'heure choisie, avec une pastille de couleur selon la note.</li>
+<li>Couche Vent par défaut : sur chaque spot, la force du vent, une flèche dans le sens où il souffle, et une pastille selon ce qu'il vaut pour ce spot : vert de terre, orange de mer léger, rouge de mer. Les traînées blanches montrent la tendance générale du vent.</li><li>Couche Houle : la taille au bord, pastille selon la note du spot.</li>
 <li>Toucher un spot : récapitulatif de la journée, avec la houle moyenne, la période moyenne, le vent moyen avec sa force, sa direction et s'il est de terre ou de mer.</li>
 <li>« Fiche › » ouvre la fiche actuelle du spot, qui ne change pas.</li>
 </ul>
@@ -101,18 +101,19 @@ const spots=[
  ['Lacanau',258,262,1.7,8,3,13,200,'sud-sud-ouest',false],
  ['Biscarrosse',250,330,1.5,10,3,13,135,'sud-est',true],
  ['Hossegor',236,420,1.5,10,4,13,110,'est-sud-est',true],
- ['Mundaka',120,465,1.3,9,2,14,180,'sud',true]];
+ ['Mundaka',175,465,1.3,9,2,14,180,'sud',true]];
 const noteCol=n=>['#8a96a3','#c77b5b','#e0a43b','#9bc54a','#3fbf6f','#1fa7a0'][n];
-let couche='h',sel=null;
+let couche='v',sel=null;
+const ventQ=s=>s[9]?['#3fbf6f','de terre']:(s[4]<12?['#e0a43b','de mer léger']:['#e0603b','de mer']);
 const tags=document.getElementById('tags'),g=document.getElementById('couchesvg'),h2=document.getElementById('h2'),sheet=document.getElementById('sheet');
 function draw(){
  const k=(+h2.value-6)/15;
  document.getElementById('quand').textContent='Samedi '+h2.value+' h';
- tags.innerHTML=spots.map((s,i)=>{const v=couche=='h'?fr(Math.round((s[3]+k*0.4)*10)/10)+' m':Math.round(s[4]*(0.8+k*0.5))+' km/h';return `<button class="tag${sel===i?' on':''}" data-i="${i}" style="left:${s[1]/360*100}%;top:${s[2]/520*100}%"><i style="background:${noteCol(s[5])}"></i><b>${v}</b>${s[0]}</button>`}).join('');
+ tags.innerHTML=spots.map((s,i)=>{const q=ventQ(s);const v=couche=='h'?fr(Math.round((s[3]+k*0.4)*10)/10)+' m':Math.round(s[4]*(0.8+k*0.5))+' km/h <span class="arrow" style="transform:rotate('+(s[7]+180)+'deg)">↑</span>';return `<button class="tag${sel===i?' on':''}" data-i="${i}" style="left:${s[1]/360*100}%;top:${s[2]/520*100}%"><i style="background:${couche=='v'?q[0]:noteCol(s[5])}"></i><b>${v}</b>${s[0]}</button>`}).join('');
  if(couche=='h'){g.innerHTML=[...Array(13)].map((_,i)=>`<path class="swell" d="M-40 ${i*40-60} Q120 ${i*40-20} 300 ${i*40+60}" stroke="#2fd0c4" stroke-opacity="${0.25+0.04*i}" stroke-dasharray="40 20"/>`).join('');
-  document.getElementById('lg').style.background='linear-gradient(90deg,#0d3b4f,#1fa7a0,#5b8def,#b07cf0)';document.getElementById('lgt').innerHTML='<span>0</span><span>2</span><span>4</span><span>8 m</span>'}
- else{g.innerHTML=[...Array(44)].map((_,i)=>{const x=(i*53)%240,y=(i*97)%500;return `<path class="swell" d="M${x} ${y} l${18+k*10} -4" stroke="#fff" stroke-opacity=".5" stroke-dasharray="10 50"/>`}).join('');
-  document.getElementById('lg').style.background='linear-gradient(90deg,#14223a,#6f8fb0,#e8d9a6,#f2b43c)';document.getElementById('lgt').innerHTML='<span>0</span><span>20</span><span>40</span><span>90 km/h</span>'}
+  document.getElementById('lg').style.display='block';document.getElementById('lg').style.background='linear-gradient(90deg,#0d3b4f,#1fa7a0,#5b8def,#b07cf0)';document.getElementById('lgt').innerHTML='<span>0</span><span>2</span><span>4</span><span>8 m</span>'}
+ else{g.innerHTML=[...Array(90)].map((_,i)=>{const x=(i*37)%250,y=(i*61)%510,ang=(y<300?-35:y<380?-80:-150)*Math.PI/180,L=(y<200?22:12)+k*6;return `<path class="swell" d="M${x} ${y} l${(L*Math.cos(ang)).toFixed(1)} ${(L*Math.sin(ang)).toFixed(1)}" stroke="#fff" stroke-opacity=".45" stroke-linecap="round" stroke-dasharray="8 30"/>`}).join('');
+  document.getElementById('lg').style.display='none';document.getElementById('lgt').innerHTML='<span>● de terre</span><span style="color:#e0a43b">● mer léger</span><span style="color:#e0603b">● mer</span>';document.querySelector('#lgt span').style.color='#3fbf6f'}
 }
 function open(i){
  sel=i;const s=spots[i];
