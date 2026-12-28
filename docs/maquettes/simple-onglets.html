@@ -104,6 +104,23 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 .v1{display:flex;align-items:baseline;gap:8px;padding:8px 14px 0}.v1 b{font-size:18px;color:var(--or);font-weight:800;white-space:nowrap}.v1 .wx{margin-left:auto}
 .v2{display:flex;align-items:baseline;gap:8px;padding:1px 14px 2px;font-size:12.5px;color:#d5dee8}.v2 #vt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcard .v1,.dcard .v2{text-shadow:0 1px 3px #0009}
+
+/* Couleurs sobres : la couleur de la note seulement pour la note (titre, liseré de la courbe, cheminées des jours) ;
+   un seul bleu pour l'interface (onglets, choix) ; tout le reste en blanc ou gris. Le jaune du jour et le rouge LIVE restent. */
+.sobre .big b,.sobre .big b.tn,.sobre #bv{color:#fff!important}.sobre .big .ln2,.sobre #br,.sobre #bvl{color:#aebccb!important}.sobre .ar1{color:#fff!important}
+.sobre .kjt,.sobre .big .kj,.sobre .big .l2.kj{color:#b9c7d3!important}
+.sobre .ln2.v2,.sobre .ar2,.sobre .big .l2.v2,.sobre .big .sc{color:#b9c7d3!important}
+.sobre .wx span{color:#e9f1f7!important}.sobre .days em{color:#e9f1f7!important}
+
+/* 2 · Une teinte : tout en blanc et en un seul bleu ; la note n'a plus que sa pastille, son liseré et ses cheminées ;
+   le vent en blanc plus ou moins appuyé selon sa force. */
+[data-pal="2"] .v1 b{color:#fff!important;font-size:17px!important}[data-pal="2"] .v1 b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);margin-right:7px;vertical-align:2px}
+[data-pal="2"] .big b,[data-pal="2"] #bv{color:var(--sky)!important}
+/* 3 · Eau et air : ce qui vient de l'eau en bleu (houle, période, marée), ce qui vient de l'air en chaud (vent, météo) ;
+   la note garde ses couleurs. */
+[data-pal="3"] #bh,[data-pal="3"] #bp,[data-pal="3"] .big>div:nth-child(2) b{color:var(--sky)!important}
+[data-pal="3"] #bv,[data-pal="3"] .big>div:nth-child(3) b{color:#ffbf66!important}
+[data-pal="3"] .wx span{color:#ffd9a0!important}[data-pal="3"] .tdl,[data-pal="3"] .tdl *{color:var(--sky)!important}
 </style>
 </head>
 <body>
@@ -128,6 +145,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
   <div class="dl"><span>Unité du vent</span><div class="sg" id="su"><i data-v="kmh" class="on">km/h</i><i data-v="kt">nœuds</i><i data-v="mph">mph</i><i data-v="bft">Bft</i></div></div>
   <div class="dl"><span>Hauteur du graphique <em id="ghv">100 %</em></span><input type="range" id="gh" min="80" max="140" value="100"></div>
   <div class="dl"><span>Hauteur de l'eau <em id="whv">100 %</em></span><input type="range" id="wh" min="60" max="140" value="100"></div>
+  <div class="dl"><span>Couleurs</span><div class="sg" id="scol"><i data-v="0">Avant</i><i data-v="1" class="on">Sobre</i><i data-v="2">Une teinte</i><i data-v="3">Eau et air</i></div></div>
   <div class="dl"><span>Fond</span><div class="sg" id="sf"><i data-v="A">Scène</i><i data-v="C">Graphique</i><i data-v="D" class="on">Météo seule</i></div></div>
   <div class="dl"><span>Taille de la webcam</span><div class="sg" id="sc"><i data-v="16/6">Petite</i><i data-v="16/9" class="on">Moyenne</i><i data-v="4/3">Grande</i><i data-v="0">Masquée</i></div></div>
   <div class="dl" style="color:var(--mute);font-size:12px">Les autres unités (houle en m ou ft, température) restent dans Réglages › Unités, comme aujourd'hui.</div>
@@ -161,6 +179,8 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <li><b>Un seul encart</b> : plus de rectangle du graphique posé dans un encart. Le ciel de la journée (nuages, soleil, pluie, comme dans l'appli) passe derrière tout, de la date jusqu'à la marée, dans un encart aux coins arrondis.</li>
 <li><b>Mer et plage texturées</b> : en attendant des images générées (Gemini ou ChatGPT), un reflet sur l'eau et un grain de sable remplacent les aplats.</li>
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
+<li><b>Quatre palettes à comparer</b> (⚙ › Couleurs) : <b>Avant</b> (toutes les couleurs) ; <b>Sobre</b> (la couleur de la note pour la note, le vent en couleur dans le graphique, le reste en blanc et gris) ; <b>Une teinte</b> (blanc et un seul bleu, la note réduite à une pastille, son liseré et ses cheminées, le vent en blanc plus ou moins appuyé) ; <b>Eau et air</b> (l'eau en bleu : houle, période, marée ; l'air en tons chauds : vent, météo ; la note garde ses couleurs).</li>
+<li><b>Couleurs sobres</b> (⚙ › Couleurs, pour comparer avec « Toutes ») : la couleur de la note (rouge mauvais, orange moyen, vert bon, bleu parfait) ne sert plus qu'à la note : le titre, le liseré de la courbe et les cheminées des jours. Un seul bleu pour l'interface (onglets, choix). Le vent garde ses couleurs dans le graphique (flèches et chiffres). Les trois gros chiffres (houle, période, vent) d'une seule couleur, en blanc ; tout ce qui est secondaire (kJ, houle et période secondaires, rafales, direction) en gris léger. La marée en blanc (la flèche ↗ ou ↘ suffit), l'UV en blanc. Restent en couleur le jaune du jour dans la barre des heures et le rouge LIVE.</li>
 <li><b>Deux lignes au lieu de trois</b> : « 17 h · Challengeant » et la météo sur la 1re ligne, la phrase et la marée sur la 2e. Le jour se lit dans la bande des 7 jours.</li>
 <li><b>Météo</b> (ancienne ligne date) : « Lun. 28 · 17 h  ⛅ 15°  ☁ 65 %  UV 1 » (la pluie en mm remplace les nuages quand il pleut).</li>
 <li><b>Température de l'eau dans la mer</b> du graphique, en bas à droite (« 🌡 13° »), là où on la cherche.</li>
@@ -194,7 +214,9 @@ let wu='kmh',wsc=1;const WU={kmh:['km/h',1],kt:['nds',0.54],mph:['mph',0.621],bf
 const wind=[20,20,24,21,20,21,21,20,22,19,16,14,12,11,12,16,14,14,13];
 const gust=wind.map((v,i)=>Math.round(v*1.45+(i%3)));
 const wdir=['NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO','NO'];
-const wcol=v=>v>=15?'var(--red)':v>=12?'var(--or)':'var(--yel)';
+const pal=()=>document.body.dataset.pal||'1';
+const wcol=v=>pal()=='2'?(v>=15?'#ffffff':v>=12?'#ffffffbb':'#ffffff77'):pal()=='3'?(v>=15?'#ff8f4d':v>=12?'#ffbf66':'#ffe3a3'):(v>=15?'var(--red)':v>=12?'var(--or)':'var(--yel)');
+const tcol=up=>document.body.classList.contains('sobre')?'#e9f1f7':up?'#4a9bf0':'#38c976';
 const wx=['☁','☁','⛅','⛅','⛅','⛅','⛅','☀','☀','☀','☀','☀','☀','☀','☀','☀','☁','☁','☁'];
 const temp=H.map(h=>Math.round(8+5*Math.sin((h-8)/12*Math.PI)));
 let toff=0,tvar='S';const tide=h=>Math.cos((h-8.22-toff)/12.42*2*Math.PI);
@@ -280,11 +302,11 @@ function draw(){
  if(tvar=='C')s+=`<defs><linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c0" stop-opacity=".55"/><stop offset="1" stop-color="#0c3846" stop-opacity=".2"/></linearGradient></defs><path d="${tp} L390,322 L0,322Z" fill="url(#tw)"/>`;
  s+=`<path d="${tp}" fill="none" stroke="${tvar=='0'?'#7ab8f0':tvar=='S'?'#f6e7c6':'#bfe9ee'}" stroke-opacity="${tvar=='0'?.55:.7}" stroke-width="1.6"/>`;
  mar.filter(m=>m[0]>=3&&m[0]<=23).forEach(m=>{const hi=m[2]=='haut',xr=x(m[0]),xx=Math.min(372,Math.max(16,xr));s+=`<text x="${xx}" y="${hi?278:316}" fill="${tvar=='0'?'#8ea3b4':tvar=='S'?'#f1e2c0':'#a9c7d0'}" font-size="9.5" font-weight="700" text-anchor="middle">${m[1]}</text>`});
- document.getElementById('tdl').innerHTML=`<span style="color:${up?'#4a9bf0':'#38c976'};font-size:17px;font-weight:900">${up?'↗':'↘'}</span> <span style="color:#e9f1f7">88</span>${nx>=0?` · <b style="color:${up?'#4a9bf0':'#38c976'}!important">${mar[nx][1]}</b>`:''}`;
+ document.getElementById('tdl').innerHTML=`<span style="color:${tcol(up)};font-size:17px;font-weight:900">${up?'↗':'↘'}</span> <span style="color:#e9f1f7">88</span>${nx>=0?` · <b style="color:${tcol(up)}!important">${mar[nx][1]}</b>`:''}`;
  // Now : toujours visible sur la courbe de marée, en bleu si ça monte, en vert si ça descend
- {const nh=now,nup=tide(nh+0.2)>tide(nh),nxp=x(nh),nyp=ty(nh),nc=nup?'#4a9bf0':'#38c976';
+ {const nh=now,nup=tide(nh+0.2)>tide(nh),nxp=x(nh),nyp=ty(nh),nc=tcol(nup);
   s+=`<circle cx="${nxp}" cy="${nyp}" r="4" fill="${nc}" stroke="#fff" stroke-width="1.5"/><text x="${nxp}" y="${tide(nh)<0?nyp-8:nyp+15}" fill="${nc}" font-size="9" font-weight="800" text-anchor="middle" stroke="${tvar=='S'?'#4f4029':'#0c3846'}" stroke-width="2.5" paint-order="stroke">Now</text>`;}
- s+=`<circle cx="${xs}" cy="${ty(H[sel])}" r="4.5" fill="${up?'#4a9bf0':'#38c976'}" stroke="#fff" stroke-width="1.5"/>`;
+ s+=`<circle cx="${xs}" cy="${ty(H[sel])}" r="4.5" fill="${tcol(up)}" stroke="#fff" stroke-width="1.5"/>`;
  // la 4e case : prochaine marée, sens, coefficient
  
  // curseur
@@ -327,7 +349,7 @@ document.getElementById('fs').onclick=e=>{e.stopPropagation();alert('Ouvre le le
 document.getElementById('cam').onclick=()=>{if(moved||zs>1.01)return;ci=(ci+1)%cams.length;document.getElementById('cn').textContent=cams[ci][0];document.getElementById('scene').className='scene '+cams[ci][1];document.getElementById('src').textContent=(ci+1)+'/'+cams.length+' ›'};
 const drw=document.getElementById('drw');document.getElementById('gearb').onclick=()=>drw.hidden=!drw.hidden;document.getElementById('drwx').onclick=()=>drw.hidden=true;
 const seg=(id,f)=>document.querySelectorAll('#'+id+' i').forEach(el=>el.onclick=()=>{document.querySelectorAll('#'+id+' i').forEach(o=>o.classList.toggle('on',o==el));f(el.dataset.v)});
-seg('su',v=>{wu=v;draw()});seg('sf',v=>{fond=v;draw()});seg('sc',v=>{const c=document.getElementById('cam');c.style.display=v=='0'?'none':'';if(v!='0')c.style.aspectRatio=v});
+seg('su',v=>{wu=v;draw()});seg('sf',v=>{fond=v;draw()});seg('scol',v=>{document.body.classList.toggle('sobre',v!='0');document.body.dataset.pal=v;draw()});document.body.classList.add('sobre');document.body.dataset.pal='1';seg('sc',v=>{const c=document.getElementById('cam');c.style.display=v=='0'?'none':'';if(v!='0')c.style.aspectRatio=v});
 document.getElementById('gh').oninput=e=>{document.getElementById('ghv').textContent=e.target.value+' %';const k=e.target.value/100;document.getElementById('g').style.height=(document.getElementById('g').clientWidth*222/390*k)+'px';document.getElementById('g').setAttribute('preserveAspectRatio','none')};
 document.getElementById('wh').oninput=e=>{document.getElementById('whv').textContent=e.target.value+' %';wsc=e.target.value/100;draw()};
 const day=[...document.querySelectorAll('#g, .verdict, .mot, .big, .cam')];
