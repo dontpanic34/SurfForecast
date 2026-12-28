@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : la semaine en courbe, et la place de la Motivation</title>
+<style>
+:root{--bg:#0b121a;--card:#16222f;--mute:#8ea3b4;--sky:#7cc7f0}
+*{box-sizing:border-box}body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:var(--mute);margin:0 0 14px;max-width:960px}
+.grid{display:flex;flex-wrap:wrap;gap:22px}
+.opt{width:370px}.opt h2{font-size:15px;margin:0 0 3px}.opt p{color:var(--mute);font-size:12.5px;margin:0 0 8px;min-height:68px}
+.ph{width:370px;background:var(--bg);border-radius:22px;padding:8px 10px 12px;border:1px solid #1d2b3b}
+.wk{display:flex;gap:4px;align-items:stretch}.wk svg{flex:1;display:block;background:var(--card);border-radius:14px;cursor:pointer}
+.wk .w{width:62px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:var(--mute);background:var(--card);border-radius:14px}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#c7d3dc 0 38%,#5d7d8e 38% 55%,#3b6878 55%);aspect-ratio:16/9;margin-top:6px}
+.cam .lv{position:absolute;left:8px;top:8px;background:#e53935;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:9px}
+.card{margin-top:6px;border-radius:16px;background:linear-gradient(180deg,#46505d,#2d3743);padding:7px 12px 8px}
+.l1{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}.l1 .met{margin-left:auto;font-size:12.5px}
+.s{font-weight:800;font-size:17px;color:#f5a623}
+.big{display:flex;justify-content:space-around;margin-top:4px;color:#fff;font-weight:800;font-size:20px}.big small{display:block;font-size:10.5px;color:#c9d6e0;font-weight:700;text-align:center}
+.graph{height:52px;margin-top:6px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,transparent 0 40%,#2a8c97 40%,#0d3a47)}
+.mp{font-size:11.5px;font-weight:800;background:#0b162488;border-radius:12px;padding:3px 9px;white-space:nowrap;cursor:pointer}
+.gear{color:#c9d6e0;font-size:15px}
+.seg{display:flex;flex:1;background:#0b162488;border-radius:14px;padding:2px}.seg span{flex:1;text-align:center;font-size:11.5px;font-weight:700;padding:2px 0;border-radius:12px;color:#c9d6e0}.seg .on{background:#2f6f99;color:#fff}
+.band{margin-top:6px;background:var(--card);border-radius:12px;padding:5px 10px;font-size:11.5px}
+.band .sun{height:9px;border-radius:3px;background:linear-gradient(90deg,#1a2532 0 22%,#c8a24a 22% 75%,#1a2532 75%)}
+.band .lab{display:flex;justify-content:space-between;margin-top:2px;font-weight:800}
+.mrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mrow small{color:var(--mute);font-weight:700;font-size:11.5px}
+</style></head><body>
+<h1>La semaine en courbe, et la place de la Motivation</h1>
+<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : la ligne suit la houle heure par heure, colorée selon la note, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. « Semaine » reste au bout. Puis trois places pour la Motivation, hors de la webcam.</p>
+<div class="grid" id="g"></div>
+<script>
+const D=[['Lun',2.0,'#f5a623'],['Mar',1.6,'#3fcb7e'],['Mer',1.3,'#4fc3f7'],['Jeu',0.8,'#3fcb7e'],['Ven',2.6,'#ff7468'],['Sam',3.1,'#ff7468'],['Dim',1.9,'#f5a623']];
+let sel=0,mot=1;const ML=['😴 Flemme','💪 Normal','🔥 Motivé'];
+// houle heure par heure (6 points par jour), qui passe par la houle maxi de chaque jour
+function wave(t){const i=Math.min(6,Math.floor(t)),f=t-i,a=D[i][1],b=D[Math.min(6,i+1)][1];return (a*(1-f)+b*f)*(.78+.22*Math.sin(f*Math.PI))}
+function week(){const W=296,H=58,top=8,base=34,dw=W/7;let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" id="wk">`;
+ s+=`<rect x="${sel*dw}" y="0" width="${dw}" height="${H}" rx="10" fill="#7cc7f0" opacity=".18"/>`;
+ const y=v=>base-(v/3.2)*(base-top);let fill=`M0,${base}`;const pts=[];for(let k=0;k<=70;k++){const t=k/10;pts.push([t*dw,y(wave(t))])}
+ fill+=pts.map(p=>` L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('')+` L${W},${base}Z`;
+ s+=`<path d="${fill}" fill="#2a8c97" opacity=".45"/>`;
+ for(let i=0;i<7;i++){const seg=pts.slice(i*10,i*10+11).map(p=>p.join(',')).join(' ');s+=`<polyline points="${seg}" fill="none" stroke="${D[i][2]}" stroke-width="2.6" stroke-linecap="round"/>`}
+ D.forEach((d,i)=>{const cx=i*dw+dw/2,on=i==sel;s+=`<text x="${cx}" y="46" fill="${on?'#fff':'#c9d6e0'}" font-size="10.5" font-weight="${on?800:700}" text-anchor="middle">${d[0]}</text><text x="${cx}" y="56" fill="${on?'#fff':'#9fb1c0'}" font-size="9.5" font-weight="700" text-anchor="middle">${d[1].toFixed(1).replace('.',',')}</text>`;if(i)s+=`<line x1="${i*dw}" y1="${top}" x2="${i*dw}" y2="${base}" stroke="#fff" stroke-opacity=".08"/>`});
+ return s+`</svg>`}
+const head=()=>`<div class="wk">${week()}<span class="w">Semaine</span></div><div class="cam"><span class="lv">● LIVE</span></div>`;
+const big=`<div class="big"><span><small>Houle</small>2,0 m</span><span><small>Période</small>12 s</span><span><small>Vent</small>11 km/h</span></div>`;
+const met=`<span class="met">⛅ 15° ☁ 65 % UV 1</span>`;
+const band=`<div class="band"><div class="sun"></div><div class="lab"><span>8 h 42</span><span>17:00</span><span>17 h 28</span></div></div>`;
+const O=[
+ ['A. Sur la ligne de l\'heure','Dans la journée, à côté de « 17 h » : « 💪 Normal » (un toucher change), l\'engrenage au bout. C\'est là qu\'on lit la note, et la Motivation change la note : c\'est le plus logique. Pas de ligne en plus.',
+  ()=>head()+`<div class="card"><div class="l1">17 h <span class="mp" data-m>${ML[mot]}</span>${met}<span class="gear">⚙</span></div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="graph"></div></div>`+band],
+ ['B. Sous les gros chiffres, en plus fin','Comme avant (« Flemme / Normal / Motivé » visibles d\'un coup), mais en ligne fine sous les gros chiffres, dans la journée. Prend environ 22 px.',
+  ()=>head()+`<div class="card"><div class="l1">17 h${met}</div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="mrow"><small>Motivation</small><div class="seg">${ML.map((m,i)=>`<span class="${i==mot?'on':''}" data-i="${i}">${m.split(' ')[1]}</span>`).join('')}</div><span class="gear">⚙</span></div><div class="graph"></div></div>`+band],
+ ['C. Avec la barre des heures','En bas, au bout de la barre des heures : « 💪 Normal » et l\'engrenage. Le haut de la journée reste libre, mais c\'est loin de la note.',
+  ()=>head()+`<div class="card"><div class="l1">17 h${met}</div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="graph"></div></div><div class="band" style="display:flex;gap:8px;align-items:center"><div style="flex:1"><div class="sun"></div><div class="lab"><span>8 h 42</span><span>17:00</span><span>17 h 28</span></div></div><span class="mp" data-m>${ML[mot]}</span><span class="gear">⚙</span></div>`]
+];
+function draw(){document.getElementById('g').innerHTML=O.map(o=>`<div class="opt"><h2>${o[0]}</h2><p>${o[1]}</p><div class="ph">${o[2]()}</div></div>`).join('')}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-m]')){mot=(mot+1)%3;return draw()}
+ const si=e.target.closest('.seg span');if(si){mot=+si.dataset.i;return draw()}
+ const sv=e.target.closest('svg');if(sv){const r=sv.getBoundingClientRect();sel=Math.min(6,Math.floor((e.clientX-r.left)/r.width*7));draw()}});
+draw();
+</script></body></html>

@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Maquette `jours-courbe.html`** : la semaine en petite courbe de houle (colorée selon la note, jours et houle maxi dessous, « Semaine » au bout) à la place des cheminées, et trois places pour la Motivation hors de la webcam (A sur la ligne de l'heure, B ligne fine sous les gros chiffres, C au bout de la barre des heures). À choisir.
 - **Maquette `jours-semaine.html`** : quatre places pour les 7 jours (resserrés et centrés, en colonne à côté de la webcam, posés sur la webcam, à la place de l'onglet Journée). **Choisie : la 4**, les jours à la place de l'onglet Journée, cheminée depuis une même base et houle maxi écrite dessous. Pas encore codé.
 - **Maquette `simple-onglets.html`, nouvel ordre** : webcam en haut, puis les 7 jours, puis la journée, et la barre des heures juste sous la marée. Motivation en petite pastille à droite des onglets (un toucher la change), engrenage à côté. Phrases mises à jour. À valider.
 - **Phrases validées** par le propriétaire (les 45 de `phrases.html`, voir `docs/DECISIONS.md`). Pas encore codé.
