@@ -62,7 +62,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div id="vt">Gros, accessible</div></div>
  <div class="mot"><small>Motivation</small><div class="seg"><span>Flemme</span><span class="on">Normal</span><span>Motivé</span></div></div>
- <svg id="g" viewBox="0 40 390 458" aria-label="Graphique de la journée"></svg>
+ <svg id="g" viewBox="0 40 390 386" aria-label="Graphique de la journée"></svg>
  <div class="sim">
   <div class="r1"><span class="dot"></span><b>90 % de ressemblance</b><a href="#">Comparer ›</a></div>
   <div class="d">Mar. 29 à 11 h ↔ 30 nov. à Hossegor<br>14 h 05 – 16 h 10 · Xero</div>
@@ -81,10 +81,10 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <div class="note">
 <b>Ce qui change</b>
 <ul>
-<li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée. Pas de ligne d'heures ni de trait vertical : la barre d'ensoleillement du bas donne l'heure choisie (case entourée avec un point, heure écrite dessous).</li><li>À l'heure choisie, la météo et le vent descendent d'un cran et grossissent ; la météo montre la température. Le point sur la houle et sur la marée marque aussi l'heure.</li>
+<li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée. Pas de ligne d'heures ni de trait vertical : la barre d'ensoleillement du bas donne l'heure choisie (case entourée avec un point, heure écrite dessous).</li><li>À l'heure choisie, la météo et le vent descendent d'un cran et grossissent ; la météo montre la température. Le point sur la houle marque aussi l'heure ; pas de trait sous le vent choisi, il est déjà décalé.</li>
 <li>Pas de titres de rangée : les icônes, les mètres, les km/h et la courbe de marée parlent d'eux-mêmes ; la place gagnée élargit le graphique. Chaque rangée garde sa propre échelle.</li>
 <li>Vent : une flèche toutes les 2 heures, plus grande, avec son chiffre coloré. L'heure choisie a toujours sa propre flèche, avec sa direction et sa force en clair, même à une heure impaire : les flèches voisines s'effacent pour lui laisser la place.</li>
-<li>Rafales : un petit chiffre gris sous la force du vent, sans légende.</li><li>Sous l'encart Houle, les encarts Vent et Marée repliés : rafales, prochaine marée et le reste à un appui.</li><li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
+<li>Rafales : un petit chiffre gris sous la force du vent, sans légende.</li><li>Marée : plus de courbe, une seule ligne : sens, coefficient, puis les 3 ou 4 marées du jour (▲ pleine mer, ▼ basse mer) ; la prochaine après l'heure choisie est en blanc.</li><li>Sous l'encart Houle, les encarts Vent et Marée repliés : rafales, prochaine marée et le reste à un appui.</li><li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
 <li>C'est l'affichage « Avancé », au choix dans les Réglages ; l'affichage actuel reste par défaut.</li>
 </ul>
 Valeurs d'exemple (Montalivet).
@@ -128,15 +128,12 @@ function draw(){
  s+=`<line x1="0" y1="280" x2="390" y2="280" stroke="#1e2e3e"/>`;
  // Une flèche toutes les 2 heures, plus celle de l'heure choisie ; ses voisines à moins de 2 h s'effacent pour lui laisser la place.
  H.forEach((h,i)=>{const show=i==sel||(h%2==0&&Math.abs(i-sel)>=2);if(!show)return;const c=wcol(wind[i]);const big=i==sel,yy=big?316:306;s+=`<text x="${x(h)}" y="${yy}" fill="${c}" font-size="${big?24:20}" text-anchor="middle" transform="rotate(-40 ${x(h)} ${yy-7})">➤</text>`+(big?'':`<text x="${x(h)}" y="${yy+20}" fill="${c}" font-size="13" font-weight="800" text-anchor="middle">${wind[i]}</text><text x="${x(h)}" y="${yy+33}" fill="#8ea3b4" font-size="10" text-anchor="middle">${gust[i]}</text>`)});
- s+=`<text x="${xs}" y="352" fill="var(--or)" font-size="12" font-weight="800" text-anchor="middle">${wdir[sel]}</text><text x="${xs}" y="368" fill="${wcol(wind[sel])}" font-size="13" font-weight="800" text-anchor="middle">${wind[sel]} km/h</text><line x1="${xs-20}" y1="374" x2="${xs+20}" y2="374" stroke="${wcol(wind[sel])}" stroke-width="2"/><text x="${xs}" y="384" fill="#8ea3b4" font-size="10.5" text-anchor="middle">${gust[sel]}</text>`;
- // marée
+ s+=`<text x="${xs}" y="352" fill="var(--or)" font-size="12" font-weight="800" text-anchor="middle">${wdir[sel]}</text><text x="${xs}" y="368" fill="${wcol(wind[sel])}" font-size="13" font-weight="800" text-anchor="middle">${wind[sel]} km/h</text><text x="${xs}" y="380" fill="#8ea3b4" font-size="10.5" text-anchor="middle">${gust[sel]}</text>`;
+ // marée : une ligne, sans courbe (3 ou 4 marées selon le jour) ; la prochaine après l'heure choisie est mise en avant
  s+=`<line x1="0" y1="388" x2="390" y2="388" stroke="#1e2e3e"/>`;
- const yT=v=>445-v*25;let tp=[];for(let h=4;h<=22.01;h+=0.25)tp.push(`${x(h)},${yT(tide(h))}`);
- s+=`<path d="M${tp.join(' L')}" fill="none" stroke="var(--tide)" stroke-width="2.2"/>`;
- const up=tide(H[sel]+0.2)>tide(H[sel]);
- s+=`<text x="10" y="404" fill="var(--sky)" font-size="13" font-weight="700">${up?'montante':'descendante'}<tspan fill="#e9f1f7"> · 88</tspan></text>`;
- [[8.22,'8:13',1],[20.73,'20:44',1],[14.22,'14:13',-1],[4.2,'',0]].forEach(([h,t,k])=>{if(!t)return;const v=tide(h);s+=`<circle cx="${x(h)}" cy="${yT(v)}" r="4.5" fill="${k>0?'#5fa8f0':'#3fd08a'}" stroke="#fff"/><text x="${x(h)}" y="${yT(v)+(k>0?-10:20)}" fill="#e9f1f7" font-size="11" text-anchor="middle">${t}</text>`});
- s+=`<circle cx="${xs}" cy="${yT(tide(H[sel]))}" r="6" fill="#fff"/>`;
+ const mar=[[1.67,'1:40','bas'],[8.22,'8:13','haut'],[14.22,'14:13','bas'],[20.73,'20:44','haut']];
+ const up=tide(H[sel]+0.2)>tide(H[sel]);const nx=mar.findIndex(m=>m[0]>H[sel]);
+ s+=`<text x="12" y="412" font-size="13" font-weight="700"><tspan fill="var(--sky)">${up?'Montante':'Descendante'}</tspan><tspan fill="#e9f1f7"> · 88</tspan>`+mar.map((m,i)=>`<tspan fill="${i==nx?'#fff':'#8ea3b4'}" font-weight="${i==nx?800:500}"> · ${m[2]=='haut'?'▲':'▼'} ${m[1]}</tspan>`).join('')+`</text>`;
  // curseur
  s=`<rect width="390" height="520" fill="#0e1a26"/>`+s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
  g.innerHTML=s;
