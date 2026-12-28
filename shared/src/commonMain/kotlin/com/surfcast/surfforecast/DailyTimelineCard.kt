@@ -413,7 +413,7 @@ private fun DailyTimelineBody(
                                 modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt(), drop.roundToPx()) }.width(itemW),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * (if (simple) (if (isSel) 1.25f else 1.15f) else windArrowScale(windFeelKmh(hourly)))).dp)
+                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * (if (simple) (if (isSel) 1.2f else 1.15f) else windArrowScale(windFeelKmh(hourly)))).dp)
                                 if (isSel) Text(dirFr, fontSize = fs.sp, fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, lineHeight = (fs + 2f).sp)
                                 Text(
                                     SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = fs.sp,
