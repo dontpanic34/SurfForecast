@@ -29,10 +29,12 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.border
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.text.TextMeasurer
@@ -134,7 +136,7 @@ fun DailyTimelineCard(
     } ?: -1
 
     // Simple : un seul encart, le ciel de la journée passe derrière tout (l'heure, la phrase, les chiffres, Motivation, le graphique).
-    val bgSky = SimpleDayBg.scene
+    val bgVersion = SimpleDayBg.version.value
     var cardTopY by SimpleDayBg.cardTopY
     var cardLeftX by SimpleDayBg.cardLeftX
     val graphTopY = SimpleDayBg.graphTopY.value
@@ -148,11 +150,16 @@ fun DailyTimelineCard(
     ) {
         Box(modifier = Modifier.onGloballyPositioned { if (AppZoom.scale == 1f) { cardTopY = it.positionInRoot().y; cardLeftX = it.positionInRoot().x } }) {
         if (SkyGraphSettings.simpleView) {
-            val f = bgSky.value
+            val f = SimpleDayBg.scene.takeIf { bgVersion >= 0 }
             val extY = graphTopY - cardTopY
             val extX = graphLeftX - cardLeftX
             val bgH = with(LocalDensity.current) { (graphBottomY - cardTopY).coerceAtLeast(0f).toDp() }
             if (f != null && extY > 0f && bgH > 0.dp) SkyCanvas(modifier = Modifier.fillMaxWidth().height(bgH), isDark = isDark) { size -> f(size, extY, extX) }
+            // Fond Scène (A) : la mer et la vague de l'heure choisie derrière le haut de l'encart (jusqu'au graphique).
+            if (SkyGraphSettings.simpleBg == "A" && extY > 0f) curveHours.getOrNull(selectedIndex)?.let { h ->
+                val hh = h.rawTime.hour + 0.5f
+                SceneBackdrop(with(LocalDensity.current) { extY.toDp() }, h, idealSwellDirection, night = hh < sunrise || hh > sunset)
+            }
         }
         if (!SkyGraphSettings.simpleView) Row(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 4.dp)) { CardInfoButton("day"); CollapseChevron(isCollapsed, onToggleCollapse) }
         // Simple : le graphique et la marée vont d'un bord à l'autre de l'encart (plus de rectangle posé dans l'encart).
@@ -174,9 +181,9 @@ fun DailyTimelineCard(
                         coef = dailyTides[selectedDate]?.coefficient,
                         approx = dailyTides[selectedDate]?.let { it.estimated || it.abroad } == true,
                         windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel,
-                        isDark = isDark, onSurfaceColor = onSurfaceColor, band = shownBand
+                        isDark = isDark, onSurfaceColor = onSurfaceColor, band = shownBand,
+                        showMotivation = motivationLabel != null, onMotivationSelect = onMotivationSelect
                     )
-                    Box(modifier = Modifier.padding(horizontal = 8.dp)) { MotivationRow(motivationLabel, onMotivationSelect, onSurfaceColor, big = true, gearKey = "day") }
                 } else
                 Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 60.dp, top = 2.dp, bottom = 2.dp)) {
                     FlowRow(
@@ -241,11 +248,6 @@ fun DailyTimelineCard(
                         sunrise = sunrise, sunset = sunset, sunInfo = sun, ax0 = ax0, ax1 = ax1, windUnit = windUnit,
                         isDark = isDark, onSurfaceColor = onSurfaceColor, tideMarks = tideMarks(dayTides, ax0, ax1), tideCurve = tideCurve, coefValue = dailyTides[selectedDate]?.coefficient, tidesEstimated = dailyTides[selectedDate]?.estimated == true, tidesAbroad = dailyTides[selectedDate]?.abroad == true,
                         beachFacing = idealSwellDirection, surferLevel = surferLevel
-                    )
-                    // Simple : les 7 jours sous la marée (on voit quel jour est choisi ; toucher un jour le choisit).
-                    if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleWeekStrip(
-                        selectedDate = selectedDate, groupedByDate = groupedByDate, dailySunInfo = dailySunInfo,
-                        idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, onSelectDate = onSelectDate
                     )
                 }
             }
@@ -478,13 +480,17 @@ private fun DailyTimelineBody(
                             skyHeight = (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx + ey else 0f)
                         )
                     }
-                    if (simpleSky) SideEffect { SimpleDayBg.scene.value = sceneFor }
+                    if (simpleSky) {
+                        val k = listOf(hours.firstOrNull()?.rawTime, hours.size, selectedIndex, plotHdp, isDark)
+                        SideEffect { SimpleDayBg.scene = sceneFor; if (SimpleDayBg.key != k) { SimpleDayBg.key = k; SimpleDayBg.version.value++ } }
+                    }
                     else SkyCanvas(modifier = Modifier.fillMaxWidth().height(plotHdp.dp), isDark = isDark) { size -> sceneFor(size, 0f, 0f) }
                     DailyCurveCanvas(
                         modifier = Modifier.fillMaxSize(), hours = hours, ratings = ratings, selectedIndex = selectedIndex,
                         gridValues = gridShown, plotBottomDp = plotBottomDp, onSurfaceColor = onSurfaceColor, isDark = isDark,
                         nacre = nacre, textMeasurer = textMeasurer, xOf = ::xOf, edgeLeft = xOf(ax0), edgeRight = xOf(ax1), nowHour = nowHour,
-                        topExtraDp = skyExtra
+                        topExtraDp = skyExtra,
+                        bgKind = if (simpleSky && SkyGraphSettings.simpleBg == "C") hours.getOrNull(selectedIndex)?.let { surfaceKind(it, beachFacing) } else null
                     )
                     if (simpleSky) Box(modifier = Modifier.offset(y = windTopDp.dp)) { windRow() }
                     // Simple : la température de l'eau en bas à droite de la mer (plus de « eau 13° » dans le haut).
@@ -567,7 +573,15 @@ private fun DailyTimelineBody(
                                 val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
                                 val txt = approx + mh + ":" + mm.toString().padStart(2, '0')
                                 val w = textMeasurer.measure(txt, markStyle).size.width.toFloat()
-                                val tx = (xOf(m.hour) - w / 2f).coerceIn(left + 2.dp.toPx(), right - w - 2.dp.toPx())
+                                var tx = (xOf(m.hour) - w / 2f).coerceIn(left + 2.dp.toPx(), right - w - 2.dp.toPx())
+                                // L'heure de marée s'écarte des points Now et de l'heure choisie au lieu de passer dessous.
+                                val gap = 8.dp.toPx()
+                                for (dh in listOfNotNull(nowHour, selH?.let { it + 0.5f })) {
+                                    val dx = xOf(dh)
+                                    if (dx > tx - gap && dx < tx + w + gap) {
+                                        tx = if (dx - gap - w >= left + 2.dp.toPx()) dx - gap - w else dx + gap
+                                    }
+                                }
                                 val y = if (m.high) yAt(m.hour) - 4.dp.toPx() else yAt(m.hour) + 12.dp.toPx()
                                 drawText(textMeasurer, txt, Offset(tx, y - textMeasurer.measure(txt, markStyle).firstBaseline), style = markStyle)
                             }
@@ -589,7 +603,7 @@ private fun DailyTimelineBody(
                                 val upNow = upAt(refH)
                                 val cStyle = TextStyle(color = Color(0xFFF6E7C6), fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
                                 val txt = buildAnnotatedString {
-                                    withStyle(SpanStyle(color = if (upNow) rising else falling)) { append(if (upNow) "↗ " else "↘ ") }
+                                    withStyle(SpanStyle(color = if (upNow) rising else falling, fontSize = 15.sp, fontWeight = FontWeight.Black)) { append(if (upNow) "↗ " else "↘ ") }
                                     if (coefValue != null && !tidesAbroad) append(tr("coef") + " " + approx + coefValue)
                                     else append(tr(if (upNow) "montante" else "descendante"))
                                 }
@@ -679,7 +693,9 @@ private fun DailyCurveCanvas(
     nowHour: Float? = null,
     tideMarks: List<TideMark> = emptyList(),
     // Simple : le ciel monte derrière le vent, la courbe commence plus bas d'autant.
-    topExtraDp: Int = 0
+    topExtraDp: Int = 0,
+    // Fond Graphique (C) : l'état du plan d'eau de l'heure choisie (0 lisse, 1 ridé, 2 haché) ; null = rien.
+    bgKind: Int? = null
 ) {
     val skyImages = LocalSkyImages.current
     val rainActive = hours.any { rainAmountForCode(it.weatherCode) > 0f }
@@ -726,6 +742,11 @@ private fun DailyCurveCanvas(
                     0.75f * (if (pts.size > 1) (pts.last().x - pts.first().x) / (pts.size - 1) else 30.dp.toPx())
                 )
                 drawWater(skyImages, rainCurve.takeIf { rainActive }, fill, line.first().x, line.last().x, pts.minOf { it.y } - 2.dp.toPx(), bottom)
+                if (bgKind != null && selectedIndex in pts.indices) clipPath(fill) {
+                    drawSurfaceMarks(bgKind, line.first().x, line.last().x, pts.minOf { it.y }, bottom, 0.75f)
+                    val p = pts[selectedIndex]
+                    drawSideWave(p.x, bottom, (bottom - p.y) * 0.95f, bgKind, 0.9f)
+                }
                 if (rainActive) {
                     fun surfaceY(x: Float): Float {
                         for (i in 1 until line.size) if (x <= line[i].x) {
@@ -794,8 +815,11 @@ private fun DailyCurveCanvas(
             }
             // Même style que la vue semaine (heightTextPaint / periodTextPaint) : blanc avec contour sombre, dans les deux thèmes.
             // La taille est au-dessus de la courbe (sur le ciel), la période dessous (sur l'eau).
-            haloText(formatDecimal(hourly.waveHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
-            haloText("${hourly.wavePeriod.roundToInt()} s", p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
+            // Simple : la taille et la période sont déjà en gros au-dessus ; écrites ici, elles passaient sous le vent de l'heure choisie.
+            if (!SkyGraphSettings.simpleView) {
+                haloText(formatDecimal(hourly.waveHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
+                haloText("${hourly.wavePeriod.roundToInt()} s", p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
+            }
             drawCircle(nacre.copy(alpha = 0.9f), radius = 3.6.dp.toPx(), center = p)
             drawCircle(nacre.copy(alpha = 0.35f), radius = 6.dp.toPx(), center = p, style = Stroke(1.2.dp.toPx()))
         }
@@ -989,7 +1013,8 @@ private fun MotivationRow(motivationLabel: String?, onMotivationSelect: (Int) ->
 @Composable
 private fun SimpleHeader(
     hourly: HourlyUiModel, label: String, labelColor: Color, why: String, tideCurve: List<TideMark>, coef: Int?, approx: Boolean,
-    windUnit: String, beachFacing: Int?, surferLevel: String, isDark: Boolean, onSurfaceColor: Color, band: ScoreBand = ScoreBand.GOOD
+    windUnit: String, beachFacing: Int?, surferLevel: String, isDark: Boolean, onSurfaceColor: Color, band: ScoreBand = ScoreBand.GOOD,
+    showMotivation: Boolean = false, onMotivationSelect: (Int) -> Unit = {}
 ) {
     // Couleurs « Sobre » (décision du 28 décembre) : la couleur de la note pour la phrase seulement, les chiffres en blanc,
     // le secondaire en gris léger.
@@ -1003,6 +1028,7 @@ private fun SimpleHeader(
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(hourly.rawTime.hour.toString() + " h", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1,
                 style = TextStyle(shadow = shadow))
+            if (showMotivation) { Spacer(modifier = Modifier.width(8.dp)); MotivationButton(onMotivationSelect) }
             Spacer(modifier = Modifier.weight(1f))
             WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), 17.dp)
             Spacer(modifier = Modifier.width(3.dp))
@@ -1015,6 +1041,8 @@ private fun SimpleHeader(
                 fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, style = TextStyle(shadow = shadow))
             Spacer(modifier = Modifier.width(9.dp))
             Text("UV ${hourly.uvIndex.roundToInt()}", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, style = TextStyle(shadow = shadow))
+            // L'engrenage du graphique au bout de la ligne (la ligne Motivation n'existe plus).
+            Spacer(modifier = Modifier.width(4.dp)); CardInfoButton("day")
         }
         // 2e ligne : la phrase seule, dans la couleur de la note (plus de titre « Challengeant », la couleur dit la note).
         Text(simpleWhy(why, band), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = labelColor, maxLines = 1,
@@ -1083,10 +1111,47 @@ private fun SimpleHeader(
 
 /** Simple : le ciel du graphique, dessiné derrière tout l'encart de la journée (le graphique donne la scène, l'encart la dessine). */
 internal object SimpleDayBg {
-    val scene = mutableStateOf<((androidx.compose.ui.geometry.Size, Float, Float) -> SkyScene?)?>(null)
+    // La fonction n'est pas un état (elle change à chaque recomposition : c'était une boucle sans fin dans la 1005) ;
+    // [version] ne change que quand le jour, l'heure choisie ou la taille changent.
+    var scene: ((androidx.compose.ui.geometry.Size, Float, Float) -> SkyScene?)? = null
+    var key: Any? = null
+    val version = mutableStateOf(0)
     val cardTopY = mutableStateOf(0f)
     val cardLeftX = mutableStateOf(0f)
     val graphTopY = mutableStateOf(0f)
     val graphLeftX = mutableStateOf(0f)
     val graphBottomY = mutableStateOf(0f)
+}
+
+/**
+ * Simple : le bouton Motivation (maquette jours-courbe.html, validée). Toujours écrit « Motivation », avec une jauge à 3 barres
+ * qui montre le niveau (1 Flemme, 2 Normal, 3 Motivé). Un appui passe au niveau suivant : le bouton écrit le niveau une seconde,
+ * puis revient à « Motivation ».
+ */
+@Composable
+private fun MotivationButton(onSelect: (Int) -> Unit) {
+    val mode = ToleranceSettings.mode
+    var flash by remember { mutableStateOf<String?>(null) }
+    var tick by remember { mutableStateOf(0) }
+    LaunchedEffect(tick) { if (tick > 0) { kotlinx.coroutines.delay(1100); flash = null } }
+    val level = when (mode) { -1 -> 1; 1 -> 3; else -> 2 }
+    Row(
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0x880B1624))
+            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(50))
+            .clickable {
+                val next = when (mode) { -1 -> 0; 0 -> 1; else -> -1 }
+                onSelect(next); flash = ToleranceSettings.label(next); tick++
+            }.padding(horizontal = 8.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(tr(flash ?: "Motivation"), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1,
+            modifier = Modifier.widthIn(min = 62.dp))
+        Spacer(modifier = Modifier.width(5.dp))
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            listOf(6, 9, 12).forEachIndexed { i, h ->
+                Box(modifier = Modifier.width(4.dp).height(h.dp).clip(RoundedCornerShape(1.dp))
+                    .background(if (i < level) Color(0xFF7CC7F0) else Color.White.copy(alpha = 0.2f)))
+            }
+        }
+    }
 }

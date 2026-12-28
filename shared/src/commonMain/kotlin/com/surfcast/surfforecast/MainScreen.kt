@@ -1268,8 +1268,8 @@ fun DynamicCardsSection(
     fun renderableCardKeys(): List<String> = viewModel.cardsOrder.filter { key ->
         when (key) {
             // Simple : un onglet à la fois, Journée (le graphique) ou Semaine.
-            "weekly" -> viewModel.showWeeklyCard && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "week")
-            "dailyTimeline" -> viewModel.showDailyTimelineCard && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "day")
+            "weekly" -> viewModel.showWeeklyCard && !SkyGraphSettings.simpleView
+            "dailyTimeline" -> viewModel.showDailyTimelineCard || SkyGraphSettings.simpleView
             // Affichage « Simple » : tout est dans le graphique de la journée.
             "surf" -> viewModel.showSurfCard && !SkyGraphSettings.simpleView
             "wind" -> viewModel.showWindCard && !SkyGraphSettings.simpleView
@@ -1369,16 +1369,26 @@ fun DynamicCardsSection(
 
     Column(modifier = Modifier.fillMaxWidth()) {
         if (SkyGraphSettings.simpleView) {
-            // Onglets Journée / Semaine (maquette simple-onglets) : un seul graphique à l'écran.
-            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp).clip(RoundedCornerShape(50))
-                .background(onSurfaceColor.copy(alpha = 0.08f)).padding(2.dp)) {
-                listOf("day" to tr("Journée"), "week" to tr("Semaine")).forEach { (k, l) ->
-                    val on = SkyGraphSettings.simpleTab == k
-                    Text(l, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1,
-                        color = if (on) MaterialTheme.colorScheme.onPrimaryContainer else onSurfaceColor.copy(alpha = 0.6f),
-                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(50))
-                            .background(if (on) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
-                            .clickable { SkyGraphSettings.simpleTab = k }.padding(vertical = 3.dp))
+            // La semaine en bandeau (ciel, vent, tendance de la houle), à la place des onglets Journée / Semaine ; toucher un jour le choisit.
+            selectedDate?.let { sd ->
+                SimpleWeekStrip(
+                    selectedDate = sd, groupedByDate = groupedByDate, dailySunInfo = dailySunInfo,
+                    idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, windUnit = viewModel.windUnit,
+                    isDark = isDarkSurfaceTheme(), onSelectDate = onSelectDate
+                )
+            }
+            if (SkyGraphSettings.simpleTab != "day") SkyGraphSettings.simpleTab = "day"
+            // Simple : la webcam du spot en haut, sous la semaine (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
+            val cam = InlineCamHost.content
+            if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
+                SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {
+                val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
+                // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
+                BoxWithConstraints(modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp).fillMaxWidth()) {
+                    val h = maxWidth / ratio
+                    cam(spotName, { InlineCamHost.openFull(spotName) },
+                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp))
+                            .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
                 }
             }
         }
@@ -1463,26 +1473,6 @@ fun DynamicCardsSection(
                                 shoreSpotName = spotName.takeIf { it.isNotBlank() },
                                 onSelectDate = onSelectDate
                             )
-                            // Simple : la webcam du spot sous le graphique (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
-                            val cam = InlineCamHost.content
-                            if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
-                                SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {
-                                val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
-                                // La webcam prend au plus la place qui reste jusqu'en bas de la liste : la journée tient sur un écran.
-                                val density = androidx.compose.ui.platform.LocalDensity.current
-                                var camTop by remember { mutableStateOf(0f) }
-                                BoxWithConstraints(modifier = Modifier.padding(top = 6.dp).fillMaxWidth()
-                                    // Position lue sans zoom de l'appli : la taille de la webcam ne bouge pas pendant un zoom (sinon elle rechargeait).
-                                    .onGloballyPositioned { if (AppZoom.scale == 1f) camTop = it.positionInRoot().y }) {
-                                    val wanted = maxWidth / ratio
-                                    val viewport = CardGear.listState?.layoutInfo?.viewportSize?.height ?: 0
-                                    val left = with(density) { (CardGear.listTopY + viewport - camTop).toDp() } - 22.dp
-                                    val h = if (viewport > 0 && camTop > 0f) minOf(wanted, left) else wanted
-                                    if (h >= 80.dp) cam(spotName, { InlineCamHost.openFull(spotName) },
-                                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp))
-                                            .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
-                                }
-                            }
                         }
                         "surf" -> {
                             Spacer(modifier = Modifier.height(4.dp))

@@ -198,6 +198,12 @@ private fun CardGuideSettings(key: String) {
                     if (c != null) GearLine("Unité du vent") {
                         SettingsSegments(listOf("kmh" to "km/h", "knots" to "nœuds", "bft" to "Beaufort"), c.windUnit, c.onWindUnit)
                     }
+                    GearLine("Fond") {
+                        SettingsSegments(listOf("A" to tr("Scène"), "C" to tr("Graphique"), "D" to tr("Météo seule")), SkyGraphSettings.simpleBg) { SkyGraphSettings.chooseSimpleBg(it) }
+                    }
+                    GearLine("Taille de la semaine") {
+                        SettingsSegments(listOf("1" to tr("Petite"), "2" to tr("Moyenne"), "3" to tr("Grande")), SkyGraphSettings.simpleWeekSize.toString()) { SkyGraphSettings.chooseSimpleWeekSize(it.toInt()) }
+                    }
                     GearLine("Taille de la webcam") {
                         SettingsSegments(listOf("1" to tr("Petite"), "2" to tr("Moyenne"), "3" to tr("Grande"), "0" to tr("Masquée")), SkyGraphSettings.simpleCamSize.toString()) { SkyGraphSettings.chooseSimpleCamSize(it.toInt()) }
                     }
