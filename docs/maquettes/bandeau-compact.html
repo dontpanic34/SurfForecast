@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette bandeau du bas compact</title>
+<meta name="claude:search" content="Maquette du bandeau fixe du bas d'une appli de prévisions de surf : barre d'ensoleillement, ligne Actuellement avec verdict, trois cases houle, vent et marée, mesures en direct de la bouée et de la station. Comparaison entre le bandeau actuel et une version plus compacte.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1622;--card:#13212f;--cell:#1b2c3c;--ink:#e9f1f7;--mute:#8ea3b4;--sun:#f2c14e;--or:#f39a2b;--live:#3fbf6f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06101a;color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+header{max-width:900px;margin:auto;padding:24px 16px 4px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+header p{color:var(--mute);margin:0;max-width:66ch}
+.row{max-width:900px;margin:auto;padding:16px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.col{width:380px;max-width:100%}
+.col h2{font-size:17px;margin:0 0 2px}.col>p{margin:0 0 10px;color:var(--mute);font-size:13px}
+.ph{background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px #0008}
+.content{height:150px;background:linear-gradient(#22384b,#12303f 60%,#0e4a55);display:flex;align-items:end;justify-content:center;color:#ffffff55;font-size:13px;padding:10px}
+.band{background:var(--card);padding:10px 12px 8px}
+.sun{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px;height:30px}
+.sun i{border-radius:4px;background:#17222e}
+.sun i.n{background:repeating-linear-gradient(135deg,#23304a 0 3px,#17222e 3px 6px)}
+.sun i.d{background:#c9a14a}.sun i.d2{background:var(--sun)}
+.sun i.s{outline:2px solid #fff;outline-offset:-2px;background:#7a6438}
+.lab{display:flex;justify-content:space-between;font-size:12px;color:var(--sun);margin:3px 0 6px}
+.lab b{color:#fff}
+.l1{display:flex;align-items:baseline;gap:6px;margin:4px 0 6px}
+.l1 b{font-size:15px}.l1 .v{color:var(--or);font-weight:700}
+.l1 .t{margin-left:auto;font-size:12px;color:var(--mute)}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cells div{background:var(--cell);border-radius:10px;padding:5px 8px}
+.cells small{display:block;font-size:11px;color:var(--mute)}
+.cells b{font-size:14px;white-space:nowrap}
+.cells em{display:block;font-style:normal;font-size:11px;color:var(--live);margin-top:1px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0503b;margin-right:3px}
+.live{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px}
+.live span{color:var(--live);font-weight:700;font-size:12px}
+.live button{all:unset;background:var(--cell);border-radius:16px;padding:4px 10px;cursor:pointer}
+/* actuel : plus aéré */
+.old .l1{margin:10px 0 10px}.old .cells div{padding:9px 10px}.old .cells b{font-size:16px}.old .live{margin-top:10px}.old .band{padding:14px 14px 12px}
+.nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:10px;color:var(--mute);padding:8px 4px 12px;background:#0f1b27;border-top:1px solid #1e2e3e}
+.nav b{display:block;font-size:16px}
+.note{max-width:900px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:14px}
+.note ul{padding-left:20px;margin:6px 0}
+.h{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+<h1>Bandeau du bas : plus compact, rien en moins</h1>
+<p>À gauche le bandeau d'aujourd'hui, à droite la proposition. On garde Houle, Vent et Marée toujours visibles ; la mesure en direct se lit dans chaque case, avec sa source écrite.</p>
+</header>
+<div class="row" id="row"></div>
+<div class="note">
+<b class="h">Ce qui change dans la proposition</b>
+<ul>
+<li>Les marges et les espaces du bandeau sont réduits : environ un tiers de hauteur en moins, donc plus de prévision visible au-dessus.</li>
+<li>Houle, Vent et Marée restent toujours visibles, en trois cases.</li>
+<li>La ligne « LIVE » séparée disparaît : la mesure en direct est écrite en vert sous la prévision, avec sa source (« bouée Cap Ferret », « station Soulac »). On comprend que c'est une mesure et d'où elle vient. Toucher la case ouvre la fiche de la bouée ou de la station, comme aujourd'hui.</li>
+<li>Barre d'ensoleillement, heure choisie, lever et coucher : inchangés.</li>
+</ul>
+Valeurs d'exemple (Montalivet).
+</div>
+<script>
+{
+const sun=[...'nnnnndDDDDDDsnnnn'].map(c=>`<i class="${c=='n'?'n':c=='d'?'d':c=='D'?'d2':'s'}"></i>`).join('');
+const band=(old)=>`
+<div class="band">
+ <div class="sun">${sun}</div>
+ <div class="lab"><span>8 h 42</span><b>17:00</b><span>17 h 28</span></div>
+ <div class="l1"><b>Actuellement 11 h</b><span>·</span><span class="v">Challengeant</span><span class="t">10:52 ↻</span></div>
+ <div class="cells">
+  <div><small>Houle</small><b>2,3 m · 12 s</b>${old?'':'<em>bouée 3,1 m · 12 s</em>'}</div>
+  <div><small>Vent</small><b>20 km/h NO</b>${old?'':'<em>station 6 km/h NO</em>'}</div>
+  <div><small>Marée</small><b><span class="dot"></span>88 ▼ 14:13</b>${old?'':'<em style="color:var(--mute)">basse dans 3 h</em>'}</div>
+ </div>
+ ${old?'<div class="live"><span>LIVE</span><button>⚓ 3,1 m · 12 s</button><button>✈ 6 km/h NO</button></div>':''}
+</div>`;
+const nav='<div class="nav">'+['≋ Prévisions','▶ Webcam','✦ Satellite','＋','☰ Modèles','▤ Journal','⚙ Réglages'].map(t=>{const [a,...b]=t.split(' ');return `<span><b>${a}</b>${b.join(' ')}</span>`}).join('')+'</div>';
+document.getElementById('row').innerHTML=[['Aujourd\u2019hui','Le bandeau actuel.',true],['Proposition','Même contenu, plus serré ; la mesure en direct est dans chaque case.',false]].map(([t,d,o])=>`<section class="col"><h2>${t}</h2><p>${d}</p><div class="ph ${o?'old':''}"><div class="content">prévisions au-dessus</div>${band(o)}${nav}</div></section>`).join('');
+}
+</script>
+</body>
+</html>
