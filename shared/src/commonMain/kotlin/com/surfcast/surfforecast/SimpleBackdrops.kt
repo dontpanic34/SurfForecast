@@ -14,13 +14,23 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import com.surfcast.surfforecast.resources.*
+import org.jetbrains.compose.resources.imageResource
+import kotlin.math.roundToInt
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
  * Les fonds Scène (A) et Graphique (C) de l'affichage Simple (maquette simple-onglets.html, ⚙ › Fond).
- * En attendant les images générées (docs/maquettes/textures-a-generer.md), formes simples : la surface de l'eau selon le vent
- * (lisse, ridée, hachée) et la vague de l'heure choisie, plus haute quand la houle grossit.
+ * Scène : images générées (docs/maquettes/images-generees). Graphique : le vrai sable et la vraie eau, et dans l'eau, en formes
+ * simples (pas d'image de profil), l'état de la surface selon le vent et la vague de l'heure choisie.
  */
 
 /** L'état du plan d'eau : 0 lisse (offshore ou vent faible), 1 ridé (vent de travers), 2 haché (onshore). */
@@ -82,23 +92,78 @@ internal fun DrawScope.drawSideWave(x: Float, baseY: Float, vh: Float, kind: Int
     if (kind == 2) for (i in 0 until 8) drawCircle(Color.White.copy(alpha = 0.55f * alpha), 2.6.dp.toPx(), Offset(dx(100f) + i * 3.dp.toPx(), top + 6.dp.toPx() + i * 3.dp.toPx()))
 }
 
+/** Le sable de la bande de marée et l'eau de la coupe, pour le fond Graphique (C). */
+internal class GraphBgImages(val sand: ImageBitmap, val water: ImageBitmap)
+
+@Composable
+internal fun rememberGraphBgImages() = GraphBgImages(imageResource(Res.drawable.bg_sable), imageResource(Res.drawable.bg_eau))
+
+/** Une image en entier, mise à l'échelle et centrée pour couvrir le rectangle (les bords qui dépassent sont coupés par l'appelant). */
+internal fun DrawScope.drawCover(img: ImageBitmap, left: Float, top: Float, w: Float, h: Float, alpha: Float = 1f, filter: ColorFilter? = null) {
+    if (img.width < 2 || w < 1f || h < 1f) return
+    val sc = maxOf(w / img.width, h / img.height)
+    val dw = img.width * sc; val dh = img.height * sc
+    drawImage(img, IntOffset.Zero, IntSize(img.width, img.height),
+        IntOffset((left + (w - dw) / 2f).roundToInt(), (top + (h - dh) / 2f).roundToInt()), IntSize(dw.roundToInt(), dh.roundToInt()),
+        alpha = alpha, colorFilter = filter, filterQuality = FilterQuality.Medium)
+}
+
 /**
- * Le fond Scène (A) : la mer vue de la plage derrière le haut de l'encart, de l'horizon (à 42 % de la hauteur) jusqu'en bas,
- * la surface selon le vent et la vague de l'heure choisie à droite. Le ciel au-dessus reste celui de la journée.
+ * Le fond Scène (A) : la mer vue de la plage derrière le haut de l'encart, de l'horizon (à 42 % de la hauteur) jusqu'en bas.
+ * Images générées (docs/maquettes/images-generees) : le plan d'eau selon le vent (lisse, ridé, haché, démonté), le reflet selon
+ * la lumière (matin et soir doré, jour blanc, couvert gris, nuit argenté) et la vague de l'heure choisie selon la houle (petite,
+ * grosse, massive) et le vent (offshore, de travers, onshore). Le ciel au-dessus reste celui de la journée.
  */
 @Composable
-internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, night: Boolean) {
+internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, night: Boolean, sunrise: Float = 7f, sunset: Float = 20f) {
     val kind = surfaceKind(hour, beachFacing)
+    val stormy = kind == 2 && windFeelKmh(hour) > 30
+    val surface = imageResource(when { stormy -> Res.drawable.bg_surface_demontee; kind == 2 -> Res.drawable.bg_surface_hachee
+        kind == 1 -> Res.drawable.bg_surface_ridee; else -> Res.drawable.bg_surface_lisse })
+    // Où tombe l'horizon dans l'image du plan d'eau (la lisse a été faite avec un horizon plus bas).
+    val horizonShare = if (!stormy && kind == 0) 0.314f else 0.17f
+    val hm = hour.waveHeight
+    val wave = if (hm < 0.3) null else imageResource(when {
+        hm < 1.2 -> when (kind) { 0 -> Res.drawable.bg_vague_petite_off; 1 -> Res.drawable.bg_vague_petite_side; else -> Res.drawable.bg_vague_petite_on }
+        hm < 2.5 -> when (kind) { 0 -> Res.drawable.bg_vague_grosse_off; 1 -> Res.drawable.bg_vague_grosse_side; else -> Res.drawable.bg_vague_grosse_on }
+        else -> when (kind) { 0 -> Res.drawable.bg_vague_massive_off; 1 -> Res.drawable.bg_vague_massive_side; else -> Res.drawable.bg_vague_massive_on }
+    })
+    val hh = hour.rawTime.hour + 0.5f
+    val golden = !night && (hh < sunrise + 1.5f || hh > sunset - 1.5f)
+    val reflet = imageResource(when { hour.cloudCover >= 75 -> Res.drawable.bg_reflet_couvert; golden -> Res.drawable.bg_reflet_matin
+        else -> Res.drawable.bg_reflet_jour })
+    // La nuit : tout plus sombre et bleuté.
+    val tint = if (night) ColorFilter.tint(Color(0xFF51637A), BlendMode.Modulate) else null
     Canvas(modifier = Modifier.fillMaxWidth().height(height)) {
         val hz = size.height * 0.42f
-        drawRect(Brush.verticalGradient(
-            if (night) listOf(Color(0xFF0D2A33), Color(0xFF04121A)) else listOf(Color(0xFF2F8F99), Color(0xFF0A3442)),
-            startY = hz, endY = size.height), Offset(0f, hz), Size(size.width, size.height - hz))
-        drawLine(Color.White.copy(alpha = 0.25f), Offset(0f, hz), Offset(size.width, hz), 1.dp.toPx())
-        drawSurfaceMarks(kind, 0f, size.width, hz, size.height, if (night) 0.5f else 1f)
-        val vh = ((18f + hour.waveHeight.toFloat() * 34f) * 1.35f).dp.toPx().coerceAtMost(size.height - hz * 0.35f)
-        drawSideWave(size.width * 0.72f, size.height, vh, kind, if (night) 0.6f else 1f)
+        clipRect(0f, hz - 1f, size.width, size.height) {
+            // Le plan d'eau, recalé pour que son horizon tombe sur la ligne d'horizon de la scène.
+            if (surface.width > 1) {
+                var sc = (size.height - hz) / (surface.height * (1f - horizonShare))
+                if (surface.width * sc < size.width) sc = size.width / surface.width
+                val dw = surface.width * sc; val dh = surface.height * sc
+                drawImage(surface, IntOffset.Zero, IntSize(surface.width, surface.height),
+                    IntOffset(((size.width - dw) / 2f).roundToInt(), (hz - horizonShare * dh).roundToInt()), IntSize(dw.roundToInt(), dh.roundToInt()),
+                    colorFilter = tint, filterQuality = FilterQuality.Medium)
+            }
+            // Le reflet de la lumière, du large jusqu'au bord, au milieu.
+            if (reflet.width > 1) {
+                val rh = size.height - hz; val rw = rh * reflet.width / reflet.height
+                drawImage(reflet, IntOffset.Zero, IntSize(reflet.width, reflet.height),
+                    IntOffset(((size.width - rw) / 2f).roundToInt(), hz.roundToInt()), IntSize(rw.roundToInt(), rh.roundToInt()),
+                    alpha = if (night) 0.30f else 0.55f, colorFilter = tint, filterQuality = FilterQuality.Medium)
+            }
+        }
+        // La vague, posée sur le bas de la scène, plus haute quand la houle grossit dans sa classe.
+        if (wave != null && wave.width > 1) {
+            val t = when { hm < 1.2 -> ((hm - 0.3) / 0.9); hm < 2.5 -> ((hm - 1.2) / 1.3); else -> ((hm - 2.5) / 2.0) }.toFloat().coerceIn(0f, 1f)
+            val wh = size.height * (0.42f + 0.22f * t) * (if (hm < 1.2) 0.85f else 1f)
+            val ww = maxOf(size.width, wh * wave.width / wave.height)
+            drawImage(wave, IntOffset.Zero, IntSize(wave.width, wave.height),
+                IntOffset(((size.width - ww) / 2f).roundToInt(), (size.height - wh).roundToInt()), IntSize(ww.roundToInt(), wh.roundToInt()),
+                colorFilter = tint, filterQuality = FilterQuality.Medium)
+        }
         // Un voile pour garder les chiffres lisibles.
-        drawRect(Color(0xFF05101A).copy(alpha = 0.22f))
+        drawRect(Color(0xFF05101A).copy(alpha = 0.28f))
     }
 }

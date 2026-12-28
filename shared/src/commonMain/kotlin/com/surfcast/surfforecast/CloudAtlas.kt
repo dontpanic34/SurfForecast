@@ -1,7 +1,8 @@
 package com.surfcast.surfforecast
 
-// Généré par le script d'atlas (voir docs/DECISIONS.md) : rectangles des sprites dans l'atlas net (sky_atlas_nuages.webp, taille d'origine,
-// réduit de moitié pour charger vite) et dans l'atlas flou de la brume (sky_atlas_flou.webp, taille d'origine).
+// Atlas des nuages (sky_atlas_nuages.webp) : les 4 grands nuages nets de l'ancien atlas (photos détourées, réduites de moitié) et les
+// 8 nuages générés en décembre 2026 (docs/maquettes/images-generees/nuage-*.webp). L'atlas flou de la brume (sky_atlas_flou.webp)
+// ne sert plus (la brume n'est plus dessinée) : seuls les 4 grands y ont un rectangle.
 internal object CloudAtlas {
     /** x, y, largeur, hauteur dans l'atlas net ; x, y, largeur, hauteur dans l'atlas flou. */
     val rects: List<IntArray> = listOf(
@@ -9,28 +10,32 @@ internal object CloudAtlas {
         intArrayOf(1160, 0, 641, 420, 1162, 0, 641, 420),
         intArrayOf(0, 464, 506, 410, 1807, 0, 506, 410),
         intArrayOf(508, 464, 574, 241, 2317, 0, 574, 241),
-        intArrayOf(1084, 464, 308, 133, 2895, 0, 308, 133),
-        intArrayOf(1394, 464, 277, 118, 3207, 0, 277, 118),
-        intArrayOf(1673, 464, 231, 123, 3488, 0, 231, 123),
-        intArrayOf(1906, 464, 142, 100, 3723, 0, 142, 100),
-        intArrayOf(0, 876, 118, 100, 3869, 0, 118, 100),
-        intArrayOf(120, 876, 120, 86, 0, 466, 120, 86),
-        intArrayOf(242, 876, 121, 93, 124, 466, 121, 93),
-        intArrayOf(366, 876, 149, 60, 249, 466, 149, 60)
+        intArrayOf(1084, 464, 236, 120, 0, 0, 1, 1),    // 4 petit 1
+        intArrayOf(1322, 464, 243, 126, 0, 0, 1, 1),    // 5 petit 2
+        intArrayOf(1567, 464, 285, 148, 0, 0, 1, 1),    // 6 moyen 1
+        intArrayOf(0, 878, 280, 151, 0, 0, 1, 1),       // 7 moyen 2
+        intArrayOf(282, 878, 306, 179, 0, 0, 1, 1),     // 8 gros 1
+        intArrayOf(590, 878, 303, 185, 0, 0, 1, 1),     // 9 gros 2
+        intArrayOf(895, 878, 311, 117, 0, 0, 1, 1),     // 10 gris (ciel très nuageux)
+        intArrayOf(1208, 878, 300, 211, 0, 0, 1, 1)     // 11 pluie
     )
-    /** Aire d'origine (photo non agrandie) : classe les sprites en grands, moyens et petits. */
+    /**
+     * Les nuages tirés au hasard, classés par aire : grands (> 60 000), moyens, petits (<= 12 000). Les grands sont les photos nettes ;
+     * les nouveaux gros nuages sont rangés avec les moyens (leur image est petite, on ne les agrandit pas trop). Le gris et celui de
+     * pluie n'en font pas partie : [CloudPlan] les met à la place d'un nuage quand le ciel se charge ou qu'il pleut.
+     */
     val sprites: List<CloudSprite> = listOf(
         CloudSprite(0, 2316, 924, 311492f),
         CloudSprite(1, 1283, 840, 118865f),
         CloudSprite(2, 1012, 821, 107937f),
         CloudSprite(3, 1148, 482, 67614f),
-        CloudSprite(4, 616, 267, 24657f),
-        CloudSprite(5, 554, 237, 16862f),
-        CloudSprite(6, 462, 246, 11942f),
-        CloudSprite(7, 284, 201, 6353f),
-        CloudSprite(8, 237, 201, 4743f),
-        CloudSprite(9, 240, 172, 4741f),
-        CloudSprite(10, 243, 187, 4266f),
-        CloudSprite(11, 299, 121, 4183f)
+        CloudSprite(4, 236, 120, 8000f),
+        CloudSprite(5, 243, 126, 8000f),
+        CloudSprite(6, 285, 148, 20000f),
+        CloudSprite(7, 280, 151, 20000f),
+        CloudSprite(8, 306, 179, 40000f),
+        CloudSprite(9, 303, 185, 40000f)
     )
+    const val GREY = 10
+    const val RAIN = 11
 }

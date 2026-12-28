@@ -962,7 +962,13 @@ fun MainScreen(
                                 val cardHour = nowCardHourOf(clock, state.dailySunInfo[today])
                                 val closest = todayHours.minByOrNull { abs(it.rawTime.hour - cardHour) }
                                     ?: state.hourlyForecast.firstOrNull()
-                                if (viewModel.showLiveOverlay && closest != null) {
+                                // Simple : plus de barre Actuellement en bas (l'heure se choisit dans la journée) ; sa phrase de la nuit passe
+                                // en bas de la journée, seulement pour aujourd'hui.
+                                if (SkyGraphSettings.simpleView) {
+                                    val ph = nightPhrase(nightHours(state.hourlyForecast, state.dailySunInfo, clock), idealSwellDirection)
+                                    SideEffect { SimpleNow.phrase = ph; SimpleNow.date = today }
+                                }
+                                if (viewModel.showLiveOverlay && closest != null && !SkyGraphSettings.simpleView) {
                                     NowTideCard(
                                         hourlyModel = closest,
                                         tideInfo = currentTideInfo,
@@ -1369,16 +1375,9 @@ fun DynamicCardsSection(
 
     Column(modifier = Modifier.fillMaxWidth()) {
         if (SkyGraphSettings.simpleView) {
-            // La semaine en bandeau (ciel, vent, tendance de la houle), à la place des onglets Journée / Semaine ; toucher un jour le choisit.
-            selectedDate?.let { sd ->
-                SimpleWeekStrip(
-                    selectedDate = sd, groupedByDate = groupedByDate, dailySunInfo = dailySunInfo,
-                    idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, windUnit = viewModel.windUnit,
-                    isDark = isDarkSurfaceTheme(), onSelectDate = onSelectDate
-                )
-            }
+            // La semaine est collée en haut de la journée (dans la carte de la journée), sous la webcam.
             if (SkyGraphSettings.simpleTab != "day") SkyGraphSettings.simpleTab = "day"
-            // Simple : la webcam du spot en haut, sous la semaine (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
+            // Simple : la webcam du spot tout en haut (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
             val cam = InlineCamHost.content
             if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
                 SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {

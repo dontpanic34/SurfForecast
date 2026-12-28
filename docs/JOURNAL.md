@@ -11,6 +11,15 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **APK 1.0.1007 (unified)** : affichage Simple, d'après les maquettes `nuages.html` et `journee-curseur.html` et les images générées (rangées sur la branche des maquettes, `docs/maquettes/images-generees/`).
+  - Ordre : la webcam en haut, puis la semaine collée en haut de la carte de la journée. Plus de barre Actuellement en bas : sa phrase de la nuit passe en bas de la journée, seulement quand on regarde aujourd'hui.
+  - Curseur dans la journée : un trait vertical suit le doigt, l'heure est écrite sous le point de la houle (plus à côté de Motivation). Ruban du jour fin sous la mer (nuit, lever et coucher avec leur heure, journée).
+  - Vent : la flèche de l'heure choisie ne descend plus et n'écrit plus la direction en lettres ; chiffres en blanc avec ombre nette ; la rangée reste au-dessus de la houle la plus haute (plus de vent sur la houle à 4 m).
+  - Axe de la houle : plus de pointillés, chiffres espacés d'au moins 18 dp. Heure de basse mer qui tombait sur le coef : passée au-dessus de la courbe.
+  - Lisibilité : ombre nette (sombre en thème sombre, liseré clair en thème clair), pluie deux fois plus légère. Semaine : jour choisi éclairé avec un contour, chiffres du vent en blanc, flèche dans la couleur du vent.
+  - Nuages : cinq états nets (aucun nuage sous 10 %, quelques petits jusqu'à 30 %, éclaircies, très nuageux, couvert), nuages générés ajoutés à l'atlas, nuage gris et nuage de pluie quand le ciel se charge ou qu'il pleut, voile couvert en vraie texture, soleil voilé plus tôt.
+  - Fond Scène : plan d'eau (lisse, ridé, haché, démonté) selon le vent, reflet (matin et soir doré, jour, couvert, nuit assombri), vague petite, grosse ou massive selon la houle et offshore, de travers ou onshore selon le vent. Fond Graphique : vrai sable dans la marée, vraie eau dans la mer.
+  - Non vérifié ici : le test des nuages n'a pas pu tourner (outil de test du navigateur absent), rien vu sur téléphone.
 - **APK 1.0.1006 (unified)** : affichage Simple réorganisé d'après les maquettes validées (`jours-courbe.html`, `simple-onglets.html`).
   - En haut, le bandeau de la semaine (`SimpleWeekStrip.kt`) à la place des onglets Journée / Semaine : le ciel de chaque jour (même dessin que la journée), le vent du jour (flèche et force dans sa couleur), une ligne lisse pour la tendance de la houle (couleur fondue d'une note à l'autre), le jour et sa houle maxi ; le jour choisi glisse ; toucher un jour le choisit. Plus de grand graphique de la semaine en Simple (il reste en Avancé).
   - Puis la webcam, puis la journée ; la barre des heures reste en bas, juste sous la journée.

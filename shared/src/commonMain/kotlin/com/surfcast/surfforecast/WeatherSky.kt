@@ -46,6 +46,7 @@ import com.surfcast.surfforecast.resources.sky_rain
 import com.surfcast.surfforecast.resources.sky_snow
 import com.surfcast.surfforecast.resources.sky_sun
 import com.surfcast.surfforecast.resources.sky_water
+import com.surfcast.surfforecast.resources.sky_voile
 import com.surfcast.surfforecast.resources.sky_water_rain
 import org.jetbrains.compose.resources.imageResource
 import kotlin.math.max
@@ -138,7 +139,7 @@ class SkyScene(
 
 internal class SkyImages(
     val atlas: ImageBitmap, val haze: ImageBitmap, val sun: ImageBitmap, val rain: ImageBitmap, val snow: ImageBitmap,
-    val water: ImageBitmap, val waterRain: ImageBitmap
+    val water: ImageBitmap, val waterRain: ImageBitmap, val veil: ImageBitmap
 )
 
 /** Taille minimale de l'atlas des nuages et de la brume : tant qu'une image n'a pas sa vraie taille, elle n'est pas encore chargée. */
@@ -151,7 +152,7 @@ private val ATLAS_NEED_H = CloudAtlas.rects.maxOf { it[1] + it[3] }
  */
 internal fun SkyImages.ready(): Boolean =
     atlas.width >= ATLAS_NEED_W && atlas.height >= ATLAS_NEED_H && sun.width > 1 && rain.width > 1 && snow.width > 1 &&
-        water.width > 1 && waterRain.width > 1
+        water.width > 1 && waterRain.width > 1 && veil.width > 1
 
 /** Les images du ciel, chargées dès le lancement de l'appli (voir SurfLogApp) pour être prêtes quand la semaine s'affiche. */
 internal val LocalSkyImages = androidx.compose.runtime.compositionLocalOf<SkyImages?> { null }
@@ -164,7 +165,8 @@ internal fun rememberSkyImages(): SkyImages = SkyImages(
     rain = imageResource(Res.drawable.sky_rain),
     snow = imageResource(Res.drawable.sky_snow),
     water = imageResource(Res.drawable.sky_water),
-    waterRain = imageResource(Res.drawable.sky_water_rain)
+    waterRain = imageResource(Res.drawable.sky_water_rain),
+    veil = imageResource(Res.drawable.sky_voile)
 )
 
 private fun smoothstep(a: Float, b: Float, x: Float): Float {
@@ -203,7 +205,7 @@ private fun backdropKey(scene: SkyScene, isDark: Boolean, size: Size, skyH: Floa
     var k = 17L
     fun add(v: Int) { k = k * 31L + v }
     add(size.width.roundToInt()); add(size.height.roundToInt()); add(skyH.roundToInt()); add(if (isDark) 1 else 0)
-    add(im.atlas.width); add(im.atlas.height); add(im.haze.width); add(im.sun.width)   // images pas encore chargées : on refait le ciel quand elles arrivent
+    add(im.atlas.width); add(im.atlas.height); add(im.haze.width); add(im.sun.width); add(im.veil.width)   // images pas encore chargées : on refait le ciel quand elles arrivent
     add(scene.left.roundToInt()); add(scene.top.roundToInt()); add(scene.right.roundToInt()); add(scene.bottom.roundToInt())
     val w = scene.right - scene.left
     for (i in 0..63) {
@@ -258,6 +260,12 @@ private fun DrawScope.drawBackdrop(scene: SkyScene, im: SkyImages, isDark: Boole
                 brush = Brush.verticalGradient(listOf(veilColor(1.05f), veilColor(0.80f)), startY = scene.top, endY = scene.bottom),
                 topLeft = Offset(scene.left, scene.top), size = Size(w, h)
             )
+            // La vraie texture d'un ciel couvert (image générée), teintée à la couleur du voile : plus un aplat.
+            drawImage(
+                im.veil, srcOffset = IntOffset.Zero, srcSize = IntSize(im.veil.width, im.veil.height),
+                dstOffset = IntOffset(scene.left.roundToInt(), scene.top.roundToInt()), dstSize = IntSize(w.roundToInt().coerceAtLeast(1), h.roundToInt().coerceAtLeast(1)),
+                alpha = 0.85f, colorFilter = ColorFilter.tint(veilColor(1.25f), BlendMode.Modulate), filterQuality = FilterQuality.Medium
+            )
             val stops = fadeStops(scene, n) { x -> CloudPlan.veilAlpha(CloudPlan.effective(coverAt(x) * 100f)) }
             drawRect(
                 brush = Brush.horizontalGradient(*stops, startX = scene.left, endX = scene.right),
@@ -269,7 +277,9 @@ private fun DrawScope.drawBackdrop(scene: SkyScene, im: SkyImages, isDark: Boole
         // Brume puis nuages : de vrais nuages détourés posés un à un, à leur taille d'affichage (jamais agrandis), composés normalement.
         val plan = CloudPlan.compute(
             CloudAtlas.sprites, w.roundToInt(), h.roundToInt(),
-            coverAt = { u -> coverAt(scene.left + u * w) * 100f }, rainAt = { u -> rainShare(scene.left + u * w) }, dark = isDark
+            coverAt = { u -> coverAt(scene.left + u * w) * 100f }, rainAt = { u -> rainShare(scene.left + u * w) }, dark = isDark,
+            grey = CloudAtlas.GREY to CloudAtlas.rects[CloudAtlas.GREY].let { it[2].toFloat() / it[3] },
+            rainCloud = CloudAtlas.RAIN to CloudAtlas.rects[CloudAtlas.RAIN].let { it[2].toFloat() / it[3] }
         )
         for (p in plan) {
             // La brume (sprites flous agrandis) laissait des rectangles et des taches : elle n'est plus dessinée, le voile de couvert
@@ -301,7 +311,7 @@ private fun DrawScope.drawBackdrop(scene: SkyScene, im: SkyImages, isDark: Boole
 /** Soleil : derrière les nuages, jamais coupé ; il apparaît entre les îlots et s'efface sous la couverture. Dessiné à chaque image (il suit l'heure choisie). */
 private fun DrawScope.drawSun(scene: SkyScene, im: SkyImages, isDark: Boolean) {
     for (sun in scene.suns) {
-        val a = ((1f - smoothstep(0.4f, 0.97f, scene.cover.at(sun.x)) * 0.92f) * (if (isDark) 0.85f else 0.95f)).coerceIn(0f, 1f)
+        val a = ((1f - smoothstep(0.3f, 0.88f, scene.cover.at(sun.x)) * 0.92f) * (if (isDark) 0.85f else 0.95f)).coerceIn(0f, 1f)
         if (a <= 0.03f) continue
         drawImage(
             im.sun, srcOffset = IntOffset.Zero, srcSize = IntSize(im.sun.width, im.sun.height),
@@ -406,10 +416,12 @@ private fun DrawScope.drawSky(scene: SkyScene, im: SkyImages, isDark: Boolean, t
         val layers = ArrayList<Layer>()
         for ((scale, ax, speed, xoff) in listOf(listOf(0.198f, 3.818f, 30.6f, 0f), listOf(0.154f, 4.364f, 21.6f, 57f))) {
             repeat(RAIN_PASSES) {
-                if (isDark) layers.add(Layer(im.rain, scale, ax, speed, xoff, ::rainMask, 0.95f, null))
+                // Simple : la pluie plus légère, elle passe derrière les chiffres de l'encart.
+                val rainOpacity = if (SkyGraphSettings.simpleView) 0.5f else 0.95f
+                if (isDark) layers.add(Layer(im.rain, scale, ax, speed, xoff, ::rainMask, rainOpacity, null))
                 else {
-                    layers.add(Layer(im.rain, scale, ax, speed, xoff, { x -> rainMask(x) * (1f - lightShare(x)) }, 0.95f, rainDark))
-                    layers.add(Layer(im.rain, scale, ax, speed, xoff, { x -> rainMask(x) * lightShare(x) }, 0.95f, null))
+                    layers.add(Layer(im.rain, scale, ax, speed, xoff, { x -> rainMask(x) * (1f - lightShare(x)) }, rainOpacity, rainDark))
+                    layers.add(Layer(im.rain, scale, ax, speed, xoff, { x -> rainMask(x) * lightShare(x) }, rainOpacity, null))
                 }
             }
         }

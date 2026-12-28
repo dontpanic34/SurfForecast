@@ -74,8 +74,8 @@ internal fun SimpleWeekStrip(
     val maxWave = (days.maxOf { it.wave } * 1.1).coerceAtLeast(1.0)
 
     Box(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp).height(heightDp.dp)
-            .clip(RoundedCornerShape(14.dp)).background(Color(0xFF16222F))
+        // Collée en haut de la carte de la journée : la carte arrondit ses coins.
+        modifier = Modifier.fillMaxWidth().height(heightDp.dp).background(Color(0xFF16222F))
             .pointerInput(dates) {
                 detectTapGestures { p -> dates.getOrNull((p.x / size.width * n).toInt().coerceIn(0, n - 1))?.let(onSelectDate) }
             }
@@ -94,7 +94,10 @@ internal fun SimpleWeekStrip(
         Canvas(modifier = Modifier.fillMaxSize()) {
             val dw = size.width / n
             // Le jour choisi, éclairé ; il glisse quand on change de jour.
-            drawRoundRect(Color(0xFF7CC7F0).copy(alpha = 0.18f), Offset(slide * dw, 0f), Size(dw, size.height), CornerRadius(10.dp.toPx()))
+            // Bien visible : un fond clair et un contour blanc.
+            drawRoundRect(Color.White.copy(alpha = 0.22f), Offset(slide * dw, 0f), Size(dw, size.height), CornerRadius(8.dp.toPx()))
+            drawRoundRect(Color.White.copy(alpha = 0.85f), Offset(slide * dw + 1.dp.toPx(), 1.dp.toPx()), Size(dw - 2.dp.toPx(), size.height - 2.dp.toPx()),
+                CornerRadius(8.dp.toPx()), style = Stroke(1.6.dp.toPx()))
             val top = windH.dp.toPx() + 2.dp.toPx()
             val base = size.height - labelH.dp.toPx()
             fun y(v: Double) = base - ((v / maxWave).toFloat() * (base - top))
@@ -131,9 +134,11 @@ internal fun SimpleWeekStrip(
                         val wc = windFeelColor(w, idealSwellDirection, surferLevel)
                         val wt = SurfUnitsHelper.windTextColor(wc, isDark)
                         Row(modifier = Modifier.height(windH.dp).padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                            NavArrow(wt, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(w.windDirectionStr)) + 180f) % 360f, 10.dp)
+                            // La flèche garde la couleur du vent ; le chiffre en blanc avec une ombre nette (le rouge sur les nuages se lisait mal).
+                            NavArrow(wc, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(w.windDirectionStr)) + 180f) % 360f, 10.dp)
                             Spacer(modifier = Modifier.width(2.dp))
-                            Text(SurfUnitsHelper.formatWindValue(windFeelKmh(w), windUnit), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = wt, maxLines = 1)
+                            Text(SurfUnitsHelper.formatWindValue(windFeelKmh(w), windUnit), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1,
+                                style = androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow(Color(0xF00B1624), Offset(0f, 1f), 2.5f)))
                         }
                     }
                     Spacer(modifier = Modifier.weight(1f))
