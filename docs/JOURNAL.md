@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- APK 1.0.1011 poussée sur unified (run 52411462408) : fond « Photos » avec les 16 photos de mer, le ciel de l'appli au-dessus, le bord de mer sur le sable. Compile, non vérifiée sur téléphone.
 - Photos de mer, lot 4 sur 4 : les 4 énormes. La première série de 16 est complète (`images-generees/mer/`) et branchée dans `trois-couches.html` (aube de test à 4,2 m ; courbe de houle bornée sous la rangée du vent). Prompt suivant envoyé : grille de 44 avec la période (courte, moyenne, longue) et side-off / side-on, en un zip.
 - Photos de mer, lot 3 sur 4 : les 4 grosses dans `images-generees/mer/`, branchées dans `trois-couches.html` (matin de test à 2,5 m). Idée en discussion : ajouter la période (courte, moyenne, longue) et séparer side-off / side-on ; les photos actuelles deviendraient la « période moyenne ».
 - Photos de mer, lot 2 sur 4 : les 4 moyennes (glassy, offshore, onshore, side-shore) dans `images-generees/mer/`, branchées dans `trois-couches.html` (une mer plus grosse prend la plus grande taille disponible en attendant).
