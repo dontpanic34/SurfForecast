@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- Maquette `fond-eau-journee.html` : 12 vagues de profil détourées (`img/p-*.webp`, propres, ridées et ventées). Le choix suit l'état de la mer : glassy = propre, ridée = ridée, hachée et démontée = ventée. Pour la démontée, la différence se voit dans l'écume de l'eau. Les démontées de Gemini sont abandonnées (format et vue changés).
 - Vagues de profil : les 4 ridées reçues (`images-generees/profil-*-ridee.webp`), avec le même niveau de mer et la même taille que les propres. La 1ʳᵉ démontée est ratée (format, vue et niveau changés) : à refaire.
 - Maquette `fond-eau-journee.html` : la marée a une hauteur fixe de 30 px (au lieu de 52), quel que soit le coef. Elle ne montre que le sens et les heures, et les vagues gagnent de la place.
 - Maquette `fond-eau-journee.html` : les vagues restent intactes, sans écume par-dessus. Le vent se lit dans la texture de l'eau sous elles (clapot, moutons), et leur pied s'y fond. La marée est maintenant lissée sur l'écran (moyenne en cloche de ±30 px) : le creux sous les blocs de nuit est arrondi, et non plus en V. Si ça ne suffit pas, il faudra générer chaque vague avec son eau (16 combinaisons).
