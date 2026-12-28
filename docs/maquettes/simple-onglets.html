@@ -93,7 +93,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 /* Un seul encart : le ciel de la journée derrière tout (date, note, chiffres, motivation, graphique), coins arrondis. */
 .dcard{position:relative;margin:6px 10px 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1d2b3d 0%,#33445a 45%,#56657a 100%);box-shadow:0 6px 18px #0006}
 .dcard>*:not(.sky){position:relative}
-.dcard .sky{position:absolute;inset:0;pointer-events:none}
+.dcard .sky{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}.dcard .sky svg{position:absolute;inset:0;width:100%;height:100%}
 .dcard .sky i{position:absolute;border-radius:50%;filter:blur(14px);background:#9aa8b866}
 .dcard .sky .c1{width:240px;height:70px;left:-40px;top:40px}.dcard .sky .c2{width:200px;height:60px;right:-30px;top:110px;background:#8794a466}.dcard .sky .c3{width:280px;height:80px;left:60px;top:230px;background:#a7b3c055}
 .dcard .sky .sunb{position:absolute;width:90px;height:90px;right:30px;top:-20px;border-radius:50%;background:radial-gradient(circle,#ffd98a88 0,#ffd98a22 45%,transparent 70%)}
@@ -110,7 +110,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
  <div class="tabs"><b style="font-size:18px">🔍</b><span class="on">Montalivet</span><span>Hourtin</span><span>Hossegor</span></div>
  <div class="jt"><span class="on" id="tj">Journée</span><span id="ts">Semaine</span></div>
  <div class="days" id="days"></div>
- <div class="dcard" id="dcard"><div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><b class="sunb"></b></div>
+ <div class="dcard" id="dcard"><div class="sky" id="skyl" aria-hidden="true"></div>
  <div class="dt"><b id="dtl">Lun. 28 déc. · 17 h</b><div class="wx" id="wx"></div></div>
  <div class="verdict"><b id="vh">17 h · Challengeant</b><div class="vl"><span id="vt">Gros, accessible</span><span class="tdl" id="tdl"></span></div></div>
  <div class="big">
@@ -124,6 +124,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
   <div class="dl"><span>Unité du vent</span><div class="sg" id="su"><i data-v="kmh" class="on">km/h</i><i data-v="kt">nœuds</i><i data-v="mph">mph</i><i data-v="bft">Bft</i></div></div>
   <div class="dl"><span>Hauteur du graphique <em id="ghv">100 %</em></span><input type="range" id="gh" min="80" max="140" value="100"></div>
   <div class="dl"><span>Hauteur de l'eau <em id="whv">100 %</em></span><input type="range" id="wh" min="60" max="140" value="100"></div>
+  <div class="dl"><span>Fond</span><div class="sg" id="sf"><i data-v="A">Scène</i><i data-v="C">Graphique</i><i data-v="D" class="on">Météo seule</i></div></div>
   <div class="dl"><span>Taille de la webcam</span><div class="sg" id="sc"><i data-v="16/6">Petite</i><i data-v="16/9" class="on">Moyenne</i><i data-v="4/3">Grande</i><i data-v="0">Masquée</i></div></div>
   <div class="dl" style="color:var(--mute);font-size:12px">Les autres unités (houle en m ou ft, température) restent dans Réglages › Unités, comme aujourd'hui.</div>
  </div>
@@ -151,6 +152,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <ul><li><b>Tout sur un écran</b> (onglet Journée, sans défiler) : moins de ciel vide en haut du graphique, la webcam en taille moyenne, l'encart Actuellement réduit.</li>
 <li><b>Les 7 jours sous Journée / Semaine</b> : toucher un jour change de journée sans passer par Semaine. Chaque jour a sa petite cheminée, haute comme la houle maximale du jour, dans la couleur de sa meilleure note (rouge mauvais, orange moyen, vert bon, bleu parfait), avec la hauteur écrite dessous. Le jour choisi est encadré.</li>
 <li><b>Haut plus fin</b> : pastilles des spots et onglets Journée / Semaine moins hauts (environ 34 px gagnés), rendus à la webcam.</li>
+<li><b>Fond au choix (⚙ › Fond)</b> : Scène (A, la vague et le plan d'eau de l'heure choisie derrière le haut, ciel compris), Graphique (C, le ciel en haut et la vague de l'heure choisie dans la mer du graphique, avec la surface de l'eau selon le vent), Météo seule (D, le ciel de l'heure choisie derrière tout). Tout suit l'heure touchée : houle, vent (lisse, ridé, haché) et météo (soleil, nuages, pluie, nuit).</li>
 <li><b>Un seul encart</b> : plus de rectangle du graphique posé dans un encart. Le ciel de la journée (nuages, soleil, pluie, comme dans l'appli) passe derrière tout, de la date jusqu'à la marée, dans un encart aux coins arrondis.</li>
 <li><b>Mer et plage texturées</b> : en attendant des images générées (Gemini ou ChatGPT), un reflet sur l'eau et un grain de sable remplacent les aplats.</li>
 <li><b>Place gagnée pour la webcam (moyenne)</b> : la note et sa phrase sur une seule ligne (« Challengeant  Gros, accessible »), gros chiffres un peu moins gros (23 au lieu de 27), ligne Motivation bien plus fine, cheminées des jours plus courtes, barre des heures du bas en fine bande (11 px au lieu de 20).</li>
@@ -192,7 +194,41 @@ const band=['#f5a623','#f5a623','#e0503b','#e0503b','#f5a623','#f5a623','#f5a623
 let sel=13; const now=11;
 // Les 7 jours : nom, houle max (m), note (couleur comme d'habitude : rouge mauvais, orange moyen, vert bon, bleu parfait).
 const DAYS=[{n:'Lun',d:28,l:'Lun. 28 déc.',h:2.0,c:'#f5a623'},{n:'Mar',d:29,l:'Mar. 29 déc.',h:1.6,c:'#3fcb7e'},{n:'Mer',d:30,l:'Mer. 30 déc.',h:1.3,c:'#4fc3f7'},{n:'Jeu',d:31,l:'Jeu. 31 déc.',h:0.8,c:'#3fcb7e'},{n:'Ven',d:1,l:'Ven. 1 janv.',h:2.6,c:'#e2433a'},{n:'Sam',d:2,l:'Sam. 2 janv.',h:3.1,c:'#e2433a'},{n:'Dim',d:3,l:'Dim. 3 janv.',h:1.9,c:'#f5a623'}];
-let dsel=0;
+let dsel=0,fond='D';
+function scene(w,h,horizonF,opt={}){
+ const {H,W,S}=opt.st;const hz=h*horizonF;let s='';const id=Math.random().toString(36).slice(2,7);
+ const sky={sun:['#2f6fa8','#9cc4e4','#f4cf94'],cloud:['#3a4656','#6b7786','#9aa4ae'],rain:['#232c38','#465260','#66717c'],night:['#060b14','#0f1a2c','#1d2a40']}[S];
+ s+=`<defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".75" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+ <linearGradient id="m${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S=='night'?'#0d2a33':'#2f8f99'}"/><stop offset="1" stop-color="${S=='night'?'#04121a':'#0a3442'}"/></linearGradient>
+ <linearGradient id="v${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S=='night'?'#10424c':'#3fb6b8'}"/><stop offset=".6" stop-color="${S=='night'?'#0a2a33':'#137080'}"/><stop offset="1" stop-color="#062530"/></linearGradient>
+ <filter id="b${id}"><feGaussianBlur stdDeviation="${opt.blur||0}"/></filter>
+ <filter id="n${id}"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 ${W=='off'?.25:W=='side'?.45:.7} -.2"/></filter></defs><g filter="url(#b${id})">`;
+ s+=`<rect width="${w}" height="${hz+2}" fill="url(#k${id})"/>`;
+ if(S=='sun')s+=`<circle cx="${w*.2}" cy="${hz-26}" r="16" fill="#fff3c4"/><circle cx="${w*.2}" cy="${hz-26}" r="44" fill="#ffe7a055"/>`;
+ if(S=='night')s+=`<circle cx="${w*.78}" cy="${hz*.35}" r="9" fill="#e8eef8"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%w}" cy="${(i*29)%(hz*.7)}" r=".9" fill="#fff9"/>`).join('');
+ if(S!='sun'&&S!='night')for(let i=0;i<5;i++)s+=`<ellipse cx="${(i*97+30)%w}" cy="${hz*(.2+.13*(i%3))}" rx="${70+i*9}" ry="${14+i%2*6}" fill="${S=='rain'?'#7d8794':'#c3ccd5'}" opacity=".35"/>`;
+ if(opt.skyOnly){if(S=='rain')for(let i=0;i<70;i++){const x=(i*41)%w,y=(i*23)%h;s+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+12}" stroke="#cfe3f5" stroke-opacity=".5" stroke-width="1"/>`}s+='</g>';if(opt.veil)s+=`<rect width="${w}" height="${h}" fill="#05101a" opacity="${opt.veil}"/>`;return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${s}</svg>`}
+ // la mer et sa surface
+ s+=`<rect y="${hz}" width="${w}" height="${h-hz}" fill="url(#m${id})"/><rect y="${hz}" width="${w}" height="${h-hz}" filter="url(#n${id})"/>`;
+ if(W=='side')for(let i=0;i<26;i++){const y=hz+6+((i*37)%(h-hz-8)),x=(i*53)%w;s+=`<line x1="${x}" y1="${y}" x2="${x+16}" y2="${y-3}" stroke="#ffffff55" stroke-width="1"/>`}
+ if(W=='on')for(let i=0;i<34;i++){const y=hz+5+((i*29)%(h-hz-6)),x=(i*47)%w,k=1+(y-hz)/(h-hz)*2;s+=`<path d="M${x},${y} q${4*k},${-3*k} ${8*k},0" stroke="#fff" stroke-opacity=".75" stroke-width="${1.2*k}" fill="none"/>`}
+ // la vague de côté (à droite), hauteur selon la houle
+ const by=opt.base?h*opt.base:h,vh=Math.min(by-hz*.35,(18+H*34)*(opt.wave||1)),bx=w*.5,lip=W=='on'?.55:1;
+ s+=`<path d="M${bx-40},${by} C${bx+20},${by-vh*.25} ${bx+60},${by-vh*.85} ${bx+120},${by-vh} C${bx+150},${by-vh*1.04*lip} ${bx+175},${by-vh*.9*lip} ${bx+180},${by-vh*.72*lip} C${bx+168},${by-vh*.78} ${bx+150},${by-vh*.7} ${bx+142},${by-vh*.55} C${bx+160},${by-vh*.3} ${w},${by-vh*.12} ${w},${by-vh*.1} L${w},${h}L${bx-40},${h}Z" fill="url(#v${id})"/>`;
+ s+=`<path d="M${bx+120},${by-vh} C${bx+150},${by-vh*1.04*lip} ${bx+175},${by-vh*.9*lip} ${bx+180},${by-vh*.72*lip}" stroke="#eaf6f6" stroke-width="${W=='on'?5:2.5}" fill="none" opacity=".85"/>`;
+ if(W=='off')for(let i=0;i<14;i++)s+=`<circle cx="${bx+122+i*6}" cy="${by-vh-4-i*1.6}" r="${2.2-i*.12}" fill="#fff" opacity="${.7-i*.045}"/>`;
+ if(W=='on')for(let i=0;i<10;i++)s+=`<circle cx="${bx+150+i*4}" cy="${by-vh*.7+i*3}" r="3" fill="#fff" opacity=".6"/>`;
+ if(S=='rain')for(let i=0;i<60;i++){const x=(i*41)%w,y=(i*23)%h;s+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+12}" stroke="#cfe3f5" stroke-opacity=".45" stroke-width="1"/>`}
+ s+='</g>';if(opt.veil)s+=`<rect width="${w}" height="${h}" fill="#05101a" opacity="${opt.veil}"/>`;
+ if(opt.fade)s+=`<defs><linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#0b121a" stop-opacity="0"/><stop offset="1" stop-color="#0b121a"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#f${id})"/>`;
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${s}</svg>`;
+}
+
+// Conditions de l'heure choisie pour le fond : vent fort = onshore (maquette), météo de la ligne météo.
+function cond(){const h=H[sel],rain=h>=19&&h<=20,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];return {H:wave[sel],W:wind[sel]>=16?'on':wind[sel]>=13?'side':'off',S:h<9||h>17?'night':rain?'rain':cl>60?'cloud':'sun'}}
+function drawSky(){const c=document.getElementById('dcard'),l=document.getElementById('skyl'),st=cond();const W=c.offsetWidth||366;
+ if(fond=='A'){const hh=g.offsetTop||200;l.style.bottom='auto';l.style.height=hh+'px';l.innerHTML=scene(W,hh,.42,{st,veil:.2,base:1,wave:1.35,blur:.2})}
+ else{l.style.height='';l.style.bottom='0';l.innerHTML=scene(W,c.offsetHeight||340,1,{st,skyOnly:1,veil:.12})}}
 function drawDays(){document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<div class="${i==dsel?'on':''}" data-i="${i}"><small>${d.n} ${d.d}</small><span class="ch"><i style="height:${Math.max(3,Math.min(16,d.h/3.2*16)).toFixed(0)}px;background:${d.c}"></i></span><em style="color:${d.c}">${d.h.toFixed(1).replace('.',',')}</em></div>`).join('');}
 document.addEventListener('click',e=>{const t=e.target.closest('#days div');if(!t)return;dsel=+t.dataset.i;drawDays();document.getElementById('dtl').textContent=DAYS[dsel].l+' · '+H[sel]+' h';});
 const g=document.getElementById('g');
@@ -209,6 +245,12 @@ function draw(){
  
  const pts=H.map((h,i)=>`${x(h)},${yW(wave[i])}`);
  const seaB=tvar=='A'?322:270;if(tvar=='S')s+=`<defs><linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6646"/><stop offset="1" stop-color="#4f4029"/></linearGradient></defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .22 0"/></filter><filter id="ripl"><feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18"/></filter><clipPath id="seaclip"><path id="seap"/></clipPath><rect x="0" y="270" width="390" height="52" fill="url(#sand)"/><rect x="0" y="270" width="390" height="52" filter="url(#grain)"/>`;s+=`<path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z" fill="url(#sea)"/><clipPath id="sc2"><path d="M0,${seaB} L0,${yW(wave[0])} L${pts.join(' L')} L390,${yW(wave[18])} L390,${seaB}Z"/></clipPath><rect x="0" y="150" width="390" height="${seaB-150}" filter="url(#ripl)" clip-path="url(#sc2)"/>`;
+ if(fond=='C'){const c=cond(),xv=x(H[sel]),top=yW(wave[sel]),vh=seaB-top,bx=xv-70;
+  s+=`<g clip-path="url(#sc2)" opacity=".75">`;
+  if(c.W=='side')for(let i=0;i<30;i++){const yy=top+8+((i*37)%(vh-10)),xx=(i*53)%390;s+=`<line x1="${xx}" y1="${yy}" x2="${xx+14}" y2="${yy-3}" stroke="#fff" stroke-opacity=".45"/>`}
+  if(c.W=='on')for(let i=0;i<40;i++){const yy=top+6+((i*29)%(vh-8)),xx=(i*47)%390;s+=`<path d="M${xx},${yy} q4,-3 8,0" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" fill="none"/>`}
+  s+=`</g><path d="M${bx},${seaB} C${bx+30},${seaB-vh*.4} ${bx+50},${top+4} ${bx+75},${top-6} C${bx+92},${top-9} ${bx+104},${top-2} ${bx+106},${top+8} C${bx+98},${top+4} ${bx+90},${top+8} ${bx+88},${top+18} C${bx+104},${seaB-vh*.35} ${bx+150},${seaB-6} ${bx+170},${seaB}Z" fill="#2fa7b0" opacity=".55"/><path d="M${bx+75},${top-6} C${bx+92},${top-9} ${bx+104},${top-2} ${bx+106},${top+8}" stroke="#eaf6f6" stroke-width="${c.W=='on'?4:2}" fill="none" opacity=".8"/>`;
+  if(c.W=='off')for(let i=0;i<10;i++)s+=`<circle cx="${bx+76+i*5}" cy="${top-9-i*1.4}" r="${1.8-i*.1}" fill="#fff" opacity="${.7-i*.06}"/>`;}
  for(let i=0;i<18;i++)s+=`<line x1="${x(H[i])}" y1="${yW(wave[i])}" x2="${x(H[i+1])}" y2="${yW(wave[i+1])}" stroke="${band[i]}" stroke-width="3.2" stroke-linecap="round"/>`;
  
  [3,2,1].forEach(v=>s+=`<text x="${X0+4}" y="${yW(v)+4}" fill="#e9f1f7" font-size="10" stroke="#0b121a" stroke-width="2.5" paint-order="stroke">${String(v).replace('.',',')}</text>`);
@@ -238,7 +280,7 @@ function draw(){
  
  // curseur
  s=s+`<circle cx="${xs}" cy="${ry}" r="6" fill="#fff"/>`;
- g.innerHTML=s;
+ g.innerHTML=s;drawSky();
  document.getElementById('sun').innerHTML=H.map((h,i)=>{const c=h<8||h>=18?'n':h<10||h>=16?'d':'d2';return `<i class="${c}${i==sel?' s':''}">${i==sel?'<u></u>':''}</i>`}).join('');
  drawDays();document.getElementById('selh').textContent=H[sel]+':00';
  {const h=H[sel],air=[9,9,9,10,11,12,13,14,15,15,16,16,15,15,14,13,12,11,10][sel],uv=[0,0,0,0,1,1,2,2,3,3,2,2,1,1,0,0,0,0,0][sel],rain=h>=19&&h<=20?0.6:0,cl=[90,90,85,80,70,60,55,50,45,40,40,45,55,65,80,90,95,95,90][sel];
@@ -276,7 +318,7 @@ document.getElementById('fs').onclick=e=>{e.stopPropagation();alert('Ouvre le le
 document.getElementById('cam').onclick=()=>{if(moved||zs>1.01)return;ci=(ci+1)%cams.length;document.getElementById('cn').textContent=cams[ci][0];document.getElementById('scene').className='scene '+cams[ci][1];document.getElementById('src').textContent=(ci+1)+'/'+cams.length+' ›'};
 const drw=document.getElementById('drw');document.getElementById('gearb').onclick=()=>drw.hidden=!drw.hidden;document.getElementById('drwx').onclick=()=>drw.hidden=true;
 const seg=(id,f)=>document.querySelectorAll('#'+id+' i').forEach(el=>el.onclick=()=>{document.querySelectorAll('#'+id+' i').forEach(o=>o.classList.toggle('on',o==el));f(el.dataset.v)});
-seg('su',v=>{wu=v;draw()});seg('sc',v=>{const c=document.getElementById('cam');c.style.display=v=='0'?'none':'';if(v!='0')c.style.aspectRatio=v});
+seg('su',v=>{wu=v;draw()});seg('sf',v=>{fond=v;draw()});seg('sc',v=>{const c=document.getElementById('cam');c.style.display=v=='0'?'none':'';if(v!='0')c.style.aspectRatio=v});
 document.getElementById('gh').oninput=e=>{document.getElementById('ghv').textContent=e.target.value+' %';const k=e.target.value/100;document.getElementById('g').style.height=(document.getElementById('g').clientWidth*222/390*k)+'px';document.getElementById('g').setAttribute('preserveAspectRatio','none')};
 document.getElementById('wh').oninput=e=>{document.getElementById('whv').textContent=e.target.value+' %';wsc=e.target.value/100;draw()};
 const day=[...document.querySelectorAll('#g, .verdict, .mot, .big, .cam')];
