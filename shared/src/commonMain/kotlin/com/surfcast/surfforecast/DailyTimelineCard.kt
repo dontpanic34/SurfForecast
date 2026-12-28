@@ -230,11 +230,26 @@ fun DailyTimelineCard(
                     )
                 }
             }
-            if (!isCollapsed && SkyGraphSettings.simpleView && shoreSpotName != null && selectedIndex in curveHours.indices) {
-                var shoreHour by remember { mutableStateOf<HourlyUiModel?>(null) }
+            if (!isCollapsed && SkyGraphSettings.simpleView && selectedIndex in curveHours.indices) {
+                // Simple : sous le graphique, le détail de la houle de l'heure choisie (ce qu'on lisait dans l'encart Houle).
                 val h = curveHours[selectedIndex]
-                Box(modifier = Modifier.padding(top = 4.dp)) { SwellAtShoreLine(spotName = shoreSpotName, hour = h, onOpen = { shoreHour = h }) }
-                shoreHour?.let { sh -> SwellAtShoreSheet(spotName = shoreSpotName, hour = sh, onDismiss = { shoreHour = null }) }
+                fun m1(v: Double) = formatDecimal(v, 1).replace('.', ',') + " m"
+                val dim = onSurfaceColor.copy(alpha = 0.6f)
+                val swell = buildAnnotatedString {
+                    withStyle(SpanStyle(color = dim, fontWeight = FontWeight.Bold)) { append(tr("Houle") + " ") }
+                    append(compassName(h.waveDirection.roundToInt()) + " " + h.waveDirection.roundToInt() + "°")
+                    withStyle(SpanStyle(color = Color(0xFFFF9A1F))) { append(" · " + h.energyKj + " kJ") }
+                    if (h.secondaryHeight >= 0.2 && h.secondaryPeriod > 0.0) {
+                        withStyle(SpanStyle(color = dim, fontWeight = FontWeight.Bold)) { append(" · " + tr("secondaire") + " ") }
+                        append(m1(h.secondaryHeight) + " " + h.secondaryPeriod.roundToInt() + " s " + compassName(h.secondaryDirection.roundToInt()))
+                    }
+                    if (h.windWaveHeight >= 0.1) {
+                        withStyle(SpanStyle(color = dim, fontWeight = FontWeight.Bold)) { append(" · " + tr("clapot") + " ") }
+                        append(m1(h.windWaveHeight))
+                    }
+                }
+                Text(swell, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 2,
+                    modifier = Modifier.fillMaxWidth().padding(start = SIDE_PAD.dp, end = 2.dp, top = 4.dp))
             }
             if (!isCollapsed) CardSettingsPanel("day")
         }
