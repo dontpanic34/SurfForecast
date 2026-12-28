@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : lire la couverture nuageuse</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:900px}
+.row{display:flex;flex-wrap:wrap;gap:14px}.c{width:300px}.c h2{font-size:14px;margin:6px 0 2px}.c p{color:#8ea3b4;font-size:12px;margin:0}
+svg{display:block;border-radius:14px}
+</style></head><body>
+<h1>Lire la couverture nuageuse d'un coup d'œil</h1>
+<p class="i">Aujourd'hui, les nuages forment vite un voile, et on distingue mal « quelques nuages avec du soleil » de « très nuageux ». Proposition : cinq états nets. Chacun change trois choses à la fois : le nombre et la taille des nuages, la couleur du ciel (bleu vers gris) et le soleil (éclatant, voilé, caché). Les nuages restent des nuages séparés jusqu'à 80 % ; le voile gris uni n'arrive qu'au ciel couvert. Les nuages ci-dessous sont dessinés à la main pour la maquette ; dans l'appli, ce seraient les images de nuages générées (voir le prompt).</p>
+<div class="row" id="r"></div>
+<script>
+const L=[
+ ['Dégagé','0 à 10 %','Ciel bleu franc, soleil éclatant avec son halo, aucun nuage.',0,['#2f7fc4','#9ccbef'],1,0],
+ ['Quelques nuages','10 à 30 %','2 ou 3 petits nuages blancs bien séparés, le soleil bien visible.',3,['#3a86c4','#a7cdea'],1,.0],
+ ['Éclaircies','30 à 55 %','Des nuages moyens, du bleu entre eux, le soleil qui passe entre deux.',6,['#5a8fb8','#b3c9da'],.75,.0],
+ ['Très nuageux','55 à 80 %','De gros nuages qui se touchent, peu de bleu, le ciel grisé, le soleil voilé.',9,['#6f8191','#a9b4be'],.35,.2],
+ ['Couvert','80 à 100 %','Un ciel gris uni, des nuages bas plus sombres, plus de soleil.',12,['#596572','#8a949e'],0,.85]
+];
+function cloud(x,y,s,col,op){return `<g opacity="${op}" filter="url(#b)"><ellipse cx="${x}" cy="${y}" rx="${26*s}" ry="${11*s}" fill="${col}"/><ellipse cx="${x-12*s}" cy="${y-6*s}" rx="${14*s}" ry="${11*s}" fill="${col}"/><ellipse cx="${x+9*s}" cy="${y-9*s}" rx="${17*s}" ry="${13*s}" fill="${col}"/></g>`}
+document.getElementById('r').innerHTML=L.map(([t,pc,d,n,sk,sun,veil],k)=>{
+ let s=`<svg viewBox="0 0 300 130" width="300" height="130"><defs><filter id="b"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="b2"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="s${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient><linearGradient id="m${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f99"/><stop offset="1" stop-color="#0a3442"/></linearGradient></defs>`;
+ s+=`<rect width="300" height="130" fill="url(#s${k})"/>`;
+ if(sun>0)s+=`<circle cx="232" cy="34" r="34" fill="#fff3c4" opacity="${.35*sun}" filter="url(#b2)"/><circle cx="232" cy="34" r="12" fill="#fff6d6" opacity="${sun}"/>`;
+ const P=[[60,30,1],[170,22,.8],[115,52,.9],[250,58,1.1],[30,62,1.2],[205,40,1.3],[90,20,1.2],[145,34,1.4],[270,26,1.2],[40,44,1.5],[180,60,1.5],[120,70,1.3]];
+ for(let i=0;i<n;i++){const [x,y,sc]=P[i];const sz=sc*(n<=3?.75:n<=6?1:1.35);const col=n>=12?'#7c8792':n>=9?'#d4dae0':'#ffffff';s+=cloud(x,y,sz,col,n>=12?.85:.95)}
+ if(veil)s+=`<rect width="300" height="80" fill="#7d8894" opacity="${veil*.75}"/>`;
+ s+=`<rect y="80" width="300" height="50" fill="url(#m${k})"/>`;
+ // l'ombre des nuages sur l'eau, plus il y en a plus l'eau est terne
+ s+=`<rect y="80" width="300" height="50" fill="#0b121a" opacity="${[0,.05,.12,.22,.32][k]}"/>`;
+ if(sun>0)s+=`<ellipse cx="232" cy="92" rx="${30*sun}" ry="3" fill="#fff6d6" opacity="${.45*sun}"/>`;
+ s+=`<text x="10" y="122" fill="#fff" font-size="12" font-weight="800">${pc}</text></svg>`;
+ return `<div class="c">${s}<h2>${t}</h2><p>${d}</p></div>`}).join('');
+</script></body></html>

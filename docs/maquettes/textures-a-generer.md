@@ -69,6 +69,20 @@ Puis une taille et un vent :
 
 Si l'appli n'arrive pas à bien teinter les calques, demande aussi un **reflet sur l'eau** pour chaque moment de la journée : « reflet du soleil sur une mer calme, vu de la plage, sur fond transparent, 2048 × 512 px », en quatre versions : **matin doré**, **plein jour**, **ciel couvert (reflet gris sans soleil)**, **nuit (reflet de lune argenté)**. Fichiers : `reflet-matin.png`, `reflet-jour.png`, `reflet-couvert.png`, `reflet-nuit.png`.
 
+## 6. Les nuages (tous les fonds : le ciel de la journée et de la semaine)
+
+Pour qu'on lise la couverture d'un coup d'œil (maquette `nuages.html`), l'appli pose des nuages séparés, de plus en plus nombreux et gros, et ne passe au voile gris uni qu'au ciel couvert. Chaque nuage est une image à part, sur fond transparent (ou vert pur), éclairée par le haut.
+
+> Un seul nuage réaliste isolé sur fond transparent (ou vert pur #00FF00), vu de la plage, bords doux et nets (pas flous), éclairé par le soleil venant d'en haut à droite, sans ciel autour. 1024 × 512 px, PNG.
+
+Puis :
+23. `nuage-petit-1.png` et 24. `nuage-petit-2.png` : petit cumulus de beau temps, blanc éclatant, arrondi.
+25. `nuage-moyen-1.png` et 26. `nuage-moyen-2.png` : cumulus moyen, blanc avec le dessous légèrement gris.
+27. `nuage-gros-1.png` et 28. `nuage-gros-2.png` : gros cumulus épais, dessous gris marqué.
+29. `nuage-gris.png` : nuage bas gris foncé, étalé en longueur, pour le ciel très nuageux.
+30. `nuage-pluie.png` : nuage sombre et lourd, avec un rideau de pluie qui tombe dessous.
+31. `voile-couvert.png` (2048 × 512, raccordable à gauche et à droite) : ciel couvert gris uni et doux, sans forme de nuage nette, plus clair en haut.
+
 ---
 
 ## Récapitulatif
@@ -78,8 +92,9 @@ Si l'appli n'arrive pas à bien teinter les calques, demande aussi un **reflet s
 | **Météo seule (D)** | `sable.png`, `eau.png` |
 | **Graphique (C)** | `sable.png`, `eau.png`, `surface-*.png` (bande fine), `vague-*.png` (à l'heure choisie) |
 | **Scène (A)** | `surface-*.png` (de face, vers l'horizon), `vague-*.png`, et éventuellement `reflet-*.png` |
+| **Tous** | les nuages `nuage-*.png` et `voile-couvert.png` |
 
-Il y a 2 + 3 + 12 = **17 images indispensables**, plus 5 facultatives (`surface-demontee` et les 4 reflets).
+Il y a 2 + 3 + 12 + 9 = **26 images indispensables** (avec les nuages), plus 5 facultatives (`surface-demontee` et les 4 reflets).
 
 ## Une fois générées
 

@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
+- **Maquette `nuages.html`** : cinq états nets de couverture (dégagé, quelques nuages, éclaircies, très nuageux, couvert) ; nuages séparés jusqu'à 80 %, ciel qui passe du bleu au gris, soleil éclatant puis voilé puis caché. Prompt des nuages ajouté (images 23 à 31). À valider.
 - **Consignes d'images `textures-a-generer.md` refaites** pour les trois fonds : vrai sable, vraie eau, trois états du plan d'eau (lisse, ridé, haché), douze vagues (4 tailles × 3 vents), reflets facultatifs ; style commun et noms de fichiers. À générer par le propriétaire.
 - **Maquette `jours-courbe.html`, bandeau de la semaine** : le ciel de chaque jour en fond (fondu d'un jour à l'autre), le vent du jour en haut (flèche et force dans sa couleur), la tendance de la houle, le jour et sa houle maxi sur une ligne. Plus bas (54 px) et sur toute la largeur : plus d'onglet « Semaine » dans l'affichage Simple. À valider.
 - **Maquette `jours-courbe.html`, courbe de la semaine** : une seule ligne lisse qui donne la tendance de la houle d'un jour à l'autre (ni bosse par jour, ni détail heure par heure), couleur fondue d'une note à l'autre, le jour choisi glisse quand on change.
