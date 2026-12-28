@@ -12,7 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 28 décembre 2026
-- Nouvelle série d'images (journée en 4 blocs, plans d'eau + vagues) : reçues les 5 premières eaux et les vagues 5 et 6, rangées dans `docs/maquettes/images-generees/` (`eau-*`, `vague-petite-*`). À refaire : un vrai plan d'eau glassy, et la vague 5 (pic centré, ne se répète pas).
+- Nouvelle série d'images (journée en 4 blocs, plans d'eau + vagues) : reçues les 5 premières eaux et les vagues 5 et 6, rangées dans `docs/maquettes/images-generees/` (`eau-*`, `vague-petite-*`). Glassy refait et validé (`eau-glassy.webp`). Vague 5 refaite (`vague-petite-longue-v2.webp`) mais toujours un pic centré, et le magenta n'est plus à la même hauteur.
 - Maquette `fond-eau-journee.html` (en cours, non vérifiée) : la vague n'occupe plus qu'une bande sous la courbe (face proportionnelle à la houle, fondue vers le bas dans la mer plate), au lieu d'être étirée jusqu'au sable.
 - Maquette `fond-eau-journee.html` : la mer est une ligne de vague photo (`images-generees/ligne-vague-{propre,onshore}.webp`, fond magenta détouré, bords raccordés, couleurs harmonisées), dessinée en colonnes de 3 px : la crête suit la courbe de houle, le pied suit la marée, et la vague propre se fond dans la vague qui écume selon le vent de mer (moyenne sur ±1 h).
 - Maquette `fond-eau-journee.html` : la marée suit maintenant la ligne de temps de l'écran (une valeur moyenne par case, courbe douce passant par le milieu des cases). Les blocs de nuit de 3 h ne font plus de crochet brutal en fin de journée.
