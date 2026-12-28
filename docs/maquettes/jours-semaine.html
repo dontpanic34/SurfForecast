@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : où mettre les 7 jours</title>
+<style>
+:root{--bg:#0b121a;--card:#16222f;--mute:#8ea3b4;--sky:#7cc7f0}
+*{box-sizing:border-box}body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:var(--mute);margin:0 0 14px;max-width:900px}
+.grid{display:flex;flex-wrap:wrap;gap:22px}
+.opt{width:370px}.opt h2{font-size:15px;margin:0 0 3px}.opt p{color:var(--mute);font-size:12.5px;margin:0 0 8px;min-height:50px}
+.ph{width:370px;background:var(--bg);border-radius:22px;padding:8px 10px 12px;border:1px solid #1d2b3b}
+.tabs{display:flex;gap:5px;align-items:center;margin-bottom:6px}.tabs span{flex:1;text-align:center;padding:4px 0;border-radius:14px;background:var(--card);color:var(--mute);font-weight:700;font-size:12.5px}
+.tabs span.on{background:var(--sky);color:#0b1622}.tabs em{font-style:normal;font-size:11.5px;font-weight:800;background:var(--card);border-radius:12px;padding:4px 8px;white-space:nowrap}.tabs b{color:var(--mute);font-size:16px}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#c7d3dc 0 38%,#5d7d8e 38% 55%,#3b6878 55%);aspect-ratio:16/9}
+.cam .lv{position:absolute;left:8px;top:8px;background:#e53935;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:9px}
+.card{margin-top:6px;border-radius:16px;background:linear-gradient(180deg,#46505d,#2d3743);padding:8px 12px;height:86px}
+.card .h{font-weight:800}.card .s{font-weight:800;font-size:17px;color:#f5a623}
+/* les jours */
+.d{display:flex;flex-direction:column;align-items:center;font-size:10.5px;font-weight:700;color:#c9d6e0;line-height:1.15;cursor:pointer;border-radius:8px}
+.d i{display:block;width:10px;border-radius:2px;margin:2px 0}.d.on{background:#ffffff1f;color:#fff}
+.row{display:flex;gap:2px}.row .d{padding:2px 5px}
+.c1{justify-content:center;margin:6px auto 0;background:var(--card);border-radius:12px;padding:3px;width:max-content}
+.side{display:flex;gap:6px}.side .cam{flex:1;aspect-ratio:auto;height:190px}.vcol{display:flex;flex-direction:column;gap:1px;justify-content:space-between;background:var(--card);border-radius:12px;padding:3px}
+.vcol .d{flex-direction:row;gap:5px;padding:2px 6px;justify-content:space-between;width:58px}.vcol .d i{width:16px;height:8px!important;margin:0}
+.over{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#0b121acc;border-radius:12px;padding:3px}
+.dtabs{display:flex;gap:2px;margin-bottom:6px;background:var(--card);border-radius:14px;padding:2px;align-items:stretch}.dtabs .d{flex:1;padding:2px 0}.dtabs .w{flex:1.25;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11.5px;color:var(--mute);border-left:1px solid #2a3a4c}
+.dtabs .d.on{background:var(--sky);color:#0b1622}
+</style></head><body>
+<h1>Où mettre les 7 jours ?</h1>
+<p class="i">Aujourd'hui, les jours s'étalent sur toute la largeur sous la webcam : c'est espacé et ça prend une ligne entière. Quatre propositions. Dans chacune, la cheminée a toujours la même hauteur maxi, sa couleur est la meilleure note du jour, et on touche un jour pour le choisir.</p>
+<div class="grid" id="g"></div>
+<script>
+const D=[['Lun','28',2.0,'#f5a623'],['Mar','29',1.6,'#3fcb7e'],['Mer','30',1.3,'#4fc3f7'],['Jeu','31',0.8,'#3fcb7e'],['Ven','1',2.6,'#ff7468'],['Sam','2',3.1,'#ff7468'],['Dim','3',1.9,'#f5a623']];
+let sel=0;
+const ch=(h,c,max=14)=>`<i style="height:${Math.max(3,h/3.2*max).toFixed(0)}px;background:${c}"></i>`;
+const day=(d,i,fmt)=>`<div class="d${i==sel?' on':''}" data-i="${i}">${fmt(d,i)}</div>`;
+const tabs=(withDays)=>`<div class="tabs">${withDays?'':'<span class="on">Journée</span><span>Semaine</span>'}<em>💪 Normal</em><b>⚙</b></div>`;
+const card=`<div class="card"><div class="h">17 h</div><div class="s">Gros, adouci par l'onshore</div></div>`;
+const O=[
+ ['1. Resserrés et centrés','Les mêmes jours, serrés les uns contre les autres dans une petite pastille centrée sous la webcam. La lettre du jour seule (L, M, M…) : plus étroit. Même ligne qu\'aujourd\'hui, mais plus fine (environ 34 px au lieu de 48).',
+  ()=>tabs()+`<div class="cam"><span class="lv">● LIVE</span></div><div class="row c1">${D.map((d,i)=>day(d,i,d=>`${d[0][0]}${ch(d[2],d[3],12)}`)).join('')}</div>`+card],
+ ['2. En colonne à côté de la webcam','Les 7 jours en colonne à droite de la webcam, sur sa hauteur : la webcam est un peu moins large mais garde sa hauteur. Aucune ligne en plus : la journée remonte d\'environ 50 px.',
+  ()=>tabs()+`<div class="side"><div class="cam"><span class="lv">● LIVE</span></div><div class="vcol">${D.map((d,i)=>day(d,i,d=>`<span>${d[0]}</span>${ch(d[2],d[3])}`)).join('')}</div></div>`+card],
+ ['3. Posés sur la webcam','Les jours en bandeau sombre transparent, posés en bas de l\'image de la webcam. Aucune place en plus, mais ils cachent un peu le bas de l\'image (souvent la plage).',
+  ()=>tabs()+`<div class="cam"><span class="lv">● LIVE</span><div class="row over">${D.map((d,i)=>day(d,i,d=>`${d[0]}${ch(d[2],d[3],10)}`)).join('')}</div></div>`+card],
+ ['4. À la place des onglets','Les 7 jours remplacent l\'onglet « Journée » : toucher un jour, c\'est voir sa journée ; « Semaine » reste au bout. Une ligne de moins : on gagne environ 75 px. Mon préféré : on choisit le jour là où on choisissait déjà l\'onglet.',
+  ()=>`<div class="dtabs">${D.map((d,i)=>day(d,i,d=>`${d[0]}${ch(d[2],d[3],10)}`)).join('')}<span class="w">Semaine</span></div><div class="tabs" style="justify-content:flex-end"><em>💪 Normal</em><b>⚙</b></div>`.replace('<div class="tabs" style="justify-content:flex-end"><em>💪 Normal</em><b>⚙</b></div>','')+`<div class="cam"><span class="lv">● LIVE</span><span style="position:absolute;right:8px;top:6px;font-size:11.5px;font-weight:800;background:#0b121acc;border-radius:12px;padding:3px 8px">💪 Normal ⚙</span></div>`+card]
+];
+function draw(){document.getElementById('g').innerHTML=O.map(o=>`<div class="opt"><h2>${o[0]}</h2><p>${o[1]}</p><div class="ph">${o[2]()}</div></div>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('.d');if(!t)return;sel=+t.dataset.i;draw()});draw();
+</script></body></html>
