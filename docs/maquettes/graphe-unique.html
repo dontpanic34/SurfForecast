@@ -80,7 +80,7 @@ header p{color:var(--mute);margin:0;max-width:66ch}
 <ul>
 <li>Un seul graphique remplace la frise des heures, le ciel et mer, la ligne du vent et la courbe de marée : un seul axe des heures en haut et en bas. Pas de trait vertical : l'heure choisie est marquée en haut, par le point sur la houle, le vent mis en avant et le point sur la marée.</li>
 <li>Pas de titres de rangée : les icônes, les mètres, les km/h et la courbe de marée parlent d'eux-mêmes ; la place gagnée élargit le graphique. Chaque rangée garde sa propre échelle.</li>
-<li>Le vent garde ses flèches et ses chiffres colorés pour chaque heure, et l'heure choisie montre la direction et la force en clair.</li>
+<li>Vent : une flèche toutes les 2 heures, plus grande, avec son chiffre coloré. L'heure choisie a toujours sa propre flèche, avec sa direction et sa force en clair, même à une heure impaire : les flèches voisines s'effacent pour lui laisser la place.</li>
 <li>La houle garde son ciel et sa mer, le liseré coloré selon la motivation et le repère Now.</li>
 <li>Dessous : session similaire, encart Houle et bandeau du bas, inchangés.</li>
 </ul>
@@ -125,7 +125,8 @@ function draw(){
  s+=`<text x="${lx}" y="${ry-20}" fill="#fff" font-size="16" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${wave[sel].toFixed(1).replace('.',',')} m</text><text x="${lx}" y="${ry+26}" fill="#fff" font-size="15" font-weight="800" stroke="#0b121a" stroke-width="3" paint-order="stroke">${per[sel]} s</text>`;
  // vent
  s+=`<line x1="0" y1="280" x2="390" y2="280" stroke="#1e2e3e"/>`;
- H.forEach((h,i)=>{const c=wcol(wind[i]);const yy=i==sel?318:304;s+=`<text x="${x(h)}" y="${yy}" fill="${c}" font-size="${i==sel?16:13}" text-anchor="middle" transform="rotate(-40 ${x(h)} ${yy-5})">➤</text><text x="${x(h)}" y="${yy+18}" fill="${c}" font-size="${i==sel?0:10.5}" font-weight="800" text-anchor="middle">${wind[i]}</text>`});
+ // Une flèche toutes les 2 heures, plus celle de l'heure choisie ; ses voisines à moins de 2 h s'effacent pour lui laisser la place.
+ H.forEach((h,i)=>{const show=i==sel||(h%2==0&&Math.abs(i-sel)>=2);if(!show)return;const c=wcol(wind[i]);const big=i==sel,yy=big?316:306;s+=`<text x="${x(h)}" y="${yy}" fill="${c}" font-size="${big?24:20}" text-anchor="middle" transform="rotate(-40 ${x(h)} ${yy-7})">➤</text>`+(big?'':`<text x="${x(h)}" y="${yy+20}" fill="${c}" font-size="13" font-weight="800" text-anchor="middle">${wind[i]}</text>`)});
  s+=`<text x="${xs}" y="352" fill="var(--or)" font-size="12" font-weight="800" text-anchor="middle">${wdir[sel]}</text><text x="${xs}" y="368" fill="${wcol(wind[sel])}" font-size="13" font-weight="800" text-anchor="middle">${wind[sel]} km/h</text><line x1="${xs-20}" y1="374" x2="${xs+20}" y2="374" stroke="${wcol(wind[sel])}" stroke-width="2"/>`;
  // marée
  s+=`<line x1="0" y1="386" x2="390" y2="386" stroke="#1e2e3e"/>`;
