@@ -27,26 +27,25 @@ h1{font-size:19px;margin:0 0 4px}p.i{color:var(--mute);margin:0 0 14px;max-width
 .mrow small{color:var(--mute);font-weight:700;font-size:11.5px}
 .mb{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;background:#0b162488;border:1px solid #ffffff22;border-radius:12px;padding:3px 8px;cursor:pointer;min-width:104px}
 .mb b{min-width:62px}.ga{display:inline-flex;gap:2px;align-items:flex-end}.ga i{display:block;width:4px;border-radius:1px;background:#ffffff33}.ga i:nth-child(1){height:6px}.ga i:nth-child(2){height:9px}.ga i:nth-child(3){height:12px}.ga i.f{background:#7cc7f0}
+.hl{transition:x .35s ease}
 </style></head><body>
 <h1>La semaine en courbe, et la place de la Motivation</h1>
-<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : la ligne suit la houle heure par heure sur les 7 × 24 h (la nuit un peu plus sombre), colorée selon la note, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. « Semaine » reste au bout. Puis deux places pour la Motivation : le mot écrit et les trois niveaux visibles.</p>
+<p class="i">En haut, une petite courbe de la houle des 7 jours à la place des cheminées : une seule ligne lisse qui donne la tendance de la houle d'un jour à l'autre (sans détail heure par heure), sa couleur passe en douceur d'une note à l'autre ; le jour choisi glisse quand on change, les noms des jours et la houle maxi dessous. Le jour choisi est éclairé ; toucher la courbe choisit le jour touché. « Semaine » reste au bout. Puis deux places pour la Motivation : le mot écrit et les trois niveaux visibles.</p>
 <div class="grid" id="g"></div>
 <script>
 const D=[['Lun',2.0,'#f5a623'],['Mar',1.6,'#3fcb7e'],['Mer',1.3,'#4fc3f7'],['Jeu',0.8,'#3fcb7e'],['Ven',2.6,'#ff7468'],['Sam',3.1,'#ff7468'],['Dim',1.9,'#f5a623']];
-let sel=0,mot=1,flash='',ft=0;const ML=['😴 Flemme','💪 Normal','🔥 Motivé'];
-// houle heure par heure sur 7 × 24 h (comme les données de l'appli) : elle évolue en continu d'un jour à l'autre,
-// avec de petites variations d'une heure à l'autre, sans bosse par jour.
-const HH=(()=>{const a=[];const anc=D.map((d,i)=>[i*24+14,d[1]*.9]);anc.unshift([-10,D[0][1]*.85]);anc.push([178,D[6][1]*.85]);
+let sel=0,prevSel=null,mot=1,flash='',ft=0;const ML=['😴 Flemme','💪 Normal','🔥 Motivé'];
+// la tendance de la houle : une seule courbe lisse qui passe par la houle de chaque jour, sans détail heure par heure ni bosse par jour.
+const HH=(()=>{const a=[];const anc=D.map((d,i)=>[i*24+12,d[1]]);anc.unshift([-12,D[0][1]]);anc.push([180,D[6][1]]);
  for(let h=0;h<168;h++){let k=0;while(anc[k+1][0]<h)k++;const p0=anc[Math.max(0,k-1)],p1=anc[k],p2=anc[k+1],p3=anc[Math.min(anc.length-1,k+2)];
   const t=(h-p1[0])/(p2[0]-p1[0]),t2=t*t,t3=t2*t;
   let v=.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3);
-  v+=.05*Math.sin(h*.55)+.03*Math.sin(h*1.7+1);a.push(Math.max(.2,v))}return a})();
+  a.push(Math.max(.2,v))}return a})();
 function week(){const W=296,H=62,top=4,base=40,dw=W/7,x=h=>h/168*W,y=v=>base-(v/3.4)*(base-top);let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" id="wk"><defs><linearGradient id="wsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8c97" stop-opacity=".75"/><stop offset="1" stop-color="#0d3a47" stop-opacity=".9"/></linearGradient></defs>`;
- s+=`<rect x="${sel*dw}" y="0" width="${dw}" height="${H}" rx="10" fill="#7cc7f0" opacity=".16"/>`;
+ s+=`<rect class="hl" x="${(prevSel??sel)*dw}" data-x="${sel*dw}" y="0" width="${dw}" height="${H}" rx="10" fill="#7cc7f0" opacity=".18"/>`;
  // la nuit un peu plus sombre, comme dans le graphique de la semaine
- for(let i=0;i<7;i++){s+=`<rect x="${x(i*24)}" y="${top}" width="${x(8.5)}" height="${base-top}" fill="#000" opacity=".18"/><rect x="${x(i*24+17.5)}" y="${top}" width="${x(6.5)}" height="${base-top}" fill="#000" opacity=".18"/>`}
  s+=`<path d="M0,${base} ${HH.map((v,h)=>`L${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} L${W},${base}Z" fill="url(#wsea)"/>`;
- for(let i=0;i<7;i++){const pts=[];for(let h=i*24;h<=Math.min(167,i*24+24);h++)pts.push(`${x(h).toFixed(1)},${y(HH[h]).toFixed(1)}`);s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${D[i][2]}" stroke-width="2" stroke-linejoin="round"/>`}
+ s+=`<defs><linearGradient id="wcol" x1="0" y1="0" x2="${W}" y2="0" gradientUnits="userSpaceOnUse">${D.map((d,i)=>`<stop offset="${((i+.5)/7).toFixed(3)}" stop-color="${d[2]}"/>`).join('')}</linearGradient></defs><polyline points="${HH.map((v,h)=>`${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="url(#wcol)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
  D.forEach((d,i)=>{const cx=i*dw+dw/2,on=i==sel;s+=`<text x="${cx}" y="51" fill="${on?'#fff':'#c9d6e0'}" font-size="10.5" font-weight="${on?800:700}" text-anchor="middle">${d[0]}</text><text x="${cx}" y="61" fill="${on?'#fff':'#9fb1c0'}" font-size="9.5" font-weight="700" text-anchor="middle">${d[1].toFixed(1).replace('.',',')}</text>`;if(i)s+=`<line x1="${i*dw}" y1="${top}" x2="${i*dw}" y2="${base}" stroke="#fff" stroke-opacity=".12"/>`});
  return s+`</svg>`}
 const head=()=>`<div class="wk">${week()}<span class="w">Semaine</span></div><div class="cam"><span class="lv">● LIVE</span></div>`;
@@ -61,11 +60,11 @@ const O=[
  ['Autre : tout en bas','La même ligne « Motivation : Flemme, Normal, Motivé », mais en bas, sous la barre des heures. La journée garde toute sa place, mais le réglage est loin de la phrase qu\'il change.',
   ()=>head()+`<div class="card"><div class="l1">17 h${met}</div><div class="s">Gros, adouci par l'onshore</div>${big}<div class="graph"></div></div>`+band+`<div class="mrow" style="margin-top:6px"><small>Motivation</small><div class="seg" style="background:var(--card)">${ML.map((m,k)=>`<span class="${k==mot?'on':''}" data-i="${k}">${m.split(' ')[1]}</span>`).join('')}</div><span class="gear">⚙</span></div>`]
 ];
-function draw(){document.getElementById('g').innerHTML=O.map(o=>`<div class="opt"><h2>${o[0]}</h2><p>${o[1]}</p><div class="ph">${o[2]()}</div></div>`).join('')}
+function draw(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.hl').forEach(r=>r.setAttribute('x',r.dataset.x))));document.getElementById('g').innerHTML=O.map(o=>`<div class="opt"><h2>${o[0]}</h2><p>${o[1]}</p><div class="ph">${o[2]()}</div></div>`).join('')}
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-m]')){mot=(mot+1)%3;return draw()}
  if(e.target.closest('[data-mb]')){mot=(mot+1)%3;flash=ML[mot].split(' ')[1];clearTimeout(ft);ft=setTimeout(()=>{flash='';draw()},1100);return draw()}
  const si=e.target.closest('.seg span');if(si){mot=+si.dataset.i;return draw()}
- const sv=e.target.closest('svg');if(sv){const r=sv.getBoundingClientRect();sel=Math.min(6,Math.floor((e.clientX-r.left)/r.width*7));draw()}});
+ const sv=e.target.closest('svg');if(sv){const r=sv.getBoundingClientRect();prevSel=sel;sel=Math.min(6,Math.floor((e.clientX-r.left)/r.width*7));draw()}});
 draw();
 </script></body></html>
