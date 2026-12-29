@@ -2,6 +2,10 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Ciel en thème clair (29 décembre 2026)
+
+Le ciel doit suivre l'heure choisie et la pluie : sombre la nuit même en thème clair, gris quand il pleut.
+
 ## Pluie en vraies images (29 décembre 2026)
 
 L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images générées (ChatGPT / Gemini) sur fond noir pur, puis maquette de trois pistes avant de coder : A pluie fine selon les millimètres, B rideaux de pluie sous les nuages (conseillée, avec C), C ronds sur l'eau seulement. Pas de pluie dessinée en code.
