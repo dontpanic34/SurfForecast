@@ -40,6 +40,8 @@
 - Maquette (gen92) : deux houles plus grosses, sur toute la hauteur de l'encart. Dans l'artefact.
 - Maquette (gen93, essai) : encart vent réorganisé, kJ au-dessus de la direction pour les deux houles. Dans l'artefact.
 - Maquette (gen89, gen90, gen94) : Soulac dégagé, eau refaite, encarts rééquilibrés et houle plus grosse. Dans l'artefact.
+- Maquette (gen96, gen97) : rafales centrées avec unité, mousse plus basse en vue Bord. Dans l'artefact.
+- Appli, vues du ciel des 41 spots français : images IGN embarquées, cap mesuré, mention © IGN, point de Longeville corrigé (Plage du Rocher). Poussé sur `claude/loving-archimedes-odjqrg`, pas en ligne, pas d'APK. Compile en local (JDK 25 et SDK Android), 285 tests passent. Pas vu sur téléphone.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
