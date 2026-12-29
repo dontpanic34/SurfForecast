@@ -4,7 +4,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 ## Vagues en 3D (29 décembre 2026)
 
-Maquette animée `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. Ensuite seulement : où la mettre dans l'appli et ce qu'elle remplace.
+Maquette animée sources dans `docs/maquettes/montalivet-3d/` (`python3 data.py `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone.`docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. python3 geo.py `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone.`docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. python3 build.py`) : photos, relief et bâtiments IGN, curseurs houle / période / vent, zoom. À juger sur le téléphone. Ensuite seulement : où la mettre dans l'appli et ce qu'elle remplace.
 
 ## Ciel en thème clair (29 décembre 2026)
 
