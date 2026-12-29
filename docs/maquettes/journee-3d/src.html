@@ -58,15 +58,16 @@ const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),sta
 function fit(){const k=Math.min(innerWidth/896,innerHeight/1795,.62),x=(innerWidth-896*k)/2;stage.style.transform=`translateX(${x}px) scale(${k})`;const e=$('essai');e.style.left=x+26*k+'px';e.style.width=844*k+'px';e.style.bottom=innerHeight-576*k+'px';}
 fit();addEventListener('resize',fit);
 // 29 décembre, de 4 h à 21 h.
-const H0=4,N=18,X=h=>45+(h-H0)*47.35;
+const H0=0,N=24,CASES=[[0,3],[3,6],[6,9],...Array.from({length:9},(_,k)=>[9+k,10+k]),[18,21],[21,24]],LC=868/CASES.length,
+ X=h=>{const t=Math.max(0,Math.min(23.999,h+.5)),k=CASES.findIndex(c=>t<c[1]),[a,b]=CASES[k];return 14+LC*(k+(t-a)/(b-a));},XC=k=>14+LC*(k+.5),caseDe=h=>CASES.findIndex(c=>h<c[1]),milieu=k=>(CASES[k][0]+CASES[k][1])/2|0;
 // Journée inventée pour l'essai : nuit claire, matin parfait, la houle grossit, coup de vent et pluie, puis éclaircie le soir.
-const cover=[5,5,10,15,20,12,10,25,45,70,95,100,100,85,50,35,20,8],
- rain=[0,0,0,0,0,0,0,0,0,0,.3,.7,1,.3,0,0,0,0],
- wind=[6,7,8,8,9,8,6,5,12,20,32,45,52,40,28,18,10,7], from=[100,100,95,95,100,100,110,130,180,203,228,250,270,300,325,350,40,90], dir=from.map(d=>(d+180)%360),
- gust=[9,10,12,12,13,12,9,8,18,31,48,66,78,62,43,27,15,10], temp=[6,6,5,5,6,8,11,13,14,14,12,11,10,10,9,9,8,7], uv=[0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0],
- HO=[1,1,1,1.1,1.2,1.4,1.8,2.2,2.6,2.9,3.3,3.9,4.4,4.3,4,3.6,3.1,2.8], PE=[9,9,9,9,10,11,13,14,14,13,12,12,12,12,12,12,13,13],
- NI=[3,3,3,3,3,4,5,6,3,3,1,0,0,1,2,2,2,2],
- PHR=['Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Bonne taille, vent propre','Très bon : bonne taille, vent propre','Conditions parfaites, fonce !','Léger vent de travers','Le side-on gêne un peu','Le side-on abîme la vague','Onshore fort, ça ferme','Onshore très fort, mer démontée','Side-on fort, ça ferme','Gros, avec du vent de travers','Gros, avec du vent de travers','Gros, creux et puissant','Gros, creux et puissant'];
+const cover=[5,5,5,5,5,5,10,15,20,12,10,25,45,70,95,100,100,85,50,35,20,8,5,5],
+ rain=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,.3,.7,1,.3,0,0,0,0,0,0],
+ wind=[5,5,6,6,6,7,8,8,9,8,6,5,12,20,32,45,52,40,28,18,10,7,6,6], from=[100,100,100,100,100,100,95,95,100,100,110,130,180,203,228,250,270,300,325,350,40,90,95,100], dir=from.map(d=>(d+180)%360),
+ gust=[8,8,9,9,9,10,12,12,13,12,9,8,18,31,48,66,78,62,43,27,15,10,9,9], temp=[7,7,7,6,6,6,5,5,6,8,11,13,14,14,12,11,10,10,9,9,8,7,7,6], uv=[0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],
+ HO=[.9,.9,.9,1,1,1,1,1.1,1.2,1.4,1.8,2.2,2.6,2.9,3.3,3.9,4.4,4.3,4,3.6,3.1,2.8,2.6,2.4], PE=[9,9,9,9,9,9,9,9,10,11,13,14,14,13,12,12,12,12,12,12,13,13,13,13],
+ NI=[3,3,3,3,3,3,3,3,3,4,5,6,3,3,1,0,0,1,2,2,2,2,2,2],
+ PHR=['Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Bonne taille, vent propre','Très bon : bonne taille, vent propre','Conditions parfaites, fonce !','Léger vent de travers','Le side-on gêne un peu','Le side-on abîme la vague','Onshore fort, ça ferme','Onshore très fort, mer démontée','Side-on fort, ça ferme','Gros, avec du vent de travers','Gros, avec du vent de travers','Gros, creux et puissant','Gros, creux et puissant','Gros, creux et puissant','Gros, creux et puissant'];
 // Marée : heures des pleines et basses mers, niveau de 0 (basse) à 1 (haute).
 const MAR=[[-3.4,1,''],[2.5,0,'2:30'],[9.08,1,'9:05'],[15.07,0,'15:04'],[21.62,1,'21:37'],[27.8,0,'']];
 const niveau=h=>{const k=MAR.findIndex(m=>m[0]>h),[a,u]=MAR[k-1],[b,v]=MAR[k];return u+(v-u)*(.5-.5*Math.cos(Math.PI*(h-a)/(b-a)));};
@@ -77,8 +78,9 @@ const icon=i=>{const h=H0+i,c=cover[i],night=h<RISE-.3||h>SET+.3;if(rain[i]>.1)r
 const names=['N','NE','E','SE','S','SO','O','NO'];
 const smooth=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const [a,b]=p[i],[c,e]=p[i+1],m=(a+c)/2;d+=`C${m},${b} ${m},${e} ${c},${e}`;}return d;};
 const S=375; // l'horizon
-const Y=h=>694-h*13.5,sw=[[14,Y(HO[0])],...HO.map((h,k)=>[X(H0+k),Y(h)]),[882,Y(HO[N-1])]];
-const Ym=h=>820-32*niveau(h),TD='M'+Array.from({length:75},(_,k)=>{const h=H0-.66+k*.2475;return X(h).toFixed(1)+','+Ym(h).toFixed(1);}).join('L');
+const Y=h=>694-h*13.5,sw=[[14,Y(HO[0])],...CASES.map((c,k)=>[XC(k),Y(HO[milieu(k)])]),[882,Y(HO[N-1])]];
+const hDe=x=>{const p=Math.max(0,Math.min(CASES.length-.001,(x-14)/LC)),k=p|0,[a,b]=CASES[k];return a+(p-k)*(b-a);};
+const Yx=x=>{let t=0,w=0;for(let d=-70;d<=70;d+=5){const g=Math.exp(-d*d/1800);t+=g*niveau(hDe(x+d));w+=g;}return 820-32*t/w;},TD='M'+Array.from({length:125},(_,k)=>{const x=14+k*7;return x+','+Yx(x).toFixed(1);}).join('L');
 let noteC=[1,.6,.12];
 // Couleurs exactes de l'appli (ScoreBands.kt, ScoreBand.color())
 const NOTES=[['Mauvais','155,28,49','Le vent de travers abîme la vague',1],['Médiocre','229,57,53','Beaucoup de clapot, mer hachée',1],['À part','255,154,31','Gros, creux et puissant',2],['Correct','255,210,31','Quelques rafales gênent',2],['Bon','26,156,130','Bonne taille, vent propre',3],['Très bon','43,212,122','Très bon : bonne taille, vent propre',3],['Parfait','15,138,82','Conditions parfaites, fonce !',3]];
@@ -87,7 +89,7 @@ const note=i=>{noteC=NOTES[i][1].split(',').map(x=>x/255);for(const r of ['rH','
 let essai=Q.get('H')?[+Q.get('H'),+Q.get('T')||11]:null;const vg=(x,n=1)=>x.toFixed(n).replace('.',',');
 // Règle simplifiée pour l'essai (l'appli a son vrai calcul) : la taille d'abord, puis le vent de l'heure.
 function phraseEssai(h,p,i){const w=wcol(i),propre=w==='#ffd83b';
- if(h<.8)return[1,'Trop petit pour bien marcher'];if(w==='#ff5a55')return[i===14?1:NI[i]>1?1:NI[i],h>2.5||i!==14?PHR[i]:'Fort vent de travers, ça ferme'];if(h>4.5)return[2,'Trop gros pour toi, à voir sur place'];
+ if(h<.8)return[1,'Trop petit pour bien marcher'];if(w==='#ff5a55')return[i===18?1:NI[i]>1?1:NI[i],h>2.5||i!==18?PHR[i]:'Fort vent de travers, ça ferme'];if(h>4.5)return[2,'Trop gros pour toi, à voir sur place'];
  if(p<7)return[1,'Houle trop courte, vagues molles'];if(!propre)return[3,h>2.5?'Gros, avec du vent de travers':'Le vent de travers gêne un peu'];if(h>2.6)return[2,'Gros, creux et puissant'];if(h<1.1)return[3,'Trop petit pour bien marcher'];
  return p>=13&&h>=1.6?[5,'Très bon : bonne taille, vent propre']:[4,'Bonne taille, vent propre'];}
 function chiffres(i){const [h,p]=essai||[HO[i],PE[i]];if(essai){const e=phraseEssai(h,p,i);note(e[0]);$('ph').textContent=e[1];}else $('ph').textContent=PHR[i];$('vH').textContent=vg(h);$('vT').textContent=p;$('kj').textContent=Math.round(1192*h*h*p*p/676);
@@ -95,7 +97,7 @@ function chiffres(i){const [h,p]=essai||[HO[i],PE[i]];if(essai){const e=phraseEs
 let flA=null,flC=0;
 let force=Q.get('w')?+Q.get('w'):null;const wv=i=>force===null?wind[i]:force;
 let hour=+Q.get('h')||9, shown=hour, sel=-1;
-function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)return;sel=i;const x=X(H0+i);
+function ui(){const cc=caseDe(Math.max(0,Math.min(N-1,Math.round(hour)))),i=milieu(cc);if(i===sel)return;sel=i;const x=XC(cc);
  $('mT').textContent=icon(i)+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];note(NI[i]);chiffres(i);
  const from=(dir[i]+180)%360;{flC=dir[i];if(flA===null||Q.has('h'))flA=flC;const f=wcol(i),n=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(from/22.5)%16],r=force===null?gust[i]:Math.round(force*1.4),fl=(t,k)=>`<path transform="rotate(${dir[i]}) scale(${k})" d="M0-20L14 18 0 9-14 18Z" fill="${f}" stroke="#0a141c" stroke-width="2.5" paint-order="stroke"/>`;
  $('gw').innerHTML=`<svg viewBox="-44 -66 88 110"><text y="-46" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" fill-opacity=".8">N</text><path d="M0-43V-37" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/><g id="gfl" transform="rotate(${flA})"><path transform="scale(1.65)" d="M0-20L14 18 0 9-14 18Z" fill="${f}" stroke="#0a141c" stroke-width="2.5" paint-order="stroke"/></g></svg><div><b>${wv(i)}</b><p>km/h ${n}</p><p>raf. ${r}</p></div>`;$('gv').innerHTML=`<svg width="84" height="84" viewBox="-42 -42 84 84">${fl(0,1.75)}</svg><b>${wv(i)}</b><div><p>km/h ${n}</p><p>raf. ${r}</p></div>`;
@@ -106,28 +108,28 @@ const wc=wcol(i);$('vent').innerHTML=`<svg width="50" height="54" viewBox="-20 -
  g.push('<rect x="14" y="602" width="868" height="414" fill="#0e1d26"/><rect x="14" y="600" width="868" height="3" fill="#ffffff22"/>');
  g.push(`<path d="${TD}V828H14Z" fill="#5aa9dd" fill-opacity=".20"/><path d="${TD}" fill="none" stroke="#8fcdf5" stroke-width="4"/>`);
  {const m=MAR.find(q=>q[0]>H0+i);$('mar2').textContent=(m[1]?'↗ Montante':'↘ Descendante')+' · 78';}
- for(const h of[6,9,12,15,18,21])g.push(`<path d="M${X(h)} 606V912" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>`);
+ for(const h of[3,6,9,12,15,18,21])g.push(`<path d="M${XC(caseDe(h))} 606V912" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>`);
  const mk=k=>[1,HO.indexOf(Math.max(...HO)),N-2].includes(k);
  g.push(`<path d="${sw.map((p,k)=>{if(!k)return'M'+p;const a=sw[k-1],m=(a[0]+p[0])/2;return`C${m},${a[1]} ${m},${p[1]} ${p}`;}).join('')}V700H14Z" fill="url(#gh)"/>`);
  const seg=[];for(let k=0;k<sw.length-1;k++){const [ax,ay]=sw[k],[cx,cy]=sw[k+1],m=(ax+cx)/2;seg.push([`M${ax},${ay}C${m},${ay} ${m},${cy} ${cx},${cy}`,ax,cx,k]);}
  g.push(seg.map(q=>`<path d="${q[0]}" fill="none" stroke="#0c171d" stroke-width="11" stroke-linecap="round"/>`).join(''));
- const cn=k=>`rgb(${NOTES[NI[Math.max(0,Math.min(N-1,k))]][1]})`;
+ const cn=k=>`rgb(${NOTES[NI[milieu(Math.max(0,Math.min(CASES.length-1,k)))]][1]})`;
  g.push('<defs>'+seg.map(q=>`<linearGradient id="q${q[3]}" gradientUnits="userSpaceOnUse" x1="${q[1]}" x2="${q[2]}" y1="0" y2="0"><stop offset="0" stop-color="${cn(q[3]-1)}"/><stop offset="1" stop-color="${cn(q[3])}"/></linearGradient>`).join('')+'</defs>'+seg.map(q=>`<path d="${q[0]}" fill="none" stroke="url(#q${q[3]})" stroke-width="6" stroke-linecap="round"/>`).join(''));
  const T=(x,y,t,s=21,a='middle',c='#fff')=>g.push(`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="600" stroke="#0a1820" stroke-width="4" stroke-opacity=".55" paint-order="stroke">${t}</text>`);
 
  // La meilleure plage de la journée, d'après les notes.
  {const m=Math.max(...NI.map((n,k)=>n>=4&&n<=6?n:0));if(m){let a=NI.indexOf(m),b=a;while(NI[a-1]>=4)a--;while(NI[b+1]>=4)b++;$('mei').textContent='Meilleur : '+(H0+a)+' h à '+(H0+b+1)+' h';}}
- {const mx=HO.indexOf(Math.max(...HO));for(const k of[1,mx,N-2])if(Math.abs(k-i)>1)T(X(H0+k),Y(HO[k])-11,vg(HO[k])+' m',21);}
- wind.forEach((v,k)=>{const c=wcol(k),z=k===i;if(!z&&(k%2||Math.abs(k-i)<2))return;const xx=X(H0+k);g.push(`<path transform="translate(${xx},724) rotate(${dir[k]}) scale(${z?1.55:1.25})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`);T(xx,760,v,z?28:24,'middle',z?'#fff':c);});
- for(const [h,u,t] of MAR)if(t&&h>=H0-.3){if(Math.abs(X(h)-x)>44)T(Math.min(846,X(h)),u?812:806,t,20,'middle','#d5ecfb');}if(Math.abs(x-46)>40)T(24,812,'‹ 2:30',19,'start','#d5ecfb');
+ {const mx=HO.indexOf(Math.max(...HO));for(const k of[4,mx,N-2])if(Math.abs(X(k)-x)>80)T(X(H0+k),Y(HO[k])-11,vg(HO[k])+' m',21);}
+ wind.forEach((v,k)=>{const c=wcol(k),z=k===i;const q=caseDe(k);if(k!==milieu(q)||(!z&&(q%2||Math.abs(q-cc)<2)))return;const xx=XC(q);g.push(`<path transform="translate(${xx},724) rotate(${dir[k]}) scale(${z?1.55:1.25})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`);T(xx,760,v,z?28:24,'middle',z?'#fff':c);});
+ for(const [h,u,t] of MAR)if(t){if(Math.abs(X(h)-x)>44)T(Math.min(846,X(h)),u?812:806,t,20,'middle','#d5ecfb');}
  const y=Y(HO[i]);
- g.push(`<path d="M${x} ${y}V702M${x} 768V832" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(40,Math.min(856,x)),y-15,vg(HO[i])+' m',26);
- g.push(`<circle cx="385" cy="${Ym(11.18)}" r="8" fill="#2ecc71" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${Ym(H0+i)}" r="8" fill="#fff" stroke="#111" stroke-width="3"/>`);if(Math.abs(x-385)>50)T(400,Ym(11.18)-10,'Now',18,'start','#45e07f');
+ g.push(`<path d="M${x} ${y}V702M${x} 768V832" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(58,Math.min(838,x)),y-15,vg(HO[i])+' m',26);
+ g.push(`<circle cx="${X(10.68)}" cy="${Yx(X(10.68))}" r="8" fill="#2ecc71" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${Yx(x)}" r="8" fill="#fff" stroke="#111" stroke-width="3"/>`);if(Math.abs(x-X(10.68))>50)T(X(10.68)+13,Yx(X(10.68))-10,'Now',18,'start','#45e07f');
  // La bande du jour : le temps heure par heure.
  g.push('<g transform="translate(0,-38)">');g.push(`<rect x="14" y="866" width="868" height="150" fill="#13242e"/><rect x="${x-24}" y="868" width="48" height="66" rx="12" fill="#7cc3ec" opacity=".22"/>`);
- for(let k=0;k<N;k++){const h=H0+k,xx=X(h);g.push(`<text x="${xx}" y="900" text-anchor="middle" font-size="31">${icon(k)}</text>`);
-  const l=Math.max(0,Math.sin(Math.PI*(h+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-21}" y="910" width="42" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:(k<2||k>16)?'url(#ha)':'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);}
- for(const h of[6,9,12,15,18,21])if(Math.abs(h-H0-i)>1)T(X(h),950,h+' h',23,'middle','#9fb1bd');
+ CASES.forEach(([a,b],q)=>{const k=milieu(q),xx=XC(q),ic=icon(k),lune=ic==='🌙';g.push(`<text x="${xx}" y="${lune?896:898}" text-anchor="middle" font-size="${lune?17:25}" ${lune?'opacity=".5"':''}>${ic}</text>`);
+  const l=Math.max(0,Math.sin(Math.PI*(k+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-LC/2+3}" y="910" width="${LC-6}" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);});
+ for(const h of[0,3,6,9,12,15,18,21])if(Math.abs(caseDe(h)-cc)>1)T(XC(caseDe(h)),950,h+' h',23,'middle','#9fb1bd');
  {const c=Math.max(50,Math.min(846,x));g.push(`<rect x="${c-37}" y="928" width="74" height="32" rx="12" fill="#92dcfb"/><text x="${c}" y="952" text-anchor="middle" font-size="24" font-weight="700" fill="#08141f">${H0+i} h</text>`);}
  $('g').innerHTML='<g transform="translate(0,94)">'+g.join('')+'</g></g>';tint();}
 let auto=!Q.has('h');for(const k of['iH','iT'])$(k).oninput=()=>{const h=+$('iH').value,p=+$('iT').value;lire(false);essai=[h,p];chiffres(sel);};
@@ -137,7 +139,7 @@ const card=$('card');
 let style=Q.get('s')?+Q.get('s'):1;const poseStyle=n=>{style=n;card.className='s'+n;[...$('sty').children].forEach((b,k)=>b.className=(k+1)%3===n?'on':'');};
 $('pli').onclick=()=>{$('pli').textContent=$('essai').classList.toggle('plie')?'Essai':'Masquer';};
 let down=false;
-const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0+N-1,H0+((e.clientX-r.left)/r.width*868+14-45)/47.35));ui();};
+const move=e=>{const r=card.getBoundingClientRect();hour=milieu(Math.max(0,Math.min(CASES.length-1,(e.clientX-r.left)/r.width*868/LC|0)));ui();};
 card.onpointerdown=e=>{lire(false);down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
 [...$('sty').children].forEach((b,k)=>b.onclick=()=>poseStyle((k+1)%3));poseStyle(style);
 // ---- Le ciel ----
