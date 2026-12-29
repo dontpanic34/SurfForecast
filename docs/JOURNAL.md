@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## Maquette 3D : les vagues cassent (29 décembre 2026, rien dans l'appli)
+
+- Sur les derniers 150 à 200 m (selon la hauteur) : face qui se redresse, lèvre jetée en avant, rouleau de mousse en volume ; la vague ouvre par sections.
+
 ## Maquette 3D : artefacts corrigés (29 décembre 2026, rien dans l'appli)
 
 - Carrés et traits droits au large, reflets en pavés, bosse de sable et liseré du bord en escalier. Fluide sur le téléphone du propriétaire avant cette retouche.

@@ -34,22 +34,44 @@ float phase(vec2 p){
   float z=max(p.y,0.), c=2.*sqrt(G*(S*z+D0))/(T*G*S);
   return c + t/T + p.x*.0011 + .42*vn(p*vec2(.009,.0035)) + .09*vn(p*vec2(.045,.01));
 }
-float zBreak(float x){return (H/.78)/S*(.55+.9*vn(vec2(x*.017,3.7)));}
-// Hauteur d'eau : crêtes étroites, creux larges ; la vague gonfle avant de casser puis s'affaisse.
+// La barre : environ 170 m du bord pour 2 m, plus loin quand c'est gros ; elle avance et recule selon les bancs.
+float zBreak(float x){return (60.+55.*H)*(.72+.56*sn(vec2(x*.012,3.7)));}
+// d : place dans la vague (0 à la crête, négatif devant, côté plage). st : 0 avant de casser, 1 quand la lèvre est tombée.
+void surf(vec2 p, out float d, out float st, out float zb){
+  d=fract(phase(p)+.5)-.5; zb=zBreak(p.x);
+  st=clamp((zb-p.y + 130.*(sn(vec2(p.x*.02+t*.03, phase(p)*.9))-.5))/50.,0.,1.);
+}
 float wave(vec2 p){
-  float u=fract(phase(p)), zb=zBreak(p.x);
-  float crest=pow(.5+.5*cos(6.28318*u), 5.) ;
-  float shoal=1.+.55*exp(-pow((p.y-zb)/55.,2.));
-  float broken=mix(.38,1.,smoothstep(zb*.55,zb,p.y));
-  float sets=.7+.45*sn(vec2(p.x*.006, phase(p)*.77));
-  float peaks=.5+.95*sn(vec2(p.x*.017+t*.04, phase(p)*.8+7.));
+  float d,st,zb; surf(p,d,st,zb);
+  // Avant de casser, la face côté plage se redresse.
+  float steep=1.-smoothstep(zb,zb+90.,p.y);
+  float w=d<0.?mix(.13,.05,steep):.16;
+  float crest=exp(-pow(d/w,2.));
+  float shoal=1.+.5*steep;
+  float sets=.75+.4*sn(vec2(p.x*.006, phase(p)*.77));
+  float peaks=.6+.75*sn(vec2(p.x*.017+t*.04, phase(p)*.8+7.));
+  float green=1.05*pow(H,1.5)*crest*shoal*sets*mix(peaks,1.,st);
+  // La mousse : un rouleau bouillonnant, raide devant, qui s'étale derrière.
+  float boil=.6*sn(vec2(p.x*.17, p.y*.17+t*1.6))+.4*vn(vec2(p.x*.38, p.y*.38+t*2.4));
+  float prof=d<0.?exp(-pow(d/.035,2.)):exp(-d/.11);
+  float bore=(.7*H+.3)*prof*(.3+1.4*boil)*sets*smoothstep(-8.,60.,p.y);
+  float y=mix(green,bore,smoothstep(.35,1.,st));
+  // L'éclaboussure quand la lèvre retombe.
+  y+=H*1.1*smoothstep(.2,.55,st)*(1.-smoothstep(.6,1.,st))*exp(-pow((d+.06)/.035,2.))*sn(vec2(p.x*.22,t*2.5));
   float u2=fract(phase(p)*1.73 - p.x*.0071 + .35*vn(p*.018));
   float cross=pow(.5+.5*cos(6.28318*u2),3.)*(.6+.8*vn(p*.03+t*.1));
-  return (1.05*pow(H,1.5)*crest*shoal*broken*sets*peaks + .34*H*cross*(1.-.6*crest))*smoothstep(-5.,40.,p.y);
+  y+=.3*H*cross*(1.-crest)*(1.-st);
+  return y*smoothstep(-6.,22.,p.y);
+}
+// La lèvre se jette vers la plage (le haut de la vague passe devant son pied).
+float lipThrow(vec2 p){
+  float d,st,zb; surf(p,d,st,zb);
+  float crest=exp(-pow(d/.07,2.));
+  return (2.+3.4*H)*sin(3.14159*clamp(st*1.25,0.,1.))*crest*crest*smoothstep(.25,.6,H);
 }`;
-const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;${NOISE}${WAVE}
-void main(){float y=wave(a);P=vec3(a.x,y,a.y);gl_Position=m*vec4(a.x,y,a.y,1.);}`;
-const seaFS=`precision highp float;varying vec3 P;uniform vec3 eye;uniform float hole;${NOISE}${WAVE}
+const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;varying vec2 B;${NOISE}${WAVE}
+void main(){float y=wave(a);B=a;P=vec3(a.x,y,a.y-lipThrow(a));gl_Position=m*vec4(P,1.);}`;
+const seaFS=`precision highp float;varying vec3 P;varying vec2 B;uniform vec3 eye;uniform float hole;${NOISE}${WAVE}
 float cells(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=vec2(h21(i+g),h21(i+g+19.19));
     o=.5+.38*sin(t*.6+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}
@@ -57,7 +79,7 @@ float cells(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
 vec3 sky(vec3 r){float y=clamp(r.y,0.,1.);vec3 c=mix(vec3(.74,.82,.88),vec3(.27,.48,.72),pow(y,.45));
   vec2 q=r.xz/(y+.12);return mix(c,vec3(.93,.94,.96),smoothstep(.48,.8,fbm(q*.9+vec2(t*.01,0.)))*.7*(1.-y*.5));}
 void main(){
-  vec2 p=P.xz; float e=1.2;
+  vec2 p=B; float e=1.2;
   if(hole>.5 && abs(p.x)<480. && p.y<1100.) discard;
   float far=length(eye-P), e2=max(e,far*.0035), k=1./(1.+far/900.);
   e=e2;
@@ -89,32 +111,37 @@ void main(){
   // Scintillement du soleil sur les rides.
   col+=vec3(1.,.93,.8)*pow(max(dot(rr,sun),0.),90.)*.4*k*k;
   col+=vec3(1.,.95,.85)*pow(max(dot(reflect(-sun,n),v),0.),90.)*.6;
-  // Écume : la lèvre qui casse, puis la mousse laissée derrière la vague.
-  float u=fract(phase(p)), zb=zBreak(p.x), inside=1.-smoothstep(zb*.96,zb*1.06,p.y);
+  // Le blanc : la lèvre qui se jette, le rideau qui tombe, puis le rouleau et la mousse qu'il laisse.
+  float d0,st,zb; surf(p,d0,st,zb);
   float fn=fbm(p*.22+vec2(0.,t*.5)), lace=fbm(p*.7-vec2(t*.2,t*.3));
   lace=mix(.5,lace,k); fn=mix(.5,fn,.3+.7*k);
-  float big=clamp(H/5.,0.,1.);
-  float front=smoothstep(.97-.1*big,.99,u)+(1.-smoothstep(.02,.03+.4*big+.05*fn,u));
-  float trail=exp(-u*(6.-4.*big))*smoothstep(.52-.2*big,.8-.18*big,fn*.6+lace*.55);
-  // La vague ne casse pas d'un seul bloc : des sections, qui ouvrent et se déplacent.
-  float sec=smoothstep(.2,.62,sn(vec2(p.x*.024+t*.1, phase(p)*1.4)+fbm(p*.06)*.9)+.35*(1.-p.y/max(zb,1.)));
-  front*=.12+.88*sec; trail*=.25+.75*sec;
-  float foam=inside*clamp(front*(.75+.5*fn)+trail*(.6+.6*big),0.,1.)*smoothstep(0.,1.2,H);
+  float cr=exp(-pow(d0/.055,2.));
+  float levre=smoothstep(.02,.18,st)*smoothstep(.25,.75,cr+.3*(fn-.5));
+  float curtain=smoothstep(.25,.55,st)*smoothstep(-.12,-.05,d0)*(1.-smoothstep(-.02,.02,d0));
+  float roll=smoothstep(.55,.95,st)*smoothstep(-.07,-.03,d0)*(1.-smoothstep(.05+.1*fn,.14+.16*fn,d0));
+  float trail=smoothstep(.6,1.,st)*step(0.,d0)*exp(-d0*5.)*smoothstep(.36,.68,fn*.6+lace*.55);
+  float inside=smoothstep(0.,.1,st), sec=1., u=fract(phase(p));
+  // Devant la lèvre, la face verte reste dans l'ombre : c'est elle qui montre le creux.
+  col*=1.-.45*smoothstep(.0,.35,st)*(1.-smoothstep(.7,1.,st))*smoothstep(-.11,-.05,d0)*(1.-smoothstep(-.04,-.01,d0));
+  float foam=clamp(max(max(levre,curtain*(.55+.6*lace)),roll)+trail*.85,0.,1.)*smoothstep(0.,.6,H);
   // Mousse résiduelle près du bord.
-  foam=max(foam, (1.-smoothstep(0.,zb*.7,p.y))*smoothstep(.52,.74,lace*.7+fn*.4)*.55);
+  foam=max(foam, (1.-smoothstep(0.,zb*.5,p.y))*smoothstep(.52,.74,lace*.7+fn*.4)*.55);
   // Moutons quand le vent est fort.
   foam=max(foam, smoothstep(.45,.85,wk)*smoothstep(.70,.80,fbm(p*.09+vec2(t*.5,t)))*.8);
   // La mousse se déchire en dentelle ; dense à la lèvre, ajourée derrière.
   if(foam>.01 && far<1400.){
     vec2 w=p*.23+vec2(fn,lace)*1.6+vec2(0.,t*.12);
     float web=(1.-smoothstep(.0,.42,cells(w*.7)))*.7+(1.-smoothstep(.0,.5,cells(w*1.8+4.)))*.3;
-    float dense=smoothstep(.55,1.,foam);
+    float dense=smoothstep(.55,1.,foam)*(1.+.3*roll);
     float torn=clamp(foam*(.35+1.1*web)+dense*.6,0.,1.);
     foam=mix(torn,foam,smoothstep(500.,1400.,far));
   }
   // Embruns arrachés à la lèvre quand c'est gros.
-  foam=max(foam, inside*sec*smoothstep(1.5,4.,H)*smoothstep(.9,.99,u)*smoothstep(.55,.8,vn(p*1.3+vec2(t*3.,-t*2.)))*k);
+  foam=max(foam, smoothstep(.1,.5,st)*(1.-smoothstep(.8,1.,st))*exp(-pow((d0+.05)/.06,2.))*smoothstep(.42,.75,vn(p*1.1+vec2(t*3.,-t*2.)))*k);
   vec3 white=mix(vec3(.72,.82,.86), vec3(.99,.99,.98), clamp(.45+.6*dif+.3*fbm(p*.4+vec2(0.,t)),0.,1.));
+  float grain=.65*vn(p*.45+vec2(t*.5,t*1.4))+.35*vn(p*1.1-vec2(t*1.1,t*.6));
+  white=mix(white,vec3(.97,.98,.98),.55*roll);
+  white*=1.-.22*(roll+curtain)*(1.-smoothstep(.2,.7,grain));
   col=mix(col, white, foam);
   // Le bord : la lame monte et redescend sur le sable avec chaque vague.
   // Continu d'un bout à l'autre : avec la phase « repliée », un rectangle de sable s'enfonçait dans l'eau.
@@ -162,7 +189,7 @@ function grid(xs,zs){const v=[],i=[];for(const z of zs)for(const x of xs)v.push(
   const ib=gl.createBuffer();gl.bindBuffer(34963,ib);gl.bufferData(34963,new Uint16Array(i),35044);return{vb,ib,n:i.length};}
 const lin=(a,b,n,pow=1)=>Array.from({length:n},(_,k)=>a+(b-a)*Math.pow(k/(n-1),pow));
 // Du plus loin au plus près, pour que la transparence se superpose dans le bon ordre.
-const nearG=grid(lin(-482,482,248), lin(-60,1102,262).reverse());
+const nearG=grid(lin(-482,482,200), lin(-60,330,196).concat(lin(336,1102,128)).reverse());
 const seaG=grid(lin(-1,1,200).map(u=>Math.sign(u)*14000*Math.pow(Math.abs(u),2.3)), lin(-60,16000,320,2.6).reverse());
 const G=__GEO__;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), i16=s=>new Int16Array(bytes(s).buffer);
