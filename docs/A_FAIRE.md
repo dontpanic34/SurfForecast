@@ -13,6 +13,10 @@ Maquette animée sources dans `docs/maquettes/montalivet-3d/` (`python3 data.py 
 - Qualité réglée toute seule selon la fluidité : la maquette ajuste déjà la netteté ; reste à alléger aussi les vagues et l'écume sur les petits téléphones.
 - À essayer sur un vrai iPhone et sur un Android modeste. Pas encore commencé.
 
+## Vue du ciel des autres spots (29 décembre 2026)
+
+La plage et la ville en 3D n'existent que pour Montalivet. Avant de montrer la vue du ciel sur un autre spot, il faut sa propre photo aérienne et ses bâtiments (IGN, France seulement), sinon on verrait Montalivet sous un autre nom. À trancher : bloquer la vue du ciel hors de Montalivet en attendant, ou préparer d'abord les autres spots.
+
 ## Ciel en thème clair (29 décembre 2026)
 
 Le ciel doit suivre l'heure choisie et la pluie : sombre la nuit même en thème clair, gris quand il pleut.
