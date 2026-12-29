@@ -36,6 +36,24 @@ L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images gé
 - Écrit : vent de la vue avancée dans une pastille sous houle/période/vent ; barre des heures avancée réduite ; rangée de 7 jours ; « km/h » retiré ; grosses flèches de marée ; phrase « Cette nuit… » retirée ; température de l'eau remontée.
 - Non écrit : soleils sur l'horizon (non validés ; le lever et le coucher sont dans la barre des heures).
 
+## Retours du propriétaire sur la 1.0.1020 (29 décembre ; pas d'APK avant la fin de ses retours)
+1. Webcam trop petite (un peu plus grande qu'avant la 1020). Barre du haut trop grosse et pas belle : propositions en maquette.
+2. Engrenage de la carte Motivation : retirer « Unité du vent », « Taille de la semaine », « Taille de la webcam » ; garder « Fond ».
+   (À confirmer : « Valeurs par défaut » ; « Masquée » disparaît avec la taille de la webcam.)
+3. À voir plus tard : les fonds proposés dans l'engrenage (3D, Photos, Scène, Graphique, Météo seule).
+4. Bloc 3D (houle, période, vent) : mal aligné, assez moche. Supprimer le « N » (il servait à la boussole). Revoir la disposition : houle principale tout en bas de l'encart, à ras ;
+   houle secondaire AU-DESSUS, en plus petit. (Compris : trois gros chiffres alignés en bas, les détails au-dessus.)
+5. Finalement (annule le 2) : supprimer complètement l'engrenage de la carte Motivation. À régler : sans lui, plus de choix du fond (ni de retour à la 3D après un échec) ni de « Valeurs par défaut ».
+6. Capture de la 1020 (17 h 19, envoyée sans texte). Vu dessus, pas demandé par lui : noms de spots coupés (« Montaliv. », « Capbreto. ») ; « Now » en anglais sur la marée ; vent plus haut que houle et période ;
+   pastille Modèles loin de la courbe, avec un grand vide au-dessus de la courbe de houle.
+7. Carte marée/vent/houle : doit se redimensionner comme la webcam et la 3D. La poignée du haut de la carte existe dans la 1020 (Scene3D.dragCurves) : à vérifier avec lui si elle ne répond pas ou si on la voit mal. Si la carte grandit, toutes ses parties doivent grandir (pas seulement le vide au-dessus de la houle).
+7 bis. Il confirme : la poignée répond mais il n'a l'impression de changer que la 3D. Code : la carte grandit d'autant (curvesDp), 40 % vers la marée, 60 % vers la zone de houle, qui reste presque vide les jours calmes. À corriger : marée, vent et houle doivent grandir visiblement (courbe de houle à l'échelle de la hauteur, flèches et chiffres de vent un peu plus grands).
+8. Houle : remettre l'échelle sur le côté (1 à 4 m) ; au-delà de 2,5 m les mètres peuvent être tassés (échelle non régulière).
+9. Chiffres sur la plage : on garde le déplacement (appui long) mais de la LIGNE ENTIÈRE, plus de blocs séparés ; taille : supposée pour la ligne entière aussi (le dire).
+
+Fait en maquette, à valider : chiffres sur la plage en écriture continue (?bas=A, B ou C), sans le « N » ; engrenage de la carte Motivation retiré et pastille « Modèles » à sa place ; plus de lignes verticales ; échelle de houle 1 à 4 m tassée au-delà.
+Pas encore traité : fonds (à voir plus tard), redimensionnement de la carte marée/vent/houle (7), déplacement de la ligne de chiffres entière (9), « Now » en anglais dans l'appli.
+
 ## À trancher / valider par le propriétaire
 - **Barre du haut** (retour sur la 1.0.1020 : webcam trop petite, barre trop grosse et pas belle) : choisir A, B ou C dans la maquette, puis porter dans l'appli.
 - **Nouvelles phrases** (`docs/maquettes/phrases-2.md`) : dans la maquette, à valider avant l'appli. « Pas terrible aujourd'hui » et les variantes sont proposées par Claude.

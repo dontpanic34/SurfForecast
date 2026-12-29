@@ -1,6 +1,16 @@
 # Journal des modifications
 
 
+## Maquette « journée 3D » : chiffres sur la plage, échelle de houle (29 décembre, retour sur la 1.0.1020)
+
+État : maquette, à valider ; rien dans l'appli.
+
+- Plus de blocs « Houle / Période / Vent » : une écriture continue sur le sable, à ras du bas, sans le « N », détails en petit au-dessus. Trois typographies (?bas=A, B, C ; bouton « Chiffres »).
+- Engrenage de la carte Motivation supprimé ; la pastille « Modèles » prend sa place.
+- Plus aucune ligne verticale dans la carte marée / vent / houle.
+- Échelle de la houle de retour sur le côté (1 à 4 m), tassée au-delà de 2 m et plus encore au-delà de 4 m (gen37).
+- Pas vérifié : téléphone réel.
+
 ## Maquette « journée 3D » : barre du haut et webcam (29 décembre, retour sur la 1.0.1020)
 
 État : maquette, à choisir par le propriétaire.
