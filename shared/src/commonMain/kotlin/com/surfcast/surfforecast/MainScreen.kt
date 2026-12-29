@@ -1004,13 +1004,6 @@ fun MainScreen(
                                 val cardHour = nowCardHourOf(clock, state.dailySunInfo[today])
                                 val closest = todayHours.minByOrNull { abs(it.rawTime.hour - cardHour) }
                                     ?: state.hourlyForecast.firstOrNull()
-                                // Simple : plus de barre Actuellement en bas (l'heure se choisit dans la journée) ; sa phrase de la nuit passe
-                                // en bas de la journée, seulement pour aujourd'hui.
-                                if (SkyGraphSettings.simpleView) {
-                                    // La phrase n'est affichée que la nuit.
-                                    val ph = if (isNowNight(clock, state.dailySunInfo[today])) nightPhrase(nightHours(state.hourlyForecast, state.dailySunInfo, clock), idealSwellDirection) else null
-                                    SideEffect { SimpleNow.phrase = ph; SimpleNow.date = today }
-                                }
                                 if (viewModel.showLiveOverlay && closest != null && !SkyGraphSettings.simpleView) {
                                     NowTideCard(
                                         hourlyModel = closest,

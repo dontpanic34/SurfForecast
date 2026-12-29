@@ -286,12 +286,6 @@ fun DailyTimelineCard(
         }
         }
     }
-        // Simple : la phrase d'Actuellement (la nuit et le lever qui viennent), seulement quand on regarde aujourd'hui ;
-        // la barre des heures du bas n'existe plus.
-        if (SkyGraphSettings.simpleView && SimpleNow.date == selectedDate) SimpleNow.phrase?.let { ph ->
-            Text("🌙 " + ph, fontSize = 13.sp, color = Color(0xFFE8EEF3), lineHeight = 17.sp,
-                modifier = Modifier.fillMaxWidth().background(Color(0xCC0B1624)).padding(horizontal = 12.dp, vertical = 8.dp))
-        }
     }
 }
 
