@@ -90,6 +90,10 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         object : android.widget.FrameLayout(context) {
             override fun onInterceptTouchEvent(ev: MotionEvent): Boolean = true
         }.apply {
+            // Le zoom et le cadrage choisis sont gardés pour chaque caméra, d'une ouverture à l'autre.
+            addOnLayoutChangeListener { _, l, t, rt, b, ol, ot, orr, ob ->
+                if (rt - l != orr - ol || b - t != ob - ot) post { restoreCamZoom(webView, prefs, camState.value.pageUrl) }
+            }
             clipChildren = true
             clipToOutline = true
             layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -116,6 +120,7 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                 }
                 override fun onDoubleTap(e: MotionEvent): Boolean {
                     webView.scaleX = 1f; webView.scaleY = 1f; webView.translationX = 0f; webView.translationY = 0f
+                    saveCamZoom(webView, prefs, camState.value.pageUrl)
                     return true
                 }
                 override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
@@ -128,7 +133,12 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             // Le cadre garde tous les gestes : la page de la webcam ne reçoit plus les touchers (elle n'en a pas besoin).
             setOnTouchListener { v, event ->
                 v.parent?.requestDisallowInterceptTouchEvent(true)
-                scaler.onTouchEvent(event); taps.onTouchEvent(event); true
+                scaler.onTouchEvent(event); taps.onTouchEvent(event)
+                val end = event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL
+                if (end && webView.scaleX > 1f) saveCamZoom(webView, prefs, camState.value.pageUrl)
+                // Ramenée à ×1 en pinçant : on oublie aussi le zoom gardé.
+                if (end && webView.scaleX <= 1f) prefs.putString(camZoomKey(camState.value.pageUrl), "")
+                true
             }
         }
     }
@@ -138,7 +148,10 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             webView.destroy()
         }
     }
-    LaunchedEffect(cam.pageUrl) { if (webView.url != cam.pageUrl) webView.loadUrl(cam.pageUrl) }
+    LaunchedEffect(cam.pageUrl) {
+        restoreCamZoom(webView, prefs, cam.pageUrl)
+        if (webView.url != cam.pageUrl) webView.loadUrl(cam.pageUrl)
+    }
 
     Box(modifier = modifier.background(Color.Black)) {
         AndroidView(modifier = Modifier.fillMaxSize(), factory = {
@@ -155,4 +168,22 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         if (cams.size > 1) Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
             modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
     }
+}
+
+private fun camZoomKey(url: String) = "cam_zoom_$url"
+
+/** Zoom, puis décalage en part de la largeur et de la hauteur : il reste juste si la webcam change de taille. */
+private fun saveCamZoom(v: WebView, prefs: KeyValueStore, url: String) {
+    val frame = v.parent as? android.view.View ?: return
+    if (frame.width == 0 || frame.height == 0) return
+    prefs.putString(camZoomKey(url), "${v.scaleX};${v.translationX / frame.width};${v.translationY / frame.height}")
+}
+
+private fun restoreCamZoom(v: WebView, prefs: KeyValueStore, url: String) {
+    val frame = v.parent as? android.view.View
+    val parts = prefs.getString(camZoomKey(url), "").orEmpty().split(";").mapNotNull { it.toFloatOrNull() }
+    val scale = parts.getOrNull(0)?.coerceIn(1f, 4f) ?: 1f
+    v.scaleX = scale; v.scaleY = scale
+    v.translationX = (parts.getOrNull(1) ?: 0f) * (frame?.width ?: 0)
+    v.translationY = (parts.getOrNull(2) ?: 0f) * (frame?.height ?: 0)
 }

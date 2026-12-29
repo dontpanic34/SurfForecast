@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## Prochaine APK (préparé, pas envoyé)
+
+- La webcam garde le zoom et le cadrage choisis, pour chaque caméra (deux touchers : retour à ×1). Compilé, pas essayé sur téléphone.
+
 ## APK 1.0.1019 (unified)
 
 État : envoyé à la construction le 29 décembre, pas encore essayé sur téléphone.
