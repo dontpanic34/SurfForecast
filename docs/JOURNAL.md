@@ -4,6 +4,7 @@
 - Maquette (gen53) : notre vague avec lèvre, gerbe d'écume et déroulé ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen54) : un pic qui s'ouvre des deux côtés, mousse haute au centre, voile d'embruns ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen55) : chiffres sur le sable dans l'ordre vent, houle, kJ (demande du propriétaire) ; artefact mis à jour.
+- Maquette (gen56) : kJ entre les deux houles, marée (sens, temps restant, coef) sur le sable ; artefact mis à jour.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
