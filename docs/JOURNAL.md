@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
 - Vague avec lèvre reçue (docs/maquettes/vagues/), pas encore intégrée ; essai prévu à 20 h 51.

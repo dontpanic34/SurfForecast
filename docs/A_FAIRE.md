@@ -6,7 +6,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Dans la maquette derrière le bouton « Vague » : à comparer avec la nôtre sur son téléphone, puis choisir.
 
 ## Programmé le 29 décembre à 20 h 51 (Paris)
-Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Pas encore commencé.
+Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Commencé : « Maint. » et « vent de travers » faits (non compilés) ; le reste à faire.
 
 ## Ordre demandé le 29 décembre
 1. **« Placer »** : livré dans la maquette ; au propriétaire de placer et de dire OK, puis relire `reglages/base`.
@@ -31,7 +31,7 @@ Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) su
 | Échelle de la houle 1 à 4 m, tassée au-delà de 2,50 m | fait | à faire |
 | Carte marée / vent / houle redimensionnable, tout grandit ensemble | fait | à faire |
 | Vue du ciel : moins au milieu de la ville | fait | à faire |
-| « Now » en anglais sur la marée | absent de la maquette | à faire |
+| « Now » en anglais sur la marée | absent de la maquette | fait sur branche (non compilé) |
 
 ## Vagues en 3D (29 décembre 2026)
 

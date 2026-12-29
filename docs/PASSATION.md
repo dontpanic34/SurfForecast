@@ -110,6 +110,9 @@ Sa dernière demande de travail : « continuer tout le projet, pas juste la vagu
 ### Tâche programmée
 29 décembre à **20 h 51 (Paris)** : reprendre le travail à finir pour l'appli (point 5), sur `claude/loving-archimedes-odjqrg` partie de `unified`, sans pousser sur `unified` et sans APK. Le propriétaire autorise aussi les pushs sur `claude/elegant-franklin-gjwm1y`. (L'ancienne tâche de 20 h 51, liée à la session précédente, est désactivée.)
 
+### Appli : commencé le 29 décembre au soir
+Sur `claude/loving-archimedes-odjqrg` (partie de `unified`, rien poussé sur `unified`, pas d'APK) : « Maint. » au lieu de « Now », « vent de travers » au lieu de « sideshore ». Non compilé. Tous les autres retours 1.0.1020, le thème clair et le ciel à 12 h restent à faire.
+
 ## 6. Comment travailler
 
 - GitHub : se connecter avec un compte qui a accès au dépôt (ou donner à l'IA un accès, sans coller de jeton dans le chat).
