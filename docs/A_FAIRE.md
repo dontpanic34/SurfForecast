@@ -8,6 +8,11 @@ Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvr
 ## Ordre des chiffres sur le sable (29 décembre, 21 h)
 Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle secondaire ; au bout la marée (plus de coef ; les 4 marées : flèche qui monte + 2 hautes, flèche qui descend + 2 basses, la prochaine en plus gros) ; plus de courbe de marée dans la carte ; titres Vent / Houle / Marée et séparateurs ; jours de la semaine cliquables. Fait dans la maquette ; à porter dans l'appli (remplace « disposition B »). Ses largeurs élargies dans « Placer » montrent des encarts à optimiser.
 
+## Maquette, en cours (29 décembre, 23 h)
+- Mousse de la vague : vitesse unique, et qui avance avec la vague (agent dessus).
+- Échelle de la courbe de houle : régulière jusqu'à 3 m, resserrée de 3 à 5 m, arrêtée à 5 m. Interrompue par le propriétaire, attendre son accord pour reprendre.
+- À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D.
+
 ## Programmé le 29 décembre à 20 h 51 (Paris)
 Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Commencé : « Maint. » et « vent de travers » faits (non compilés) ; le reste à faire.
 
