@@ -2,6 +2,7 @@
 
 ## Comment travailler avec le propriétaire
 - **Maquette d'abord** (HTML), puis validation du propriétaire, puis code. On ne code pas avant le « go » sur la maquette.
+- **Ne rien retirer sans le demander** (29 décembre 2026) : avant d'enlever ou de cacher quoi que ce soit à l'écran (texte, repère, bouton, réglage), le dire et attendre l'accord. Chaque annonce d'APK ou de maquette liste ce qui disparaît.
 - **Rien n'est mis en ligne sans « go » explicite.** « En ligne » veut dire le site ET l'appli (APK).
 - **Règle du 12 octobre 2026 : quand le propriétaire dit « go », on publie et on met en ligne tout de suite, sans redemander.** Sans « go », rien n'est publié.
 - **Ordre de publication (changé le 12 octobre 2026) : `web` (le site) d'abord, `unified` (l'appli) seulement si le propriétaire le demande.** Cela gagne du temps. Attention : la construction du site fabrique l'APK à partir de `unified` ; tant que `unified` n'est pas poussé, l'APK téléchargeable sur surflog.fr reste celui de la dernière version de `unified`. Pour les deux branches : reprendre les commits par cherry-pick (les historiques divergent), vérifier que le code est identique à celui validé, et contrôler que la construction est verte.

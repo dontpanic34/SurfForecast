@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 29 décembre 2026
+- Reproche du propriétaire : des éléments ont disparu de l'écran sans qu'il soit prévenu. Règle « ne rien retirer sans le demander » ajoutée à `DECISIONS.md`.
 - Retour du propriétaire : la direction du vent en lettres (ONO, SO…) doit s'afficher sur l'heure choisie seulement. Ajoutée dans la maquette `vent-sous-sable.html` ; à reprendre dans l'appli (en Simple elle avait été retirée).
 - Retour du propriétaire : le vent sous le sable est gardé ; la courbe de houle doit être **dans l'eau**, pas dans le ciel. Maquette `vent-sous-sable.html` mise à jour (0 m au-dessus du sable, les grosses houles montent vers l'horizon).
 - Retour du propriétaire sur la 1.0.1011 : les photos et la houle dans le ciel plaisent, mais le vent au milieu de l'écran fait bizarre. Nouvelle maquette `docs/maquettes/vent-sous-sable.html` : le vent passe sous le sable, au-dessus du ruban lever/coucher (heure choisie sur sa ligne) ; bouton pour comparer avec la place actuelle. À valider. Défauts vus sur la 1011, à corriger : repères « 3 2 1 » qui chevauchent « Now » et ne suivent plus l'échelle, bande vide sous le sable.
