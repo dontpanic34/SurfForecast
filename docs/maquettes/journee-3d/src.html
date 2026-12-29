@@ -23,7 +23,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #un{left:30px;top:214px;align-items:flex-end;gap:22px;z-index:2;text-shadow:0 2px 8px #000a}#un b{font-size:76px;line-height:76px;font-weight:800;letter-spacing:-2px}#un b small{font-size:34px;letter-spacing:0;margin:0 10px 0 6px}#un hr{width:2px;height:84px;border:0;margin:0 0 6px;background:#ffffff80}
 #cad{right:26px;top:150px;align-items:center;gap:18px;z-index:2;text-shadow:0 2px 8px #000a;text-align:right}#cad b{font-size:62px;line-height:62px;font-weight:800}
 #ph::before{content:'';display:none;width:20px;height:20px;border-radius:50%;background:rgb(var(--n));border:3px solid #05090e;margin-right:12px;vertical-align:1px}.s1 #ph::before,.s2 #ph::before{display:inline-block}
-#sty{display:flex;gap:6px;margin:0 0 8px}#sty button{flex:1;border:0;border-radius:10px;padding:8px 0;background:#ffffff1c;color:#fff;font:600 13px Inter,Roboto,sans-serif}#sty .on{background:#7cc3ec;color:#08141f}
+#sty[hidden]{display:none!important}#sty{display:flex;gap:6px;margin:0 0 8px}#sty button{flex:1;border:0;border-radius:10px;padding:8px 0;background:#ffffff1c;color:#fff;font:600 13px Inter,Roboto,sans-serif}#sty .on{background:#7cc3ec;color:#08141f}
 #bas{left:0;right:0;top:630px;height:68px;padding:26px 16px 0;box-sizing:border-box;background:linear-gradient(#0000,#06101899);display:flex;justify-content:space-between;font-size:23px;font-weight:600;text-shadow:0 2px 4px #000c,0 0 3px #000b;white-space:nowrap;z-index:2}
 .rep{transform:translateX(-50%);background:rgba(8,16,24,.62);border:5px solid rgb(var(--n));box-shadow:0 0 0 4px #05090e;border-radius:22px;padding:6px 20px 8px;text-align:center;white-space:nowrap;--n:255,154,31}
 .rep span{display:block;font-size:22px;color:#e3eaf0;line-height:26px}.rep b{font-size:48px;line-height:50px}.rep b small{font-size:28px;font-weight:600}
@@ -48,7 +48,7 @@ svg{overflow:visible}
 <div id="cad"></div><div id="bas"><span id="mar"></span><b id="mei"></b></div><div class="rep" id="rH"><span>Houle · <i id="kj" style="font-style:normal"></i> kJ</span><b><i id="vH" style="font-style:normal"></i> <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b></div>
 <div class="rep" id="rT"><span>Période</span><b><i id="vT" style="font-style:normal"></i> <small>s</small></b></div></div>
 <img src="__BAS__" style="left:0;top:1610px;width:896px">
-</div><div id="essai"><button id="pli">Masquer</button><b style="line-height:30px">Essai (journée inventée)</b><div id="sty"><button>1 · Dans l'eau</button><button>2 · Repère</button><button>Avant</button></div><label>Houle<input id="iH" type="range" min="0.2" max="6" step="0.1"><output id="oH"></output></label><label>Période<input id="iT" type="range" min="4" max="20" step="1"><output id="oT"></output></label><small id="oC"></small><button id="jour">Pause</button></div><script>
+</div><div id="essai"><button id="pli">Masquer</button><b style="line-height:30px">Essai (journée inventée)</b><div id="sty" hidden><button>1 · Dans l'eau</button><button>2 · Repère</button><button>Avant</button></div><label>Houle<input id="iH" type="range" min="0.2" max="6" step="0.1"><output id="oH"></output></label><label>Période<input id="iT" type="range" min="4" max="20" step="1"><output id="oT"></output></label><small id="oC"></small><button id="jour">Pause</button></div><script>
 const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),stage=$('s');
 function fit(){const k=Math.min(innerWidth/896,innerHeight/1795,.62),x=(innerWidth-896*k)/2;stage.style.transform=`translateX(${x}px) scale(${k})`;const e=$('essai');e.style.left=x+26*k+'px';e.style.width=844*k+'px';e.style.bottom=innerHeight-576*k+'px';}
 fit();addEventListener('resize',fit);
@@ -80,7 +80,12 @@ const NOTES=[['Mauvais','155,28,49','Le vent de travers abîme la vague',1],['M�
 const note=i=>{noteC=NOTES[i][1].split(',').map(x=>x/255);for(const r of ['rH','rT'])$(r).style.setProperty('--n',NOTES[i][1]);$('haut').style.setProperty('--n',NOTES[i][1]);$('ph').textContent=NOTES[i][2];document.querySelectorAll('.mot i').forEach((e,k)=>e.style.opacity=k<NOTES[i][3]?1:.3); };
 // Un curseur bougé : la taille et la période choisies remplacent celles de la journée, jusqu'à ce qu'on la relance.
 let essai=Q.get('H')?[+Q.get('H'),+Q.get('T')||11]:null;const vg=(x,n=1)=>x.toFixed(n).replace('.',',');
-function chiffres(i){const [h,p]=essai||[HO[i],PE[i]];$('ph').textContent=essai?'Essai : '+vg(h)+' m, '+p+' s':PHR[i];$('vH').textContent=vg(h);$('vT').textContent=p;$('kj').textContent=Math.round(1192*h*h*p*p/676);
+// Règle simplifiée pour l'essai (l'appli a son vrai calcul) : la taille d'abord, puis le vent de l'heure.
+function phraseEssai(h,p,i){const w=wcol(i),propre=w==='#ffd83b';
+ if(h<.8)return[1,'Trop petit pour bien marcher'];if(w==='#ff5a55')return[i===14?1:NI[i]>1?1:NI[i],h>2.5||i!==14?PHR[i]:'Fort vent de travers, ça ferme'];if(h>4.5)return[2,'Trop gros pour toi, à voir sur place'];
+ if(p<7)return[1,'Houle trop courte, vagues molles'];if(!propre)return[3,h>2.5?'Gros, avec du vent de travers':'Le vent de travers gêne un peu'];if(h>2.6)return[2,'Gros, creux et puissant'];if(h<1.1)return[3,'Trop petit pour bien marcher'];
+ return p>=13&&h>=1.6?[5,'Très bon : bonne taille, vent propre']:[4,'Bonne taille, vent propre'];}
+function chiffres(i){const [h,p]=essai||[HO[i],PE[i]];if(essai){const e=phraseEssai(h,p,i);note(e[0]);$('ph').textContent=e[1];}else $('ph').textContent=PHR[i];$('vH').textContent=vg(h);$('vT').textContent=p;$('kj').textContent=Math.round(1192*h*h*p*p/676);
  document.querySelectorAll('.vh').forEach(e=>e.textContent=vg(h));document.querySelectorAll('.vt').forEach(e=>e.textContent=p);document.querySelectorAll('.kj').forEach(e=>e.textContent=$('kj').textContent);$('oH').textContent=vg(h)+' m';$('oT').textContent=p+' s';$('iH').value=h;$('iT').value=p;$('oC').textContent='Au moment de casser : environ '+vg(.6157*Math.pow(p*h*h,.4))+' m';}
 let force=Q.get('w')?+Q.get('w'):null;const wv=i=>force===null?wind[i]:force;
 let hour=+Q.get('h')||9, shown=hour, sel=-1;

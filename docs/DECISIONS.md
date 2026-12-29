@@ -206,3 +206,4 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **Tout tient sur l'écran principal**, sans défiler vers le bas. Vaut aussi pour les maquettes.
 - **Un coup d'œil suffit** : les gens ne regardent pas une série entière, toutes les infos doivent se lire en dix secondes.
 - Le bas (la journée heure par heure) reste compact, la scène 3D garde la plus grande place.
+- **Houle, période et vent** : disposition « Dans l'eau » choisie en maquette : grands chiffres blancs sans cadre, posés sur l'horizon derrière les vagues, vent au centre du ciel. La phrase reste toujours visible.
