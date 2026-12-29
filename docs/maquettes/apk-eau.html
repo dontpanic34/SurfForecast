@@ -35,8 +35,12 @@ let sel=3;
 const HZ=1340,Y0=1330,Y3=1078, yS=s=>Y0-s/3*(Y0-Y3);
 const X=[36,...C.slice(1).map(c=>c[1])];
 // marée : basse mer (trait haut) 2:30 et 15:04, pleine mer (trait bas) 9:05 et 21:37, placées comme sur le téléphone
-const TP=[[0,1435],[55,1427],[135,1453],[262,1477],[400,1447],[545,1423],[700,1450],[837,1475],[896,1463]];
-const tideY=x=>{let i=0;while(i<TP.length-2&&x>TP[i+1][0])i++;const[a,ya]=TP[i],[b,yb]=TP[i+1];return ya+(yb-ya)*(1-Math.cos(Math.PI*Math.max(0,Math.min(1,(x-a)/(b-a)))))/2};
+// un seul axe des heures pour la marée et les vents : x d'une heure = entre les colonnes
+const xDe=h=>{let i=0;while(i<C.length-2&&h>C[i+1][0])i++;return X[i]+(h-C[i][0])/(C[i+1][0]-C[i][0])*(X[i+1]-X[i])};
+const hDe=x=>{let i=0;while(i<C.length-2&&x>X[i+1])i++;return C[i][0]+(x-X[i])/(X[i+1]-X[i])*(C[i+1][0]-C[i][0])};
+// marées : [heure, niveau] ; trait haut = basse mer, trait bas = pleine mer
+const TI=[[-3.9,1475],[2.5,1423],[9.083,1477],[15.067,1423],[21.617,1475],[27.8,1425]];
+const tideY=x=>{const h=hDe(x);let i=0;while(i<TI.length-2&&h>TI[i+1][0])i++;const[a,ya]=TI[i],[b,yb]=TI[i+1];return ya+(yb-ya)*(1-Math.cos(Math.PI*(h-a)/(b-a)))/2};
 const T=(t,x,y,s,w=800,col='#fff',anchor='middle',halo=4)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" stroke="#0b1624" stroke-opacity=".75" stroke-width="${halo}" paint-order="stroke">${t}</text>`;
 const arrow=(x,y,d,col,k)=>`<path transform="translate(${x} ${y}) rotate(${(deg(d)+180)%360}) scale(${k})" d="M0,-17 L13,13 L0,6 L-13,13 Z" fill="${col}"/>`;
 function draw(){const c=C[sel],x=X[sel],ph=null;
@@ -77,21 +81,22 @@ function draw(){const c=C[sel],x=X[sel],ph=null;
   +`<circle cx="${x}" cy="${yS(c[2])}" r="13" fill="#fff" stroke="#0b121a" stroke-width="4"/>`+T(c[0]+':00',Math.max(70,x),yS(c[2])+48,32,900,'#fff','middle',6);
  s+=T('🌡 12°',862,1385,28,800,'#fff','end');
  // marée : heures, Now, heure choisie, coef
- s+=T('2:30',75,tideY(75)+30,25)+T('9:05',262,tideY(262)-14,25)+T('15:04',545,tideY(545)+32,25)+T('21:37',837,tideY(837)-14,25)
+ const mh=(t,h,dy)=>{const px=xDe(h);return `<path d="M${px} ${tideY(px)-7}v14" stroke="#fff" stroke-width="4"/>`+T(t,Math.max(52,Math.min(842,px)),tideY(px)+dy,25)};
+ s+=mh('2:30',2.5,32)+mh('9:05',9.083,-14)+mh('15:04',15.067,32)+mh('21:37',21.617,-14)
   +`<circle cx="36" cy="${tideY(36)}" r="10" fill="#2fc46c" stroke="#fff" stroke-width="3.5"/>`+T('Now',44,tideY(36)-18,23,800,'#2fc46c')
   +`<circle cx="${x}" cy="${tideY(x)}" r="10" fill="#4a9bf2" stroke="#fff" stroke-width="3.5"/>`+T('<tspan fill="#4a9bf2">↗</tspan> coef 78',864,1505,28,800,'#fff','end');
- // la bande du bas : vent, jour, heures ; la colonne bleue sur l'heure choisie (idée reprise de ChatGPT, flèches en couleur)
- const sx=h=>188+47.5*(h-7);
- s+=`<rect x="${x-23}" y="1519" width="46" height="128" rx="21" fill="#93dcff"/>`;
- s+=`<rect x="14" y="1601" width="868" height="6" fill="#5f7688"/><rect x="${sx(8.7)}" y="1601" width="${sx(17.48)-sx(8.7)}" height="6" fill="#ffc864"/>`;
+ // la bande du bas : une colonne par heure (heure, flèche, force) ; la ligne du jour tout en bas, sans chiffres dessus
+ s+=`<rect x="${x-25}" y="1516" width="50" height="124" rx="22" fill="#93dcff"/>`;
  C.forEach((d,i)=>{const on=i===sel,px=X[i],jour=d[0]>=9&&d[0]<=17;
-  if(!on&&d[0]%2){s+=`<circle cx="${px}" cy="1604" r="4" fill="${jour?'#ffc864':'#a9bac6'}"/>`;return}
-  s+=`<g stroke="#0b1624" stroke-width="${on?2.5:0}">${arrow(px,1541,d[6],d[10],.8)}</g>`;
-  if(on)s+=`<text x="${px}" y="1571" font-size="17" font-weight="800" fill="#0b1f2c" text-anchor="middle">${d[6]}</text>`;
-  s+=`<text x="${px}" y="1594" font-size="${on?25:23}" font-weight="${on?900:800}" fill="${on?'#0b1f2c':'#fff'}" text-anchor="middle">${d[5]}</text>`
-   +`<circle cx="${px}" cy="1604" r="${on?8:4}" fill="${on?'#0b1f2c':jour?'#ffc864':'#a9bac6'}"/>`
-   +`<text x="${px}" y="1636" font-size="21" font-weight="${on?900:700}" fill="${on?'#0b1f2c':jour?'#e8eef4':'#93a6b4'}" text-anchor="middle">${String(d[0]).padStart(2,'0')}</text>`});
- s+=T('☀ ↗ 8:42',30,1667,22,700,'#ffd58a','start',3)+T('☀ ↘ 17:29',866,1667,22,700,'#ffd58a','end',3);
+  if(!on&&d[0]%2)return;
+  s+=`<text x="${px}" y="1542" font-size="21" font-weight="${on?900:700}" fill="${on?'#0b1f2c':jour?'#ffd58a':'#93a6b4'}" text-anchor="middle">${d[0]}h</text>`
+   +`<g stroke="#0b1624" stroke-width="${on?2.5:0}">${arrow(px,1567,d[6],d[10],.8)}</g>`;
+  if(on)s+=`<text x="${px}" y="1599" font-size="17" font-weight="800" fill="#0b1f2c" text-anchor="middle">${d[6]}</text>`;
+  s+=`<text x="${px}" y="${on?1628:1610}" font-size="${on?26:24}" font-weight="900" fill="${on?'#0b1f2c':'#fff'}" text-anchor="middle">${d[5]}</text>`});
+ s+=T('km/h',40,1610,17,700,'#93a6b4','middle',0);
+ // la ligne du jour, du lever au coucher, sur le même axe des heures, avec ses deux horaires à ses bouts
+ const l=xDe(8.7),r=xDe(17.483);
+ s+=`<rect x="${l}" y="1644" width="${r-l}" height="5" rx="2" fill="#ffc864"/>`+T('☀ ↗ 8:42',l,1672,22,700,'#ffd58a','start',3)+T('☀ ↘ 17:29',r,1672,22,700,'#ffd58a','end',3);
  s+=`</g><image href="img/apk-bas.webp" x="0" y="1778" width="896" height="221"/>`;
  s+=entete();
  document.getElementById('app').innerHTML=s;
