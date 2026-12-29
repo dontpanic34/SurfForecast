@@ -103,6 +103,7 @@ Débutant, Intermédiaire, Confirmé, **Avancé** (nouveau), Expert. Définition
 - **Étoiles** : on garde la semaine, proposition C (barre colorée), mais la barre n'est **pas dégradée** : trois segments (matin, midi, après-midi) qui montrent la tendance, colorés selon le niveau.
 - **Encart Maintenant** : tuiles (proposition B) réduites en taille, **sans titres** (« Houle », « Vent », « Marée »), pas de mot « Marée descendante » : pour la marée, une phrase du genre « prochaine marée » avec l'heure et la flèche.
 - **Vent** : proposition A (rafales : zone grise derrière la courbe ; mots et couleurs : offshore, side-off, side, side-on, onshore).
+- **Directions toujours en abrégé** (29 décembre 2026) : ESE, SSO, ONO… jamais « ouest-nord-ouest » en toutes lettres, nulle part.
 - **Houle secondaire** : dessous, en plus petit. Orientation écrite en lettres (OSO), les degrés sous la flèche, la puissance en kJ en dessous ; pareil pour la secondaire.
 - **Matériel** : « Quand tu les sors » en grille. Planche du jour : à discuter (ne pas prendre de place à l'écran).
 - **Tolérance aux conditions** : un interrupteur ; où le mettre reste à discuter. Peu d'infos sur l'accueil.
