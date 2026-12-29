@@ -816,6 +816,13 @@ class SurfRepository(
                     else -> wData to wIndex
                 }
 
+                // Nuages : ceux du modèle européen (le 29 décembre, Météo-France annonçait 100 % sous un ciel à moitié dégagé).
+                // Pluie et température restent celles de Météo-France.
+                val euIndex = weatherMapLong[t]?.takeIf { config.longTermWeather == WeatherModel.ECMWF_IFS }
+                val mfCode = wxData.weatherCodes.getOrElse(wxIndex) { 0 }
+                // Temps sec (codes 0 à 3, qui ne disent que la nébulosité) : l'icône suit les mêmes nuages.
+                val skyCode = euIndex?.let { longWeather.weatherCodes.getOrNull(it) }?.takeIf { mfCode <= 3 && it <= 3 } ?: mfCode
+
                 val h = mData.waveHeights[mIndex]
                 // Période : celle de GFS Wave (comme Windguru / Yadusurf / Surf-Forecast) ; à défaut, le modèle de la façade.
                 val basePeriod = mData.wavePeriods[mIndex]
@@ -911,9 +918,9 @@ class SurfRepository(
                         windGustKmh = (if (gustFinal.isNaN()) windSpeedRaw else maxOf(gustFinal, windSpeedRaw)).roundToInt(),
                         windDirectionStr = getCardinalDirection(windDirDeg),
                         windSource = windSource,
-                        weatherCode = wxData.weatherCodes.getOrElse(wxIndex) { 0 },
+                        weatherCode = skyCode,
                         temperature = wxData.temperatures.getOrElse(wxIndex) { 20.0 }.roundToInt(),
-                        cloudCover = wxData.cloudCovers.getOrElse(wxIndex) { 0 },
+                        cloudCover = euIndex?.let { longWeather.cloudCovers.getOrNull(it) } ?: wxData.cloudCovers.getOrElse(wxIndex) { 0 },
                         // L'indice UV : celui de Météo-France s'il en donne un, sinon celui du long terme.
                         uvIndex = wxData.uvIndexes.getOrElse(wxIndex) { 0.0 }.takeIf { it > 0.0 }
                             ?: wData.uvIndexes.getOrElse(wIndex) { 0.0 }.takeIf { it > 0.0 }

@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## Prochaine version (unified) : écrite, pas encore envoyée
+
+- Nuages pris chez le modèle européen (ECMWF) ; pluie et température restent chez Météo-France.
+
 ## APK 1.0.1017 (unified)
 
 - Ciel : même couleur partout sur la journée (plus de taches bleu nuit) ; seuls les nuages montrent les éclaircies.
