@@ -37,6 +37,7 @@ L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images gé
 - Non écrit : soleils sur l'horizon (non validés ; le lever et le coucher sont dans la barre des heures).
 
 ## À trancher / valider par le propriétaire
+- **Trois traits de couleur sous chaque jour** (matin, milieu, après-midi) : dans la maquette 3D ; à valider, puis à porter dans l'appli.
 - **Modèles à la volée** (publié le 14 décembre) : essai sur téléphone (bouton « Modèles », bande des heures, 7 boutons dans la barre) ; plus tard, si utile, compter EWAM et GWAM dans la moyenne après comparaison aux bouées.
 - **Journal de session : choix du spot** (en ligne le 7 décembre, choix dans le titre) : essai sur téléphone (enregistrer une session à un autre spot et la retrouver dans le journal).
 - **Safari 27 (iPhone), écrans dessinés au mauvais endroit** : correctif prêt le 4 décembre (réécriture des fonctions de passage de skiko). À confirmer sur un vrai iPhone : choisir un autre spot que celui touché d'abord, puis le questionnaire. Retirer le contournement quand skiko ou Safari le corrigeront.
