@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 29 décembre 2026
+- Le propriétaire a soumis une proposition de ChatGPT et validé nos remarques : `apk-complet.html` reprend sa bande du bas (flèches en couleur, heures sous les flèches, colonne bleue sur l'heure choisie avec la direction, trait doré du jour avec lever et coucher) à la place du vent et du ruban ; « side-off / side-on » ajouté sous le chiffre du vent. Pas de trait vertical. À valider avant de coder.
 - Le propriétaire veut, avant tout APK, une maquette de l'écran entier comme sur son téléphone : `docs/maquettes/apk-complet.html` (page Jour, faite à partir de sa capture : courbe dans l'eau, point et heure seuls, vent sous le sable avec la direction sur l'heure choisie). Taille et période restent en gros en haut seulement ; le graphique de la semaine n'est pas touché. Pages Semaine, +, réglages : pas reproduites (captures à demander). À valider avant de coder.
 - Reproche du propriétaire : des éléments ont disparu de l'écran sans qu'il soit prévenu. Règle « ne rien retirer sans le demander » ajoutée à `DECISIONS.md`.
 - Retour du propriétaire : la direction du vent en lettres (ONO, SO…) doit s'afficher sur l'heure choisie seulement. Ajoutée dans la maquette `vent-sous-sable.html` ; à reprendre dans l'appli (en Simple elle avait été retirée).
