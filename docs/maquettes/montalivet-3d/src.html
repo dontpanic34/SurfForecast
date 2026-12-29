@@ -123,8 +123,10 @@ void main(){
   float shore=6.-up*(6.+H*3.5)+6.*(fbm(vec2(p.x*.035,t*.12))-.5);
   float d=p.y-shore; if(d<0.) discard;
   float alpha=clamp(.45+d/28.,0.,1.);
-  float lip=(1.-smoothstep(0.,2.5+3.*fn,d));
+  float lip=(1.-smoothstep(1.,6.+3.*fn,d));
   col=mix(col,vec3(.95,.97,.97),lip); alpha=max(alpha,max(lip,foam));
+  // Le bord fond dans le sable au lieu de s'arrêter net (le liseré en escalier).
+  alpha*=smoothstep(0., 3.2+far*.004, d);
   col=mix(col,vec3(.62,.72,.80),smoothstep(700.,9000.,far)*.85);
   gl_FragColor=vec4(col,alpha);
 }`;
@@ -208,7 +210,7 @@ const nextView=()=>{const z=aim??zoom;return z>.5?[-1,'Vue vagues']:z<-.5?[0,'Vu
 document.getElementById('vue').onclick=()=>{aim=nextView()[0];};
 if(Q.has('video'))document.querySelector('.pan').style.display='none';
 function draw(t){
-  const d=Math.min(devicePixelRatio||1,1.6),w=innerWidth*d|0,h=innerHeight*d|0;
+  const d=Math.min(devicePixelRatio||1,2),w=innerWidth*d|0,h=innerHeight*d|0;
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(16384|256);
   const cam=camera(w/h);

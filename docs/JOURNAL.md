@@ -3,7 +3,7 @@
 
 ## Maquette 3D : artefacts corrigés (29 décembre 2026, rien dans l'appli)
 
-- Carrés et traits droits au large, reflets en pavés et bosse de sable au bord. Fluide sur le téléphone du propriétaire avant cette retouche.
+- Carrés et traits droits au large, reflets en pavés, bosse de sable et liseré du bord en escalier. Fluide sur le téléphone du propriétaire avant cette retouche.
 
 ## Maquette 3D : vagues affinées (29 décembre 2026, rien dans l'appli)
 
