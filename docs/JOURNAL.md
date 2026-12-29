@@ -1,6 +1,13 @@
 # Journal des modifications
 
 
+## Maquette 3D : nouveau moteur de houle (29 décembre 2026, rien dans l'appli)
+
+- Étapes 1, 2 et 4 du cahier des charges rédigé avec ChatGPT. Quatre houles qui se croisent (séries, accalmies, pics), espacement et vitesse calculés selon la période et la profondeur.
+- Bancs de sable inventés mais fixes : la vague casse plus ou moins au large selon le banc et sa taille, et s'ouvre par sections.
+- L'écume reste plusieurs secondes, se troue puis disparaît (calculée, sans texture d'accumulation).
+- Réglages : houle 0 à 5 m par 20 cm, période 4 à 20 s, vent 0 à 60 km/h. Hauteur des vagues toujours exagérée, à la demande du propriétaire (différence 2 m / 5 m).
+
 ## Maquette 3D : les vagues cassent (29 décembre 2026, rien dans l'appli)
 
 - Sur les derniers 150 à 200 m (selon la hauteur) : face qui se redresse, lèvre jetée en avant, rouleau de mousse en volume ; la vague ouvre par sections.

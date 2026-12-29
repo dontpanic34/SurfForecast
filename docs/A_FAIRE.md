@@ -96,3 +96,11 @@ L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images gé
 4. Redéployer (un nouveau push suffit), puis ouvrir `https://surflog.fr/api/stats/` et entrer la clé.
 
 - **Vraies prévisions par commune** (3 décembre) : IBI (Copernicus Marine, 1/36°, environ 3 km) essayé pour lundi 30 novembre et mardi 1er décembre : **même houle à Capbreton (La Piste), Hossegor (La Gravière) et Seignosse (Les Bourdaines)**, environ 2,1 m à 13-14 s de nord-ouest ; la grille de 3 km ne voit pas l'effet de la fosse sur la plage. IBI ne règle donc pas le problème. Pistes restantes : coefficients par spot calés sur les observations du propriétaire (journal de sessions), ou modèle de vagues côtier maison (bathymétrie SHOM, gros chantier). Collecte d'essai : `scripts/collect/ibi.py`, `collect-ibi.yml` (sur `main`), résultats dans `data/ibi/` (branche `data`). Les 13 pics du sud des Landes restent sur la branche, pas en ligne.
+
+## Maquette 3D de Montalivet : étapes suivantes (après validation de la houle)
+
+1. Vent : direction sur 360°, effets offshore, onshore, side-off, side-on (jamais « side-shore »).
+2. Couleurs et lumière de l'eau, faces des vagues moins noires, sable humide.
+3. Vue depuis la dune (4 à 5 m de haut), échelle verticale facultative tous les 20 cm.
+4. Direction de houle et marée en réglages ; distinguer hauteur au large et au bord.
+5. Téléphone : qualité qui s'adapte, reprise si le rendu 3D est coupé, image de secours, essai iPhone.
