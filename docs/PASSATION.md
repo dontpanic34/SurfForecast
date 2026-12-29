@@ -63,6 +63,29 @@ Pas de ciel à 12 h en vue Dune sur son téléphone (bande unie au-dessus de la 
 ### Vues aériennes
 179 spots sur 180 générés (France, Espagne, Portugal, Maroc), scripts dans `docs/maquettes/journee-3d/cote/`, rapport dans `docs/COTE.md`. Les images ne sont pas dans le dépôt (les scripts les refont en une dizaine de minutes). Rien n'est branché dans l'appli. France : nettes ; ailleurs : floues, sans bâtiments. Legzira manque ; 17 spots ont des coordonnées loin du rivage.
 
+## Travaux des agents : où les trouver, quand s'en servir
+
+Tous les agents ont fini. Ce qui compte est dans le dépôt (branche `claude/elegant-franklin-gjwm1y`) ; leurs dossiers temporaires sont perdus avec l'ancienne session.
+
+| Travail | Où | S'en servir quand |
+|---|---|---|
+| Nouvelles phrases | `docs/maquettes/phrases-2.md` | il valide les phrases, ou on les porte dans l'appli |
+| Maquette (thème clair, sable, ciel, eau, oyats, « Placer ») | `docs/maquettes/journee-3d/` + l'archive | avant toute retouche d'écran, et comme modèle au moment de coder l'appli |
+| Vues aériennes de tous les spots | scripts `docs/maquettes/journee-3d/cote/`, rapport `docs/COTE.md` | on essaie la vue Ciel d'un autre spot que Montalivet, Soulac, Le Verdon |
+| Diagnostic du ciel noir de l'appli | section « Bug connu » ci-dessus | au prochain APK |
+| Vagues avec lèvre (faites par ChatGPT) | `docs/maquettes/vagues/` | à l'essai de vague dans la maquette |
+
+Refaire les vues aériennes (les images ne sont pas gardées, une dizaine de minutes), depuis le dossier `cote/` :
+
+```
+python3 -I spots.py <chemin de SurfSpotsData.kt>
+python3 -I tout.py spots.json out/
+python3 -I bilan.py
+python3 -I planche.py out planche.jpg lacanau somo
+```
+
+**La liste complète des tâches** : section 5 ci-dessous (ordre de priorité) et `docs/A_FAIRE.md` (détail, tableau appli / maquette). En cas de désaccord, ce fichier est le plus récent.
+
 ## 5. Ce qui reste à faire
 
 Sa dernière demande de travail : « continuer tout le projet, pas juste la vague ».
