@@ -291,6 +291,11 @@ internal fun Day3DScene(
                     Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
                 }.padding(horizontal = 11.dp, vertical = 4.dp)
         )
+        // Photo, relief et bâtiments de l'IGN (Licence Ouverte) : la source reste écrite sur la vue.
+        if (threeD && town.isNotEmpty()) Text(
+            SEA_TOWN_CREDIT, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, style = TextStyle(color = Color.White.copy(alpha = 0.9f), shadow = inkShadow),
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 38.dp, end = 12.dp)
+        )
         // Un toucher sur la houle : hauteur, secondes et direction de chaque houle.
         if (detail) Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(start = d(18f), bottom = d(196f)).clip(RoundedCornerShape(10.dp))

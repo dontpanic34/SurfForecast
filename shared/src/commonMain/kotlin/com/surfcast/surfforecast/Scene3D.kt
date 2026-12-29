@@ -156,15 +156,45 @@ internal fun seaDayJson(
 /** Clé d'une journée : quand elle change, la scène se place d'un coup au lieu de glisser. */
 internal fun seaDayKey(spot: String, date: LocalDate): String = "$spot $date"
 
+/** Une plage photographiée du ciel : son fichier (assets/villes) et la direction que regarde le rivage, mesurée sur l'image. */
+private class SeaTown(val key: String, val facing: Int?)
+
+/**
+ * Les spots français, fabriqués par docs/maquettes/journee-3d/cote (photo, relief et bâtiments IGN). Les trois premières plages, plus
+ * anciennes, ont été cadrées sur l'orientation de la base : elles la gardent.
+ */
+private val SEA_TOWNS: Map<String, SeaTown> = mapOf(
+    "montalivet" to SeaTown("montalivet", null), "soulac" to SeaTown("soulac", null), "le verdon" to SeaTown("verdon", null),
+    "l'amélie" to SeaTown("l_amelie", 286), "le gurp" to SeaTown("le_gurp", 283), "hourtin" to SeaTown("hourtin", 276),
+    "carcans" to SeaTown("carcans", 275), "lacanau" to SeaTown("lacanau", 275), "le porge" to SeaTown("le_porge", 276),
+    "la jenny" to SeaTown("la_jenny", 279), "le grand crohot" to SeaTown("le_grand_crohot", 277), "le truc vert" to SeaTown("le_truc_vert", 277),
+    "le cap ferret" to SeaTown("le_cap_ferret", 274), "la salie" to SeaTown("la_salie", 270), "biscarrosse" to SeaTown("biscarrosse", 275),
+    "mimizan" to SeaTown("mimizan", 278), "contis" to SeaTown("contis", 279), "vielle-saint-girons" to SeaTown("vielle_saint_girons", 283),
+    "moliets" to SeaTown("moliets", 281), "messanges" to SeaTown("messanges", 283), "hossegor" to SeaTown("hossegor", 281),
+    "capbreton" to SeaTown("capbreton", 285), "seignosse" to SeaTown("seignosse", 276), "tarnos" to SeaTown("tarnos", 297),
+    "boucau" to SeaTown("boucau", 292), "anglet" to SeaTown("anglet", 298), "biarritz" to SeaTown("biarritz", 320),
+    "bidart" to SeaTown("bidart", 297), "guéthary" to SeaTown("guethary", 335), "saint-jean-de-luz" to SeaTown("saint_jean_de_luz", 331),
+    "hendaye" to SeaTown("hendaye", 354), "la tranche-sur-mer" to SeaTown("la_tranche_sur_mer", 167), "longeville" to SeaTown("longeville", 219),
+    "jard-sur-mer" to SeaTown("jard_sur_mer", 183), "les sables-d'olonne" to SeaTown("les_sables_d_olonne", 234), "saint-gilles-croix-de-vie" to SeaTown("saint_gilles_croix_de_vie", 236),
+    "la torche" to SeaTown("la_torche", 296), "gâvres" to SeaTown("gavres", 168), "quiberon" to SeaTown("quiberon", 256),
+    "porspoder" to SeaTown("porspoder", 281), "morgat" to SeaTown("morgat", 100),
+)
+
+/** La mention demandée par la licence des données de l'IGN, écrite sur la vue. */
+internal const val SEA_TOWN_CREDIT = "© IGN"
+
 /** La ville photographiée du ciel pour ce spot (assets/villes), ou "" : la vue du ciel n'existe que là. */
 internal fun seaTown(spot: String): String = spot.trim().lowercase().let {
     when {
         it.startsWith("montalivet") -> "montalivet"
         it.startsWith("soulac") -> "soulac"
-        it == "le verdon" || it.startsWith("le verdon-") || it.startsWith("le verdon sur") -> "verdon"
-        else -> ""
+        it.startsWith("le verdon-") || it.startsWith("le verdon sur") -> "verdon"
+        else -> SEA_TOWNS[it]?.key.orEmpty()
     }
 }
+
+/** La direction que regarde le rivage de cette ville dans la scène, ou null : on garde alors celle du spot. */
+internal fun seaTownFacing(town: String): Int? = SEA_TOWNS.values.firstOrNull { it.key == town }?.facing
 
 /** Icône « tempête » : rafales de 90 km/h et plus. */
 internal const val STORM_WIND = "T"

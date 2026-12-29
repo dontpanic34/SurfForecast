@@ -40,7 +40,29 @@ class WeatherMarksTest {
     }
 
     @Test fun chaque_ville_a_son_nom_et_les_autres_spots_n_ont_pas_de_photo() {
-        assertEquals(listOf("montalivet", "soulac", "verdon", ""), listOf("Montalivet", "Soulac", "Le Verdon", "Lacanau").map { seaTown(it) })
+        assertEquals(listOf("montalivet", "soulac", "verdon", "lacanau", "guethary", ""),
+            listOf("Montalivet", "Soulac", "Le Verdon", " LACANAU ", "Guéthary", "Mon pic").map { seaTown(it) })
+    }
+
+    @Test fun les_41_spots_francais_ont_chacun_leur_vue_du_ciel_et_les_autres_pays_aucune() {
+        val (france, others) = SurfDatabase.countries.partition { it.name == "France" }
+        fun names(l: List<SurfCountryItem>) = l.flatMap { c -> c.regions.flatMap { r -> r.subRegions.flatMap { it.spots } } }
+        val towns = names(france).map { it.name to seaTown(it.name) }
+        assertEquals(41, towns.size)
+        assertEquals(emptyList(), towns.filter { it.second.isEmpty() })
+        assertEquals(41, towns.map { it.second }.toSet().size)
+        assertTrue(towns.all { (_, t) -> t.all { it in 'a'..'z' || it == '_' } })
+        assertEquals(emptyList(), names(others).filter { seaTown(it.name).isNotEmpty() }.map { it.name })
+    }
+
+    @Test fun le_cap_mesure_reste_proche_de_la_plage_et_les_anciennes_villes_gardent_celui_du_spot() {
+        assertEquals(listOf(null, null, null, null), listOf("montalivet", "soulac", "verdon", "").map { seaTownFacing(it) })
+        // Une erreur de signe ou de côté mettrait la mer derrière la plage.
+        for (s in SurfDatabase.countries.first { it.name == "France" }.regions.flatMap { r -> r.subRegions.flatMap { it.spots } }) {
+            val f = seaTownFacing(seaTown(s.name)) ?: continue
+            val d = kotlin.math.abs(((f - s.idealSwellDirection!!) % 360 + 540) % 360 - 180)
+            assertTrue(d <= 60, "${s.name} : $f au lieu de ${s.idealSwellDirection}")
+        }
     }
 
     @Test fun les_directions_sont_en_abrege_sur_seize_points() {

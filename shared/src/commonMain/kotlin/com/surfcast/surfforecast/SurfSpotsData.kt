@@ -69,7 +69,7 @@ object SurfDatabase {
                     subRegions = listOf(
                         SurfSubRegionItem("Vendée", listOf(
                             SurfSpotItem("La Tranche-sur-Mer", 46.3400, -1.4380, 170),
-                            SurfSpotItem("Longeville", 46.4170, -1.5030, 220),
+                            SurfSpotItem("Longeville", 46.4005, -1.5068, 220),
                             SurfSpotItem("Jard-sur-Mer", 46.4120, -1.5790, 210),
                             SurfSpotItem("Les Sables-d'Olonne", 46.4830, -1.7680, 200),
                             SurfSpotItem("Saint-Gilles-Croix-de-Vie", 46.6970, -1.9510, 250)

@@ -177,7 +177,7 @@ fun DailyTimelineCard(
         val cells = remember(curveHours, sun) { buildTimeCells(curveHours, sun, tight = true) }
         val town = seaTown(shoreSpotName.orEmpty())
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName) {
-            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town)
+            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, seaTownFacing(town) ?: idealSwellDirection, tideCurve, town)
         }
         val tick by produceState(nowLocalDateTime()) { while (true) { delay(60_000); value = nowLocalDateTime() } }
         var showVoices by remember { mutableStateOf(false) }
