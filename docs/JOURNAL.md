@@ -34,6 +34,7 @@
 - Maquette (gen84) : encart marée centré, « Haute » au-dessus et « Basse » en dessous. Dans l'artefact.
 - Maquette (gen85) : les trois encarts remontés, marée plus aérée. Dans l'artefact.
 - Maquette (gen86) : jauge de marée toujours de gauche à droite, simple trait au bout. Dans l'artefact.
+- Maquette (gen87) : lueur qui file vers la pointe de la flèche de marée. Dans l'artefact.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
