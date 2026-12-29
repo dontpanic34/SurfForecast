@@ -4,7 +4,7 @@ s=open('src.html').read()
 i=s.index('#rain div{');j=s.index('@keyframes r{');k=s.index('\n',j)
 s=s[:i]+"""#rain .inc{position:absolute;left:-45%;top:-5%;width:190%;height:110%}#rain .inc div{position:absolute;left:0;top:calc(var(--h)*-1);width:100%;height:calc(100% + var(--h));animation:r linear infinite;will-change:transform}
 #rain .a{background:url(__AVERSE__)}#rain .b{background:url(__BATTANTE__)}
-#rain .p1{--h:600px;background-size:600px 600px;animation-duration:.52s}#rain .p2{--h:350px;background-size:350px 350px;animation-duration:.46s;background-position:120px 0}
+#rain .inc .p1{--h:600px;background-size:600px 600px;animation-duration:.52s}#rain .inc .p2{--h:350px;background-size:350px 350px;animation-duration:.46s;background-position:120px 0}
 @keyframes r{to{transform:translateY(var(--h))}}"""+s[k:]
 a='<div id="rain"><div></div><div></div></div>';assert s.count(a)==1
 s=s.replace(a,'<div id="rain"><div class="inc" id="inc"><div class="a p2"></div><div class="a p1"></div><div class="b p2"></div><div class="b p1"></div></div></div>')

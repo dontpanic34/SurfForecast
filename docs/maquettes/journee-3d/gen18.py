@@ -11,6 +11,7 @@ s=s[:i]+""" const grave={'🌧️':3,'⛈️':4,'T':5},poids=x=>grave[x]||1,nuag
  const parts=p.map(q=>Math.ceil(q.n/6));while(parts.reduce((a,b)=>a+b)<4){let m=0;p.forEach((q,k)=>{if(q.n/parts[k]>p[m].n/parts[m])m=k;});if(p[m].n<=parts[m])break;parts[m]++;}
  let l=[];p.forEach((q,k)=>{for(let e=0;e<parts[k];e++)l.push([q.k+q.n*(e+.5)/parts[k]-.5,q.x]);});
  for(let a=0;a<l.length-1;)if(l[a+1][0]-l[a][0]<1.4)l.splice(poids(l[a+1][1])>poids(l[a][1])?a:a+1,1);else a++;
+ while(l.length<4){let m=0;for(let a=1;a<l.length-1;a++)if(l[a+1][0]-l[a][0]>l[m+1][0]-l[m][0])m=a;const x=(l[m][0]+l[m+1][0])/2,q=p.find(q=>x+.5>=q.k&&x+.5<=q.k+q.n);if(l[m+1][0]-l[m][0]<2.8||!q)break;l.splice(m+1,0,[x,q.x]);}
  return l;}"""+s[j+len("\n return p;}"):]
 i=s.index("pe=per.find(p=>p[0]===q);if(pe){");j=s.index("</text>`);}",i)+len("</text>`);}")
 s=s[:i]+"rien=0;"+s[j:]

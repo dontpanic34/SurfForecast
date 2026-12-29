@@ -9,7 +9,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #rain{left:0;top:0;width:868px;height:698px;overflow:hidden;opacity:0}
 #rain .inc{position:absolute;left:-45%;top:-5%;width:190%;height:110%}#rain .inc div{position:absolute;left:0;top:calc(var(--h)*-1);width:100%;height:calc(100% + var(--h));animation:r linear infinite;will-change:transform}
 #rain .a{background:url(__AVERSE__)}#rain .b{background:url(__BATTANTE__)}
-#rain .p1{--h:600px;background-size:600px 600px;animation-duration:.52s}#rain .p2{--h:350px;background-size:350px 350px;animation-duration:.46s;background-position:120px 0}
+#rain .inc .p1{--h:600px;background-size:600px 600px;animation-duration:.52s}#rain .inc .p2{--h:350px;background-size:350px 350px;animation-duration:.46s;background-position:120px 0}
 @keyframes r{to{transform:translateY(var(--h))}}
 #haut{left:8px;top:8px;width:852px;height:320px;--n:255,154,31}
 #haut>*{position:absolute;white-space:nowrap;text-shadow:0 2px 5px #000a,0 0 2px #0009}
@@ -115,6 +115,7 @@ function periodes(){const g=CASES.map((c,k)=>{const l=[];for(let h=c[0];h<c[1];h
  const parts=p.map(q=>Math.ceil(q.n/6));while(parts.reduce((a,b)=>a+b)<4){let m=0;p.forEach((q,k)=>{if(q.n/parts[k]>p[m].n/parts[m])m=k;});if(p[m].n<=parts[m])break;parts[m]++;}
  let l=[];p.forEach((q,k)=>{for(let e=0;e<parts[k];e++)l.push([q.k+q.n*(e+.5)/parts[k]-.5,q.x]);});
  for(let a=0;a<l.length-1;)if(l[a+1][0]-l[a][0]<1.4)l.splice(poids(l[a+1][1])>poids(l[a][1])?a:a+1,1);else a++;
+ while(l.length<4){let m=0;for(let a=1;a<l.length-1;a++)if(l[a+1][0]-l[a][0]>l[m+1][0]-l[m][0])m=a;const x=(l[m][0]+l[m+1][0])/2,q=p.find(q=>x+.5>=q.k&&x+.5<=q.k+q.n);if(l[m+1][0]-l[m][0]<2.8||!q)break;l.splice(m+1,0,[x,q.x]);}
  return l;}
 function ui(){const cc=caseDe(Math.max(0,Math.min(N-1,Math.round(hour)))),i=milieu(cc);if(i===sel)return;sel=i;const x=XC(cc);
  $('mT').innerHTML=(gust[i]>=90?'<svg width="34" height="30" viewBox="-17 -15 34 30" style="vertical-align:-6px">'+TEMP(0,0,1)+'</svg>':orage[i]?'⛈️':icon(i))+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];note(NI[i]);chiffres(i);
