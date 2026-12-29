@@ -1,93 +1,106 @@
-# La scène 3D pour l'appli : le ciel, la mer, le sable et le surfeur de la maquette, sans les textes.
-# L'appli envoie les vraies prévisions avec maj(...) et l'heure choisie avec heure(h).
-# Usage : python3 -I app.py src.html sky_rain.webp sortie.html
-import base64,re,sys
-s=open(sys.argv[1]).read()
+# La scène 3D pour l'appli : le ciel, la mer, la pluie et les villes de la maquette, sans les textes (l'appli les pose par-dessus).
+# L'appli envoie la journée avec maj(...), l'heure avec heure(h), le zoom avec zoom(v) (0 ciel, 1 bord, 2 vague) et longe la côte avec longe(d) puis elan(v).
+# Usage : python3 -I app.py src.html dossier_assets
+import base64,json,os,re,sys
+s=open(sys.argv[1]).read();S=sys.argv[2];ICI=os.path.dirname(os.path.abspath(sys.argv[1]))
 def entre(a,b):
     i=s.index(a); return s[i:s.index(b,i)]
-pluie='data:image/webp;base64,'+base64.b64encode(open(sys.argv[2],'rb').read()).decode()
+def rep(t,a,b,n=1):
+    assert t.count(a)==n,(a[:90],t.count(a)); return t.replace(a,b)
+def coupe(t,a,b,c=''):
+    i=t.index(a);j=t.index(b,i);return t[:i]+c+t[j:]
+uri=lambda f:'data:image/webp;base64,'+base64.b64encode(open(os.path.join(ICI,f),'rb').read()).decode()
+lieu=re.search(r'#lieu\{.*',s).group(0).replace('</style></head>','').split('#tabs')[0]
 tete='''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-html,body{margin:0;height:100%;overflow:hidden;background:#0d1a22}canvas,#rain{position:absolute;left:0;top:0;width:100%}
-#mer{height:100%;opacity:0;transition:opacity .5s}#rain{height:100%;overflow:hidden;opacity:0}
-#rain div{position:absolute;left:-20%;top:-10%;width:140%;height:120%;background:url(__PLUIE__);animation:r linear infinite;transform:skewX(-11deg)}
-#rain div:nth-child(1){background-size:140px 206px;animation-duration:.75s;--h:206px;opacity:.75}
-#rain div:nth-child(2){background-size:88px 130px;animation-duration:.62s;--h:130px;opacity:.5}
-@keyframes r{from{background-position:0 0}to{background-position:0 var(--h)}}
-</style></head><body><canvas id="sky"></canvas><canvas id="mer"></canvas><div id="rain"><div></div><div></div></div><script>
-const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),App=window.App||{pret(){},souci(){}};
-const H0=0,N=24,nul=v=>Array(N).fill(v);
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1a22}canvas{position:absolute;left:0;top:0;width:100%}
+#mer{height:100%;opacity:0;transition:opacity .5s}#rain{height:100%;visibility:hidden}
+#carte{position:absolute;left:0;top:0;width:868px;height:0;transform-origin:0 0;font-family:sans-serif}#carte>*{position:absolute}
+'''+lieu+'''
+</style></head><body><canvas id="sky"></canvas><canvas id="mer"></canvas><canvas id="rain"></canvas><div id="carte"><div id="lieu"><b><i id="lg">‹ </i><span id="ln"></span><i id="ld"> ›</i></b><u></u><s></s></div></div><script>
+const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),App=window.App||{pret(){},souci(m){console.log('SOUCI',m)}};
+const H0=0,N=24,nul=v=>Array(N).fill(v),VILLES={};
 // Une journée neutre en attendant celle de l'appli.
 let cover=nul(30),rain=nul(0),wind=nul(8),dir=nul(280),HO=nul(1.2),PE=nul(10),RISE=8,SET=19,FA=278,MAR=[];
-let hour=12,shown=12;
+let hour=12,shown=12,long=()=>{},elan=()=>{};
 // La carte fait 868 unités de large ; sa hauteur suit la place que l'appli lui donne, l'horizon reste à la même proportion.
-let HC=698,S=375;const mesure=()=>{HC=868*Math.max(60,innerHeight)/Math.max(60,innerWidth);S=HC*375/698;$('sky').style.height=(S+11)/HC*100+'%';};mesure();
+let HC=698,S=375;const mesure=()=>{HC=868*Math.max(60,innerHeight)/Math.max(60,innerWidth);S=HC*375/698;$('sky').style.height=(S+11)/HC*100+'%';$('carte').style.transform='scale('+innerWidth/868+')';};mesure();
 const niveau=h=>{const k=MAR.findIndex(m=>m[0]>h);if(k<1)return .5;const [a,u]=MAR[k-1],[b,v]=MAR[k];return u+(v-u)*(.5-.5*Math.cos(Math.PI*(h-a)/(b-a)));};
 const at=(a,h)=>{const i=Math.max(0,Math.min(N-1,h-H0)),k=Math.min(N-2,i|0);return a[k]+(a[k+1]-a[k])*(i-k)};
-'''.replace('__PLUIE__',pluie)
+'''
 ciel=entre("const cv=$('sky')","function tint()")
+pluie=entre("// Une seule petite toile","function draw(t){gl.viewport(0,0,cv.width").replace('__AVERSE__',uri('pluie_averse.webp')).replace('__BATTANTE__',uri('pluie_battante.webp'))
 dess=entre("function draw(t){gl.viewport(0,0,cv.width","// Les nuages suivent")
 vit=entre("const allure=","// Hauteur au moment")
 cas=entre("const casse=","let houle=")
 mer=entre("// ---- La mer 3D ----","// La mer à chaque image")
-j=''.join([ciel,dess,vit,cas]);
-def rep(t,a,b,n=1):
-    assert t.count(a)==n,(a,t.count(a)); return t.replace(a,b)
+pluie=rep(pluie,"-a.y*349.","-a.y*hy");pluie=rep(pluie,"attribute vec2 a;varying vec2 p;void","attribute vec2 a;uniform float hy;varying vec2 p;void")
+pluie=rep(pluie,"868*stage.getBoundingClientRect().width/896*","innerWidth*");pluie=rep(pluie,"Math.round(w*698/868);if(c.width!==w)","Math.round(w*HC/868);if(c.width!==w||c.height!==h)")
+pluie=rep(pluie,"g.uniform2f(g.getUniformLocation(P,'inc')","g.uniform1f(g.getUniformLocation(P,'hy'),HC/2);g.uniform2f(g.getUniformLocation(P,'inc')")
+j=ciel+pluie+dess+vit+cas
 j=rep(j,"cv.height=193*q|0","cv.height=Math.max(40,193*q*(S+11)/386|0)")
-j=rep(j,"(X(shown)-14)/868",".29+.48*(shown-RISE)/(SET-RISE)"); j=rep(j,"tint();}","}")
-# Vent selon l'orientation de la plage : la droite de l'écran est à +90° du regard.
-j=rep(j,"r=dir[i]*Math.PI/180;vx[i]=v*Math.cos(r);vz[i]=-v*Math.sin(r);","r=(dir[i]-FA)*Math.PI/180;vx[i]=v*Math.sin(r);vz[i]=v*Math.cos(r);")
-j=rep(j,"const wv","const wv") if "const wv" in j else j
+j=rep(j,"(X(shown)-14)/868",".29+.48*(shown-RISE)/(SET-RISE)");j=rep(j,"tint();}","}")
 j+="let houle=1.2,periode=10,vents1=wind.slice();\nlet off=[3,2];const pousse=(dt,dh)=>{const k=dt+1.6*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};\n"
-mer=rep(mer,"[Math.cos((D-8)*r),Math.cos((D-98)*r)];})","[Math.cos((D-FA+270)*r),Math.cos((D-FA+180)*r)];})")
-mer=rep(mer,"const DV=dir.map(","let DV;const vise=()=>DV=dir.map(").replace("Math.cos((D-FA+180)*r)];});","Math.cos((D-FA+180)*r)];});vise();")
-# Le sable seul : depuis le bord on ne voit ni la photo, ni les maisons, ni les arbres.
-i=mer.index("const bVS=");k=mer.index("const PHOTO=");mer=mer[:i]+mer[k:]
-i=mer.index("const PHOTO=");k=mer.index("// Embruns :");mer=mer[:i]+'''const landFS=`precision highp float;varying vec2 P;varying float Y;uniform vec3 JR;void main(){
-  vec3 c=vec3(.66,.58,.46)*vec3(.93,.91,.88);
-  vec3 sable=vec3(.70,.61,.48)*(.93+.10*sin(P.y*.55+2.*sin(P.x*.05))*sin(P.x*.021+P.y*.13));
-  c=mix(c,sable,smoothstep(-34.,-16.,P.y));
-  gl_FragColor=vec4(c*mix(vec3(1.),vec3(.66,.67,.70),smoothstep(-14.,2.,P.y))*JR,1.);}`;
-'''+mer[k:]
-i=mer.index("const G=__GEO__");k=mer.index("const EN=24000");mer=mer[:i]+"const landG=grid(lin(-420,420,3),lin(-60,150,3)),terr=buf(new Float32Array(9).fill(-.3));\n"+mer[k:]
-i=mer.index("// Le repère : un trait");k=mer.index("// Le surfeur : assis");mer=mer[:i]+mer[k:]
-mer=rep(mer,"let sea,emb,sim,pin,surfeur,land,bati,trees,pret=false","let sea,emb,sim,surfeur,land,pret=false")
-i=mer.index("const HC=698");k=mer.index("// Chaque repère se pose");cam=mer[i:k]
-cam=rep(cam,"const HC=698,FY=1700/349,eye=[10,7.5,-54],yaw=.06,pitch=Math.atan((S-HC/2)/(HC/2*FY));","const eye=[10,7.5,-54],yaw=.06;let FY,MV;function vise3d(){FY=3400/HC;const pitch=Math.atan((S-HC/2)/1700);")
-cam=rep(cam,"const MV=(()=>","MV=(()=>"); cam=rep(cam,"return M;})();","return M;})();}vise3d();")
-k2=mer.index("const comps=");mer=mer[:i]+cam+mer[k2:]
+# --- La mer et la terre ---
+mer=coupe(mer,"// Le repère : un trait","let sea,emb,sim,pin")
+mer=rep(mer,"sim,pin,surfeur,land","sim,land")
+mer=rep(mer,"const HC=698;let FY","let FY")
+# Les mesures des vues sont celles de la carte de 698 : on les ramène à la hauteur du moment.
+mer=rep(mer,".06,S,1700/349]",".06,375,1700/349]");mer=rep(mer,".1,S,4.3]",".1,375,4.3]")
+mer=rep(mer,"hor=m[4]-190*bas;FY=m[5]*(1-.22*bas);","hor=(m[4]-190*bas)*HC/698;FY=m[5]*(1-.22*bas)*698/HC;")
+mer=rep(mer,"'translateY('+(hor-S+(S-hor)*.012).toFixed(1)+'px)'","'translateY('+((hor-S+(S-hor)*.012)*innerWidth/868).toFixed(1)+'px)'")
+mer=rep(mer,"y=w>1?349*(1-q(1)/w):560","y=w>1?HC/2*(1-q(1)/w):560");mer=rep(mer,"Math.min(470,y)","Math.min(HC*.673,y)")
+mer=rep(mer,"const n=Math.round(za);if(n!==nomV){nomV=n;$('vue').textContent=VUES[n][0];}","")
+mer=coupe(mer,"$('vue').onpointerdown","const ecran=(x,z)")
+i=mer.index("const ecran=(x,z)");k=mer.index("const comps=");mer=mer[:i]+mer[k:]
+mer=rep(mer,"Math.min(2,Math.max(0,v))","Math.min(2,Math.max(landG&&landG.photo?0:1,v))")
+# Sans photo du spot, il ne reste que le sable devant l'œil, et pas de vue du ciel.
+mer=rep(mer,"uniform sampler2D img;uniform vec3 JR;\nvec3 photo()","uniform sampler2D img;uniform vec3 JR;uniform float PH;\nvec3 photo()")
+mer=rep(mer,"smoothstep(-448.,-430.,P.y);","smoothstep(-448.,-430.,P.y)*PH;")
+mer=rep(mer,"function ville(G,im){if(landG)for(const b of[landG.vb,landG.ub,landG.gb,landG.ib,terr,bpos,bsh,tpos,tcol])gl.deleteBuffer(b);","""function ville(G,im){if(landG)for(const b of[landG.vb,landG.ib,terr,bpos,bsh,tpos,tcol])if(b)gl.deleteBuffer(b);
+ if(!G){landG=grid(lin(-1100,1100,3),lin(-60,150,3));terr=buf(new Float32Array(9).fill(-.3));bpos=bsh=tpos=tcol=null;bn=tn=0;cx=vx=0;if(za<1)zc=za=1;return;}""")
+mer=rep(mer,"tn=tP.length/3;upload(tex,im);cx=vx=0;","tn=tP.length/3;landG.photo=true;upload(tex,im);cx=vx=0;")
+i=mer.index("let villeK=null;");k=mer.index("async function demarre(){");mer=mer[:i]+"""let villeK;async function choisis(k){if(k===villeK)return;villeK=k;if(!VILLES[k]&&k)await new Promise(r=>{const x=document.createElement('script');x.onload=x.onerror=r;x.src='villes/'+k+'.js';document.head.append(x);});
+ const V=VILLES[k];if(!V){if(villeK===k){ville(null);zoomer(vz3);}return;}const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=V.img;});if(villeK!==k)return;ville(V,im);for(const x in VILLES)delete VILLES[x];zoomer(vz3);}
+let vz3=1;const zoom=v=>{vz3=v;zoomer(v);};
+"""+mer[k:]
+mer=rep(mer,"await choisis(Q.get('ville')||'montalivet');","await choisis('');")
+mer=rep(mer,"return{draw,demarre,choisis,","return{draw,demarre,choisis,zoom,vise,")
+mer=rep(mer,"gl.uniform1i(U('img'),0);","gl.uniform1i(U('img'),0);gl.uniform1f(U('PH'),landG.photo?1:0);")
+mer=rep(mer," sol(bati);"," if(bn){sol(bati);");mer=rep(mer,"gl.drawArrays(4,0,bn);","gl.drawArrays(4,0,bn);}")
+mer=rep(mer," sol(trees);"," if(tn){sol(trees);");mer=rep(mer,"gl.drawArrays(4,0,tn);","gl.drawArrays(4,0,tn);}")
 mer=rep(mer,"stage.getBoundingClientRect().width/896*","innerWidth/868*")
-i=mer.index("$('dos').style.transform");k=mer.index("gl.clearColor(0,0,0,0)",i);mer=mer[:i]+mer[k:]
-i=mer.index(" sol(bati);");k=mer.index(" gl.enable(3042);gl.blendFuncSeparate");mer=mer[:i]+mer[k:]
-mer=rep(mer,"gl.activeTexture(33984);gl.bindTexture(3553,tex);gl.uniform1i(U('img'),0);","")
+i=mer.index("$('dos').style.transform") if "$('dos').style.transform" in mer else -1
+if i>=0: k=mer.index("gl.clearColor(0,0,0,0)",i);mer=mer[:i]+mer[k:]
 i=mer.index(" clean();gl.disable(2929);const U=reg(pin");k=mer.index(" gl.depthMask(true);}",i);mer=mer[:i]+mer[k:]
-i=mer.index("try{const j=localStorage");k=mer.index("async function demarre");mer=mer[:i]+mer[k:]
-i=mer.index("await pas('photo de la plage'");k=mer.index("await pas('calcul des vagues'");mer=mer[:i]+"await pas('plage',()=>{land=prog(landVS,landFS);});"+mer[k:]
-mer=rep(mer,"await pas('repères',()=>{pin=prog(pVS,pFS);surfeur=prog(sVS,sFS);});","await pas('surfeur',()=>{surfeur=prog(sVS,sFS);});")
-# Le surfeur est retiré (demande du propriétaire, 29 décembre).
-i=mer.index("// Le surfeur : assis");k=mer.index("let sea,emb,sim,surfeur");mer=mer[:i]+mer[k:]
-mer=rep(mer,"sim,surfeur,land","sim,land")
-i=mer.index("{if(!banc)lisBancs");i=mer.rindex(" if(",0,i);k=mer.index(" gl.depthMask(true);}",i);mer=mer[:i]+mer[k:]
-mer=rep(mer,"await pas('surfeur',()=>{surfeur=prog(sVS,sFS);});","")
+if "lisBancs" in mer:
+    i=mer.index("lisBancs");i=mer.rindex(" if(",0,i);k=mer.index(" gl.depthMask(true);}",i);mer=mer[:i]+mer[k:]
+mer=coupe(mer,"try{const j=localStorage","let villeK;")
+mer=re.sub(r"await pas\('repères',\(\)=>\{.*?\}\);","",mer)
 mer=rep(mer,"ecrit('contexte 3D perdu');","App.souci('contexte 3D perdu');")
 mer=rep(mer,"console.log(gl.getProgramInfoLog(p))","(console.log(gl.getProgramInfoLog(p)),App.souci('programme'))")
-mer=rep(mer,"return{draw,demarre,","return{draw,demarre,vise,vise3d,")
-fin='''let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1,pose=true;
+fin='''let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1;
 function cale(){shown=hour;houle=at(HO,shown);periode=at(PE,shown);vents1=wind.slice();}
 // La journée de l'appli. Nouveau jour ou nouveau spot : on s'y met d'un coup, sinon tout glisse en douceur.
-window.maj=d=>{const neuf=d.cle!==window.cle;window.cle=d.cle;cover=d.cover;rain=d.rain;wind=d.wind;dir=d.dir;HO=d.h;PE=d.p;RISE=d.lever;SET=d.coucher;FA=d.face;MAR=d.maree;vents();M.vise();if(neuf){hour=d.heure;cale();}};
-window.heure=h=>{hour=h;};
-addEventListener('resize',()=>{mesure();taille();M.vise3d();});
+window.maj=d=>{const neuf=d.cle!==window.cle;window.cle=d.cle;cover=d.cover;rain=d.rain;wind=d.wind;dir=d.dir;HO=d.h;PE=d.p;RISE=d.lever;SET=d.coucher;FA=d.face;MAR=d.maree;vents();M.vise();if(neuf){hour=d.heure;cale();}demande=d.ville||'';if(prete)M.choisis(demande);};
+let demande='',prete=false;
+window.heure=h=>{hour=h;};window.zoom=v=>M.zoom(v);window.longe=d=>{elan(0);long(d);};window.lance=v=>elan(v);
+addEventListener('resize',()=>{mesure();taille();n+=n%2;});
 function loop(ms){const dt=Math.min(ms-lastT,200);if(ms-lastT>1500)som=nb=0;lastT=ms;
- som+=dt;if(++nb>=20||som>1200){const m=som/nb;if(m>34){if(calme<4)plafond=Math.max(.4,M.q*.95);if(M.q>.4)M.moins(.82);else if(q>.5){q=Math.max(.5,q*.82);taille();}calme=0;}else if(m<22&&++calme>2&&M.q<plafond){M.plus();calme=0;}som=nb=0;}
+ som+=dt;if(++nb>=20||som>1200){const m=som/nb;if(m>34){if(calme<4)plafond=Math.max(.4,M.q*.95);if(M.q>.4)M.moins(.82);else if(q>.5){q=Math.max(.5,q*.82);taille();n+=n%2;}calme=0;}else if(m<22&&++calme>2&&M.q<plafond){M.plus();calme=0;}som=nb=0;}
  const e=1-Math.exp(-dt/260),av=shown,e2=1-Math.exp(-dt/400);shown+=(hour-shown)*e;houle+=(at(HO,shown)-houle)*e2;periode+=(at(PE,shown)-periode)*e2;for(let i=0;i<N;i++)vents1[i]+=(wind[i]-vents1[i])*e;
- pousse(dt/1000,shown-av);if(n%2===0)draw(ms/1000);M.draw(ms/1000);if(++n===40){M.ecrit('PRÊT, '+M.w);App.pret();}requestAnimationFrame(loop);}
+ pousse(dt/1000,shown-av);if(n%2===0)draw(ms/1000);M.draw(ms/1000);pluie(ms/1000);if(++n===40){M.ecrit('PRÊT, '+M.w);App.pret();}requestAnimationFrame(loop);}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();App.souci('ciel perdu');});
 addEventListener('error',e=>App.souci(String(e.message)));
-if(Q.has('essai'))maj(JSON.parse(Q.get('essai')));
-draw(3);M.demarre().then(()=>{$('mer').style.opacity=1;requestAnimationFrame(loop);});
+if(Q.has('essai')){const d=JSON.parse(Q.get('essai'));maj(d);if(d.zoom!==undefined)zoom(d.zoom);}
+draw(3);M.demarre().then(()=>{prete=true;M.choisis(demande);$('mer').style.opacity=1;requestAnimationFrame(loop);});
 </script></body></html>
 '''
 out=tete+j+mer+fin
-out=out.replace("Q.has('h')","false").replace("+Q.get('t')||0","0")
-for m in re.findall(r"wv\(i\)",out): out=out.replace("wv(i)","wind[i]")
-open(sys.argv[3],'w').write(out); print(len(out))
+out=out.replace("Q.has('h')","false").replace("+Q.get('t')||0","0").replace("+Q.get('x')||0","0").replace("wv(i)","wind[i]")
+os.makedirs(S+'/villes',exist_ok=True);open(S+'/mer3d.html','w').write(out)
+C=os.path.join(ICI,'../cote/')
+for k in('montalivet','soulac','verdon'):
+    g=json.load(open(C+k+'/geo.json'));g['img']='data:image/jpeg;base64,'+base64.b64encode(open(C+k+'/photo.jpg','rb').read()).decode()
+    open(S+'/villes/'+k+'.js','w').write('VILLES.'+k+'='+json.dumps(g,ensure_ascii=False)+';')
+print(len(out),{f:os.path.getsize(S+'/villes/'+f)//1024 for f in os.listdir(S+'/villes')})
+for x in("stage","$('card","card.","$('dos","surf'","H0+N-1","vz3"): print(x,out.count(x),end=' | ')

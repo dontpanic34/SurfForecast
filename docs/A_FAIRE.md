@@ -37,7 +37,7 @@ L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images gé
 - Non écrit : soleils sur l'horizon (non validés ; le lever et le coucher sont dans la barre des heures).
 
 ## À trancher / valider par le propriétaire
-- **Trois vues** (demande du 29 décembre) : vue du ciel, « Dune » (un peu haut, plage et océan), « Bord » (pieds dans le sable). La vue « Vague » est supprimée. Disposition inspirée de sa capture, en cartes séparées : maquette en cours.
+- **Trois vues** (demande du 29 décembre) : vue du ciel, « Dune » (un peu haut, plage et océan), « Bord » (pieds dans le sable). La vue « Vague » est supprimée. Disposition inspirée de sa capture, en cartes séparées : maquette à valider par le propriétaire.
 - **Zoom de la webcam gardé** : codé et compilé, pas envoyé (`docs/maquettes/journee-3d/webcam-zoom.patch`, à appliquer sur `unified`).
 - **Taille selon la marée** (idée du propriétaire) : à basse mer à Montalivet, les séries annoncées à 2 m n'y sont pas. Il faut ses observations par plage (basse, mi-marée, haute) avant de coder.
 - **Trois traits de couleur sous chaque jour** (matin, milieu, après-midi) : dans la maquette 3D ; à valider, puis à porter dans l'appli.

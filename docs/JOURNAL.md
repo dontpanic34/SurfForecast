@@ -1,6 +1,16 @@
 # Journal des modifications
 
 
+## Maquette « journée 3D » : trois vues et disposition en cartes (29 décembre)
+
+État : maquette mise à jour, pas encore dans l'appli.
+
+- Trois vues : Vue du ciel, Dune (au départ), Bord (pieds dans le sable). La vue Vague est supprimée.
+- Disposition en cartes d'après la capture du propriétaire : webcam ; motivation, météo et phrases ; 3D ; marée, vent, houle, heures ; jours avec la courbe de la semaine.
+- Pastille Modèles, phrases sur deux lignes et pivot en vue du ciel réunis (gen27 à gen30).
+- Retiré ou réduit : webcam moitié moins haute, 3D un peu plus petite, bandeau sous la 3D supprimé.
+- Pas vérifié : pincement et pivot à deux doigts depuis la nouvelle disposition, téléphone réel.
+
 ## Maquettes du 29 décembre 2026 : ciel à l'heure choisie, vent dans la 3D (rien dans l'appli)
 
 - **Vagues 3D validées** par le propriétaire : version gardée dans `docs/maquettes/montalivet-3d/src-validee-29-12.html`.

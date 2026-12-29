@@ -208,3 +208,8 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **Un coup d'œil suffit** : les gens ne regardent pas une série entière, toutes les infos doivent se lire en dix secondes.
 - Le bas (la journée heure par heure) reste compact, la scène 3D garde la plus grande place.
 - **Houle, période et vent** : disposition « Dans l'eau » choisie en maquette : grands chiffres blancs sans cadre, posés sur l'horizon derrière les vagues, vent dans une boussole (N, E, S, O, flèche au centre) entre la houle et la période. Pas de phrase de marée, la courbe suffit. La phrase de la note reste toujours visible.
+
+## 29 décembre
+
+- Le travail demandé est confié à d'autres agents pour que le propriétaire puisse continuer à discuter.
+- Les trois traits de couleur des jours reprennent le code de la vue avancée (`dayBandsInTimeOrder`), sans le recoder.
