@@ -1,7 +1,7 @@
 # Journal des modifications
 
 
-## Prochaine version (unified) : écrite, pas encore envoyée
+## APK 1.0.1016 (unified)
 
 - Mer : dessinée jusqu'à la courbe même par grosse houle ; plus de marche à gauche.
 - La hauteur de l'encart est retenue d'une ouverture à l'autre.
