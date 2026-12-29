@@ -16,7 +16,7 @@ ul{margin:4px 0 0 18px;padding:0;color:#b9c8d4}li{margin:3px 0}
 #etat{font-weight:800;margin:8px 0 0;color:#ffd34d}
 </style></head><body>
 <h1>Le vent sous le sable</h1>
-<p class="i">Le vent quitte le milieu du ciel et passe dans la bande sous le sable, au-dessus du ruban lever/coucher. L'heure choisie garde sa propre ligne. La courbe de houle est dans l'eau : plus la mer est grosse, plus elle monte vers l'horizon. Le ciel ne porte plus que les chiffres et la météo. Le bouton compare avec la place actuelle.</p><p><button id="pos">Voir la place actuelle</button></p>
+<p class="i">Le vent quitte le milieu du ciel et passe dans la bande sous le sable, au-dessus du ruban lever/coucher. L'heure choisie garde sa propre ligne, et elle seule écrit la direction (ONO, NNO, E…). La courbe de houle est dans l'eau : plus la mer est grosse, plus elle monte vers l'horizon. Le ciel ne porte plus que les chiffres et la météo. Le bouton compare avec la place actuelle.</p><p><button id="pos">Voir la place actuelle</button></p>
 <div class="wrap">
  <div>
   <div class="card" id="card">
@@ -89,7 +89,7 @@ function drawTop(){let s=`<rect x="0" y="${H}" width="${W}" height="72" fill="#1
   const px=xh(sel),py=yS(D[sel].S);s+=`<circle cx="${px}" cy="${py}" r="5.5" fill="#fff" stroke="#0b121a" stroke-width="1.8"/>`+T(`${sel}:00`,Math.max(24,Math.min(W-24,px)),py+20,14);
   // vent : la ligne du bas une heure sur deux, celle de l'heure choisie seule sur la ligne du haut
   const ar=(x,y,dir,v,big)=>{const rot={onshore:180,offshore:0,sideshore:90,glassy:0}[dir],col=dir==='offshore'?'#7ee0a0':dir==='onshore'?'#ff8a65':dir==='sideshore'?'#ffd34d':'#cfd8de',k=big?1.25:1;
-   return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0,-7 L5,5 L0,2 L-5,5 Z" fill="${col}" stroke="#0b121a" stroke-width=".8"/></g>`+T(String(v),x,y+(big?19:16),big?11.5:9.5)};
+   return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0,-7 L5,5 L0,2 L-5,5 Z" fill="${col}" stroke="#0b121a" stroke-width=".8"/></g>`+T(big?({onshore:'ONO',offshore:'E',sideshore:'NNO',glassy:'SE'}[dir]+' '+v):String(v),Math.max(24,Math.min(W-24,x)),y+(big?19:16),big?11.5:9.5)};
   const yb=bas?H+38:118,yc=bas?H+10:90;
   for(let h=0;h<24;h+=2)if(h!==sel)s+=ar(Math.max(11,xh(h)),yb,D[h].dir,D[h].v,false);
   s+=ar(xh(sel),yc,D[sel].dir,D[sel].v,true);
