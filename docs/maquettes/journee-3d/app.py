@@ -1,5 +1,5 @@
 # La scène 3D pour l'appli : le ciel, la mer, la pluie et les villes de la maquette, sans les textes (l'appli les pose par-dessus).
-# L'appli envoie la journée avec maj(...), l'heure avec heure(h), le zoom avec zoom(v) (0 ciel, 1 bord, 2 vague) et longe la côte avec longe(d) puis elan(v).
+# L'appli envoie la journée avec maj(...), l'heure avec heure(h), le zoom avec zoom(v) (0 ciel, 1 dune, 2 bord), pivote en vue du ciel avec tourne(radians) et longe la côte avec longe(d) puis elan(v).
 # Usage : python3 -I app.py src.html dossier_assets
 import base64,json,os,re,sys
 s=open(sys.argv[1]).read();S=sys.argv[2];ICI=os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -22,6 +22,7 @@ const H0=0,N=24,nul=v=>Array(N).fill(v),VILLES={};
 // Une journée neutre en attendant celle de l'appli.
 let cover=nul(30),rain=nul(0),wind=nul(8),dir=nul(280),HO=nul(1.2),PE=nul(10),RISE=8,SET=19,FA=278,MAR=[];
 let hour=12,shown=12,long=()=>{},elan=()=>{};
+let cap=0,tour=0,tourV=0;const card={style:{}};
 // La carte fait 868 unités de large ; sa hauteur suit la place que l'appli lui donne, l'horizon reste à la même proportion.
 let HC=698,S=375;const mesure=()=>{HC=868*Math.max(60,innerHeight)/Math.max(60,innerWidth);S=HC*375/698;$('sky').style.height=(S+11)/HC*100+'%';$('carte').style.transform='scale('+innerWidth/868+')';};mesure();
 const niveau=h=>{const k=MAR.findIndex(m=>m[0]>h);if(k<1)return .5;const [a,u]=MAR[k-1],[b,v]=MAR[k];return u+(v-u)*(.5-.5*Math.cos(Math.PI*(h-a)/(b-a)));};
@@ -45,16 +46,16 @@ mer=coupe(mer,"// Le repère : un trait","let sea,emb,sim,pin")
 mer=rep(mer,"sim,pin,surfeur,land","sim,land")
 mer=rep(mer,"const HC=698;let FY","let FY")
 # Les mesures des vues sont celles de la carte de 698 : on les ramène à la hauteur du moment.
-mer=rep(mer,".06,S,1700/349]",".06,375,1700/349]");mer=rep(mer,".1,S,4.3]",".1,375,4.3]")
-mer=rep(mer,"hor=m[4]-190*bas;FY=m[5]*(1-.22*bas);","hor=(m[4]-190*bas)*HC/698;FY=m[5]*(1-.22*bas)*698/HC;")
-mer=rep(mer,"'translateY('+(hor-S+(S-hor)*.012).toFixed(1)+'px)'","'translateY('+((hor-S+(S-hor)*.012)*innerWidth/868).toFixed(1)+'px)'")
+# Dans la maquette, la mer de 698 est montrée sur 546 (on coupe 152 de ciel) : l'horizon garde la même place dans la scène.
+mer=rep(mer,"hor=m[4]-190*bas;FY=m[5]*(1-.22*bas);","hor=(m[4]-152-190*bas)*HC/546;FY=m[5]*(1-.22*bas)*698/HC;")
+mer=rep(mer,"'translateY('+(hor-S+(S-hor)*.035).toFixed(1)+'px)'","'translateY('+((hor-S+(S-hor)*.035)*innerWidth/868).toFixed(1)+'px)'")
 mer=rep(mer,"y=w>1?349*(1-q(1)/w):560","y=w>1?HC/2*(1-q(1)/w):560");mer=rep(mer,"Math.min(470,y)","Math.min(HC*.673,y)")
 mer=rep(mer,"const n=Math.round(za);if(n!==nomV){nomV=n;$('vue').textContent=VUES[n][0];}","")
 mer=coupe(mer,"$('vue').onpointerdown","const ecran=(x,z)")
 i=mer.index("const ecran=(x,z)");k=mer.index("const comps=");mer=mer[:i]+mer[k:]
 mer=rep(mer,"Math.min(2,Math.max(0,v))","Math.min(2,Math.max(landG&&landG.photo?0:1,v))")
 # Sans photo du spot, il ne reste que le sable devant l'œil, et pas de vue du ciel.
-mer=rep(mer,"uniform sampler2D img;uniform vec3 JR;\nvec3 photo()","uniform sampler2D img;uniform vec3 JR;uniform float PH;\nvec3 photo()")
+mer=rep(mer,"uniform sampler2D grain;uniform vec3 JR,HZ,eye;","uniform sampler2D grain;uniform vec3 JR,HZ,eye;uniform float PH;")
 mer=rep(mer,"smoothstep(-448.,-430.,P.y);","smoothstep(-448.,-430.,P.y)*PH;")
 mer=rep(mer,"function ville(G,im){if(landG)for(const b of[landG.vb,landG.ub,landG.gb,landG.ib,terr,bpos,bsh,tpos,tcol])gl.deleteBuffer(b);","""function ville(G,im){if(landG)for(const b of[landG.vb,landG.ib,terr,bpos,bsh,tpos,tcol])if(b)gl.deleteBuffer(b);
  if(!G){landG=grid(lin(-1100,1100,3),lin(-60,150,3));terr=buf(new Float32Array(9).fill(-.3));bpos=bsh=tpos=tcol=null;bn=tn=0;cx=vx=0;if(za<1)zc=za=1;return;}""")
@@ -64,7 +65,7 @@ i=mer.index("let villeK=null;");k=mer.index("async function demarre(){");mer=mer
 let vz3=1;const zoom=v=>{vz3=v;zoomer(v);};
 """+mer[k:]
 mer=rep(mer,"await choisis(Q.get('ville')||'montalivet');","await choisis('');")
-mer=rep(mer,"return{draw,demarre,choisis,","return{draw,demarre,choisis,zoom,vise,")
+mer=rep(mer,"return{draw,demarre,choisis,","return{draw,demarre,choisis,zoom,vise,za:()=>za,")
 mer=rep(mer,"gl.uniform1i(U('img'),0);","gl.uniform1i(U('img'),0);gl.uniform1f(U('PH'),landG.photo?1:0);")
 mer=rep(mer," sol(bati);"," if(bn){sol(bati);");mer=rep(mer,"gl.drawArrays(4,0,bn);","gl.drawArrays(4,0,bn);}")
 mer=rep(mer," sol(trees);"," if(tn){sol(trees);");mer=rep(mer,"gl.drawArrays(4,0,tn);","gl.drawArrays(4,0,tn);}")
@@ -76,6 +77,7 @@ if "lisBancs" in mer:
     i=mer.index("lisBancs");i=mer.rindex(" if(",0,i);k=mer.index(" gl.depthMask(true);}",i);mer=mer[:i]+mer[k:]
 mer=coupe(mer,"try{const j=localStorage","let villeK;")
 mer=re.sub(r"await pas\('repères',\(\)=>\{.*?\}\);","",mer)
+mer=rep(mer,"if(P.y<-60.) c=","if(P.y<-60.&&PH>.5) c=")
 mer=rep(mer,"ecrit('contexte 3D perdu');","App.souci('contexte 3D perdu');")
 mer=rep(mer,"console.log(gl.getProgramInfoLog(p))","(console.log(gl.getProgramInfoLog(p)),App.souci('programme'))")
 fin='''let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1;
@@ -83,7 +85,7 @@ function cale(){shown=hour;houle=at(HO,shown);periode=at(PE,shown);vents1=wind.s
 // La journée de l'appli. Nouveau jour ou nouveau spot : on s'y met d'un coup, sinon tout glisse en douceur.
 window.maj=d=>{const neuf=d.cle!==window.cle;window.cle=d.cle;cover=d.cover;rain=d.rain;wind=d.wind;dir=d.dir;HO=d.h;PE=d.p;RISE=d.lever;SET=d.coucher;FA=d.face;MAR=d.maree;vents();M.vise();if(neuf){hour=d.heure;cale();}demande=d.ville||'';if(prete)M.choisis(demande);};
 let demande='',prete=false;
-window.heure=h=>{hour=h;};window.zoom=v=>M.zoom(v);window.longe=d=>{elan(0);long(d);};window.lance=v=>elan(v);
+window.heure=h=>{hour=h;};window.tourne=a=>{if(M.za()<.3)tourV-=a;};window.zoom=v=>M.zoom(v);window.longe=d=>{elan(0);long(d);};window.lance=v=>elan(v);
 addEventListener('resize',()=>{mesure();taille();n+=n%2;});
 function loop(ms){const dt=Math.min(ms-lastT,200);if(ms-lastT>1500)som=nb=0;lastT=ms;
  som+=dt;if(++nb>=20||som>1200){const m=som/nb;if(m>34){if(calme<4)plafond=Math.max(.4,M.q*.95);if(M.q>.4)M.moins(.82);else if(q>.5){q=Math.max(.5,q*.82);taille();n+=n%2;}calme=0;}else if(m<22&&++calme>2&&M.q<plafond){M.plus();calme=0;}som=nb=0;}
