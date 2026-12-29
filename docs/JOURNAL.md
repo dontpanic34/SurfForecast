@@ -3,7 +3,7 @@
 
 ## Maquette des vagues en 3D (29 décembre 2026, rien dans l'appli)
 
-- `docs/maquettes/montalivet-3d.html` : la plage de Montalivet vue d'en haut, vagues calculées et animées. Non essayée sur un téléphone.
+- `docs/maquettes/montalivet-3d.html` : la plage de Montalivet vue d'en haut, vagues calculées et animées, zoom jusqu’à la vue de toute la ville ; image remise à l’endroit (elle était inversée gauche-droite). Non essayée sur un téléphone.
 
 ## État au passage de relais (11 octobre 2026, fin de soirée)
 - **En ligne** (site `web` et appli `unified`, publiés le 11 octobre) : nuages en sprites corrigés, vent ressenti dans le déroulé et la semaine (35 % des rafales), phrases sans « pour toi », graduations de houle visibles, marées dans l'eau. Déploiements vérifiés verts (runs 269 et 270) : **en ligne** sur le site et l’appli.
