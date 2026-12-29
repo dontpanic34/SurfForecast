@@ -8,6 +8,7 @@
 - Maquette (gen57) : bloc marée au même format que la houle, sans redite ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen58) : sur le sable, coef en gros et deux prochaines marées ; artefact mis à jour. Vérifié en navigateur seulement (7, 13, 17 et 22 h).
 - Maquette (gen59, gen60) : titres et séparateurs sur le sable, jours de la semaine cliquables, réglages « Placer » repris en dur et alignés ; artefact mis à jour. Vérifié en navigateur seulement.
+- Maquette (gen61) : marées avec flèches, la prochaine en plus gros ; artefact mis à jour. Vérifié en navigateur seulement.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
