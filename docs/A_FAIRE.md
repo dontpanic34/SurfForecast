@@ -180,4 +180,4 @@ Maquette `docs/maquettes/ciel-heure/` à valider avant de coder. Disparaîtrait 
 - À valider par le propriétaire sur son téléphone : lisibilité, fluidité (ciel et mer 3D ensemble).
 - Régler la taille des vagues d'après son ressenti (curseurs taille et période).
 - Si validé : décider comment porter la 3D dans l'appli Android et sur le site, et que faire sur les téléphones trop lents.
-- Maquette : ciel (gen45) à valider ; eau et écume plus réalistes ; mode « Placer » (gen46) en cours.
+- Maquette : ciel (gen45) à valider ; eau, écume et oyats (gen46) à valider ; mode « Placer » (tout déplacer et redimensionner, « C'est OK » enregistré) à faire.
