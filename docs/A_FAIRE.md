@@ -2,14 +2,11 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
-## Prochaine version de l'APK (liste en cours, attendre le « go » du propriétaire)
+## Prochaine version de l'APK (code écrit sur `unified` en local, attendre le « go » pour envoyer)
 
-- Changer de jour : **rangée de jours** sous les vents (option A de `maquettes/img/jours-rangee-ou-glisser.png`, choisie).
-- Retirer « km/h » et les horaires du lever et du coucher sous les vents (retrait des horaires prêt en local, non envoyé).
-- Marée : grosses flèches sur la courbe (sommet et creux), les heures restent.
-- Pastille derrière les textes du haut (maquette montrée, avis non donné).
-- Soleils sur l'horizon (maquette montrée ; « pas beau » dit ensuite, à revoir).
-- Barre du bas et bande des vents plus petites : à vérifier sur une capture de la 1.0.1014.
+- Écrit : rangée de jours sous les vents, « km/h » et lever/coucher retirés, grosses flèches de marée sur la courbe.
+- Non écrit, à valider : pastille derrière les textes du haut, soleils sur l'horizon.
+- À vérifier sur une capture de la 1.0.1014 : taille de la barre du bas et de la bande des vents.
 
 ## À trancher / valider par le propriétaire
 - **Modèles à la volée** (publié le 14 décembre) : essai sur téléphone (bouton « Modèles », bande des heures, 7 boutons dans la barre) ; plus tard, si utile, compter EWAM et GWAM dans la moyenne après comparaison aux bouées.
