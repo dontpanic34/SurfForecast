@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## APK 1.0.1015 (unified)
+
+- Lever et coucher du soleil retirés du bas de la bande des vents (demande du propriétaire), bande moins haute. Leur remplacement (soleils sur l'horizon) est en maquette, pas encore dans l'appli.
+
 ## APK 1.0.1014 (unified) : retours sur la 1013
 
 - Marée : la courbe se lit comme un graphique (mer haute en haut) ; « ↑ » à la pleine mer, « ↓ » à la basse mer ; « Montante • 78 » suit l'heure choisie et ses lettres épousent la courbe.

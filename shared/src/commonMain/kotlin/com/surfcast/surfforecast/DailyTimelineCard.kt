@@ -71,7 +71,7 @@ import kotlin.math.sin
 private const val SELECTED_WIND_DROP = 9 // la colonne de vent de l'heure choisie descend de ce nombre de dp pour la repérer
 private const val WIND_ROW_H = 46 + SELECTED_WIND_DROP
 // Simple : deux lignes, en haut le vent de l'heure choisie (seul sur sa ligne), dessous les autres heures.
-private const val SIMPLE_WIND_BAND_DP = 66 // Simple : la bande des vents sous la mer (heure, flèche, force)
+private const val SIMPLE_WIND_BAND_DP = 56 // Simple : la bande des vents sous la mer (heure, flèche, force)
 
 private const val SIMPLE_TIDE_DP = 52f
 private const val PLOT_TOP = 18      // haut de la zone de courbe (dp)
@@ -793,14 +793,8 @@ private fun DailyTimelineBody(
                         }
                         Canvas(modifier = Modifier.fillMaxSize()) {
                             val style = TextStyle(color = Color(0xFFFFD58A), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                            fun clockText(v: Float): String { val hh = v.toInt(); val mm = ((v - hh) * 60).roundToInt().coerceAtMost(59); return "$hh:" + mm.toString().padStart(2, '0') }
                             val unit = textMeasurer.measure(SurfUnitsHelper.getWindUnitSymbol(windUnit), style.copy(color = Color(0xFF93A6B4)))
                             drawText(unit, topLeft = Offset(5.dp.toPx(), 41.dp.toPx())) // juste sous le premier chiffre
-                            for ((v, label) in listOf(sunrise to "☀ ↑ " + clockText(sunrise), sunset to "☀ ↓ " + clockText(sunset))) {
-                                val lay = textMeasurer.measure(label, style)
-                                val x = (xOf(v) - lay.size.width / 2f).coerceIn(2f, size.width - lay.size.width - 2f)
-                                drawText(lay, topLeft = Offset(x, size.height - lay.size.height))
-                            }
                         }
                     }
                 }
