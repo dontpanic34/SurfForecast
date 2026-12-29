@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
 ## Maquette « journée 3D » : vrai sable en vue Bord, détails au-dessus de leur chiffre, rafales (29 décembre, gen42)
 
 État : maquette mise à jour, à valider ; rien dans l'appli, pas d'APK.
