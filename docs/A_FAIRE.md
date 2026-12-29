@@ -2,6 +2,9 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Vague « Séries » (29 décembre)
+Dans la maquette derrière le bouton « Vague » : à comparer avec la nôtre sur son téléphone, puis choisir.
+
 ## Programmé le 29 décembre à 20 h 51 (Paris)
 Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Pas encore commencé.
 
