@@ -21,6 +21,7 @@
 - Maquette (gen71) : courbe de houle plus haute, vent remonté, échelle discrète à deux chiffres, « Modèles » déplacé dans la 3D. Dans l'artefact, à valider sur son téléphone.
 - Maquette (gen72) : vent collé en haut, courbe de houle aérée, lignes d'échelle retirées. Dans l'artefact.
 - Maquette, en cours : vitesse unique de la mousse, et mousse qui avance avec la vague (elle semblait reculer).
+- Maquette (gen73) : plus haut et plus bas du jour à gauche de la courbe de houle, échelle fixe. Dans l'artefact.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
