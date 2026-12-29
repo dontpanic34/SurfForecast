@@ -7,6 +7,8 @@
 - **Ciel à l'heure choisie** (à valider) : `docs/maquettes/ciel-heure/`. Le ciel montre une seule heure, avec des nuages en volume plus petits, un vrai bleu de jour même en thème sombre, l'aube, le soir et la nuit. Une bande d'icônes résume la journée heure par heure, au-dessus des carrés d'ensoleillement. Températures et rafales des autres heures : exemples.
 - **Vent dans la 3D** (à valider) : direction sur 360°, glassy, offshore, side-off, side-on, onshore ; rides et clapot orientés, embruns qui partent avec le vent.
 - **Fluidité** : pentes calculées aux sommets, grain lu dans une image, qualité qui baisse seule si le téléphone peine. Temps par image environ 30 % plus court que la version validée (mesuré sans carte graphique). Mémoire réservée : environ 110 Mo (mesurée à la taille d'un téléphone, hors navigateur).
+- **Plantage** : la version avec le vent (110 Mo) faisait planter l'appli Claude à l'ouverture, cause non prouvée. Page d'origine remise sur la version validée ; **version légère** dans une page à part : environ 60 Mo, 2,5 fois plus rapide que la version validée, démarre en netteté réduite, message si le téléphone coupe la 3D. À essayer sur téléphone.
+- **Nuages mobiles** dans la maquette du ciel (demande du propriétaire) : ils défilent en continu et glissent d'une heure à l'autre.
 
 ## Maquette 3D : nouveau moteur de houle (29 décembre 2026, rien dans l'appli)
 
