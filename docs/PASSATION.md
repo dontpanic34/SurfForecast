@@ -70,6 +70,9 @@ Pas de ciel à 12 h en vue Dune sur son téléphone (bande unie au-dessus de la 
 5. Phrases : les nouvelles sont dans la maquette seulement. Celles proposées par l'IA (« Pas terrible aujourd'hui » et variantes) ne sont pas validées.
 6. Plus tard : vagues selon la marée pour chaque plage (il faut ses observations), navigation le long de la côte Montalivet → Le Verdon, choix de la barre du haut (A par défaut, B, C), site web après accord.
 
+### Vague produite par ChatGPT (29 décembre)
+`docs/maquettes/vagues/SurfLog-Vague-Unique.html` : une vague avec lèvre qui déroule (WebGL 1). Le propriétaire la trouve « pas mal ». Défauts : quadrillage dans l'eau derrière l'écume, ciel et sable lisses, une seule vague ; fluidité sur téléphone inconnue. Une tâche programmée à 20 h 51 (heure de Paris) doit l'essayer dans la maquette derrière un bouton, la vague actuelle restant par défaut. Ceci remplace la pause sur les vagues.
+
 ## 6. Comment travailler
 
 - GitHub : se connecter avec un compte qui a accès au dépôt (ou donner à l'IA un accès, sans coller de jeton dans le chat).

@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Vague avec lèvre reçue (docs/maquettes/vagues/), pas encore intégrée ; essai prévu à 20 h 51.
 - Passation écrite (docs/PASSATION.md), à tenir à jour après chaque modification.
 - Maquette (gen48) : en vue Dune, les oyats sont ceux de l'image fournie par le propriétaire (détourée : oyats_detoure.webp), balancés par le vent, assombris la nuit et sous la pluie. Pas encore dans l'appli.
 - Maquette (gen47) : retour aux nuages en volume habituels (les photos de nuages posées à plat sont retirées) ; le ciel reste plus grand. Pas encore dans l'appli.
