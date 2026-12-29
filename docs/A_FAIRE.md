@@ -2,6 +2,10 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Ordre demandé le 29 décembre
+1. **« Placer »** : livré dans la maquette ; au propriétaire de placer et de dire OK, puis relire `reglages/base`.
+2. **Vagues : en pause** (essai de lèvre qui casse, comparaison Eau A / B / C, écume de déferlante), à reprendre après.
+
 ## Retours sur la 1.0.1020 (faits dans la maquette, à porter dans l'appli après accord)
 
 | Retour | Maquette | Appli |

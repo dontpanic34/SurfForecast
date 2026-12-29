@@ -33,6 +33,7 @@
 - Couleurs des notes exactement celles de l'appli (« Parfait » en vert foncé).
 - Vent : « glassy, offshore, side-off, side-on, onshore » ou « vent de travers » ; **jamais « sideshore »** (l'appli l'écrit encore dans `DayPhrase.kt`, à corriger). Directions abrégées (ESE, SSO).
 - Réutiliser le code existant de la vue avancée (vent, trois traits de couleur `dayBandsInTimeOrder`), sans le recoder.
+- **Après chaque modification, mettre à jour ce fichier**, dans le même commit.
 - Économiser le quota.
 - Ne pas demander de secret dans le chat ; ne pas lire `/api/report`.
 
@@ -52,16 +53,19 @@ Pas de ciel à 12 h en vue Dune sur son téléphone (bande unie au-dessus de la 
 - Page en ligne, privée (visible par le propriétaire seulement) : https://claude.ai/artifact/FT9YU2Gfiv2mGdDSCbuJXG
 - Une IA qui n'est pas Claude ne peut pas l'ouvrir : lui donner le fichier `repere.html` de l'archive de la maquette (remise au propriétaire avec cette passation).
 - Sources : `docs/maquettes/journee-3d/` (`gen*.py` appliqués l'un après l'autre sur `src.html`, puis `build.py`). Le dépôt seul ne suffit pas à reconstruire la page : il faut l'archive (modèle, images, scripts de capture).
-- Contenu actuel : ligne de chiffres sur la plage (houle secondaire au-dessus de la houle, kJ au-dessus de la période, « 18 km/h rafales » au-dessus du vent), thème clair et sombre, soleil dans la carte Motivation, phrase colorée sans pastille, bouton qui fait défiler les phrases, Modèles en face du coef, hauteur de marée par appui long, horizon plus bas avec nuages en volume, vrai sable, oyats, textures d'eau et d'écume.
+- **Mode « Placer » (livré, à essayer par le propriétaire)** : bouton « Placer » sur la webcam ; chaque élément se déplace au doigt, taille par « − / + » ou pincement, hauteurs par les boutons ; « Remettre », « Tout remettre », « Copier mes réglages », « C'est OK ». Code : `placer.js` + `gen49.py`, test `test-placer.js`. Ses réglages se relisent dans la base de l'artefact : `db_get`, slug `75068b34-a4c5-4b3d-a992-9622142fcc9f`, chemin `reglages/base` (ou le texte copié qu'il colle dans le chat). Quand il dit OK, ils deviennent la base.
+- Oyats : presque immobiles par vent calme, couchés et agités à 40 km/h (`gen48.py`).
+- Eau : retour au rendu d'avant les textures Gemini (« moins joli »). Les essais B et C (`gen50.py`) sont en pause, sans bouton.
+- Contenu actuel : ligne de chiffres sur la plage (houle secondaire au-dessus de la houle, kJ au-dessus de la période, « 18 km/h rafales » au-dessus du vent), thème clair et sombre, soleil dans la carte Motivation, phrase colorée sans pastille, bouton qui fait défiler les phrases, Modèles en face du coef, hauteur de marée par appui long, horizon plus bas avec nuages en volume, vrai sable, oyats.
 
 ### Vues aériennes
 179 spots sur 180 générés (France, Espagne, Portugal, Maroc), scripts dans `docs/maquettes/journee-3d/cote/`, rapport dans `docs/COTE.md`. Les images ne sont pas dans le dépôt (les scripts les refont en une dizaine de minutes). Rien n'est branché dans l'appli. France : nettes ; ailleurs : floues, sans bâtiments. Legzira manque ; 17 spots ont des coordonnées loin du rivage.
 
 ## 5. Ce qui reste à faire, dans l'ordre
 
-1. **Mode « Placer » dans la maquette** (en cours au moment d'écrire ; vérifier `git log` pour savoir s'il a été livré). Le propriétaire déplace et redimensionne **chaque élément séparément** : courbes de houle, vent, marée ; heures, pastilles d'heures, icônes ; courbe de la semaine, flèches de vent, sélecteur de jour ; sur la 3D houle et période primaires et secondaires, kJ, rafales, vent. Boutons « Remettre », « C'est OK » (enregistre dans la base de l'artefact, `reglages/base`) et « Copier mes réglages ». Quand il dit OK, ces réglages deviennent la base.
-2. Oyats : réagir nettement plus au vent fort (couchés et agités), à peine par vent calme.
-3. **Vagues : en pause** à sa demande. Ensuite : il trouve l'eau avec les nouvelles textures « moins jolie qu'avant » (comparer : A eau d'avant, B eau nouvelle + écume d'avant, C eau nouvelle + écume dense `deferlante_gemini.webp`) ; il veut une **vraie lèvre qui casse** (surplomb, déroulé, embruns, face brillante, lèvre turquoise, eau claire au bord, sable mouillé), inspirée du niveau visuel d'Horizon Forbidden West, sans rien copier. Il essaie aussi de la faire produire par ChatGPT (fichier HTML WebGL 1 autonome avec `maj({hauteur, periode, vent, directionVent, maree, heure})`), à adapter quand il l'envoie.
+1. **« Placer »** : attendre qu'il place les éléments et dise OK ; relire `reglages/base` et en faire les valeurs de base de la maquette.
+2. **Vagues : en pause** à sa demande, à reprendre ensuite. Il trouve l'eau avec les nouvelles textures « moins jolie qu'avant » (à comparer : A eau d'avant, affichée aujourd'hui ; B eau nouvelle + écume d'avant ; C eau nouvelle + écume dense). C n'est pas fini : l'image `deferlante_gemini.webp` (dans `docs/maquettes/journee-3d/`, raccord à vérifier) n'est pas encore branchée.
+3. Il veut une **vraie lèvre qui casse** (surplomb, déroulé, embruns, face brillante, lèvre turquoise, eau claire au bord avec sable et caustiques, sable mouillé, scintillement), inspirée du niveau visuel d'Horizon Forbidden West, sans rien copier. Pas commencé. Il essaie aussi de la faire produire par ChatGPT (fichier HTML WebGL 1 autonome avec `maj({hauteur, periode, vent, directionVent, maree, heure})`), à adapter quand il l'envoie.
 4. Après son « go » : porter dans l'appli tous les retours (tableau de `docs/A_FAIRE.md`), le thème clair, le correctif du ciel, « Maint. » au lieu de « Now », le repère « 1 m » qui touche la courbe, la poignée qui doit agrandir marée, vent et houle. En pleine nuit, l'étiquette de hauteur recouvre le repère « 2 m ».
 5. Phrases : les nouvelles sont dans la maquette seulement. Celles proposées par l'IA (« Pas terrible aujourd'hui » et variantes) ne sont pas validées.
 6. Plus tard : vagues selon la marée pour chaque plage (il faut ses observations), navigation le long de la côte Montalivet → Le Verdon, choix de la barre du haut (A par défaut, B, C), site web après accord.
