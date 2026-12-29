@@ -4,7 +4,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 ## Prochaine version de l'APK (code écrit sur `unified` en local, attendre le « go » pour envoyer)
 
-- Écrit : vent de la vue avancée dans une pastille sous houle/période/vent ; barre des heures avancée réduite ; rangée de 7 jours ; « km/h » retiré ; grosses flèches de marée ; phrase seulement la nuit ; température de l'eau remontée.
+- Écrit : vent de la vue avancée dans une pastille sous houle/période/vent ; barre des heures avancée réduite ; rangée de 7 jours ; « km/h » retiré ; grosses flèches de marée ; phrase « Cette nuit… » retirée ; température de l'eau remontée.
 - Non écrit : soleils sur l'horizon (non validés ; le lever et le coucher sont dans la barre des heures).
 
 ## À trancher / valider par le propriétaire
