@@ -4,6 +4,7 @@
 ## Maquette 3D : les vagues cassent (29 décembre 2026, rien dans l'appli)
 
 - Sur les derniers 150 à 200 m (selon la hauteur) : face qui se redresse, lèvre jetée en avant, rouleau de mousse en volume ; la vague ouvre par sections.
+- Mousse refaite : bouillons en relief, creux bleutés, eau laiteuse derrière, rideau blanc sous la lèvre (plus de taches grises ni de pavés).
 
 ## Maquette 3D : artefacts corrigés (29 décembre 2026, rien dans l'appli)
 

@@ -52,9 +52,9 @@ float wave(vec2 p){
   float peaks=.6+.75*sn(vec2(p.x*.017+t*.04, phase(p)*.8+7.));
   float green=1.05*pow(H,1.5)*crest*shoal*sets*mix(peaks,1.,st);
   // La mousse : un rouleau bouillonnant, raide devant, qui s'étale derrière.
-  float boil=.6*sn(vec2(p.x*.17, p.y*.17+t*1.6))+.4*vn(vec2(p.x*.38, p.y*.38+t*2.4));
+  float boil=.7*sn(vec2(p.x*.14, p.y*.14+t*1.3))+.3*sn(vec2(p.x*.3, p.y*.3+t*2.));
   float prof=d<0.?exp(-pow(d/.035,2.)):exp(-d/.11);
-  float bore=(.7*H+.3)*prof*(.3+1.4*boil)*sets*smoothstep(-8.,60.,p.y);
+  float bore=(.7*H+.3)*prof*(.35+1.3*boil)*sets*smoothstep(-8.,60.,p.y);
   float y=mix(green,bore,smoothstep(.35,1.,st));
   // L'éclaboussure quand la lèvre retombe.
   y+=H*1.1*smoothstep(.2,.55,st)*(1.-smoothstep(.6,1.,st))*exp(-pow((d+.06)/.035,2.))*sn(vec2(p.x*.22,t*2.5));
@@ -72,6 +72,9 @@ float lipThrow(vec2 p){
 const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;varying vec2 B;${NOISE}${WAVE}
 void main(){float y=wave(a);B=a;P=vec3(a.x,y,a.y-lipThrow(a));gl_Position=m*vec4(P,1.);}`;
 const seaFS=`precision highp float;varying vec3 P;varying vec2 B;uniform vec3 eye;uniform float hole;${NOISE}${WAVE}
+// Bouillons en chou-fleur : des bosses rondes à trois tailles, sans grille visible.
+float billow(vec2 p){float a=.55,s=0.;mat2 r=mat2(.8,.6,-.6,.8);
+  for(int i=0;i<3;i++){s+=a*(1.-abs(2.*vn(p)-1.));p=r*p*2.15+9.2;a*=.5;}return s;}
 float cells(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=vec2(h21(i+g),h21(i+g+19.19));
     o=.5+.38*sin(t*.6+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}
@@ -123,11 +126,14 @@ void main(){
   float inside=smoothstep(0.,.1,st), sec=1., u=fract(phase(p));
   // Devant la lèvre, la face verte reste dans l'ombre : c'est elle qui montre le creux.
   col*=1.-.45*smoothstep(.0,.35,st)*(1.-smoothstep(.7,1.,st))*smoothstep(-.11,-.05,d0)*(1.-smoothstep(-.04,-.01,d0));
-  float foam=clamp(max(max(levre,curtain*(.55+.6*lace)),roll)+trail*.85,0.,1.)*smoothstep(0.,.6,H);
+  float foam=clamp(max(levre,roll)+trail*.85,0.,1.)*smoothstep(0.,.6,H);
   // Mousse résiduelle près du bord.
   foam=max(foam, (1.-smoothstep(0.,zb*.5,p.y))*smoothstep(.52,.74,lace*.7+fn*.4)*.55);
   // Moutons quand le vent est fort.
   foam=max(foam, smoothstep(.45,.85,wk)*smoothstep(.70,.80,fbm(p*.09+vec2(t*.5,t)))*.8);
+  // L'eau pleine de bulles, laiteuse, là où la vague vient de passer.
+  float aer=smoothstep(.45,1.,st)*smoothstep(-.09,-.02,d0)*(1.-smoothstep(.12,.55,d0))*smoothstep(0.,.6,H);
+  col=mix(col, vec3(.50,.76,.73), aer*(.25+.55*fn));
   // La mousse se déchire en dentelle ; dense à la lèvre, ajourée derrière.
   if(foam>.01 && far<1400.){
     vec2 w=p*.23+vec2(fn,lace)*1.6+vec2(0.,t*.12);
@@ -136,12 +142,17 @@ void main(){
     float torn=clamp(foam*(.35+1.1*web)+dense*.6,0.,1.);
     foam=mix(torn,foam,smoothstep(500.,1400.,far));
   }
-  // Embruns arrachés à la lèvre quand c'est gros.
-  foam=max(foam, smoothstep(.1,.5,st)*(1.-smoothstep(.8,1.,st))*exp(-pow((d0+.05)/.06,2.))*smoothstep(.42,.75,vn(p*1.1+vec2(t*3.,-t*2.)))*k);
-  vec3 white=mix(vec3(.72,.82,.86), vec3(.99,.99,.98), clamp(.45+.6*dif+.3*fbm(p*.4+vec2(0.,t)),0.,1.));
-  float grain=.65*vn(p*.45+vec2(t*.5,t*1.4))+.35*vn(p*1.1-vec2(t*1.1,t*.6));
-  white=mix(white,vec3(.97,.98,.98),.55*roll);
-  white*=1.-.22*(roll+curtain)*(1.-smoothstep(.2,.7,grain));
+  // Sous la lèvre : un rideau qui tombe en filets, dense en haut, sans pavés.
+  float fil=vn(vec2(p.x*.45, P.y*.16+t*3.));
+  foam=max(foam, curtain*(.72+.28*smoothstep(.2,.8,fil)));
+  // Bords effilochés par les bouillons, puis relief éclairé par le soleil ; les creux restent bleutés, jamais gris.
+  vec2 bp=p*.34+vec2(t*.35,t*.9);
+  float bb=billow(bp), lit=bb-billow(bp+vec2(-.22,.38));
+  bb=mix(.6,bb,k); lit*=k;
+  foam=smoothstep(.04,.96,foam*(1.+1.1*(bb-.6)));
+  float shade=clamp(.62+1.5*lit+.75*(bb-.55)+.18*dif,0.,1.);
+  vec3 white=mix(vec3(.66,.80,.86), vec3(1.,.995,.975), shade);
+  white+=.09*smoothstep(.62,.8,vn(p*1.7+vec2(t*2.,t*3.)))*k;
   col=mix(col, white, foam);
   // Le bord : la lame monte et redescend sur le sable avec chaque vague.
   // Continu d'un bout à l'autre : avec la phase « repliée », un rectangle de sable s'enfonçait dans l'eau.
