@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -140,7 +141,8 @@ fun SpotHeader(
                     }
                 }
             }
-            Box(modifier = Modifier.width(44.dp), contentAlignment = Alignment.Center) { themeToggle() }
+            // Pas de largeur fixe : en affichage Simple il y a deux boutons (thème et Réglages), une case de 44 dp cachait le second.
+            Box(modifier = Modifier.widthIn(min = 44.dp), contentAlignment = Alignment.Center) { themeToggle() }
         }
     }
 }

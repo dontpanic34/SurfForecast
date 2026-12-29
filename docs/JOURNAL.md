@@ -1,6 +1,14 @@
 # Journal des modifications
 
 
+## APK 1.0.1012 (unified) : l'horizon suit la houle, la mer suit le vent
+
+- Fond « Photos » : la courbe de houle est l'horizon. Sous elle, un plan d'eau sans vague dont l'état suit le vent de chaque heure (glassy, peu venté, venté, démonté), toute la journée d'un coup d'œil. Les 16 photos de vagues sont retirées.
+- Bande des vents sous la mer : une colonne toutes les 2 heures (heure, flèche, force), l'heure choisie en bleu avec sa direction. Axe régulier (une case par heure sur 24 h) : la nuit n'est plus regroupée par 3 h sur ce graphique.
+- La rangée de vent dans le ciel et le ruban du jour sont retirés ; les heures du lever et du coucher restent écrites sous les vents.
+- En-tête : direction en petit devant la force du vent, rafale en petit après l'unité (« raf. »).
+- Bouton Réglages de nouveau visible à côté du thème (il était caché par une case de 44 dp).
+
 ## APK 1.0.1011 (unified) : la journée en 3 couches avec les 16 photos de mer
 
 - Nouveau fond « Photos » (⚙ › Fond, choisi par défaut ; le réglage repart de zéro sous une nouvelle clé `simple_bg2`) : la photo de mer de l'heure choisie sous un horizon fixe (40 % sous la ligne des 3 m), choisie selon la taille (petite < 0,8 m, moyenne < 1,8 m, grosse < 3,2 m, énorme) et le vent (glassy sous 8 km/h, sinon offshore, side-shore ou onshore selon la plage), avec un fondu de 0,4 s quand elle change. 16 images (ChatGPT, réduites à 1080 × 480, 835 Ko) dans `composeResources/drawable/mer_*.webp`.

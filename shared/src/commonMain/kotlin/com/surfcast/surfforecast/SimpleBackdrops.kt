@@ -9,8 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -176,53 +174,37 @@ internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, n
 }
 
 /**
- * Fond Photos (P) : la photo de mer de l'heure choisie (docs/maquettes/images-generees/mer, ChatGPT), choisie selon la taille
- * des vagues (petite < 0,8 m, moyenne < 1,8 m, grosse < 3,2 m, énorme) et le vent (glassy sous 8 km/h, sinon offshore,
- * side-shore ou onshore selon l'orientation de la plage). L'horizon est tout en haut de chaque photo.
+ * Fond Photos (P) : l'horizon est la courbe de houle, et la mer est un plan d'eau sans vague dont l'état suit le vent
+ * (glassy, peu venté, venté, démonté : 4 photos ChatGPT et 3 intermédiaires, `eau_<km/h>`). Toute la journée se lit
+ * d'un coup d'œil : chaque tranche de la largeur prend le vent de son heure.
  */
-internal fun seaPhotoKey(hour: HourlyUiModel, beachFacing: Int?): String {
-    val h = hour.waveHeight
-    val size = when { h < 0.8 -> "petite"; h < 1.8 -> "moyenne"; h < 3.2 -> "grosse"; else -> "enorme" }
-    val wind = if (windFeelKmh(hour) < 8) "glassy"
-        else when (windDirectionClass(hour.windDirectionStr, beachFacing)) { 0 -> "offshore"; 1 -> "sideshore"; else -> "onshore" }
-    return "${size}_$wind"
-}
-
-private fun seaRes(key: String) = when (key) {
-    "petite_glassy" -> Res.drawable.mer_petite_glassy; "petite_offshore" -> Res.drawable.mer_petite_offshore
-    "petite_onshore" -> Res.drawable.mer_petite_onshore; "petite_sideshore" -> Res.drawable.mer_petite_sideshore
-    "moyenne_glassy" -> Res.drawable.mer_moyenne_glassy; "moyenne_offshore" -> Res.drawable.mer_moyenne_offshore
-    "moyenne_onshore" -> Res.drawable.mer_moyenne_onshore; "moyenne_sideshore" -> Res.drawable.mer_moyenne_sideshore
-    "grosse_glassy" -> Res.drawable.mer_grosse_glassy; "grosse_offshore" -> Res.drawable.mer_grosse_offshore
-    "grosse_onshore" -> Res.drawable.mer_grosse_onshore; "grosse_sideshore" -> Res.drawable.mer_grosse_sideshore
-    "enorme_glassy" -> Res.drawable.mer_enorme_glassy; "enorme_offshore" -> Res.drawable.mer_enorme_offshore
-    "enorme_onshore" -> Res.drawable.mer_enorme_onshore; else -> Res.drawable.mer_enorme_sideshore
-}
-
-/** La photo de mer affichée, la précédente pendant le fondu (0,4 s) et l'avancée du fondu (1 = fini). */
-internal class SeaPhotos(val cur: ImageBitmap, val prev: ImageBitmap?, val t: Float)
+internal val WATER_LEVELS = listOf(4f, 8f, 13f, 19f, 24f, 31f, 38f)
 
 @Composable
-internal fun rememberSeaPhotos(key: String): SeaPhotos {
-    var shown by remember { mutableStateOf(key) }
-    var prev by remember { mutableStateOf<String?>(null) }
-    val t = remember { Animatable(1f) }
-    LaunchedEffect(key) {
-        if (key != shown) { prev = shown; shown = key; t.snapTo(0f); t.animateTo(1f, tween(400)); prev = null }
-    }
-    val cur = imageResource(seaRes(shown))
-    val pv = prev?.let { imageResource(seaRes(it)) }
-    return SeaPhotos(cur, pv, t.value)
-}
+internal fun rememberWaterImages(): List<ImageBitmap> = listOf(
+    imageResource(Res.drawable.eau_4), imageResource(Res.drawable.eau_8), imageResource(Res.drawable.eau_13),
+    imageResource(Res.drawable.eau_19), imageResource(Res.drawable.eau_24), imageResource(Res.drawable.eau_31),
+    imageResource(Res.drawable.eau_38)
+)
 
-/** Une image qui couvre le rectangle, calée EN HAUT (l'horizon de la photo reste sur le haut du rectangle). */
-internal fun DrawScope.drawCoverTop(img: ImageBitmap, left: Float, top: Float, w: Float, h: Float, alpha: Float = 1f) {
-    if (img.width < 2 || w < 1f || h < 1f) return
-    val sc = maxOf(w / img.width, h / img.height)
-    val dw = img.width * sc; val dh = img.height * sc
-    clipRect(left, top, left + w, top + h) {
-        drawImage(img, IntOffset.Zero, IntSize(img.width, img.height),
-            IntOffset((left + (w - dw) / 2f).roundToInt(), top.roundToInt()), IntSize(dw.roundToInt(), dh.roundToInt()),
-            alpha = alpha, filterQuality = FilterQuality.Medium)
+/** Dessine la mer dans le rectangle (0, [top]) – (largeur, bas) ; [windAt] donne le vent (km/h) à une position x. */
+internal fun DrawScope.drawWindWater(images: List<ImageBitmap>, top: Float, windAt: (Float) -> Float) {
+    val w = size.width; val h = size.height - top
+    if (h < 1f || images.any { it.width < 2 }) { drawRect(Color(0xFF4E8085), Offset(0f, top), Size(w, h.coerceAtLeast(0f))); return }
+    val step = 6.dp.toPx().roundToInt().coerceAtLeast(2)
+    val dstOffset = IntOffset(0, top.roundToInt()); val dstSize = IntSize(w.roundToInt(), h.roundToInt())
+    fun draw(img: ImageBitmap, alpha: Float) = drawImage(img, IntOffset.Zero, IntSize(img.width, img.height), dstOffset, dstSize,
+        alpha = alpha, filterQuality = FilterQuality.Medium)
+    var x = 0
+    while (x < w) {
+        val v = windAt(x + step / 2f).coerceIn(WATER_LEVELS.first(), WATER_LEVELS.last())
+        var i = 0
+        while (i < WATER_LEVELS.size - 2 && v > WATER_LEVELS[i + 1]) i++
+        val t = ((v - WATER_LEVELS[i]) / (WATER_LEVELS[i + 1] - WATER_LEVELS[i])).coerceIn(0f, 1f)
+        clipRect(x.toFloat(), top, minOf(w, (x + step).toFloat()), size.height) {
+            draw(images[i], 1f)
+            if (t > 0.01f) draw(images[i + 1], t)
+        }
+        x += step
     }
 }

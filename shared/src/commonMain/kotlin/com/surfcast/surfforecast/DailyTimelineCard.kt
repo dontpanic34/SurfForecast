@@ -20,6 +20,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -70,9 +71,8 @@ import kotlin.math.sin
 private const val SELECTED_WIND_DROP = 9 // la colonne de vent de l'heure choisie descend de ce nombre de dp pour la repérer
 private const val WIND_ROW_H = 46 + SELECTED_WIND_DROP
 // Simple : deux lignes, en haut le vent de l'heure choisie (seul sur sa ligne), dessous les autres heures.
-private const val WIND_ROW_H_SIMPLE = 64
-private const val WIND_SEL_LINE = 30
-// Simple : la marée est posée au bas de la mer, sur ce nombre de dp (l'eau descend sur un sable fixe).
+private const val SIMPLE_WIND_BAND_DP = 84 // Simple : la bande des vents sous la mer (heure, flèche, force)
+
 private const val SIMPLE_TIDE_DP = 52f
 private const val PLOT_TOP = 18      // haut de la zone de courbe (dp)
 private const val PLOT_BOTTOM_MARGIN = 8 // marge sous la courbe (dp) ; la hauteur du graphique vient des réglages (SkyGraphSettings)
@@ -374,7 +374,9 @@ private fun DailyTimelineBody(
         val wPx = with(density) { maxWidth.toPx() }
         val pad = with(density) { SIDE_PAD.dp.toPx() }
         // Même ligne de temps que la barre d'Actuellement : heures du jour une par une, nuit par blocs de 3 heures.
-        val cells = remember(hours, sunInfo) { buildTimeCells(hours, sunInfo) }
+        // Simple : une case par heure sur toute la journée, pour que les vents (toutes les 2 heures) soient à intervalles égaux.
+        val evenAxis = SkyGraphSettings.simpleView
+        val cells = remember(hours, sunInfo, evenAxis) { buildTimeCells(hours, if (evenAxis) null else sunInfo) }
         fun xOf(h: Float) = pad + (wPx - 2 * pad) * timeFraction(cells, hours, h.toDouble())
         // Le milieu de l'heure [h, h+1) : là où se pose son point, comme son curseur dans la barre d'Actuellement.
         fun xHr(h: Float) = xOf(h + 0.5f)
@@ -416,17 +418,14 @@ private fun DailyTimelineBody(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 // --- Vent : une flèche par case de la ligne de temps (heure du jour ou bloc de nuit), comme la barre d'Actuellement ---
-                val windRow: @Composable () -> Unit = { Box(modifier = Modifier.fillMaxWidth().height((if (SkyGraphSettings.simpleView) WIND_ROW_H_SIMPLE else WIND_ROW_H).dp)) {
+                val windRow: @Composable () -> Unit = { Box(modifier = Modifier.fillMaxWidth().height(WIND_ROW_H.dp)) {
                     val inner = wPx - 2 * pad
                     val cellW = if (cells.isEmpty()) 0f else inner / cells.size
-                    val simple = SkyGraphSettings.simpleView
                     val selK = cells.indexOfFirst { selectedIndex in it.first..it.last }
                     for ((k, cell) in cells.withIndex()) {
                         val idx = cell.representativeIndex()
                         val hourly = hours.getOrNull(idx) ?: continue
                         val isSel = selectedIndex in cell.first..cell.last
-                        // Simple : une flèche toutes les 2 heures sur la ligne du bas ; celle de l'heure choisie est seule sur la ligne du haut.
-                        if (simple && !isSel && hourly.rawTime.hour % 2 != 0) continue
                         key(k) {
                             val dirFr = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
                             val color = windFeelColor(hourly, beachFacing, surferLevel)
@@ -434,37 +433,27 @@ private fun DailyTimelineBody(
                             val rotation = (SurfUnitsHelper.cardinalToDegrees(dirFr) + 180f) % 360f
                             // L'heure choisie : colonne plus large (direction et vitesse), un peu plus bas, soulignée ; les autres : flèche et vitesse.
                             val itemW = if (isSel) 36.dp else with(density) { cellW.toDp() }
-                            // Simple : les chiffres en blanc avec une ombre nette (lisibles sur le ciel clair comme sombre), la flèche garde la couleur du vent.
-                            val numColor = if (simple) Color.White else textColor
-                            val numStyle = if (simple) TextStyle(shadow = androidx.compose.ui.graphics.Shadow(Color(0xE60B1624), Offset(0f, 1f), 3f)) else TextStyle.Default
-                            val fs = if (isSel) windFont else if (simple) 9.5f else 8.5f
-                            val drop by animateDpAsState(if (isSel && !simple) SELECTED_WIND_DROP.dp else 0.dp, label = "windDrop")
+                            val fs = if (isSel) windFont else 8.5f
+                            val drop by animateDpAsState(if (isSel) SELECTED_WIND_DROP.dp else 0.dp, label = "windDrop")
                             val cx = pad + cellW * (k + 0.5f)
                             Column(
-                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt(), drop.roundToPx() + (if (simple && !isSel) WIND_SEL_LINE.dp.roundToPx() else 0)) }.width(itemW),
+                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt(), drop.roundToPx()) }.width(itemW),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * (if (simple) (if (isSel) 1.2f else 1.15f) else windArrowScale(windFeelKmh(hourly)))).dp)
-                                if (isSel && !simple) Text(dirFr, fontSize = fs.sp, fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, lineHeight = (fs + 2f).sp)
+                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * windArrowScale(windFeelKmh(hourly))).dp)
+                                if (isSel) Text(dirFr, fontSize = fs.sp, fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, lineHeight = (fs + 2f).sp)
                                 Text(
-                                    SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = (if (simple && isSel) fs + 1.5f else fs).sp,
-                                    fontWeight = if (simple && isSel) FontWeight.Black else FontWeight.ExtraBold, color = numColor, maxLines = 1, softWrap = false,
-                                    lineHeight = (fs + 2f).sp, style = numStyle
+                                    SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = fs.sp,
+                                    fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, softWrap = false, lineHeight = (fs + 2f).sp
                                 )
-                                if (isSel && !simple) Box(modifier = Modifier.padding(top = 2.dp).width(16.dp).height(2.dp).background(textColor, RoundedCornerShape(1.dp)))
+                                if (isSel) Box(modifier = Modifier.padding(top = 2.dp).width(16.dp).height(2.dp).background(textColor, RoundedCornerShape(1.dp)))
                             }
                         }
                     }
                 } }
                 val simpleSky = SkyGraphSettings.simpleView
-                // Simple : le vent est posé juste au-dessus de la ligne des 3 m ; on n'ajoute du ciel que s'il n'y tient pas.
                 val baseH = SkyGraphSettings.dayPlotDp() + (if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day") DayFill.extraDp else 0f)
-                val dayMax = (hours.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(3.0)
-                // Le haut de la courbe (houle la plus haute, au moins 3 m) avec une petite marge : le vent reste toujours au-dessus.
-                val y3Base = PLOT_TOP + (baseH - PLOT_TOP) * (1f - swellAxisFraction(dayMax)) - (if (SkyGraphSettings.simpleView && dayMax > 3.0) 6f else 0f)
-                val windRowH = if (simpleSky) WIND_ROW_H_SIMPLE else WIND_ROW_H
-                val skyExtra = if (simpleSky) (windRowH + 2 - y3Base.toInt()).coerceAtLeast(0) else 0
-                val windTopDp = if (simpleSky) (y3Base + skyExtra - windRowH - 2).coerceAtLeast(0f) else 0f
+                val skyExtra = 0
                 if (!simpleSky) windRow()
 
                 // --- Courbe sur son fond météo ---
@@ -491,9 +480,8 @@ private fun DailyTimelineBody(
                     val extPx = 0f
                     val topPx = with(density) { (PLOT_TOP + skyExtra).dp.toPx() }
                     val bottomPx = with(density) { plotBottomDp.dp.toPx() }
-                    // Fond Photos : la photo de mer de l'heure choisie sous un horizon fixe, la courbe dans le ciel au-dessus.
+                    // Fond Photos : la courbe de houle est l'horizon, la mer en dessous suit le vent.
                     val photoBg = simpleSky && SkyGraphSettings.simpleBg == "P"
-                    val photoHz = photoHorizon(topPx, bottomPx, with(density) { (plotHdp + tideDp).dp.toPx() })
                     // La scène du ciel ; [ey] et [ex] la décalent quand elle est dessinée derrière tout l'encart (Simple).
                     val sceneFor: (androidx.compose.ui.geometry.Size, Float, Float) -> SkyScene = { size, ey, ex ->
                         val xs = FloatArray(hours.size) { ex + xHr(hours[it].rawTime.hour.toFloat()) }
@@ -511,7 +499,7 @@ private fun DailyTimelineBody(
                             if (alt >= 0f) {
                                 val sizePx = with(density) { 30.dp.toPx() }
                                 // Le soleil reste dans le ciel : au plus bas, juste au-dessus de la ligne d'eau.
-                                val waterline = if (photoBg) photoHz else bottomPx - (bottomPx - topPx) * waterF
+                                val waterline = bottomPx - (bottomPx - topPx) * waterF
                                 val horizon = waterline - with(density) { 18.dp.toPx() }
                                 val zenith = topPx + with(density) { 6.dp.toPx() }
                                 val cy = horizon - (horizon - zenith) * alt
@@ -523,8 +511,7 @@ private fun DailyTimelineBody(
                             top = if (simpleSky) 0f else extPx + topPx, bottom = ey + extPx + bottomPx,
                             cover = cover, rain = rain, snow = snow, suns = suns,
                             animate = hours.any { rainAmountForCode(it.weatherCode) > 0f || snowAmountForCode(it.weatherCode) > 0f },
-                            skyHeight = if (photoBg) photoHz + with(density) { 8.dp.toPx() } + ey
-                                else (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx + ey else 0f)
+                            skyHeight = (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx + ey else 0f)
                         )
                     }
                     if (simpleSky) {
@@ -540,9 +527,8 @@ private fun DailyTimelineBody(
                         bgKind = if (simpleSky && SkyGraphSettings.simpleBg == "C") hours.getOrNull(selectedIndex)?.let { surfaceKind(it, beachFacing) } else null,
                         graphImages = if (simpleSky && SkyGraphSettings.simpleBg == "C") rememberGraphBgImages() else null,
                         cursorX = if (simpleSky) dragX.value else null,
-                        seaPhotos = if (photoBg) rememberSeaPhotos(hours.getOrNull(selectedIndex)?.let { seaPhotoKey(it, beachFacing) } ?: "moyenne_glassy") else null
+                        water = if (photoBg) rememberWaterImages() else null
                     )
-                    if (simpleSky) Box(modifier = Modifier.offset(y = windTopDp.dp)) { windRow() }
                     // Simple : la température de l'eau en bas à droite de la mer (plus de « eau 13° » dans le haut).
                     if (simpleSky) (hours.getOrNull(selectedIndex)?.seaTemperature ?: hours.firstNotNullOfOrNull { it.seaTemperature })?.let { t ->
                         Text("🌡 ${t.roundToInt()}°", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFD8F1F4),
@@ -761,28 +747,52 @@ private fun DailyTimelineBody(
                         }
                     }
                 }
-                // Simple : le ruban du jour sous la mer (il remplace la barre des heures d'Actuellement) : nuit sombre, lever et coucher
-                // dorés avec leur heure, journée claire.
+                // Simple : la bande des vents sous la mer. Une colonne toutes les 2 heures (heure, flèche, force) ; l'heure choisie
+                // en bleu, avec sa direction. Le lever et le coucher sont écrits en bas, à leur place sur l'axe.
                 if (SkyGraphSettings.simpleView) {
-                    val ribStyle = TextStyle(color = Color(0xFF3B2A0A), fontSize = 8.5.sp, fontWeight = FontWeight.ExtraBold)
-                    Canvas(modifier = Modifier.fillMaxWidth().height(11.dp)) {
-                        var h = 0f
-                        while (h < 24f) {
-                            val m = h + 0.125f
-                            val c = when {
-                                m < sunrise - 0.5f || m > sunset + 0.5f -> Color(0xFF1A2533)
-                                abs(m - sunrise) < 1f || abs(m - sunset) < 1f -> Color(0xFFE0A74A)
-                                else -> Color(0xFFF2D27A)
+                    Box(modifier = Modifier.fillMaxWidth().height(SIMPLE_WIND_BAND_DP.dp).background(Color(0xFF14252F))) {
+                        val inner = wPx - 2 * pad
+                        val cellW = if (cells.isEmpty()) 0f else inner / cells.size
+                        val selK = cells.indexOfFirst { selectedIndex in it.first..it.last }
+                        for ((k, cell) in cells.withIndex()) {
+                            val hourly = hours.getOrNull(cell.representativeIndex()) ?: continue
+                            val isSel = k == selK
+                            val h = hourly.rawTime.hour
+                            // Les voisines d'une heure impaire choisie s'effacent pour lui laisser la place.
+                            if (!isSel && (h % 2 != 0 || abs(k - selK) == 1)) continue
+                            val dirFr = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
+                            val color = SurfUnitsHelper.windTextColor(windFeelColor(hourly, beachFacing, surferLevel), true)
+                            val rotation = (SurfUnitsHelper.cardinalToDegrees(dirFr) + 180f) % 360f
+                            val day = h + 0.5f > sunrise && h + 0.5f < sunset
+                            val ink = if (isSel) Color(0xFF0B1F2C) else Color.White
+                            val itemW = if (isSel) 32.dp else 28.dp
+                            val cx = pad + cellW * (k + 0.5f)
+                            Column(
+                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt().coerceIn(0, (wPx - itemW.toPx()).roundToInt()), 2.dp.roundToPx()) }
+                                    .width(itemW).background(if (isSel) Color(0xFF93DCFF) else Color.Transparent, RoundedCornerShape(12.dp))
+                                    .padding(vertical = 3.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text("${h}h", fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
+                                    color = if (isSel) ink else if (day) Color(0xFFFFD58A) else Color(0xFF93A6B4))
+                                Box(modifier = Modifier.height(20.dp), contentAlignment = Alignment.Center) {
+                                    NavArrow(if (isSel) Color(0xFF0B1F2C) else color, rotation, 15.dp)
+                                }
+                                if (isSel) Text(dirFr, fontSize = 8.5.sp, lineHeight = 10.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1, softWrap = false)
+                                Text(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = if (isSel) 12.5.sp else 11.5.sp,
+                                    lineHeight = 14.sp, fontWeight = FontWeight.Black, color = ink, maxLines = 1, softWrap = false)
                             }
-                            val x0 = xOf(h); val x1 = xOf(h + 0.25f)
-                            if (x1 > x0) drawRect(c, Offset(x0, 0f), androidx.compose.ui.geometry.Size(x1 - x0 + 0.5f, size.height))
-                            h += 0.25f
                         }
-                        fun clock(v: Float): String { val hh = v.toInt(); val mm = ((v - hh) * 60).roundToInt().coerceAtMost(59); return "$hh:" + mm.toString().padStart(2, '0') }
-                        for ((v, t) in listOf(sunrise to "↑" + clock(sunrise), sunset to clock(sunset) + "↓")) {
-                            val lay = textMeasurer.measure(t, ribStyle)
-                            val x = (xOf(v) - lay.size.width / 2f).coerceIn(2f, size.width - lay.size.width - 2f)
-                            drawText(lay, topLeft = Offset(x, (size.height - lay.size.height) / 2f))
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val style = TextStyle(color = Color(0xFFFFD58A), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            fun clockText(v: Float): String { val hh = v.toInt(); val mm = ((v - hh) * 60).roundToInt().coerceAtMost(59); return "$hh:" + mm.toString().padStart(2, '0') }
+                            val unit = textMeasurer.measure(SurfUnitsHelper.getWindUnitSymbol(windUnit), style.copy(color = Color(0xFF93A6B4)))
+                            drawText(unit, topLeft = Offset(8.dp.toPx(), size.height - unit.size.height - 2.dp.toPx()))
+                            for ((v, label) in listOf(sunrise to "☀ ↑ " + clockText(sunrise), sunset to "☀ ↓ " + clockText(sunset))) {
+                                val lay = textMeasurer.measure(label, style)
+                                val x = (xOf(v) - lay.size.width / 2f).coerceIn(2f, size.width - lay.size.width - 2f)
+                                drawText(lay, topLeft = Offset(x, size.height - lay.size.height - 2.dp.toPx()))
+                            }
                         }
                     }
                 }
@@ -816,7 +826,7 @@ private fun DailyCurveCanvas(
     // Fond Graphique (C) : l'état du plan d'eau de l'heure choisie (0 lisse, 1 ridé, 2 haché) ; null = rien.
     bgKind: Int? = null,
     graphImages: GraphBgImages? = null,
-    seaPhotos: SeaPhotos? = null,
+    water: List<ImageBitmap>? = null,
     // Simple : la position du doigt quand il glisse (le trait suit le doigt) ; null = le trait est sur l'heure choisie.
     cursorX: Float? = null
 ) {
@@ -832,15 +842,7 @@ private fun DailyCurveCanvas(
         val bottom = plotBottomDp.dp.toPx()
         // Simple : l'eau continue sous le zéro de la houle jusqu'en bas (la marée s'y pose sur le sable).
         val fillBottom = if (SkyGraphSettings.simpleView) size.height else bottom
-        // Fond Photos : la courbe va de l'horizon (0 m) à la ligne des 3 m, toujours dans le ciel.
-        val photoHz = if (seaPhotos != null) photoHorizon(top, bottom, size.height) else 0f
-        val y3 = bottom - (bottom - top) * swellAxisFraction(3.0)
-        fun yOf(v: Double): Float = if (seaPhotos == null) bottom - (bottom - top) * swellAxisFraction(v)
-            else (photoHz - 8.dp.toPx() - (photoHz - 8.dp.toPx() - y3) * swellAxisFraction(v) / swellAxisFraction(3.0)).coerceAtLeast(y3 - 6.dp.toPx())
-        if (seaPhotos != null) {
-            seaPhotos.prev?.let { drawCoverTop(it, 0f, photoHz, size.width, size.height - photoHz) }
-            drawCoverTop(seaPhotos.cur, 0f, photoHz, size.width, size.height - photoHz, if (seaPhotos.prev != null) seaPhotos.t else 1f)
-        }
+        fun yOf(v: Double): Float = bottom - (bottom - top) * swellAxisFraction(v)
 
         if (!SkyGraphSettings.simpleView) gridValues.forEach { v ->
             val y = yOf(v)
@@ -869,7 +871,40 @@ private fun DailyCurveCanvas(
                 lineTo(line.last().x, fillBottom)
                 close()
             }
-            if (skyImages != null && seaPhotos == null) {
+            if (water != null) {
+                // La mer : un plan d'eau dont l'état suit le vent, heure par heure, coupé à la courbe de houle.
+                fun windAt(x: Float): Float {
+                    if (x <= pts.first().x) return windFeelKmh(hours.first()).toFloat()
+                    for (i in 1 until pts.size) if (x <= pts[i].x) {
+                        val f = ((x - pts[i - 1].x) / (pts[i].x - pts[i - 1].x).coerceAtLeast(1e-3f)).coerceIn(0f, 1f)
+                        val a = windFeelKmh(hours[i - 1]).toFloat()
+                        return a + (windFeelKmh(hours[i]).toFloat() - a) * f
+                    }
+                    return windFeelKmh(hours.last()).toFloat()
+                }
+                val horizon = Path().apply {
+                    moveTo(line.first().x, line.first().y)
+                    for (i in 1 until line.size) {
+                        val p = line[i - 1]; val c = line[i]; val mx = (p.x + c.x) / 2f
+                        cubicTo(mx, p.y, mx, c.y, c.x, c.y)
+                    }
+                }
+                clipPath(fill) {
+                    drawWindWater(water, yOf(3.0) - 6.dp.toPx(), ::windAt)
+                    // Une brume légère sous l'horizon, pour que la jonction avec le ciel ne fasse pas découpage.
+                    for ((width, a) in listOf(22f to 0.10f, 13f to 0.14f, 6f to 0.20f))
+                        drawPath(horizon, Color(0xFFC3CED6).copy(alpha = a), style = Stroke(width.dp.toPx()))
+                }
+                drawPath(horizon, Color(0xFF0B121A).copy(alpha = 0.40f), style = Stroke(4.6.dp.toPx(), cap = StrokeCap.Round))
+                if (rainActive) {
+                    fun surfaceY(x: Float): Float = curveYAt(line, x)
+                    val rainCurve = SkyCurve(
+                        FloatArray(hours.size) { pts[it].x }, FloatArray(hours.size) { rainAmountForCode(hours[it].weatherCode) },
+                        0.75f * (if (pts.size > 1) (pts.last().x - pts.first().x) / (pts.size - 1) else 30.dp.toPx())
+                    )
+                    drawRainRipples(fill, rainCurve, ::surfaceY, line.first().x, line.last().x, fillBottom, clock.value)
+                }
+            } else if (skyImages != null) {
                 val rainCurve = SkyCurve(
                     FloatArray(hours.size) { pts[it].x }, FloatArray(hours.size) { rainAmountForCode(hours[it].weatherCode) },
                     0.75f * (if (pts.size > 1) (pts.last().x - pts.first().x) / (pts.size - 1) else 30.dp.toPx())
@@ -1014,15 +1049,6 @@ internal fun hourIndexAt(x: Float, width: Float, count: Int): Int {
  * se resserre : de 2 à 6 m, moitié moins de hauteur par mètre ; au-delà de 6 m, un quart. Renvoie la position de [v] mètres
  * entre 0 (bas du graphique) et 1 (haut).
  */
-/**
- * Fond Photos : l'horizon de la photo de mer. La courbe de houle reste dans le ciel, entre la ligne des 3 m ([top] à [bottom] :
- * la zone de la courbe) et l'horizon, posé à 40 % de la hauteur sous la ligne des 3 m.
- */
-internal fun photoHorizon(top: Float, bottom: Float, fullH: Float): Float {
-    val y3 = bottom - (bottom - top) * swellAxisFraction(3.0)
-    return y3 + (fullH - y3) * 0.40f
-}
-
 internal fun swellAxisFraction(v: Double, fraction: Float = SkyGraphSettings.waterFraction): Float {
     val a = fraction / 2.0
     val f = when {
@@ -1241,17 +1267,16 @@ private fun SimpleHeader(
                 if (hasSecondary) Text("${hourly.secondaryPeriod.roundToInt()} s", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = violet, maxLines = 1)
             }
             Box(modifier = Modifier.width(1.dp).fillMaxHeight().background(onSurfaceColor.copy(alpha = 0.12f)))
-            // Vent
-            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                val wc = windFeelColor(hourly, beachFacing, surferLevel)
-                val wt = SurfUnitsHelper.windTextColor(wc, isDark)
+            // Vent : la direction en petit devant le chiffre, la rafale en petit après l'unité (retour du propriétaire).
+            Column(modifier = Modifier.weight(1.4f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(tr("Vent"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
+                val gust = hourly.windGustKmh.takeIf { it > hourly.windSpeedKmh }?.let { SurfUnitsHelper.formatWindValue(it, windUnit) }
                 Text(buildAnnotatedString {
+                    withStyle(SpanStyle(fontSize = 12.sp, color = mute)) { append(SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr) + " ") }
                     append(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit))
                     withStyle(SpanStyle(fontSize = 14.sp)) { append(" " + SurfUnitsHelper.getWindUnitSymbol(windUnit)) }
-                }, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1)
-                val gust = hourly.windGustKmh.takeIf { it > hourly.windSpeedKmh }?.let { " · " + tr("rafales") + " " + SurfUnitsHelper.formatWindValue(it, windUnit) }.orEmpty()
-                Text(SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr) + gust, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
+                    if (gust != null) withStyle(SpanStyle(fontSize = 10.5.sp, color = mute)) { append(" raf. $gust") }
+                }, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1, softWrap = false)
             }
         }
         if (dirOpen) {
