@@ -59,7 +59,7 @@ function draw(){const c=C[sel],x=X[sel],ph=essai?{nom:essai,miroir:false}:photo(
   +T('Gros, avec du vent de travers',44,873,40,900,'#ff9a1f','start',5)
   +T('Houle  '+c[4]+' kJ',178,918,27,600,'#dbe3ec')+T(c[2].toFixed(1).replace('.',',')+'<tspan font-size="32"> m</tspan>',165,973,52,800)+`<path transform="translate(240 958) rotate(115)" d="M0,-17 L13,13 L0,6 L-13,13 Z" fill="#fff"/>`
   +T('Période',448,918,27,600,'#dbe3ec')+T(c[3]+'<tspan font-size="32"> s</tspan>',448,973,52,800)
-  +T('Vent',718,918,27,600,'#dbe3ec')+T(c[5]+'<tspan font-size="32"> km/h</tspan>',718,973,52,800)+T(c[6]+' · '+sorte(c[6])+' · rafales '+c[7],718,1010,27,700,'#dbe3ec')
+  +T('Vent',718,918,27,600,'#dbe3ec')+T(c[5]+'<tspan font-size="32"> km/h</tspan>',718,973,52,800)+T(c[6]+' · '+sorte(c[6])+' · rafales '+c[7],708,1010,24,700,'#dbe3ec')
   +`<path d="M313 895V1018M583 895V1018" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>`;
  // houle : dans l'eau ; repères 3, 2, 1 m à gauche
  let h='';C.forEach((d,i)=>h+=(i?' L':'M')+X[i]+' '+yS(d[2]).toFixed(1));h='M20 '+yS(C[0][2])+' '+h.replace('M','L')+' L877 '+yS(C[C.length-1][2]);
