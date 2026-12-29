@@ -6,7 +6,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvre », faite dans la maquette (bouton « Vague », trois choix). Refaite d'après ses photos : un pic qui s'ouvre des deux côtés. À juger sur son téléphone (aspect et fluidité).
 
 ## Ordre des chiffres sur le sable (29 décembre, 21 h)
-Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle secondaire ; au bout la marée (de haut en bas : « Haute », 2 heures, jauge avec le temps restant entre une flèche en diagonale et le coef, 2 heures, « Basse » ; la prochaine en plus gros) ; plus de courbe de marée dans la carte ; titres Vent / Houle / Marée et séparateurs ; jours de la semaine cliquables. Fait dans la maquette ; à porter dans l'appli (remplace « disposition B »). Ses largeurs élargies dans « Placer » montrent des encarts à optimiser.
+Vent (flèche à gauche, km/h sous le chiffre, rafales tout en bas) ; houle primaire et période, puis kJ, puis houle secondaire ; au bout la marée (de haut en bas : « Haute », 2 heures, jauge avec le temps restant entre une flèche en diagonale et le coef, 2 heures, « Basse » ; la prochaine en plus gros) ; plus de courbe de marée dans la carte ; titres Vent / Houle / Marée et séparateurs ; jours de la semaine cliquables. Fait dans la maquette ; à porter dans l'appli (remplace « disposition B »). Ses largeurs élargies dans « Placer » montrent des encarts à optimiser.
 
 ## Maquette, en cours (29 décembre, 23 h)
 - Casse selon la période et jauge de marée : dans la maquette, à juger sur son téléphone.

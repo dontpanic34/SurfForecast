@@ -38,6 +38,7 @@
 - Maquette (gen88) : pause de la lueur à 0,5 s. Dans l'artefact. Trois agents lancés à sa demande : eau (gen90), point de vue de Soulac (gen89), images de la côte (branche locale, rien de poussé).
 - Maquette (gen91) : houle primaire et secondaire sur trois lignes, avec les degrés. Dans l'artefact.
 - Maquette (gen92) : deux houles plus grosses, sur toute la hauteur de l'encart. Dans l'artefact.
+- Maquette (gen93, essai) : encart vent réorganisé, kJ au-dessus de la direction pour les deux houles. Dans l'artefact.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).

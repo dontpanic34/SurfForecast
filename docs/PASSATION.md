@@ -130,6 +130,7 @@ Sa dernière demande de travail : « continuer tout le projet, pas juste la vagu
    - `gen88.py` (après gen87) : pause de la lueur ramenée à 0,5 s, à sa demande ; il la trouve jolie et fluide.
    - `gen91.py` (après gen88 ; 89 et 90 réservés aux agents), sa disposition des deux houles : 1. taille et période collées, 2. flèche, direction et degrés, 3. kJ.
    - `gen92.py` (après gen91), à sa demande : les deux houles descendent jusqu'au niveau de « Basse », taille et période en 48. C'est le maximum en largeur (« 4,4 m 16 s » laisse environ 3 px de chaque côté). Sa règle : ne pas hésiter à utiliser la hauteur libre du sable.
+   - `gen93.py` (après gen92), essai demandé : **vent** : flèche plus grosse tout à gauche, décollée du chiffre, chiffre en 72 sous le titre, km/h dessous, rafales tout en bas. **Deux houles** : kJ en deuxième ligne, direction et degrés en troisième, en 18 comme « Haute » et « Basse ».
 2. **« Placer »** : un enregistrement existe dans `reglages/base` (17 h 26 UTC, écran 411×764) : `{"el":{"rafales":{"s":1.001,"x":42,"y":106},"ventu":{"x":5,"y":-26},"ventv":{"x":-1,"y":-4}},"h":{},"v":1}`. Il n'a **pas** dit OK (peut-être un essai) : lui demander avant d'en faire la base, puis relire au cas où il aurait changé.
 3. **Eau** : affichée aujourd'hui = celle d'avant les textures Gemini. Comparaison à finir (A eau d'avant ; B eau nouvelle + écume d'avant ; C eau nouvelle + écume dense `deferlante_gemini.webp`, pas encore branchée).
 4. **Vues aériennes** : à essayer dans la maquette ; proposer les corrections de coordonnées des spots.
