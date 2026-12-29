@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## Maquette 3D : vagues affinées (29 décembre 2026, rien dans l'appli)
+
+- Pics et petite houle croisée, rides fines, écume en dentelle et embruns, ciel reflété, turquoise sous les crêtes. Fluidité sur téléphone à vérifier.
+
 ## Maquette 3D : la hauteur se voit (29 décembre 2026, rien dans l'appli)
 
 - Crêtes, faces sombres et écume accentuées selon la hauteur ; troisième vue « au ras des vagues ».

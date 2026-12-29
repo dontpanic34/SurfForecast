@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Montalivet en 3D</title><meta name="claude:search" content="Maquette animée d’une plage vue d’en haut : des vagues en 3D avancent et cassent sur une photo aérienne. Des curseurs règlent la houle, la période et le vent."><style>
 html,body{margin:0;height:100%;background:#0d1a22;color:#fff;font:15px system-ui,sans-serif;overflow:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(#3f6fa8 0%,#86a9c9 30%,#c3d3de 46%,#9fb8c9 60%)}
 .top{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top));text-shadow:0 1px 6px #0009}
 .top b{font-size:26px;display:block}
 #vue{position:fixed;right:12px;top:calc(14px + env(safe-area-inset-top));background:#08141fcc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:9px 14px;font:600 14px system-ui}
@@ -41,11 +41,20 @@ float wave(vec2 p){
   float shoal=1.+.55*exp(-pow((p.y-zb)/55.,2.));
   float broken=mix(.38,1.,smoothstep(zb*.55,zb,p.y));
   float sets=.7+.45*vn(vec2(p.x*.006, phase(p)*.77));
-  return 1.05*pow(H,1.5)*crest*shoal*broken*sets*smoothstep(-5.,40.,p.y);
+  float peaks=.5+.95*vn(vec2(p.x*.021+t*.05, phase(p)*.9+7.));
+  float u2=fract(phase(p)*1.73 - p.x*.0071 + .35*vn(p*.018));
+  float cross=pow(.5+.5*cos(6.28318*u2),3.)*(.6+.8*vn(p*.03+t*.1));
+  return (1.05*pow(H,1.5)*crest*shoal*broken*sets*peaks + .34*H*cross*(1.-.6*crest))*smoothstep(-5.,40.,p.y);
 }`;
 const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;${NOISE}${WAVE}
 void main(){float y=wave(a);P=vec3(a.x,y,a.y);gl_Position=m*vec4(a.x,y,a.y,1.);}`;
 const seaFS=`precision highp float;varying vec3 P;uniform vec3 eye;${NOISE}${WAVE}
+float cells(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=vec2(h21(i+g),h21(i+g+19.19));
+    o=.5+.38*sin(t*.6+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}
+  return b-a;}
+vec3 sky(vec3 r){float y=clamp(r.y,0.,1.);vec3 c=mix(vec3(.74,.82,.88),vec3(.27,.48,.72),pow(y,.45));
+  vec2 q=r.xz/(y+.12);return mix(c,vec3(.93,.94,.96),smoothstep(.48,.8,fbm(q*.9+vec2(t*.01,0.)))*.7*(1.-y*.5));}
 void main(){
   vec2 p=P.xz; float e=1.2;
   float far=length(eye-P), e2=max(e,far*.0035), k=1./(1.+far/900.);
@@ -56,7 +65,10 @@ void main(){
   vec2 q=p*.16+vec2(t*.35,t*.6);
   float r=fbm(q), rx=fbm(q+vec2(.25,0.))-r, rz=fbm(q+vec2(0.,.25))-r;
   rx*=k; rz*=k;
-  vec3 n=normalize(vec3(-hx/e - rx*(.35+2.2*wk), 1., -hz/e - rz*(.35+2.2*wk)));
+  // Rides fines en deux tailles, qui courent dans des sens différents.
+  vec2 q2=p*.55+vec2(-t*.9,t*.7); float r2=vn(q2), ax=vn(q2+vec2(.3,0.))-r2, az=vn(q2+vec2(0.,.3))-r2;
+  float fine=k*k*(.16+.5*wk);
+  vec3 n=normalize(vec3(-hx/e - rx*(.5+2.2*wk) - ax*fine, 1., -hz/e - rz*(.5+2.2*wk) - az*fine));
   float depth=S*max(p.y,0.)+D0;
   vec3 col=mix(vec3(.36,.60,.56), vec3(.055,.33,.38), smoothstep(.6,3.,depth));
   col=mix(col, vec3(.035,.17,.27), smoothstep(3.,14.,depth));
@@ -67,7 +79,13 @@ void main(){
   // La face de la vague tournée vers la plage s'assombrit, le haut de la lèvre laisse passer le jour.
   col*=1.-clamp(.36+.04*H,0.,.56)*clamp(hz/e*2.2,0.,1.);
   col+=vec3(.05,.22,.17)*smoothstep(.45,1.1,h/max(1.05*pow(H,1.5),.1))*smoothstep(0.,.18,-hz/e);
-  col=mix(col, vec3(.55,.70,.82), clamp(fr,0.,.7));
+  // Turquoise translucide : la lumière traverse le haut de la face, juste sous la lèvre.
+  float thin=smoothstep(.35,.95,h/max(1.05*pow(H,1.5),.1))*smoothstep(-.02,.22,-hz/e);
+  col=mix(col, vec3(.16,.66,.55), thin*.65);
+  vec3 rr=reflect(-v,n); rr.y=abs(rr.y);
+  col=mix(col, sky(rr), clamp(fr*1.15+.04,0.,.75));
+  // Scintillement du soleil sur les rides.
+  col+=vec3(1.,.93,.8)*pow(max(dot(rr,sun),0.),260.)*1.4*k;
   col+=vec3(1.,.95,.85)*pow(max(dot(reflect(-sun,n),v),0.),90.)*.6;
   // Écume : la lèvre qui casse, puis la mousse laissée derrière la vague.
   float u=fract(phase(p)), zb=zBreak(p.x), inside=1.-smoothstep(zb*.96,zb*1.06,p.y);
@@ -84,7 +102,18 @@ void main(){
   foam=max(foam, (1.-smoothstep(0.,zb*.7,p.y))*smoothstep(.52,.74,lace*.7+fn*.4)*.55);
   // Moutons quand le vent est fort.
   foam=max(foam, smoothstep(.45,.85,wk)*smoothstep(.70,.80,fbm(p*.09+vec2(t*.5,t)))*.8);
-  col=mix(col, vec3(.93,.96,.97)*(.9+.12*max(dif,0.)), foam);
+  // La mousse se déchire en dentelle ; dense à la lèvre, ajourée derrière.
+  if(foam>.01 && far<1400.){
+    vec2 w=p*.23+vec2(fn,lace)*1.6+vec2(0.,t*.12);
+    float web=(1.-smoothstep(.0,.42,cells(w*.7)))*.7+(1.-smoothstep(.0,.5,cells(w*1.8+4.)))*.3;
+    float dense=smoothstep(.55,1.,foam);
+    float torn=clamp(foam*(.35+1.1*web)+dense*.6,0.,1.);
+    foam=mix(torn,foam,smoothstep(500.,1400.,far));
+  }
+  // Embruns arrachés à la lèvre quand c'est gros.
+  foam=max(foam, inside*sec*smoothstep(1.5,4.,H)*smoothstep(.9,.99,u)*smoothstep(.55,.8,vn(p*1.3+vec2(t*3.,-t*2.)))*k);
+  vec3 white=mix(vec3(.72,.82,.86), vec3(.99,.99,.98), clamp(.45+.6*dif+.3*fbm(p*.4+vec2(0.,t)),0.,1.));
+  col=mix(col, white, foam);
   // Le bord : la lame monte et redescend sur le sable avec chaque vague.
   // Continu d'un bout à l'autre : avec la phase « repliée », un rectangle de sable s'enfonçait dans l'eau.
   float up=pow(.5+.5*cos(6.28318*(phase(vec2(p.x,0.))-.22)),2.2);
@@ -93,7 +122,7 @@ void main(){
   float alpha=clamp(.45+d/28.,0.,1.);
   float lip=(1.-smoothstep(0.,2.5+3.*fn,d));
   col=mix(col,vec3(.95,.97,.97),lip); alpha=max(alpha,max(lip,foam));
-  col=mix(col,vec3(.42,.55,.65),smoothstep(500.,5500.,far)*.75);
+  col=mix(col,vec3(.62,.72,.80),smoothstep(700.,9000.,far)*.85);
   gl_FragColor=vec4(col,alpha);
 }`;
 const landVS=`attribute vec2 a;attribute float h;uniform mat4 m;varying vec2 P;varying float Y;void main(){P=a;Y=h;gl_Position=m*vec4(a.x,h,a.y,1.);}`;
@@ -177,7 +206,7 @@ if(Q.has('video'))document.querySelector('.pan').style.display='none';
 function draw(t){
   const d=Math.min(devicePixelRatio||1,1.6),w=innerWidth*d|0,h=innerHeight*d|0;
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
-  gl.viewport(0,0,w,h);gl.clearColor(.42,.55,.65,1);gl.clear(16384|256);
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(16384|256);
   const cam=camera(w/h);
   const run=(p,g)=>{gl.useProgram(p);gl.bindBuffer(34962,g.vb);gl.bindBuffer(34963,g.ib);
     const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,5126,false,0,0);
@@ -194,7 +223,7 @@ function draw(t){
   clean();textures(land);attr(land,'a',landG.vb,2);attr(land,'h',terr,1);gl.bindBuffer(34963,landG.ib);gl.drawElements(4,landG.n,5123,0);
   clean();textures(bati);attr(bati,'a',bpos,3);attr(bati,'s',bsh,1);gl.drawArrays(4,0,bn);
   clean();textures(trees);attr(trees,'a',tpos,3);attr(trees,'c',tcol,3,5121,true);gl.drawArrays(4,0,tn);
-  clean();gl.enable(3042);gl.blendFunc(770,771);run(sea,seaG);
+  clean();gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);run(sea,seaG);
 }
 // Le temps s'accumule : changer la période ne fait pas sauter les vagues de plus d'un cran.
 function loop(ms){if(aim!==null){zoom+=(aim-zoom)*.07;if(Math.abs(aim-zoom)<.002){zoom=aim;aim=null;}turn*=.93;}
