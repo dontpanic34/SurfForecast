@@ -268,6 +268,8 @@ fun DailyTimelineCard(
                         beachFacing = idealSwellDirection, surferLevel = surferLevel
                     )
                 }
+                // Simple : la rangée des jours (option A de la maquette) : un toucher affiche ce jour avec le même rendu.
+                if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleDayRow(groupedByDate, selectedDate, onSelectDate)
             }
             if (!isCollapsed && !SkyGraphSettings.simpleView) CardSettingsPanel("day")
         }
@@ -648,7 +650,7 @@ private fun DailyTimelineBody(
                             drawPath(line, Color.White.copy(alpha = 0.85f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx()))
                             for (m in tideMarks) {
                                 val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
-                                val txt = (if (m.high) "↑ " else "↓ ") + approx + mh + ":" + mm.toString().padStart(2, '0')
+                                val txt = approx + mh + ":" + mm.toString().padStart(2, '0')
                                 val w = textMeasurer.measure(txt, markStyle).size.width.toFloat()
                                 var tx = (xOf(m.hour) - w / 2f).coerceIn(left + 2.dp.toPx(), right - w - 2.dp.toPx())
                                 // L'heure de marée s'écarte des points Now et de l'heure choisie au lieu de passer dessous.
@@ -659,8 +661,17 @@ private fun DailyTimelineBody(
                                         tx = if (dx - gap - w >= left + 2.dp.toPx()) dx - gap - w else dx + gap
                                     }
                                 }
-                                val y = if (m.high) yAt(m.hour) - 4.dp.toPx() else yAt(m.hour) + 12.dp.toPx()
+                                val y = if (m.high) yAt(m.hour) + 17.dp.toPx() else yAt(m.hour) - 10.dp.toPx()
                                 drawText(textMeasurer, txt, Offset(tx, y - textMeasurer.measure(txt, markStyle).firstBaseline), style = markStyle)
+                                // La grosse flèche posée sur la courbe : vers le haut à la pleine mer, vers le bas à la basse mer.
+                                val ax = xOf(m.hour).coerceIn(left + 8.dp.toPx(), right - 8.dp.toPx())
+                                val ay = yAt(m.hour); val s = if (m.high) 1f else -1f; val u = 1.dp.toPx()
+                                val arrow = Path().apply {
+                                    moveTo(ax, ay - 8f * u * s); lineTo(ax + 7f * u, ay); lineTo(ax + 2.5f * u, ay); lineTo(ax + 2.5f * u, ay + 7f * u * s)
+                                    lineTo(ax - 2.5f * u, ay + 7f * u * s); lineTo(ax - 2.5f * u, ay); lineTo(ax - 7f * u, ay); close()
+                                }
+                                drawPath(arrow, Color(0xFF2E1F0A), style = androidx.compose.ui.graphics.drawscope.Stroke(2.2f * u))
+                                drawPath(arrow, Color.White)
                             }
                             fun upAt(h: Float) = tideCurve[seg(h) + 1].high
                             if (nowHour != null) {
@@ -756,7 +767,7 @@ private fun DailyTimelineBody(
                     }
                 }
                 // Simple : la bande des vents sous la mer. Une colonne toutes les 2 heures (heure, flèche, force) ; l'heure choisie
-                // en bleu, avec sa direction. Le lever et le coucher sont écrits en bas, à leur place sur l'axe.
+                // en bleu, avec sa direction.
                 if (SkyGraphSettings.simpleView) {
                     Box(modifier = Modifier.fillMaxWidth().height(SIMPLE_WIND_BAND_DP.dp).background(Color(0xFF14252F))) {
                         val inner = wPx - 2 * pad
@@ -791,16 +802,36 @@ private fun DailyTimelineBody(
                                     lineHeight = 13.sp, fontWeight = FontWeight.Black, color = ink, maxLines = 1, softWrap = false)
                             }
                         }
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            val style = TextStyle(color = Color(0xFFFFD58A), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                            val unit = textMeasurer.measure(SurfUnitsHelper.getWindUnitSymbol(windUnit), style.copy(color = Color(0xFF93A6B4)))
-                            drawText(unit, topLeft = Offset(5.dp.toPx(), 41.dp.toPx())) // juste sous le premier chiffre
-                        }
                     }
                 }
 
             }
 
+        }
+    }
+}
+
+/** Simple : les 7 jours à venir, avec la plus grosse houle de la journée (7 h à 20 h) ; le jour affiché est en bleu. */
+@Composable
+private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, selected: LocalDate, onSelect: (LocalDate) -> Unit) {
+    val today = nowLocalDateTime().date
+    val days = groupedByDate.keys.filter { it >= today }.sorted().take(7)
+    Row(modifier = Modifier.fillMaxWidth().background(Color(0xFF14252F)).padding(horizontal = 3.dp, vertical = 2.dp)) {
+        for (date in days) {
+            val isSel = date == selected
+            val hours = groupedByDate[date].orEmpty()
+            val height = (hours.filter { it.rawTime.hour in 7..20 }.ifEmpty { hours }).maxOfOrNull { it.waveHeight }
+            Column(
+                modifier = Modifier.weight(1f).clip(RoundedCornerShape(9.dp))
+                    .background(if (isSel) Color(0xFF93DCFF) else Color.Transparent)
+                    .clickable { onSelect(date) }.padding(vertical = 3.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(frenchShortDayName(date) + " " + date.dayOfMonth, fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.ExtraBold,
+                    maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color.White)
+                if (height != null) Text(formatDecimal(height, 1, ',') + " m", fontSize = 9.5.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold,
+                    maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color(0xFF93A6B4))
+            }
         }
     }
 }

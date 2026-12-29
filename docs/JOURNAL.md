@@ -1,9 +1,12 @@
 # Journal des modifications
 
 
-## APK 1.0.1015 (unified)
+## Prochaine version (unified) : écrite, pas encore envoyée
 
-- Lever et coucher du soleil retirés du bas de la bande des vents (demande du propriétaire), bande moins haute. Leur remplacement (soleils sur l'horizon) est en maquette, pas encore dans l'appli.
+- Rangée de 7 jours sous les vents (plus grosse houle de la journée), pour changer de jour.
+- « km/h » et lever/coucher du soleil retirés sous les vents ; bande moins haute.
+- Marée : grosses flèches posées sur la courbe (pleine et basse mer), heures gardées.
+- Pas fait : pastille en haut et soleils sur l'horizon (non validés).
 
 ## APK 1.0.1014 (unified) : retours sur la 1013
 
