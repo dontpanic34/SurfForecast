@@ -146,8 +146,9 @@ function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.widt
  gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);$('rain').style.opacity=Math.min(.75,r*1.2);tint();}
 // 30 images par seconde ; si le téléphone peine, on dessine moins de pixels.
 // Les nuages suivent le vent de l'heure choisie. On regarde la mer, vers l'ouest : le nord est à droite, le large au fond.
-const vx=wind.map((v,i)=>v*Math.cos(dir[i]*Math.PI/180)), vz=wind.map((v,i)=>-v*Math.sin(dir[i]*Math.PI/180));
-let off=[3,2];const pousse=(dt,dh)=>{const k=.0065*dt+.03*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};
+// Échelle en racine : visible dès 4 km/h, deux fois plus vite à 16, trois fois à 36.
+const vx=wind.map((v,i)=>Math.sqrt(v)*Math.cos(dir[i]*Math.PI/180)), vz=wind.map((v,i)=>-Math.sqrt(v)*Math.sin(dir[i]*Math.PI/180));
+let off=[3,2];const pousse=(dt,dh)=>{const k=.055*dt+.10*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};
 let lastT=0,som=0,nb=0;function loop(ms){const dt=ms-lastT;if(dt>30){lastT=ms;
   if(dt<1500){som+=dt;if(++nb>=20||som>1200){if(som/nb>46&&q>.5){q=Math.max(.5,q*.82);taille();}som=nb=0;}}
   const av=shown;shown+=(hour-shown)*(1-Math.exp(-Math.min(dt,200)/260));pousse(Math.min(dt,200)/1000,shown-av);draw(ms/1000);}requestAnimationFrame(loop);}
