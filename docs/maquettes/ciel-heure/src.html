@@ -1,0 +1,149 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le ciel à l'heure choisie</title><style>
+html,body{margin:0;background:#0d1a22;color:#fff;font-family:Inter,Roboto,system-ui,sans-serif;overflow-x:hidden}
+#s{position:relative;width:896px;height:1795px;transform-origin:0 0}
+#s>*,#card>*{position:absolute}
+img{display:block;-webkit-user-drag:none;user-select:none}
+#card{left:14px;top:592px;width:868px;height:1016px;border-radius:32px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#sky{left:0;top:0;width:868px;height:668px}
+#rain{left:0;top:0;width:868px;height:668px;overflow:hidden;opacity:0}
+#rain div{position:absolute;left:-20%;top:-10%;width:140%;height:120%;background:url(__PLUIE__);animation:r linear infinite;transform:skewX(-11deg)}
+#rain div:nth-child(1){background-size:300px 441px;animation-duration:.75s;--h:441px;opacity:.75}
+#rain div:nth-child(2){background-size:190px 280px;animation-duration:.62s;--h:280px;opacity:.5}
+@keyframes r{from{background-position:0 0}to{background-position:0 var(--h)}}
+#pill{left:8px;top:8px;width:852px;height:361px;border-radius:32px;background:rgba(18,28,44,.42)}
+#pill>*{position:absolute;white-space:nowrap}
+.mot{left:22px;top:23px;border:2px solid #ffffff3a;border-radius:22px;padding:5px 16px;font:600 25px Inter,Roboto,sans-serif;display:flex;gap:16px;align-items:flex-end}
+.mot i{display:inline-block;width:9px;border-radius:2px;background:#7cc3ec;margin-right:3px}
+.met{right:44px;top:24px;font-size:27px;font-weight:600;display:flex;gap:24px;align-items:center}
+.ph{left:22px;top:70px;font-size:38px;font-weight:700;color:#ff9a1f;text-shadow:0 2px 4px #0007}
+.lb{top:128px;font-size:25px;color:#c9d2dc;transform:translateX(-50%)}
+.v{top:160px;font-size:50px;font-weight:700;transform:translateX(-50%)} .v small{font-size:28px;font-weight:600}
+.sep{width:2px;height:92px;top:128px;background:#ffffff33}
+svg{overflow:visible}
+.note{left:20px;top:1770px;font-size:20px;color:#8fa2b0}
+</style></head><body><div id="s">
+<img src="__HAUT__" style="left:0;top:0;width:896px">
+<div id="card"><canvas id="sky"></canvas><div id="rain"><div></div><div></div></div>
+<svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
+<div id="pill"><div class="mot">Motivation <span><i style="height:12px"></i><i style="height:20px"></i><i style="height:27px;opacity:.3"></i></span></div>
+<div class="met"><span id="mT"></span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph">Gros, creux et puissant</div>
+<div class="lb" style="left:140px">Houle &nbsp;1192 kJ</div><div class="v" style="left:140px">2,0 <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></div><div class="sep" style="left:258px"></div>
+<div class="lb" style="left:379px">Période</div><div class="v" style="left:379px">13 <small>s</small></div><div class="sep" style="left:497px"></div>
+<div class="lb" style="left:664px">Vent</div><div class="v" style="left:664px" id="mW"></div>
+<svg id="w" width="852" height="140" viewBox="22 0 852 140" style="left:0;top:222px"></svg></div></div>
+<img src="__BAS__" style="left:0;top:1610px;width:896px">
+</div><script>
+const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),stage=$('s');
+function fit(){const k=Math.min(innerWidth/896,.62);stage.style.transform=`translateX(${(innerWidth-896*k)/2}px) scale(${k})`;document.body.style.height=1795*k+'px';}
+fit();addEventListener('resize',fit);
+// 29 décembre, de 4 h à 21 h.
+const H0=4,N=18,X=h=>45+(h-H0)*47.35;
+const cover=[100,100,100,98,73,39,17,20,35,47,49,49,53,67,85,98,100,100],
+ rain=[.6,.35,0,0,0,0,0,0,0,0,0,0,0,0,.15,.6,.6,.6],
+ wind=[7,10,14,14,8,5,4,6,8,9,10,11,12,11,10,11,11,10], dir=[115,155,150,180,205,225,250,315,340,25,15,25,20,20,20,45,25,20],
+ gust=[11,15,20,20,12,8,7,9,12,14,15,17,18,17,15,17,17,15], temp=[7,7,7,7,7,7,8,9,10,11,11,11,11,10,10,9,9,9], uv=[0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0];
+const RISE=8.7,SET=17.48;
+const at=(a,h)=>{const i=Math.max(0,Math.min(N-1,h-H0)),k=Math.min(N-2,i|0);return a[k]+(a[k+1]-a[k])*(i-k)};
+const icon=i=>{const h=H0+i,c=cover[i],night=h<RISE-.3||h>SET+.3;if(rain[i]>.1)return'🌧️';if(night)return c<30?'🌙':'☁️';return c<12?'☀️':c<30?'🌤️':c<60?'⛅':c<85?'🌥️':'☁️'};
+const names=['N','NE','E','SE','S','SO','O','NO'];
+const smooth=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const [a,b]=p[i],[c,e]=p[i+1],m=(a+c)/2;d+=`C${m},${b} ${m},${e} ${c},${e}`;}return d;};
+const S=668; // la ligne d'eau
+const sw=[[14,S+4],[200,S+4],[380,S+6],[560,S+9],[760,S+14],[882,S+21]], swell=smooth(sw);
+const tide=[[14,850],[62,858],[262,810],[545,866],[836,814],[882,818]], TD=smooth(tide);
+let hour=+Q.get('h')||11, shown=hour, sel=-1;
+function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)return;sel=i;const x=X(H0+i);
+ $('mT').textContent=icon(i)+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];
+ const from=(dir[i]+180)%360;$('mW').innerHTML=`<small style="color:#c9d2dc">${names[Math.round(from/45)%8]}</small> ${wind[i]} <small>km/h</small> <small style="font-size:24px;color:#c9d2dc">raf. ${gust[i]}</small>`;
+ $('w').innerHTML=wind.map((v,k)=>{const c=[0,5,6,7].includes(k)?'#ffd83b':'#ff9a1f',s=k===i,y=s?42:20,xx=X(H0+k);
+  return `<path transform="translate(${xx},${y}) rotate(${dir[k]})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/><text x="${xx}" y="${s?100:55}" text-anchor="middle" fill="${c}" font-size="${s?24:20}" font-weight="600">${v}</text>`+(s?`<text x="${xx}" y="73" text-anchor="middle" fill="${c}" font-size="22" font-weight="600">${names[Math.round(((dir[k]+180)%360)/45)%8]}</text><rect x="${xx-17}" y="112" width="34" height="4" rx="2" fill="${c}"/>`:'')}).join('');
+ const g=[];
+ g.push(`<defs><pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#141a30"/><rect width="2" height="8" fill="#4a4f78"/></pattern><pattern id="pe" x="14" y="${S}" width="868" height="245" patternUnits="userSpaceOnUse"><image href="__MER__" width="868" height="245" preserveAspectRatio="none"/></pattern><pattern id="ps" x="14" y="800" width="868" height="112" patternUnits="userSpaceOnUse"><image href="__SABLE__" width="868" height="112" preserveAspectRatio="none"/></pattern>
+ <linearGradient id="gm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b93a0" stop-opacity=".15"/><stop offset="1" stop-color="#2b6d74" stop-opacity=".55"/></linearGradient></defs>`);
+ g.push(`<path d="${swell}V912H14Z" fill="url(#pe)"/><path d="${swell}V912H14Z" fill="url(#gm)"/><path id="nuit" d="${swell}V912H14Z" fill="#071522"/>`);
+ g.push(`<path d="${TD}V912H14Z" fill="url(#ps)"/><path id="nuit2" d="${TD}V912H14Z" fill="#071522"/><path d="${TD}" fill="none" stroke="#fff" stroke-width="4"/>`);
+ g.push(`<path d="${swell}" fill="none" stroke="#1b2a30" stroke-width="9"/><path d="${swell}" fill="none" stroke="#ff9a1f" stroke-width="6"/><path d="${swell}" fill="none" stroke="#2bb58f" stroke-width="6" stroke-dasharray="78 660 200"/>`);
+ const T=(x,y,t,s=21,a='middle',c='#fff')=>g.push(`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="600" stroke="#0a1820" stroke-width="4" stroke-opacity=".55" paint-order="stroke">${t}</text>`);
+ T(22,S-6,'2',23,'start');T(22,S+66,'1',23,'start');T(62,836,'2:30');T(262,788,'9:05');T(545,844,'15:04');T(836,792,'21:37');T(864,760,'🌡️ 12°',23,'end');
+ g.push(`<path id="td" d="M300 838Q400 872 520 892" fill="none"/><text font-size="22" font-weight="700" fill="#fff" stroke="#3a2c18" stroke-width="3" stroke-opacity=".5" paint-order="stroke"><textPath href="#td">Descendante • 78</textPath></text>`);
+ for(const [ax,ay,up] of [[62,858,0],[262,810,1],[545,866,0],[836,814,1]])g.push(`<path transform="translate(${ax},${ay+2}) scale(1,${up?1:-1})" d="M0-13L13 1H6V12H-6V1H-13Z" fill="#fff" stroke="#26343a" stroke-width="2"/>`);
+ const y=sw.reduce((r,p,k)=>k&&x>=sw[k-1][0]&&x<=p[0]?sw[k-1][1]+(p[1]-sw[k-1][1])*(x-sw[k-1][0])/(p[0]-sw[k-1][0]):r,S+5);
+ g.push(`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(60,Math.min(836,x)),y+48,(H0+i)+':00',29);
+ g.push(`<circle cx="372" cy="830" r="9" fill="#2ecc71" stroke="#fff" stroke-width="3"/>`);T(372,812,'Now',20,'middle','#45e07f');
+ // La bande du jour : le temps heure par heure.
+ g.push(`<rect x="14" y="912" width="868" height="104" fill="#13242e"/><rect x="${x-24}" y="914" width="48" height="96" rx="12" fill="#7cc3ec" opacity=".22"/>`);
+ for(let k=0;k<N;k++){const h=H0+k,xx=X(h);g.push(`<text x="${xx}" y="948" text-anchor="middle" font-size="31">${icon(k)}</text>`);
+  const l=Math.max(0,Math.sin(Math.PI*(h+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-21}" y="956" width="42" height="26" rx="5" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:(k<2||k>16)?'url(#ha)':'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);}
+ T(244,1006,'8 h 42',22,'middle','#ffc957');T(660,1006,'17 h 29',22,'middle','#ff8f5a');if(Math.abs(x-244)>80&&Math.abs(x-660)>80)T(Math.max(50,Math.min(846,x)),1006,(H0+i)+':00',23);
+ $('g').innerHTML=g.join('');tint();}
+const card=$('card');let down=false;
+const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0+N-1,H0+((e.clientX-r.left)/r.width*868+14-45)/47.35));ui();};
+card.onpointerdown=e=>{down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
+// ---- Le ciel ----
+const cv=$('sky'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true});cv.width=434;cv.height=334;
+const FS=`precision highp float;uniform vec2 R;uniform float t,cov,ra,el,sx;uniform sampler2D n;
+float N3(vec3 x){vec3 p=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 uv=(p.xy+vec2(37.,17.)*p.z)+f.xy;vec2 g=texture2D(n,(uv+.5)/256.).yx;return mix(g.x,g.y,f.z);}
+float base,topp;
+float dens(vec3 p,bool fin){
+ float hh=(p.y-1.)/.42; if(hh<0.||hh>1.)return 0.;
+ vec3 q=p*vec3(2.6,2.9,2.6)+vec3(t*.022,0.,t*.008);
+ float s=N3(q*.5)*.42+N3(q*1.05+3.1)*.34+N3(q*2.3)*.16;
+ s+=fin?N3(q*4.9)*.075+N3(q*10.3)*.04:.055;
+ float th=mix(.735,.22,pow(cov,.85));
+ // Base plate, sommet arrondi.
+ float shape=smoothstep(0.,.10,hh)*(1.-smoothstep(.25,1.,hh)*mix(.42,.2,cov));
+ return clamp((s*mix(.75,1.,shape)-th-.16*hh*(1.-cov))*shape*7.5,0.,1.);
+}
+void main(){
+ vec2 u=gl_FragCoord.xy/R; vec2 p=vec2((u.x-.5)*R.x/R.y,u.y);
+ vec3 d=normalize(vec3(p.x*1.05,p.y*.95+.035,1.));
+ float day=smoothstep(-.34,.30,el), dusk=smoothstep(-.42,-.04,el)*(1.-smoothstep(.10,.42,el));
+ float gris=smoothstep(.55,1.,cov);
+ vec3 hi=mix(vec3(.016,.036,.085),vec3(.13,.33,.66),day), lo=mix(vec3(.030,.055,.105),vec3(.62,.78,.90),day);
+ lo=mix(lo,vec3(.95,.52,.28),dusk*.75*(1.-gris*.75)); hi=mix(hi,vec3(.20,.24,.42),dusk*.5);
+ vec3 gh=mix(vec3(.050,.066,.092),vec3(.44,.50,.56),day), gl0=mix(vec3(.10,.125,.16),vec3(.68,.72,.76),day);
+ vec3 c=mix(mix(lo,gl0,gris),mix(hi,gh,gris),pow(clamp(u.y,0.,1.),.62));
+ // Le soleil, à l'heure choisie.
+ vec2 sp=vec2((sx-.5)*R.x/R.y,.06+.80*clamp(el,-.2,1.));
+ vec3 sd=normalize(vec3(sp.x*1.05,sp.y*.95+.035,1.));
+ float a=max(dot(d,sd),0.), up=smoothstep(-.06,.03,el);
+ vec3 sc=mix(vec3(1.,.55,.25),vec3(1.,.95,.84),smoothstep(0.,.45,el));
+ c+=sc*(pow(a,2500.)*3.+pow(a,260.)*.45+pow(a,18.)*.16)*up*(1.-gris*.85);
+ // Quelques étoiles quand la nuit est claire.
+ float st=step(.9975,N3(vec3(gl_FragCoord.xy*.9,2.)))*(1.-day)*(1.-dusk); c+=st*.5*(1.-gris);
+ // Les nuages, en volume : on avance dans la couche et on regarde combien de soleil y entre.
+ vec3 L=normalize(vec3(sd.x*.9,max(sd.y,.12)+.35,sd.z*.25-.15));
+ vec3 amb=mix(vec3(.10,.125,.175),vec3(.60,.69,.80),day)*mix(1.,.72,gris)*(1.-.35*ra), sunc=(mix(vec3(.13,.15,.20),sc*1.02,day)+vec3(.55,.22,.08)*dusk)*mix(1.,.42,gris)*(1.-.4*ra);
+ float t0=1./d.y,t1=1.42/d.y; float T=1.; vec3 acc=vec3(0.);
+ if(t0<16.){
+  float st2=(min(t1,t0+2.6)-t0)/26.; float x=t0+st2*fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5);
+  for(int i=0;i<26;i++){ vec3 q=d*x; float de=dens(q,true);
+   if(de>.01){ float l=dens(q+L*.07,true)*.8+dens(q+L*.17,false)+dens(q+L*.32,false)*.9;
+    float hh=(q.y-1.)/.42, light=exp(-l*1.55)*.85+exp(-l*.35)*.22;
+    vec3 k=amb*(.50+.55*hh)+sunc*light; 
+    float ab=1.-exp(-de*st2*24.); acc+=T*ab*k; T*=1.-ab; if(T<.02)break; }
+   x+=st2; }
+  float f=smoothstep(3.5,16.,t0); vec3 hz=mix(lo,gl0,gris); acc=mix(acc,hz*(1.-T),f*.8);
+ }
+ c=c*T+acc;
+ // Brume au ras de l'eau, et rideau de pluie.
+ c=mix(c,mix(lo,gl0,max(gris,.3))*mix(1.,.78,ra),(1.-smoothstep(0.,.16,u.y))*.55);
+ c=mix(c,vec3(dot(c,vec3(.33)))*vec3(.92,.98,1.05),.45*ra);
+ c=1.-exp(-c*mix(2.3,1.55,day)); c=pow(c,vec3(1.06));
+ gl_FragColor=vec4(c,1.);
+}`;
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,35713))console.log(gl.getShaderInfoLog(o));return o};
+const P=gl.createProgram();gl.attachShader(P,sh(35633,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(P,sh(35632,FS));gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(P,'a'),2,5126,false,0,0);
+{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,z=new Uint8Array(65536),px=new Uint8Array(262144);for(let i=0;i<65536;i++)z[i]=r()*256;
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;px[i]=z[y*256+x];px[i+1]=z[((y-17)&255)*256+((x-37)&255)];px[i+3]=255;}
+ // canal x : tranche suivante, canal y : tranche courante
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;px[i+1]=z[y*256+x];px[i]=z[((y+17)&255)*256+((x+37)&255)];}
+ gl.bindTexture(3553,gl.createTexture());gl.texImage2D(3553,0,6408,256,256,0,6408,5121,px);for(const [k,v] of [[10241,9729],[10240,9729],[10242,10497],[10243,10497]])gl.texParameteri(3553,k,v);}
+const U=k=>gl.getUniformLocation(P,k),elev=h=>{const v=Math.sin(Math.PI*(h-RISE)/(SET-RISE));return h>RISE-3&&h<SET+3?Math.max(-.6,v):-.6};
+function tint(){const e=elev(shown),d=Math.min(1,Math.max(0,(e+.1)/.4)),k=.62*(1-d)+.16*Math.max(0,at(cover,shown)/100-.6);for(const i of['nuit','nuit2'])if($(i))$(i).setAttribute('opacity',(i==='nuit'?k:k*.75).toFixed(3));}
+function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));
+ gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);$('rain').style.opacity=Math.min(.75,r*1.2);tint();}
+let lastT=0;function loop(ms){const mv=Math.abs(hour-shown)>.004;if(ms-lastT>(mv?30:60)){lastT=ms;shown+=(hour-shown)*.22;draw(ms/1000);}requestAnimationFrame(loop);}
+ui();draw(3);if(!Q.has('h'))requestAnimationFrame(loop);
+</script></body></html>

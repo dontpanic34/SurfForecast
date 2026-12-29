@@ -6,17 +6,18 @@ canvas{position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(
 .top b{font-size:26px;display:block}
 #vue{position:fixed;right:12px;top:calc(14px + env(safe-area-inset-top));background:#08141fcc;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:9px 14px;font:600 14px system-ui}
 .pan{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#08141fcc;border-radius:16px;padding:10px 14px}
-.pan label{display:grid;grid-template-columns:62px 1fr 74px;gap:10px;align-items:center;margin:4px 0}
+.pan label{white-space:nowrap;display:grid;grid-template-columns:66px 1fr 92px;gap:10px;align-items:center;margin:4px 0}
 .pan output{text-align:right;font-weight:700}
 input{width:100%;accent-color:#7cc8ee;height:28px}
 .note{font-size:11px;opacity:.65;margin-top:4px}
 </style></head><body><canvas id="c"></canvas>
-<div class="top"><b>Montalivet</b><span id="res"></span></div>
+<div class="top"><b>Montalivet</b><span id="res"></span><svg id="fl" width="17" height="17" viewBox="-10 -10 20 20" style="vertical-align:-3px"><path d="M0-9L6 8 0 4-6 8Z" fill="#fff"/></svg></div>
 <button id="vue">Vue large</button>
 <div class="pan">
 <label>Houle<input id="H" type="range" min="0" max="5" step="0.2" value="2"><output></output></label>
 <label>Période<input id="T" type="range" min="4" max="20" step="1" value="13"><output></output></label>
 <label>Vent<input id="W" type="range" min="0" max="60" step="1" value="6"><output></output></label>
+<label>Direction<input id="D" type="range" min="0" max="345" step="15" value="135"><output></output></label>
 <div class="note">Pincer : zoom · glisser : tourner · maquette, photos aériennes IGN</div></div>
 <script>
 const Q=new URLSearchParams(location.search), cv=document.getElementById('c');
@@ -27,6 +28,8 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}`;
 const WAVE=`
 uniform float t,H,T,W;
+// WD : vers où souffle le vent (x : vers le sud, y : vers le large). onsh : -1 vent de terre, +1 vent de mer.
+uniform vec2 WD;
 float sn(vec2 p){return .65*vn(mat2(.8,.6,-.6,.8)*p)+.35*vn(mat2(.6,-.8,.8,.6)*p*2.1+7.3);}
 const float S=.02,D0=.6,G=9.81;
 // Quatre houles qui se croisent : périodes voisines, directions voisines. TT : périodes, KX : inclinaison, CY : cycles écoulés.
@@ -36,6 +39,8 @@ vec4 cycles(float z){
   float h=S*max(z,0.)+D0; vec4 hs=G*TT*TT/39.478, hm=min(vec4(h),hs);
   return 2.*sqrt(G*hm)/(G*S*TT) + max(vec4(h)-hs,0.)/(S*sqrt(G*hs)*TT);
 }
+float onsh(){return -WD.y*smoothstep(3.,14.,W);}
+float force(){return min(W/45.,1.3);}
 // Bancs de sable inventés mais fixes : ils ne bougent pas quand on change les réglages. >1 : banc, <1 : chenal.
 float bank(vec2 p){return .35+1.35*sn(vec2((p.x+p.y*.18)*.0105,3.7));}
 // La somme des quatre houles s'écrit comme une seule vague dont la hauteur (amp) et la crête varient :
@@ -49,7 +54,7 @@ void swell(vec2 p, out float ph, out float amp){
 }
 // Où cette vague casse : quand sa hauteur dépasse une part de la profondeur. Les grosses des séries cassent plus au large.
 float zBreak(float x,float y,float amp){
-  float z=max((2.3*H*amp*bank(vec2(x,y))-D0)/S, 6.);
+  float z=max((2.3*H*amp*bank(vec2(x,y))*(1.+.16*onsh()*min(force()*2.,1.))-D0)/S, 6.);
   return 420.*(1.-exp(-z/420.));
 }
 // d : place dans la vague (0 à la crête, négatif devant, côté plage). st : 0 avant de casser, 1 quand la lèvre est tombée.
@@ -57,7 +62,7 @@ void surf(vec2 p, out float d, out float st, out float zb, out float ph, out flo
   swell(p,ph,amp);
   d=fract(ph+.5)-.5; zb=zBreak(p.x,p.y,amp);
   float len=12.+13.*H;
-  st=clamp((zb-p.y + min(zb*.45,45.)*(sn(vec2(p.x*.03, ph*.9))-.5))/len,0.,1.);
+  st=clamp((zb-p.y + min(zb*.45,45.)*(1.+.9*max(onsh(),0.)*force())*(sn(vec2(p.x*(.03+.03*max(onsh(),0.)*force()), ph*.9))-.5))/len,0.,1.);
 }
 float wave(vec2 p){
   float d,st,zb,ph,amp; surf(p,d,st,zb,ph,amp);
@@ -76,6 +81,10 @@ float wave(vec2 p){
   float u2=fract(ph*1.73 - p.x*.0071 + .35*vn(p*.018));
   float cross=pow(.5+.5*cos(6.28318*u2),3.)*(.6+.8*vn(p*.03+t*.1));
   y+=(.45-.25*smoothstep(6.,14.,T))*H*cross*(1.-crest)*(1.-st);
+  // Clapot en relief : des bosses courtes, crêtes en travers du vent. Le vent de terre lisse les faces.
+  float ck=force()*(.55+.45*onsh()); 
+  if(ck>.05){ vec2 c=vec2(dot(p,WD), dot(p,vec2(-WD.y,WD.x)));
+    y+=smoothstep(4.,90.,p.y)*ck*(sn(vec2(c.x*.11-t*.55, c.y*.045))*2.6*(1.-.5*st) + vn(vec2(c.x*.23-t*.8, c.y*.10+4.))*1.2); }
   return y*smoothstep(-7.,6.+6.*H,p.y);
 }
 // La lèvre se jette vers la plage (le haut de la vague passe devant son pied).
@@ -83,38 +92,48 @@ float lipThrow(vec2 p){
   float d,st,zb,ph,amp; surf(p,d,st,zb,ph,amp);
   float crest=exp(-pow(d/.07,2.));
   // Période courte : la crête s'écroule. Période longue : elle se jette.
-  return (.6+3.8*H)*amp*mix(.25,1.,smoothstep(6.,12.,T))*sin(3.14159*clamp(st*1.25,0.,1.))*crest*crest*smoothstep(-2.,14.,p.y);
+  return (.6+3.8*H)*amp*mix(.25,1.,smoothstep(6.,12.,T))*(1.-.5*onsh()*min(force()*1.8,1.))*sin(3.14159*clamp(st*1.25,0.,1.))*crest*crest*smoothstep(-2.,14.,p.y);
 }`;
-const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;varying vec2 B;${NOISE}${WAVE}
-void main(){float y=wave(a)*(1.-smoothstep(1000.,3000.,a.y)*(1.-smoothstep(9.,14.,T)));B=a;P=vec3(a.x,y,a.y-lipThrow(a));gl_Position=m*vec4(P,1.);}`;
-const seaFS=`precision highp float;varying vec3 P;varying vec2 B;uniform vec3 eye;uniform float hole;${NOISE}${WAVE}
+const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;varying vec2 B;varying vec3 HN;varying vec4 SW;varying float BK;uniform float hole;${NOISE}${WAVE}
+void main(){float y=wave(a)*(1.-smoothstep(1000.,3000.,a.y)*(1.-smoothstep(9.,14.,T)));B=a;P=vec3(a.x,y,a.y-lipThrow(a));gl_Position=m*vec4(P,1.);
+  float d,st,zb,ph,amp; surf(a,d,st,zb,ph,amp); SW=vec4(ph-floor(CY.x),st,zb,amp); BK=bank(a);
+  HN=vec3(0.); if(hole<.5){float h0=wave(a);HN=vec3(h0,(wave(a+vec2(1.6,0.))-h0)/1.6,(wave(a+vec2(0.,1.4))-h0)/1.4);}}`;
+const seaFS=`precision highp float;varying vec3 P;varying vec2 B;varying vec3 HN;varying vec4 SW;varying float BK;uniform sampler2D grain;uniform vec3 eye;uniform float hole;${NOISE}${WAVE}
+// Le grain fin (rides, mousse) est lu dans une image de bruit : bien plus rapide que de le calculer.
+float vt(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture2D(grain,(i+f+.5)/256.).r;}
+float fbt(vec2 p){return .5*vt(p)+.25*vt(p*2.03+17.1)+.125*vt(p*4.12+51.8)+.0625*.5;}
+float fb2(vec2 p){return .6*vt(p)+.35*vt(p*2.03+17.1);}
 // Bouillons en chou-fleur : des bosses rondes à trois tailles, sans grille visible.
 float billow(vec2 p){float a=.55,s=0.;mat2 r=mat2(.8,.6,-.6,.8);
-  for(int i=0;i<3;i++){s+=a*(1.-abs(2.*vn(p)-1.));p=r*p*2.15+9.2;a*=.5;}return s;}
+  for(int i=0;i<3;i++){s+=a*(1.-abs(2.*vt(p)-1.));p=r*p*2.15+9.2;a*=.5;}return s;}
 float cells(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=vec2(h21(i+g),h21(i+g+19.19));
     o=.5+.38*sin(t*.6+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}
   return b-a;}
 vec3 sky(vec3 r){float y=clamp(r.y,0.,1.);vec3 c=mix(vec3(.74,.82,.88),vec3(.27,.48,.72),pow(y,.45));
-  vec2 q=r.xz/(y+.12);return mix(c,vec3(.93,.94,.96),smoothstep(.48,.8,fbm(q*.9+vec2(t*.01,0.)))*.7*(1.-y*.5));}
+  vec2 q=r.xz/(y+.12);return mix(c,vec3(.93,.94,.96),smoothstep(.48,.8,fb2(q*.9+vec2(t*.01,0.)))*.7*(1.-y*.5));}
 void main(){
   vec2 p=B; float e=1.2;
   if(hole>.5 && abs(p.x)<480. && p.y<1100.) discard;
   float far=length(eye-P), e2=max(e,far*.0035), k=1./(1.+far/900.);
   e=e2;
-  float h=wave(p), hx=wave(p+vec2(e,0.))-h, hz=wave(p+vec2(0.,e))-h;
+  float h=HN.x, hx=HN.y*e, hz=HN.z*e;
+  if(hole>.5){ h=wave(p); hx=wave(p+vec2(e,0.))-h; hz=wave(p+vec2(0.,e))-h; }
   // Au loin, des vagues plus fines qu'un pixel grésilleraient : elles s'effacent.
   float Lw=T*min(sqrt(G*(S*max(p.y,0.)+D0)),G*T/6.283), net=1.-smoothstep(.1,.45,e/Lw); hx*=net; hz*=net;
   float wk=min(W/45.,1.2);
-  // Clapot : d'autant plus marqué que le vent monte.
-  vec2 q=p*.16+vec2(t*.35,t*.6);
-  float r=fbm(q), rx=fbm(q+vec2(.25,0.))-r, rz=fbm(q+vec2(0.,.25))-r;
-  rx*=k; rz*=k;
-  // Rides fines en deux tailles, qui courent dans des sens différents.
-  vec2 q2=p*.55+vec2(-t*.9,t*.7); float r2=vn(q2), ax=vn(q2+vec2(.3,0.))-r2, az=vn(q2+vec2(0.,.3))-r2;
-  float fine=k*k*k*(.12+.5*wk);
-  vec3 n=normalize(vec3(-hx/e - rx*(.5+2.2*wk) - ax*fine, 1., -hz/e - rz*(.5+2.2*wk) - az*fine));
-  float depth=(S*max(p.y,0.)+D0)/mix(bank(p),1.,smoothstep(150.,600.,p.y));
+  // Rides : crêtes en travers du vent, elles courent avec lui. Sans vent, presque un miroir ; vent de terre, plus lisse.
+  float rough=wk*(.62+.38*onsh());
+  vec2 wp=vec2(dot(p,WD), dot(p,vec2(-WD.y,WD.x)));
+  vec2 q=vec2(wp.x*.20-t*(.3+1.2*wk), wp.y*.085);
+  float r=fb2(q), ra=fb2(q+vec2(.25,0.))-r, rb=(fb2(q+vec2(0.,.25))-r)*.5;
+  ra*=k; rb*=k;
+  float rx=ra*WD.x-rb*WD.y, rz=ra*WD.y+rb*WD.x;
+  vec2 q2=vec2(wp.x*.7-t*(.8+1.5*wk), wp.y*.28); float r2=vt(q2), aa=vt(q2+vec2(.3,0.))-r2, ab=(vt(q2+vec2(0.,.3))-r2)*.5;
+  float ax=aa*WD.x-ab*WD.y, az=aa*WD.y+ab*WD.x;
+  float fine=k*k*k*(.03+.95*rough), chop=.10+2.7*rough;
+  vec3 n=normalize(vec3(-hx/e - rx*chop - ax*fine, 1., -hz/e - rz*chop - az*fine));
+  float depth=(S*max(p.y,0.)+D0)/mix(BK,1.,smoothstep(150.,600.,p.y));
   vec3 col=mix(vec3(.36,.60,.56), vec3(.055,.33,.38), smoothstep(.6,3.,depth));
   col=mix(col, vec3(.035,.17,.27), smoothstep(3.,14.,depth));
   vec3 v=normalize(eye-P), sun=normalize(vec3(-.35,.55,.62));
@@ -133,18 +152,18 @@ void main(){
   col+=vec3(1.,.93,.8)*pow(max(dot(rr,sun),0.),90.)*.4*k*k;
   col+=vec3(1.,.95,.85)*pow(max(dot(reflect(-sun,n),v),0.),90.)*.6;
   // Le blanc : la lèvre qui se jette, le rideau qui tombe, puis le rouleau et la mousse qu'il laisse.
-  float d0,st,zb,ph,amp; surf(p,d0,st,zb,ph,amp);
-  float fn=fbm(p*.22+vec2(0.,t*.5)), lace=fbm(p*.7-vec2(t*.2,t*.3));
+  float ph=SW.x, st=SW.y, zb=SW.z, amp=SW.w, d0=fract(ph+.5)-.5;
+  float fn=fbt(p*.22+vec2(0.,t*.5)), lace=fbt(p*.7-vec2(t*.2,t*.3));
   lace=mix(.5,lace,k); fn=mix(.5,fn,.3+.7*k);
   float cr=exp(-pow(d0/.055,2.));
   float levre=smoothstep(.02,.18,st)*smoothstep(.25,.75,cr+.3*(fn-.5));
   float curtain=smoothstep(.25,.55,st)*smoothstep(-.12,-.05,d0)*(1.-smoothstep(-.02,.02,d0));
   float roll=smoothstep(.55,.95,st)*smoothstep(-.07,-.03,d0)*(1.-smoothstep(.05+.1*fn,.14+.16*fn,d0));
   // L'écume laissée derrière : elle reste plusieurs secondes, portée vers la plage, se troue puis disparaît.
-  float age=fract(ph), sec=age*T, zm=zBreak(p.x,p.y,.95);
+  float age=fract(ph), sec=age*T, zm=zb*.95/max(amp,.5);
   float zone=mix(st, 1.-smoothstep(.75*zm,1.05*zm,p.y), smoothstep(.25,.8,age));
   vec2 pd=p+vec2(0.,7.*(1.-exp(-sec/1.6)));
-  float pat=mix(.55,fbm(pd*.13)*.55+fbm(pd*.5+3.)*.5,.25+.75*k);
+  float pat=zone>.01?mix(.55,fbt(pd*.13)*.55+fbt(pd*.5+3.)*.5,.25+.75*k):0.;
   float use=clamp(sec/13.,0.,1.), th=mix(.26,.60,use);
   float trail=zone*smoothstep(th,th+.16,pat)*(1.-.45*use);
   // Devant la lèvre, la face verte reste dans l'ombre : c'est elle qui montre le creux.
@@ -153,7 +172,7 @@ void main(){
   // Mousse résiduelle près du bord.
   foam=max(foam, (1.-smoothstep(0.,8.+12.*H,p.y))*smoothstep(.52,.74,lace*.7+fn*.4)*.5*smoothstep(0.,.3,H));
   // Moutons quand le vent est fort.
-  foam=max(foam, smoothstep(.45,.85,wk)*smoothstep(.70,.80,fbm(p*.09+vec2(t*.5,t)))*.8);
+  if(wk>.3) foam=max(foam, smoothstep(.40,.95,wk*(.8+.35*onsh()))*smoothstep(.72-.10*wk*max(onsh(),0.),.82,fbt(vec2(wp.x*.13-t*.9,wp.y*.06)))*.85);
   // L'eau pleine de bulles, laiteuse, là où la vague vient de passer.
   float aer=smoothstep(.45,1.,st)*smoothstep(-.09,-.02,d0)*(1.-smoothstep(.12,.5,d0))*smoothstep(0.,.3,H);
   col=mix(col, vec3(.50,.76,.73), aer*(.25+.55*fn));
@@ -166,22 +185,22 @@ void main(){
     foam=mix(torn,foam,smoothstep(500.,1400.,far));
   }
   // Sous la lèvre : un rideau qui tombe en filets, dense en haut, sans pavés.
-  float fil=vn(vec2(p.x*.45, P.y*.16+t*3.));
+  float fil=vt(vec2(p.x*.45, P.y*.16+t*3.));
   foam=max(foam, curtain*(.72+.28*smoothstep(.2,.8,fil)));
   // Bords effilochés par les bouillons, puis relief éclairé par le soleil ; les creux restent bleutés, jamais gris.
   vec2 bp=p*.34+vec2(t*.35,t*.9);
-  float bb=billow(bp), lit=bb-billow(bp+vec2(-.22,.38));
+  float bb=.6, lit=0.; if(foam>.02 && far<1500.){ bb=billow(bp); lit=bb-billow(bp+vec2(-.22,.38)); }
   bb=mix(.6,bb,k); lit*=k;
   foam=smoothstep(.04,.96,foam*(1.+1.1*(bb-.6)));
   float shade=clamp(.62+1.5*lit+.75*(bb-.55)+.18*dif,0.,1.);
   vec3 white=mix(vec3(.66,.80,.86), vec3(1.,.995,.975), shade);
-  white+=.09*smoothstep(.62,.8,vn(p*1.7+vec2(t*2.,t*3.)))*k;
+  white+=.09*smoothstep(.62,.8,vt(p*1.7+vec2(t*2.,t*3.)))*k;
   col=mix(col, white, foam);
   // Le bord : la lame monte et redescend sur le sable avec chaque vague.
   // Continu d'un bout à l'autre : avec la phase « repliée », un rectangle de sable s'enfonçait dans l'eau.
   float swash=2.*sqrt(G*D0)/(T*G*S)+CY.x+p.x*KX.x+.05*sin(p.x*.021)+.03*sin(p.x*.057+1.7);
   float up=.5+.5*cos(6.28318*(swash-.22));
-  float shore=6.-up*(6.+H*3.5)+6.*(fbm(vec2(p.x*.035,t*.12))-.5);
+  float shore=6.-up*(6.+H*3.5)+6.*(fbt(vec2(p.x*.035,t*.12))-.5);
   float d=p.y-shore; if(d<0.) discard;
   float alpha=clamp(.45+d/28.,0.,1.);
   float lip=(1.-smoothstep(1.,6.+3.*fn,d));
@@ -214,17 +233,34 @@ const bFS=PHOTO+`varying float S;void main(){
   vec3 c = S<.002 ? photo()*1.08 : vec3(.91,.87,.80)*S;
   gl_FragColor=vec4(c,1.);
 }`;
+// Embruns : chaque point se pose sur la crête la plus proche, s'envole et part avec le vent.
+const eVS=`attribute vec3 a;uniform mat4 m;uniform vec3 eye;uniform float px;varying float A;${NOISE}${WAVE}
+void main(){
+  float life=1.3+a.z*1.5, n=t/life+a.z*17., g=fract(n)*life, id=floor(n);
+  vec2 p=vec2(a.x+13.*sin(id*2.4+a.z*40.), a.y);
+  float d,st,zb,ph,amp; surf(p,d,st,zb,ph,amp);
+  float L=T*sqrt(G*(S*max(p.y,0.)+D0)), dd=d; p.y=max(p.y-d*L,2.); surf(p,d,st,zb,ph,amp); p.y-=d*L*.8;
+  float y=wave(p), f=force();
+  float br=smoothstep(.02,.3,st)*(1.-smoothstep(.75,1.,st));
+  float up=(1.6+1.7*H)*(.4+a.z)*(.45+f);
+  vec3 q=vec3(p.x+WD.x*W*.30*g, y+up*g-2.6*g*g+.4, p.y-lipThrow(p)*.6+WD.y*W*.30*g);
+  gl_Position=m*vec4(q,1.);
+  float far=length(eye-q);
+  gl_PointSize=clamp(px*(1.1+3.4*g*(.4+f))*(.6+.25*H)/far,1.,60.);
+  A=br*smoothstep(0.,.12,g)*(1.-smoothstep(.35,1.,g/life))*(1.-smoothstep(.3,.5,abs(dd)))*clamp(.05+.55*f*(.7-.5*WD.y*-1.*.6)+.05*H,0.,.5)*smoothstep(.2,.8,H)*step(.05,q.y);
+}`;
+const eFS=`precision mediump float;varying float A;void main(){float r=length(gl_PointCoord-.5)*2.;float a=A*.42*pow(max(1.-r,0.),1.4);if(a<.004)discard;gl_FragColor=vec4(.95,.98,1.,a);}`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(s));return s;}
 function prog(v,f){const p=gl.createProgram();gl.attachShader(p,sh(35633,'precision highp float;'+v));gl.attachShader(p,sh(35632,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.log(gl.getProgramInfoLog(p));return p;}
-const sea=prog(seaVS,seaFS), land=prog(landVS,landFS), bati=prog(bVS,bFS), trees=prog(tVS,tFS);
+const sea=prog(seaVS,seaFS), land=prog(landVS,landFS), bati=prog(bVS,bFS), trees=prog(tVS,tFS), emb=prog(eVS,eFS);
 function grid(xs,zs){const v=[],i=[];for(const z of zs)for(const x of xs)v.push(x,z);const n=xs.length;
   for(let r=0;r<zs.length-1;r++)for(let c=0;c<n-1;c++){const a=r*n+c;i.push(a,a+n,a+1,a+1,a+n,a+n+1);}
   const vb=gl.createBuffer();gl.bindBuffer(34962,vb);gl.bufferData(34962,new Float32Array(v),35044);
   const ib=gl.createBuffer();gl.bindBuffer(34963,ib);gl.bufferData(34963,new Uint16Array(i),35044);return{vb,ib,n:i.length};}
 const lin=(a,b,n,pow=1)=>Array.from({length:n},(_,k)=>a+(b-a)*Math.pow(k/(n-1),pow));
 // Du plus loin au plus près, pour que la transparence se superpose dans le bon ordre.
-const nearG=grid(lin(-482,482,200), lin(-60,330,196).concat(lin(336,1102,128)).reverse());
-const seaG=grid(lin(-1,1,200).map(u=>Math.sign(u)*14000*Math.pow(Math.abs(u),2.3)), lin(-60,16000,320,2.6).reverse());
+const nearG=grid(lin(-482,482,150), lin(-60,330,180).concat(lin(337,1102,95)).reverse());
+const seaG=grid(lin(-1,1,130).map(u=>Math.sign(u)*14000*Math.pow(Math.abs(u),2.3)), lin(-60,16000,170,2.6).reverse());
 const G=__GEO__;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), i16=s=>new Int16Array(bytes(s).buffer);
 const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,d,35044);return b;};
@@ -232,6 +268,10 @@ const gx=i16(G.grid), landG=grid(Array.from(gx.slice(0,G.nx),v=>v/10), Array.fro
 const terr=buf(Float32Array.from(i16(G.terr),v=>v/100));
 const bP=i16(G.bpos), bpos=buf(Float32Array.from(bP,v=>v/10)), bsh=buf(Float32Array.from(bytes(G.bsh),v=>v/255)), bn=bP.length/3;
 const tP=i16(G.tpos), tpos=buf(Float32Array.from(tP,v=>v/10)), tcol=buf(bytes(G.tcol)), tn=tP.length/3
+;
+const EN=14000, eb=(()=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,v=new Float32Array(EN*3);for(let i=0;i<EN;i++){v[i*3]=(r()-.5)*760;v[i*3+1]=8+r()*430;v[i*3+2]=r();}return buf(v);})();
+const grain=gl.createTexture();{let s=5;const px=new Uint8Array(65536);for(let i=0;i<65536;i++){s=s*16807%2147483647;px[i]=s/2147483647*256;}
+  gl.bindTexture(3553,grain);gl.texImage2D(3553,0,6409,256,256,0,6409,5121,px);for(const [k,v] of [[10241,9729],[10240,9729],[10242,10497],[10243,10497]])gl.texParameteri(3553,k,v);}
 const img=new Image(), wideImg=new Image(); const tex=gl.createTexture(), texW=gl.createTexture();
 function upload(tx,im){gl.bindTexture(3553,tx);const c=document.createElement('canvas');c.width=c.height=2048;c.getContext('2d').drawImage(im,0,0,2048,2048);
   gl.texImage2D(3553,0,6408,6408,5121,c);gl.generateMipmap(3553);gl.texParameteri(3553,10241,9987);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);}
@@ -259,12 +299,16 @@ function camera(asp){
   const fy=1/Math.tan(52*Math.PI/360),fx=fy/Math.max(asp,.42),n=20,F=30000,A=(F+n)/(n-F),B=2*F*n/(n-F);
   const V=[[...s,-dot(s,eye)],[...u,-dot(u,eye)],[-f[0],-f[1],-f[2],dot(f,eye)],[0,0,0,1]],P=[[fx,0,0,0],[0,fy,0,0],[0,0,A,B],[0,0,-1,0]];
   const M=new Float32Array(16);for(let r=0;r<4;r++)for(let c=0;c<4;c++){let x=0;for(let k=0;k<4;k++)x+=P[r][k]*V[k][c];M[c*4+r]=x;}
-  return{M,eye};}
+  return{M,eye,yaw,fy:fy*.5};}
 const val=id=>+document.getElementById(id).value;
-function labels(){const H=val('H'),T=val('T'),W=val('W');
-  const o=document.querySelectorAll('output');o[0].textContent=H.toFixed(1).replace('.',',')+' m';o[1].textContent=T+' s';o[2].textContent=W+' km/h';
-  document.getElementById('res').textContent=H.toFixed(1).replace('.',',')+' m · '+T+' s · '+W+' km/h';}
-for(const id of['H','T','W']){const e=document.getElementById(id);if(Q.has(id))e.value=Q.get(id);e.oninput=()=>{labels();};}
+// La plage regarde l'ouest (278°) : vent de terre à 98°.
+const nom=d=>['N','NE','E','SE','S','SO','O','NO'][Math.round(d/45)%8], ecart=d=>Math.abs((d-98+540)%360-180),
+  type=d=>{const e=ecart(d);return e<=30?'offshore':e<=90?'side-off':e<=150?'side-on':'onshore';};
+const vent=()=>{const r=Math.PI/180,d=val('D');return[Math.cos((d-8)*r),Math.cos((d-98)*r)];};
+function labels(){const H=val('H'),T=val('T'),W=val('W'),D=val('D');
+  const o=document.querySelectorAll('output');o[0].textContent=H.toFixed(1).replace('.',',')+' m';o[1].textContent=T+' s';o[2].textContent=W+' km/h';o[3].textContent=nom(D)+' '+type(D);
+  document.getElementById('res').textContent=H.toFixed(1).replace('.',',')+' m · '+T+' s · '+(W<=5?'glassy':nom(D)+' '+W+' km/h '+type(D))+' ';}
+for(const id of['H','T','W','D']){const e=document.getElementById(id);if(Q.has(id))e.value=Q.get(id);e.oninput=()=>{labels();};}
 labels();
 // Le bouton fait le tour des trois vues.
 const nextView=()=>{const z=aim??zoom;return z>.5?[-1,'Vue vagues']:z<-.5?[0,'Vue plage']:[1,'Vue large'];};
@@ -279,14 +323,14 @@ function draw(t){
   const cp=comps(val('T'));
   // Au premier dessin on se place à t, ensuite on ajoute : changer la période ne fait pas sauter les vagues.
   CY=CY.map((c,i)=>last===null?t/cp.TT[i]:c+Math.min(.1,Math.max(0,t-last))/cp.TT[i]);last=t;
-  const d=Math.min(devicePixelRatio||1,2),w=innerWidth*d|0,h=innerHeight*d|0;
+  const d=Math.min(devicePixelRatio||1,2)*qual,w=innerWidth*d|0,h=innerHeight*d|0;
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(16384|256);
   const cam=camera(w/h);
   const run=(p,g)=>{gl.useProgram(p);gl.bindBuffer(34962,g.vb);gl.bindBuffer(34963,g.ib);
     const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,5126,false,0,0);
     const U=n=>gl.getUniformLocation(p,n);gl.uniformMatrix4fv(U('m'),false,cam.M);
-    gl.uniform1f(U('t'),t);gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);gl.uniform1f(U('H'),val('H'));gl.uniform1f(U('T'),val('T'));gl.uniform1f(U('W'),val('W'));gl.uniform3fv(U('eye'),cam.eye);
+    gl.uniform1f(U('t'),t);gl.uniform2fv(U('WD'),vent());gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);gl.uniform1f(U('H'),val('H'));gl.uniform1f(U('T'),val('T'));gl.uniform1f(U('W'),val('W'));gl.uniform3fv(U('eye'),cam.eye);
     gl.drawElements(4,g.n,5123,0);};
   const textures=p=>{gl.useProgram(p);
     gl.activeTexture(33985);gl.bindTexture(3553,texW);gl.uniform1i(gl.getUniformLocation(p,'wide'),1);
@@ -299,11 +343,20 @@ function draw(t){
   clean();textures(bati);attr(bati,'a',bpos,3);attr(bati,'s',bsh,1);gl.drawArrays(4,0,bn);
   clean();textures(trees);attr(trees,'a',tpos,3);attr(trees,'c',tcol,3,5121,true);gl.drawArrays(4,0,tn);
   clean();gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);
-  gl.useProgram(sea);const hl=gl.getUniformLocation(sea,'hole');gl.uniform1f(hl,1);run(sea,seaG);gl.useProgram(sea);gl.uniform1f(hl,0);run(sea,nearG);
+  gl.useProgram(sea);gl.activeTexture(33986);gl.bindTexture(3553,grain);gl.uniform1i(gl.getUniformLocation(sea,'grain'),2);gl.activeTexture(33984);const hl=gl.getUniformLocation(sea,'hole');gl.uniform1f(hl,1);run(sea,seaG);gl.useProgram(sea);gl.uniform1f(hl,0);run(sea,nearG);
+  if(val('H')>.2){clean();gl.depthMask(false);gl.useProgram(emb);const U=n=>gl.getUniformLocation(emb,n);gl.uniformMatrix4fv(U('m'),false,cam.M);gl.uniform3fv(U('eye'),cam.eye);
+    gl.uniform1f(U('px'),h*cam.fy);gl.uniform1f(U('t'),t);gl.uniform1f(U('H'),val('H'));gl.uniform1f(U('T'),val('T'));gl.uniform1f(U('W'),val('W'));gl.uniform2fv(U('WD'),vent());
+    gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);attr(emb,'a',eb,3);gl.drawArrays(0,0,EN);gl.depthMask(true);}
+  {const [vx,vz]=vent(),y=cam.yaw,R=-vx*Math.cos(y)-vz*Math.sin(y),H2=-vx*Math.sin(y)+vz*Math.cos(y);document.getElementById('fl').style.transform='rotate('+Math.atan2(R,H2)*180/Math.PI+'deg)';}
 }
+// Qualité : si les images arrivent trop lentement, on dessine un peu moins de pixels ; si ça va bien, on remonte doucement.
+var qual=1, acc=0, cnt=0, prev=0, calm=0, plafond=1;
+function regle(ms){const dt=ms-prev;prev=ms;if(dt>1500||dt<=0){acc=cnt=0;return;}acc+=dt;if(++cnt<20&&acc<900)return;const m=acc/cnt;acc=cnt=0;
+  if(m>24&&qual>.45){if(calm<6)plafond=Math.max(.45,qual*.95);qual=Math.max(.45,qual*Math.max(.72,Math.sqrt(19/m)));calm=0;}
+  else if(m<18.5){if(++calm>8&&qual<plafond){qual=Math.min(plafond,qual*1.08);calm=0;}}}
 // Le temps s'accumule : changer la période ne fait pas sauter les vagues de plus d'un cran.
 function loop(ms){if(aim!==null){zoom+=(aim-zoom)*.07;if(Math.abs(aim-zoom)<.002){zoom=aim;aim=null;}turn*=.93;}
   const v=document.getElementById('vue');v.textContent=nextView()[1];
-  draw(ms/1000);requestAnimationFrame(loop);}
+  regle(ms);draw(ms/1000);requestAnimationFrame(loop);}
 img.src="__IMG__";wideImg.src="__WIDE__";
 </script></body></html>

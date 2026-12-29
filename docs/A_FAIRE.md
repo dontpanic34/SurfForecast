@@ -99,8 +99,13 @@ L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images gé
 
 ## Maquette 3D de Montalivet : étapes suivantes (après validation de la houle)
 
-1. Vent : direction sur 360°, effets offshore, onshore, side-off, side-on (jamais « side-shore »).
+1. Vent : fait en maquette le 29 décembre, à valider (jamais « side-shore »).
 2. Couleurs et lumière de l'eau, faces des vagues moins noires, sable humide.
 3. Vue depuis la dune (4 à 5 m de haut), échelle verticale facultative tous les 20 cm.
 4. Direction de houle et marée en réglages ; distinguer hauteur au large et au bord.
 5. Téléphone : qualité qui s'adapte, reprise si le rendu 3D est coupé, image de secours, essai iPhone.
+6. Idée à trancher : ouvrir la vue 3D depuis « Ce que ça donne au bord » (vue avancée), avec la taille au bord déjà calculée par l'appli.
+
+## Ciel de l'appli : une seule heure à la fois
+
+Maquette `docs/maquettes/ciel-heure/` à valider avant de coder. Disparaîtrait : le ciel de toute la journée étalé de gauche à droite, remplacé par la bande d'icônes heure par heure.
