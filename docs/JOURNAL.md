@@ -1,6 +1,14 @@
 # Journal des modifications
 
 
+## Maquette « journée 3D » : barre du haut et webcam (29 décembre, retour sur la 1.0.1020)
+
+État : maquette, à choisir par le propriétaire.
+
+- Trois barres fines, les six mêmes fonctions, zones à toucher d'environ 40 px : A capsules translucides sur la webcam ; B un seul nom de spot avec liste ; C bande fine au-dessus de la webcam (gen36, `?tete=A|B|C`).
+- Webcam à 400 de haut (22 % de l'écran) au lieu de 340 ; la 3D perd 60 (128 avec C).
+- Pas vérifié : téléphone réel.
+
 ## Maquette « journée 3D » : trois vues et disposition en cartes (29 décembre)
 
 État : maquette mise à jour, pas encore dans l'appli.
