@@ -673,21 +673,24 @@ private fun DailyTimelineBody(
                                 val st = nowStyle.copy(color = col)
                                 val lay = textMeasurer.measure("Now", st)
                                 // Le mot du côté opposé à l'heure de marée voisine : au-dessus près d'une basse mer, dessous près d'une pleine mer.
-                                val ty = if (c.y < size.height / 2f) c.y + 5.dp.toPx() else c.y - 6.dp.toPx() - lay.size.height
+                                val ty = c.y - 6.dp.toPx() - lay.size.height
                                 drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, ty))
                             }
-                            // Le coefficient en bas à droite du sable, avec le sens de la marée à l'heure choisie.
-                            val refH = selH?.let { it + 0.5f } ?: nowHour
+                            // « Montante • 78 », une seule fois : le long de la partie de la courbe en cours (maintenant aujourd'hui,
+                            // l'heure choisie un autre jour), juste sous le bord de l'eau.
+                            val refH = nowHour ?: selH?.let { it + 0.5f }
                             if (refH != null) {
-                                val upNow = upAt(refH)
-                                val cStyle = TextStyle(color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold, shadow = androidx.compose.ui.graphics.Shadow(Color(0xF02E1F0A), Offset(0f, 1f), 4f))
-                                val txt = buildAnnotatedString {
-                                    withStyle(SpanStyle(color = if (upNow) rising else falling, fontSize = 15.sp, fontWeight = FontWeight.Black)) { append(if (upNow) "↗ " else "↘ ") }
-                                    if (coefValue != null && !tidesAbroad) append(tr("coef") + " " + approx + coefValue)
-                                    else append(tr(if (upNow) "montante" else "descendante"))
-                                }
-                                val lay = textMeasurer.measure(txt, cStyle)
-                                drawText(lay, topLeft = Offset(right - lay.size.width - 8.dp.toPx(), size.height - lay.size.height - 2.dp.toPx()))
+                                val i = seg(refH)
+                                val word = tr(if (tideCurve[i + 1].high) "montante" else "descendante").replaceFirstChar { it.uppercase() }
+                                val txt = word + (if (coefValue != null && !tidesAbroad) " • $approx$coefValue" else "")
+                                val lay = textMeasurer.measure(txt, TextStyle(color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold,
+                                    shadow = androidx.compose.ui.graphics.Shadow(Color(0xF02E1F0A), Offset(0f, 1f), 4f)))
+                                val half = lay.size.width / 2f
+                                val mid = (xOf(tideCurve[i].hour.coerceIn(0f, 24f)) + xOf(tideCurve[i + 1].hour.coerceIn(0f, 24f))) / 2f
+                                val cx = mid.coerceIn(half + 4.dp.toPx(), right - half - 4.dp.toPx())
+                                // Le texte penche comme la courbe à cet endroit.
+                                val slope = kotlin.math.atan2(yX(cx + half) - yX(cx - half), 2f * half) * (180f / PI.toFloat())
+                                rotate(slope, Offset(cx, yX(cx))) { drawText(lay, topLeft = Offset(cx - half, yX(cx) + 5.dp.toPx())) }
                             }
                             if (selH != null && (nowHour == null || nowHour.toInt() != selH.toInt())) {
                                 val h = selH + 0.5f

@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## APK 1.0.1013 (unified) : « Montante • 78 » sur la marée en cours
+
+- La mention est écrite une seule fois, le long de la partie de la courbe en cours (heure actuelle aujourd'hui, heure choisie un autre jour). Elle remplace « ↗ coef 78 » en bas à droite. « Now » s'écrit au-dessus de son point.
+
 ## APK 1.0.1012 (unified) : l'horizon suit la houle, la mer suit le vent
 
 - Fond « Photos » : la courbe de houle est l'horizon. Sous elle, un plan d'eau sans vague dont l'état suit le vent de chaque heure (glassy, peu venté, venté, démonté), toute la journée d'un coup d'œil. Les 16 photos de vagues sont retirées.
