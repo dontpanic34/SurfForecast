@@ -10,6 +10,7 @@ Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle seconda
 
 ## Maquette, en cours (29 décembre, 23 h)
 - Mousse de la vague : vitesse unique, et qui avance avec la vague (agent dessus).
+- Eau peu crédible (sa remarque) : texture à refaire. Il n'a jamais vu de comparaison A / B / C, ne plus la lui proposer telle quelle.
 - À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D, échelle de houle régulière jusqu'à 3 m puis resserrée jusqu'à 5 m (remplace « tassée au-delà de 2,50 m »).
 
 ## Prochaine APK : vue du ciel de la côte française (demande du 29 décembre, 23 h)
@@ -23,7 +24,7 @@ Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) su
 
 ## Ordre demandé le 29 décembre
 1. **« Placer »** : livré dans la maquette ; au propriétaire de placer et de dire OK, puis relire `reglages/base`.
-2. **Vagues : en pause** (essai de lèvre qui casse, comparaison Eau A / B / C, écume de déferlante), à reprendre après.
+2. **Vagues : en pause** (essai de lèvre qui casse, texture de l'eau, écume de déferlante), à reprendre après.
 
 ## Retours sur la 1.0.1020 (faits dans la maquette, à porter dans l'appli après accord)
 
