@@ -11,6 +11,7 @@
 - Retiré ou réduit : webcam moitié moins haute, 3D un peu plus petite, bandeau sous la 3D supprimé.
 - Menu du bas retiré (demande du propriétaire), 3D plus haute (gen31). Sans lui, la maquette n'a plus d'accès au journal (+) ni à la page Semaine.
 - Vent de chaque jour sous la courbe de la semaine, journal en haut près des réglages (à la place du soleil de l'ancienne capture), d'après la capture du propriétaire (gen32).
+- Recherche, spots, journal et réglages posés sur la webcam, qui monte en haut et passe de 256 à 340 de haut (gen33).
 - Pas vérifié : pincement et pivot à deux doigts depuis la nouvelle disposition, téléphone réel.
 
 ## Maquettes du 29 décembre 2026 : ciel à l'heure choisie, vent dans la 3D (rien dans l'appli)
