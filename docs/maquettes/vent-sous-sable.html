@@ -16,7 +16,7 @@ ul{margin:4px 0 0 18px;padding:0;color:#b9c8d4}li{margin:3px 0}
 #etat{font-weight:800;margin:8px 0 0;color:#ffd34d}
 </style></head><body>
 <h1>Le vent sous le sable</h1>
-<p class="i">Le vent quitte le milieu du ciel et passe dans la bande sous le sable, au-dessus du ruban lever/coucher. L'heure choisie garde sa propre ligne. Le ciel ne porte plus que les chiffres et la courbe de houle. Le bouton compare avec la place actuelle.</p><p><button id="pos">Voir la place actuelle</button></p>
+<p class="i">Le vent quitte le milieu du ciel et passe dans la bande sous le sable, au-dessus du ruban lever/coucher. L'heure choisie garde sa propre ligne. La courbe de houle est dans l'eau : plus la mer est grosse, plus elle monte vers l'horizon. Le ciel ne porte plus que les chiffres et la météo. Le bouton compare avec la place actuelle.</p><p><button id="pos">Voir la place actuelle</button></p>
 <div class="wrap">
  <div>
   <div class="card" id="card">
@@ -47,7 +47,7 @@ const tide=h=>0.5+0.5*Math.cos((h-7.2)/12.4*2*Math.PI);
 const RAW=[...Array(W+1)].map((_,x)=>tide(x/W*24)),SG=13;
 const LV=RAW.map((_,x)=>{let s=0,w=0;for(let d=-30;d<=30;d++){const k=Math.exp(-d*d/(2*SG*SG));s+=RAW[Math.max(0,Math.min(W,x+d))]*k;w+=k}return s/w});
 const yX=x=>TOP+AMP*LV[Math.max(0,Math.min(W,Math.round(x)))];
-const xh=h=>(h+0.5)/24*W, yS=s=>HZ-24-Math.min(s,4.5)/4.5*(bas?62:18);
+const xh=h=>(h+0.5)/24*W, yS=s=>TOP-12-Math.min(s,4.5)/4.5*(TOP-HZ-24);
 const lineT=(dy=0)=>{let d='';for(let x=0;x<=W;x+=2)d+=(x?' L':'M')+x+' '+(yX(x)+dy).toFixed(1);return d};
 let sel=8,curSea='',t0=performance.now();
 const tailleDe=s=>s<0.8?'petite':s<1.8?'moyenne':s<3.2?'grosse':'enorme';
@@ -85,7 +85,7 @@ function drawTop(){let s=`<rect x="0" y="${H}" width="${W}" height="72" fill="#1
   s+=T('7:12',xh(6.7),yX(xh(6.7))+16)+T('13:24',xh(12.9),yX(xh(12.9))-6)+T('19:36',xh(19.1),yX(xh(19.1))+16)+`<text x="8" y="${H-8}" font-size="11.5" font-weight="900" fill="#fff" stroke="#2e1f0a" stroke-width="2.6" paint-order="stroke">${tide(sel+0.6)>tide(sel+0.5)?'↗':'↘'} coef 72</text>`;
   // houle : la courbe dans le ciel, le point et l'heure dessous
   let c='';for(let h=0;h<24;h++)c+=(h?' L':'M')+xh(h).toFixed(1)+' '+yS(D[h].S).toFixed(1);
-  s+=`<path d="${c}" fill="none" stroke="#ff9a3c" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=`<path d="${c}" fill="none" stroke="#0b121a" stroke-opacity=".55" stroke-width="5.5" stroke-linejoin="round"/><path d="${c}" fill="none" stroke="#ff9a3c" stroke-width="3" stroke-linejoin="round"/>`;
   const px=xh(sel),py=yS(D[sel].S);s+=`<circle cx="${px}" cy="${py}" r="5.5" fill="#fff" stroke="#0b121a" stroke-width="1.8"/>`+T(`${sel}:00`,Math.max(24,Math.min(W-24,px)),py+20,14);
   // vent : la ligne du bas une heure sur deux, celle de l'heure choisie seule sur la ligne du haut
   const ar=(x,y,dir,v,big)=>{const rot={onshore:180,offshore:0,sideshore:90,glassy:0}[dir],col=dir==='offshore'?'#7ee0a0':dir==='onshore'?'#ff8a65':dir==='sideshore'?'#ffd34d':'#cfd8de',k=big?1.25:1;
