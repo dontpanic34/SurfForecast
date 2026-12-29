@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## Maquette 3D : la hauteur se voit (29 décembre 2026, rien dans l'appli)
+
+- Crêtes, faces sombres et écume accentuées selon la hauteur ; troisième vue « au ras des vagues ».
+
 ## Maquette 3D : relief et maisons (29 décembre 2026, rien dans l'appli)
 
 - Relief, bâtiments (BD TOPO) et arbres ajoutés ; rectangle de sable qui s'enfonçait dans l'eau corrigé. Sources dans `docs/maquettes/montalivet-3d/` (la page construite, environ 6 Mo, n'est pas dans le dépôt).
