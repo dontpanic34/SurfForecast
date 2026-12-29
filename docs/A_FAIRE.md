@@ -73,6 +73,8 @@ Fait en maquette, à valider : chiffres sur la plage en écriture continue (?bas
 Pas encore traité : fonds (à voir plus tard), redimensionnement de la carte marée/vent/houle (7), déplacement de la ligne de chiffres entière (9), « Now » en anglais dans l'appli.
 
 ## À trancher / valider par le propriétaire
+
+- **Thème clair, soleil dans la carte Motivation, phrase dans la couleur de la note** : dans la maquette (29 décembre), à valider avant de porter dans l'appli.
 - **Barre du haut** (retour sur la 1.0.1020 : webcam trop petite, barre trop grosse et pas belle) : choisir A, B ou C dans la maquette, puis porter dans l'appli.
 - **Nouvelles phrases** (`docs/maquettes/phrases-2.md`) : dans la maquette, à valider avant l'appli. « Pas terrible aujourd'hui » et les variantes sont proposées par Claude.
 - **Trois vues** (demande du 29 décembre) : vue du ciel, « Dune » (un peu haut, plage et océan), « Bord » (pieds dans le sable). La vue « Vague » est supprimée. Disposition inspirée de sa capture, en cartes séparées : maquette validée et portée dans l'appli (APK 1.0.1020).

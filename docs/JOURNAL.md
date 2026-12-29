@@ -1,6 +1,17 @@
 # Journal des modifications
 
 
+## Maquette « journée 3D » : thème clair, soleil, couleur des phrases (29 décembre, gen40 et gen41)
+
+État : maquette mise à jour, à valider ; rien dans l'appli, pas d'APK.
+
+- Thème clair de toute la page avec les couleurs claires de l'appli : bouton soleil de la barre du haut (ou `?theme=clair`). La 3D et ses chiffres ne changent pas ; le sombre ne change pas.
+- Lever et coucher du soleil tout en bas à droite de la carte Motivation ; pastille Modèles en haut à droite de la carte marée, en face du coef.
+- Plus de pastille de couleur devant la phrase : la 1re ligne est écrite dans la couleur de la note.
+- Bouton d'essai « Phrases ▸ » : fait défiler les 22 phrases (avec une 2e ligne d'exemple), puis revient à la normale.
+- Vérifié en captures à 10 h et 17 h, fenêtre Modèles et détail de la houle ; aucune erreur JavaScript.
+- Pas vérifié : sur un vrai téléphone ni en plein soleil ; barres B et C et liste des spots en clair ; thème non mémorisé d'une ouverture à l'autre.
+
 ## Maquette « journée 3D » : retours sur la 1.0.1020 (29 décembre, gen36 à gen38)
 
 État : maquette mise à jour, rien dans l'appli, pas d'APK.

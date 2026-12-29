@@ -217,3 +217,9 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - Fond : 3D seulement, plus de choix du fond.
 - Chiffres sur la 3D : une seule ligne sur la plage, disposition B, sans blocs ; direction du vent sous la flèche, dans sa couleur.
 - Carte marée, vent et houle : aucune ligne verticale.
+
+## Carte Motivation (29 décembre, dans la maquette)
+
+- Pas de pastille de couleur devant la phrase : la 1re ligne est écrite dans la couleur de la note, la 2e reste neutre.
+- Lever et coucher du soleil tout en bas à droite de la carte Motivation, sans rien retirer de la 2e ligne.
+- Pastille « Modèles » en haut à droite de la carte marée, en face du coef.
