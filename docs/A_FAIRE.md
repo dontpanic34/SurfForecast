@@ -9,6 +9,7 @@ Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvr
 Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle secondaire ; au bout la marée (plus de coef ; les 4 marées : flèche qui monte + 2 hautes, flèche qui descend + 2 basses, la prochaine en plus gros) ; plus de courbe de marée dans la carte ; titres Vent / Houle / Marée et séparateurs ; jours de la semaine cliquables. Fait dans la maquette ; à porter dans l'appli (remplace « disposition B »). Ses largeurs élargies dans « Placer » montrent des encarts à optimiser.
 
 ## Maquette, en cours (29 décembre, 23 h)
+- Casse selon la période et jauge de marée : dans la maquette, à juger sur son téléphone.
 - Mousse de la vague (vitesse unique, avance avec la vague) : faite, jugée « pas mal du tout » sur son téléphone. Mousse allégée sur les grosses vagues : à juger. Reste : petites pointes au bord de l'écume, mousse floue en vue Bord.
 - Eau peu crédible (sa remarque) : texture à refaire. Il n'a jamais vu de comparaison A / B / C, ne plus la lui proposer telle quelle.
 - À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D, échelle de houle régulière jusqu'à 3 m puis resserrée jusqu'à 5 m (remplace « tassée au-delà de 2,50 m »).
