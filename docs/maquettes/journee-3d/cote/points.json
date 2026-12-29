@@ -1,0 +1,44 @@
+{
+ "Longeville": {
+  "lat": 46.4005,
+  "lon": -1.50682,
+  "source": "IGN BD TOPO, plage « Plage du Rocher »"
+ },
+ "Le Cap Ferret": {
+  "lat": 44.65526,
+  "lon": -1.25929,
+  "source": "IGN BD TOPO, plage « Plage de l'Horizon »"
+ },
+ "Biarritz": {
+  "lat": 43.48481,
+  "lon": -1.55892,
+  "source": "IGN BD TOPO, plage « Grande Plage »",
+  "cap": 320
+ },
+ "Saint-Gilles-Croix-de-Vie": {
+  "lat": 46.6874,
+  "lon": -1.93731,
+  "source": "IGN, baignade surveillée « Grande Plage - Villa notre Dame »",
+  "cap": 236
+ },
+ "La Torche": {
+  "lat": 47.83006,
+  "lon": -4.35007,
+  "source": "IGN BD TOPO, plage « Plage de Porzh Karn »"
+ },
+ "L'Amélie": {
+  "lat": 45.48497,
+  "lon": -1.15135,
+  "source": "IGN, baignade surveillée « l'Amélie »"
+ },
+ "Gâvres": {
+  "lat": 47.6935,
+  "lon": -3.344,
+  "source": "500 m à l'est de « Plage de l'Océan » (IGN BD TOPO 47.69385, -3.34971), sur la même plage"
+ },
+ "Boucau": {
+  "lat": 43.52648,
+  "lon": -1.52403,
+  "source": "IGN BD TOPO, plage « la Barre »"
+ }
+}
