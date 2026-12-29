@@ -483,7 +483,7 @@ private fun DailyTimelineBody(
                         SkyScene(
                             left = if (simpleSky) 0f else pad, right = if (simpleSky) size.width else size.width - pad,
                             top = if (simpleSky) 0f else extPx + topPx, bottom = ey + extPx + bottomPx,
-                            cover = cover, rain = rain, snow = snow, suns = suns,
+                            cover = cover, rain = rain, snow = snow, suns = suns, evenBase = simpleSky,
                             animate = hours.any { rainAmountForCode(it.weatherCode) > 0f || snowAmountForCode(it.weatherCode) > 0f },
                             skyHeight = (bottomPx - topPx) * (1f - waterF) + with(density) { 8.dp.toPx() } + (if (simpleSky) topPx + ey else 0f)
                         )

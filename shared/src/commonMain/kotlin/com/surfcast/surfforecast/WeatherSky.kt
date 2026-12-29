@@ -134,7 +134,9 @@ class SkyScene(
     val snow: SkyCurve,
     val suns: List<SunSpot>,
     val animate: Boolean,
-    val skyHeight: Float = 0f
+    val skyHeight: Float = 0f,
+    // Simple : la couleur du ciel et le voile sont les mêmes partout ; seuls les nuages montrent les éclaircies.
+    val evenBase: Boolean = false
 )
 
 internal class SkyImages(
@@ -225,6 +227,9 @@ private fun DrawScope.drawBackdrop(scene: SkyScene, im: SkyImages, isDark: Boole
     val bounds = Rect(scene.left, scene.top, scene.right, scene.bottom)
     fun coverAt(x: Float) = scene.cover.at(x).coerceIn(0f, 1f)
     fun rainShare(x: Float) = min(1f, scene.rain.at(x) / 1.8f)
+    // La couverture moyenne de la journée, pour le fond du ciel quand il doit être uni.
+    val meanCover = if (scene.evenBase) (0..20).map { coverAt(scene.left + (scene.right - scene.left) * it / 20f) }.average().toFloat() else 0f
+    fun baseCover(x: Float) = if (scene.evenBase) meanCover else coverAt(x)
 
     if (!front) clipRect(scene.left, scene.top, scene.right, scene.bottom) {
         // Fond du ciel : bleu net quand c'est dégagé, gris quand c'est couvert, fondu horizontalement.
@@ -238,7 +243,7 @@ private fun DrawScope.drawBackdrop(scene: SkyScene, im: SkyImages, isDark: Boole
                 brush = Brush.verticalGradient(listOf(skyColor(1f, isDark, false), skyColor(1f, isDark, true)), startY = scene.top, endY = scene.bottom),
                 topLeft = Offset(scene.left, scene.top), size = Size(w, h)
             )
-            val stops = fadeStops(scene, n) { x -> overcastShare(coverAt(x)) }
+            val stops = fadeStops(scene, n) { x -> overcastShare(baseCover(x)) }
             drawRect(
                 brush = Brush.horizontalGradient(*stops, startX = scene.left, endX = scene.right),
                 topLeft = Offset(scene.left, scene.top), size = Size(w, h), blendMode = BlendMode.DstIn
@@ -266,7 +271,7 @@ private fun DrawScope.drawBackdrop(scene: SkyScene, im: SkyImages, isDark: Boole
                 dstOffset = IntOffset(scene.left.roundToInt(), scene.top.roundToInt()), dstSize = IntSize(w.roundToInt().coerceAtLeast(1), h.roundToInt().coerceAtLeast(1)),
                 alpha = 0.85f, colorFilter = ColorFilter.tint(veilColor(1.25f), BlendMode.Modulate), filterQuality = FilterQuality.Medium
             )
-            val stops = fadeStops(scene, n) { x -> CloudPlan.veilAlpha(CloudPlan.effective(coverAt(x) * 100f)) }
+            val stops = fadeStops(scene, n) { x -> CloudPlan.veilAlpha(CloudPlan.effective(baseCover(x) * 100f)) }
             drawRect(
                 brush = Brush.horizontalGradient(*stops, startX = scene.left, endX = scene.right),
                 topLeft = Offset(scene.left, scene.top), size = Size(w, h), blendMode = BlendMode.DstIn

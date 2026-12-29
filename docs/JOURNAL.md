@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+## Prochaine version (unified) : écrite, pas encore envoyée
+
+- Ciel : même couleur partout sur la journée (plus de taches bleu nuit) ; seuls les nuages montrent les éclaircies.
+
 ## APK 1.0.1016 (unified)
 
 - Mer : dessinée jusqu'à la courbe même par grosse houle ; plus de marche à gauche.
