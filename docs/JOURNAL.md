@@ -9,7 +9,9 @@
 - **Fluidité** : pentes calculées aux sommets, grain lu dans une image, qualité qui baisse seule si le téléphone peine. Temps par image environ 30 % plus court que la version validée (mesuré sans carte graphique). Mémoire réservée : environ 110 Mo (mesurée à la taille d'un téléphone, hors navigateur).
 - **Plantage** : la version avec le vent (110 Mo) faisait planter l'appli Claude à l'ouverture, cause non prouvée. Page d'origine remise sur la version validée ; **version légère** dans une page à part : environ 60 Mo, 2,5 fois plus rapide que la version validée, démarre en netteté réduite, message si le téléphone coupe la 3D. À essayer sur téléphone.
 - **Nuages mobiles** dans la maquette du ciel (demande du propriétaire) : ils suivent le vent de l'heure choisie, en sens et en vitesse (vue face à la mer, nord à droite).
-- La version légère bloque aussi l'appli Claude sur le téléphone du propriétaire. Page remplacée par un **test étape par étape** (`src-test-telephone.html`) qui affiche où ça coince ; résultat attendu.
+- La version légère bloque aussi l'appli Claude sur le téléphone du propriétaire. Page remplacée par un **test étape par étape** qui affiche où ça coince.
+- **Résultat sur le téléphone (puce PowerVR D-Series DXT-48-1536)** : blocage à « Préparer la mer », le programme de la mer est trop gros pour la puce. Plage et ville passent (26 ms). La mer est maintenant découpée : un petit programme calcule chaque point une seule fois et le range dans deux images, le dessin les relit. Même rendu, pas encore essayé sur le téléphone.
+- **Journal** (demande du propriétaire) : la page de test (`gen_test.py`) note chaque étape avant de la lancer, garde le journal sur le téléphone, le réaffiche après un plantage, avec « Copier le journal » et « Voir la 3D » à la fin.
 
 ## Maquette 3D : nouveau moteur de houle (29 décembre 2026, rien dans l'appli)
 
