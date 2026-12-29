@@ -560,7 +560,7 @@ function draw(t){if(!pret)return;const H=houle,T=periode,cp=comps(T);if(!CY){con
  gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);
  for(const g of [seaG,nearG]){clean();const U=reg(sea,g);gl.uniform1f(U('hole'),g===seaG?1:0);at2(sea,'a',g.vb,2);at2(sea,'u',g.ub,2);at2(sea,'g',g.gb,2);gl.bindBuffer(34963,g.ib);gl.drawElements(4,g.n,5123,0);}
  gl.depthMask(false);if(H>.2){clean();const U=reg(emb,nearG);gl.uniform1f(U('px'),h*FY*.5);at2(emb,'a',eb,3);at2(emb,'u',eu,2);gl.drawArrays(0,0,EN);}
- if(H>.35){if(!banc)lisBancs();clean();const U=reg(surfeur,nearG),b=(banc[sC]+banc[sC+2*sD])/2,zb=rupture(casse(H,T),b*.97),zL=Math.min(322,zb*1.12+10);at2(surfeur,'k',kb,2);
+ if(false){if(!banc)lisBancs();clean();const U=reg(surfeur,nearG),b=(banc[sC]+banc[sC+2*sD])/2,zb=rupture(casse(H,T),b*.97),zL=Math.min(322,zb*1.12+10);at2(surfeur,'k',kb,2);
   gl.activeTexture(33989);gl.bindTexture(3553,texS);gl.uniform1i(U('surf'),5);gl.activeTexture(33984);gl.uniform1f(U('c0'),sC);gl.uniform1f(U('dr'),sD*.55/6.47);gl.uniform1f(U('zL'),zL);gl.uniform1f(U('zE'),zb*.78);gl.uniform2f(U('pj'),FY/(868/HC),FY);
   for(const k of[0,1]){gl.uniform1f(U('mode'),k);gl.drawArrays(5,0,4);}}
  clean();gl.disable(2929);const U=reg(pin,nearG);at2(pin,'k',kb,2);gl.uniform2f(U('px'),2/868,2/HC);gl.uniform3fv(U('col'),noteC);
