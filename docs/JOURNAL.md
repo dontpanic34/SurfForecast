@@ -19,6 +19,8 @@
 - Maquette (gen70) : vague « avec lèvre » refaite en amas de mousse, artefact mis à jour ; « presque parfait » selon lui, finitions en cours.
 - Maquette (gen69) : le message « La page a planté » ne s'affiche plus quand on ferme la page trop tôt. La nouvelle vague (gen70), retirée quelques minutes par erreur, est remise dans l'artefact.
 - Maquette (gen71) : courbe de houle plus haute, vent remonté, échelle discrète à deux chiffres, « Modèles » déplacé dans la 3D. Dans l'artefact, à valider sur son téléphone.
+- Maquette (gen72) : vent collé en haut, courbe de houle aérée, lignes d'échelle retirées. Dans l'artefact.
+- Maquette, en cours : vitesse unique de la mousse, et mousse qui avance avec la vague (elle semblait reculer).
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
