@@ -10,7 +10,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(
 .pan output{text-align:right;font-weight:700}
 input{width:100%;accent-color:#7cc8ee;height:28px}
 .note{font-size:11px;opacity:.65;margin-top:4px}
-</style></head><body><canvas id="c"></canvas>
+#prep{position:fixed;left:0;right:0;top:38%;text-align:center;font-weight:600}#jr{position:fixed;left:14px;right:14px;top:110px;z-index:5;background:#3a2313;color:#ffc957;border:0;border-radius:12px;padding:12px;font:600 14px system-ui}
+</style></head><body><canvas id="c"></canvas><div id="prep">Préparation de la mer…</div>
 <div class="top"><b>Montalivet</b><span id="res"></span><svg id="fl" width="17" height="17" viewBox="-10 -10 20 20" style="vertical-align:-3px"><path d="M0-9L6 8 0 4-6 8Z" fill="#fff"/></svg></div>
 <button id="vue">Vue large</button>
 <div class="pan">
@@ -260,7 +261,7 @@ void main(){
 const eFS=`precision mediump float;varying float A0;void main(){float r=length(gl_PointCoord-.5)*2.;float a=A0*.42*pow(max(1.-r,0.),1.4);if(a<.004)discard;gl_FragColor=vec4(.95,.98,1.,a);}`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(s));return s;}
 function prog(v,f){const p=gl.createProgram();gl.attachShader(p,sh(35633,'precision highp float;'+v));gl.attachShader(p,sh(35632,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.log(gl.getProgramInfoLog(p));return p;}
-const sea=prog(seaVS,seaFS), land=prog(landVS,landFS), bati=prog(bVS,bFS), trees=prog(tVS,tFS), emb=prog(eVS,eFS), sim=prog(simVS,simFS);
+let sea,land,bati,trees,emb,sim;
 function grid(xs,zs){const v=[],i=[];for(const z of zs)for(const x of xs)v.push(x,z);const n=xs.length;
   for(let r=0;r<zs.length-1;r++)for(let c=0;c<n-1;c++){const a=r*n+c;i.push(a,a+n,a+1,a+1,a+n,a+n+1);}
   const vb=gl.createBuffer();gl.bindBuffer(34962,vb);gl.bufferData(34962,new Float32Array(v),35044);
@@ -269,7 +270,8 @@ const lin=(a,b,n,pow=1)=>Array.from({length:n},(_,k)=>a+(b-a)*Math.pow(k/(n-1),p
 // Du plus loin au plus près, pour que la transparence se superpose dans le bon ordre.
 const nearG=grid(lin(-482,482,150), lin(-60,330,180).concat(lin(337,1102,95)).reverse());
 const seaG=grid(lin(-1,1,130).map(u=>Math.sign(u)*14000*Math.pow(Math.abs(u),2.3)), lin(-60,16000,170,2.6).reverse());
-for(const g of [nearG,seaG]){const nx=g.xs.length,nz=g.zs.length,u=[],e=[],w=(a,i)=>a[Math.min(a.length-1,i+1)]-a[Math.max(0,i-1)];
+const wideG=grid(lin(-1,1,210).map(u=>Math.sign(u)*14000*Math.pow(Math.abs(u),2.3)), lin(-60,2700,240).concat(lin(2900,16000,40,1.6)).reverse());
+for(const g of [nearG,seaG,wideG]){const nx=g.xs.length,nz=g.zs.length,u=[],e=[],w=(a,i)=>a[Math.min(a.length-1,i+1)]-a[Math.max(0,i-1)];
   for(let r=0;r<nz;r++)for(let c=0;c<nx;c++){u.push(c,r);e.push(w(g.xs,c),w(g.zs,r));}
   const mk=d=>{const b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,new Float32Array(d),35044);return b;};
   g.ub=mk(u);g.gb=mk(e);g.dim=[nx,nz];g.tx=[0,1].map(()=>{const t=gl.createTexture();gl.bindTexture(3553,t);gl.texImage2D(3553,0,6408,nx,nz,0,6408,5121,null);
@@ -290,8 +292,20 @@ const img=new Image(), wideImg=new Image(); const tex=gl.createTexture(), texW=g
 function upload(tx,im){gl.bindTexture(3553,tx);const c=document.createElement('canvas');c.width=c.height=2048;c.getContext('2d').drawImage(im,0,0,2048,2048);
   gl.texImage2D(3553,0,6407,6407,33635,c);c.width=c.height=1;gl.generateMipmap(3553);gl.texParameteri(3553,10241,9987);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);}
 let loaded=0;
-function onload(){if(++loaded<2)return;upload(tex,img);upload(texW,wideImg);img.onload=wideImg.onload=null;img.src=wideImg.src='data:,';window.draw=draw;window.setZoom=z=>zoom=z;draw(+Q.get('t')||0);if(!Q.has('t'))requestAnimationFrame(loop);}
+function onload(){if(++loaded<2)return;demarre();}
 img.onload=onload;wideImg.onload=onload;
+// Les programmes se préparent un par un, en laissant le téléphone respirer. Chaque étape est notée avant de démarrer :
+// après un plantage, le journal est proposé à la réouverture.
+let lignes=[];const ecrit=x=>{lignes.push(Math.round(performance.now())+' ms '+x);try{localStorage.setItem('journal3d',lignes.join('\n'))}catch(e){}};
+try{const v=localStorage.getItem('journal3d');if(v&&!/PRÊT|TERMINÉ/.test(v)){const b=document.createElement('button');b.textContent='La 3D a planté : copier le journal';b.id='jr';b.onclick=async()=>{try{await navigator.clipboard.writeText(v);b.textContent='Journal copié';}catch(e){b.textContent=v;b.style.whiteSpace='pre-line';}};document.body.append(b);}}catch(e){}
+async function demarre(){
+  const pas=async(n,f)=>{if(!Q.has('t')){ecrit(n);await new Promise(r=>setTimeout(r,30));}f();};
+  await pas('photos',()=>{upload(tex,img);upload(texW,wideImg);img.onload=wideImg.onload=null;img.src=wideImg.src='data:,';});
+  await pas('plage',()=>{land=prog(landVS,landFS);}); await pas('maisons',()=>{bati=prog(bVS,bFS);}); await pas('arbres',()=>{trees=prog(tVS,tFS);});
+  await pas('calcul des vagues',()=>{sim=prog(simVS,simFS);}); await pas('mer',()=>{sea=prog(seaVS,seaFS);}); await pas('embruns',()=>{emb=prog(eVS,eFS);});
+  await pas('première image',()=>draw(+Q.get('t')||0));document.getElementById('prep').remove();
+  if(!Q.has('t')){let n=0;const suite=ms=>{loop(ms);if(++n===90)ecrit('PRÊT, '+cv.width+' x '+cv.height);};window.suivi=suite;requestAnimationFrame(suite);}
+  window.draw=draw;}
 // Zoom : 0 = sur la plage, 1 = toute la ville. Pincer ou molette ; glisser pour tourner.
 let zoom=+Q.get('z')||0, turn=0, aim=null;
 const pts=new Map(); let pinch=0;
@@ -357,24 +371,24 @@ function draw(t){
     gl.uniformMatrix4fv(gl.getUniformLocation(p,'m'),false,cam.M);};
   const attr=(p,n,b,size,type=5126,normed=false)=>{const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.bindBuffer(34962,b);gl.vertexAttribPointer(l,size,type,normed,0,0);};
   const clean=()=>{for(let i=0;i<6;i++)gl.disableVertexAttribArray(i);};
-  calc(seaG);calc(nearG);gl.viewport(0,0,w,h);
+  const loin=zoom>.15?wideG:seaG;calc(loin);calc(nearG);gl.viewport(0,0,w,h);
   gl.enable(2929);gl.disable(3042);
   clean();textures(land);attr(land,'a',landG.vb,2);attr(land,'h',terr,1);gl.bindBuffer(34963,landG.ib);gl.drawElements(4,landG.n,5123,0);
   clean();textures(bati);attr(bati,'a',bpos,3);attr(bati,'s',bsh,1);gl.drawArrays(4,0,bn);
   clean();textures(trees);attr(trees,'a',tpos,3);attr(trees,'c',tcol,3,5121,true);gl.drawArrays(4,0,tn);
   clean();gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);
-  gl.useProgram(sea);gl.activeTexture(33986);gl.bindTexture(3553,grain);gl.uniform1i(gl.getUniformLocation(sea,'grain'),2);gl.activeTexture(33984);const hl=gl.getUniformLocation(sea,'hole');gl.uniform1f(hl,1);run(sea,seaG);gl.useProgram(sea);gl.uniform1f(hl,0);run(sea,nearG);
+  gl.useProgram(sea);gl.activeTexture(33986);gl.bindTexture(3553,grain);gl.uniform1i(gl.getUniformLocation(sea,'grain'),2);gl.activeTexture(33984);const hl=gl.getUniformLocation(sea,'hole');gl.uniform1f(hl,1);run(sea,loin);gl.useProgram(sea);gl.uniform1f(hl,0);run(sea,nearG);
   if(val('H')>.2){clean();gl.depthMask(false);gl.useProgram(emb);const U=reglages(emb,nearG);gl.uniform1f(U('px'),h*cam.fy);attr(emb,'a',eb,3);attr(emb,'u',eu,2);gl.drawArrays(0,0,EN);gl.depthMask(true);}
   {const [vx,vz]=vent(),y=cam.yaw,R=-vx*Math.cos(y)-vz*Math.sin(y),H2=-vx*Math.sin(y)+vz*Math.cos(y);document.getElementById('fl').style.transform='rotate('+Math.atan2(R,H2)*180/Math.PI+'deg)';}
 }
 // Qualité : si les images arrivent trop lentement, on dessine un peu moins de pixels ; si ça va bien, on remonte doucement.
-var qual=Q.has('t')?1:.55, acc=0, cnt=0, prev=0, calm=0, plafond=1;
+var qual=Q.has('t')?1:.5, acc=0, cnt=0, prev=0, calm=0, plafond=1;
 function regle(ms){const dt=ms-prev;prev=ms;if(dt>1500||dt<=0){acc=cnt=0;return;}acc+=dt;if(++cnt<20&&acc<900)return;const m=acc/cnt;acc=cnt=0;
-  if(m>24&&qual>.45){if(calm<6)plafond=Math.max(.45,qual*.95);qual=Math.max(.45,qual*Math.max(.72,Math.sqrt(19/m)));calm=0;}
-  else if(m<18.5){if(++calm>8&&qual<plafond){qual=Math.min(plafond,qual*1.08);calm=0;}}}
+  if(m>24&&qual>.45){if(calm<4)plafond=Math.max(.45,qual*.95);qual=Math.max(.45,qual*Math.max(.72,Math.sqrt(19/m)));calm=0;}
+  else if(m<18.5){if(++calm>2&&qual<plafond){qual=Math.min(plafond,qual*1.12);calm=0;}}}
 // Le temps s'accumule : changer la période ne fait pas sauter les vagues de plus d'un cran.
 function loop(ms){if(perdu)return;if(aim!==null){zoom+=(aim-zoom)*.07;if(Math.abs(aim-zoom)<.002){zoom=aim;aim=null;}turn*=.93;}
   const v=document.getElementById('vue');v.textContent=nextView()[1];
-  regle(ms);draw(ms/1000);requestAnimationFrame(loop);}
+  regle(ms);draw(ms/1000);requestAnimationFrame(window.suivi||loop);}
 img.src="__IMG__";wideImg.src="__WIDE__";
 </script></body></html>
