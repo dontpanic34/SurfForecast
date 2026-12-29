@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 data class DayPhrase(val title: String, val line: String = "")
 
 private fun categoryWord(category: String): String = when (category) {
-    "side" -> "sideshore"
+    "side" -> "vent de travers"
     else -> category
 }
 
@@ -83,7 +83,7 @@ fun dayPhraseFor(hours: List<HourlyUiModel>, best: SlotRating?, beachFacing: Int
             else -> "léger onshore"
         }
         strongest < 10 -> "glassy, offshore léger"
-        ca == 1 && cp == 1 -> "sideshore toute la journée" + if (strongest >= 18) " soutenu" else ""
+        ca == 1 && cp == 1 -> "vent de travers toute la journée" + if (strongest >= 18) " soutenu" else ""
         else -> "offshore" + (if (strongest >= 18) " soutenu" else "") + " toute la journée"
     }
     val bad = wind == "c'est venté" || wind == "onshore modéré" || wind == "léger onshore" || wind == "ça tourne onshore l'après-midi"

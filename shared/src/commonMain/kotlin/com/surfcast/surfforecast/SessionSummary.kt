@@ -21,9 +21,9 @@ private fun strengthOf(kmh: Int): String = when {
     else -> "fort"
 }
 
-/** Le mot du vent par rapport à la plage : Offshore, Onshore, Side-off, Side-on, Sideshore. */
+/** Le mot du vent par rapport à la plage : Offshore, Onshore, Side-off, Side-on, Vent de travers. */
 private fun categoryWord(cat: String): String = when (cat) {
-    "side" -> "Sideshore"
+    "side" -> "Vent de travers"
     else -> cat.replaceFirstChar { it.uppercase() }
 }
 

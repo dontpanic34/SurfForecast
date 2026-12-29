@@ -703,7 +703,7 @@ private fun DailyTimelineBody(
                                 drawCircle(col, 4.dp.toPx(), c)
                                 drawCircle(Color.White, 4.dp.toPx(), c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
                                 val st = nowStyle.copy(color = col)
-                                val lay = textMeasurer.measure("Now", st)
+                                val lay = textMeasurer.measure(tr("Maint."), st)
                                 // Le mot du côté opposé à l'heure de marée voisine : au-dessus près d'une basse mer, dessous près d'une pleine mer.
                                 val ty = c.y - 6.dp.toPx() - lay.size.height
                                 drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, ty))
@@ -985,7 +985,7 @@ private fun DailyCurveCanvas(
     val clock = rememberRainClock(rainActive)
     val halo = if (isDark) Color(0xFF0B121A) else Color.White
     val weekTextHalo = Color(0xFF0B121A)
-    val nowLabel = "Now"
+    val nowLabel = tr("Maint.")
     val labelColor = if (isDark) Color.White else Color(0xFF14202B)
     Canvas(modifier = modifier) {
         // Simple : la mer va d'un bord à l'autre de l'encart, sans marge.
