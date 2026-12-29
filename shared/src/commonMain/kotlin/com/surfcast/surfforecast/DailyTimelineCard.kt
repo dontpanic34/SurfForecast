@@ -207,6 +207,7 @@ fun DailyTimelineCard(
                             isDark = true, onSurfaceColor = Color.White, band = shownBand,
                             showMotivation = motivationLabel != null, onMotivationSelect = onMotivationSelect
                         )
+                        Spacer(modifier = Modifier.height(10.dp))
                         TimelineWindRow(curveHours, sun, selectedIndex, windUnit, true, idealSwellDirection, surferLevel)
                     }
                 } else
@@ -622,20 +623,18 @@ private fun DailyTimelineBody(
                                 val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
                                 val txt = approx + mh + ":" + mm.toString().padStart(2, '0')
                                 val w = textMeasurer.measure(txt, markStyle).size.width.toFloat()
-                                var tx = (xOf(m.hour) - w / 2f).coerceIn(left + 2.dp.toPx(), right - w - 2.dp.toPx())
-                                // L'heure de marée s'écarte des points Now et de l'heure choisie au lieu de passer dessous.
-                                val gap = 8.dp.toPx()
+                                var cm = xOf(m.hour).coerceIn(left + w / 2f + 2.dp.toPx(), right - w / 2f - 2.dp.toPx())
+                                val gap = 28.dp.toPx()
                                 for (dh in listOfNotNull(nowHour, selH?.let { it + 0.5f })) {
                                     val dx = xOf(dh)
-                                    if (dx > tx - gap && dx < tx + w + gap) {
-                                        tx = if (dx - gap - w >= left + 2.dp.toPx()) dx - gap - w else dx + gap
-                                    }
+                                    if (abs(dx - cm) < gap) cm = if (dx - gap >= left + w / 2f + 2.dp.toPx() && (cm < dx || dx + gap > right - w / 2f)) dx - gap else dx + gap
                                 }
-                                val y = if (m.high) yAt(m.hour) + 17.dp.toPx() else yAt(m.hour) - 10.dp.toPx()
-                                drawText(textMeasurer, txt, Offset(tx, y - textMeasurer.measure(txt, markStyle).firstBaseline), style = markStyle)
-                                // La grosse flèche posée sur la courbe : vers le haut à la pleine mer, vers le bas à la basse mer.
-                                val ax = xOf(m.hour).coerceIn(left + 8.dp.toPx(), right - 8.dp.toPx())
-                                val ay = yAt(m.hour); val s = if (m.high) 1f else -1f; val u = 1.dp.toPx()
+                                // L'heure toujours dans l'eau, au-dessus de la courbe ; le sable est pour « Montante ».
+                                val y = yX(cm) - 9.dp.toPx()
+                                drawText(textMeasurer, txt, Offset(cm - w / 2f, y - textMeasurer.measure(txt, markStyle).firstBaseline), style = markStyle)
+                                // La flèche posée sur la courbe : vers le haut à la pleine mer, vers le bas à la basse mer.
+                                val ax = cm
+                                val ay = yX(cm); val s = if (m.high) 1f else -1f; val u = 0.7.dp.toPx()
                                 val arrow = Path().apply {
                                     moveTo(ax, ay - 8f * u * s); lineTo(ax + 7f * u, ay); lineTo(ax + 2.5f * u, ay); lineTo(ax + 2.5f * u, ay + 7f * u * s)
                                     lineTo(ax - 2.5f * u, ay + 7f * u * s); lineTo(ax - 2.5f * u, ay); lineTo(ax - 7f * u, ay); close()

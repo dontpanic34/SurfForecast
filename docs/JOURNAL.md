@@ -1,6 +1,11 @@
 # Journal des modifications
 
 
+## Prochaine version (unified) : écrite, pas encore envoyée
+
+- Heures de marée toujours dans l'eau, « Montante » toujours sur le sable ; flèches de marée moyennes, écartées du point « Now ».
+- Plus d'air entre houle / période / vent et les flèches de vent.
+
 ## APK 1.0.1015 (unified)
 
 - Bug corrigé : après les réglages de l'encart, la webcam restait cachée ; la page revient en haut.
