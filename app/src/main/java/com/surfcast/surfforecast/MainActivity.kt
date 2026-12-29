@@ -49,6 +49,9 @@ class MainActivity : ComponentActivity() {
         val sessionLogStore = createSessionLogStore(applicationContext)
         val appVersion = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "?"
 
+        Sea3DHost.content = { day, hour, mod -> Sea3D(day, hour, mod) }
+        Sea3DHost.retry = { retrySea3D(applicationContext) }
+
         setContent {
             SurfLogApp(
                 prefs = prefs,

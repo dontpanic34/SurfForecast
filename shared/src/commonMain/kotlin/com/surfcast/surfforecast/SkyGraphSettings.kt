@@ -79,17 +79,18 @@ object SkyGraphSettings {
     // Simple : le fond de l'encart de la journée. "A" Scène (la vague et le plan d'eau de l'heure choisie derrière le haut),
     // "C" Graphique (la vague de l'heure choisie dans la mer du graphique), "D" Météo seule (le ciel derrière tout).
     // "P" Photos : la photo de mer de l'heure choisie (taille × vent) sous l'horizon, le ciel au-dessus, la plage en bas.
-    var simpleBg by mutableStateOf("P")
-    private val BGS = listOf("A", "C", "D", "P")
-    fun loadSimpleBg(i: Int) { simpleBg = BGS.getOrElse(i) { "P" } }
-    fun chooseSimpleBg(v: String) { simpleBg = v; persist("simple_bg2", BGS.indexOf(v).coerceAtLeast(0)) }
+    // "3" 3D : la mer et le ciel en 3D, les chiffres posés dessus (le choix par défaut depuis la 1019 ; clé neuve pour que tous le voient).
+    var simpleBg by mutableStateOf("3")
+    private val BGS = listOf("A", "C", "D", "P", "3")
+    fun loadSimpleBg(i: Int) { simpleBg = BGS.getOrElse(i) { "3" } }
+    fun chooseSimpleBg(v: String) { simpleBg = v; if (v == "3") { Sea3DHost.failed = false; Sea3DHost.retry() }; persist("simple_bg3", BGS.indexOf(v).coerceAtLeast(0)) }
     // Simple : la hauteur du bandeau de la semaine (1 petite, 2 moyenne, 3 grande).
     var simpleWeekSize by mutableStateOf(2)
     fun loadSimpleWeekSize(v: Int) { simpleWeekSize = v.coerceIn(1, 3) }
     fun chooseSimpleWeekSize(v: Int) { simpleWeekSize = v; persist("simple_week_size", v) }
     var simpleCamSize by mutableStateOf(2)
     fun loadSimpleCamSize(v: Int) { simpleCamSize = v.coerceIn(0, 3) }
-    fun chooseSimpleCamSize(v: Int) { simpleCamSize = v; persist("simple_cam_size", v) }
+    fun chooseSimpleCamSize(v: Int) { simpleCamSize = v; persist("simple_cam_size", v); Scene3D.camDp = 0f; Scene3D.saveSizes() }
 
     fun chooseCamBrave(v: Boolean) { camBrave = v; persist("cam_brave", if (v) 1 else 0) }
     fun loadCurve(dp: Int) { curveDp = dp.coerceIn(14, 48) }

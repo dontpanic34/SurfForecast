@@ -20,12 +20,15 @@ const val DAY_MARGIN_HOURS = 2
 /**
  * Découpe les heures d'un jour en cases : heure par heure de (lever − 2 h) à (coucher + 2 h), le reste (la nuit) par blocs de
  * [NIGHT_BLOCK_HOURS] heures. Sans lever ni coucher connus, tout reste heure par heure.
+ * [tight] (page Jour en 3D) : la nuit commence une demi-heure avant le lever et après le coucher, la journée a donc plus de place.
  */
-fun buildTimeCells(hours: List<HourlyUiModel>, sun: DailySunInfo?): List<TimeCell> {
+fun buildTimeCells(hours: List<HourlyUiModel>, sun: DailySunInfo?, tight: Boolean = false): List<TimeCell> {
     if (hours.isEmpty()) return emptyList()
     if (sun == null) return hours.indices.map { TimeCell(it, it, false) }
-    val lowHour = floor(sun.sunrise.hour + sun.sunrise.minute / 60.0).toInt() - DAY_MARGIN_HOURS
-    val highHour = ceil(sun.sunset.hour + sun.sunset.minute / 60.0).toInt() + DAY_MARGIN_HOURS
+    val rise = sun.sunrise.hour + sun.sunrise.minute / 60.0
+    val set = sun.sunset.hour + sun.sunset.minute / 60.0
+    val lowHour = if (tight) floor(rise - 0.5).toInt() else floor(rise).toInt() - DAY_MARGIN_HOURS
+    val highHour = if (tight) floor(set + 0.5).toInt() else ceil(set).toInt() + DAY_MARGIN_HOURS
     val cells = ArrayList<TimeCell>()
     var i = 0
     // La nuit d'avant le lever.

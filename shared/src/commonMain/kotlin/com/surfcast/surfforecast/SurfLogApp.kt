@@ -138,9 +138,12 @@ private fun PinchZoomBox(content: @Composable () -> Unit) {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                     // Sur la webcam intégrée, c'est l'image qui zoome, pas l'appli.
                     if (AppZoom.camRect?.contains(down.position + AppZoom.origin) == true) return@awaitEachGesture
+                    // Sur la scène 3D, deux doigts montent ou descendent la caméra.
+                    if (Scene3D.active && Scene3D.rect?.contains(down.position + AppZoom.origin) == true) return@awaitEachGesture
                     do {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
-                        if (event.changes.count { it.pressed } >= 2) {
+                        // Un bloc de la scène 3D est en cours de réglage : les deux doigts changent sa taille, pas l'appli.
+                        if (Scene3D.editing == null && event.changes.count { it.pressed } >= 2) {
                             val zoom = event.calculateZoom()
                             val pan = event.calculatePan()
                             val centroid = event.calculateCentroid(useCurrent = false)

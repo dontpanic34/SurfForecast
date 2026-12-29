@@ -212,6 +212,14 @@ private val CORE: Map<String, List<String>> = mapOf(
     "Journal" to t("Log", "Logbuch", "Logboek", "Diario"),
     "Comprendre" to t("Learn", "Verstehen", "Begrijpen", "Entender"),
     "Réglages" to t("Settings", "Einstellungen", "Instellingen", "Ajustes"),
+    // Page Jour en 3D
+    "Vue du ciel" to t("Sky view", "Von oben", "Van boven", "Vista aérea"),
+    "Bord" to t("Shore", "Strand", "Kust", "Orilla"),
+    "Vague" to t("Wave", "Welle", "Golf", "Ola"),
+    "Remettre en place" to t("Reset", "Zurücksetzen", "Herstellen", "Restablecer"),
+    "Meilleur : {0} h à {1} h" to t("Best: {0}:00 to {1}:00", "Beste: {0}–{1} Uhr", "Beste: {0}–{1} u", "Mejor: {0} h a {1} h"),
+    "Tempête, reste chez toi !" to t("Storm, stay home!", "Sturm, bleib zu Hause!", "Storm, blijf thuis!", "¡Temporal, quédate en casa!"),
+    "Orage, sors de l'eau" to t("Thunderstorm, get out of the water", "Gewitter, raus aus dem Wasser", "Onweer, ga uit het water", "Tormenta, sal del agua"),
     // Encarts
     "Houle" to t("Swell", "Dünung", "Deining", "Oleaje"),
     "Vent" to t("Wind", "Wind", "Wind", "Viento"),

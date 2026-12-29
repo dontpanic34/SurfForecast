@@ -157,6 +157,12 @@ fun DailyTimelineCard(
             if (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab != "day" || CardGear.open != null || DayFill.listBottomY <= 0f) return@onGloballyPositioned
             // La vraie hauteur, pas rognée par la liste : sinon un encart trop grand ne rétrécissait que de 4 dp par image (ouverture « qui défile »).
             val gapPx = DayFill.listBottomY - (c.positionInRoot().y + c.size.height) - with(fillDensity) { 4.dp.toPx() }
+            // Fond 3D : c'est la scène qui prend la place restante, entre la webcam et les courbes.
+            if (Scene3D.active) {
+                val s = (Scene3D.sceneDp + gapPx / fillDensity.density).coerceIn(Scene3D.MIN_SCENE, 900f)
+                if (abs(s - Scene3D.sceneDp) > 1.5f) { Scene3D.sceneDp = s; Scene3D.saveScene() }
+                return@onGloballyPositioned
+            }
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
             if (abs(next - DayFill.extraDp) > 1.5f) { DayFill.extraDp = next; SkyGraphSettings.saveDayFill(next) }
         },
@@ -164,7 +170,48 @@ fun DailyTimelineCard(
         shape = RoundedCornerShape(if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
-      Column {
+      if (Scene3D.active && selectedIndex in ratings.indices && curveHours.size >= 2) {
+        val hour = curveHours[selectedIndex]
+        val tides = dailyTides[selectedDate]
+        val cells = remember(curveHours, sun) { buildTimeCells(curveHours, sun, tight = true) }
+        val town = seaTown(shoreSpotName.orEmpty())
+        val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName) {
+            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town)
+        }
+        val tick by produceState(nowLocalDateTime()) { while (true) { delay(60_000); value = nowLocalDateTime() } }
+        SceneTheme {
+            Column(modifier = Modifier.background(SCENE_DARK)) {
+                Day3DScene(
+                    dayJson = json, town = town, hourly = hour, band = conditionBand(ratings[selectedIndex]), why = ratings[selectedIndex].why,
+                    best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
+                    windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
+                    sun = sun, tideCurve = tideCurve, coef = tides?.coefficient?.takeIf { !tides.abroad }, approxTide = tides?.let { it.estimated || it.abroad } == true,
+                    showMotivation = motivationLabel != null, onMotivationSelect = onMotivationSelect
+                )
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Column {
+                        Day3DCurves(
+                            hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex,
+                            nowHour = tick.takeIf { it.date == selectedDate }?.let { it.hour + it.minute / 60f },
+                            tideCurve = tideCurve, tideMarks = tideMarks(dayTides, 0f, 24f), sunrise = sunrise, sunset = sunset,
+                            approxTide = tides?.let { it.estimated || it.abroad } == true, windUnit = windUnit, beachFacing = idealSwellDirection,
+                            surferLevel = surferLevel, onHourSelected = onHourSelected
+                        )
+                        TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
+                        if (onSelectDate != null) {
+                            val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
+                                groupedByDate.keys.associateWith { d ->
+                                    dayBandsInTimeOrder(daylightHoursFor(d, mapOf(d to hoursWithWindMemory(d, groupedByDate)), dailySunInfo), idealSwellDirection, surferLevel)
+                                }
+                            }
+                            SimpleDayRow(groupedByDate, selectedDate, bands, onSelectDate)
+                        }
+                    }
+                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-9).dp).height(18.dp)) { dy -> Scene3D.dragCurves(dy) }
+                }
+            }
+        }
+      } else Column {
         // Simple : plus de semaine dans la page Jour (elle a sa page, Semaine ; toucher un jour y revient ici).
         Box(modifier = Modifier.onGloballyPositioned { if (AppZoom.scale == 1f) { cardTopY = it.positionInRoot().y; cardLeftX = it.positionInRoot().x } }) {
         if (SkyGraphSettings.simpleView) {
@@ -282,7 +329,7 @@ fun DailyTimelineCard(
                     TimeRuler(curveHours, sun, sel, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 2.dp), compact = true)
                 }
                 // Simple : la rangée des jours (option A de la maquette) : un toucher affiche ce jour avec le même rendu.
-                if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleDayRow(groupedByDate, selectedDate, onSelectDate)
+                if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleDayRow(groupedByDate, selectedDate, onSelect = onSelectDate)
             }
             if (!isCollapsed && !SkyGraphSettings.simpleView) CardSettingsPanel("day")
         }
@@ -745,7 +792,7 @@ private fun DailyTimelineBody(
 
 /** Simple : les 7 jours à venir, avec la plus grosse houle de la journée (7 h à 20 h) ; le jour affiché est en bleu. */
 @Composable
-private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, selected: LocalDate, onSelect: (LocalDate) -> Unit) {
+private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, selected: LocalDate, bands: Map<LocalDate, List<ScoreBand>> = emptyMap(), onSelect: (LocalDate) -> Unit) {
     val today = nowLocalDateTime().date
     val days = groupedByDate.keys.filter { it >= today }.sorted().take(7)
     Row(modifier = Modifier.fillMaxWidth().background(Color(0xFF14252F)).padding(horizontal = 3.dp, vertical = 2.dp)) {
@@ -763,6 +810,12 @@ private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, sel
                     maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color.White)
                 if (height != null) Text(formatDecimal(height, 1, ',') + " m", fontSize = 9.5.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold,
                     maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color(0xFF93A6B4))
+                // Matin, midi, après-midi : les mêmes traits que la semaine de l'affichage Avancé.
+                val bars = bands[date].orEmpty()
+                if (bars.isNotEmpty()) Row(modifier = Modifier.padding(top = 2.dp).fillMaxWidth(0.76f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (isSel) Color(0xFF0B1F2C) else Color.Transparent)
+                        .padding(if (isSel) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(b.color()))
+                }
             }
         }
     }
@@ -1340,7 +1393,7 @@ internal object SimpleDayBg {
  * puis revient à « Motivation ».
  */
 @Composable
-private fun MotivationButton(onSelect: (Int) -> Unit) {
+internal fun MotivationButton(onSelect: (Int) -> Unit) {
     val mode = ToleranceSettings.mode
     var flash by remember { mutableStateOf<String?>(null) }
     var tick by remember { mutableStateOf(0) }

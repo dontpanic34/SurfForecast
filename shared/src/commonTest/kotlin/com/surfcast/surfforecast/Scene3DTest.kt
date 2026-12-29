@@ -1,0 +1,58 @@
+package com.surfcast.surfforecast
+
+import kotlinx.datetime.LocalDateTime
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class Scene3DTest {
+    private fun hour(h: Int, wind: String = "SSO") = HourlyUiModel(
+        timeFormatted = "$h:00", rawTime = LocalDateTime(2026, 12, 29, h, 0), waveHeight = 1.4, wavePeriod = 11.0, waveDirection = 290f,
+        energyKj = 400, windSpeedKmh = 8, windDirectionStr = wind, weatherCode = 0, temperature = 12
+    )
+
+    @AfterTest fun remise() { Scene3D.camDp = 0f; Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES }
+
+    @Test fun la_periode_compte_dans_la_taille_au_deferlement() {
+        assertEquals(1.8, breakingHeight(1.4, 7.0), 0.1)
+        assertEquals(2.4, breakingHeight(1.4, 16.0), 0.15)
+        assertEquals(0.0, breakingHeight(0.0, 10.0))
+    }
+
+    @Test fun la_journee_envoyee_a_la_scene_est_du_json_complet() {
+        // Seulement 6 h à 20 h : les heures absentes reprennent la plus proche.
+        val json = seaDayJson("L'Alexandrin \"x\" 2026-12-29", (6..20).map { hour(it) }, 10, 8.7f, 17.5f, 278, listOf(TideMark(2.5f, false), TideMark(9f, true)))
+        val o = Json.parseToJsonElement(json).jsonObject
+        for (k in listOf("h", "p", "wind", "dir", "cover", "rain")) assertEquals(24, o[k]!!.jsonArray.size, k)
+        // Vent de sud-sud-ouest (202,5°) : il souffle vers 22,5°.
+        assertEquals(22.5, o["dir"]!!.jsonArray[0].jsonPrimitive.double)
+        assertEquals(1.0, o["maree"]!!.jsonArray[1].jsonArray[1].jsonPrimitive.double)
+    }
+
+    @Test fun le_meilleur_moment_reste_de_jour_et_suit_la_meilleure_heure() {
+        val hours = (0..23).toList()
+        val bands = hours.map { when (it) { 3 -> ScoreBand.EXCELLENT; 9, 10 -> ScoreBand.GOOD; 11 -> ScoreBand.VERY_GOOD; else -> ScoreBand.POOR } }
+        assertEquals(9 to 12, bestWindow(hours, bands, 8f, 18f))
+        assertNull(bestWindow(hours, hours.map { ScoreBand.POOR }, 8f, 18f))
+    }
+
+    @Test fun les_poignees_gardent_la_hauteur_totale_et_les_minimums() {
+        Scene3D.sceneDp = 300f; Scene3D.curvesDp = 116f
+        Scene3D.dragCam(200f, 50f)
+        assertEquals(250f, Scene3D.camDp); assertEquals(250f, Scene3D.sceneDp)
+        Scene3D.dragCam(250f, 500f)
+        assertEquals(Scene3D.MIN_SCENE, Scene3D.sceneDp); assertEquals(330f, Scene3D.camDp)
+        Scene3D.dragCurves(-40f)
+        assertEquals(Scene3D.MIN_SCENE, Scene3D.sceneDp)
+        Scene3D.dragCurves(999f)
+        assertEquals(Scene3D.MIN_CURVES, Scene3D.curvesDp)
+        assertTrue(Scene3D.sceneDp + Scene3D.curvesDp + Scene3D.camDp == 616f)
+    }
+}

@@ -82,6 +82,13 @@ fun WeatherIcon(emoji: String, size: Dp, modifier: Modifier = Modifier) {
                 }
                 drawPath(bolt, SunYellow)
             }
+            // Tempête : le nuage d'orage, un éclair rouge et le vent.
+            emoji == STORM_WIND -> {
+                cloud(s * 0.1f, s * 0.06f, s * 0.8f, CloudDark)
+                drawPath(Path().apply { moveTo(s * 0.56f, s * 0.42f); lineTo(s * 0.4f, s * 0.68f); lineTo(s * 0.52f, s * 0.68f); lineTo(s * 0.44f, s * 0.94f); lineTo(s * 0.68f, s * 0.6f); lineTo(s * 0.55f, s * 0.6f); close() }, Color(0xFFFF5A55))
+                for ((a, b, y) in listOf(Triple(0.04f, 0.32f, 0.78f), Triple(0.14f, 0.36f, 0.92f), Triple(0.7f, 0.96f, 0.82f)))
+                    drawLine(Color(0xFFDFE7EC), Offset(s * a, s * y), Offset(s * b, s * y), s * 0.06f, StrokeCap.Round)
+            }
             emoji.startsWith("❄") -> { cloud(s * 0.1f, s * 0.15f, s * 0.8f, CloudGrey); snow(s * 0.1f, s * 0.68f, s * 0.8f) }
             emoji.startsWith("🌫") -> {
                 for (i in 0 until 3) drawLine(CloudGrey, Offset(s * 0.15f, s * (0.3f + 0.2f * i)), Offset(s * 0.85f, s * (0.3f + 0.2f * i)), strokeWidth = s * 0.09f, cap = StrokeCap.Round)

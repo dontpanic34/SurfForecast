@@ -199,7 +199,7 @@ private fun CardGuideSettings(key: String) {
                         SettingsSegments(listOf("kmh" to "km/h", "knots" to "nœuds", "bft" to "Beaufort"), c.windUnit, c.onWindUnit)
                     }
                     GearLine("Fond") {
-                        SettingsSegments(listOf("P" to tr("Photos"), "A" to tr("Scène"), "C" to tr("Graphique"), "D" to tr("Météo seule")), SkyGraphSettings.simpleBg) { SkyGraphSettings.chooseSimpleBg(it) }
+                        SettingsSegments(listOf("3" to "3D", "P" to tr("Photos"), "A" to tr("Scène"), "C" to tr("Graphique"), "D" to tr("Météo seule")), SkyGraphSettings.simpleBg) { SkyGraphSettings.chooseSimpleBg(it) }
                     }
                     GearLine("Taille de la semaine") {
                         SettingsSegments(listOf("1" to tr("Petite"), "2" to tr("Moyenne"), "3" to tr("Grande")), SkyGraphSettings.simpleWeekSize.toString()) { SkyGraphSettings.chooseSimpleWeekSize(it.toInt()) }
@@ -209,12 +209,17 @@ private fun CardGuideSettings(key: String) {
                     }
                     SettingsDivider()
                 }
+                // Fond 3D : les hauteurs se règlent avec les poignées à l'écran ; ici, seulement le retour aux tailles de départ.
+                if (Scene3D.active) {
+                    SettingsRow("Valeurs par défaut", icon = SettingsIcons.Tune, chevron = false) { Scene3D.resetItems(); Scene3D.resetSizes() }
+                } else {
                 GearSlider("Hauteur de l'encart", "${SkyGraphSettings.dayPct} %", SkyGraphSettings.dayPct.toFloat(), 25f..70f) { SkyGraphSettings.setDay(it.toInt()) }
                 SettingsDivider()
                 GearSlider("Échelle de la mer", "${SkyGraphSettings.waterPct} %", SkyGraphSettings.waterPct.toFloat(), 20f..60f) { SkyGraphSettings.setWater(it.toInt()) }
                 SettingsDivider()
                 GearSlider("Hauteur de la courbe de marée", "${SkyGraphSettings.curveDp} px", SkyGraphSettings.curveDp.toFloat(), 14f..48f) { SkyGraphSettings.setCurve(it.toInt()) }
                 SettingsRow("Valeurs par défaut", icon = SettingsIcons.Tune, chevron = false) { SkyGraphSettings.resetDay() }
+                }
             }
         }
     }

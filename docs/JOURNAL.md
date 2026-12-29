@@ -1,6 +1,21 @@
 # Journal des modifications
 
 
+## APK 1.0.1019 (unified)
+
+État : envoyé à la construction le 29 décembre, pas encore essayé sur téléphone.
+
+- **Page Jour en 3D** (affichage Simple), d'après la maquette `journee-3d` : la mer et le ciel avec les vraies prévisions de l'heure choisie, sans surfeur. Pluie inclinée par le vent.
+- **Trois vues** (ciel, bord, vague) : deux doigts ou le bouton ; un doigt longe la côte. L'heure ne change plus que sur les courbes. Vue du ciel à Montalivet, Soulac et Le Verdon (`assets/villes`), avec le nom de la ville ; ailleurs, bord et vague seulement.
+- Houle, vent et période en bas de la scène, déplaçables et redimensionnables (appui long). Houle secondaire et sa période en violet, kJ sous la période. Toucher la houle : hauteur, secondes, direction. Toucher le vent : km/h, nœuds, Beaufort. Directions en abrégé, sur seize points.
+- **Deux poignées** : entre la webcam et la 3D, entre la 3D et les courbes. Vue, places et tailles gardées.
+- Bande marée, soleil et meilleur moment sous la scène ; eau à côté de l'air ; cases qui suivent le soleil (nuit par 3 h) ; icônes de météo aux changements de temps (`weatherMarks`), orage et tempête compris.
+- **Trois traits de couleur sous chaque jour** : le calcul de la vue avancée (`dayBandsInTimeOrder`).
+- Le fond « 3D » est choisi pour tout le monde une fois (clé `simple_bg3`) ; les autres fonds restent dans l'engrenage. Si la 3D échoue deux fois, la scène passe seule au fond en images.
+- Test des nuages mis à jour (modèle européen depuis la 1018).
+- Pas encore dedans : pivot de la caméra, pastille Modèles, nouvelles phrases. Défaut connu : fin trait gris à l'horizon, vue du ciel de Montalivet.
+- Code : `Scene3D.kt`, `Day3DScene.kt`, `Sea3DView.kt`, `app/src/main/assets/mer3d.html` (fabriqué par `app.py`, branche des maquettes).
+
 ## APK 1.0.1018 (unified)
 
 - Nuages pris chez le modèle européen (ECMWF) ; pluie et température restent chez Météo-France.

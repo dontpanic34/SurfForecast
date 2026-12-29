@@ -1373,7 +1373,8 @@ fun DynamicCardsSection(
         fingerY = windowHeight / 2f
     }
 
-    fun dragModifierFor(cardKey: String): Modifier = Modifier.pointerInput(cardKey) {
+    // Fond 3D : l'appui long sert à déplacer les blocs de la scène (il n'y a qu'un encart, rien à ranger).
+    fun dragModifierFor(cardKey: String): Modifier = if (Scene3D.active) Modifier else Modifier.pointerInput(cardKey) {
         detectLongPressDragFirst(
             onDragStart = { start ->
                 draggedKey = cardKey
@@ -1427,11 +1428,13 @@ fun DynamicCardsSection(
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
                 BoxWithConstraints(modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp).fillMaxWidth()) {
-                    val h = maxWidth / ratio
+                    val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else maxWidth / ratio
                     cam(spotName, { InlineCamHost.openFull(spotName) },
                         Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp))
                             .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
+                    if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 14.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else (maxWidth / ratio).value, dy) }
                 }
+                if (Scene3D.active) Spacer(modifier = Modifier.height(8.dp))
             }
         }
         orderedKeys.forEach { cardKey ->

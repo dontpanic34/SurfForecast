@@ -37,11 +37,13 @@ fun TimeRuler(
     onHourSelected: (HourlyUiModel) -> Unit,
     modifier: Modifier = Modifier,
     // Simple : la même barre, moins haute.
-    compact: Boolean = false
+    compact: Boolean = false,
+    // Page Jour en 3D : la nuit resserrée et les heures écrites de trois en trois (le lever et le coucher sont dans la bande au-dessus).
+    tight: Boolean = false
 ) {
     if (hours.isEmpty()) return
     val isDark = isDarkSurfaceTheme()
-    val cells = remember(hours, sun) { buildTimeCells(hours, sun) }
+    val cells = remember(hours, sun, tight) { buildTimeCells(hours, sun, tight) }
     val selectedCell = cellIndexOf(cells, hours.indexOfFirst { it.rawTime == selected.rawTime }.coerceAtLeast(0))
     val measurer = rememberTextMeasurer()
     val cellDark = if (isDark) Color(0xFF0F1822) else Color(0xFFD3DBE4)
@@ -103,6 +105,21 @@ fun TimeRuler(
         drawCircle(Color.White, dot, Offset(cx, barH / 2f))
         drawCircle(Color(0xFF0B1519), dot, Offset(cx, barH / 2f), style = Stroke(1.6.dp.toPx()))
 
+        if (tight) {
+            fun label(t: String, x: Float, c: Color, sp: Float) = measurer.measure(t, TextStyle(color = c, fontSize = sp.sp, fontWeight = FontWeight.Bold)).let { it to (x - it.size.width / 2f).coerceIn(0f, size.width - it.size.width) }
+            for ((k, cell) in cells.withIndex()) {
+                val h = (cell.first..cell.last).map { hours[it].rawTime.hour }.firstOrNull { it % 3 == 0 } ?: continue
+                if (kotlin.math.abs(k - selectedCell) <= 1) continue
+                val (lay, x) = label("$h h", k * (cellW + gap) + cellW / 2f, Color(0xFF9FB1BD), 10.5f)
+                drawText(lay, topLeft = Offset(x, barH + 2.dp.toPx()))
+            }
+            val (lay, _) = label("${selected.rawTime.hour} h", cx, Color(0xFF08141F), 11.5f)
+            val pw = lay.size.width + 14.dp.toPx(); val ph = lay.size.height.toFloat()
+            val px = (cx - pw / 2f).coerceIn(0f, size.width - pw)
+            drawRoundRect(Color(0xFF92DCFB), Offset(px, barH + 1.dp.toPx()), Size(pw, ph), CornerRadius(6.dp.toPx()))
+            drawText(lay, topLeft = Offset(px + 7.dp.toPx(), barH + 1.dp.toPx()))
+            return@Canvas
+        }
         // Les trois repères : l'heure choisie d'abord, puis le lever et le coucher ; un repère qui en toucherait un autre disparaît.
         class Lbl(val x: Float, val text: String, val color: Color, val fontSize: Float, val prio: Int)
         val items = ArrayList<Lbl>()
