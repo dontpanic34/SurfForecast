@@ -192,7 +192,7 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **« Où surfer ? »** : la boussole quitte l'en-tête et passe dans le choix du spot, pour faire de la place aux 5 favoris.
 
 ## Couleurs de l'affichage Simple : palette « Sobre » (28 décembre 2026)
-- **La couleur de la note** (rouge mauvais, orange moyen, vert bon, bleu parfait) ne sert qu'à la note : le titre, le liseré de la courbe, les cheminées des jours.
+- **La couleur de la note** (rouge mauvais, orange moyen, vert bon, vert foncé parfait : le 29 décembre, le propriétaire garde les couleurs actuelles de l'appli, pas de bleu) ne sert qu'à la note : le titre, le liseré de la courbe, les cheminées des jours.
 - **Le vent garde ses couleurs dans le graphique** (flèches et chiffres, selon sa force).
 - **Houle, période et vent d'une seule couleur** dans les gros chiffres, en blanc ; tout ce qui est secondaire (kJ, houle et période secondaires, rafales, direction) en gris léger.
 - **Un seul bleu pour l'interface** (onglets, choix). La marée et l'UV en blanc (la flèche ↗ ou ↘ suffit). Restent le jaune du jour dans la barre des heures et le rouge LIVE.

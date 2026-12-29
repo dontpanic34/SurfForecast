@@ -11,7 +11,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #rain div:nth-child(1){background-size:300px 441px;animation-duration:.75s;--h:441px;opacity:.75}
 #rain div:nth-child(2){background-size:190px 280px;animation-duration:.62s;--h:280px;opacity:.5}
 @keyframes r{from{background-position:0 0}to{background-position:0 var(--h)}}
-#pill{left:8px;top:8px;width:852px;height:361px;border-radius:32px;background:linear-gradient(rgba(var(--n),.46),rgba(var(--n),.40)),rgba(8,16,26,.40);--n:255,138,16;transition:background .3s}
+#pill{left:8px;top:8px;width:852px;height:361px;border-radius:32px;background:linear-gradient(rgba(var(--n),.62),rgba(var(--n),.56)),rgba(8,16,26,.40);--n:255,154,31;transition:background .3s}
 #pill>*{position:absolute;white-space:nowrap}
 .mot{left:22px;top:23px;border:2px solid #ffffff3a;border-radius:22px;padding:5px 16px;font:600 25px Inter,Roboto,sans-serif;display:flex;gap:16px;align-items:flex-end}
 .mot i{display:inline-block;width:9px;border-radius:2px;background:#7cc3ec;margin-right:3px}
@@ -22,7 +22,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .sep{width:2px;height:92px;top:128px;background:#ffffff33}
 svg{overflow:visible}
 .note{left:20px;top:1770px;font-size:20px;color:#8fa2b0}
-#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}#notes{display:flex;gap:8px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 13px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
+#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}#notes{display:flex;gap:5px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 11px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
 <img src="__HAUT__" style="left:0;top:0;width:896px">
 <div id="card"><canvas id="sky"></canvas><div id="rain"><div></div><div></div></div>
 <svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
@@ -63,7 +63,7 @@ function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)r
  <linearGradient id="gm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b93a0" stop-opacity=".15"/><stop offset="1" stop-color="#2b6d74" stop-opacity=".55"/></linearGradient></defs>`);
  g.push(`<path d="${swell}V912H14Z" fill="url(#pe)"/><path d="${swell}V912H14Z" fill="url(#gm)"/><path id="nuit" d="${swell}V912H14Z" fill="#071522"/>`);
  g.push(`<path d="${TD}V912H14Z" fill="url(#ps)"/><path id="nuit2" d="${TD}V912H14Z" fill="#071522"/><path d="${TD}" fill="none" stroke="#fff" stroke-width="4"/>`);
- g.push(`<path d="${swell}" fill="none" stroke="#1b2a30" stroke-width="9"/><path d="${swell}" fill="none" stroke="#ff9a1f" stroke-width="6"/><path d="${swell}" fill="none" stroke="#2bb58f" stroke-width="6" stroke-dasharray="78 660 200"/>`);
+ g.push(`<path d="${swell}" fill="none" stroke="#1b2a30" stroke-width="9"/><path d="${swell}" fill="none" stroke="#ff9a1f" stroke-width="6"/><path d="${swell}" fill="none" stroke="#1a9c82" stroke-width="6" stroke-dasharray="78 660 200"/>`);
  const T=(x,y,t,s=21,a='middle',c='#fff')=>g.push(`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="600" stroke="#0a1820" stroke-width="4" stroke-opacity=".55" paint-order="stroke">${t}</text>`);
  T(22,S-6,'2',23,'start');T(22,S+66,'1',23,'start');T(62,836,'2:30');T(262,788,'9:05');T(545,844,'15:04');T(836,792,'21:37');T(864,760,'🌡️ 12°',23,'end');
  g.push(`<path id="td" d="M300 838Q400 872 520 892" fill="none"/><text font-size="22" font-weight="700" fill="#fff" stroke="#3a2c18" stroke-width="3" stroke-opacity=".5" paint-order="stroke"><textPath href="#td">Descendante • 78</textPath></text>`);
@@ -78,9 +78,10 @@ function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)r
  T(244,1006,'8 h 42',22,'middle','#ffc957');T(660,1006,'17 h 29',22,'middle','#ff8f5a');if(Math.abs(x-244)>80&&Math.abs(x-660)>80)T(Math.max(50,Math.min(846,x)),1006,(H0+i)+':00',23);
  $('g').innerHTML=g.join('');tint();}
 document.querySelector('#essai input').oninput=e=>{const v=+e.target.value;force=v<0?null:v;document.querySelector('#essai output').textContent=v<0?'vent du jour':v+' km/h';sel=-1;ui();vents();};
-const NOTES=[['Mauvais','229,40,45','Le vent de travers abîme la vague',1],['Moyen','255,138,16','Gros, creux et puissant',2],['Correct','240,190,0','Quelques rafales gênent',2],['Bon','20,165,95','Bonne taille, vent propre',3],['Parfait','20,120,235','Conditions parfaites, fonce !',3]];
+// Couleurs exactes de l'appli (ScoreBands.kt, ScoreBand.color())
+const NOTES=[['Mauvais','155,28,49','Le vent de travers abîme la vague',1],['Médiocre','229,57,53','Beaucoup de clapot, mer hachée',1],['À part','255,154,31','Gros, creux et puissant',2],['Correct','255,210,31','Quelques rafales gênent',2],['Bon','26,156,130','Bonne taille, vent propre',3],['Très bon','43,212,122','Très bon : bonne taille, vent propre',3],['Parfait','15,138,82','Conditions parfaites, fonce !',3]];
 const note=i=>{$('pill').style.setProperty('--n',NOTES[i][1]);$('ph').textContent=NOTES[i][2];document.querySelectorAll('.mot i').forEach((e,k)=>e.style.opacity=k<NOTES[i][3]?1:.3);[...$('notes').children].forEach((b,k)=>b.className=k===i?'on':'');};
-NOTES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n[0];b.style.background=`rgb(${n[1]})`;b.onclick=()=>note(i);$('notes').append(b);});note(Q.get('n')?+Q.get('n'):1);
+NOTES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n[0];b.style.background=`rgb(${n[1]})`;b.onclick=()=>note(i);$('notes').append(b);});note(Q.get('n')?+Q.get('n'):2);
 const card=$('card');let down=false;
 const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0+N-1,H0+((e.clientX-r.left)/r.width*868+14-45)/47.35));ui();};
 card.onpointerdown=e=>{down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
