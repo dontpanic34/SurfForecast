@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : le vent sous le sable</title>
+<style>
+body{margin:0;background:#070c12;color:#e6eef5;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.i{color:#8ea3b4;margin:0 0 14px;max-width:860px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.card{width:360px;height:442px;border-radius:18px;overflow:hidden;background:#000;position:relative;touch-action:none;user-select:none}
+.card svg{position:absolute;inset:0;width:360px;height:442px}
+.sea{position:absolute;left:0;top:170px;width:360px;height:200px;object-fit:cover;object-position:center top;transition:opacity .4s}
+.row{display:flex;align-items:center;gap:8px;width:360px;margin-top:10px}.row input{flex:1}
+.side{max-width:380px}.side h3{margin:0 0 6px;font-size:14px}
+.layers label{display:block;margin:4px 0;color:#cfe0ec}
+ul{margin:4px 0 0 18px;padding:0;color:#b9c8d4}li{margin:3px 0}
+#pos{background:#0f1a26;color:#7ee0d0;border:1px solid #7ee0d0;border-radius:10px;padding:8px 14px;font-weight:700}
+#etat{font-weight:800;margin:8px 0 0;color:#ffd34d}
+</style></head><body>
+<h1>Le vent sous le sable</h1>
+<p class="i">Le vent quitte le milieu du ciel et passe dans la bande sous le sable, au-dessus du ruban lever/coucher. L'heure choisie garde sa propre ligne. Le ciel ne porte plus que les chiffres et la courbe de houle. Le bouton compare avec la place actuelle.</p><p><button id="pos">Voir la place actuelle</button></p>
+<div class="wrap">
+ <div>
+  <div class="card" id="card">
+   <svg id="sky" viewBox="0 0 360 442"></svg>
+   <img class="sea" id="seaA" alt=""><img class="sea" id="seaB" alt="" style="opacity:0">
+   <svg id="top" viewBox="0 0 360 442"></svg>
+  </div>
+  <div class="row"><span>Heure</span><input id="hr" type="range" min="0" max="23" step="1" value="8"><b id="ho"></b></div>
+  <p id="etat"></p>
+ </div>
+ <div class="side">
+  <h3>Afficher les couches</h3>
+  <div class="layers"><label><input type="checkbox" id="c1" checked> 1. La météo (ciel)</label><label><input type="checkbox" id="c2" checked> 2. La mer (photo de l'heure)</label><label><input type="checkbox" id="c3" checked> 3. La plage (marée)</label><label><input type="checkbox" id="c4" checked> Les infos par-dessus</label></div>
+  <h3 style="margin-top:12px">La journée de test</h3>
+  <ul><li>Aube : 4,2 m ; matin : 2,5 m ; onshore 30 km/h, couvert et pluie.</li><li>Fin de matinée : 1,5 m, side-shore 18 km/h, nuages.</li><li>Après-midi : 1,2 m, offshore 12 km/h, éclaircies.</li><li>Soir : 0,6 m, vent nul (glassy), ciel clair.</li></ul>
+  <p style="color:#8ea3b4">Les 16 photos sont là : 4 tailles × glassy, offshore, onshore, side-shore. Glisse le doigt sur la carte pour changer d'heure.</p>
+ </div>
+</div>
+<script>
+let bas=true;const W=360,H=370,HZ=170,TOP=314,AMP=28,SR=8.6,SS=17.6;
+// --- La journée de test, heure par heure ---
+const D=[...Array(24)].map((_,h)=>{
+ const S=h<7?4.2:h<9?2.5:h<13?2.5-(h-8)*0.2:h<18?1.5-(h-12)*0.06:0.6;
+ const w=h<10?{dir:'onshore',v:30}:h<13?{dir:'sideshore',v:18}:h<18?{dir:'offshore',v:12}:{dir:'glassy',v:2};
+ const cover=h<10?0.95:h<13?0.6:h<18?0.3:0.1, rain=h>=5&&h<10?1:0;
+ return {h,S,...w,cover,rain}});
+const tide=h=>0.5+0.5*Math.cos((h-7.2)/12.4*2*Math.PI);
+const RAW=[...Array(W+1)].map((_,x)=>tide(x/W*24)),SG=13;
+const LV=RAW.map((_,x)=>{let s=0,w=0;for(let d=-30;d<=30;d++){const k=Math.exp(-d*d/(2*SG*SG));s+=RAW[Math.max(0,Math.min(W,x+d))]*k;w+=k}return s/w});
+const yX=x=>TOP+AMP*LV[Math.max(0,Math.min(W,Math.round(x)))];
+const xh=h=>(h+0.5)/24*W, yS=s=>HZ-24-Math.min(s,4.5)/4.5*(bas?62:18);
+const lineT=(dy=0)=>{let d='';for(let x=0;x<=W;x+=2)d+=(x?' L':'M')+x+' '+(yX(x)+dy).toFixed(1);return d};
+let sel=8,curSea='',t0=performance.now();
+const tailleDe=s=>s<0.8?'petite':s<1.8?'moyenne':s<3.2?'grosse':'enorme';
+const DISPO=['petite','moyenne','grosse','enorme'];
+const photoDe=s=>{const t=tailleDe(s),o=['petite','moyenne','grosse','enorme'];let i=o.indexOf(t);while(!DISPO.includes(o[i]))i--;return o[i]};
+const NOM={glassy:'Glassy',offshore:'Offshore',onshore:'Onshore',sideshore:'Side-shore'};
+// --- Couche 1 : la météo ---
+function drawSky(t){const d=D[sel],c=d.cover;
+ const top=`rgb(${Math.round(70+60*c)},${Math.round(130+20*c)},${Math.round(200-30*c)})`,bot=`rgb(${Math.round(190+20*c)},${Math.round(212+0*c)},${Math.round(232-20*c)})`;
+ let s=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="${W}" height="${HZ}" fill="url(#g)"/>`;
+ const alt=sel+0.5<SR||sel+0.5>SS?-1:Math.sin(Math.PI*(sel+0.5-SR)/(SS-SR));
+ if(alt>0&&c<0.85)s+=`<image href="img/sky_sun.webp" x="${xh(sel)-16}" y="${HZ-26-alt*50}" width="32" height="32" opacity="${(1-c).toFixed(2)}"/>`;
+ s+=`<image href="img/sky_voile.webp" width="${W}" height="${HZ}" preserveAspectRatio="none" opacity="${(c*0.85).toFixed(2)}"/>`;
+ if(d.rain){const o=(t/9)%141;s+=`<g opacity=".55"><image href="img/sky_rain.webp" x="0" y="${o-141}" width="96" height="141"/><image href="img/sky_rain.webp" x="96" y="${o-141}" width="96" height="141"/><image href="img/sky_rain.webp" x="192" y="${o-141}" width="96" height="141"/><image href="img/sky_rain.webp" x="288" y="${o-141}" width="96" height="141"/><image href="img/sky_rain.webp" x="0" y="${o}" width="96" height="141"/><image href="img/sky_rain.webp" x="96" y="${o}" width="96" height="141"/><image href="img/sky_rain.webp" x="192" y="${o}" width="96" height="141"/><image href="img/sky_rain.webp" x="288" y="${o}" width="96" height="141"/><image href="img/sky_rain.webp" x="0" y="${o+141}" width="96" height="141"/><image href="img/sky_rain.webp" x="96" y="${o+141}" width="96" height="141"/><image href="img/sky_rain.webp" x="192" y="${o+141}" width="96" height="141"/><image href="img/sky_rain.webp" x="288" y="${o+141}" width="96" height="141"/></g>`;}
+ document.getElementById('sky').innerHTML=document.getElementById('c1').checked?s:`<rect width="${W}" height="${HZ}" fill="#26323d"/>`}
+// --- Couche 2 : la mer (une photo par état, fondu quand ça change) ---
+function drawSea(){const d=D[sel],src=`img/m-${photoDe(d.S)}-${d.dir}.webp`;const A=document.getElementById('seaA'),B=document.getElementById('seaB');
+ const show=document.getElementById('c2').checked;A.style.display=B.style.display=show?'':'none';
+ if(src===curSea)return;curSea=src;
+ if(!A.getAttribute('src')){A.src=src;return}
+ B.src=src;B.style.transition='none';B.style.opacity=0;requestAnimationFrame(()=>{B.style.transition='opacity .4s';B.style.opacity=1});
+ setTimeout(()=>{A.src=src;B.style.transition='none';B.style.opacity=0},420)}
+// --- Couche 3 (la plage) et les infos par-dessus ---
+function drawTop(){let s=`<rect x="0" y="${H}" width="${W}" height="72" fill="#15232f"/>`;const L=lineT(),sand=L+` L${W},${H} L0,${H} Z`;
+ if(document.getElementById('c3').checked){
+ s+=`<defs><clipPath id="sd"><path d="${sand}"/></clipPath><clipPath id="wt"><path d="${L} L${W},${HZ} L0,${HZ} Z"/></clipPath>
+  <filter id="b6" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><filter id="b3" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="b1"><feGaussianBlur stdDeviation="0.7"/></filter>
+  <pattern id="sa" patternUnits="userSpaceOnUse" width="240" height="160"><image href="img/sable.webp" width="240" height="160" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+  <g clip-path="url(#wt)"><path d="${lineT(-9)}" fill="none" stroke="#a9d9d0" stroke-opacity=".32" stroke-width="20" filter="url(#b6)"/><path d="${lineT(-3)}" fill="none" stroke="#dff0ea" stroke-opacity=".35" stroke-width="6" filter="url(#b3)"/></g>
+  <g clip-path="url(#sd)"><rect width="${W}" height="${H}" fill="#cfb68a"/><rect width="${W}" height="${H}" fill="url(#sa)" opacity=".9"/><path d="${lineT(7)}" fill="none" stroke="#5e4626" stroke-opacity=".6" stroke-width="16" filter="url(#b6)"/><path d="${lineT(3)}" fill="none" stroke="#e9f2ef" stroke-opacity=".22" stroke-width="4" filter="url(#b3)"/></g>
+  <path d="${L}" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="1.7" filter="url(#b1)"/><path d="${lineT(-3.5)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="7 4 3 6 11 5" filter="url(#b1)"/>`;}
+ if(document.getElementById('c4').checked){
+  const T=(t,x,y,fs=10.5,col='#fff')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${col}" stroke="#16212c" stroke-width="2.6" paint-order="stroke">${t}</text>`;
+  // marée : heures sur le sable
+  s+=T('7:12',xh(6.7),yX(xh(6.7))+16)+T('13:24',xh(12.9),yX(xh(12.9))-6)+T('19:36',xh(19.1),yX(xh(19.1))+16)+`<text x="8" y="${H-8}" font-size="11.5" font-weight="900" fill="#fff" stroke="#2e1f0a" stroke-width="2.6" paint-order="stroke">${tide(sel+0.6)>tide(sel+0.5)?'↗':'↘'} coef 72</text>`;
+  // houle : la courbe dans le ciel, le point et l'heure dessous
+  let c='';for(let h=0;h<24;h++)c+=(h?' L':'M')+xh(h).toFixed(1)+' '+yS(D[h].S).toFixed(1);
+  s+=`<path d="${c}" fill="none" stroke="#ff9a3c" stroke-width="3" stroke-linejoin="round"/>`;
+  const px=xh(sel),py=yS(D[sel].S);s+=`<circle cx="${px}" cy="${py}" r="5.5" fill="#fff" stroke="#0b121a" stroke-width="1.8"/>`+T(`${sel}:00`,Math.max(24,Math.min(W-24,px)),py+20,14);
+  // vent : la ligne du bas une heure sur deux, celle de l'heure choisie seule sur la ligne du haut
+  const ar=(x,y,dir,v,big)=>{const rot={onshore:180,offshore:0,sideshore:90,glassy:0}[dir],col=dir==='offshore'?'#7ee0a0':dir==='onshore'?'#ff8a65':dir==='sideshore'?'#ffd34d':'#cfd8de',k=big?1.25:1;
+   return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0,-7 L5,5 L0,2 L-5,5 Z" fill="${col}" stroke="#0b121a" stroke-width=".8"/></g>`+T(String(v),x,y+(big?19:16),big?11.5:9.5)};
+  const yb=bas?H+38:118,yc=bas?H+10:90;
+  for(let h=0;h<24;h+=2)if(h!==sel)s+=ar(Math.max(11,xh(h)),yb,D[h].dir,D[h].v,false);
+  s+=ar(xh(sel),yc,D[sel].dir,D[sel].v,true);
+  const col=(x,l,v)=>`<text x="${x}" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#e8eef4" stroke="#16212c" stroke-width="2" paint-order="stroke">${l}</text>`+T(v,x,48,24);
+  s+=col(62,'Houle',D[sel].S.toFixed(1).replace('.',',')+' m')+col(180,'Période','12 s')+col(298,'Vent',D[sel].v+' km/h');}
+ // le ruban du jour, sous le vent
+ const xr=h=>h/24*W;s+=`<rect x="0" y="426" width="${W}" height="16" fill="#1c2a38"/><rect x="${xr(8.7)}" y="426" width="${xr(17.5)-xr(8.7)}" height="16" fill="#f2d27c"/>`+`<text x="${xr(8.7)+3}" y="438" font-size="10" font-weight="800" fill="#3a2a10">↑8:42</text><text x="${xr(17.5)-3}" y="438" text-anchor="end" font-size="10" font-weight="800" fill="#3a2a10">17:29↓</text>`;
+ document.getElementById('top').innerHTML=s}
+function upd(){document.getElementById('hr').value=sel;document.getElementById('ho').textContent=sel+':00';const d=D[sel];
+ document.getElementById('etat').textContent=`${sel} h · ${d.S.toFixed(1).replace('.',',')} m · ${NOM[d.dir]}${d.dir==='glassy'?'':' '+d.v+' km/h'} · photo « ${tailleDe(d.S)} ${d.dir} »`;
+ drawSea();drawTop()}
+document.getElementById('hr').oninput=e=>{sel=+e.target.value;upd()};
+['c1','c2','c3','c4'].forEach(i=>document.getElementById(i).onchange=()=>{curSea=curSea&&document.getElementById('c2').checked?curSea:'';upd()});
+const card=document.getElementById('card');const pick=e=>{const r=card.getBoundingClientRect();sel=Math.max(0,Math.min(23,Math.floor((e.clientX-r.left)/r.width*24)));upd()};
+card.onpointerdown=e=>{card.setPointerCapture(e.pointerId);pick(e)};card.onpointermove=e=>{if(e.buttons)pick(e)};
+document.getElementById('pos').onclick=e=>{bas=!bas;e.target.textContent=bas?'Voir la place actuelle':'Voir le vent sous le sable';upd()};
+function loop(t){drawSky(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);upd();
+</script></body></html>
