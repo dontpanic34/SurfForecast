@@ -2,6 +2,9 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Programmé le 29 décembre à 20 h 51 (Paris)
+Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Pas encore commencé.
+
 ## Ordre demandé le 29 décembre
 1. **« Placer »** : livré dans la maquette ; au propriétaire de placer et de dire OK, puis relire `reglages/base`.
 2. **Vagues : en pause** (essai de lèvre qui casse, comparaison Eau A / B / C, écume de déferlante), à reprendre après.
