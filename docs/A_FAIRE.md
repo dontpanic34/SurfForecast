@@ -2,6 +2,24 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Retours sur la 1.0.1020 (faits dans la maquette, à porter dans l'appli après accord)
+
+| Retour | Maquette | Appli |
+|---|---|---|
+| Webcam plus grande | fait | à faire |
+| Barre du haut plus fine, noms de spots non coupés | fait, A par défaut (A / B / C à choisir) | à faire |
+| Engrenage de la carte Motivation supprimé | fait | à faire |
+| Fond : 3D seulement, rien dans les réglages généraux ; secours en images si la 3D plante, 3D réessayée au lancement suivant (proposé) | sans objet | à faire |
+| Chiffres en une ligne sur la plage, disposition B, direction sous la flèche, sans « N » | fait | à faire |
+| Ligne de chiffres déplaçable et agrandissable en entier | fait | à faire |
+| « Marée » et « Montante / Descendante » retirés, Modèles à la place | fait | à faire |
+| Aucune ligne verticale | fait | à faire |
+| Heure choisie : flèche qui monte, comme la vue avancée (reprendre le code de `TimelineWindRow`), autres flèches plus petites | fait | à faire |
+| Échelle de la houle 1 à 4 m, tassée au-delà de 2,50 m | fait | à faire |
+| Carte marée / vent / houle redimensionnable, tout grandit ensemble | fait | à faire |
+| Vue du ciel : moins au milieu de la ville | fait | à faire |
+| « Now » en anglais sur la marée | absent de la maquette | à faire |
+
 ## Vagues en 3D (29 décembre 2026)
 
 Maquette animée sources dans `docs/maquettes/montalivet-3d/` (`python3 data.py `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone.`docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. python3 geo.py `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone.`docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. python3 build.py`) : photos, relief et bâtiments IGN, curseurs houle / période / vent, zoom. À juger sur le téléphone. Ensuite seulement : où la mettre dans l'appli et ce qu'elle remplace.

@@ -1,6 +1,17 @@
 # Journal des modifications
 
 
+## Maquette « journée 3D » : retours sur la 1.0.1020 (29 décembre, gen36 à gen38)
+
+État : maquette mise à jour, rien dans l'appli, pas d'APK.
+
+- Chiffres sur la plage sans blocs, disposition B par défaut (choisie par le propriétaire) ; direction du vent sous sa flèche, dans la même couleur ; plus de « N ».
+- La ligne de chiffres se déplace et change de taille en entier (appui long), « Remettre en place ».
+- Carte marée / vent / houle : plus de « Marée » ni « Montante / Descendante », pastille Modèles à la place ; plus de lignes verticales ; flèche de l'heure choisie qui monte, avec direction et trait, les autres un quart plus petites ; échelle 1 à 4 m tassée au-delà de 2,50 m ; poignée qui agrandit marée, vent et houle ensemble.
+- Webcam plus grande, barre du haut fine (A par défaut, B et C au bouton), engrenage de la carte Motivation supprimé.
+- Vue du ciel recadrée : plage et océan au centre, la ville en bordure basse.
+- Pas vérifié : sur un vrai téléphone (gestes essayés à la souris seulement).
+
 ## Maquette « journée 3D » : chiffres sur la plage, échelle de houle (29 décembre, retour sur la 1.0.1020)
 
 État : maquette, à valider ; rien dans l'appli.
