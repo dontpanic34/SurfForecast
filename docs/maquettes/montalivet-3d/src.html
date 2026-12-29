@@ -22,11 +22,12 @@ input{width:100%;accent-color:#7cc8ee;height:28px}
 const Q=new URLSearchParams(location.search), cv=document.getElementById('c');
 const gl=cv.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
 const NOISE=`
-float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float h21(vec2 p){p=mod(p,289.);p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}`;
 const WAVE=`
 uniform float t,H,T,W;
+float sn(vec2 p){return .65*vn(mat2(.8,.6,-.6,.8)*p)+.35*vn(mat2(.6,-.8,.8,.6)*p*2.1+7.3);}
 const float S=.02,D0=.6,G=9.81;
 // Phase intégrée sur le fond : la longueur d'onde raccourcit quand l'eau devient peu profonde.
 float phase(vec2 p){
@@ -40,15 +41,15 @@ float wave(vec2 p){
   float crest=pow(.5+.5*cos(6.28318*u), 5.) ;
   float shoal=1.+.55*exp(-pow((p.y-zb)/55.,2.));
   float broken=mix(.38,1.,smoothstep(zb*.55,zb,p.y));
-  float sets=.7+.45*vn(vec2(p.x*.006, phase(p)*.77));
-  float peaks=.5+.95*vn(vec2(p.x*.021+t*.05, phase(p)*.9+7.));
+  float sets=.7+.45*sn(vec2(p.x*.006, phase(p)*.77));
+  float peaks=.5+.95*sn(vec2(p.x*.017+t*.04, phase(p)*.8+7.));
   float u2=fract(phase(p)*1.73 - p.x*.0071 + .35*vn(p*.018));
   float cross=pow(.5+.5*cos(6.28318*u2),3.)*(.6+.8*vn(p*.03+t*.1));
   return (1.05*pow(H,1.5)*crest*shoal*broken*sets*peaks + .34*H*cross*(1.-.6*crest))*smoothstep(-5.,40.,p.y);
 }`;
 const seaVS=`attribute vec2 a;uniform mat4 m;varying vec3 P;${NOISE}${WAVE}
 void main(){float y=wave(a);P=vec3(a.x,y,a.y);gl_Position=m*vec4(a.x,y,a.y,1.);}`;
-const seaFS=`precision highp float;varying vec3 P;uniform vec3 eye;${NOISE}${WAVE}
+const seaFS=`precision highp float;varying vec3 P;uniform vec3 eye;uniform float hole;${NOISE}${WAVE}
 float cells(vec2 p){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y)),o=vec2(h21(i+g),h21(i+g+19.19));
     o=.5+.38*sin(t*.6+6.2831*o);float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b)b=d;}
@@ -57,6 +58,7 @@ vec3 sky(vec3 r){float y=clamp(r.y,0.,1.);vec3 c=mix(vec3(.74,.82,.88),vec3(.27,
   vec2 q=r.xz/(y+.12);return mix(c,vec3(.93,.94,.96),smoothstep(.48,.8,fbm(q*.9+vec2(t*.01,0.)))*.7*(1.-y*.5));}
 void main(){
   vec2 p=P.xz; float e=1.2;
+  if(hole>.5 && abs(p.x)<480. && p.y<1100.) discard;
   float far=length(eye-P), e2=max(e,far*.0035), k=1./(1.+far/900.);
   e=e2;
   float h=wave(p), hx=wave(p+vec2(e,0.))-h, hz=wave(p+vec2(0.,e))-h;
@@ -67,7 +69,7 @@ void main(){
   rx*=k; rz*=k;
   // Rides fines en deux tailles, qui courent dans des sens différents.
   vec2 q2=p*.55+vec2(-t*.9,t*.7); float r2=vn(q2), ax=vn(q2+vec2(.3,0.))-r2, az=vn(q2+vec2(0.,.3))-r2;
-  float fine=k*k*(.16+.5*wk);
+  float fine=k*k*k*(.12+.5*wk);
   vec3 n=normalize(vec3(-hx/e - rx*(.5+2.2*wk) - ax*fine, 1., -hz/e - rz*(.5+2.2*wk) - az*fine));
   float depth=S*max(p.y,0.)+D0;
   vec3 col=mix(vec3(.36,.60,.56), vec3(.055,.33,.38), smoothstep(.6,3.,depth));
@@ -85,7 +87,7 @@ void main(){
   vec3 rr=reflect(-v,n); rr.y=abs(rr.y);
   col=mix(col, sky(rr), clamp(fr*1.15+.04,0.,.75));
   // Scintillement du soleil sur les rides.
-  col+=vec3(1.,.93,.8)*pow(max(dot(rr,sun),0.),260.)*1.4*k;
+  col+=vec3(1.,.93,.8)*pow(max(dot(rr,sun),0.),90.)*.4*k*k;
   col+=vec3(1.,.95,.85)*pow(max(dot(reflect(-sun,n),v),0.),90.)*.6;
   // Écume : la lèvre qui casse, puis la mousse laissée derrière la vague.
   float u=fract(phase(p)), zb=zBreak(p.x), inside=1.-smoothstep(zb*.96,zb*1.06,p.y);
@@ -95,7 +97,7 @@ void main(){
   float front=smoothstep(.97-.1*big,.99,u)+(1.-smoothstep(.02,.03+.4*big+.05*fn,u));
   float trail=exp(-u*(6.-4.*big))*smoothstep(.52-.2*big,.8-.18*big,fn*.6+lace*.55);
   // La vague ne casse pas d'un seul bloc : des sections, qui ouvrent et se déplacent.
-  float sec=smoothstep(.25,.52,vn(vec2(p.x*.028+t*.12, phase(p)*1.7))+.35*(1.-p.y/max(zb,1.)));
+  float sec=smoothstep(.2,.62,sn(vec2(p.x*.024+t*.1, phase(p)*1.4)+fbm(p*.06)*.9)+.35*(1.-p.y/max(zb,1.)));
   front*=.12+.88*sec; trail*=.25+.75*sec;
   float foam=inside*clamp(front*(.75+.5*fn)+trail*(.6+.6*big),0.,1.)*smoothstep(0.,1.2,H);
   // Mousse résiduelle près du bord.
@@ -116,8 +118,9 @@ void main(){
   col=mix(col, white, foam);
   // Le bord : la lame monte et redescend sur le sable avec chaque vague.
   // Continu d'un bout à l'autre : avec la phase « repliée », un rectangle de sable s'enfonçait dans l'eau.
-  float up=pow(.5+.5*cos(6.28318*(phase(vec2(p.x,0.))-.22)),2.2);
-  float shore=8.-up*(8.+H*7.)+9.*(fbm(vec2(p.x*.05,t*.12))-.5);
+  float swash=2.*sqrt(G*D0)/(T*G*S)+t/T+p.x*.0011+.05*sin(p.x*.021)+.03*sin(p.x*.057+1.7);
+  float up=.5+.5*cos(6.28318*(swash-.22));
+  float shore=6.-up*(6.+H*3.5)+6.*(fbm(vec2(p.x*.035,t*.12))-.5);
   float d=p.y-shore; if(d<0.) discard;
   float alpha=clamp(.45+d/28.,0.,1.);
   float lip=(1.-smoothstep(0.,2.5+3.*fn,d));
@@ -157,6 +160,7 @@ function grid(xs,zs){const v=[],i=[];for(const z of zs)for(const x of xs)v.push(
   const ib=gl.createBuffer();gl.bindBuffer(34963,ib);gl.bufferData(34963,new Uint16Array(i),35044);return{vb,ib,n:i.length};}
 const lin=(a,b,n,pow=1)=>Array.from({length:n},(_,k)=>a+(b-a)*Math.pow(k/(n-1),pow));
 // Du plus loin au plus près, pour que la transparence se superpose dans le bon ordre.
+const nearG=grid(lin(-482,482,248), lin(-60,1102,262).reverse());
 const seaG=grid(lin(-1,1,200).map(u=>Math.sign(u)*14000*Math.pow(Math.abs(u),2.3)), lin(-60,16000,320,2.6).reverse());
 const G=__GEO__;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), i16=s=>new Int16Array(bytes(s).buffer);
@@ -223,7 +227,8 @@ function draw(t){
   clean();textures(land);attr(land,'a',landG.vb,2);attr(land,'h',terr,1);gl.bindBuffer(34963,landG.ib);gl.drawElements(4,landG.n,5123,0);
   clean();textures(bati);attr(bati,'a',bpos,3);attr(bati,'s',bsh,1);gl.drawArrays(4,0,bn);
   clean();textures(trees);attr(trees,'a',tpos,3);attr(trees,'c',tcol,3,5121,true);gl.drawArrays(4,0,tn);
-  clean();gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);run(sea,seaG);
+  clean();gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);
+  gl.useProgram(sea);const hl=gl.getUniformLocation(sea,'hole');gl.uniform1f(hl,1);run(sea,seaG);gl.useProgram(sea);gl.uniform1f(hl,0);run(sea,nearG);
 }
 // Le temps s'accumule : changer la période ne fait pas sauter les vagues de plus d'un cran.
 function loop(ms){if(aim!==null){zoom+=(aim-zoom)*.07;if(Math.abs(aim-zoom)<.002){zoom=aim;aim=null;}turn*=.93;}
