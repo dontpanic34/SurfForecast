@@ -53,6 +53,9 @@ object SkyGraphSettings {
         waterWeekPct = waterWeek.coerceIn(20, 60)
     }
 
+    /** La hauteur ajoutée à l'encart du jour pour remplir l'écran : gardée d'une ouverture à l'autre, pour qu'il soit en place dès le départ. */
+    fun loadDayFill(dp: Int) { DayFill.extraDp = dp.coerceIn(0, 400).toFloat() }
+    fun saveDayFill(dp: Float) { persist("day_fill_dp", dp.toInt()) }
     fun loadTide(dp: Int) { tideDp = dp.coerceIn(24, 60) }
     /** L'encart « Actuellement » est déplié (les tuiles et le LIVE) ; replié, il ne reste que la barre et le titre. */
     var nowOpen by mutableStateOf(true)

@@ -158,7 +158,7 @@ fun DailyTimelineCard(
             // La vraie hauteur, pas rognée par la liste : sinon un encart trop grand ne rétrécissait que de 4 dp par image (ouverture « qui défile »).
             val gapPx = DayFill.listBottomY - (c.positionInRoot().y + c.size.height) - with(fillDensity) { 4.dp.toPx() }
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
-            if (abs(next - DayFill.extraDp) > 1.5f) DayFill.extraDp = next
+            if (abs(next - DayFill.extraDp) > 1.5f) { DayFill.extraDp = next; SkyGraphSettings.saveDayFill(next) }
         },
         colors = CardDefaults.cardColors(containerColor = surfaceColor),
         shape = RoundedCornerShape(if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
