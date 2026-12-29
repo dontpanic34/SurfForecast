@@ -5,15 +5,15 @@ html,body{margin:0;background:#0d1a22;color:#fff;font-family:Inter,Roboto,system
 #s>*,#card>*{position:absolute}
 img{display:block;-webkit-user-drag:none;user-select:none}
 #card{left:14px;top:592px;width:868px;height:1016px;border-radius:32px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#sky{left:0;top:0;width:868px;height:506px}#mer{left:0;top:0;width:868px;height:912px}#g,#haut,.rep{z-index:2}#g{z-index:1}
-#rain{left:0;top:0;width:868px;height:912px;overflow:hidden;opacity:0}
+#sky{left:0;top:0;width:868px;height:386px}#mer{left:0;top:0;width:868px;height:660px}#g,#haut,.rep{z-index:2}#g{z-index:1}
+#rain{left:0;top:0;width:868px;height:660px;overflow:hidden;opacity:0}
 #rain div{position:absolute;left:-20%;top:-10%;width:140%;height:120%;background:url(__PLUIE__);animation:r linear infinite;transform:skewX(-11deg)}
 #rain div:nth-child(1){background-size:300px 441px;animation-duration:.75s;--h:441px;opacity:.75}
 #rain div:nth-child(2){background-size:190px 280px;animation-duration:.62s;--h:280px;opacity:.5}
 @keyframes r{from{background-position:0 0}to{background-position:0 var(--h)}}
 #haut{left:8px;top:8px;width:852px;height:320px;--n:255,154,31}
 #haut>*{position:absolute;white-space:nowrap;text-shadow:0 2px 5px #000a,0 0 2px #0009}
-#vent{left:0;right:0;top:120px;text-align:center;font-size:54px;font-weight:700}#vent small{font-size:30px;font-weight:600}#vent svg{vertical-align:-6px;margin-right:14px}
+#vent{left:0;right:0;top:112px;text-align:center;font-size:54px;font-weight:700}#vent small{font-size:30px;font-weight:600}#vent svg{vertical-align:-6px;margin-right:14px}
 .rep{transform:translateX(-50%);background:rgba(8,16,24,.62);border:5px solid rgb(var(--n));box-shadow:0 0 0 4px #05090e;border-radius:22px;padding:6px 20px 8px;text-align:center;white-space:nowrap;--n:255,154,31}
 .rep span{display:block;font-size:22px;color:#e3eaf0;line-height:26px}.rep b{font-size:48px;line-height:50px}.rep b small{font-size:28px;font-weight:600}
 .mot{left:14px;top:12px;border:2px solid #ffffff5a;background:#08101855;border-radius:22px;padding:5px 16px;font:600 25px Inter,Roboto,sans-serif;display:flex;gap:16px;align-items:flex-end}
@@ -25,20 +25,20 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .sep{width:2px;height:92px;top:128px;background:#ffffff33}
 svg{overflow:visible}
 .note{left:20px;top:1770px;font-size:20px;color:#8fa2b0}
-#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#jour{display:block;width:100%;background:#7cc3ec;color:#08141f;border:0;border-radius:14px;padding:13px;font:600 17px Inter,Roboto,sans-serif;margin-bottom:10px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}#notes{display:flex;gap:5px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 11px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
+#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#jour{display:block;width:100%;background:#7cc3ec;color:#08141f;border:0;border-radius:14px;padding:13px;font:600 17px Inter,Roboto,sans-serif;margin-bottom:10px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}#oC{display:block;margin:4px 0 14px}#notes{display:flex;gap:5px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 11px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
 <img src="__HAUT__" style="left:0;top:0;width:896px">
 <div id="card"><canvas id="sky"></canvas><canvas id="mer"></canvas><div id="rain"><div></div><div></div></div>
 <svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
 <div id="haut"><div class="mot">Motivation <span><i style="height:12px"></i><i style="height:20px"></i><i style="height:27px;opacity:.3"></i></span></div>
 <div class="met"><span id="mT"></span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph" id="ph">Gros, creux et puissant</div>
 <div id="vent"></div>
-<svg id="w" width="852" height="140" viewBox="22 0 852 140" style="left:0;top:184px"></svg></div>
+</div>
 <div class="rep" id="rH"><span>Houle · <i id="kj" style="font-style:normal"></i> kJ</span><b><i id="vH" style="font-style:normal"></i> <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b></div>
 <div class="rep" id="rT"><span>Période</span><b><i id="vT" style="font-style:normal"></i> <small>s</small></b></div></div>
 <img src="__BAS__" style="left:0;top:1610px;width:896px">
-</div><div id="essai"><button id="jour">Pause</button><small>Journée inventée pour l'essai, elle défile toute seule. Fais glisser ton doigt sur l'image pour choisir l'heure.</small></div><script>
+</div><div id="essai"><b>Taille de la houle</b> <output id="oH"></output><input id="iH" type="range" min="0.2" max="6" step="0.1"><b>Période</b> <output id="oT"></output><input id="iT" type="range" min="4" max="20" step="1"><small id="oC"></small><button id="jour">Pause</button><small>Journée inventée pour l'essai, elle défile toute seule. Fais glisser ton doigt sur l'image pour choisir l'heure.</small></div><script>
 const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),stage=$('s');
-function fit(){const k=Math.min(innerWidth/896,.62);stage.style.transform=`translateX(${(innerWidth-896*k)/2}px) scale(${k})`;document.querySelector('#essai').style.top=1795*k+'px';document.body.style.height=1795*k+140+'px';}
+function fit(){const k=Math.min(innerWidth/896,.62);stage.style.transform=`translateX(${(innerWidth-896*k)/2}px) scale(${k})`;document.querySelector('#essai').style.top=1795*k+'px';document.body.style.height=1795*k+330+'px';}
 fit();addEventListener('resize',fit);
 // 29 décembre, de 4 h à 21 h.
 const H0=4,N=18,X=h=>45+(h-H0)*47.35;
@@ -56,48 +56,60 @@ const at=(a,h)=>{const i=Math.max(0,Math.min(N-1,h-H0)),k=Math.min(N-2,i|0);retu
 const icon=i=>{const h=H0+i,c=cover[i],night=h<RISE-.3||h>SET+.3;if(rain[i]>.1)return'🌧️';if(night)return c<30?'🌙':'☁️';return c<12?'☀️':c<30?'🌤️':c<60?'⛅':c<85?'🌥️':'☁️'};
 const names=['N','NE','E','SE','S','SO','O','NO'];
 const smooth=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const [a,b]=p[i],[c,e]=p[i+1],m=(a+c)/2;d+=`C${m},${b} ${m},${e} ${c},${e}`;}return d;};
-const S=500; // l'horizon
-const Y=h=>S-8-(h-1)*14,sw=[[14,Y(HO[0])],...HO.map((h,k)=>[X(H0+k),Y(h)]),[882,Y(HO[N-1])]];
-const tide=[[14,850],[62,858],[262,810],[545,866],[836,814],[882,818]], TD=smooth(tide);
+const S=375; // l'horizon
+const Y=h=>694-h*13.5,sw=[[14,Y(HO[0])],...HO.map((h,k)=>[X(H0+k),Y(h)]),[882,Y(HO[N-1])]];
+const tide=[[14,824],[62,828],[262,800],[545,832],[836,802],[882,804]], TD=smooth(tide);
 let noteC=[1,.6,.12];
 // Couleurs exactes de l'appli (ScoreBands.kt, ScoreBand.color())
 const NOTES=[['Mauvais','155,28,49','Le vent de travers abîme la vague',1],['Médiocre','229,57,53','Beaucoup de clapot, mer hachée',1],['À part','255,154,31','Gros, creux et puissant',2],['Correct','255,210,31','Quelques rafales gênent',2],['Bon','26,156,130','Bonne taille, vent propre',3],['Très bon','43,212,122','Très bon : bonne taille, vent propre',3],['Parfait','15,138,82','Conditions parfaites, fonce !',3]];
 const note=i=>{noteC=NOTES[i][1].split(',').map(x=>x/255);for(const r of ['rH','rT'])$(r).style.setProperty('--n',NOTES[i][1]);$('haut').style.setProperty('--n',NOTES[i][1]);$('ph').textContent=NOTES[i][2];document.querySelectorAll('.mot i').forEach((e,k)=>e.style.opacity=k<NOTES[i][3]?1:.3); };
+// Un curseur bougé : la taille et la période choisies remplacent celles de la journée, jusqu'à ce qu'on la relance.
+let essai=Q.get('H')?[+Q.get('H'),+Q.get('T')||11]:null;const vg=(x,n=1)=>x.toFixed(n).replace('.',',');
+function chiffres(i){const [h,p]=essai||[HO[i],PE[i]];$('ph').textContent=essai?'Essai : '+vg(h)+' m, '+p+' s':PHR[i];$('vH').textContent=vg(h);$('vT').textContent=p;$('kj').textContent=Math.round(1192*h*h*p*p/676);
+ $('oH').textContent=vg(h)+' m';$('oT').textContent=p+' s';$('iH').value=h;$('iT').value=p;$('oC').textContent='Au moment de casser : environ '+vg(.6157*Math.pow(p*h*h,.4))+' m';}
 let force=Q.get('w')?+Q.get('w'):null;const wv=i=>force===null?wind[i]:force;
 let hour=+Q.get('h')||9, shown=hour, sel=-1;
 function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)return;sel=i;const x=X(H0+i);
- $('mT').textContent=icon(i)+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];note(NI[i]);$('ph').textContent=PHR[i];$('vH').textContent=HO[i].toFixed(1).replace('.',',');$('vT').textContent=PE[i];$('kj').textContent=Math.round(1192*HO[i]**2*PE[i]**2/676);
+ $('mT').textContent=icon(i)+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];note(NI[i]);chiffres(i);
  const from=(dir[i]+180)%360;const wc=wcol(i);$('vent').innerHTML=`<svg width="50" height="54" viewBox="-20 -22 40 44"><path transform="rotate(${dir[i]})" d="M0-20L14 18 0 9-14 18Z" fill="${wc}" stroke="#0a141c" stroke-width="3" paint-order="stroke"/></svg>${names[Math.round(from/45)%8]} ${wv(i)} <small>km/h</small> <small>raf. ${force===null?gust[i]:Math.round(force*1.4)}</small>`;
- $('w').innerHTML=wind.map((v,k)=>{const c=wcol(k),s=k===i,y=s?42:20,xx=X(H0+k);
-  return `<path transform="translate(${xx},${y}) rotate(${dir[k]})" d="M0-13L9 12 0 6-9 12Z" fill="${c}" stroke="#0a141c" stroke-width="3" stroke-opacity=".6" paint-order="stroke"/><text stroke="#0a141c" stroke-width="4" stroke-opacity=".6" paint-order="stroke" x="${xx}" y="${s?100:55}" text-anchor="middle" fill="${c}" font-size="${s?24:20}" font-weight="600">${wv(k)}</text>`+(s?`<text x="${xx}" y="73" text-anchor="middle" fill="${c}" font-size="22" font-weight="600">${names[Math.round(((dir[k]+180)%360)/45)%8]}</text><rect x="${xx-17}" y="112" width="34" height="4" rx="2" fill="${c}"/>`:'')}).join('');
  const g=[];
- g.push(`<defs><pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#141a30"/><rect width="2" height="8" fill="#4a4f78"/></pattern><pattern id="pe" x="14" y="${S}" width="868" height="245" patternUnits="userSpaceOnUse"><image href="__MER__" width="868" height="245" preserveAspectRatio="none"/></pattern><pattern id="ps" x="14" y="800" width="868" height="112" patternUnits="userSpaceOnUse"><image href="__SABLE__" width="868" height="112" preserveAspectRatio="none"/></pattern>
- <linearGradient id="gm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b93a0" stop-opacity=".15"/><stop offset="1" stop-color="#2b6d74" stop-opacity=".55"/></linearGradient></defs>`);
- g.push(`<path d="${TD}V912H14Z" fill="url(#ps)"/><path id="nuit2" d="${TD}V912H14Z" fill="#071522"/><path d="${TD}" fill="none" stroke="#fff" stroke-width="4"/>`);
+ g.push(`<defs><pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#141a30"/><rect width="2" height="8" fill="#4a4f78"/></pattern><pattern id="pe" x="14" y="786" width="868" height="126" patternUnits="userSpaceOnUse"><image href="__MER__" width="868" height="245" preserveAspectRatio="none"/></pattern><pattern id="ps" x="14" y="800" width="868" height="112" patternUnits="userSpaceOnUse"><image href="__SABLE__" width="868" height="112" preserveAspectRatio="none"/></pattern><linearGradient id="gh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a8c97" stop-opacity=".75"/><stop offset="1" stop-color="#0d3a47" stop-opacity=".55"/></linearGradient></defs>`);
+ g.push('<rect x="14" y="602" width="868" height="414" fill="#0e1d26"/><rect x="14" y="600" width="868" height="3" fill="#ffffff22"/><rect x="14" y="772" width="868" height="94" fill="url(#pe)"/>');
+ g.push(`<path d="${TD}V866H14Z" fill="url(#ps)"/><path d="${TD}" fill="none" stroke="#fff" stroke-width="4"/>`);
+ const mk=k=>[1,HO.indexOf(Math.max(...HO)),N-2].includes(k);
+ g.push(`<path d="${sw.map((p,k)=>{if(!k)return'M'+p;const a=sw[k-1],m=(a[0]+p[0])/2;return`C${m},${a[1]} ${m},${p[1]} ${p}`;}).join('')}V700H14Z" fill="url(#gh)"/>`);
  const seg=[];for(let k=0;k<sw.length-1;k++){const [ax,ay]=sw[k],[cx,cy]=sw[k+1],m=(ax+cx)/2;seg.push([`M${ax},${ay}C${m},${ay} ${m},${cy} ${cx},${cy}`,ax,cx,k]);}
  g.push(seg.map(q=>`<path d="${q[0]}" fill="none" stroke="#0c171d" stroke-width="11" stroke-linecap="round"/>`).join(''));
  const cn=k=>`rgb(${NOTES[NI[Math.max(0,Math.min(N-1,k))]][1]})`;
  g.push('<defs>'+seg.map(q=>`<linearGradient id="q${q[3]}" gradientUnits="userSpaceOnUse" x1="${q[1]}" x2="${q[2]}" y1="0" y2="0"><stop offset="0" stop-color="${cn(q[3]-1)}"/><stop offset="1" stop-color="${cn(q[3])}"/></linearGradient>`).join('')+'</defs>'+seg.map(q=>`<path d="${q[0]}" fill="none" stroke="url(#q${q[3]})" stroke-width="6" stroke-linecap="round"/>`).join(''));
  const T=(x,y,t,s=21,a='middle',c='#fff')=>g.push(`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="600" stroke="#0a1820" stroke-width="4" stroke-opacity=".55" paint-order="stroke">${t}</text>`);
- T(20,Y(1)+30,'1 m',21,'start');T(20,Y(4)+2,'4 m',21,'start');T(62,836,'2:30');T(262,788,'9:05');T(545,844,'15:04');T(836,792,'21:37');T(864,760,'🌡️ 12°',23,'end');
- g.push(`<path id="td" d="M300 838Q400 872 520 892" fill="none"/><text font-size="22" font-weight="700" fill="#fff" stroke="#3a2c18" stroke-width="3" stroke-opacity=".5" paint-order="stroke"><textPath href="#td">Descendante • 78</textPath></text>`);
- for(const [ax,ay,up] of [[62,858,0],[262,810,1],[545,866,0],[836,814,1]])g.push(`<path transform="translate(${ax},${ay+2}) scale(1,${up?1:-1})" d="M0-13L13 1H6V12H-6V1H-13Z" fill="#fff" stroke="#26343a" stroke-width="2"/>`);
- const y=sw.reduce((r,p,k)=>k&&x>=sw[k-1][0]&&x<=p[0]?sw[k-1][1]+(p[1]-sw[k-1][1])*(x-sw[k-1][0])/(p[0]-sw[k-1][0]):r,S+5);
- g.push(`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(60,Math.min(836,x)),y+48,(H0+i)+':00',29);
- g.push(`<circle cx="372" cy="830" r="9" fill="#2ecc71" stroke="#fff" stroke-width="3"/>`);T(372,812,'Now',20,'middle','#45e07f');
+
+ // La meilleure plage de la journée, d'après les notes.
+ {const m=Math.max(...NI.map((n,k)=>n>=4&&n<=6?n:0));if(m){let a=NI.indexOf(m),b=a;while(NI[a-1]>=4)a--;while(NI[b+1]>=4)b++;T(448,588,'Meilleur moment : '+(H0+a)+' h à '+(H0+b+1)+' h',25,'middle','#fff');}}
+ {const mx=HO.indexOf(Math.max(...HO));for(const k of[1,mx,N-2])if(Math.abs(k-i)>1)T(X(H0+k),Y(HO[k])-11,vg(HO[k])+' m',21);}
+ wind.forEach((v,k)=>{const c=wcol(k),z=k===i,xx=X(H0+k);g.push(`<path transform="translate(${xx},724) rotate(${dir[k]}) scale(${z?1.45:1.05})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`);T(xx,760,v,z?27:21,'middle',z?'#fff':c);});
+ T(62,806,'2:30',20);T(318,794,'9:05',20);T(545,810,'15:04',20);T(780,794,'21:37',20);T(690,800,'🌡️ 12°',20);
+ g.push(`<path id="td" d="M296 832Q400 850 520 860" fill="none"/><text font-size="20" font-weight="700" fill="#fff" stroke="#3a2c18" stroke-width="3" stroke-opacity=".5" paint-order="stroke"><textPath href="#td">Descendante • 78</textPath></text>`);
+ for(const [ax,ay,up] of [[62,828,0],[262,800,1],[545,832,0],[836,802,1]])g.push(`<path transform="translate(${ax},${ay+2}) scale(.85,${up?.85:-.85})" d="M0-13L13 1H6V12H-6V1H-13Z" fill="#fff" stroke="#26343a" stroke-width="2"/>`);
+ const y=Y(HO[i]);
+ g.push(`<path d="M${x} ${y}V702M${x} 768V872" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(40,Math.min(856,x)),y-15,vg(HO[i])+' m',26);
+ g.push(`<circle cx="385" cy="815" r="8" fill="#2ecc71" stroke="#fff" stroke-width="3"/>`);T(400,802,'Now',19,'middle','#45e07f');
  // La bande du jour : le temps heure par heure.
- g.push(`<rect x="14" y="912" width="868" height="104" fill="#13242e"/><rect x="${x-24}" y="914" width="48" height="96" rx="12" fill="#7cc3ec" opacity=".22"/>`);
- for(let k=0;k<N;k++){const h=H0+k,xx=X(h);g.push(`<text x="${xx}" y="948" text-anchor="middle" font-size="31">${icon(k)}</text>`);
-  const l=Math.max(0,Math.sin(Math.PI*(h+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-21}" y="956" width="42" height="26" rx="5" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:(k<2||k>16)?'url(#ha)':'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);}
- T(244,1006,'8 h 42',22,'middle','#ffc957');T(660,1006,'17 h 29',22,'middle','#ff8f5a');if(Math.abs(x-244)>80&&Math.abs(x-660)>80)T(Math.max(50,Math.min(846,x)),1006,(H0+i)+':00',23);
- $('g').innerHTML=g.join('');tint();}
-let auto=!Q.has('h');const lire=x=>{auto=x;$('jour').textContent=x?'Pause':'Faire défiler la journée';};
+ g.push(`<rect x="14" y="866" width="868" height="150" fill="#13242e"/><rect x="${x-24}" y="868" width="48" height="66" rx="12" fill="#7cc3ec" opacity=".22"/>`);
+ for(let k=0;k<N;k++){const h=H0+k,xx=X(h);g.push(`<text x="${xx}" y="900" text-anchor="middle" font-size="31">${icon(k)}</text>`);
+  const l=Math.max(0,Math.sin(Math.PI*(h+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-21}" y="910" width="42" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:(k<2||k>16)?'url(#ha)':'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);}
+ for(const h of[6,12,15,21])if(Math.abs(h-H0-i)>1)T(X(h),950,h+' h',21,'middle','#9fb1bd');
+ if(Math.abs(x-X(RISE))>85)T(X(RISE),950,'☀︎ 8 h 42',21,'middle','#ffc957');if(Math.abs(x-X(SET))>85)T(X(SET),950,'17 h 29 ☾',21,'middle','#ff8f5a');
+ {const c=Math.max(50,Math.min(846,x));g.push(`<rect x="${c-37}" y="928" width="74" height="32" rx="12" fill="#92dcfb"/><text x="${c}" y="952" text-anchor="middle" font-size="24" font-weight="700" fill="#08141f">${H0+i} h</text>`);}
+ $('g').innerHTML='<g transform="translate(0,56)">'+g.join('')+'</g>';tint();}
+let auto=!Q.has('h');for(const k of['iH','iT'])$(k).oninput=()=>{const h=+$('iH').value,p=+$('iT').value;lire(false);essai=[h,p];chiffres(sel);};
+const lire=x=>{auto=x;if(x){essai=null;sel=-1;}$('jour').textContent=x?'Pause':'Faire défiler la journée';};
 $('jour').onclick=()=>{if(!auto&&hour>=H0+N-1.05)hour=H0;lire(!auto);};lire(auto);
 const card=$('card');let down=false;
 const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0+N-1,H0+((e.clientX-r.left)/r.width*868+14-45)/47.35));ui();};
 card.onpointerdown=e=>{lire(false);down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
 // ---- Le ciel ----
-const cv=$('sky'),gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:Q.has('h')});let q=1;const taille=()=>{cv.width=434*q|0;cv.height=253*q|0};taille();
+const cv=$('sky'),gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:Q.has('h')});let q=1;const taille=()=>{cv.width=434*q|0;cv.height=193*q|0};taille();
 const FS=`precision highp float;uniform vec2 R;uniform vec2 off;uniform float t,cov,ra,el,sx;uniform sampler2D n;
 float N3(vec3 x){vec3 p=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 uv=(p.xy+vec2(37.,17.)*p.z)+f.xy;vec2 g=texture2D(n,(uv+.5)/256.).yx;return mix(g.x,g.y,f.z);}
 float base,topp;
@@ -166,7 +178,9 @@ function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.widt
 const allure=v=>v<1?.04:.09+.0075*v+.0003*v*v;
 const vx=[],vz=[];function vents(){for(let i=0;i<N;i++){const v=allure(wv(i)),r=dir[i]*Math.PI/180;vx[i]=v*Math.cos(r);vz[i]=-v*Math.sin(r);}}
 vents();
-let houle=at(HO,hour),periode=at(PE,hour);const vents1=wind.slice();
+// Hauteur au moment de casser (Komar et Gaughan) : 0,39 g^0,2 (T H²)^0,4. À 1,4 m : 1,8 m avec 7 s, 2,1 m avec 11 s, 2,4 m avec 16 s.
+const casse=(H,T)=>.6157*Math.pow(T*H*H,.4);
+let houle=essai?essai[0]:at(HO,hour),periode=essai?essai[1]:at(PE,hour);const vents1=wind.slice();
 let off=[3,2];const pousse=(dt,dh)=>{const k=dt+1.6*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};
 // ---- La mer 3D ----
 const M=(()=>{const cv=$('mer'),gl=cv.getContext('webgl',{antialias:false,alpha:true,preserveDrawingBuffer:Q.has('h')});
@@ -175,7 +189,7 @@ float h21(vec2 p){p=mod(p,289.);p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32)
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}`;
 const BASE=`
-uniform float t,H,T,W;
+uniform float t,H,T,W,HB;
 // WD : vers où souffle le vent (x : vers le sud, y : vers le large). onsh : -1 vent de terre, +1 vent de mer.
 uniform vec2 WD;
 float sn(vec2 p){return .65*vn(mat2(.8,.6,-.6,.8)*p)+.35*vn(mat2(.6,-.8,.8,.6)*p*2.1+7.3);}
@@ -198,12 +212,12 @@ void swell(vec2 p, out float ph, out float amp){
   vec4 f=cycles(p.y)+CY+p.x*KX;
   vec3 a=6.28318*(f.yzw-f.x+vec3(.13,.47,.71)), w=vec3(.38,.29,.2);
   vec2 z=vec2(1.+dot(w,cos(a)), dot(w,sin(a)));
-  amp=.28+.64*length(z);
+  amp=mix(.28+.64*length(z),.97,.68); // séries adoucies : chaque vague montre la taille annoncée
   ph=f.x + atan(z.y,z.x)/6.28318 + .30*vn(p*vec2(.009,.0035)) + .08*vn(p*vec2(.045,.01));
 }
 // Où cette vague casse : quand sa hauteur dépasse une part de la profondeur. Les grosses des séries cassent plus au large.
 float zBreak(float x,float y,float amp){
-  float z=max((2.3*H*amp*bank(vec2(x,y))*(1.+.16*onsh()*min(force()*2.,1.))-D0)/S, 6.);
+  float z=max((1.53*HB*amp*bank(vec2(x,y))*(1.+.16*onsh()*min(force()*2.,1.))-D0)/S, 6.);
   return 420.*(1.-exp(-z/420.));
 }
 // d : place dans la vague (0 à la crête, négatif devant, côté plage). st : 0 avant de casser, 1 quand la lèvre est tombée.
@@ -218,11 +232,11 @@ float wave(vec2 p, float d, float st, float zb, float ph, float amp){
   float steep=1.-smoothstep(zb,zb+40.+25.*H,p.y);
   float w=d<0.?mix(.15,.05,steep):.17;
   float crest=exp(-pow(d/w,2.));
-  float green=1.85*pow(H,1.12)*crest*(1.+.5*steep)*amp;
+  float green=1.28*HB*crest*(1.+.5*steep)*amp;
   // La mousse : un rouleau bouillonnant, raide devant, qui s'étale derrière et s'use en approchant du bord.
   float boil=.7*sn(vec2(p.x*.14, p.y*.14+t*1.3))+.3*sn(vec2(p.x*.3, p.y*.3+t*2.));
   float prof=d<0.?exp(-pow(d/.035,2.)):exp(-d/.11);
-  float bore=(1.05*H+.12)*prof*(.35+1.3*boil)*amp*mix(.45,1.1,clamp(p.y/zb,0.,1.));
+  float bore=.76*HB*prof*(.35+1.3*boil)*amp*mix(.45,1.1,clamp(p.y/zb,0.,1.));
   float y=mix(green,bore,smoothstep(.35,1.,st));
   // L'éclaboussure quand la lèvre retombe.
   y+=H*1.1*smoothstep(.2,.55,st)*(1.-smoothstep(.6,1.,st))*exp(-pow((d+.06)/.035,2.))*sn(vec2(p.x*.22,t*2.5))*smoothstep(6.,11.,T);
@@ -302,9 +316,9 @@ void main(){
   col*=.62+.55*max(dif,0.);
   // La face de la vague tournée vers la plage s'assombrit, le haut de la lèvre laisse passer le jour.
   col*=1.-clamp(.36+.04*H,0.,.56)*clamp(hz/e*2.2,0.,1.);
-  col+=vec3(.05,.22,.17)*smoothstep(.45,1.1,h/max(1.85*pow(H,1.12),.1))*smoothstep(0.,.18,-hz/e);
+  col+=vec3(.05,.22,.17)*smoothstep(.45,1.1,h/max(1.28*HB,.1))*smoothstep(0.,.18,-hz/e);
   // Turquoise translucide : la lumière traverse le haut de la face, juste sous la lèvre.
-  float thin=smoothstep(.35,.95,h/max(1.85*pow(H,1.12),.1))*smoothstep(-.02,.22,-hz/e);
+  float thin=smoothstep(.35,.95,h/max(1.28*HB,.1))*smoothstep(-.02,.22,-hz/e);
   col=mix(col, vec3(.16,.66,.55), thin*.65);
   vec3 rr=reflect(-v,n); rr.y=abs(rr.y);
   col=mix(col, sky(rr), clamp(fr*1.15+.04,0.,.75));
@@ -312,7 +326,7 @@ void main(){
   col+=vec3(1.,.93,.8)*pow(max(dot(rr,sun),0.),90.)*.4*k*k;
   col+=vec3(1.,.95,.85)*pow(max(dot(reflect(-sun,n),v),0.),90.)*.6;
   // Le blanc : la lèvre qui se jette, le rideau qui tombe, puis le rouleau et la mousse qu'il laisse.
-  float ph=SW.x, st=SW.y, amp=SW.w, zb=420.*(1.-exp(-max((2.3*H*amp*BK*(1.+.16*onsh()*min(force()*2.,1.))-D0)/S,6.)/420.)), d0=fract(ph+.5)-.5;
+  float ph=SW.x, st=SW.y, amp=SW.w, zb=420.*(1.-exp(-max((1.53*HB*amp*BK*(1.+.16*onsh()*min(force()*2.,1.))-D0)/S,6.)/420.)), d0=fract(ph+.5)-.5;
   float fn=fbt(p*.22+vec2(0.,t*.5)), lace=fbt(p*.7-vec2(t*.2,t*.3));
   lace=mix(.5,lace,k); fn=mix(.5,fn,.3+.7*k);
   float cr=exp(-pow(d0/.055,2.));
@@ -443,22 +457,55 @@ const pFS=`precision mediump float;varying vec2 q;varying float Tq;uniform vec3 
  else if(Tq<1.5){float o=smoothstep(.62,.72,r)*(1.-smoothstep(.9,1.,r));c=vec4(1.,1.,1.,o*.8);}
  else c=r<.42?vec4(1.):r<.78?vec4(col,1.):vec4(.02,.04,.06,1.-smoothstep(.93,1.,r));
  gl_FragColor=c;}`;
-let sea,emb,sim,pin,land,bati,trees,pret=false;const kb=buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
+// Le surfeur : assis au large de la zone de déferlement, il part avec chaque vague puis y retourne. Il est agrandi autant
+// que les vagues (1,8 fois), donc le rapport entre lui (1,75 m) et la vague est le bon.
+const sVS=`attribute vec2 k;uniform mat4 m;uniform float c0,dr,zL,zE,mode;uniform vec2 pj;varying vec2 q;varying float al;${LIT}
+float rang(float z){return 95.+(330.-z)/2.17877;}
+float hp(vec2 k){return un(Bb(k).xy)*128.;} float hh(vec2 k){return un(A(k).xy)*60.;}
+float phase(vec2 g){vec2 i=floor(g),f=g-i;return mix(mix(hp(i),hp(i+vec2(1.,0.)),f.x),mix(hp(i+vec2(0.,1.)),hp(i+1.),f.x),f.y);}
+float haut(vec2 g){vec2 i=floor(g),f=g-i;return mix(mix(hh(i),hh(i+vec2(1.,0.)),f.x),mix(hh(i+vec2(0.,1.)),hh(i+1.),f.x),f.y);}
+void main(){
+  float a=phase(vec2(c0,rang(zL))),but=floor(a)-.035,z=zE-9.,av=a,zv=zL;
+  for(int i=1;i<150;i++){float zi=zL-float(i)*1.5;if(zi<zE-8.)break;float p=phase(vec2(c0+dr*(zL-zi),rang(zi)));if(p<=but){z=mix(zi,zv,clamp((but-p)/max(av-p,.0001),0.,1.));break;}av=p;zv=zi;}
+  float glisse=smoothstep(zE-2.,zE+8.,z); if(mode>.5){z=zL;al=1.-glisse;}else al=glisse;
+  float c=c0+dr*(zL-z);vec4 p=m*vec4(-482.+c*964./149.,haut(vec2(c,rang(z))),z-3.,1.);
+  q=vec2((dr>0.?-k.x:k.x)*.25+.25+.5*mode,.5-k.y*.5);
+  gl_Position=p+vec4(k.x*2.34*pj.x,(k.y*.5+.42)*4.68*pj.y,0.,0.);if(al<.01)gl_Position=vec4(2.,2.,2.,1.);
+}`;
+const sFS=`precision mediump float;varying vec2 q;varying float al;uniform sampler2D surf;uniform vec3 JR;void main(){vec4 c=texture2D(surf,q);c.a*=al;if(c.a<.02)discard;gl_FragColor=vec4(c.rgb*(JR*.8+.2),c.a);}`;
+// Deux poses dans une image : debout sur la planche, assis à attendre. 1 m = 98 pixels.
+const texS=gl.createTexture();{const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.lineCap=x.lineJoin='round';
+ const trait=(w,col,...p)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.stroke();},rond=(X,Y,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(X,Y,r,0,7);x.fill();};
+ const N1='#15191d',N2='#272e35',P='#c99772';
+ // debout : genoux fléchis, bras ouverts
+ x.save();x.translate(128,222);x.rotate(-.07);x.fillStyle='#f1ead8';x.beginPath();x.moveTo(-96,2);x.quadraticCurveTo(-20,12,70,4);x.quadraticCurveTo(98,-2,108,-14);x.quadraticCurveTo(70,-7,-90,-5);x.fill();trait(2,'#c8553a',-80,1,70,-1);x.restore();
+ trait(17,N1,112,150,86,180,92,214);trait(17,N2,122,150,152,176,150,208);trait(9,N1,86,215,102,215);trait(9,N2,145,209,162,207);
+ trait(27,N1,116,146,128,112,134,94);trait(11,N2,132,96,164,110,188,100);trait(11,N1,128,96,98,104,72,90);rond(191,99,6,P);rond(69,88,6,P);rond(145,74,13,P);x.fillStyle='#3a2a1c';x.beginPath();x.arc(143,70,14,2.6,6.4);x.fill();
+ // assis : buste hors de l'eau, nez de la planche relevé
+ x.save();x.translate(384,226);x.fillStyle='#f1ead8';x.beginPath();x.moveTo(-46,4);x.lineTo(70,-14);x.quadraticCurveTo(86,-20,88,-24);x.quadraticCurveTo(60,-20,-46,-6);x.fill();x.restore();
+ trait(18,N1,380,214,404,214,410,228);trait(28,N1,378,208,382,172);trait(11,N2,386,168,400,192,412,206);rond(413,207,6,P);rond(387,144,13,P);x.fillStyle='#3a2a1c';x.beginPath();x.arc(385,140,14,2.4,6.4);x.fill();
+ gl.bindTexture(3553,texS);gl.texImage2D(3553,0,6408,6408,5121,c);gl.generateMipmap(3553);for(const [k,v] of [[10241,9987],[10240,9729],[10242,33071],[10243,33071]])gl.texParameteri(3553,k,v);}
+let banc=null,sC=0,sD=0;
+// Lu une seule fois : les bancs de sable sont fixes. Le surfeur part du banc et glisse vers le chenal.
+function lisBancs(){const n=nearG.dim[0],r=nearG.zs.findIndex(z=>z<130),px=new Uint8Array(n*4);gl.bindFramebuffer(36160,nearG.tx[1].f);gl.readPixels(0,r,n,1,6408,5121,px);gl.bindFramebuffer(36160,null);
+ banc=Array.from({length:n},(_,i)=>px[i*4+3]/127.5);let m=-9;for(let c=5;c<n-5;c++){const e=ecran(nearG.xs[c],150);if(e<300||e>580)continue;for(const d of[-1,1]){const f=ecran(nearG.xs[c+4*d],120);if(f<270||f>610)continue;const v=banc[c]-banc[c+4*d];if(v>m){m=v;sC=c;sD=d;}}}}
+let sea,emb,sim,pin,surfeur,land,bati,trees,pret=false;const kb=buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 
 // Œil posé au-dessus du bord, l'horizon calé sur celui du ciel (y=S dans la carte).
-const HC=912,FY=1.7/Math.tan(52*Math.PI/360),eye=[10,7.5,-47],yaw=.06,pitch=Math.atan((S-HC/2)/(HC/2*FY));
+const HC=660,FY=1700/330,eye=[10,7.5,-54],yaw=.06,pitch=Math.atan((S-HC/2)/(HC/2*FY));
 const MV=(()=>{const f=[-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)],s=norm(cross(f,[0,1,0])),u=cross(s,f),fx=FY/(868/HC),n=8,F=30000,A=(F+n)/(n-F),B=2*F*n/(n-F);
  const V=[[...s,-dot(s,eye)],[...u,-dot(u,eye)],[-f[0],-f[1],-f[2],dot(f,eye)],[0,0,0,1]],P=[[fx,0,0,0],[0,FY,0,0],[0,0,A,B],[0,0,-1,0]],M=new Float32Array(16);
  for(let r=0;r<4;r++)for(let c=0;c<4;c++){let x=0;for(let k=0;k<4;k++)x+=P[r][k]*V[k][c];M[c*4+r]=x;}return M;})();
 const ecran=(x,z)=>{const c=i=>MV[i]*x+MV[8+i]*z+MV[12+i];return 434*(1+c(0)/c(3));};
 // Chaque repère se pose sur un point du maillage, au large de la zone où ça casse.
 const pose=(sx,z)=>{const l=nearG.zs.reduce((b,v,i)=>Math.abs(v-z)<Math.abs(nearG.zs[b]-z)?i:b,0);const c=nearG.xs.reduce((b,v,i)=>Math.abs(ecran(v,nearG.zs[l])-sx)<Math.abs(ecran(nearG.xs[b],nearG.zs[l])-sx)?i:b,0);return{a:[nearG.xs[c],nearG.zs[l]],u:[c,l],x:ecran(nearG.xs[c],nearG.zs[l])};};
-const pins=[pose(225,78),pose(645,98)];$('rH').style.left=pins[0].x+'px';$('rT').style.left=pins[1].x+'px';for(const r of['rH','rT'])$(r).style.top='322px';
+const pins=[pose(170,78),pose(712,98)];$('rH').style.left=pins[0].x+'px';$('rT').style.left=pins[1].x+'px';for(const r of['rH','rT'])$(r).style.top='222px';
 const comps=T=>{const q=Math.min(1,Math.max(0,(T-5)/11)), dT=.17-.08*q, sp=(27-20*q)*Math.PI/180;
   const TT=[1,1+dT,1-.8*dT,1+1.9*dT].map(r=>T/r);
   return{TT,KX:[.12,-.75,1,.35].map((a,i)=>Math.sin(a*sp)/(1.5613*TT[i]*TT[i]))};};
 
+const rupture=(HB,b)=>{const z=Math.max((1.53*HB*b-.6)/.02,6);return 420*(1-Math.exp(-z/420));};
 let CY=null,last=0,qual=Q.has('h')?1:.5;
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const DV=dir.map(d=>{const r=Math.PI/180,D=d+180;return[Math.cos((D-8)*r),Math.cos((D-98)*r)];});
@@ -466,13 +513,15 @@ const DV=dir.map(d=>{const r=Math.PI/180,D=d+180;return[Math.cos((D-8)*r),Math.c
 function lumiere(){const el=elev(shown),cov=at(cover,shown)/100,ra=Math.min(1,at(rain,shown)*1.6),day=ss(-.34,.3,el),dusk=ss(-.42,-.04,el)*(1-ss(.1,.42,el)),gris=ss(.55,1,cov);
  let lo=mx(mx([.03,.055,.105],[.62,.78,.9],day),[.95,.52,.28],dusk*.75*(1-gris*.75));const g0=mx([.1,.125,.16],[.68,.72,.76],day);
  let c=mx(mx(lo,g0,gris),mx(lo,g0,Math.max(gris,.3)).map(v=>v*(1-.22*ra)),.55);const l=(c[0]+c[1]+c[2])/3;c=mx(c,[l*.92,l*.98,l*1.05],.45*ra).map(v=>Math.pow(1-Math.exp(-v*(2.3+(1.55-2.3)*day)),1.06));
- return{hz:c,jr:mx(mx([.13,.17,.25],[1,1,1],day),[.95,.72,.6],dusk*.4*(1-gris)).map(v=>v*(1-.16*gris)*(1-.2*ra)),gris:gris*.5+.2*ra};}
-function draw(t){if(!pret)return;const H=houle,T=periode,cp=comps(T);CY=CY?CY.map((c,i)=>c+Math.min(.1,Math.max(0,t-last))/cp.TT[i]):cp.TT.map(x=>t/x);last=t;
- const k=stage.getBoundingClientRect().width/896*Math.min(devicePixelRatio||1,2)*qual,w=868*k|0,h=912*k|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+ return{hz:c,jr:mx(mx([.30,.38,.52],[1,1,1],day),[.95,.72,.6],dusk*.4*(1-gris)).map(v=>v*(1-.16*gris)*(1-.2*ra)),gris:gris*.5+.2*ra};}
+function draw(t){if(!pret)return;const H=houle,T=periode,cp=comps(T);if(!CY){const z=rupture(casse(H,T),1)+16;const cyc=P=>{const h=.02*z+.6,hs=9.81*P*P/39.478,hm=Math.min(h,hs);return 2*Math.sqrt(9.81*hm)/(9.81*.02*P)+Math.max(h-hs,0)/(.02*Math.sqrt(9.81*hs)*P);};
+  CY=cp.TT.map((P,i)=>-.19-[0,.13,.47,.71][i]-cyc(P)+60+(Q.has('h')?t/P:0));}
+ else CY=CY.map((c,i)=>c+Math.min(.1,Math.max(0,t-last))/cp.TT[i]);last=t;
+ const k=stage.getBoundingClientRect().width/896*Math.min(devicePixelRatio||1,2)*qual,w=868*k|0,h=HC*k|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
  gl.clearColor(0,0,0,0);gl.clear(16640);const L=lumiere(),W=at(vents1,shown),d=norm([at(DV.map(v=>v[0]),shown),at(DV.map(v=>v[1]),shown)]);
  const clean=()=>{for(let i=0;i<6;i++)gl.disableVertexAttribArray(i);},at2=(p,n,b,z)=>{const l=gl.getAttribLocation(p,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.bindBuffer(34962,b);gl.vertexAttribPointer(l,z,5126,false,0,0);};
  const reg=(p,g)=>{gl.useProgram(p);const U=n=>gl.getUniformLocation(p,n);gl.uniform1f(U('t'),t);gl.uniform2fv(U('WD'),d);gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);
-  gl.uniform1f(U('H'),H);gl.uniform1f(U('T'),T);gl.uniform1f(U('W'),W);gl.uniform3fv(U('eye'),eye);gl.uniformMatrix4fv(U('m'),false,MV);gl.uniform2fv(U('dim'),g.dim);gl.uniform3fv(U('JR'),L.jr);gl.uniform3fv(U('HZ'),L.hz);gl.uniform1f(U('GR'),L.gris);
+  gl.uniform1f(U('H'),H);gl.uniform1f(U('HB'),casse(H,T));gl.uniform1f(U('T'),T);gl.uniform1f(U('W'),W);gl.uniform3fv(U('eye'),eye);gl.uniformMatrix4fv(U('m'),false,MV);gl.uniform2fv(U('dim'),g.dim);gl.uniform3fv(U('JR'),L.jr);gl.uniform3fv(U('HZ'),L.hz);gl.uniform1f(U('GR'),L.gris);
   gl.activeTexture(33987);gl.bindTexture(3553,p===sim?null:g.tx[0].t);gl.activeTexture(33988);gl.bindTexture(3553,p===sim?null:g.tx[1].t);gl.activeTexture(33986);gl.bindTexture(3553,grain);gl.activeTexture(33984);gl.uniform1i(U('tA'),3);gl.uniform1i(U('tB'),4);gl.uniform1i(U('grain'),2);return U;};
  for(const g of [seaG,nearG]){clean();const U=reg(sim,g);at2(sim,'a',g.vb,2);at2(sim,'u',g.ub,2);gl.disable(3042);gl.disable(2929);gl.viewport(0,0,...g.dim);g.tx.forEach((x,i)=>{gl.bindFramebuffer(36160,x.f);gl.uniform1f(U('pass'),i);gl.drawArrays(0,0,g.dim[0]*g.dim[1]);});gl.bindFramebuffer(36160,null);}
  gl.viewport(0,0,w,h);gl.enable(2929);gl.disable(3042);
@@ -483,21 +532,24 @@ function draw(t){if(!pret)return;const H=houle,T=periode,cp=comps(T);CY=CY?CY.ma
  gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);
  for(const g of [seaG,nearG]){clean();const U=reg(sea,g);gl.uniform1f(U('hole'),g===seaG?1:0);at2(sea,'a',g.vb,2);at2(sea,'u',g.ub,2);at2(sea,'g',g.gb,2);gl.bindBuffer(34963,g.ib);gl.drawElements(4,g.n,5123,0);}
  gl.depthMask(false);if(H>.2){clean();const U=reg(emb,nearG);gl.uniform1f(U('px'),h*FY*.5);at2(emb,'a',eb,3);at2(emb,'u',eu,2);gl.drawArrays(0,0,EN);}
- clean();gl.disable(2929);const U=reg(pin,nearG);at2(pin,'k',kb,2);gl.uniform2f(U('px'),2/868,2/912);gl.uniform3fv(U('col'),noteC);
- for(const p of pins){gl.uniform2fv(U('a'),p.a);gl.uniform2fv(U('u'),p.u);gl.uniform1f(U('top'),1-2*424/912);for(const ty of[0,1,2]){gl.uniform1f(U('ty'),ty);gl.drawArrays(5,0,4);}}
+ if(H>.35){if(!banc)lisBancs();clean();const U=reg(surfeur,nearG),b=(banc[sC]+banc[sC+2*sD])/2,zb=rupture(casse(H,T),b*.97),zL=Math.min(322,zb*1.12+10);at2(surfeur,'k',kb,2);
+  gl.activeTexture(33989);gl.bindTexture(3553,texS);gl.uniform1i(U('surf'),5);gl.activeTexture(33984);gl.uniform1f(U('c0'),sC);gl.uniform1f(U('dr'),sD*.55/6.47);gl.uniform1f(U('zL'),zL);gl.uniform1f(U('zE'),zb*.78);gl.uniform2f(U('pj'),FY/(868/HC),FY);
+  for(const k of[0,1]){gl.uniform1f(U('mode'),k);gl.drawArrays(5,0,4);}}
+ clean();gl.disable(2929);const U=reg(pin,nearG);at2(pin,'k',kb,2);gl.uniform2f(U('px'),2/868,2/HC);gl.uniform3fv(U('col'),noteC);
+ for(const p of pins){gl.uniform2fv(U('a'),p.a);gl.uniform2fv(U('u'),p.u);gl.uniform1f(U('top'),1-2*326/HC);for(const ty of[0,1,2]){gl.uniform1f(U('ty'),ty);gl.drawArrays(5,0,4);}}
  gl.depthMask(true);}
 // Préparation morceau par morceau, notée avant chaque étape (journal gardé après un plantage).
 let lignes=[];const ecrit=x=>{lignes.push(Math.round(performance.now())+' ms '+x);try{localStorage.setItem('journalJournee',lignes.join('\n'))}catch(e){}};
 try{const j=localStorage.getItem('journalJournee');if(j&&!/PRÊT/.test(j)){const b=document.createElement('button');b.textContent='La page a planté : copier le journal';b.style.cssText='position:fixed;z-index:9;left:14px;right:14px;top:14px;background:#3a2313;color:#ffc957;border:0;border-radius:12px;padding:12px;font:600 14px system-ui';b.onclick=async()=>{try{await navigator.clipboard.writeText(j);b.textContent='Journal copié';}catch(e){b.textContent=j;b.style.whiteSpace='pre-line';}};document.body.append(b);}}catch(e){}
 async function demarre(){const pas=async(n,f)=>{if(!Q.has('h')){ecrit(n);await new Promise(r=>setTimeout(r,30));}f();};
- await pas('photo de la plage',()=>{});await new Promise(r=>{img.onload=r;img.src='__IMG__';});upload(tex,img);await pas('plage',()=>{land=prog(landVS,landFS);bati=prog(bVS,bFS);trees=prog(tVS,tFS);});await pas('calcul des vagues',()=>{sim=prog(simVS,simFS);});await pas('mer',()=>{sea=prog(seaVS,seaFS);});await pas('embruns',()=>{emb=prog(eVS,eFS);});await pas('repères',()=>{pin=prog(pVS,pFS);});
+ await pas('photo de la plage',()=>{});await new Promise(r=>{img.onload=r;img.src='__IMG__';});upload(tex,img);await pas('plage',()=>{land=prog(landVS,landFS);bati=prog(bVS,bFS);trees=prog(tVS,tFS);});await pas('calcul des vagues',()=>{sim=prog(simVS,simFS);});await pas('mer',()=>{sea=prog(seaVS,seaFS);});await pas('embruns',()=>{emb=prog(eVS,eFS);});await pas('repères',()=>{pin=prog(pVS,pFS);surfeur=prog(sVS,sFS);});
  pret=true;await pas('première image',()=>draw(+Q.get('t')||0));}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();pret=false;ecrit('contexte 3D perdu');});
 return{draw,demarre,ecrit,moins:m=>{qual=Math.max(.4,qual*m);},plus:()=>{qual=Math.min(1,qual*1.12);},get q(){return qual},get w(){return cv.width+' x '+cv.height}};})();
 // La mer à chaque image, le ciel une image sur deux. Si le téléphone peine, on dessine moins de pixels ; s'il est à l'aise, plus.
 let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1;function loop(ms){const dt=Math.min(ms-lastT,200);if(ms-lastT>1500)som=nb=0;lastT=ms;
  som+=dt;if(++nb>=20||som>1200){const m=som/nb;if(m>34){if(calme<4)plafond=Math.max(.4,M.q*.95);if(M.q>.4)M.moins(.82);else if(q>.5){q=Math.max(.5,q*.82);taille();}calme=0;}else if(m<22&&++calme>2&&M.q<plafond){M.plus();calme=0;}som=nb=0;}
- const e=1-Math.exp(-dt/260),av=shown;shown+=(hour-shown)*e;houle=at(HO,shown);periode=at(PE,shown);if(auto){hour+=dt/2600;if(hour>=H0+N-1)hour=H0;ui();}for(let i=0;i<N;i++)vents1[i]+=(wv(i)-vents1[i])*e;
+ const e=1-Math.exp(-dt/260),av=shown;shown+=(hour-shown)*e;const e2=1-Math.exp(-dt/400);houle=essai?houle+(essai[0]-houle)*e2:at(HO,shown);periode=essai?periode+(essai[1]-periode)*e2:at(PE,shown);if(auto){hour+=dt/2600;if(hour>=H0+N-1)hour=H0;ui();}for(let i=0;i<N;i++)vents1[i]+=(wv(i)-vents1[i])*e;
  pousse(dt/1000,shown-av);if(n%2===0)draw(ms/1000);M.draw(ms/1000);if(++n===90)M.ecrit('PRÊT, '+M.w);requestAnimationFrame(loop);}
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());
 ui();pousse(+Q.get('t')||0,0);draw(+Q.get('t')||3);for(let i=0;i<N;i++)vents1[i]=wv(i);M.demarre().then(()=>{if(!Q.has('h'))requestAnimationFrame(loop);});

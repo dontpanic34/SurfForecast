@@ -112,4 +112,5 @@ Maquette `docs/maquettes/ciel-heure/` à valider avant de coder. Disparaîtrait 
 
 ## Houle et vent dans le décor 3D (maquette `docs/maquettes/journee-3d/`, 29 décembre)
 - À valider par le propriétaire sur son téléphone : lisibilité, fluidité (ciel et mer 3D ensemble).
+- Régler la taille des vagues d'après son ressenti (curseurs taille et période).
 - Si validé : décider comment porter la 3D dans l'appli Android et sur le site, et que faire sur les téléphones trop lents.
