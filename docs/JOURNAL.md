@@ -3,6 +3,7 @@
 
 ## Prochaine version (unified) : écrite, pas encore envoyée
 
+- Mer : dessinée jusqu'à la courbe même par grosse houle ; plus de marche à gauche.
 - La hauteur de l'encart est retenue d'une ouverture à l'autre.
 - À l'ouverture, l'encart prend sa hauteur d'un coup (avant, il rétrécissait par petits pas, rangée des jours hors écran).
 - Heures de marée toujours dans l'eau, « Montante » toujours sur le sable ; flèches de marée moyennes, écartées du point « Now ».

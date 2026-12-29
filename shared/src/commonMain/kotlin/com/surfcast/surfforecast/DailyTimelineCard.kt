@@ -905,7 +905,14 @@ private fun DailyCurveCanvas(
                     }
                 }
                 clipPath(fill) {
-                    drawWindWater(water, yOf(3.0) - 6.dp.toPx(), ::windAt)
+                    // Le vent lissé sur la largeur : la nuit, plusieurs heures tiennent dans une case, et l'eau changeait d'un coup (marche).
+                    fun smoothWind(x: Float): Float {
+                        var sum = 0f
+                        for (k in -5..5) sum += windAt(x + k * 9.dp.toPx())
+                        return sum / 11f
+                    }
+                    // La mer monte toujours jusqu'à la courbe, même au-dessus de 3 m (sinon il restait du ciel sous la courbe).
+                    drawWindWater(water, minOf(yOf(3.0), pts.minOf { it.y }) - 6.dp.toPx(), ::smoothWind)
                     // Une brume légère sous l'horizon, pour que la jonction avec le ciel ne fasse pas découpage.
                     for ((width, a) in listOf(22f to 0.10f, 13f to 0.14f, 6f to 0.20f))
                         drawPath(horizon, Color(0xFFC3CED6).copy(alpha = a), style = Stroke(width.dp.toPx()))
