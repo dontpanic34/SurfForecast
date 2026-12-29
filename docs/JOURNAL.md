@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 29 décembre 2026
+- Version horizon + plan d'eau codée et poussée sur `unified` (détail dans le journal de `unified`) avec les retouches : ligne d'ensoleillement retirée, plus de « side-off » dans le vent, direction devant le chiffre, rafale après l'unité, axe régulier. Site non touché. Le propriétaire va regarder la vue avancée.
 - `apk-eau.html` après retour : marée et heures des vents sur le même axe (la 9:05 tombait sous 8 h) ; bande du bas en colonnes « heure, flèche, force » avec « km/h » à gauche ; points sans vent supprimés ; la ligne du jour passe tout en bas, du lever au coucher, avec ses deux horaires à ses bouts.
 - `apk-eau.html` : règle des vents de l'appli remise (un vent et son heure toutes les 2 h, l'heure choisie en plus ; nuit en blocs de 3 h) et bouton Réglages remis en haut à droite. Cause dans l'APK 1.0.1011 : thème et engrenage serrés dans une case de 44 dp (`SpotHeader.kt`), l'engrenage est invisible ; à corriger à la prochaine compilation.
 - `apk-eau.html`, vue globale demandée : la mer montre toute la journée d'un coup, chaque tranche prend le vent de son heure (fondu continu entre les heures), sans avoir à glisser. Le curseur d'essai impose un vent uniforme.
