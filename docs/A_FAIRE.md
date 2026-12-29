@@ -17,7 +17,7 @@ Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle seconda
 ## Prochaine APK : vue du ciel de la côte française (demande du 29 décembre, 23 h)
 - Les 41 spots français sont générés (photos IGN nettes, relief, bâtiments), scripts dans `docs/maquettes/journee-3d/cote/`, rapport `docs/COTE.md`. **Pas branchés dans l'appli.** Images à refaire avec les scripts (une dizaine de minutes).
 - À faire : refaire les 41 fichiers (38 Mo) ; décidé : toutes les images embarquées dans l'APK (agent dessus) ; brancher `seaTown()` ; utiliser le cap du rivage mesuré ; afficher « © IGN » ; corriger le point de Longeville (1,7 km du rivage) ; relire les 41 à l'oeil (côtes courbes, estuaires).
-- (Agent dessus ; son idée : se déplacer un peu sur la côte.) Défaut vu à Soulac en vue Dune : une dune plus haute que l'oeil (14 m) cache toute la mer. Régler la hauteur et la place de l'oeil selon le relief de chaque spot, sinon d'autres spots auront le même problème.
+- (Agent dessus ; son idée : se déplacer un peu sur la côte, le moins possible, jamais 100 m ; à vérifier sur les 41 spots français.) Défaut vu à Soulac en vue Dune : une dune plus haute que l'oeil (14 m) cache toute la mer. Régler la hauteur et la place de l'oeil selon le relief de chaque spot, sinon d'autres spots auront le même problème.
 - Flou seulement hors de France (Espagne, Portugal, Maroc : images à 10 m, sans bâtiments) : pas dans cette APK. Pour mieux : autoriser les orthophotos espagnoles et portugaises.
 - L'envoi de l'APK attend toujours son accord.
 
