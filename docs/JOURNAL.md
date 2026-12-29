@@ -3,6 +3,7 @@
 
 ## Prochaine version (unified) : écrite, pas encore envoyée
 
+- À l'ouverture, l'encart prend sa hauteur d'un coup (avant, il rétrécissait par petits pas, rangée des jours hors écran).
 - Heures de marée toujours dans l'eau, « Montante » toujours sur le sable ; flèches de marée moyennes, écartées du point « Now ».
 - Plus d'air entre houle / période / vent et les flèches de vent.
 

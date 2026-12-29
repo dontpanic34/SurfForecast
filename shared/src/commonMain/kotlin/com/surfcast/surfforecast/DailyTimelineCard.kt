@@ -155,7 +155,8 @@ fun DailyTimelineCard(
         // Simple, page Jour : la journée descend jusqu'à la barre du bas (le graphique prend la place qui restait vide).
         modifier = modifier.fillMaxWidth().onGloballyPositioned { c ->
             if (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab != "day" || CardGear.open != null || DayFill.listBottomY <= 0f) return@onGloballyPositioned
-            val gapPx = DayFill.listBottomY - c.boundsInRoot().bottom - with(fillDensity) { 4.dp.toPx() }
+            // La vraie hauteur, pas rognée par la liste : sinon un encart trop grand ne rétrécissait que de 4 dp par image (ouverture « qui défile »).
+            val gapPx = DayFill.listBottomY - (c.positionInRoot().y + c.size.height) - with(fillDensity) { 4.dp.toPx() }
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
             if (abs(next - DayFill.extraDp) > 1.5f) DayFill.extraDp = next
         },
