@@ -3,10 +3,10 @@
 
 ## Prochaine version (unified) : écrite, pas encore envoyée
 
-- Rangée de 7 jours sous les vents (plus grosse houle de la journée), pour changer de jour.
-- « km/h » et lever/coucher du soleil retirés sous les vents ; bande moins haute.
-- Marée : grosses flèches posées sur la courbe (pleine et basse mer), heures gardées.
-- Pas fait : pastille en haut et soleils sur l'horizon (non validés).
+- Le vent remonte dans une pastille sous houle / période / vent, avec la rangée de la vue avancée (même axe des heures, nuit regroupée).
+- Sous la mer : la barre des heures de la vue avancée, moins haute ; puis une rangée de 7 jours.
+- « km/h » et horaires du soleil de l'ancienne bande retirés ; grosses flèches de marée sur la courbe.
+- La phrase de nuit seulement la nuit.
 
 ## APK 1.0.1014 (unified) : retours sur la 1013
 

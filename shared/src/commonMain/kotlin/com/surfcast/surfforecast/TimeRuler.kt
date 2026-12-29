@@ -35,7 +35,9 @@ fun TimeRuler(
     sun: DailySunInfo?,
     selected: HourlyUiModel,
     onHourSelected: (HourlyUiModel) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Simple : la même barre, moins haute.
+    compact: Boolean = false
 ) {
     if (hours.isEmpty()) return
     val isDark = isDarkSurfaceTheme()
@@ -61,14 +63,15 @@ fun TimeRuler(
     Canvas(
         modifier = modifier
             .fillMaxWidth()
-            .height(38.dp)
+            .height(if (compact) 30.dp else 38.dp)
             .pointerInput(hours, sun) { detectHorizontalDragGestures { change, _ -> pick(change.position.x, size.width.toFloat()) } }
             .pointerInput(hours, sun) { detectTapGestures { pick(it.x, size.width.toFloat()) } }
     ) {
         val gap = 2.dp.toPx()
         val cellW = (size.width - gap * (cells.size - 1)) / cells.size
-        val barH = 20.dp.toPx()
+        val barH = if (compact) 13.dp.toPx() else 20.dp.toPx()
         val round = CornerRadius(3.dp.toPx())
+        val dot = if (compact) 3.5.dp.toPx() else 4.5.dp.toPx()
         cells.forEachIndexed { k, cell ->
             val x0 = k * (cellW + gap)
             if (cell.isBlock) {
@@ -97,13 +100,13 @@ fun TimeRuler(
             drawCircle(Color.White, 2.5.dp.toPx(), Offset(nx, barH / 2f))
             drawCircle(Color(0xFF0B1519), 2.5.dp.toPx(), Offset(nx, barH / 2f), style = Stroke(1.dp.toPx()))
         }
-        drawCircle(Color.White, 4.5.dp.toPx(), Offset(cx, barH / 2f))
-        drawCircle(Color(0xFF0B1519), 4.5.dp.toPx(), Offset(cx, barH / 2f), style = Stroke(1.6.dp.toPx()))
+        drawCircle(Color.White, dot, Offset(cx, barH / 2f))
+        drawCircle(Color(0xFF0B1519), dot, Offset(cx, barH / 2f), style = Stroke(1.6.dp.toPx()))
 
         // Les trois repères : l'heure choisie d'abord, puis le lever et le coucher ; un repère qui en toucherait un autre disparaît.
         class Lbl(val x: Float, val text: String, val color: Color, val fontSize: Float, val prio: Int)
         val items = ArrayList<Lbl>()
-        items += Lbl(cx, selected.rawTime.formatHHmm(), nacre, 13f, 0)
+        items += Lbl(cx, selected.rawTime.formatHHmm(), nacre, if (compact) 11.5f else 13f, 0)
         if (sunrise != null) items += Lbl(timeFraction(cells, hours, sunrise) * size.width, "${sun.sunrise.hour} h ${sun.sunrise.minute.toString().padStart(2, '0')}", sunYellow, 10.5f, 1)
         if (sunset != null) items += Lbl(timeFraction(cells, hours, sunset) * size.width, "${sun.sunset.hour} h ${sun.sunset.minute.toString().padStart(2, '0')}", duskOrange, 10.5f, 1)
         val placed = ArrayList<Pair<Float, Float>>()   // (gauche, droite)
@@ -113,7 +116,7 @@ fun TimeRuler(
             val left = (lb.x - w / 2f).coerceIn(0f, size.width - w)
             if (placed.all { (l, r) -> left + w + 4.dp.toPx() <= l || r + 4.dp.toPx() <= left }) {
                 placed += left to left + w
-                drawText(layout, topLeft = Offset(left, barH + 3.dp.toPx()))
+                drawText(layout, topLeft = Offset(left, barH + if (compact) 1.dp.toPx() else 3.dp.toPx()))
             }
         }
     }

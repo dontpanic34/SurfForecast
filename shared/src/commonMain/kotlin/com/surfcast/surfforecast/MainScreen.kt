@@ -1007,7 +1007,8 @@ fun MainScreen(
                                 // Simple : plus de barre Actuellement en bas (l'heure se choisit dans la journée) ; sa phrase de la nuit passe
                                 // en bas de la journée, seulement pour aujourd'hui.
                                 if (SkyGraphSettings.simpleView) {
-                                    val ph = nightPhrase(nightHours(state.hourlyForecast, state.dailySunInfo, clock), idealSwellDirection)
+                                    // La phrase n'est affichée que la nuit.
+                                    val ph = if (isNowNight(clock, state.dailySunInfo[today])) nightPhrase(nightHours(state.hourlyForecast, state.dailySunInfo, clock), idealSwellDirection) else null
                                     SideEffect { SimpleNow.phrase = ph; SimpleNow.date = today }
                                 }
                                 if (viewModel.showLiveOverlay && closest != null && !SkyGraphSettings.simpleView) {

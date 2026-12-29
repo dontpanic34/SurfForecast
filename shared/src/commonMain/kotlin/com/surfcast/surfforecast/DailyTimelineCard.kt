@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -71,8 +72,6 @@ import kotlin.math.sin
 private const val SELECTED_WIND_DROP = 9 // la colonne de vent de l'heure choisie descend de ce nombre de dp pour la repérer
 private const val WIND_ROW_H = 46 + SELECTED_WIND_DROP
 // Simple : deux lignes, en haut le vent de l'heure choisie (seul sur sa ligne), dessous les autres heures.
-private const val SIMPLE_WIND_BAND_DP = 56 // Simple : la bande des vents sous la mer (heure, flèche, force)
-
 private const val SIMPLE_TIDE_DP = 52f
 private const val PLOT_TOP = 18      // haut de la zone de courbe (dp)
 private const val PLOT_BOTTOM_MARGIN = 8 // marge sous la courbe (dp) ; la hauteur du graphique vient des réglages (SkyGraphSettings)
@@ -193,15 +192,23 @@ fun DailyTimelineCard(
                 val shownBand = conditionBand(shownRating)
                 if (SkyGraphSettings.simpleView) {
                     // Simple (maquette simple-onglets) : l'heure et la note en gros, la phrase avec la marée à droite, trois gros chiffres.
-                    SimpleHeader(
-                        hourly = curveHours[selectedIndex], label = bandLabelWithTrend(shownRating, ratings.getOrNull(selectedIndex - 1)),
-                        labelColor = shownBand.textColor(), why = shownRating.why, tideCurve = tideCurve,
-                        coef = dailyTides[selectedDate]?.coefficient,
-                        approx = dailyTides[selectedDate]?.let { it.estimated || it.abroad } == true,
-                        windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel,
-                        isDark = isDark, onSurfaceColor = onSurfaceColor, band = shownBand,
-                        showMotivation = motivationLabel != null, onMotivationSelect = onMotivationSelect
-                    )
+                    // Une pastille sombre à moitié transparente sous les textes du ciel et le vent (retour du propriétaire).
+                    Column(modifier = Modifier.fillMaxWidth().drawBehind {
+                        drawRoundRect(Color(0xFF08141F).copy(alpha = 0.5f), Offset(4.dp.toPx(), -4.dp.toPx()),
+                            androidx.compose.ui.geometry.Size(size.width - 8.dp.toPx(), size.height + 4.dp.toPx()),
+                            androidx.compose.ui.geometry.CornerRadius(14.dp.toPx()))
+                    }) {
+                        SimpleHeader(
+                            hourly = curveHours[selectedIndex], label = bandLabelWithTrend(shownRating, ratings.getOrNull(selectedIndex - 1)),
+                            labelColor = shownBand.textColor(), why = shownRating.why, tideCurve = tideCurve,
+                            coef = dailyTides[selectedDate]?.coefficient,
+                            approx = dailyTides[selectedDate]?.let { it.estimated || it.abroad } == true,
+                            windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel,
+                            isDark = true, onSurfaceColor = Color.White, band = shownBand,
+                            showMotivation = motivationLabel != null, onMotivationSelect = onMotivationSelect
+                        )
+                        TimelineWindRow(curveHours, sun, selectedIndex, windUnit, true, idealSwellDirection, surferLevel)
+                    }
                 } else
                 Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 60.dp, top = 2.dp, bottom = 2.dp)) {
                     FlowRow(
@@ -267,6 +274,10 @@ fun DailyTimelineCard(
                         isDark = isDark, onSurfaceColor = onSurfaceColor, tideMarks = tideMarks(dayTides, ax0, ax1), tideCurve = tideCurve, coefValue = dailyTides[selectedDate]?.coefficient, tidesEstimated = dailyTides[selectedDate]?.estimated == true, tidesAbroad = dailyTides[selectedDate]?.abroad == true,
                         beachFacing = idealSwellDirection, surferLevel = surferLevel
                     )
+                }
+                // Simple : la barre des heures de la vue avancée, en moins haute.
+                if (SkyGraphSettings.simpleView) curveHours.getOrNull(selectedIndex)?.let { sel ->
+                    TimeRuler(curveHours, sun, sel, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 2.dp), compact = true)
                 }
                 // Simple : la rangée des jours (option A de la maquette) : un toucher affiche ce jour avec le même rendu.
                 if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleDayRow(groupedByDate, selectedDate, onSelectDate)
@@ -376,9 +387,7 @@ private fun DailyTimelineBody(
         val wPx = with(density) { maxWidth.toPx() }
         val pad = with(density) { SIDE_PAD.dp.toPx() }
         // Même ligne de temps que la barre d'Actuellement : heures du jour une par une, nuit par blocs de 3 heures.
-        // Simple : une case par heure sur toute la journée, pour que les vents (toutes les 2 heures) soient à intervalles égaux.
-        val evenAxis = SkyGraphSettings.simpleView
-        val cells = remember(hours, sunInfo, evenAxis) { buildTimeCells(hours, if (evenAxis) null else sunInfo) }
+        val cells = remember(hours, sunInfo) { buildTimeCells(hours, sunInfo) }
         fun xOf(h: Float) = pad + (wPx - 2 * pad) * timeFraction(cells, hours, h.toDouble())
         // Le milieu de l'heure [h, h+1) : là où se pose son point, comme son curseur dans la barre d'Actuellement.
         fun xHr(h: Float) = xOf(h + 0.5f)
@@ -420,43 +429,10 @@ private fun DailyTimelineBody(
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 // --- Vent : une flèche par case de la ligne de temps (heure du jour ou bloc de nuit), comme la barre d'Actuellement ---
-                val windRow: @Composable () -> Unit = { Box(modifier = Modifier.fillMaxWidth().height(WIND_ROW_H.dp)) {
-                    val inner = wPx - 2 * pad
-                    val cellW = if (cells.isEmpty()) 0f else inner / cells.size
-                    val selK = cells.indexOfFirst { selectedIndex in it.first..it.last }
-                    for ((k, cell) in cells.withIndex()) {
-                        val idx = cell.representativeIndex()
-                        val hourly = hours.getOrNull(idx) ?: continue
-                        val isSel = selectedIndex in cell.first..cell.last
-                        key(k) {
-                            val dirFr = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
-                            val color = windFeelColor(hourly, beachFacing, surferLevel)
-                            val textColor = SurfUnitsHelper.windTextColor(color, isDark)
-                            val rotation = (SurfUnitsHelper.cardinalToDegrees(dirFr) + 180f) % 360f
-                            // L'heure choisie : colonne plus large (direction et vitesse), un peu plus bas, soulignée ; les autres : flèche et vitesse.
-                            val itemW = if (isSel) 36.dp else with(density) { cellW.toDp() }
-                            val fs = if (isSel) windFont else 8.5f
-                            val drop by animateDpAsState(if (isSel) SELECTED_WIND_DROP.dp else 0.dp, label = "windDrop")
-                            val cx = pad + cellW * (k + 0.5f)
-                            Column(
-                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt(), drop.roundToPx()) }.width(itemW),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * windArrowScale(windFeelKmh(hourly))).dp)
-                                if (isSel) Text(dirFr, fontSize = fs.sp, fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, lineHeight = (fs + 2f).sp)
-                                Text(
-                                    SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = fs.sp,
-                                    fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, softWrap = false, lineHeight = (fs + 2f).sp
-                                )
-                                if (isSel) Box(modifier = Modifier.padding(top = 2.dp).width(16.dp).height(2.dp).background(textColor, RoundedCornerShape(1.dp)))
-                            }
-                        }
-                    }
-                } }
                 val simpleSky = SkyGraphSettings.simpleView
                 val baseH = SkyGraphSettings.dayPlotDp() + (if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day") DayFill.extraDp else 0f)
                 val skyExtra = 0
-                if (!simpleSky) windRow()
+                if (!simpleSky) TimelineWindRow(hours, sunInfo, selectedIndex, windUnit, isDark, beachFacing, surferLevel)
 
                 // --- Courbe sur son fond météo ---
                 // Échelle fixe : seules les graduations changent (elles s'arrêtent à la houle la plus haute de la journée).
@@ -535,7 +511,7 @@ private fun DailyTimelineBody(
                     if (simpleSky) (hours.getOrNull(selectedIndex)?.seaTemperature ?: hours.firstNotNullOfOrNull { it.seaTemperature })?.let { t ->
                         Text("🌡 ${t.roundToInt()}°", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFD8F1F4),
                             style = TextStyle(shadow = androidx.compose.ui.graphics.Shadow(Color(0xCC0A3442), Offset(0f, 1f), 4f)),
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = (3f + tideDp).dp))
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 8.dp, bottom = (12f + tideDp).dp))
                     }
                 }
 
@@ -766,44 +742,6 @@ private fun DailyTimelineBody(
                         }
                     }
                 }
-                // Simple : la bande des vents sous la mer. Une colonne toutes les 2 heures (heure, flèche, force) ; l'heure choisie
-                // en bleu, avec sa direction.
-                if (SkyGraphSettings.simpleView) {
-                    Box(modifier = Modifier.fillMaxWidth().height(SIMPLE_WIND_BAND_DP.dp).background(Color(0xFF14252F))) {
-                        val inner = wPx - 2 * pad
-                        val cellW = if (cells.isEmpty()) 0f else inner / cells.size
-                        val selK = cells.indexOfFirst { selectedIndex in it.first..it.last }
-                        for ((k, cell) in cells.withIndex()) {
-                            val hourly = hours.getOrNull(cell.representativeIndex()) ?: continue
-                            val isSel = k == selK
-                            val h = hourly.rawTime.hour
-                            // Les voisines d'une heure impaire choisie s'effacent pour lui laisser la place.
-                            if (!isSel && (h % 2 != 0 || abs(k - selK) == 1)) continue
-                            val dirFr = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
-                            val color = SurfUnitsHelper.windTextColor(windFeelColor(hourly, beachFacing, surferLevel), true)
-                            val rotation = (SurfUnitsHelper.cardinalToDegrees(dirFr) + 180f) % 360f
-                            val day = h + 0.5f > sunrise && h + 0.5f < sunset
-                            val ink = if (isSel) Color(0xFF0B1F2C) else Color.White
-                            val itemW = if (isSel) 32.dp else 28.dp
-                            val cx = pad + cellW * (k + 0.5f)
-                            Column(
-                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt().coerceIn(0, (wPx - itemW.toPx()).roundToInt()), 1.dp.roundToPx()) }
-                                    .width(itemW).background(if (isSel) Color(0xFF93DCFF) else Color.Transparent, RoundedCornerShape(12.dp))
-                                    .padding(vertical = 1.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text("${h}h", fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
-                                    color = if (isSel) ink else if (day) Color(0xFFFFD58A) else Color(0xFF93A6B4))
-                                Box(modifier = Modifier.height(16.dp), contentAlignment = Alignment.Center) {
-                                    NavArrow(if (isSel) Color(0xFF0B1F2C) else color, rotation, 14.dp)
-                                }
-                                if (isSel) Text(dirFr, fontSize = 8.sp, lineHeight = 9.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1, softWrap = false)
-                                Text(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = if (isSel) 12.5.sp else 11.5.sp,
-                                    lineHeight = 13.sp, fontWeight = FontWeight.Black, color = ink, maxLines = 1, softWrap = false)
-                            }
-                        }
-                    }
-                }
 
             }
 
@@ -833,6 +771,53 @@ private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, sel
                     maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color(0xFF93A6B4))
             }
         }
+    }
+}
+
+/** La rangée de vent : une flèche par case de la ligne de temps ; l'heure choisie descend, avec sa direction et un trait. */
+@Composable
+private fun TimelineWindRow(
+    hours: List<HourlyUiModel>, sunInfo: DailySunInfo?, selectedIndex: Int, windUnit: String, isDark: Boolean, beachFacing: Int?, surferLevel: String
+) {
+    val density = LocalDensity.current
+    val windFont = 10f
+    val cells = remember(hours, sunInfo) { buildTimeCells(hours, sunInfo) }
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val wPx = with(density) { maxWidth.toPx() }
+        val pad = with(density) { SIDE_PAD.dp.toPx() }
+        Box(modifier = Modifier.fillMaxWidth().height(WIND_ROW_H.dp)) {
+                    val inner = wPx - 2 * pad
+                    val cellW = if (cells.isEmpty()) 0f else inner / cells.size
+                    val selK = cells.indexOfFirst { selectedIndex in it.first..it.last }
+                    for ((k, cell) in cells.withIndex()) {
+                        val idx = cell.representativeIndex()
+                        val hourly = hours.getOrNull(idx) ?: continue
+                        val isSel = selectedIndex in cell.first..cell.last
+                        key(k) {
+                            val dirFr = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
+                            val color = windFeelColor(hourly, beachFacing, surferLevel)
+                            val textColor = SurfUnitsHelper.windTextColor(color, isDark)
+                            val rotation = (SurfUnitsHelper.cardinalToDegrees(dirFr) + 180f) % 360f
+                            // L'heure choisie : colonne plus large (direction et vitesse), un peu plus bas, soulignée ; les autres : flèche et vitesse.
+                            val itemW = if (isSel) 36.dp else with(density) { cellW.toDp() }
+                            val fs = if (isSel) windFont else 8.5f
+                            val drop by animateDpAsState(if (isSel) SELECTED_WIND_DROP.dp else 0.dp, label = "windDrop")
+                            val cx = pad + cellW * (k + 0.5f)
+                            Column(
+                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt(), drop.roundToPx()) }.width(itemW),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                NavArrow(if (isDark) textColor else color, rotation, (fs * 1.5f * windArrowScale(windFeelKmh(hourly))).dp)
+                                if (isSel) Text(dirFr, fontSize = fs.sp, fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, lineHeight = (fs + 2f).sp)
+                                Text(
+                                    SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = fs.sp,
+                                    fontWeight = FontWeight.ExtraBold, color = textColor, maxLines = 1, softWrap = false, lineHeight = (fs + 2f).sp
+                                )
+                                if (isSel) Box(modifier = Modifier.padding(top = 2.dp).width(16.dp).height(2.dp).background(textColor, RoundedCornerShape(1.dp)))
+                            }
+                        }
+                    }
+                }
     }
 }
 
