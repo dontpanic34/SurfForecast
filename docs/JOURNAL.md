@@ -13,6 +13,7 @@
 - Vent de chaque jour sous la courbe de la semaine, journal en haut près des réglages (à la place du soleil de l'ancienne capture), d'après la capture du propriétaire (gen32).
 - Recherche, spots, journal et réglages posés sur la webcam, qui monte en haut et passe de 256 à 340 de haut (gen33).
 - Sous la semaine, « Auj. » et « Dem. » remplacent le nom des deux premiers jours (gen34).
+- Nouvelles phrases du propriétaire sur deux lignes (gen35, `docs/maquettes/phrases-2.md`).
 - Pas vérifié : pincement et pivot à deux doigts depuis la nouvelle disposition, téléphone réel.
 
 ## Maquettes du 29 décembre 2026 : ciel à l'heure choisie, vent dans la 3D (rien dans l'appli)
