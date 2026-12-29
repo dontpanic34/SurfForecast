@@ -2,8 +2,14 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maquette : l'appli entière, page Jour</title>
 <style>body{margin:0;background:#0d1b22;font-family:Inter,Roboto,system-ui,sans-serif}
-svg{display:block;width:100%;max-width:448px;margin:0 auto;height:auto;touch-action:none;user-select:none}</style></head><body>
+svg{display:block;width:100%;max-width:448px;margin:0 auto;height:auto;touch-action:none;user-select:none}#essai{max-width:448px;margin:0 auto;padding:14px;color:#cfe0ec;font-size:14px}#essai select,#essai button{background:#14252f;color:#e8eef4;border:1px solid #35505f;border-radius:8px;padding:8px;margin:8px 4px 0 0;font-size:14px}#nom{color:#93dcff}
+</style></head><body>
 <svg id="app" viewBox="0 150 896 1849"></svg>
+<div id="essai"><b>Essayer les 44 photos</b> (hors appli)
+<div><select id="e1"><option>petite</option><option>moyenne</option><option selected>grosse</option><option>enorme</option></select>
+<select id="e2"><option>glassy</option><option>offshore</option><option>sideoff</option><option>sideon</option><option>onshore</option></select>
+<select id="e3"><option>courte</option><option selected>moyenne</option><option>longue</option></select>
+<button id="er">Revenir à l'heure</button></div><p id="nom"></p></div>
 <script>
 // Heures de la journée (case, position, houle, période, kJ, vent, direction d'où il vient, rafales, air, ciel, couleur). 6 h, 7 h, 8 h : valeurs relevées sur le téléphone ; le reste est inventé.
 const O='#ff9a1f',R='#ff6f5e',Y='#ffd633';
@@ -12,7 +18,12 @@ const CARD=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','
 const deg=d=>CARD.indexOf(d)*22.5;
 // côte à l'ouest : l'angle depuis la mer coupe en quatre sortes (DECISIONS.md)
 const sorte=d=>{const a=Math.abs(((deg(d)-270+540)%360)-180);return a<45?'onshore':a<90?'side-on':a<=135?'side-off':'offshore'};
-const photo=c=>{const taille=c[2]<0.8?'petite':c[2]<1.8?'moyenne':c[2]<3.2?'grosse':'enorme';if(c[5]<8)return taille+'-glassy';const e=Math.abs(((deg(c[6])-90+540)%360)-180);return taille+'-'+(e<=45?'offshore':e<=100?'sideshore':'onshore')};
+// La photo : taille × vent × période (côte à l'ouest). Courte sous 9 s, moyenne de 9 à 12 s, longue dès 13 s ;
+// side-on et onshore n'ont que la période moyenne. Les photos de côté soufflent vers la droite : vent du nord = image retournée.
+const taille=h=>h<0.8?'petite':h<1.8?'moyenne':h<3.2?'grosse':'enorme';
+const photo=c=>{const t=taille(c[2]),v=c[5]<8?'glassy':sorte(c[6]).replace('-',''),per=(v==='sideon'||v==='onshore')?'moyenne':c[3]<9?'courte':c[3]<13?'moyenne':'longue';
+ return{nom:t+'-'+v+'-'+per,miroir:(v==='sideoff'||v==='sideon')&&Math.cos(deg(c[6])*Math.PI/180)>0}};
+let essai=null;
 let sel=3;
 const HZ=1085,Y0=1390,Y3=1125, yS=s=>Y0-s/3*(Y0-Y3);
 const X=[36,...C.slice(1).map(c=>c[1])];
@@ -21,7 +32,7 @@ const TP=[[0,1435],[55,1427],[135,1453],[262,1477],[400,1447],[545,1423],[700,14
 const tideY=x=>{let i=0;while(i<TP.length-2&&x>TP[i+1][0])i++;const[a,ya]=TP[i],[b,yb]=TP[i+1];return ya+(yb-ya)*(1-Math.cos(Math.PI*Math.max(0,Math.min(1,(x-a)/(b-a)))))/2};
 const T=(t,x,y,s,w=800,col='#fff',anchor='middle',halo=4)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" stroke="#0b1624" stroke-opacity=".75" stroke-width="${halo}" paint-order="stroke">${t}</text>`;
 const arrow=(x,y,d,col,k)=>`<path transform="translate(${x} ${y}) rotate(${(deg(d)+180)%360}) scale(${k})" d="M0,-17 L13,13 L0,6 L-13,13 Z" fill="${col}"/>`;
-function draw(){const c=C[sel],x=X[sel];
+function draw(){const c=C[sel],x=X[sel],ph=essai?{nom:essai,miroir:false}:photo(c);
  let line='';for(let i=14;i<=882;i+=4)line+=(line?' L':'M')+i+' '+tideY(i).toFixed(1);
  let s=`<defs><clipPath id="card"><rect x="14" y="757" width="868" height="1021" rx="30"/></clipPath>
  <clipPath id="sand"><path d="${line} L882 1515 L14 1515 Z"/></clipPath><clipPath id="water"><path d="${line} L882 ${HZ} L14 ${HZ} Z"/></clipPath>
@@ -35,7 +46,7 @@ function draw(){const c=C[sel],x=X[sel];
   <image href="img/sky_voile.webp" x="14" y="757" width="868" height="${HZ-757}" preserveAspectRatio="none" opacity=".8"/>
   <image href="img/apk-nuages.webp" x="14" y="760" width="868" height="${HZ-770}" preserveAspectRatio="xMidYMid slice" opacity=".55"/>
   ${c[9].includes('mm')?[0,1,2,3].map(i=>`<image href="img/sky_rain.webp" x="${14+i*217}" y="757" width="217" height="${HZ-757}" preserveAspectRatio="xMidYMid slice" opacity=".5"/>`).join(''):''}
-  <image href="img/m-${photo(c)}.webp" x="14" y="${HZ}" width="868" height="${1515-HZ}" preserveAspectRatio="xMidYMin slice"/>`;
+  <image href="img/g/${ph.nom}.webp" x="14" y="${HZ}" width="868" height="${1515-HZ}" preserveAspectRatio="xMidYMin slice"${ph.miroir?' transform="translate(896 0) scale(-1 1)"':''}/>`;
  // bord de mer et sable
  s+=`<g clip-path="url(#water)"><path d="${line}" transform="translate(0,-12)" fill="none" stroke="#bfe6de" stroke-opacity=".45" stroke-width="30" filter="url(#blur)"/></g>
   <g clip-path="url(#sand)"><rect x="14" y="1380" width="868" height="135" fill="#c2a77a"/><rect x="14" y="1380" width="868" height="135" fill="url(#sa)"/><path d="${line}" transform="translate(0,12)" fill="none" stroke="#5e4626" stroke-opacity=".55" stroke-width="28" filter="url(#blur)"/></g>
@@ -71,9 +82,13 @@ function draw(){const c=C[sel],x=X[sel];
    +`<text x="${px}" y="1636" font-size="21" font-weight="${on?900:700}" fill="${on?'#0b1f2c':jour?'#e8eef4':'#93a6b4'}" text-anchor="middle">${String(d[0]).padStart(2,'0')}</text>`});
  s+=T('☀ ↗ 8:42',30,1667,22,700,'#ffd58a','start',3)+T('☀ ↘ 17:29',866,1667,22,700,'#ffd58a','end',3);
  s+=`</g><image href="img/apk-bas.webp" x="0" y="1778" width="896" height="221"/>`;
- document.getElementById('app').innerHTML=s}
+ document.getElementById('app').innerHTML=s;
+ document.getElementById('nom').textContent='Photo affichée : '+ph.nom+(ph.miroir?' (retournée)':'')}
 const app=document.getElementById('app');
-function pick(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(app.getScreenCTM().inverse());if(p.y<1030||p.y>1671)return;sel=X.reduce((b,v,i)=>Math.abs(v-p.x)<Math.abs(X[b]-p.x)?i:b,0);draw()}
+const E=['e1','e2','e3'].map(i=>document.getElementById(i));
+E.forEach(e=>e.onchange=()=>{const[t,v,pe]=E.map(x=>x.value);const fixe=v==='sideon'||v==='onshore';E[2].disabled=fixe;essai=t+'-'+v+'-'+(fixe?'moyenne':pe);draw()});
+document.getElementById('er').onclick=()=>{essai=null;E[2].disabled=false;draw()};
+function pick(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(app.getScreenCTM().inverse());if(p.y<1030||p.y>1671)return;essai=null;sel=X.reduce((b,v,i)=>Math.abs(v-p.x)<Math.abs(X[b]-p.x)?i:b,0);draw()}
 app.onpointerdown=e=>{app.setPointerCapture(e.pointerId);pick(e)};app.onpointermove=e=>{if(e.buttons)pick(e)};
 draw();
 </script></body></html>
