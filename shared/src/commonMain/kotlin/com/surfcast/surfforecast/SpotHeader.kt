@@ -46,6 +46,9 @@ import kotlin.math.roundToInt
  * largeur (l'actif est plein, un tap passe à un autre, un balayage de l'en-tête aussi) et le thème. Le spot ouvert qui n'est pas un
  * favori prend une pastille active. Chaque pastille montre le nom le plus long qui tient (voir [shortSpotLabel]).
  */
+/** Le fond des boutons posés sur la webcam. */
+private val OVER_WEBCAM = Color(0xB808141F)
+
 @Composable
 fun SpotHeader(
     spotName: String,
@@ -59,6 +62,8 @@ fun SpotHeader(
     onToggleFavorite: () -> Unit,
     // Point orange sur la loupe : la semaine est mauvaise ici, « Où surfer ? » (dans le choix du spot) a une idée.
     whereToSurfDot: Boolean = false,
+    // Posé sur la webcam : sans fond, pastilles à moitié transparentes.
+    overlay: Boolean = false,
     themeToggle: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
@@ -81,7 +86,7 @@ fun SpotHeader(
     var menuOpen by remember { mutableStateOf(false) }
     val density = LocalDensity.current
     Column(
-        modifier = Modifier.fillMaxWidth().background(colors.background).padding(horizontal = 4.dp, vertical = 2.dp)
+        modifier = Modifier.fillMaxWidth().background(if (overlay) Color.Transparent else colors.background).padding(horizontal = 4.dp, vertical = 2.dp)
             .pointerInput(filled, activeIndex) {
                 detectHorizontalDragGestures(
                     onDragStart = { drag = 0f },
@@ -96,8 +101,8 @@ fun SpotHeader(
             modifier = Modifier.fillMaxWidth().offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) },
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(modifier = Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onOpenSpots), contentAlignment = Alignment.Center) {
-                Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = colors.onBackground, modifier = Modifier.size(22.dp))
+            Box(modifier = Modifier.size(if (overlay) 38.dp else 44.dp).clip(CircleShape).background(if (overlay) OVER_WEBCAM else Color.Transparent).clickable(onClick = onOpenSpots), contentAlignment = Alignment.Center) {
+                Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = if (overlay) Color.White else colors.onBackground, modifier = Modifier.size(22.dp))
                 if (whereToSurfDot) Box(
                     modifier = Modifier.align(Alignment.TopEnd).padding(top = 9.dp, end = 8.dp).size(9.dp).clip(CircleShape)
                         .background(colors.background).padding(1.5.dp).clip(CircleShape).background(Color(0xFFF29A1A))
@@ -124,9 +129,9 @@ fun SpotHeader(
                             Text(
                                 label, fontSize = 13.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Medium, maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Clip, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                color = if (on) colors.onPrimary else colors.onBackground.copy(alpha = 0.7f),
+                                color = if (on) colors.onPrimary else if (overlay) Color(0xFFDBE7EE) else colors.onBackground.copy(alpha = 0.7f),
                                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(50))
-                                    .background(if (on) colors.primary else colors.surfaceVariant)
+                                    .background(if (on) colors.primary else if (overlay) OVER_WEBCAM else colors.surfaceVariant)
                                     // Le spot actif ouvre un petit menu (changer de spot, voir où l'appli le place) ; un autre favori s'ouvre directement.
                                     .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }
                                     .padding(horizontal = pad, vertical = if (SkyGraphSettings.simpleView) 4.dp else 7.dp)
@@ -142,7 +147,7 @@ fun SpotHeader(
                 }
             }
             // Pas de largeur fixe : en affichage Simple il y a deux boutons (thème et Réglages), une case de 44 dp cachait le second.
-            Box(modifier = Modifier.widthIn(min = 44.dp), contentAlignment = Alignment.Center) { themeToggle() }
+            Box(modifier = Modifier.widthIn(min = if (overlay) 38.dp else 44.dp).clip(RoundedCornerShape(50)).background(if (overlay) OVER_WEBCAM else Color.Transparent), contentAlignment = Alignment.Center) { themeToggle() }
         }
     }
 }

@@ -1,9 +1,17 @@
 # Journal des modifications
 
 
-## Prochaine APK (préparé, pas envoyé)
+## APK 1.0.1020 (unified)
 
-- La webcam garde le zoom et le cadrage choisis, pour chaque caméra (deux touchers : retour à ×1). Compilé, pas essayé sur téléphone.
+État : envoyé à la construction le 29 décembre, pas encore essayé sur téléphone. Affichage Simple seulement, d'après la maquette `journee-3d`.
+
+- **Trois vues** : vue du ciel, dune (au départ), bord (les pieds dans le sable). La vue « vague » est supprimée. En vue du ciel, **pivot** à deux doigts.
+- **Cartes** : webcam ; motivation, météo et phrase ; 3D (heure, meilleur moment, vue, Houle | Période | Vent) ; marée, vent, houle, heures ; semaine.
+- **Plus de menu du bas** : plus de page Semaine. Recherche, spots, journal, thème et réglages sont posés sur la webcam, un peu moins haute par défaut (la poignée règle toujours sa taille).
+- **Pastille Modèles** près de la courbe (vert sous 0,2 d'écart, orange sous 0,4, rouge au-delà).
+- **Semaine sous la journée** : courbe des hauteurs et périodes, vent de 13 h de chaque jour (comme la semaine de l'affichage Avancé), « Auj. », « Dem. », trois traits.
+- **Webcam** : le zoom et le cadrage choisis sont gardés.
+- Phrases inchangées.
 
 ## APK 1.0.1019 (unified)
 

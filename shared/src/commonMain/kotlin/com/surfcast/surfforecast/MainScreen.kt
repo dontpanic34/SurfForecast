@@ -695,19 +695,12 @@ fun MainScreen(
                             val simpleDay = SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day"
                             // Les réglages refermés, la page revient en haut : sinon la webcam restait cachée au-dessus, sans pouvoir défiler.
                             LaunchedEffect(simpleDay, CardGear.open) { if (simpleDay && CardGear.open == null) mainListState.scrollToItem(0) }
-                            LazyColumn(
-                                state = mainListState,
-                                userScrollEnabled = !simpleDay || CardGear.open != null,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 6.dp),
-                                // Quand le tiroir de réglages d'un encart est ouvert, la liste s'allonge d'autant : l'encart peut monter au-dessus.
-                                contentPadding = PaddingValues(bottom = 16.dp + CardGear.sheetHeightDp.dp)
-                            ) {
-                                stickyHeader {
+                            val spotBar: @Composable (Boolean) -> Unit = { overlay ->
                                     // L'icône montre le thème vers lequel on bascule : un soleil en thème sombre, une lune en thème clair.
                                     val darkTop = isDarkSurfaceTheme()
+                                    val topInk = if (overlay) Color.White else onSurfaceColor
                                     SpotHeader(
+                                        overlay = overlay,
                                         spotName = state.spotName,
                                         favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS),
                                         activeIndex = viewModel.activeFavoriteIndex,
@@ -727,23 +720,38 @@ fun MainScreen(
                                         },
                                         themeToggle = {
                                           Row(verticalAlignment = Alignment.CenterVertically) {
+                                            // Simple : plus de menu en bas, le journal est ici.
+                                            if (SkyGraphSettings.simpleView) Box(
+                                                modifier = Modifier.coachTarget("add", coachTargets).clip(RoundedCornerShape(10.dp))
+                                                    .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 6.dp, vertical = 8.dp)
+                                            ) { JournalIcon(color = topInk, modifier = Modifier.size(20.dp)) }
                                             Column(
                                                 modifier = Modifier.clip(RoundedCornerShape(10.dp))
-                                                    .clickable { viewModel.changeThemeMode(if (darkTop) "light" else "dark") }.padding(horizontal = 8.dp, vertical = 6.dp),
+                                                    .clickable { viewModel.changeThemeMode(if (darkTop) "light" else "dark") }.padding(horizontal = if (SkyGraphSettings.simpleView) 5.dp else 8.dp, vertical = 6.dp),
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
-                                                ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = MaterialTheme.colorScheme.background, iconColor = onSurfaceColor, modifier = Modifier.size(24.dp))
+                                                ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = if (overlay) Color(0xFF08141F) else MaterialTheme.colorScheme.background, iconColor = topInk, modifier = Modifier.size(24.dp))
                                             }
                                             if (SkyGraphSettings.simpleView) {
                                                 Box(
                                                     modifier = Modifier.coachTarget("settings", coachTargets).clip(RoundedCornerShape(10.dp))
                                                         .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 6.dp, vertical = 6.dp)
-                                                ) { Icon(imageVector = SurfIcons.Settings, contentDescription = tr("Réglages"), tint = onSurfaceColor, modifier = Modifier.size(22.dp)) }
+                                                ) { Icon(imageVector = SurfIcons.Settings, contentDescription = tr("Réglages"), tint = topInk, modifier = Modifier.size(22.dp)) }
                                             }
                                           }
                                         }
                                     )
-                                }
+                            }
+                            LazyColumn(
+                                state = mainListState,
+                                userScrollEnabled = !simpleDay || CardGear.open != null,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = 6.dp),
+                                // Quand le tiroir de réglages d'un encart est ouvert, la liste s'allonge d'autant : l'encart peut monter au-dessus.
+                                contentPadding = PaddingValues(bottom = 16.dp + CardGear.sheetHeightDp.dp)
+                            ) {
+                                stickyHeader { if (!headerOnCam(state.spotName)) spotBar(false) }
                                 item {
                                     Spacer(modifier = Modifier.height(4.dp))
 
@@ -919,6 +927,7 @@ fun MainScreen(
                                             )
                                         ) {
                                         DynamicCardsSection(
+                                            camHeader = { spotBar(true) },
                                             listState = mainListState,
                                             selectedHourState = pickedHourState,
                                             spotName = state.spotName,
@@ -1059,13 +1068,8 @@ fun MainScreen(
 
                             // Barre du bas : Prévisions, Journal, Météo, Réglages (toujours visible, à portée de pouce).
                             // Journal et Météo s'ouvrent depuis le haut de la liste : on y remonte d'abord.
-                            if (SkyGraphSettings.simpleView) SimpleNavBar(
-                                tab = SkyGraphSettings.simpleTab,
-                                onDay = { SkyGraphSettings.simpleTab = "day"; navScope.launch { mainListState.scrollToItem(0) } },
-                                onWeek = { SkyGraphSettings.simpleTab = "week"; navScope.launch { mainListState.scrollToItem(0) } },
-                                onPlus = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
-                                coachTargets = coachTargets
-                            ) else BottomNavBar(
+                            // Affichage Simple : plus de menu du bas (un seul écran ; le journal est près des réglages).
+                            if (!SkyGraphSettings.simpleView) BottomNavBar(
                                 onForecast = { navScope.launch { mainListState.animateScrollToItem(0) } },
                                 onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
                                 onAddSession = { entryInitialOffset = 0; navScope.launch { mainListState.scrollToItem(0); showSessionLogEntry = true } },
@@ -1120,7 +1124,7 @@ fun MainScreen(
                         "cardHeader", "Régler, plier, déplacer",
                         "Le ⚙ d'un encart ouvre ses réglages et ses explications. La flèche ▾ le plie ou le déplie. Garde le doigt appuyé sur son titre pour le déplacer."
                     ),
-                    CoachStep("add", "Noter une session", "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
+                    CoachStep("add", "Noter une session", if (SkyGraphSettings.simpleView) "Touche le carnet, en haut, pour noter une session en dix secondes : l'appli garde les conditions. Tu les retrouves au même endroit." else "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
                 ),
                 targets = coachTargets,
                 onFinish = { viewModel.dismissHomeTour() }
@@ -1275,6 +1279,8 @@ fun DynamicCardsSection(
     onOpenModelSettings: () -> Unit = {},
     onOpenWhereToSurf: (() -> Unit)? = null,
     weekExtras: @Composable () -> Unit = {},
+    // La barre des spots, quand elle se pose sur la webcam.
+    camHeader: @Composable () -> Unit = {},
     hoursForSelectedDay: List<HourlyUiModel>,
     dailyTideInfo: DailyTideInfo?,
     isToday: Boolean,
@@ -1423,18 +1429,22 @@ fun DynamicCardsSection(
         if (SkyGraphSettings.simpleView) {
             // Simple : la webcam du spot tout en haut (toucher : caméra suivante ; ⛶ : le lecteur plein écran).
             val cam = InlineCamHost.content
-            if (SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day" && SkyGraphSettings.simpleCamSize > 0 && cam != null && spotName.isNotBlank() &&
-                SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()) {
+            if (hasInlineCam(spotName) && cam != null) {
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
                 BoxWithConstraints(modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp).fillMaxWidth()) {
-                    val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else maxWidth / ratio
+                    val over = headerOnCam(spotName)
+                    // Fond 3D : la webcam a la hauteur de la maquette (moins haute), tant que la personne n'a pas tiré la poignée.
+                    val natural = if (!Scene3D.active) maxWidth / ratio else maxWidth * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.30f; 3 -> 0.5625f; else -> 0.39f }
+                    val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
+                    SideEffect { InlineCamHost.topInset = if (over) 44f else 0f }
                     cam(spotName, { InlineCamHost.openFull(spotName) },
-                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(12.dp))
+                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))
                             .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
-                    if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 14.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else (maxWidth / ratio).value, dy) }
+                    if (over) camHeader()
+                    if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 11.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else natural.value, dy) }
                 }
-                if (Scene3D.active) Spacer(modifier = Modifier.height(8.dp))
+                if (Scene3D.active) Spacer(modifier = Modifier.height(1.dp))
             }
         }
         orderedKeys.forEach { cardKey ->
@@ -1642,48 +1652,6 @@ fun DynamicCardsSection(
 }
 
 
-/** Barre du bas en Simple : Jour, le + (le journal, avec « Nouvelle session » en haut) et Semaine. */
-@Composable
-private fun SimpleNavBar(
-    tab: String,
-    onDay: () -> Unit,
-    onWeek: () -> Unit,
-    onPlus: () -> Unit,
-    coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>
-) {
-    val colors = MaterialTheme.colorScheme
-    Surface(color = colors.surface, modifier = Modifier.fillMaxWidth()) {
-        Column {
-            HorizontalDivider(color = colors.onSurface.copy(alpha = 0.1f))
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
-                horizontalArrangement = Arrangement.SpaceAround,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                @Composable
-                fun Item(label: String, selected: Boolean, onClick: () -> Unit, icon: @Composable (Color) -> Unit) {
-                    val c = if (selected) colors.primary else colors.onSurface.copy(alpha = 0.75f)
-                    Column(
-                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(vertical = 2.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Box(modifier = Modifier.height(17.dp), contentAlignment = Alignment.Center) { icon(c) }
-                        Text(label, fontSize = 9.5.sp, lineHeight = 12.sp, maxLines = 1, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = c)
-                    }
-                }
-                Item(tr("Jour"), tab == "day", onDay) { c -> WaveIcon(color = c, modifier = Modifier.size(16.dp)) }
-                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Box(
-                        modifier = Modifier.coachTarget("add", coachTargets).size(34.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onPlus),
-                        contentAlignment = Alignment.Center
-                    ) { Text("+", fontSize = 22.sp, lineHeight = 24.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
-                }
-                Item(tr("Semaine"), tab == "week", onWeek) { c -> JournalIcon(color = c, modifier = Modifier.size(16.dp)) }
-            }
-        }
-    }
-}
-
 /** Barre de navigation du bas : l'écran des prévisions, le journal, la météo détaillée et les réglages, avec leur nom. */
 @Composable
 private fun BottomNavBar(
@@ -1788,3 +1756,11 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectLo
         }
     }
 }
+
+/** La webcam est-elle en haut de la page Jour de l'affichage Simple ? */
+private fun hasInlineCam(spotName: String): Boolean =
+    SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day" && SkyGraphSettings.simpleCamSize > 0 && InlineCamHost.content != null &&
+        spotName.isNotBlank() && SurfWebcamHelper.getCamerasForSpot(spotName).cameras.isNotEmpty()
+
+/** Fond 3D avec webcam : la barre des spots se pose sur elle (sinon elle reste en haut de la page). */
+private fun headerOnCam(spotName: String): Boolean = Scene3D.active && hasInlineCam(spotName)

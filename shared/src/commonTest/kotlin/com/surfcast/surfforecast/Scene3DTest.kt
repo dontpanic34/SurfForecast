@@ -44,7 +44,7 @@ class Scene3DTest {
     }
 
     @Test fun les_poignees_gardent_la_hauteur_totale_et_les_minimums() {
-        Scene3D.sceneDp = 300f; Scene3D.curvesDp = 116f
+        Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES
         Scene3D.dragCam(200f, 50f)
         assertEquals(250f, Scene3D.camDp); assertEquals(250f, Scene3D.sceneDp)
         Scene3D.dragCam(250f, 500f)
@@ -53,6 +53,6 @@ class Scene3DTest {
         assertEquals(Scene3D.MIN_SCENE, Scene3D.sceneDp)
         Scene3D.dragCurves(999f)
         assertEquals(Scene3D.MIN_CURVES, Scene3D.curvesDp)
-        assertTrue(Scene3D.sceneDp + Scene3D.curvesDp + Scene3D.camDp == 616f)
+        assertTrue(Scene3D.sceneDp + Scene3D.curvesDp + Scene3D.camDp == 500f + Scene3D.DEFAULT_CURVES)
     }
 }

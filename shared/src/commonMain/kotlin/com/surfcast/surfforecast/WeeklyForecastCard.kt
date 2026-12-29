@@ -754,7 +754,7 @@ fun DayWindThreeSlots(
     modifier: Modifier = Modifier
 ) {
     val targetHours = hoursForDensity(density)
-    val slots = targetHours.mapNotNull { hour -> dailyData.minByOrNull { abs(it.rawTime.hour - hour) } }
+    val slots = windSlots(dailyData, targetHours)
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -767,8 +767,12 @@ fun DayWindThreeSlots(
     }
 }
 
+/** Les heures montrées pour le vent d'un jour : la plus proche de chaque heure voulue. */
+internal fun windSlots(dailyData: List<HourlyUiModel>, targets: List<Int>): List<HourlyUiModel> =
+    targets.mapNotNull { hour -> dailyData.minByOrNull { abs(it.rawTime.hour - hour) } }
+
 /** Point 2 : traduit la densite choisie (1/2/3 creneaux par jour) en heures cibles. */
-private fun hoursForDensity(density: Int): List<Int> = when (density) {
+internal fun hoursForDensity(density: Int): List<Int> = when (density) {
     1 -> listOf(13)
     2 -> listOf(9, 18)
     else -> listOf(9, 13, 18)

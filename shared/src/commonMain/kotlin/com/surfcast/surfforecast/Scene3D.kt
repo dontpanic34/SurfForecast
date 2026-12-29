@@ -23,8 +23,10 @@ object Sea3DHost {
     /** Longer la côte : [pan] suit le doigt (en largeurs d'écran), [fling] laisse filer (largeurs d'écran par milliseconde). */
     var pan: (Float) -> Unit = {}
     var fling: (Float) -> Unit = {}
-    /** 0 : vue du ciel, 1 : bord, 2 : vague. */
+    /** 0 : vue du ciel, 1 : dune, 2 : bord (les pieds dans le sable). */
     var zoom: (Float) -> Unit = {}
+    /** Vue du ciel : pivoter la caméra autour du bord de plage (radians). */
+    var turn: (Float) -> Unit = {}
 }
 
 /** Un bloc que la personne déplace et agrandit : son centre en millièmes de la scène (-1 : sa place d'origine) et sa taille en %. */
@@ -41,16 +43,18 @@ class SceneItem(val key: String) {
 object Scene3D {
     const val MIN_CAM = 70f
     const val MIN_SCENE = 170f
-    const val MIN_CURVES = 90f
-    const val DEFAULT_CURVES = 116f
+    const val MIN_CURVES = 120f
+    const val DEFAULT_CURVES = 150f
 
     val swell = SceneItem("houle")
     val wind = SceneItem("vent")
     val period = SceneItem("periode")
     private val items = listOf(swell, wind, period)
 
-    /** La hauteur de la caméra : 0 vue du ciel, 1 bord, 2 vague. */
+    /** La hauteur de la caméra : 0 vue du ciel, 1 dune, 2 bord. */
     var zoom by mutableStateOf(1f)
+    /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
+    var cap = 0f
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
     var rect: androidx.compose.ui.geometry.Rect? = null
 

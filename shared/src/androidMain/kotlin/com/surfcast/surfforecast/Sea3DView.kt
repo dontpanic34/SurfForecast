@@ -116,6 +116,7 @@ fun Sea3D(day: String, hour: Int, modifier: Modifier = Modifier) {
         Sea3DHost.pan = { Sea3DView.run("longe($it)") }
         Sea3DHost.fling = { Sea3DView.run("lance($it)") }
         Sea3DHost.zoom = { Sea3DView.zoom(it) }
+        Sea3DHost.turn = { Sea3DView.run("tourne($it)") }
         val o = LifecycleEventObserver { _, e ->
             if (e == Lifecycle.Event.ON_STOP) Sea3DView.pause() else if (e == Lifecycle.Event.ON_START) Sea3DView.resume()
         }

@@ -1,6 +1,7 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import kotlin.math.max
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -166,8 +167,8 @@ fun DailyTimelineCard(
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
             if (abs(next - DayFill.extraDp) > 1.5f) { DayFill.extraDp = next; SkyGraphSettings.saveDayFill(next) }
         },
-        colors = CardDefaults.cardColors(containerColor = surfaceColor),
-        shape = RoundedCornerShape(if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
+        colors = CardDefaults.cardColors(containerColor = if (Scene3D.active) SCENE_DARK else surfaceColor),
+        shape = RoundedCornerShape(if (Scene3D.active) 0.dp else if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
       if (Scene3D.active && selectedIndex in ratings.indices && curveHours.size >= 2) {
@@ -179,35 +180,39 @@ fun DailyTimelineCard(
             seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town)
         }
         val tick by produceState(nowLocalDateTime()) { while (true) { delay(60_000); value = nowLocalDateTime() } }
+        var showVoices by remember { mutableStateOf(false) }
+        if (showVoices) ModelsExplorerDialog(
+            groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
+            idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = hour,
+            onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
+        )
         SceneTheme {
-            Column(modifier = Modifier.background(SCENE_DARK)) {
+            Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, motivationLabel != null, onMotivationSelect)
                 Day3DScene(
-                    dayJson = json, town = town, hourly = hour, band = conditionBand(ratings[selectedIndex]), why = ratings[selectedIndex].why,
+                    dayJson = json, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
-                    windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
-                    sun = sun, tideCurve = tideCurve, coef = tides?.coefficient?.takeIf { !tides.abroad }, approxTide = tides?.let { it.estimated || it.abroad } == true,
-                    showMotivation = motivationLabel != null, onMotivationSelect = onMotivationSelect
+                    windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
-                    Column {
+                    Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
                         Day3DCurves(
                             hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex,
                             nowHour = tick.takeIf { it.date == selectedDate }?.let { it.hour + it.minute / 60f },
                             tideCurve = tideCurve, tideMarks = tideMarks(dayTides, 0f, 24f), sunrise = sunrise, sunset = sunset,
                             approxTide = tides?.let { it.estimated || it.abroad } == true, windUnit = windUnit, beachFacing = idealSwellDirection,
-                            surferLevel = surferLevel, onHourSelected = onHourSelected
+                            surferLevel = surferLevel, onHourSelected = onHourSelected,
+                            coef = tides?.coefficient?.takeIf { !tides.abroad }, sun = sun, onModels = { showVoices = true }
                         )
                         TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
-                        if (onSelectDate != null) {
-                            val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
-                                groupedByDate.keys.associateWith { d ->
-                                    dayBandsInTimeOrder(daylightHoursFor(d, mapOf(d to hoursWithWindMemory(d, groupedByDate)), dailySunInfo), idealSwellDirection, surferLevel)
-                                }
-                            }
-                            SimpleDayRow(groupedByDate, selectedDate, bands, onSelectDate)
-                        }
                     }
-                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-9).dp).height(18.dp)) { dy -> Scene3D.dragCurves(dy) }
+                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-11).dp).height(18.dp)) { dy -> Scene3D.dragCurves(dy) }
+                }
+                if (onSelectDate != null) {
+                    val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
+                        dayBandsByDate(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel)
+                    }
+                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate)
                 }
             }
         }
@@ -329,7 +334,8 @@ fun DailyTimelineCard(
                     TimeRuler(curveHours, sun, sel, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 2.dp), compact = true)
                 }
                 // Simple : la rangée des jours (option A de la maquette) : un toucher affiche ce jour avec le même rendu.
-                if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleDayRow(groupedByDate, selectedDate, onSelect = onSelectDate)
+                if (SkyGraphSettings.simpleView && onSelectDate != null) SimpleDayRow(
+                    groupedByDate, selectedDate, dayBandsByDate(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel), onSelectDate)
             }
             if (!isCollapsed && !SkyGraphSettings.simpleView) CardSettingsPanel("day")
         }
@@ -790,9 +796,93 @@ private fun DailyTimelineBody(
     }
 }
 
+/** « Auj. 29 », « Dem. 30 », puis « jeu. 31 ». */
+internal fun stripDayName(date: LocalDate, today: LocalDate): String = when (date.toEpochDays() - today.toEpochDays()) {
+    0L -> tr("Auj."); 1L -> tr("Dem."); else -> frenchShortDayName(date)
+} + " " + date.dayOfMonth
+
+private fun dayBandsByDate(
+    groupedByDate: Map<LocalDate, List<HourlyUiModel>>, dailySunInfo: Map<LocalDate, DailySunInfo>, facing: Int?, level: String
+): Map<LocalDate, List<ScoreBand>> = groupedByDate.keys.associateWith { d ->
+    dayBandsInTimeOrder(daylightHoursFor(d, mapOf(d to hoursWithWindMemory(d, groupedByDate)), dailySunInfo), facing, level)
+}
+
+/** La semaine sous la journée : la courbe des hauteurs avec les périodes, le vent de chaque jour, puis les jours et leurs trois traits. */
+@Composable
+private fun WeekStrip3D(
+    groupedByDate: Map<LocalDate, List<HourlyUiModel>>, dailySunInfo: Map<LocalDate, DailySunInfo>, selected: LocalDate,
+    bands: Map<LocalDate, List<ScoreBand>>, windUnit: String, beachFacing: Int?, surferLevel: String, onSelect: (LocalDate) -> Unit
+) {
+    val today = nowLocalDateTime().date
+    val days = groupedByDate.keys.filter { it >= today }.sorted().take(7)
+    if (days.isEmpty()) return
+    // La même heure que la semaine de l'affichage Avancé : la plus grosse des heures de jour, et sa période.
+    val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.waveHeight } }
+    val measurer = rememberTextMeasurer()
+    Box(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+        Column {
+            Canvas(modifier = Modifier.fillMaxWidth().height(44.dp)) {
+                val w = size.width / days.size
+                val top = max(3.0, peaks.maxOf { it?.waveHeight ?: 0.0 })
+                val pts = peaks.indices.map { Offset(w * (it + 0.5f), 29.dp.toPx() - 14.dp.toPx() * ((peaks[it]?.waveHeight ?: 0.0) / top).toFloat()) }
+                for (i in 1 until pts.size) drawLine(Color(0xFF38BDF8), pts[i - 1], pts[i], 1.7.dp.toPx())
+                fun put(t: String, x: Float, y: Float, sp: Float, c: Color) {
+                    val lay = measurer.measure(t, TextStyle(color = c, fontSize = sp.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
+                    drawText(lay, topLeft = Offset(x - lay.size.width / 2f, y - lay.firstBaseline))
+                }
+                peaks.forEachIndexed { i, p ->
+                    if (p == null) return@forEachIndexed
+                    val here = days[i] == selected
+                    drawCircle(if (here) Color(0xFF9BE0FF) else Color(0xFF38BDF8), (if (here) 3.8f else 2.2f).dp.toPx(), pts[i])
+                    put(formatDecimal(p.waveHeight, 1, ',') + " m", pts[i].x, pts[i].y - 5.dp.toPx(), 10f, Color.White)
+                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 13.dp.toPx(), 8.5f, Color(0xFF8EA3B0))
+                }
+            }
+            // Le vent de chaque jour : le créneau de 13 h, comme la semaine de l'affichage Avancé avec un créneau par jour.
+            Row(modifier = Modifier.fillMaxWidth().height(20.dp)) {
+                for (d in days) Row(modifier = Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    windSlots(groupedByDate[d].orEmpty(), hoursForDensity(1)).firstOrNull()?.let { h ->
+                        val color = windFeelColor(h, beachFacing, surferLevel)
+                        NavArrow(color, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(h.windDirectionStr)) + 180f) % 360f, 11.dp)
+                        Spacer(modifier = Modifier.width(2.dp))
+                        Text(SurfUnitsHelper.formatWindValue(windFeelKmh(h), windUnit), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1, softWrap = false)
+                    }
+                }
+            }
+            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp).padding(bottom = 3.dp)) {
+                for (date in days) {
+                    val here = date == selected
+                    Column(
+                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(9.dp)).background(if (here) Color(0xFF93DCFF) else Color.Transparent).padding(vertical = 3.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(stripDayName(date, today), fontSize = 10.5.sp, lineHeight = 13.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
+                            color = if (here) Color(0xFF0B1F2C) else Color.White)
+                        DayBars(bands[date].orEmpty(), here)
+                    }
+                }
+            }
+        }
+        // Toute la colonne d'un jour se touche.
+        Row(modifier = Modifier.matchParentSize()) {
+            for (date in days) Box(modifier = Modifier.weight(1f).fillMaxHeight().clickable { onSelect(date) })
+        }
+    }
+}
+
+/** Matin, midi, après-midi : les mêmes traits que la semaine de l'affichage Avancé. */
+@Composable
+private fun DayBars(bars: List<ScoreBand>, selected: Boolean) {
+    if (bars.isEmpty()) return
+    Row(modifier = Modifier.padding(top = 2.dp).fillMaxWidth(0.76f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (selected) Color(0xFF0B1F2C) else Color.Transparent)
+            .padding(if (selected) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(b.color()))
+    }
+}
+
 /** Simple : les 7 jours à venir, avec la plus grosse houle de la journée (7 h à 20 h) ; le jour affiché est en bleu. */
 @Composable
-private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, selected: LocalDate, bands: Map<LocalDate, List<ScoreBand>> = emptyMap(), onSelect: (LocalDate) -> Unit) {
+private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, selected: LocalDate, bands: Map<LocalDate, List<ScoreBand>>, onSelect: (LocalDate) -> Unit) {
     val today = nowLocalDateTime().date
     val days = groupedByDate.keys.filter { it >= today }.sorted().take(7)
     Row(modifier = Modifier.fillMaxWidth().background(Color(0xFF14252F)).padding(horizontal = 3.dp, vertical = 2.dp)) {
@@ -806,16 +896,11 @@ private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, sel
                     .clickable { onSelect(date) }.padding(vertical = 3.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(frenchShortDayName(date) + " " + date.dayOfMonth, fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.ExtraBold,
+                Text(stripDayName(date, today), fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.ExtraBold,
                     maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color.White)
                 if (height != null) Text(formatDecimal(height, 1, ',') + " m", fontSize = 9.5.sp, lineHeight = 11.sp, fontWeight = FontWeight.Bold,
                     maxLines = 1, softWrap = false, color = if (isSel) Color(0xFF0B1F2C) else Color(0xFF93A6B4))
-                // Matin, midi, après-midi : les mêmes traits que la semaine de l'affichage Avancé.
-                val bars = bands[date].orEmpty()
-                if (bars.isNotEmpty()) Row(modifier = Modifier.padding(top = 2.dp).fillMaxWidth(0.76f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (isSel) Color(0xFF0B1F2C) else Color.Transparent)
-                        .padding(if (isSel) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(b.color()))
-                }
+                DayBars(bands[date].orEmpty(), isSel)
             }
         }
     }
@@ -1235,7 +1320,7 @@ private fun TideLine(tides: List<MareeExtremum>, coef: Int?, onSurfaceColor: Col
 }
 
 /** Écart moyen (en part de la hauteur) entre les modèles de vagues au-delà duquel on écrit « Modèles partagés ». */
-private const val MODELS_SPLIT_SPREAD = 0.4
+internal const val MODELS_SPLIT_SPREAD = 0.4
 
 /** Flemme / Normal / Motivé : trois états visibles d'un coup, on touche celui qu'on veut. [big] : la version de l'affichage Simple. */
 @Composable

@@ -124,6 +124,8 @@ object SkyGraphSettings {
 object InlineCamHost {
     var content: (@androidx.compose.runtime.Composable (spotName: String, onFullscreen: () -> Unit, modifier: androidx.compose.ui.Modifier) -> Unit)? = null
     var openFull: (String) -> Unit = {}
+    /** La place (dp) prise en haut de la webcam par la barre des spots quand elle est posée dessus. */
+    var topInset by androidx.compose.runtime.mutableStateOf(0f)
 }
 
 /** Zoom à deux doigts de toute l'appli : son échelle, et la zone de la webcam intégrée, qui a son zoom à elle. */

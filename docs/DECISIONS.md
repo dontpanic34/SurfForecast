@@ -185,3 +185,10 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **Mes pics** : l'ajout se fait depuis le choix du spot (« Ajouter mon pic »), avec la position du téléphone ou un point GPS, puis un nom. Plus d'écran « Mes spots » à part. Les pics restent sur le téléphone.
 - **Favoris** : de 1 à 5 en haut, au choix, en pastilles de même largeur. Le nom s'adapte à la place : entier s'il tient, sinon sans article, sinon les premiers mots entiers, sinon le début et un point (au moins 3 lettres ; à 5 favoris, « Mon. », « Lac. », « Cap. »). Pareil pour ses pics, sans nom court à saisir.
 - **« Où surfer ? »** : la boussole quitte l'en-tête et passe dans le choix du spot, pour faire de la place aux 5 favoris.
+
+## 29 décembre : un seul écran en affichage Simple
+
+- Plus de menu du bas ni de page Semaine ; journal et réglages en haut. L'affichage Avancé ne change pas.
+- Trois vues : vue du ciel, dune, bord. Pas de vue « vague ».
+- Le travail demandé est confié à d'autres agents pour que le propriétaire puisse continuer à discuter.
+- Les trois traits des jours reprennent le code de la vue avancée (`dayBandsInTimeOrder`).

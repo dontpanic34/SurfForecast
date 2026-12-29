@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateRotation
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
@@ -59,9 +60,11 @@ import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
-/** Le fond des courbes, sous la scène 3D : toujours sombre, comme la maquette. */
-internal val SCENE_DARK = Color(0xFF0E1D26)
+/** La page et les cartes de la maquette : toujours sombres. */
+internal val SCENE_DARK = Color(0xFF0A151C)
+internal val SCENE_CARD = Color(0xFF10222D)
 
 /** Les mesures de la maquette : la carte fait 868 unités de large. */
 private const val CARD_UNITS = 868f
@@ -120,6 +123,8 @@ private fun Modifier.seaGestures(minZoom: Float): Modifier = pointerInput(minZoo
         var total = Offset.Zero
         var locked = false; var pinched = false; var gone = false
         var speed = 0f; var last = down.uptimeMillis
+        // Deux doigts : pincer ou pivoter (vue du ciel), le premier des deux mouvements qui se voit.
+        var turning: Boolean? = null; var angle = 0f; var spread = 1f
         Sea3DHost.pan(0f)
         while (true) {
             val ev = awaitPointerEvent()
@@ -134,7 +139,19 @@ private fun Modifier.seaGestures(minZoom: Float): Modifier = pointerInput(minZoo
             if (ev.changes.count { it.pressed } >= 2) {
                 pinched = true
                 val z = ev.calculateZoom()
-                if (z > 0f && z != 1f) { Scene3D.zoom = (max(Scene3D.zoom, minZoom) + ln(z) / LN2 * 0.9f).coerceIn(minZoom, 2f); Sea3DHost.zoom(Scene3D.zoom) }
+                val a = ev.calculateRotation() * PI.toFloat() / 180f
+                if (turning == null) {
+                    if (Scene3D.zoom < 0.3f && minZoom == 0f) {
+                        angle += a; if (z > 0f) spread *= z
+                        val l = ln(spread) / LN2
+                        if (abs(angle) > 0.12f && abs(angle) > abs(l) * 0.6f) turning = true else if (abs(l) > 0.2f) turning = false
+                    } else turning = false
+                }
+                if (turning == true) { Scene3D.cap -= a; Sea3DHost.turn(a) }
+                else if (turning == false && z > 0f && z != 1f) {
+                    Scene3D.zoom = (max(Scene3D.zoom, minZoom) + ln(z) / LN2 * 0.9f).coerceIn(minZoom, 2f); Sea3DHost.zoom(Scene3D.zoom)
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
+                }
                 ev.changes.forEach { it.consume() }
                 continue
             }
@@ -142,9 +159,11 @@ private fun Modifier.seaGestures(minZoom: Float): Modifier = pointerInput(minZoo
             if (pinched || gone) continue
             if (ch.isConsumed) { gone = true; continue }
             val d = ch.positionChange(); total += d
-            if (!locked && total.getDistance() > viewConfiguration.touchSlop) { if (abs(total.x) > abs(total.y)) locked = true else gone = true }
+            // Caméra pivotée : la côte n'est plus horizontale, le doigt la suit aussi de haut en bas.
+            val cap = if (Scene3D.zoom < 0.3f) Scene3D.cap else 0f
+            if (!locked && total.getDistance() > viewConfiguration.touchSlop) { if (abs(total.x) > abs(total.y) || abs(cap) > 0.2f) locked = true else gone = true }
             if (locked) {
-                val dx = d.x / size.width; val dt = (ch.uptimeMillis - last).coerceAtLeast(1L)
+                val dx = (d.x * cos(cap) - d.y * 1.4f * sin(cap)) / size.width; val dt = (ch.uptimeMillis - last).coerceAtLeast(1L)
                 Sea3DHost.pan(dx); speed = speed * 0.6f + dx / dt * 0.4f; ch.consume()
             }
             last = ch.uptimeMillis
@@ -154,12 +173,49 @@ private fun Modifier.seaGestures(minZoom: Float): Modifier = pointerInput(minZoo
 }
 private const val LN2 = 0.6931472f
 
-/** La scène 3D de l'heure choisie, avec la phrase, la météo, et les blocs Houle, Vent et Période que la personne place où elle veut. */
+/** La carte au-dessus de la 3D : Motivation, la météo de l'heure, l'engrenage ; dessous la phrase et la pastille de la note. */
+@Composable
+internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD).padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 6.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (showMotivation) MotivationButton(onMotivationSelect)
+            Spacer(modifier = Modifier.weight(1f))
+            val st = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), 16.dp)
+            Spacer(modifier = Modifier.width(2.dp))
+            Text("${hourly.feelsLike}°", style = st, maxLines = 1, softWrap = false)
+            hourly.seaTemperature?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("${tr("Eau")} ${it.roundToInt()}°", style = st, maxLines = 1, softWrap = false)
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            val raining = hourly.precipitationMm >= 0.05
+            CloudCoverIcon(14.dp, if (raining) Color(0xFF5AA9E6) else Color.White.copy(alpha = 0.85f))
+            Spacer(modifier = Modifier.width(2.dp))
+            Text(if (raining) oneDecimal(hourly.precipitationMm) + " mm" else "${hourly.cloudCover} %", style = st, maxLines = 1, softWrap = false)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("UV ${hourly.uvIndex.roundToInt()}", style = st, maxLines = 1, softWrap = false)
+            CardInfoButton("day")
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = Modifier.size(12.dp).clip(CircleShape).background(Color(0xFF05090E)).padding(1.7.dp).clip(CircleShape).background(band.color()))
+            Spacer(modifier = Modifier.width(6.dp))
+            // Le danger passe avant la note des vagues.
+            val phrase = when {
+                hourly.windGustKmh >= STORM_GUST -> tr("Tempête, reste chez toi !")
+                hourly.weatherCode >= 95 -> tr("Orage, sors de l'eau")
+                else -> simpleWhy(why, band)
+            }
+            Text(phrase, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold))
+        }
+    }
+}
+
+/** La scène 3D de l'heure choisie, avec l'heure, la vue, et les blocs Houle, Période et Vent que la personne place où elle veut. */
 @Composable
 internal fun Day3DScene(
-    dayJson: String, town: String, hourly: HourlyUiModel, band: ScoreBand, why: String, best: Pair<Int, Int>?,
-    windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float, sun: DailySunInfo?,
-    tideCurve: List<TideMark>, coef: Int?, approxTide: Boolean, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit
+    dayJson: String, town: String, hourly: HourlyUiModel, best: Pair<Int, Int>?,
+    windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float
 ) {
     // Quitter la page ou changer d'affichage referme le réglage en cours.
     DisposableEffect(Unit) { onDispose { Scene3D.editing = null; Scene3D.rect = null } }
@@ -167,7 +223,7 @@ internal fun Day3DScene(
     val minZoom = if (town.isEmpty()) 1f else 0f
     var detail by remember { mutableStateOf(false) }
     BoxWithConstraints(
-        modifier = Modifier.fillMaxWidth().height(Scene3D.sceneDp.dp).clipToBounds().background(Color(0xFF0D1A22))
+        modifier = Modifier.fillMaxWidth().height(Scene3D.sceneDp.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
             .onGloballyPositioned { Scene3D.rect = it.boundsInRoot() }
             // Un bloc choisi : deux doigts n'importe où sur la scène changent sa taille.
             .pointerInput(Unit) {
@@ -202,63 +258,42 @@ internal fun Day3DScene(
         LaunchedEffect(minZoom, threeD) { if (threeD) Sea3DHost.zoom(max(Scene3D.zoom, minZoom)) }
 
         // Un voile sombre sous les chiffres : ils se lisent aussi sur l'écume et le sable.
-        Box(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(d(236f))
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color(0x77061018), 1f to Color(0xC4061018))))
+        Box(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(d(200f))
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color(0x80061018), 1f to Color(0xD0061018))))
 
         val pad = with(density) { BLOCK_PAD.dp.toPx() }
-        SwellBlock(hourly, u, wPx, hPx, onTap = { detail = !detail }) { w, h -> Offset(28f * u - pad + w / 2f, hPx - 224f * u - pad + h / 2f) }
-        WindBlock(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel) { _, h -> Offset(466f * u, hPx - 214f * u - pad + h / 2f) }
-        PeriodBlock(hourly, u, wPx, hPx) { w, h -> Offset(wPx - 36f * u + pad - w / 2f, hPx - 224f * u - pad + h / 2f) }
+        // Trois colonnes égales, comme la maquette : Houle, Période, Vent ; les intitulés sur la même ligne.
+        fun home(column: Float): (Float, Float) -> Offset = { _, h -> Offset(wPx * column, hPx - 178f * u - pad + h / 2f) }
+        if (Scene3D.swell.x < 0 && Scene3D.period.x < 0 && Scene3D.wind.x < 0) for (i in 1..2)
+            Box(modifier = Modifier.align(Alignment.BottomStart).offset(x = d(CARD_UNITS * i / 3f)).padding(bottom = d(14f)).width(1.dp).height(d(150f)).background(Color.White.copy(alpha = 0.15f)))
+        SwellBlock(hourly, u, wPx, hPx, onTap = { detail = !detail }, home = home(1f / 6f))
+        PeriodBlock(hourly, u, wPx, hPx, home(0.5f))
+        WindBlock(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, home(5f / 6f))
 
-        // En haut : Motivation, la météo de l'heure, l'engrenage ; dessous, la phrase et la pastille de la note.
-        Column(modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 6.dp, top = 6.dp)) {
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                if (showMotivation) MotivationButton(onMotivationSelect)
-                Spacer(modifier = Modifier.weight(1f))
-                val st = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, shadow = inkShadow)
-                WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), 16.dp)
-                Spacer(modifier = Modifier.width(2.dp))
-                Text("${hourly.feelsLike}°", style = st, maxLines = 1, softWrap = false)
-                hourly.seaTemperature?.let {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("${tr("Eau")} ${it.roundToInt()}°", style = st, maxLines = 1, softWrap = false)
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                val raining = hourly.precipitationMm >= 0.05
-                CloudCoverIcon(14.dp, if (raining) Color(0xFF5AA9E6) else Color.White.copy(alpha = 0.85f))
-                Spacer(modifier = Modifier.width(2.dp))
-                Text(if (raining) oneDecimal(hourly.precipitationMm) + " mm" else "${hourly.cloudCover} %", style = st, maxLines = 1, softWrap = false)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("UV ${hourly.uvIndex.roundToInt()}", style = st, maxLines = 1, softWrap = false)
-                CardInfoButton("day")
+        // L'heure choisie et le meilleur moment.
+        Column(modifier = Modifier.align(Alignment.TopStart).padding(8.dp)) {
+            Text("${hourly.rawTime.hour}:00", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xBB08141F)).padding(horizontal = 9.dp, vertical = 3.dp))
+            best?.let {
+                Text(tr("Meilleur : {0} h à {1} h", it.first, it.second), maxLines = 1,
+                    style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, shadow = inkShadow), modifier = Modifier.padding(top = 3.dp, start = 2.dp))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(modifier = Modifier.size(12.dp).clip(CircleShape).background(Color(0xFF05090E)).padding(1.7.dp).clip(CircleShape).background(band.color()))
-                Spacer(modifier = Modifier.width(6.dp))
-                // Le danger passe avant la note des vagues.
-                val phrase = when {
-                    hourly.windGustKmh >= STORM_GUST -> tr("Tempête, reste chez toi !")
-                    hourly.weatherCode >= 95 -> tr("Orage, sors de l'eau")
-                    else -> simpleWhy(why, band)
-                }
-                Text(phrase, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    style = TextStyle(color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, shadow = inkShadow))
-            }
-            // La vue du moment ; un toucher passe à la suivante.
-            if (threeD) Text(
-                tr(listOf("Vue du ciel", "Bord", "Vague")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
-                modifier = Modifier.align(Alignment.End).padding(top = 3.dp, end = 4.dp).clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
-                    .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
-                    .clickable {
-                        val now = max(Scene3D.zoom, minZoom).roundToInt()
-                        Scene3D.zoom = if (now >= 2) minZoom else now + 1f
-                        Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
-                    }.padding(horizontal = 11.dp, vertical = 4.dp)
-            )
         }
+        // La vue du moment ; un toucher passe à la suivante.
+        if (threeD) Text(
+            tr(listOf("Vue du ciel", "Dune", "Bord")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
+                .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
+                .clickable {
+                    val now = max(Scene3D.zoom, minZoom).roundToInt()
+                    Scene3D.zoom = if (now >= 2) minZoom else now + 1f
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
+                    Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
+                }.padding(horizontal = 11.dp, vertical = 4.dp)
+        )
         // Un toucher sur la houle : hauteur, secondes et direction de chaque houle.
         if (detail) Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = d(18f), bottom = d(246f)).clip(RoundedCornerShape(10.dp))
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = d(18f), bottom = d(196f)).clip(RoundedCornerShape(10.dp))
                 .background(Color(0xE00A1822)).border(1.dp, Color.White.copy(alpha = 0.19f), RoundedCornerShape(10.dp))
                 .clickable { detail = false }.padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
@@ -268,42 +303,18 @@ internal fun Day3DScene(
             if (hourly.hasSecondSwell()) line(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, SECOND_SWELL)
             if (hourly.windWaveHeight >= 0.1) Text(tr("clapot") + " " + oneDecimal(hourly.windWaveHeight) + " m", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF9FB1BD), maxLines = 1)
         }
-        // En bas : la marée, le soleil et le meilleur moment ; pendant un réglage, le retour à la place d'origine.
-        Row(
-            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(d(BAND)).background(Color(0xFF12303D)).padding(horizontal = d(20f)),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            val blue = Color(0xFF8FDCFB)
-            val rising = tideCurve.firstOrNull { it.hour > hourly.rawTime.hour }?.high
-            val sign = if (approxTide) "≈ " else ""
-            BandText(listOfNotNull(rising?.let { (if (it) "↗ " else "↘ ") + tr(if (it) "Montante" else "Descendante") }, coef?.let { "$sign$it" }).joinToString(" · "), u, blue)
-            if (sun != null) Row(verticalAlignment = Alignment.CenterVertically) {
-                WeatherIcon("☀️", d(30f)); Spacer(modifier = Modifier.width(d(5f)))
-                fun hm(t: kotlinx.datetime.LocalTime) = "${t.hour} h ${t.minute.toString().padStart(2, '0')}"
-                BandText(hm(sun.sunrise) + " – " + hm(sun.sunset), u, Color.White)
-            }
-            BandText(best?.let { tr("Meilleur : {0} h à {1} h", it.first, it.second) }.orEmpty(), u, blue)
-        }
         if (editing != null) Text(
             tr("Remettre en place"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = d(BAND) + 6.dp).clip(RoundedCornerShape(50)).background(Color(0xCC0B1624))
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = d(200f)).clip(RoundedCornerShape(50)).background(Color(0xCC0B1624))
                 .clickable { Scene3D.resetItems(); Scene3D.editing = null }.padding(horizontal = 12.dp, vertical = 4.dp)
         )
     }
 }
 
-/** Hauteur de la bande marée, soleil, meilleur moment, en unités de la maquette. */
-private const val BAND = 48f
 /** Marge autour d'un bloc (dp) : elle agrandit la zone à toucher. */
 private const val BLOCK_PAD = 5
 internal val SECOND_SWELL = Color(0xFFC9B3FF)
 private fun HourlyUiModel.hasSecondSwell() = secondaryHeight >= 0.2 && secondaryPeriod > 0.0
-
-@Composable
-private fun BandText(text: String, u: Float, color: Color) {
-    val density = LocalDensity.current
-    Text(text, maxLines = 1, softWrap = false, style = TextStyle(color = color, fontSize = with(density) { (24f * u).toSp() }, fontWeight = FontWeight.Bold))
-}
 
 /**
  * Un bloc posé sur la scène. Appui long : il se détache et suit le doigt ; il reste ensuite entouré, et le rond de son coin (ou deux
@@ -419,7 +430,7 @@ private fun SwellBlock(hourly: HourlyUiModel, u: Float, w: Float, h: Float, onTa
     SceneBlock(Scene3D.swell, w, h, home, onTap = onTap) {
         // La flèche avant les chiffres : elle ne se confond pas avec celle du vent, à côté.
         Row {
-            Box(modifier = Modifier.padding(top = d(46f))) { NavArrow(Color.White, (hourly.waveDirection + 180f) % 360f, d(40f)) }
+            Box(modifier = Modifier.padding(top = d(40f))) { NavArrow(Color.White, (hourly.waveDirection + 180f) % 360f, d(40f)) }
             Spacer(modifier = Modifier.width(d(8f)))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 UText(tr("Houle"), 23f, k)
@@ -435,7 +446,7 @@ private fun SwellBlock(hourly: HourlyUiModel, u: Float, w: Float, h: Float, onTa
 }
 
 @Composable
-private fun BigValue(value: String, unit: String, k: Float, size: Float = 78f, unitSize: Float = 34f) {
+private fun BigValue(value: String, unit: String, k: Float, size: Float = 64f, unitSize: Float = 30f) {
     val density = LocalDensity.current
     Row {
         UText(value, size, k, FontWeight.ExtraBold, spacing = -2f, line = 1f, modifier = Modifier.alignByBaseline())
@@ -478,25 +489,20 @@ private fun WindBlock(
     val measurer = rememberTextMeasurer()
     val settings = LocalCardSettings.current
     SceneBlock(Scene3D.wind, w, h, home, onTap = { settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) }) {
-        Row {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Canvas(modifier = Modifier.width(d(92f)).height(d(112f))) {
-                    val c = Offset(size.width / 2f, size.height * 0.6f)
-                    val lay = measurer.measure("N", TextStyle(color = Color.White.copy(alpha = 0.8f), fontSize = (21f * k).toSp(), fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
-                    drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, -4f * k))
-                    drawLine(Color.White.copy(alpha = 0.8f), Offset(c.x, c.y - 45f * k), Offset(c.x, c.y - 39f * k), 2.5f * k)
-                    rotate(angle.value, c) { windArrow(c, 1.65f * k, color) }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            UText(tr("Vent"), 23f, k)
+            BigValue(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), SurfUnitsHelper.getWindUnitSymbol(windUnit), k)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Canvas(modifier = Modifier.width(d(40f)).height(d(54f))) {
+                    val c = Offset(size.width / 2f, size.height * 0.65f)
+                    val lay = measurer.measure("N", TextStyle(color = Color.White.copy(alpha = 0.8f), fontSize = (15f * k).toSp(), fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
+                    drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, -2f * k))
+                    rotate(angle.value, c) { windArrow(c, 0.95f * k, color) }
                 }
-                UText(dir, 27f, k, FontWeight.Bold)
+                Spacer(modifier = Modifier.width(d(6f)))
+                UText(dir, 26f, k, FontWeight.Bold)
             }
-            Spacer(modifier = Modifier.width(d(16f)))
-            Column {
-                Spacer(modifier = Modifier.height(d(24f)))
-                Box(modifier = Modifier.height(d(88f)), contentAlignment = Alignment.CenterStart) {
-                    BigValue(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), SurfUnitsHelper.getWindUnitSymbol(windUnit), k, 72f, 30f)
-                }
-                if (hourly.windGustKmh > hourly.windSpeedKmh) UText("raf. " + SurfUnitsHelper.formatWindValue(hourly.windGustKmh, windUnit), 27f, k, FontWeight.Bold)
-            }
+            if (hourly.windGustKmh > hourly.windSpeedKmh) UText("raf. " + SurfUnitsHelper.formatWindValue(hourly.windGustKmh, windUnit), 23f, k)
         }
     }
 }
@@ -512,18 +518,40 @@ private fun DrawScope.windArrow(c: Offset, s: Float, color: Color) {
 }
 
 /**
- * Le tableau de la journée, sous la scène : la houle colorée par la note, le vent, la marée, puis les changements de temps.
+ * La carte sous la scène : la marée, le vent, la houle colorée par la note (avec la pastille Modèles), puis les changements de temps.
  * Même ligne de temps que la barre des heures (la nuit en blocs). Sa hauteur suit la poignée ([Scene3D.curvesDp]).
  */
 @Composable
 internal fun Day3DCurves(
     hours: List<HourlyUiModel>, cells: List<TimeCell>, ratings: List<SlotRating>, selectedIndex: Int, nowHour: Float?,
     tideCurve: List<TideMark>, tideMarks: List<TideMark>, sunrise: Float, sunset: Float, approxTide: Boolean, windUnit: String, beachFacing: Int?, surferLevel: String,
-    onHourSelected: (HourlyUiModel) -> Unit
+    onHourSelected: (HourlyUiModel) -> Unit, coef: Int?, sun: DailySunInfo?, onModels: () -> Unit
 ) {
     val measurer = rememberTextMeasurer()
     val green = Color(0xFF45E07F)
+    val spot = hours.getOrNull(selectedIndex)
     Column(modifier = Modifier.fillMaxWidth().hourSlide(hours, cells, tapPicks = true, onTap = { Scene3D.editing = null }, onHour = onHourSelected)) {
+        // Le coefficient, le sens de la marée et le soleil.
+        Row(modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 10.dp, top = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+            val small = TextStyle(color = Color(0xFFDBE7EE), fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+            coef?.let {
+                Text((if (approxTide) "≈ " else "") + "Coef. $it", style = small.copy(color = Color(0xFF8FDCFB)), maxLines = 1,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xFF163A4D)).padding(horizontal = 8.dp, vertical = 1.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+            }
+            Text(tr("Marée").uppercase(), style = small.copy(color = Color(0xFF8EA3B0)), maxLines = 1)
+            spot?.let { h -> tideCurve.firstOrNull { it.hour > h.rawTime.hour }?.high }?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                Text((if (it) "↗ " else "↘ ") + tr(if (it) "Montante" else "Descendante"), style = small, maxLines = 1)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            if (sun != null) {
+                fun hm(t: kotlinx.datetime.LocalTime) = "${t.hour} h ${t.minute.toString().padStart(2, '0')}"
+                WeatherIcon("☀️", 13.dp); Spacer(modifier = Modifier.width(3.dp))
+                Text(hm(sun.sunrise) + " – " + hm(sun.sunset), style = small, maxLines = 1)
+            }
+        }
+        Box(modifier = Modifier.fillMaxWidth()) {
         Canvas(modifier = Modifier.fillMaxWidth().height(Scene3D.curvesDp.dp)) {
             if (cells.isEmpty() || hours.size < 2) return@Canvas
             val pad = 4.dp.toPx()
@@ -537,11 +565,12 @@ internal fun Day3DCurves(
                 val x0 = if (left) x else (x - lay.size.width / 2f).coerceIn(2.dp.toPx(), max(2.dp.toPx(), size.width - lay.size.width - 2.dp.toPx()))
                 drawText(lay, topLeft = Offset(x0, y - lay.firstBaseline))
             }
-            val windH = 30.dp.toPx()
+            val windH = 32.dp.toPx()
             val rest = size.height - windH
-            val swellH = rest * 0.58f
-            val tideTop = swellH + windH
-            val tideH = size.height - tideTop
+            val tideH = rest * 0.4f
+            val windTop = tideH
+            val swellTop = tideH + windH
+            val tideTop = 0f
 
             // Un trait fin toutes les trois heures.
             for (h in 3..21 step 3) cells.indexOfFirst { h in hours[it.first].rawTime.hour..hours[it.last].rawTime.hour }.takeIf { it >= 0 }?.let { c ->
@@ -549,7 +578,8 @@ internal fun Day3DCurves(
             }
 
             // La houle : l'échelle ne descend jamais sous 4,5 m, une petite journée reste petite.
-            val top = 21.dp.toPx()
+            val swellH = size.height
+            val top = swellTop + 24.dp.toPx()
             val maxH = max(4.5, hours.maxOf { it.waveHeight })
             fun yS(v: Double) = swellH - 4.dp.toPx() - ((swellH - 4.dp.toPx() - top) * (v / maxH)).toFloat()
             val pts = hours.indices.map { Offset(xOf(hours[it].rawTime.hour + 0.5f), yS(hours[it].waveHeight)) }
@@ -583,12 +613,12 @@ internal fun Day3DCurves(
                 val x = pad + cellW * (c + 0.5f)
                 val color = windFeelColor(shown, beachFacing, surferLevel)
                 val a = (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(shown.windDirectionStr)) + 180f) % 360f
-                val at = Offset(x, swellH + 10.dp.toPx())
+                val at = Offset(x, windTop + 11.dp.toPx())
                 val s = (if (c == selK) 0.44f else 0.36f).dp.toPx()
                 rotate(a, at) {
                     drawPath(Path().apply { moveTo(at.x, at.y - 20f * s); lineTo(at.x + 14f * s, at.y + 18f * s); lineTo(at.x, at.y + 9f * s); lineTo(at.x - 14f * s, at.y + 18f * s); close() }, color)
                 }
-                put(SurfUnitsHelper.formatWindValue(windFeelKmh(shown), windUnit), x, swellH + 27.dp.toPx(), style(if (c == selK) 12.5f else 11f, if (c == selK) Color.White else color))
+                put(SurfUnitsHelper.formatWindValue(windFeelKmh(shown), windUnit), x, windTop + 29.dp.toPx(), style(if (c == selK) 12.5f else 11f, if (c == selK) Color.White else color))
             }
 
             // La marée : lissée à l'écran, car la nuit trois heures tiennent dans une case.
@@ -606,11 +636,13 @@ internal fun Day3DCurves(
                 val sg = n * 13f / 360f; val rr = (sg * 2.3f).toInt().coerceAtLeast(1)
                 val wk = FloatArray(2 * rr + 1) { exp(-((it - rr) * (it - rr)) / (2f * sg * sg)) }
                 val lv = FloatArray(n + 1) { x -> var s = 0f; var wt = 0f; for (q in -rr..rr) { s += raw[(x + q).coerceIn(0, n)] * wk[q + rr]; wt += wk[q + rr] }; s / wt }
-                val t0 = tideTop + 7.dp.toPx(); val amp = tideH - 13.dp.toPx()
+                val t0 = tideTop + 15.dp.toPx(); val amp = tideH - 29.dp.toPx()
                 val y: (Float) -> Float = { x -> val p = (x / step).coerceIn(0f, n.toFloat()); val i = p.toInt().coerceAtMost(n - 1); val f = p - i; t0 + amp * (1f - (lv[i] * (1 - f) + lv[i + 1] * f)) }
                 yT = y
                 val line = Path().apply { moveTo(0f, y(0f)); for (i in 1..n) lineTo(i * step, y(i * step)); lineTo(size.width, y(size.width)) }
-                drawPath(Path().apply { addPath(line); lineTo(size.width, size.height); lineTo(0f, size.height); close() }, Color(0x335AA9DD))
+                drawPath(Path().apply { addPath(line); lineTo(size.width, tideH); lineTo(0f, tideH); close() }, Color(0x335AA9DD))
+                drawLine(Color.White.copy(alpha = 0.12f), Offset(0f, tideH), Offset(size.width, tideH), 1.dp.toPx())
+                drawLine(Color.White.copy(alpha = 0.12f), Offset(0f, swellTop), Offset(size.width, swellTop), 1.dp.toPx())
                 drawPath(line, Color(0xFF8FCDF5), style = Stroke(1.9.dp.toPx()))
                 val sign = if (approxTide) "≈" else ""
                 val busy = listOfNotNull(selX, nowHour?.let { xOf(it) })
@@ -621,15 +653,15 @@ internal fun Day3DCurves(
                     val gap = 23.dp.toPx()
                     for (b in busy) if (abs(b - x) < gap) x = if ((x <= b && b - gap > 14.dp.toPx()) || b + gap > size.width - 14.dp.toPx()) b - gap else b + gap
                     val yy = y(x)
-                    put("$sign$mh:" + mm.toString().padStart(2, '0'), x, if (m.high) yy + 12.dp.toPx() else yy - 5.dp.toPx(), style(9.5f, Color(0xFFD5ECFB)))
+                    put("$sign$mh:" + mm.toString().padStart(2, '0'), x, if (m.high) yy - 5.dp.toPx() else yy + 12.dp.toPx(), style(9.5f, Color(0xFFD5ECFB)))
                 }
             }
 
             // L'heure choisie traverse tout, l'heure qu'il est reste marquée.
             if (selX != null) {
                 val y = pts[selectedIndex].y
-                drawLine(Color.White, Offset(selX, y), Offset(selX, swellH + 1.dp.toPx()), 1.4.dp.toPx())
-                drawLine(Color.White, Offset(selX, tideTop), Offset(selX, size.height), 1.4.dp.toPx())
+                drawLine(Color.White, Offset(selX, y), Offset(selX, swellH), 1.4.dp.toPx())
+                drawLine(Color.White, Offset(selX, tideTop + 2.dp.toPx()), Offset(selX, tideH), 1.4.dp.toPx())
                 drawCircle(Color(0xFF111111), 5.6.dp.toPx(), Offset(selX, y)); drawCircle(Color.White, 4.dp.toPx(), Offset(selX, y))
                 put(oneDecimal(hours[selectedIndex].waveHeight) + " m", selX, y - 8.dp.toPx(), style(12.5f))
             }
@@ -641,6 +673,23 @@ internal fun Day3DCurves(
                 }
                 if (selX != null) { val c = Offset(selX, y(selX)); drawCircle(Color(0xFF111111), 4.6.dp.toPx(), c); drawCircle(Color.White, 3.3.dp.toPx(), c) }
             }
+        }
+        // La pastille Modèles, près de la courbe (du côté où elle est basse) : verte si les modèles s'accordent, orange, rouge.
+        if (hours.size >= 2 && spot != null) {
+            val left = hours.take(8).maxOf { it.waveHeight } <= hours.takeLast(8).maxOf { it.waveHeight }
+            val swellTop = (Scene3D.curvesDp - 32f) * 0.4f + 32f
+            val tone = when { spot.modelSpread <= 0.0 -> Color(0xFF8EA3B0); spot.modelSpread < 0.2 -> Color(0xFF2BD47A); spot.modelSpread < MODELS_SPLIT_SPREAD -> Color(0xFFFF9A1F); else -> Color(0xFFFF5A55) }
+            Row(
+                modifier = Modifier.align(if (left) Alignment.TopStart else Alignment.TopEnd).padding(top = swellTop.dp, start = 4.dp, end = 4.dp)
+                    .clickable(onClick = onModels).padding(4.dp).clip(RoundedCornerShape(50)).background(Color(0xFF1B3340))
+                    .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(tone))
+                Spacer(modifier = Modifier.width(5.dp))
+                Text(tr("Modèles"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
+            }
+        }
         }
         // Les changements de temps de la journée, sur les mêmes cases.
         val marks = remember(cells, hours, sunrise, sunset) { weatherMarks(cells, hours, sunrise, sunset) }
@@ -660,7 +709,7 @@ private const val SIDE_DP = 4
 @Composable
 internal fun SceneTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = MaterialTheme.colorScheme.copy(surface = SCENE_DARK, onSurface = Color.White),
+        colorScheme = MaterialTheme.colorScheme.copy(surface = SCENE_CARD, onSurface = Color.White),
         typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content
     )
 }
