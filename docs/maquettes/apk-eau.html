@@ -9,7 +9,7 @@ svg{display:block;width:100%;max-width:448px;margin:0 auto;height:auto;touch-act
 <script>
 // Heures de la journée (case, position, houle, période, kJ, vent, direction d'où il vient, rafales, air, ciel, couleur). 6 h, 7 h, 8 h : valeurs relevées sur le téléphone ; le reste est inventé.
 const O='#ff9a1f',R='#ff6f5e',Y='#ffd633';
-const C=[[1,36,2.0,12,1250,9,'NO',18,8,'0,1 mm',O],[4,93,2.0,12,1260,10,'NO',20,8,'0,1 mm',O],[6,140,2.0,12,1264,17,'NNO',29,8,'0,1 mm',R],[7,188,2.0,13,1280,12,'N',24,10,'0,1 mm',O],[8,235,2.0,13,1278,6,'NNE',12,9,'27 %',O],[9,282,2.0,13,1270,7,'NE',13,9,'30 %',O],[10,330,2.0,13,1265,7,'NE',14,10,'35 %',Y],[11,377,2.0,13,1260,5,'ENE',10,11,'35 %',Y],[12,425,2.0,13,1255,4,'E',9,12,'40 %',Y],[13,472,2.0,13,1250,6,'SSE',12,12,'45 %',O],[14,519,2.0,13,1245,8,'S',15,13,'50 %',O],[15,566,2.0,13,1240,8,'S',15,13,'60 %',O],[16,614,1.9,13,1230,8,'SSO',16,12,'70 %',O],[17,661,1.9,13,1220,7,'S',14,11,'80 %',O],[18,708,1.9,13,1210,7,'S',14,11,'80 %',O],[20,802,1.9,13,1200,7,'S',15,10,'70 %',O],[23,851,1.8,12,1180,10,'SSE',19,9,'60 %',O]];
+const C=[[1,36,2.0,12,1250,9,'NO',18,8,'0,1 mm',O],[4,93,2.0,12,1260,10,'NO',20,8,'0,1 mm',O],[6,140,2.0,12,1264,17,'NNO',29,8,'0,1 mm',R],[7,188,2.0,13,1280,12,'N',24,10,'0,1 mm',O],[8,235,2.0,13,1278,6,'NNE',12,9,'27 %',O],[9,282,2.0,13,1270,7,'NE',13,9,'30 %',O],[10,330,2.0,13,1265,7,'NE',14,10,'35 %',Y],[11,377,2.0,13,1260,5,'ENE',10,11,'35 %',Y],[12,425,2.0,13,1255,4,'E',9,12,'40 %',Y],[13,472,2.0,13,1250,6,'SSE',12,12,'45 %',O],[14,519,2.0,13,1245,8,'S',15,13,'50 %',O],[15,566,2.0,13,1240,8,'S',15,13,'60 %',O],[16,614,1.9,13,1230,8,'SSO',16,12,'70 %',O],[17,661,1.9,13,1220,7,'S',14,11,'80 %',O],[18,708,1.9,13,1210,7,'S',14,11,'80 %',O],[19,755,1.9,13,1205,7,'S',14,10,'75 %',O],[20,802,1.9,13,1200,7,'S',15,10,'70 %',O],[22,851,1.8,12,1180,10,'SSE',19,9,'60 %',O]];
 const CARD=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
 const deg=d=>CARD.indexOf(d)*22.5;
 // côte à l'ouest : l'angle depuis la mer coupe en quatre sortes (DECISIONS.md)
@@ -20,6 +20,13 @@ const eau=v=>Math.round(Math.max(4,Math.min(38,v)));
 // vue globale : chaque tranche de la mer prend le vent de son heure
 const ventEn=x=>{if(essai!==null)return essai;let i=0;while(i<C.length-2&&x>X[i+1])i++;const t=Math.max(0,Math.min(1,(x-X[i])/(X[i+1]-X[i])));return C[i][5]+(C[i+1][5]-C[i][5])*t};
 const bandes=()=>{let o='';for(let x=14;x<882;x+=6)o+=`<svg x="${x}" y="1070" width="7" height="445" viewBox="${x} 1070 7 445" preserveAspectRatio="none"><image href="img/eau/v${eau(ventEn(x+3))}.webp" x="14" y="1070" width="868" height="445" preserveAspectRatio="none"/></svg>`;return o};
+const entete=()=>{let o='<rect x="104" y="152" width="792" height="86" fill="#0b1b22"/>';
+ ['Montalivet','Hourtin','Hossegor'].forEach((n,i)=>{const px=112+i*205;o+=`<rect x="${px}" y="169" width="195" height="52" rx="26" fill="${i?'#1f333e':'#86c5ea'}"/><text x="${px+97}" y="205" font-size="28" font-weight="700" text-anchor="middle" fill="${i?'#a9bac6':'#0b1f2c'}">${n}</text>`});
+ o+='<g transform="translate(772 195)" stroke="#e8eef4" stroke-width="4" stroke-linecap="round"><circle r="11" fill="#e8eef4" stroke="none"/>';
+ for(let k=0;k<8;k++)o+=`<path d="M0 -18 V-25" transform="rotate(${k*45})"/>`;
+ o+='</g><g transform="translate(848 195)" fill="none" stroke="#e8eef4" stroke-width="4"><circle r="6"/><circle r="17"/>';
+ for(let k=0;k<8;k++)o+=`<path d="M0 -17 V-24" stroke-width="8" transform="rotate(${k*45+22})"/>`;
+ return o+'</g>'};
 const taille=h=>h<0.8?'petite':h<1.8?'moyenne':h<3.2?'grosse':'enorme';
 const photo=c=>{const t=taille(c[2]),v=c[5]<8?'glassy':sorte(c[6]).replace('-',''),per=(v==='sideon'||v==='onshore')?'moyenne':c[3]<9?'courte':c[3]<13?'moyenne':'longue';
  return{nom:t+'-'+v+'-'+per,miroir:(v==='sideoff'||v==='sideon')&&Math.cos(deg(c[6])*Math.PI/180)>0}};
@@ -78,6 +85,7 @@ function draw(){const c=C[sel],x=X[sel],ph=null;
  s+=`<rect x="${x-23}" y="1519" width="46" height="128" rx="21" fill="#93dcff"/>`;
  s+=`<rect x="14" y="1601" width="868" height="6" fill="#5f7688"/><rect x="${sx(8.7)}" y="1601" width="${sx(17.48)-sx(8.7)}" height="6" fill="#ffc864"/>`;
  C.forEach((d,i)=>{const on=i===sel,px=X[i],jour=d[0]>=9&&d[0]<=17;
+  if(!on&&d[0]%2){s+=`<circle cx="${px}" cy="1604" r="4" fill="${jour?'#ffc864':'#a9bac6'}"/>`;return}
   s+=`<g stroke="#0b1624" stroke-width="${on?2.5:0}">${arrow(px,1541,d[6],d[10],.8)}</g>`;
   if(on)s+=`<text x="${px}" y="1571" font-size="17" font-weight="800" fill="#0b1f2c" text-anchor="middle">${d[6]}</text>`;
   s+=`<text x="${px}" y="1594" font-size="${on?25:23}" font-weight="${on?900:800}" fill="${on?'#0b1f2c':'#fff'}" text-anchor="middle">${d[5]}</text>`
@@ -85,6 +93,7 @@ function draw(){const c=C[sel],x=X[sel],ph=null;
    +`<text x="${px}" y="1636" font-size="21" font-weight="${on?900:700}" fill="${on?'#0b1f2c':jour?'#e8eef4':'#93a6b4'}" text-anchor="middle">${String(d[0]).padStart(2,'0')}</text>`});
  s+=T('☀ ↗ 8:42',30,1667,22,700,'#ffd58a','start',3)+T('☀ ↘ 17:29',866,1667,22,700,'#ffd58a','end',3);
  s+=`</g><image href="img/apk-bas.webp" x="0" y="1778" width="896" height="221"/>`;
+ s+=entete();
  document.getElementById('app').innerHTML=s;
  }
 const app=document.getElementById('app');
@@ -93,7 +102,7 @@ V.oninput=()=>{essai=+V.value;VV.textContent=essai+' km/h';draw()};
 document.getElementById('er').onclick=()=>{essai=null;VV.textContent="celui de l'heure";draw()};
 function pick(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(app.getScreenCTM().inverse());if(p.y<1030||p.y>1671)return;essai=null;VV.textContent="celui de l'heure";sel=X.reduce((b,v,i)=>Math.abs(v-p.x)<Math.abs(X[b]-p.x)?i:b,0);draw()}
 app.onpointerdown=e=>{app.setPointerCapture(e.pointerId);pick(e)};app.onpointermove=e=>{if(e.buttons)pick(e)};
-const STABLE=C.map(c=>c[2]),VS=C.map(c=>c[5]),GS=C.map(c=>c[7]),VB=[5,4,5,6,7,9,11,13,15,18,22,26,30,34,38,28,16],BOUGE=[0.8,0.9,1.1,1.3,1.6,1.9,2.3,2.7,3.0,3.1,2.9,2.5,2.1,1.8,1.5,1.2,1.0];
+const STABLE=C.map(c=>c[2]),VS=C.map(c=>c[5]),GS=C.map(c=>c[7]),VB=[5,4,5,6,7,9,11,13,15,18,22,26,30,34,38,33,28,16],BOUGE=[0.8,0.9,1.1,1.3,1.6,1.9,2.3,2.7,3.0,3.1,2.9,2.5,2.1,1.8,1.5,1.3,1.2,1.0];
 let bouge=false;document.getElementById('bouge').onclick=e=>{bouge=!bouge;C.forEach((c,i)=>{c[2]=(bouge?BOUGE:STABLE)[i];c[5]=(bouge?VB:VS)[i];c[7]=bouge?VB[i]+8:GS[i]});e.target.textContent=bouge?'Revenir à la journée réelle':'Voir une journée qui bouge';draw()};
 draw();
 </script></body></html>
