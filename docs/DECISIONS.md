@@ -201,3 +201,8 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - **Affichage Simple** : plus de titre (« Challengeant », « Bon »…) au-dessus de la phrase. La phrase seule, dans la couleur de la note, sous l'heure.
 - **Les 45 phrases validées** sont dans `docs/maquettes/phrases.html` (colonne « Proposé »). Les cas à part sont dits dans la phrase (« Trop gros pour toi, à voir sur place », « Trop petit pour toi »), et chaque niveau a sa phrase quand rien ne gêne (« Conditions parfaites, fonce ! », « Très bon : bonne taille, vent propre », « Bonne taille, vent propre »).
 - **Chaque phrase tient sur une ligne** : tester la longueur à chaque nouvelle phrase.
+
+## Écran principal : tout sans défiler, lisible en dix secondes (29 décembre 2026)
+- **Tout tient sur l'écran principal**, sans défiler vers le bas. Vaut aussi pour les maquettes.
+- **Un coup d'œil suffit** : les gens ne regardent pas une série entière, toutes les infos doivent se lire en dix secondes.
+- Le bas (la journée heure par heure) reste compact, la scène 3D garde la plus grande place.

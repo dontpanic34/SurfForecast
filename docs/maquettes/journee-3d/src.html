@@ -1,12 +1,12 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montalivet, une journée qui change</title><style>
-html,body{margin:0;background:#0d1a22;color:#fff;font-family:Inter,Roboto,system-ui,sans-serif;overflow-x:hidden}
+html,body{height:100%;overflow:hidden;margin:0;background:#0d1a22;color:#fff;font-family:Inter,Roboto,system-ui,sans-serif;overflow-x:hidden}
 #s{position:relative;width:896px;height:1795px;transform-origin:0 0}
 #s>*,#card>*{position:absolute}
 img{display:block;-webkit-user-drag:none;user-select:none}
 #card{left:14px;top:592px;width:868px;height:1016px;border-radius:32px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#sky{left:0;top:0;width:868px;height:386px}#mer{left:0;top:0;width:868px;height:660px}#g,#haut,.rep{z-index:2}#g{z-index:1}
-#rain{left:0;top:0;width:868px;height:660px;overflow:hidden;opacity:0}
+#sky{left:0;top:0;width:868px;height:386px}#mer{left:0;top:0;width:868px;height:698px}#g,#haut,.rep{z-index:2}#g{z-index:1}
+#rain{left:0;top:0;width:868px;height:698px;overflow:hidden;opacity:0}
 #rain div{position:absolute;left:-20%;top:-10%;width:140%;height:120%;background:url(__PLUIE__);animation:r linear infinite;transform:skewX(-11deg)}
 #rain div:nth-child(1){background-size:300px 441px;animation-duration:.75s;--h:441px;opacity:.75}
 #rain div:nth-child(2){background-size:190px 280px;animation-duration:.62s;--h:280px;opacity:.5}
@@ -14,6 +14,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #haut{left:8px;top:8px;width:852px;height:320px;--n:255,154,31}
 #haut>*{position:absolute;white-space:nowrap;text-shadow:0 2px 5px #000a,0 0 2px #0009}
 #vent{left:0;right:0;top:112px;text-align:center;font-size:54px;font-weight:700}#vent small{font-size:30px;font-weight:600}#vent svg{vertical-align:-6px;margin-right:14px}
+#bas{left:0;right:0;top:630px;height:68px;padding:26px 16px 0;box-sizing:border-box;background:linear-gradient(#0000,#06101899);display:flex;justify-content:space-between;font-size:23px;font-weight:600;text-shadow:0 2px 4px #000c,0 0 3px #000b;white-space:nowrap;z-index:2}
 .rep{transform:translateX(-50%);background:rgba(8,16,24,.62);border:5px solid rgb(var(--n));box-shadow:0 0 0 4px #05090e;border-radius:22px;padding:6px 20px 8px;text-align:center;white-space:nowrap;--n:255,154,31}
 .rep span{display:block;font-size:22px;color:#e3eaf0;line-height:26px}.rep b{font-size:48px;line-height:50px}.rep b small{font-size:28px;font-weight:600}
 .mot{left:14px;top:12px;border:2px solid #ffffff5a;background:#08101855;border-radius:22px;padding:5px 16px;font:600 25px Inter,Roboto,sans-serif;display:flex;gap:16px;align-items:flex-end}
@@ -25,7 +26,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .sep{width:2px;height:92px;top:128px;background:#ffffff33}
 svg{overflow:visible}
 .note{left:20px;top:1770px;font-size:20px;color:#8fa2b0}
-#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#jour{display:block;width:100%;background:#7cc3ec;color:#08141f;border:0;border-radius:14px;padding:13px;font:600 17px Inter,Roboto,sans-serif;margin-bottom:10px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}#oC{display:block;margin:4px 0 14px}#notes{display:flex;gap:5px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 11px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
+#essai{position:fixed;box-sizing:border-box;padding:8px 12px 10px;border-radius:14px;background:#0a151de0;font-size:14px;z-index:5}#essai label{display:grid;grid-template-columns:56px 1fr 52px;gap:8px;align-items:center;font-weight:600}#essai.plie{width:auto!important;padding:0;background:none}#essai.plie>:not(#pli){display:none}#pli{float:right;border:0;border-radius:10px;padding:7px 12px;background:#0a151dd0;color:#9fd8f7;font:600 13px Inter,Roboto,sans-serif}#essai output{text-align:right}#jour{display:block;width:100%;background:#7cc3ec;color:#08141f;border:0;border-radius:14px;padding:9px;font:600 15px Inter,Roboto,sans-serif}#essai input{width:100%;height:30px;margin:0;accent-color:#7cc3ec}#essai small{color:#9fb1bd}#oC{display:block;margin:2px 0 8px;font-size:12.5px}#notes{display:flex;gap:5px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 11px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
 <img src="__HAUT__" style="left:0;top:0;width:896px">
 <div id="card"><canvas id="sky"></canvas><canvas id="mer"></canvas><div id="rain"><div></div><div></div></div>
 <svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
@@ -33,12 +34,12 @@ svg{overflow:visible}
 <div class="met"><span id="mT"></span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph" id="ph">Gros, creux et puissant</div>
 <div id="vent"></div>
 </div>
-<div class="rep" id="rH"><span>Houle · <i id="kj" style="font-style:normal"></i> kJ</span><b><i id="vH" style="font-style:normal"></i> <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b></div>
+<div id="bas"><span id="mar"></span><b id="mei"></b></div><div class="rep" id="rH"><span>Houle · <i id="kj" style="font-style:normal"></i> kJ</span><b><i id="vH" style="font-style:normal"></i> <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b></div>
 <div class="rep" id="rT"><span>Période</span><b><i id="vT" style="font-style:normal"></i> <small>s</small></b></div></div>
 <img src="__BAS__" style="left:0;top:1610px;width:896px">
-</div><div id="essai"><b>Taille de la houle</b> <output id="oH"></output><input id="iH" type="range" min="0.2" max="6" step="0.1"><b>Période</b> <output id="oT"></output><input id="iT" type="range" min="4" max="20" step="1"><small id="oC"></small><button id="jour">Pause</button><small>Journée inventée pour l'essai, elle défile toute seule. Fais glisser ton doigt sur l'image pour choisir l'heure.</small></div><script>
+</div><div id="essai"><button id="pli">Masquer</button><b style="line-height:30px">Essai (journée inventée)</b><label>Houle<input id="iH" type="range" min="0.2" max="6" step="0.1"><output id="oH"></output></label><label>Période<input id="iT" type="range" min="4" max="20" step="1"><output id="oT"></output></label><small id="oC"></small><button id="jour">Pause</button></div><script>
 const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),stage=$('s');
-function fit(){const k=Math.min(innerWidth/896,.62);stage.style.transform=`translateX(${(innerWidth-896*k)/2}px) scale(${k})`;document.querySelector('#essai').style.top=1795*k+'px';document.body.style.height=1795*k+330+'px';}
+function fit(){const k=Math.min(innerWidth/896,innerHeight/1795,.62),x=(innerWidth-896*k)/2;stage.style.transform=`translateX(${x}px) scale(${k})`;const e=$('essai');e.style.left=x+26*k+'px';e.style.width=844*k+'px';e.style.bottom=innerHeight-576*k+'px';}
 fit();addEventListener('resize',fit);
 // 29 décembre, de 4 h à 21 h.
 const H0=4,N=18,X=h=>45+(h-H0)*47.35;
@@ -50,6 +51,9 @@ const cover=[5,5,10,15,20,12,10,25,45,70,95,100,100,85,50,35,20,8],
  HO=[1,1,1,1.1,1.2,1.4,1.8,2.2,2.6,2.9,3.3,3.9,4.4,4.3,4,3.6,3.1,2.8], PE=[9,9,9,9,10,11,13,14,14,13,12,12,12,12,12,12,13,13],
  NI=[3,3,3,3,3,4,5,6,3,3,1,0,0,1,2,2,2,2],
  PHR=['Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Trop petit pour bien marcher','Bonne taille, vent propre','Très bon : bonne taille, vent propre','Conditions parfaites, fonce !','Léger vent de travers','Le side-on gêne un peu','Le side-on abîme la vague','Onshore fort, ça ferme','Onshore très fort, mer démontée','Side-on fort, ça ferme','Gros, avec du vent de travers','Gros, avec du vent de travers','Gros, creux et puissant','Gros, creux et puissant'];
+// Marée : heures des pleines et basses mers, niveau de 0 (basse) à 1 (haute).
+const MAR=[[-3.4,1,''],[2.5,0,'2:30'],[9.08,1,'9:05'],[15.07,0,'15:04'],[21.62,1,'21:37'],[27.8,0,'']];
+const niveau=h=>{const k=MAR.findIndex(m=>m[0]>h),[a,u]=MAR[k-1],[b,v]=MAR[k];return u+(v-u)*(.5-.5*Math.cos(Math.PI*(h-a)/(b-a)));};
 const wcol=k=>wind[k]<=10?'#ffd83b':wind[k]<=20?'#ff9a1f':'#ff5a55';
 const RISE=8.7,SET=17.48;
 const at=(a,h)=>{const i=Math.max(0,Math.min(N-1,h-H0)),k=Math.min(N-2,i|0);return a[k]+(a[k+1]-a[k])*(i-k)};
@@ -58,7 +62,7 @@ const names=['N','NE','E','SE','S','SO','O','NO'];
 const smooth=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const [a,b]=p[i],[c,e]=p[i+1],m=(a+c)/2;d+=`C${m},${b} ${m},${e} ${c},${e}`;}return d;};
 const S=375; // l'horizon
 const Y=h=>694-h*13.5,sw=[[14,Y(HO[0])],...HO.map((h,k)=>[X(H0+k),Y(h)]),[882,Y(HO[N-1])]];
-const tide=[[14,824],[62,828],[262,800],[545,832],[836,802],[882,804]], TD=smooth(tide);
+const Ym=h=>820-32*niveau(h),TD='M'+Array.from({length:75},(_,k)=>{const h=H0-.66+k*.2475;return X(h).toFixed(1)+','+Ym(h).toFixed(1);}).join('L');
 let noteC=[1,.6,.12];
 // Couleurs exactes de l'appli (ScoreBands.kt, ScoreBand.color())
 const NOTES=[['Mauvais','155,28,49','Le vent de travers abîme la vague',1],['Médiocre','229,57,53','Beaucoup de clapot, mer hachée',1],['À part','255,154,31','Gros, creux et puissant',2],['Correct','255,210,31','Quelques rafales gênent',2],['Bon','26,156,130','Bonne taille, vent propre',3],['Très bon','43,212,122','Très bon : bonne taille, vent propre',3],['Parfait','15,138,82','Conditions parfaites, fonce !',3]];
@@ -74,8 +78,8 @@ function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)r
  const from=(dir[i]+180)%360;const wc=wcol(i);$('vent').innerHTML=`<svg width="50" height="54" viewBox="-20 -22 40 44"><path transform="rotate(${dir[i]})" d="M0-20L14 18 0 9-14 18Z" fill="${wc}" stroke="#0a141c" stroke-width="3" paint-order="stroke"/></svg>${names[Math.round(from/45)%8]} ${wv(i)} <small>km/h</small> <small>raf. ${force===null?gust[i]:Math.round(force*1.4)}</small>`;
  const g=[];
  g.push(`<defs><pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#141a30"/><rect width="2" height="8" fill="#4a4f78"/></pattern><pattern id="pe" x="14" y="786" width="868" height="126" patternUnits="userSpaceOnUse"><image href="__MER__" width="868" height="245" preserveAspectRatio="none"/></pattern><pattern id="ps" x="14" y="800" width="868" height="112" patternUnits="userSpaceOnUse"><image href="__SABLE__" width="868" height="112" preserveAspectRatio="none"/></pattern><linearGradient id="gh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a8c97" stop-opacity=".75"/><stop offset="1" stop-color="#0d3a47" stop-opacity=".55"/></linearGradient></defs>`);
- g.push('<rect x="14" y="602" width="868" height="414" fill="#0e1d26"/><rect x="14" y="600" width="868" height="3" fill="#ffffff22"/><rect x="14" y="772" width="868" height="94" fill="url(#pe)"/>');
- g.push(`<path d="${TD}V866H14Z" fill="url(#ps)"/><path d="${TD}" fill="none" stroke="#fff" stroke-width="4"/>`);
+ g.push('<rect x="14" y="602" width="868" height="414" fill="#0e1d26"/><rect x="14" y="600" width="868" height="3" fill="#ffffff22"/>');
+ g.push(`<path d="${TD}V828H14Z" fill="#5aa9dd" fill-opacity=".20"/><path d="${TD}" fill="none" stroke="#8fcdf5" stroke-width="4"/>`);
  const mk=k=>[1,HO.indexOf(Math.max(...HO)),N-2].includes(k);
  g.push(`<path d="${sw.map((p,k)=>{if(!k)return'M'+p;const a=sw[k-1],m=(a[0]+p[0])/2;return`C${m},${a[1]} ${m},${p[1]} ${p}`;}).join('')}V700H14Z" fill="url(#gh)"/>`);
  const seg=[];for(let k=0;k<sw.length-1;k++){const [ax,ay]=sw[k],[cx,cy]=sw[k+1],m=(ax+cx)/2;seg.push([`M${ax},${ay}C${m},${ay} ${m},${cy} ${cx},${cy}`,ax,cx,k]);}
@@ -85,26 +89,26 @@ function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)r
  const T=(x,y,t,s=21,a='middle',c='#fff')=>g.push(`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="600" stroke="#0a1820" stroke-width="4" stroke-opacity=".55" paint-order="stroke">${t}</text>`);
 
  // La meilleure plage de la journée, d'après les notes.
- {const m=Math.max(...NI.map((n,k)=>n>=4&&n<=6?n:0));if(m){let a=NI.indexOf(m),b=a;while(NI[a-1]>=4)a--;while(NI[b+1]>=4)b++;T(448,588,'Meilleur moment : '+(H0+a)+' h à '+(H0+b+1)+' h',25,'middle','#fff');}}
+ {const m=Math.max(...NI.map((n,k)=>n>=4&&n<=6?n:0));if(m){let a=NI.indexOf(m),b=a;while(NI[a-1]>=4)a--;while(NI[b+1]>=4)b++;$('mei').textContent='Meilleur moment : '+(H0+a)+' h à '+(H0+b+1)+' h';}}
  {const mx=HO.indexOf(Math.max(...HO));for(const k of[1,mx,N-2])if(Math.abs(k-i)>1)T(X(H0+k),Y(HO[k])-11,vg(HO[k])+' m',21);}
  wind.forEach((v,k)=>{const c=wcol(k),z=k===i,xx=X(H0+k);g.push(`<path transform="translate(${xx},724) rotate(${dir[k]}) scale(${z?1.45:1.05})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`);T(xx,760,v,z?27:21,'middle',z?'#fff':c);});
- T(62,806,'2:30',20);T(318,794,'9:05',20);T(545,810,'15:04',20);T(780,794,'21:37',20);T(690,800,'🌡️ 12°',20);
- g.push(`<path id="td" d="M296 832Q400 850 520 860" fill="none"/><text font-size="20" font-weight="700" fill="#fff" stroke="#3a2c18" stroke-width="3" stroke-opacity=".5" paint-order="stroke"><textPath href="#td">Descendante • 78</textPath></text>`);
- for(const [ax,ay,up] of [[62,828,0],[262,800,1],[545,832,0],[836,802,1]])g.push(`<path transform="translate(${ax},${ay+2}) scale(.85,${up?.85:-.85})" d="M0-13L13 1H6V12H-6V1H-13Z" fill="#fff" stroke="#26343a" stroke-width="2"/>`);
+ for(const [h,u,t] of MAR)if(t&&h>=H0-.3){if(Math.abs(X(h)-x)>44)T(Math.min(846,X(h)),u?812:806,t,20,'middle','#d5ecfb');}T(26,794,'Marée',19,'start','#9fc3db');
  const y=Y(HO[i]);
- g.push(`<path d="M${x} ${y}V702M${x} 768V872" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(40,Math.min(856,x)),y-15,vg(HO[i])+' m',26);
- g.push(`<circle cx="385" cy="815" r="8" fill="#2ecc71" stroke="#fff" stroke-width="3"/>`);T(400,802,'Now',19,'middle','#45e07f');
+ g.push(`<path d="M${x} ${y}V702M${x} 768V832" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#111" stroke-width="4"/>`);T(Math.max(40,Math.min(856,x)),y-15,vg(HO[i])+' m',26);
+ g.push(`<circle cx="385" cy="${Ym(11.18)}" r="8" fill="#2ecc71" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${Ym(H0+i)}" r="8" fill="#fff" stroke="#111" stroke-width="3"/>`);if(Math.abs(x-385)>50)T(400,Ym(11.18)-10,'Now',18,'start','#45e07f');
+ {const h=H0+i,m=MAR.find(q=>q[0]>h+.01);$('mar').innerHTML=(m[1]?'Marée ↑ haute à ':'Marée ↓ basse à ')+(m[2]||'3:45')+' · coef 78 · eau 12°';}
  // La bande du jour : le temps heure par heure.
- g.push(`<rect x="14" y="866" width="868" height="150" fill="#13242e"/><rect x="${x-24}" y="868" width="48" height="66" rx="12" fill="#7cc3ec" opacity=".22"/>`);
+ g.push('<g transform="translate(0,-38)">');g.push(`<rect x="14" y="866" width="868" height="150" fill="#13242e"/><rect x="${x-24}" y="868" width="48" height="66" rx="12" fill="#7cc3ec" opacity=".22"/>`);
  for(let k=0;k<N;k++){const h=H0+k,xx=X(h);g.push(`<text x="${xx}" y="900" text-anchor="middle" font-size="31">${icon(k)}</text>`);
   const l=Math.max(0,Math.sin(Math.PI*(h+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-21}" y="910" width="42" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:(k<2||k>16)?'url(#ha)':'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);}
  for(const h of[6,12,15,21])if(Math.abs(h-H0-i)>1)T(X(h),950,h+' h',21,'middle','#9fb1bd');
  if(Math.abs(x-X(RISE))>85)T(X(RISE),950,'☀︎ 8 h 42',21,'middle','#ffc957');if(Math.abs(x-X(SET))>85)T(X(SET),950,'17 h 29 ☾',21,'middle','#ff8f5a');
  {const c=Math.max(50,Math.min(846,x));g.push(`<rect x="${c-37}" y="928" width="74" height="32" rx="12" fill="#92dcfb"/><text x="${c}" y="952" text-anchor="middle" font-size="24" font-weight="700" fill="#08141f">${H0+i} h</text>`);}
- $('g').innerHTML='<g transform="translate(0,56)">'+g.join('')+'</g>';tint();}
+ $('g').innerHTML='<g transform="translate(0,94)">'+g.join('')+'</g></g>';tint();}
 let auto=!Q.has('h');for(const k of['iH','iT'])$(k).oninput=()=>{const h=+$('iH').value,p=+$('iT').value;lire(false);essai=[h,p];chiffres(sel);};
 const lire=x=>{auto=x;if(x){essai=null;sel=-1;}$('jour').textContent=x?'Pause':'Faire défiler la journée';};
 $('jour').onclick=()=>{if(!auto&&hour>=H0+N-1.05)hour=H0;lire(!auto);};lire(auto);
+$('pli').onclick=()=>{$('pli').textContent=$('essai').classList.toggle('plie')?'Essai':'Masquer';};
 const card=$('card');let down=false;
 const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0+N-1,H0+((e.clientX-r.left)/r.width*868+14-45)/47.35));ui();};
 card.onpointerdown=e=>{lire(false);down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
@@ -269,8 +273,8 @@ const LIT=`uniform sampler2D tA,tB;uniform vec2 dim;
 float un(vec2 c){return c.x+c.y/255.;}
 vec4 A(vec2 k){return texture2D(tA,(clamp(k,vec2(0.),dim-1.)+.5)/dim);}
 vec4 Bb(vec2 k){return texture2D(tB,(clamp(k,vec2(0.),dim-1.)+.5)/dim);}`;
-const seaVS=`attribute vec2 a,u,g;uniform mat4 m;varying vec3 P;varying vec2 B;varying vec3 HN;varying vec4 SW;varying float BK;${LIT}
-void main(){vec4 q=A(u),r=Bb(u);float y=un(q.xy)*60.;B=a;P=vec3(a.x,y,a.y-q.z*50.);gl_Position=m*vec4(P,1.);
+const seaVS=`attribute vec2 a,u,g;uniform mat4 m;varying vec3 P;varying vec2 B;varying vec3 HN;varying vec4 SW;varying float BK;uniform float TZ;${LIT}
+void main(){vec4 q=A(u),r=Bb(u);float y=un(q.xy)*60.;B=a;P=vec3(a.x,y,a.y-q.z*50.+TZ);gl_Position=m*vec4(P,1.);
   SW=vec4(un(r.xy)*128.-20.,q.w,0.,r.z*2.);BK=r.w*2.;
   HN=vec3(y,(un(A(u+vec2(1.,0.)).xy)-un(A(u-vec2(1.,0.)).xy))*60./g.x,(un(A(u+vec2(0.,1.)).xy)-un(A(u-vec2(0.,1.)).xy))*60./g.y);}`;
 const seaFS=`precision highp float;varying vec3 P;varying vec2 B;varying vec3 HN;varying vec4 SW;varying float BK;uniform sampler2D grain;uniform vec3 eye,JR,HZ;uniform float hole,GR;${NOISE}${BASE}uniform vec4 KX,CY;
@@ -396,7 +400,9 @@ vec3 photo(){
   float near=(1.-smoothstep(300.,398.,abs(P.x)))*smoothstep(-620.,-500.,P.y);
   if(near>0.) c=mix(c, ud.y<0.?vec3(.66,.58,.46):texture2D(img,clamp(ud,0.,1.)).rgb, near);
   c*=vec3(.93,.91,.88);
-  c=mix(c,c*vec3(.72,.70,.68),smoothstep(-30.,-4.,P.y));
+  vec3 sable=vec3(.70,.61,.48)*(.93+.10*sin(P.y*.55+2.*sin(P.x*.05))*sin(P.x*.021+P.y*.13));
+  c=mix(c,sable,smoothstep(-34.,-16.,P.y));
+  c*=mix(vec3(1.),vec3(.66,.67,.70),smoothstep(-14.,2.,P.y));
   return c*JR;
 }`;
 const landFS=PHOTO+`varying float Y;void main(){gl_FragColor=vec4(photo(),1.);}`;
@@ -405,13 +411,13 @@ const bFS=PHOTO+`varying float S;void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 // Embruns : chaque point se pose sur la crête la plus proche, s'envole et part avec le vent.
-const eVS=`attribute vec3 a;attribute vec2 u;uniform mat4 m;uniform vec3 eye;uniform float px,t,H,W;uniform vec2 WD;varying float A0;${LIT}
+const eVS=`attribute vec3 a;attribute vec2 u;uniform mat4 m;uniform vec3 eye;uniform float px,t,H,W,TZ;uniform vec2 WD;varying float A0;${LIT}
 void main(){
   float life=1.3+a.z*1.5, g=fract(t/life+a.z*17.)*life, f=min(W/45.,1.3);
   vec4 q=A(u),r=Bb(u); float d=fract(un(r.xy)*128.+.5)-.5, st=q.w, amp=r.z*2.;
   float br=smoothstep(.02,.3,st)*(1.-smoothstep(.75,1.,st))*(1.-smoothstep(.05,.13,abs(d)));
   float up=(1.6+1.7*H)*(.4+a.z)*(.45+f);
-  vec3 o=vec3(a.x+WD.x*W*.30*g, un(q.xy)*60.+up*g-2.6*g*g+.4, a.y-q.z*30.+WD.y*W*.30*g);
+  vec3 o=vec3(a.x+WD.x*W*.30*g, un(q.xy)*60.+up*g-2.6*g*g+.4, a.y-q.z*30.+WD.y*W*.30*g+TZ);
   gl_Position=m*vec4(o,1.); if(br<.01)gl_Position=vec4(2.,2.,2.,1.);
   gl_PointSize=clamp(px*(1.1+3.4*g*(.4+f))*(.6+.25*H)/length(eye-o),1.,60.);
   A0=br*smoothstep(0.,.12,g)*(1.-smoothstep(.35,1.,g/life))*clamp(.05+.55*f*(.7+.3*WD.y)+.05*H,0.,.5)*smoothstep(.2,.8,H)*step(.05,o.y);
@@ -449,8 +455,8 @@ const grain=gl.createTexture();{let s=5;const px=new Uint8Array(65536);for(let i
   gl.bindTexture(3553,grain);gl.texImage2D(3553,0,6409,256,256,0,6409,5121,px);for(const [k,v] of [[10241,9729],[10240,9729],[10242,10497],[10243,10497]])gl.texParameteri(3553,k,v);}
 
 // Le repère : un trait qui part de la surface. Son pied monte et descend avec la vague (relue dans l'image du calcul).
-const pVS=`attribute vec2 k;uniform mat4 m;uniform vec2 a,u,px;uniform float top,ty;varying vec2 q;varying float Tq;${LIT}
-void main(){float y=un(A(u).xy)*60.;vec4 c=m*vec4(a.x,y,a.y,1.);vec2 b=c.xy/c.w;q=k;Tq=ty;
+const pVS=`attribute vec2 k;uniform mat4 m;uniform vec2 a,u,px;uniform float top,ty,TZ;varying vec2 q;varying float Tq;${LIT}
+void main(){float y=un(A(u).xy)*60.;vec4 c=m*vec4(a.x,y,a.y+TZ,1.);vec2 b=c.xy/c.w;q=k;Tq=ty;
  gl_Position=vec4(ty<.5?vec2(b.x+k.x*px.x*4.5,mix(b.y,top,k.y*.5+.5)):b+k*px*(ty<1.5?vec2(46.,15.):vec2(17.)),0.,1.);}`;
 const pFS=`precision mediump float;varying vec2 q;varying float Tq;uniform vec3 col;void main(){float r=length(q);vec4 c;
  if(Tq<.5){c=abs(q.x)<.5?vec4(1.):vec4(.02,.04,.06,.85);}
@@ -459,7 +465,7 @@ const pFS=`precision mediump float;varying vec2 q;varying float Tq;uniform vec3 
  gl_FragColor=c;}`;
 // Le surfeur : assis au large de la zone de déferlement, il part avec chaque vague puis y retourne. Il est agrandi autant
 // que les vagues (1,8 fois), donc le rapport entre lui (1,75 m) et la vague est le bon.
-const sVS=`attribute vec2 k;uniform mat4 m;uniform float c0,dr,zL,zE,mode;uniform vec2 pj;varying vec2 q;varying float al;${LIT}
+const sVS=`attribute vec2 k;uniform mat4 m;uniform float c0,dr,zL,zE,mode,TZ;uniform vec2 pj;varying vec2 q;varying float al;${LIT}
 float rang(float z){return 95.+(330.-z)/2.17877;}
 float hp(vec2 k){return un(Bb(k).xy)*128.;} float hh(vec2 k){return un(A(k).xy)*60.;}
 float phase(vec2 g){vec2 i=floor(g),f=g-i;return mix(mix(hp(i),hp(i+vec2(1.,0.)),f.x),mix(hp(i+vec2(0.,1.)),hp(i+1.),f.x),f.y);}
@@ -468,7 +474,7 @@ void main(){
   float a=phase(vec2(c0,rang(zL))),but=floor(a)-.035,z=zE-9.,av=a,zv=zL;
   for(int i=1;i<150;i++){float zi=zL-float(i)*1.5;if(zi<zE-8.)break;float p=phase(vec2(c0+dr*(zL-zi),rang(zi)));if(p<=but){z=mix(zi,zv,clamp((but-p)/max(av-p,.0001),0.,1.));break;}av=p;zv=zi;}
   float glisse=smoothstep(zE-2.,zE+8.,z); if(mode>.5){z=zL;al=1.-glisse;}else al=glisse;
-  float c=c0+dr*(zL-z);vec4 p=m*vec4(-482.+c*964./149.,haut(vec2(c,rang(z))),z-3.,1.);
+  float c=c0+dr*(zL-z);vec4 p=m*vec4(-482.+c*964./149.,haut(vec2(c,rang(z))),z-3.+TZ,1.);
   q=vec2((dr>0.?-k.x:k.x)*.25+.25+.5*mode,.5-k.y*.5);
   gl_Position=p+vec4(k.x*2.34*pj.x,(k.y*.5+.42)*4.68*pj.y,0.,0.);if(al<.01)gl_Position=vec4(2.,2.,2.,1.);
 }`;
@@ -493,7 +499,7 @@ let sea,emb,sim,pin,surfeur,land,bati,trees,pret=false;const kb=buf(new Float32A
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 
 // Œil posé au-dessus du bord, l'horizon calé sur celui du ciel (y=S dans la carte).
-const HC=660,FY=1700/330,eye=[10,7.5,-54],yaw=.06,pitch=Math.atan((S-HC/2)/(HC/2*FY));
+const HC=698,FY=1700/349,eye=[10,7.5,-54],yaw=.06,pitch=Math.atan((S-HC/2)/(HC/2*FY));
 const MV=(()=>{const f=[-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)],s=norm(cross(f,[0,1,0])),u=cross(s,f),fx=FY/(868/HC),n=8,F=30000,A=(F+n)/(n-F),B=2*F*n/(n-F);
  const V=[[...s,-dot(s,eye)],[...u,-dot(u,eye)],[-f[0],-f[1],-f[2],dot(f,eye)],[0,0,0,1]],P=[[fx,0,0,0],[0,FY,0,0],[0,0,A,B],[0,0,-1,0]],M=new Float32Array(16);
  for(let r=0;r<4;r++)for(let c=0;c<4;c++){let x=0;for(let k=0;k<4;k++)x+=P[r][k]*V[k][c];M[c*4+r]=x;}return M;})();
@@ -521,7 +527,7 @@ function draw(t){if(!pret)return;const H=houle,T=periode,cp=comps(T);if(!CY){con
  gl.clearColor(0,0,0,0);gl.clear(16640);const L=lumiere(),W=at(vents1,shown),d=norm([at(DV.map(v=>v[0]),shown),at(DV.map(v=>v[1]),shown)]);
  const clean=()=>{for(let i=0;i<6;i++)gl.disableVertexAttribArray(i);},at2=(p,n,b,z)=>{const l=gl.getAttribLocation(p,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.bindBuffer(34962,b);gl.vertexAttribPointer(l,z,5126,false,0,0);};
  const reg=(p,g)=>{gl.useProgram(p);const U=n=>gl.getUniformLocation(p,n);gl.uniform1f(U('t'),t);gl.uniform2fv(U('WD'),d);gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);
-  gl.uniform1f(U('H'),H);gl.uniform1f(U('HB'),casse(H,T));gl.uniform1f(U('T'),T);gl.uniform1f(U('W'),W);gl.uniform3fv(U('eye'),eye);gl.uniformMatrix4fv(U('m'),false,MV);gl.uniform2fv(U('dim'),g.dim);gl.uniform3fv(U('JR'),L.jr);gl.uniform3fv(U('HZ'),L.hz);gl.uniform1f(U('GR'),L.gris);
+  gl.uniform1f(U('TZ'),22-32*niveau(shown));gl.uniform1f(U('H'),H);gl.uniform1f(U('HB'),casse(H,T));gl.uniform1f(U('T'),T);gl.uniform1f(U('W'),W);gl.uniform3fv(U('eye'),eye);gl.uniformMatrix4fv(U('m'),false,MV);gl.uniform2fv(U('dim'),g.dim);gl.uniform3fv(U('JR'),L.jr);gl.uniform3fv(U('HZ'),L.hz);gl.uniform1f(U('GR'),L.gris);
   gl.activeTexture(33987);gl.bindTexture(3553,p===sim?null:g.tx[0].t);gl.activeTexture(33988);gl.bindTexture(3553,p===sim?null:g.tx[1].t);gl.activeTexture(33986);gl.bindTexture(3553,grain);gl.activeTexture(33984);gl.uniform1i(U('tA'),3);gl.uniform1i(U('tB'),4);gl.uniform1i(U('grain'),2);return U;};
  for(const g of [seaG,nearG]){clean();const U=reg(sim,g);at2(sim,'a',g.vb,2);at2(sim,'u',g.ub,2);gl.disable(3042);gl.disable(2929);gl.viewport(0,0,...g.dim);g.tx.forEach((x,i)=>{gl.bindFramebuffer(36160,x.f);gl.uniform1f(U('pass'),i);gl.drawArrays(0,0,g.dim[0]*g.dim[1]);});gl.bindFramebuffer(36160,null);}
  gl.viewport(0,0,w,h);gl.enable(2929);gl.disable(3042);
