@@ -5,6 +5,7 @@
 
 État : maquette mise à jour, rien dans l'appli, pas d'APK.
 
+- Le mot « HOULE » à droite de la courbe est retiré (gen39).
 - Chiffres sur la plage sans blocs, disposition B par défaut (choisie par le propriétaire) ; direction du vent sous sa flèche, dans la même couleur ; plus de « N ».
 - La ligne de chiffres se déplace et change de taille en entier (appui long), « Remettre en place ».
 - Carte marée / vent / houle : plus de « Marée » ni « Montante / Descendante », pastille Modèles à la place ; plus de lignes verticales ; flèche de l'heure choisie qui monte, avec direction et trait, les autres un quart plus petites ; échelle 1 à 4 m tassée au-delà de 2,50 m ; poignée qui agrandit marée, vent et houle ensemble.
