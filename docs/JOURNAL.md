@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 29 décembre 2026
+- Retours sur la 1013 corrigés et poussés sur `unified` (courbe de marée à l'endroit avec flèches, mention le long de la courbe, mer jusqu'aux bords, bande des vents et barre du bas resserrées).
 - Marée : « Montante • 78 » écrit une seule fois sur la partie de la courbe en cours (demande du propriétaire), poussé sur `unified`.
 - Version horizon + plan d'eau codée et poussée sur `unified` (détail dans le journal de `unified`) avec les retouches : ligne d'ensoleillement retirée, plus de « side-off » dans le vent, direction devant le chiffre, rafale après l'unité, axe régulier. Site non touché. Le propriétaire va regarder la vue avancée.
 - `apk-eau.html` après retour : marée et heures des vents sur le même axe (la 9:05 tombait sous 8 h) ; bande du bas en colonnes « heure, flèche, force » avec « km/h » à gauche ; points sans vent supprimés ; la ligne du jour passe tout en bas, du lever au coucher, avec ses deux horaires à ses bouts.

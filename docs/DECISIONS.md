@@ -17,6 +17,7 @@
 - **Pluie** : on garde le dessin actuel, seulement plus visible, avec des fondus d'apparition et de disparition. Pas de gouttes ni de traînées.
 - **Vent** : toujours heure par heure, aucune option de pas. Même flèche (pointe fine du déroulé, agrandie) dans le déroulé et la semaine. L'heure choisie descend un peu et est soulignée.
 - **Vent en affichage Simple, page Jour** (rappelé le 29 décembre 2026) : un vent et son heure toutes les 2 heures (heures paires), plus l'heure choisie, à intervalles égaux sur 24 h (plus de blocs de nuit sur cette page).
+- **Courbe de marée** (29 décembre 2026) : mer haute en haut, comme un graphique ; flèche vers le haut à la pleine mer, vers le bas à la basse mer.
 - **Échelle de houle** : fixe (2 m à une hauteur fixe, resserrée au-delà), jamais ajustée à la houle du jour ; les graduations s'arrêtent à la houle atteinte.
 - **Marée** : une ligne sous la jauge avec le coefficient et les deux marées qui correspondent le mieux aux heures d'ensoleillement ; repères sur la ligne des heures.
 - **Thème** : un seul bouton « Thème » dans la barre du bas, l'icône montre le thème vers lequel on bascule.
