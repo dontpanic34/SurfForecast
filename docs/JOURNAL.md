@@ -1,6 +1,13 @@
 # Journal des modifications
 
 
+## APK 1.0.1014 (unified) : retours sur la 1013
+
+- Marée : la courbe se lit comme un graphique (mer haute en haut) ; « ↑ » à la pleine mer, « ↓ » à la basse mer ; « Montante • 78 » suit l'heure choisie et ses lettres épousent la courbe.
+- La mer va jusqu'aux bords de l'encart.
+- Bande des vents resserrée, « km/h » sous le premier chiffre ; bande sombre sous le sable supprimée (défaut de mise en page), moins de vide au-dessus de la barre du bas.
+- Barre du bas (Jour, +, Semaine) plus petite.
+
 ## APK 1.0.1013 (unified) : « Montante • 78 » sur la marée en cours
 
 - La mention est écrite une seule fois, le long de la partie de la courbe en cours (heure actuelle aujourd'hui, heure choisie un autre jour). Elle remplace « ↗ coef 78 » en bas à droite. « Now » s'écrit au-dessus de son point.

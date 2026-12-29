@@ -71,7 +71,7 @@ import kotlin.math.sin
 private const val SELECTED_WIND_DROP = 9 // la colonne de vent de l'heure choisie descend de ce nombre de dp pour la repérer
 private const val WIND_ROW_H = 46 + SELECTED_WIND_DROP
 // Simple : deux lignes, en haut le vent de l'heure choisie (seul sur sa ligne), dessous les autres heures.
-private const val SIMPLE_WIND_BAND_DP = 84 // Simple : la bande des vents sous la mer (heure, flèche, force)
+private const val SIMPLE_WIND_BAND_DP = 66 // Simple : la bande des vents sous la mer (heure, flèche, force)
 
 private const val SIMPLE_TIDE_DP = 52f
 private const val PLOT_TOP = 18      // haut de la zone de courbe (dp)
@@ -156,7 +156,7 @@ fun DailyTimelineCard(
         // Simple, page Jour : la journée descend jusqu'à la barre du bas (le graphique prend la place qui restait vide).
         modifier = modifier.fillMaxWidth().onGloballyPositioned { c ->
             if (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab != "day" || CardGear.open != null || DayFill.listBottomY <= 0f) return@onGloballyPositioned
-            val gapPx = DayFill.listBottomY - c.boundsInRoot().bottom - with(fillDensity) { 22.dp.toPx() }
+            val gapPx = DayFill.listBottomY - c.boundsInRoot().bottom - with(fillDensity) { 4.dp.toPx() }
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
             if (abs(next - DayFill.extraDp) > 1.5f) DayFill.extraDp = next
         },
@@ -594,9 +594,9 @@ private fun DailyTimelineBody(
                         val shore = SkyGraphSettings.simpleBg == "P"
                         // Posée sur le bas de la mer (hauteur nulle dans la colonne, dessinée vers le haut) : l'eau de la houle continue
                         // au-dessus, et descend sur un sable fixe ; plus la mer est haute, plus l'eau couvre le sable (retour du propriétaire).
-                        Canvas(modifier = Modifier.fillMaxWidth().height(SIMPLE_TIDE_DP.dp).layout { m, c ->
+                        Canvas(modifier = Modifier.fillMaxWidth().layout { m, c ->
                             val pl = m.measure(c); layout(pl.width, 0) { pl.place(0, -pl.height) }
-                        }) {
+                        }.height(SIMPLE_TIDE_DP.dp)) {
                             val left = 0f; val right = size.width
                             // Le niveau relevé à chaque pixel puis lissé SUR L'ÉCRAN (moyenne en cloche) : la nuit, 3 h tiennent dans
                             // une case, et sans ce lissage la courbe s'y pliait en V. Hauteur fixe, quel que soit le coefficient.
@@ -612,7 +612,7 @@ private fun DailyTimelineBody(
                             val wk = FloatArray(2 * rr + 1) { kotlin.math.exp(-((it - rr) * (it - rr)) / (2f * sg * sg)) }
                             val lv = FloatArray(n + 1) { x -> var s = 0f; var w = 0f; for (d in -rr..rr) { val k = wk[d + rr]; s += raw[(x + d).coerceIn(0, n)] * k; w += k }; s / w }
                             val top = 5.dp.toPx(); val amp = 26.dp.toPx()
-                            fun yX(x: Float): Float { val xi = x.coerceIn(0f, n.toFloat()); val i = xi.toInt().coerceAtMost(n - 1); val u = xi - i; return top + amp * (lv[i] * (1 - u) + lv[i + 1] * u) }
+                            fun yX(x: Float): Float { val xi = x.coerceIn(0f, n.toFloat()); val i = xi.toInt().coerceAtMost(n - 1); val u = xi - i; return top + amp * (1f - (lv[i] * (1 - u) + lv[i + 1] * u)) }
                             fun yAt(h: Float) = yX(xOf(h.coerceIn(0f, 24f)))
                             val line = Path()
                             for (x in 0..n step 2) { val y = yX(x.toFloat()); if (x == 0) line.moveTo(0f, y) else line.lineTo(x.toFloat(), y) }
@@ -648,7 +648,7 @@ private fun DailyTimelineBody(
                             drawPath(line, Color.White.copy(alpha = 0.85f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.6.dp.toPx()))
                             for (m in tideMarks) {
                                 val mh = m.hour.toInt(); val mm = ((m.hour - mh) * 60).roundToInt().coerceAtMost(59)
-                                val txt = approx + mh + ":" + mm.toString().padStart(2, '0')
+                                val txt = (if (m.high) "↑ " else "↓ ") + approx + mh + ":" + mm.toString().padStart(2, '0')
                                 val w = textMeasurer.measure(txt, markStyle).size.width.toFloat()
                                 var tx = (xOf(m.hour) - w / 2f).coerceIn(left + 2.dp.toPx(), right - w - 2.dp.toPx())
                                 // L'heure de marée s'écarte des points Now et de l'heure choisie au lieu de passer dessous.
@@ -659,9 +659,7 @@ private fun DailyTimelineBody(
                                         tx = if (dx - gap - w >= left + 2.dp.toPx()) dx - gap - w else dx + gap
                                     }
                                 }
-                                // Une basse mer en bas à droite passerait sur le coef : son heure passe au-dessus de la courbe.
-                                val onCoef = !m.high && tx + w > right - 78.dp.toPx()
-                                val y = if (m.high || onCoef) yAt(m.hour) - 4.dp.toPx() else yAt(m.hour) + 12.dp.toPx()
+                                val y = if (m.high) yAt(m.hour) - 4.dp.toPx() else yAt(m.hour) + 12.dp.toPx()
                                 drawText(textMeasurer, txt, Offset(tx, y - textMeasurer.measure(txt, markStyle).firstBaseline), style = markStyle)
                             }
                             fun upAt(h: Float) = tideCurve[seg(h) + 1].high
@@ -676,21 +674,28 @@ private fun DailyTimelineBody(
                                 val ty = c.y - 6.dp.toPx() - lay.size.height
                                 drawText(lay, topLeft = Offset(c.x - lay.size.width / 2f, ty))
                             }
-                            // « Montante • 78 », une seule fois : le long de la partie de la courbe en cours (maintenant aujourd'hui,
-                            // l'heure choisie un autre jour), juste sous le bord de l'eau.
-                            val refH = nowHour ?: selH?.let { it + 0.5f }
+                            // « Montante • 78 », une seule fois : sur la partie de la courbe de l'heure choisie, chaque lettre
+                            // posée le long de la courbe, juste dessous.
+                            val refH = selH?.let { it + 0.5f } ?: nowHour
                             if (refH != null) {
                                 val i = seg(refH)
                                 val word = tr(if (tideCurve[i + 1].high) "montante" else "descendante").replaceFirstChar { it.uppercase() }
                                 val txt = word + (if (coefValue != null && !tidesAbroad) " • $approx$coefValue" else "")
-                                val lay = textMeasurer.measure(txt, TextStyle(color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold,
-                                    shadow = androidx.compose.ui.graphics.Shadow(Color(0xF02E1F0A), Offset(0f, 1f), 4f)))
-                                val half = lay.size.width / 2f
+                                val st = TextStyle(color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold,
+                                    shadow = androidx.compose.ui.graphics.Shadow(Color(0xF02E1F0A), Offset(0f, 1f), 4f))
+                                val letters = txt.map { textMeasurer.measure(it.toString(), st) }
+                                val widths = letters.map { maxOf(it.size.width.toFloat(), 3.dp.toPx()) }
+                                val total = widths.sum()
                                 val mid = (xOf(tideCurve[i].hour.coerceIn(0f, 24f)) + xOf(tideCurve[i + 1].hour.coerceIn(0f, 24f))) / 2f
-                                val cx = mid.coerceIn(half + 4.dp.toPx(), right - half - 4.dp.toPx())
-                                // Le texte penche comme la courbe à cet endroit.
-                                val slope = kotlin.math.atan2(yX(cx + half) - yX(cx - half), 2f * half) * (180f / PI.toFloat())
-                                rotate(slope, Offset(cx, yX(cx))) { drawText(lay, topLeft = Offset(cx - half, yX(cx) + 5.dp.toPx())) }
+                                var x = (mid - total / 2f).coerceIn(4.dp.toPx(), maxOf(4.dp.toPx(), right - total - 4.dp.toPx()))
+                                val d = 4.dp.toPx()
+                                for (k in txt.indices) {
+                                    val cx = x + widths[k] / 2f
+                                    val at0 = Offset(cx, yX(cx))
+                                    val angle = kotlin.math.atan2(yX(cx + d) - yX(cx - d), 2f * d) * (180f / PI.toFloat())
+                                    if (txt[k] != ' ') rotate(angle, at0) { drawText(letters[k], topLeft = Offset(cx - letters[k].size.width / 2f, at0.y + 5.dp.toPx())) }
+                                    x += widths[k]
+                                }
                             }
                             if (selH != null && (nowHour == null || nowHour.toInt() != selH.toInt())) {
                                 val h = selH + 0.5f
@@ -771,30 +776,30 @@ private fun DailyTimelineBody(
                             val itemW = if (isSel) 32.dp else 28.dp
                             val cx = pad + cellW * (k + 0.5f)
                             Column(
-                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt().coerceIn(0, (wPx - itemW.toPx()).roundToInt()), 2.dp.roundToPx()) }
+                                modifier = Modifier.offset { IntOffset((cx - itemW.toPx() / 2f).roundToInt().coerceIn(0, (wPx - itemW.toPx()).roundToInt()), 1.dp.roundToPx()) }
                                     .width(itemW).background(if (isSel) Color(0xFF93DCFF) else Color.Transparent, RoundedCornerShape(12.dp))
-                                    .padding(vertical = 3.dp),
+                                    .padding(vertical = 1.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text("${h}h", fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
                                     color = if (isSel) ink else if (day) Color(0xFFFFD58A) else Color(0xFF93A6B4))
-                                Box(modifier = Modifier.height(20.dp), contentAlignment = Alignment.Center) {
-                                    NavArrow(if (isSel) Color(0xFF0B1F2C) else color, rotation, 15.dp)
+                                Box(modifier = Modifier.height(16.dp), contentAlignment = Alignment.Center) {
+                                    NavArrow(if (isSel) Color(0xFF0B1F2C) else color, rotation, 14.dp)
                                 }
-                                if (isSel) Text(dirFr, fontSize = 8.5.sp, lineHeight = 10.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1, softWrap = false)
+                                if (isSel) Text(dirFr, fontSize = 8.sp, lineHeight = 9.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1, softWrap = false)
                                 Text(SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit), fontSize = if (isSel) 12.5.sp else 11.5.sp,
-                                    lineHeight = 14.sp, fontWeight = FontWeight.Black, color = ink, maxLines = 1, softWrap = false)
+                                    lineHeight = 13.sp, fontWeight = FontWeight.Black, color = ink, maxLines = 1, softWrap = false)
                             }
                         }
                         Canvas(modifier = Modifier.fillMaxSize()) {
                             val style = TextStyle(color = Color(0xFFFFD58A), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             fun clockText(v: Float): String { val hh = v.toInt(); val mm = ((v - hh) * 60).roundToInt().coerceAtMost(59); return "$hh:" + mm.toString().padStart(2, '0') }
                             val unit = textMeasurer.measure(SurfUnitsHelper.getWindUnitSymbol(windUnit), style.copy(color = Color(0xFF93A6B4)))
-                            drawText(unit, topLeft = Offset(8.dp.toPx(), size.height - unit.size.height - 2.dp.toPx()))
+                            drawText(unit, topLeft = Offset(5.dp.toPx(), 41.dp.toPx())) // juste sous le premier chiffre
                             for ((v, label) in listOf(sunrise to "☀ ↑ " + clockText(sunrise), sunset to "☀ ↓ " + clockText(sunset))) {
                                 val lay = textMeasurer.measure(label, style)
                                 val x = (xOf(v) - lay.size.width / 2f).coerceIn(2f, size.width - lay.size.width - 2f)
-                                drawText(lay, topLeft = Offset(x, size.height - lay.size.height - 2.dp.toPx()))
+                                drawText(lay, topLeft = Offset(x, size.height - lay.size.height))
                             }
                         }
                     }
@@ -841,6 +846,9 @@ private fun DailyCurveCanvas(
     val nowLabel = "Now"
     val labelColor = if (isDark) Color.White else Color(0xFF14202B)
     Canvas(modifier = modifier) {
+        // Simple : la mer va d'un bord à l'autre de l'encart, sans marge.
+        val leftEdge = if (SkyGraphSettings.simpleView) 0f else edgeLeft
+        val rightEdge = if (SkyGraphSettings.simpleView) size.width else edgeRight
         val top = (PLOT_TOP + topExtraDp).dp.toPx()
         val bottom = plotBottomDp.dp.toPx()
         // Simple : l'eau continue sous le zéro de la houle jusqu'en bas (la marée s'y pose sur le sable).
@@ -861,9 +869,9 @@ private fun DailyCurveCanvas(
             // La courbe va d'un bord à l'autre de la fenêtre (lever − 0,5 h → coucher + 0,5 h) : on prolonge à plat le premier
             // et le dernier point jusqu'aux bords.
             val line = ArrayList<Offset>(pts.size + 2)
-            line.add(Offset(minOf(edgeLeft, pts.first().x), pts.first().y))
+            line.add(Offset(minOf(leftEdge, pts.first().x), pts.first().y))
             line.addAll(pts)
-            line.add(Offset(maxOf(edgeRight, pts.last().x), pts.last().y))
+            line.add(Offset(maxOf(rightEdge, pts.last().x), pts.last().y))
             val fill = Path().apply {
                 moveTo(line.first().x, fillBottom)
                 lineTo(line.first().x, line.first().y)
@@ -995,7 +1003,7 @@ private fun DailyCurveCanvas(
             }
             if (SkyGraphSettings.simpleView) {
                 // Le curseur : le point sur la courbe (il suit le doigt quand il glisse) et l'heure juste dessous ; plus de trait vertical.
-                val line = ArrayList<Offset>(pts.size + 2).apply { add(Offset(minOf(edgeLeft, pts.first().x), pts.first().y)); addAll(pts); add(Offset(maxOf(edgeRight, pts.last().x), pts.last().y)) }
+                val line = ArrayList<Offset>(pts.size + 2).apply { add(Offset(minOf(leftEdge, pts.first().x), pts.first().y)); addAll(pts); add(Offset(maxOf(rightEdge, pts.last().x), pts.last().y)) }
                 val cx = (cursorX ?: p.x).coerceIn(0f, size.width)
                 val cy = if (cursorX != null) curveYAt(line, cx) else p.y
                 drawCircle(Color.White, radius = 5.dp.toPx(), center = Offset(cx, cy))

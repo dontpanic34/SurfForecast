@@ -1658,7 +1658,7 @@ private fun SimpleNavBar(
         Column {
             HorizontalDivider(color = colors.onSurface.copy(alpha = 0.1f))
             Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1666,21 +1666,21 @@ private fun SimpleNavBar(
                 fun Item(label: String, selected: Boolean, onClick: () -> Unit, icon: @Composable (Color) -> Unit) {
                     val c = if (selected) colors.primary else colors.onSurface.copy(alpha = 0.75f)
                     Column(
-                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(vertical = 2.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Box(modifier = Modifier.height(22.dp), contentAlignment = Alignment.Center) { icon(c) }
-                        Text(label, fontSize = 11.sp, maxLines = 1, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = c)
+                        Box(modifier = Modifier.height(17.dp), contentAlignment = Alignment.Center) { icon(c) }
+                        Text(label, fontSize = 9.5.sp, lineHeight = 12.sp, maxLines = 1, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium, color = c)
                     }
                 }
-                Item(tr("Jour"), tab == "day", onDay) { c -> WaveIcon(color = c, modifier = Modifier.size(20.dp)) }
+                Item(tr("Jour"), tab == "day", onDay) { c -> WaveIcon(color = c, modifier = Modifier.size(16.dp)) }
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     Box(
-                        modifier = Modifier.coachTarget("add", coachTargets).size(46.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onPlus),
+                        modifier = Modifier.coachTarget("add", coachTargets).size(34.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onPlus),
                         contentAlignment = Alignment.Center
-                    ) { Text("+", fontSize = 28.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
+                    ) { Text("+", fontSize = 22.sp, lineHeight = 24.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
                 }
-                Item(tr("Semaine"), tab == "week", onWeek) { c -> JournalIcon(color = c, modifier = Modifier.size(20.dp)) }
+                Item(tr("Semaine"), tab == "week", onWeek) { c -> JournalIcon(color = c, modifier = Modifier.size(16.dp)) }
             }
         }
     }
