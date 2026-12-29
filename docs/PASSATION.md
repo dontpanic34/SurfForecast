@@ -1,6 +1,8 @@
 # Passation : reprendre Surf Log
 
-État au 29 décembre (vers 17 h 50 UTC). Ce fichier est fait pour qu'une autre IA reprenne le travail sans rien connaître de la conversation.
+État au 29 décembre (18 h 25 UTC, 19 h 25 à Paris). Ce fichier est fait pour qu'une nouvelle session reprenne le travail sans rien connaître de la conversation précédente.
+
+**Pour économiser son quota (la raison du changement de session) :** lire ce fichier d'abord, et les autres seulement quand la tâche le demande (`JOURNAL.md` et `A_FAIRE.md` sont longs : n'en lire que le haut). Pas d'agents inutiles, pas de fork d'une grosse session, ne pas relire `repere.html` (7 Mo) en entier.
 
 ## 1. Le projet
 
@@ -61,17 +63,24 @@ Pas de ciel à 12 h en vue Dune sur son téléphone (bande unie au-dessus de la 
 ### Vues aériennes
 179 spots sur 180 générés (France, Espagne, Portugal, Maroc), scripts dans `docs/maquettes/journee-3d/cote/`, rapport dans `docs/COTE.md`. Les images ne sont pas dans le dépôt (les scripts les refont en une dizaine de minutes). Rien n'est branché dans l'appli. France : nettes ; ailleurs : floues, sans bâtiments. Legzira manque ; 17 spots ont des coordonnées loin du rivage.
 
-## 5. Ce qui reste à faire, dans l'ordre
+## 5. Ce qui reste à faire
 
-1. **« Placer »** : attendre qu'il place les éléments et dise OK ; relire `reglages/base` et en faire les valeurs de base de la maquette.
-2. **Vagues : en pause** à sa demande, à reprendre ensuite. Il trouve l'eau avec les nouvelles textures « moins jolie qu'avant » (à comparer : A eau d'avant, affichée aujourd'hui ; B eau nouvelle + écume d'avant ; C eau nouvelle + écume dense). C n'est pas fini : l'image `deferlante_gemini.webp` (dans `docs/maquettes/journee-3d/`, raccord à vérifier) n'est pas encore branchée.
-3. Il veut une **vraie lèvre qui casse** (surplomb, déroulé, embruns, face brillante, lèvre turquoise, eau claire au bord avec sable et caustiques, sable mouillé, scintillement), inspirée du niveau visuel d'Horizon Forbidden West, sans rien copier. Pas commencé. Ses images de référence ont été envoyées dans le chat, elles ne sont pas dans le dépôt. Il essaie aussi de la faire produire par ChatGPT (fichier HTML WebGL 1 autonome avec `maj({hauteur, periode, vent, directionVent, maree, heure})`), à adapter quand il l'envoie.
-4. Après son « go » : porter dans l'appli tous les retours (tableau de `docs/A_FAIRE.md`), le thème clair, le correctif du ciel, « Maint. » au lieu de « Now », le repère « 1 m » qui touche la courbe, la poignée qui doit agrandir marée, vent et houle. En pleine nuit, l'étiquette de hauteur recouvre le repère « 2 m ».
-5. Phrases : les nouvelles sont dans la maquette seulement. Celles proposées par l'IA (« Pas terrible aujourd'hui » et variantes) ne sont pas validées.
-6. Plus tard : vagues selon la marée pour chaque plage (il faut ses observations), navigation le long de la côte Montalivet → Le Verdon, choix de la barre du haut (A par défaut, B, C), site web après accord.
+Sa dernière demande de travail : « continuer tout le projet, pas juste la vague ».
 
-### Vague produite par ChatGPT (29 décembre)
-`docs/maquettes/vagues/SurfLog-Vague-Unique.html` : une vague avec lèvre qui déroule (WebGL 1). Le propriétaire la trouve « pas mal ». Défauts : quadrillage dans l'eau derrière l'écume, ciel et sable lisses, une seule vague ; fluidité sur téléphone inconnue. Une tâche programmée à 20 h 51 (heure de Paris) doit l'essayer dans la maquette derrière un bouton, la vague actuelle restant par défaut. Ceci remplace la pause sur les vagues. Version plus récente, à prendre pour l'essai : `docs/maquettes/vagues/SurfLog-Series.html` (séries de vagues au large, quadrillage disparu ; restent les crêtes en pointillés, ciel et sable lisses).
+1. **Vague** : intégrer `docs/maquettes/vagues/SurfLog-Series.html` dans la maquette derrière un bouton (vague actuelle par défaut), avec nos nuages, sable et oyats ; corriger les crêtes en pointillés et les bords en escalier ; montrer avant/après. Il la trouve « pas mal ». Fluidité sur téléphone inconnue (lui demander le chiffre i/s affiché). La version `SurfLog-Vague-Unique.html` est plus ancienne. Cette vague remplace le point « vraie lèvre qui casse » et la pause sur les vagues.
+2. **« Placer »** : `reglages/base` était vide à 18 h 25 UTC. Le relire quand il dit OK, et en faire les valeurs de base.
+3. **Eau** : affichée aujourd'hui = celle d'avant les textures Gemini. Comparaison à finir (A eau d'avant ; B eau nouvelle + écume d'avant ; C eau nouvelle + écume dense `deferlante_gemini.webp`, pas encore branchée).
+4. **Vues aériennes** : à essayer dans la maquette ; proposer les corrections de coordonnées des spots.
+5. **Appli**, préparable sur une branche à part, sans pousser sur `unified` sans son accord : tous les retours 1.0.1020 (tableau de `docs/A_FAIRE.md`), thème clair, ciel absent à 12 h, « Maint. » au lieu de « Now », repère « 1 m » qui touche la courbe, poignée qui doit agrandir marée, vent et houle, étiquette de nuit qui recouvre « 2 m », « sideshore » dans `DayPhrase.kt`.
+6. **Phrases** : dans la maquette seulement. « Pas terrible aujourd'hui » et les variantes proposées par l'IA ne sont pas validées.
+7. Plus tard : vagues selon la marée pour chaque plage (il faut ses observations ; question posée sans réponse : « à basse mer à Montalivet, combien reste-t-il de 2 m ? »), navigation le long de la côte Montalivet → Le Verdon, choix de la barre du haut (A par défaut, B, C), site web après accord.
+
+### Ce qui s'est passé dans la discussion du 29 décembre
+- APK 1.0.1019 puis 1.0.1020 ; il a relu la 1.0.1020 encart par encart et demandé tous les changements **d'abord en maquette**.
+- Maquette, dans l'ordre : retours 1.0.1020, mot « Houle » retiré, thème clair, soleil dans Motivation, phrases colorées et bouton pour les faire défiler, Modèles en face du coef, sable réel, chiffres alignés, marée réglable, ciel agrandi, nuages en volume (les photos plates essayées ont été refusées), eau et écume Gemini (puis retour à l'eau d'avant), oyats Gemini, mode « Placer » (zoom, largeur).
+- Vagues : il veut une lèvre qui s'enroule ; prompts écrits pour ChatGPT, trois fichiers reçus, le dernier (« Séries ») est le meilleur.
+- Erreurs à ne pas refaire : dire qu'une chose est faite ou prouvée sans l'avoir vérifiée ; confondre « maquette » et « appli » ; retirer ou remplacer sans le dire ; réponses trop longues ; attribuer le ciel noir à la nuit (c'est un bug de l'appli).
+- Il travaille souvent à la voix : la transcription déforme des mots (« Zoya » = oyats, « les marais » = la marée, « vue d'une » = vue Dune, « PK » = APK). Plusieurs personnes peuvent parler à côté.
 
 ## 6. Comment travailler
 
