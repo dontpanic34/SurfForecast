@@ -11,31 +11,31 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #rain div:nth-child(1){background-size:300px 441px;animation-duration:.75s;--h:441px;opacity:.75}
 #rain div:nth-child(2){background-size:190px 280px;animation-duration:.62s;--h:280px;opacity:.5}
 @keyframes r{from{background-position:0 0}to{background-position:0 var(--h)}}
-#pill{left:8px;top:8px;width:852px;height:361px;border-radius:32px;background:rgba(18,28,44,.42)}
+#pill{left:8px;top:8px;width:852px;height:361px;border-radius:32px;background:linear-gradient(rgba(var(--n),.46),rgba(var(--n),.40)),rgba(8,16,26,.40);--n:255,138,16;transition:background .3s}
 #pill>*{position:absolute;white-space:nowrap}
 .mot{left:22px;top:23px;border:2px solid #ffffff3a;border-radius:22px;padding:5px 16px;font:600 25px Inter,Roboto,sans-serif;display:flex;gap:16px;align-items:flex-end}
 .mot i{display:inline-block;width:9px;border-radius:2px;background:#7cc3ec;margin-right:3px}
 .met{right:44px;top:24px;font-size:27px;font-weight:600;display:flex;gap:24px;align-items:center}
-.ph{left:22px;top:70px;font-size:38px;font-weight:700;color:#ff9a1f;text-shadow:0 2px 4px #0007}
-.lb{top:128px;font-size:25px;color:#c9d2dc;transform:translateX(-50%)}
+.ph{left:22px;top:70px;font-size:38px;font-weight:700;color:#fff;text-shadow:0 2px 4px #0008}
+.lb{top:128px;font-size:25px;color:#eef3f7;transform:translateX(-50%)}
 .v{top:160px;font-size:50px;font-weight:700;transform:translateX(-50%)} .v small{font-size:28px;font-weight:600}
 .sep{width:2px;height:92px;top:128px;background:#ffffff33}
 svg{overflow:visible}
 .note{left:20px;top:1770px;font-size:20px;color:#8fa2b0}
-#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}</style></head><body><div id="s">
+#essai{position:absolute;left:0;right:0;padding:14px 18px 40px;box-sizing:border-box;font-size:16px}#essai input{width:100%;height:34px;accent-color:#7cc3ec}#essai output{float:right;font-weight:700}#essai small{color:#9fb1bd}#notes{display:flex;gap:8px;margin:8px 0 16px}#notes button{flex:1;border:2px solid transparent;border-radius:12px;padding:9px 0;color:#fff;font:600 13px Inter,Roboto,sans-serif}#notes button.on{border-color:#fff}</style></head><body><div id="s">
 <img src="__HAUT__" style="left:0;top:0;width:896px">
 <div id="card"><canvas id="sky"></canvas><div id="rain"><div></div><div></div></div>
 <svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
 <div id="pill"><div class="mot">Motivation <span><i style="height:12px"></i><i style="height:20px"></i><i style="height:27px;opacity:.3"></i></span></div>
-<div class="met"><span id="mT"></span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph">Gros, creux et puissant</div>
+<div class="met"><span id="mT"></span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph" id="ph">Gros, creux et puissant</div>
 <div class="lb" style="left:140px">Houle &nbsp;1192 kJ</div><div class="v" style="left:140px">2,0 <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></div><div class="sep" style="left:258px"></div>
 <div class="lb" style="left:379px">Période</div><div class="v" style="left:379px">13 <small>s</small></div><div class="sep" style="left:497px"></div>
 <div class="lb" style="left:664px">Vent</div><div class="v" style="left:664px" id="mW"></div>
 <svg id="w" width="852" height="140" viewBox="22 0 852 140" style="left:0;top:222px"></svg></div></div>
 <img src="__BAS__" style="left:0;top:1610px;width:896px">
-</div><div id="essai"><b>Essai du vent</b> <output>vent du jour</output><input type="range" min="-1" max="80" value="-1"><small>Seulement pour la maquette : tout à gauche, le vent réel du jour.</small></div><script>
+</div><div id="essai"><b>Essai de la note</b><div id="notes"></div><b>Essai du vent</b> <output>vent du jour</output><input type="range" min="-1" max="80" value="-1"><small>Seulement pour la maquette : tout à gauche, le vent réel du jour.</small></div><script>
 const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),stage=$('s');
-function fit(){const k=Math.min(innerWidth/896,.62);stage.style.transform=`translateX(${(innerWidth-896*k)/2}px) scale(${k})`;document.querySelector('#essai').style.top=1795*k+'px';document.body.style.height=1795*k+130+'px';}
+function fit(){const k=Math.min(innerWidth/896,.62);stage.style.transform=`translateX(${(innerWidth-896*k)/2}px) scale(${k})`;document.querySelector('#essai').style.top=1795*k+'px';document.body.style.height=1795*k+215+'px';}
 fit();addEventListener('resize',fit);
 // 29 décembre, de 4 h à 21 h.
 const H0=4,N=18,X=h=>45+(h-H0)*47.35;
@@ -57,7 +57,7 @@ function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)r
  $('mT').textContent=icon(i)+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];
  const from=(dir[i]+180)%360;$('mW').innerHTML=`<small style="color:#c9d2dc">${names[Math.round(from/45)%8]}</small> ${wv(i)} <small>km/h</small> <small style="font-size:24px;color:#c9d2dc">raf. ${force===null?gust[i]:Math.round(force*1.4)}</small>`;
  $('w').innerHTML=wind.map((v,k)=>{const c=[0,5,6,7].includes(k)?'#ffd83b':'#ff9a1f',s=k===i,y=s?42:20,xx=X(H0+k);
-  return `<path transform="translate(${xx},${y}) rotate(${dir[k]})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/><text x="${xx}" y="${s?100:55}" text-anchor="middle" fill="${c}" font-size="${s?24:20}" font-weight="600">${wv(k)}</text>`+(s?`<text x="${xx}" y="73" text-anchor="middle" fill="${c}" font-size="22" font-weight="600">${names[Math.round(((dir[k]+180)%360)/45)%8]}</text><rect x="${xx-17}" y="112" width="34" height="4" rx="2" fill="${c}"/>`:'')}).join('');
+  return `<path transform="translate(${xx},${y}) rotate(${dir[k]})" d="M0-13L9 12 0 6-9 12Z" fill="${c}" stroke="#0a141c" stroke-width="3" stroke-opacity=".6" paint-order="stroke"/><text stroke="#0a141c" stroke-width="4" stroke-opacity=".6" paint-order="stroke" x="${xx}" y="${s?100:55}" text-anchor="middle" fill="${c}" font-size="${s?24:20}" font-weight="600">${wv(k)}</text>`+(s?`<text x="${xx}" y="73" text-anchor="middle" fill="${c}" font-size="22" font-weight="600">${names[Math.round(((dir[k]+180)%360)/45)%8]}</text><rect x="${xx-17}" y="112" width="34" height="4" rx="2" fill="${c}"/>`:'')}).join('');
  const g=[];
  g.push(`<defs><pattern id="ha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#141a30"/><rect width="2" height="8" fill="#4a4f78"/></pattern><pattern id="pe" x="14" y="${S}" width="868" height="245" patternUnits="userSpaceOnUse"><image href="__MER__" width="868" height="245" preserveAspectRatio="none"/></pattern><pattern id="ps" x="14" y="800" width="868" height="112" patternUnits="userSpaceOnUse"><image href="__SABLE__" width="868" height="112" preserveAspectRatio="none"/></pattern>
  <linearGradient id="gm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b93a0" stop-opacity=".15"/><stop offset="1" stop-color="#2b6d74" stop-opacity=".55"/></linearGradient></defs>`);
@@ -78,6 +78,9 @@ function ui(){const i=Math.max(0,Math.min(N-1,Math.round(hour)-H0));if(i===sel)r
  T(244,1006,'8 h 42',22,'middle','#ffc957');T(660,1006,'17 h 29',22,'middle','#ff8f5a');if(Math.abs(x-244)>80&&Math.abs(x-660)>80)T(Math.max(50,Math.min(846,x)),1006,(H0+i)+':00',23);
  $('g').innerHTML=g.join('');tint();}
 document.querySelector('#essai input').oninput=e=>{const v=+e.target.value;force=v<0?null:v;document.querySelector('#essai output').textContent=v<0?'vent du jour':v+' km/h';sel=-1;ui();vents();};
+const NOTES=[['Mauvais','229,40,45','Le vent de travers abîme la vague',1],['Moyen','255,138,16','Gros, creux et puissant',2],['Correct','240,190,0','Quelques rafales gênent',2],['Bon','20,165,95','Bonne taille, vent propre',3],['Parfait','20,120,235','Conditions parfaites, fonce !',3]];
+const note=i=>{$('pill').style.setProperty('--n',NOTES[i][1]);$('ph').textContent=NOTES[i][2];document.querySelectorAll('.mot i').forEach((e,k)=>e.style.opacity=k<NOTES[i][3]?1:.3);[...$('notes').children].forEach((b,k)=>b.className=k===i?'on':'');};
+NOTES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n[0];b.style.background=`rgb(${n[1]})`;b.onclick=()=>note(i);$('notes').append(b);});note(Q.get('n')?+Q.get('n'):1);
 const card=$('card');let down=false;
 const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0+N-1,H0+((e.clientX-r.left)/r.width*868+14-45)/47.35));ui();};
 card.onpointerdown=e=>{down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
