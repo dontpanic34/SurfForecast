@@ -10,8 +10,7 @@ Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle seconda
 
 ## Maquette, en cours (29 décembre, 23 h)
 - Mousse de la vague : vitesse unique, et qui avance avec la vague (agent dessus).
-- Échelle de la courbe de houle : régulière jusqu'à 3 m, resserrée de 3 à 5 m, arrêtée à 5 m. Interrompue par le propriétaire, attendre son accord pour reprendre.
-- À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D.
+- À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D, échelle de houle régulière jusqu'à 3 m puis resserrée jusqu'à 5 m (remplace « tassée au-delà de 2,50 m »).
 
 ## Programmé le 29 décembre à 20 h 51 (Paris)
 Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Commencé : « Maint. » et « vent de travers » faits (non compilés) ; le reste à faire.
