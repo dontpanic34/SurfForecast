@@ -25,6 +25,7 @@
 - Maquette (gen75) : trois journées d'exemple (0,9 à 4,5 m, 1 à 2,2 m, 0 à 2,5 m). Dans l'artefact.
 - Maquette (gen74) : échelle de houle régulière jusqu'à 3 m, resserrée de 3 à 5 m, arrêtée là. Dans l'artefact.
 - Maquette (gen76) : traits blancs des crêtes retirés, bords lissés, reflet du ciel gardé en vue du ciel seulement. Dans l'artefact, fluidité à juger sur son téléphone.
+- Maquette (gen77) : nom du spot en titre en haut à gauche de la 3D, point retiré en vue du ciel. Dans l'artefact.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
