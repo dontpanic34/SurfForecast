@@ -82,6 +82,9 @@ Sa dernière demande de travail : « continuer tout le projet, pas juste la vagu
 - Erreurs à ne pas refaire : dire qu'une chose est faite ou prouvée sans l'avoir vérifiée ; confondre « maquette » et « appli » ; retirer ou remplacer sans le dire ; réponses trop longues ; attribuer le ciel noir à la nuit (c'est un bug de l'appli).
 - Il travaille souvent à la voix : la transcription déforme des mots (« Zoya » = oyats, « les marais » = la marée, « vue d'une » = vue Dune, « PK » = APK). Plusieurs personnes peuvent parler à côté.
 
+### Tâche programmée
+29 décembre à **20 h 51 (Paris)** : reprendre le travail à finir pour l'appli (point 5), sur `claude/loving-archimedes-odjqrg` partie de `unified`, sans pousser sur `unified` et sans APK. Le propriétaire autorise aussi les pushs sur `claude/elegant-franklin-gjwm1y`. (L'ancienne tâche de 20 h 51, liée à la session précédente, est désactivée.)
+
 ## 6. Comment travailler
 
 - GitHub : se connecter avec un compte qui a accès au dépôt (ou donner à l'IA un accès, sans coller de jeton dans le chat).
