@@ -17,6 +17,9 @@ const sorte=d=>{const a=Math.abs(((deg(d)-270+540)%360)-180);return a<45?'onshor
 // La photo : taille × vent × période (côte à l'ouest). Courte sous 9 s, moyenne de 9 à 12 s, longue dès 13 s ;
 // side-on et onshore n'ont que la période moyenne. Les photos de côté soufflent vers la droite : vent du nord = image retournée.
 const eau=v=>Math.round(Math.max(4,Math.min(38,v)));
+// vue globale : chaque tranche de la mer prend le vent de son heure
+const ventEn=x=>{if(essai!==null)return essai;let i=0;while(i<C.length-2&&x>X[i+1])i++;const t=Math.max(0,Math.min(1,(x-X[i])/(X[i+1]-X[i])));return C[i][5]+(C[i+1][5]-C[i][5])*t};
+const bandes=()=>{let o='';for(let x=14;x<882;x+=6)o+=`<svg x="${x}" y="1070" width="7" height="445" viewBox="${x} 1070 7 445" preserveAspectRatio="none"><image href="img/eau/v${eau(ventEn(x+3))}.webp" x="14" y="1070" width="868" height="445" preserveAspectRatio="none"/></svg>`;return o};
 const taille=h=>h<0.8?'petite':h<1.8?'moyenne':h<3.2?'grosse':'enorme';
 const photo=c=>{const t=taille(c[2]),v=c[5]<8?'glassy':sorte(c[6]).replace('-',''),per=(v==='sideon'||v==='onshore')?'moyenne':c[3]<9?'courte':c[3]<13?'moyenne':'longue';
  return{nom:t+'-'+v+'-'+per,miroir:(v==='sideoff'||v==='sideon')&&Math.cos(deg(c[6])*Math.PI/180)>0}};
@@ -46,7 +49,7 @@ function draw(){const c=C[sel],x=X[sel],ph=null;
   `;
  // la mer : son horizon est la courbe de houle (la photo est coupée suivant la courbe)
  let hz=`M14 ${yS(C[0][2])} L${X[0]} ${yS(C[0][2])}`;for(let i=1;i<C.length;i++){const a=X[i-1],b=X[i],m=(a+b)/2,ya=yS(C[i-1][2]),yb=yS(C[i][2]);hz+=` C${m} ${ya} ${m} ${yb} ${b} ${yb}`}hz+=` L882 ${yS(C[C.length-1][2])}`;
- s+=`<clipPath id="mer"><path d="${hz} L882 1515 L14 1515 Z"/></clipPath><g clip-path="url(#mer)"><image href="img/eau/v${eau(essai??c[5])}.webp" x="14" y="1070" width="868" height="445" preserveAspectRatio="none"/><path d="${hz}" fill="none" stroke="#c3ced6" stroke-opacity=".55" stroke-width="34" filter="url(#brume)"/></g>`;
+ s+=`<clipPath id="mer"><path d="${hz} L882 1515 L14 1515 Z"/></clipPath><g clip-path="url(#mer)">${bandes()}<path d="${hz}" fill="none" stroke="#c3ced6" stroke-opacity=".55" stroke-width="34" filter="url(#brume)"/></g>`;
  // bord de mer et sable
  s+=`<g clip-path="url(#water)"><path d="${line}" transform="translate(0,-12)" fill="none" stroke="#bfe6de" stroke-opacity=".45" stroke-width="30" filter="url(#blur)"/></g>
   <g clip-path="url(#sand)"><rect x="14" y="1380" width="868" height="135" fill="#c2a77a"/><rect x="14" y="1380" width="868" height="135" fill="url(#sa)"/><path d="${line}" transform="translate(0,12)" fill="none" stroke="#5e4626" stroke-opacity=".55" stroke-width="28" filter="url(#blur)"/></g>

@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 29 décembre 2026
+- `apk-eau.html`, vue globale demandée : la mer montre toute la journée d'un coup, chaque tranche prend le vent de son heure (fondu continu entre les heures), sans avoir à glisser. Le curseur d'essai impose un vent uniforme.
 - 4 photos de plan d'eau reçues (glassy, peu venté, venté, démonté ; `images-generees/eau/`). Maquette `apk-eau.html` : horizon = houle, eau = vent, mélange continu selon la vitesse (repères 4, 13, 24, 38 km/h ; moutons apparaissant un à un ; images intermédiaires dans `img/eau/`), brume sur l'horizon, curseur d'essai du vent. Plus de photos de vagues dans cette version : période et direction du vent ne se voient plus dans l'image. À valider.
 - Idée du propriétaire : l'horizon lui-même suit la houle de la journée (plus de courbe posée sur la mer). Maquette `apk-horizon.html` : photo de mer coupée suivant la courbe, liseré orange, repères 1, 2, 3 m à gauche, marée et bande du vent inchangées, bouton « journée qui bouge ». À valider.
 - Maquette `apk-c.html` (idée C) : houle sous le sable ; la plage montre la marée de l'heure choisie (bord droit qui monte et descend, sens, prochaine marée, coef et les quatre heures écrits sur le sable) ; « Now » passe sur la courbe de houle. La courbe de marée sur la journée et son point disparaissent dans cette version. À comparer avec `apk-complet.html`.
