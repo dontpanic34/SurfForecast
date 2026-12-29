@@ -7,10 +7,10 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #card{left:14px;top:592px;width:868px;height:1016px;border-radius:32px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #sky{left:0;top:0;width:868px;height:386px}#mer{left:0;top:0;width:868px;height:698px}#g,#haut,.rep{z-index:2}#g{z-index:1}
 #rain{left:0;top:0;width:868px;height:698px;overflow:hidden;opacity:0}
-#rain div{position:absolute;left:-20%;top:-10%;width:140%;height:120%;background:url(__PLUIE__);animation:r linear infinite;transform:skewX(-11deg)}
-#rain div:nth-child(1){background-size:300px 441px;animation-duration:.75s;--h:441px;opacity:.75}
-#rain div:nth-child(2){background-size:190px 280px;animation-duration:.62s;--h:280px;opacity:.5}
-@keyframes r{from{background-position:0 0}to{background-position:0 var(--h)}}
+#rain .inc{position:absolute;left:-45%;top:-5%;width:190%;height:110%}#rain .inc div{position:absolute;left:0;top:calc(var(--h)*-1);width:100%;height:calc(100% + var(--h));animation:r linear infinite;will-change:transform}
+#rain .a{background:url(__AVERSE__)}#rain .b{background:url(__BATTANTE__)}
+#rain .p1{--h:600px;background-size:600px 600px;animation-duration:.52s}#rain .p2{--h:350px;background-size:350px 350px;animation-duration:.46s;background-position:120px 0}
+@keyframes r{to{transform:translateY(var(--h))}}
 #haut{left:8px;top:8px;width:852px;height:320px;--n:255,154,31}
 #haut>*{position:absolute;white-space:nowrap;text-shadow:0 2px 5px #000a,0 0 2px #0009}
 #vent{left:0;right:0;top:112px;text-align:center;font-size:54px;font-weight:700}#vent small{font-size:30px;font-weight:600}#vent svg{vertical-align:-6px;margin-right:14px}
@@ -44,7 +44,7 @@ svg{overflow:visible}
 #essai.plie .ch{display:none!important}
 </style></head><body><div id="s">
 <img src="__HAUT__" style="left:0;top:0;width:896px">
-<div id="card"><canvas id="sky"></canvas><div id="dos"><div class="gh"><span>Houle</span><b><i class="vh"></i><small>m</small><svg width="34" height="42" viewBox="-17 -17 34 34" style="margin-left:6px"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b><span><i class="kj"></i> kJ</span></div><div class="gw" id="gw"></div><div class="gp"><span>Période</span><b><i class="vt"></i><small>s</small></b><span>🌡️ Eau 12°</span></div></div><canvas id="mer"></canvas><div id="rain"><div></div><div></div></div>
+<div id="card"><canvas id="sky"></canvas><div id="dos"><div class="gh"><span>Houle</span><b><i class="vh"></i><small>m</small><svg width="34" height="42" viewBox="-17 -17 34 34" style="margin-left:6px"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b><span><i class="kj"></i> kJ</span></div><div class="gw" id="gw"></div><div class="gp"><span>Période</span><b><i class="vt"></i><small>s</small></b><span>🌡️ Eau 12°</span></div></div><canvas id="mer"></canvas><div id="rain"><div class="inc" id="inc"><div class="a p2"></div><div class="a p1"></div><div class="b p2"></div><div class="b p1"></div></div></div>
 <svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
 <div id="haut"><div class="mot">Motivation <span><i style="height:12px"></i><i style="height:20px"></i><i style="height:27px;opacity:.3"></i></span></div>
 <div class="met"><span id="mT"></span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph" id="ph">Gros, creux et puissant</div>
@@ -106,10 +106,16 @@ const TEMP=(x,y,k)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-
 const genre=i=>{const c=cover[i],h=i+.5,nuit=h<RISE-.5||h>SET+.5;return gust[i]>=90?'T':orage[i]?'⛈️':rain[i]>.1?'🌧️':nuit?(c<50?'🌙':'☁️'):c<30?'☀️':c<70?'⛅':'☁️'};
 // Les périodes de même temps. Une seule heure de nuages au milieu d'autre chose ne compte pas ; une heure de pluie, si.
 function periodes(){const g=CASES.map((c,k)=>{const l=[];for(let h=c[0];h<c[1];h++)l.push(genre(h));return ['T','⛈️','🌧️'].find(x=>l.includes(x))||genre(milieu(k));});
- for(let k=1;k<g.length-1;k++)if(!['T','⛈️','🌧️'].includes(g[k])&&CASES[k][1]-CASES[k][0]===1&&g[k]!==g[k-1]&&g[k-1]===g[k+1])g[k]=g[k-1];
- const p=[];g.forEach((x,k)=>{if(!k||x!==g[k-1])p.push([k,x,1]);else p[p.length-1][2]++;});
- while(p.length<4){const l=p.reduce((a,b)=>b[2]>a[2]?b:a),m=l[2]>>1;if(!m)break;p.splice(p.indexOf(l)+1,0,[l[0]+l[2]-m,l[1],m]);l[2]-=m;}
- return p;}
+ const grave={'🌧️':3,'⛈️':4,'T':5},poids=x=>grave[x]||1,nuages={'☀️':0,'⛅':1,'☁️':2,'🌙':9};
+ let p=[];g.forEach((x,k)=>{const d=p[p.length-1];if(d&&d.x===x)d.n++;else p.push({k,x,n:1});});
+ for(;;){const a=p.findIndex(q=>poids(q.x)===1&&q.x!=='🌙'&&q.n===1&&CASES[q.k][1]-CASES[q.k][0]===1);if(a<0||p.length<2)break;
+  const cout=b=>!b?99:b.x==='🌙'?50:poids(b.x)>1?20:Math.abs(nuages[b.x]-nuages[p[a].x])+b.n/100,b=cout(p[a-1])<=cout(p[a+1])?a-1:a+1,A=p[Math.min(a,b)],B=p[Math.max(a,b)],v=p[b],m=p[a];
+  const x=v.n>m.n||poids(v.x)>1||v.x==='🌙'?v.x:nuages[v.x]>nuages[m.x]?v.x:m.x;p.splice(Math.min(a,b),2,{k:A.k,x,n:A.n+B.n});
+  p=p.reduce((l,q)=>{const d=l[l.length-1];if(d&&d.x===q.x)d.n+=q.n;else l.push(q);return l;},[]);}
+ const parts=p.map(q=>Math.ceil(q.n/6));while(parts.reduce((a,b)=>a+b)<4){let m=0;p.forEach((q,k)=>{if(q.n/parts[k]>p[m].n/parts[m])m=k;});if(p[m].n<=parts[m])break;parts[m]++;}
+ let l=[];p.forEach((q,k)=>{for(let e=0;e<parts[k];e++)l.push([q.k+q.n*(e+.5)/parts[k]-.5,q.x]);});
+ for(let a=0;a<l.length-1;)if(l[a+1][0]-l[a][0]<1.4)l.splice(poids(l[a+1][1])>poids(l[a][1])?a:a+1,1);else a++;
+ return l;}
 function ui(){const cc=caseDe(Math.max(0,Math.min(N-1,Math.round(hour)))),i=milieu(cc);if(i===sel)return;sel=i;const x=XC(cc);
  $('mT').innerHTML=(gust[i]>=90?'<svg width="34" height="30" viewBox="-17 -15 34 30" style="vertical-align:-6px">'+TEMP(0,0,1)+'</svg>':orage[i]?'⛈️':icon(i))+' '+temp[i]+'°';$('mC').textContent='☁️ '+cover[i]+' %';$('mU').textContent='UV '+uv[i];note(NI[i]);chiffres(i);
  const from=(dir[i]+180)%360;{flC=dir[i];if(flA===null||Q.has('h'))flA=flC;const f=wcol(i),n=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(from/22.5)%16],r=force===null?gust[i]:Math.round(force*1.4),fl=(t,k)=>`<path transform="rotate(${dir[i]}) scale(${k})" d="M0-20L14 18 0 9-14 18Z" fill="${f}" stroke="#0a141c" stroke-width="2.5" paint-order="stroke"/>`;
@@ -140,7 +146,8 @@ const wc=wcol(i);$('vent').innerHTML=`<svg width="50" height="54" viewBox="-20 -
  g.push(`<circle cx="${X(10.68)}" cy="${Yx(X(10.68))}" r="8" fill="#2ecc71" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${Yx(x)}" r="8" fill="#fff" stroke="#111" stroke-width="3"/>`);if(Math.abs(x-X(10.68))>50)T(X(10.68)+13,Yx(X(10.68))-10,'Now',18,'start','#45e07f');
  // La bande du jour : le temps heure par heure.
  g.push('<g transform="translate(0,-38)">');g.push(`<rect x="14" y="866" width="868" height="150" fill="#13242e"/>`);
- const per=periodes();CASES.forEach(([a,b],q)=>{const k=milieu(q),xx=XC(q),pe=per.find(p=>p[0]===q);if(pe){const lune=pe[1]==='🌙';if(pe[1]==='T')g.push(TEMP(xx,887,1.05));else g.push(`<text x="${xx}" y="${lune?896:898}" text-anchor="middle" font-size="${lune?18:27}" ${lune?'opacity=".55"':''}>${pe[1]}</text>`);}
+ for(const [q,ic] of periodes()){const xx=XC(q),lune=ic==='🌙';if(ic==='T')g.push(TEMP(xx,887,1.05));else g.push(`<text x="${xx}" y="${lune?896:898}" text-anchor="middle" font-size="${lune?18:27}" ${lune?'opacity=".55"':''}>${ic}</text>`);}
+ CASES.forEach(([a,b],q)=>{const k=milieu(q),xx=XC(q),rien=0;
   const l=Math.max(0,Math.sin(Math.PI*(k+.5-RISE)/(SET-RISE)));g.push(`<rect x="${xx-LC/2+3}" y="910" width="${LC-6}" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:'#0c151c'}" ${k===i?'stroke="#fff" stroke-width="4"':''}/>`);});
  for(const h of[0,3,6,9,12,15,18,21])if(Math.abs(caseDe(h)-cc)>1)T(XC(caseDe(h)),950,h+' h',23,'middle','#9fb1bd');
  {const c=Math.max(50,Math.min(846,x));g.push(`<rect x="${c-37}" y="928" width="74" height="32" rx="12" fill="#92dcfb"/><text x="${c}" y="952" text-anchor="middle" font-size="24" font-weight="700" fill="#08141f">${H0+i} h</text>`);}
@@ -220,8 +227,12 @@ gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,
  gl.bindTexture(3553,gl.createTexture());gl.texImage2D(3553,0,6408,256,256,0,6408,5121,px);for(const [k,v] of [[10241,9729],[10240,9729],[10242,10497],[10243,10497]])gl.texParameteri(3553,k,v);}
 const U=k=>gl.getUniformLocation(P,k),elev=h=>{const v=Math.sin(Math.PI*(h-RISE)/(SET-RISE));return h>RISE-3&&h<SET+3?Math.max(-.6,v):-.6};
 function tint(){const e=elev(shown),d=Math.min(1,Math.max(0,(e+.1)/.4)),k=.62*(1-d)+.16*Math.max(0,at(cover,shown)/100-.6);for(const i of['nuit','nuit2'])if($(i))$(i).setAttribute('opacity',(i==='nuit'?k:k*.75).toFixed(3));}
+const inc=$('inc'),couches=[...inc.children];let incl=null;
+function pluie(r){$('rain').style.opacity=r>.02?1:0;if(r<=.02)return;const i=Math.max(0,Math.min(N-1,Math.round(shown))),f=wv(i),av=Math.min(1,r*3),fo=Math.max(0,Math.min(1,(r-.4)/.5)),
+ v=Math.max(-32,Math.min(32,Math.atan(Math.cos(dir[i]*Math.PI/180)*f/34)*57.3));incl=incl===null?v:incl+(v-incl)*.08;inc.style.transform='skewX('+(-incl).toFixed(1)+'deg)';
+ couches.forEach((c,k)=>{c.style.opacity=(k<2?av*[.8,1][k]:fo*[.65,.95][k-2]).toFixed(2);const an=c.getAnimations()[0];if(an)an.playbackRate=1+Math.min(.5,f/160);});}
 function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform2f(U('off'),off[0],off[1]);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));
- gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);$('rain').style.opacity=Math.min(.75,r*1.2);tint();}
+ gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);pluie(r);tint();}
 // Les nuages suivent le vent de l'heure choisie. On regarde la mer, vers l'ouest : le nord est à droite, le large au fond.
 // Vitesse des nuages selon le vent : visible dès 4 km/h, 5 fois plus vite à 40 qu'à 8, 9 fois à 60.
 const allure=v=>v<1?.04:.09+.0075*v+.0003*v*v;
