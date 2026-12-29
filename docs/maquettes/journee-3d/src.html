@@ -43,9 +43,10 @@ svg{overflow:visible}
 #dos .gw{grid-template-columns:120px 190px!important;bottom:22px!important}#dos .gw>div{white-space:nowrap;display:flex;align-items:baseline}
 #det{position:absolute;left:18px;bottom:196px;background:#0a1822e0;border:2px solid #ffffff30;border-radius:22px;padding:14px 20px;font-size:25px;line-height:37px;font-weight:600;color:#fff;white-space:nowrap}#det[hidden]{display:none}#det em{font-style:normal;color:#c9b3ff}
 #lieu{left:0;top:0;z-index:1;width:0;height:0;pointer-events:none;opacity:0}#lieu>*{position:absolute}#lieu b{left:0;bottom:64px;transform:translateX(-50%);white-space:nowrap;background:#08141fd9;border:2px solid #ffffff66;border-radius:26px;padding:8px 20px;font-size:28px;line-height:34px;font-weight:700;color:#fff}#lieu i{font-style:normal}#lieu u{left:-2px;bottom:8px;width:4px;height:57px;background:#fff;box-shadow:0 0 5px #000a}#lieu s{left:-9px;top:-17px;width:18px;height:18px;border-radius:9px;background:#8fdcfb;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 6px #000a}
+#tabs{left:112px;top:0;width:616px;height:64px;background:#0d1b23;display:flex;gap:12px;align-items:center;justify-content:center}#tabs b{font-size:27px;font-weight:600;color:#8fa3ad;background:#1b323c;border-radius:30px;padding:10px 26px;line-height:32px;white-space:nowrap}#tabs b.on{background:#7cc3ec;color:#0c1b24;font-weight:700}
 </style></head><body><div id="s">
 <img src="__HAUT__" style="left:0;top:0;width:896px">
-<div id="card"><canvas id="sky"></canvas><button id="vue" style="position:absolute;right:24px;top:122px;z-index:3;background:#08141faa;color:#fff;border:2px solid #ffffff55;border-radius:30px;padding:10px 22px;font-weight:600;font-size:26px;font-family:inherit">Bord</button><div id="dos"><div class="gh" id="gh"><span>Houle</span><b><i class="vh"></i><small>m</small></b><svg class="fh" viewBox="-17 -17 34 34"><g transform="rotate(115)"><path d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></g></svg><p class="se"><svg width="22" height="22" viewBox="-17 -17 34 34"><g id="f2"><path d="M0-16L11 14 0 7-11 14Z" fill="#c9b3ff"/></g></svg> <i id="h2"></i> m</p></div><div class="gw" id="gw"></div><div class="gp"><span>Période</span><b><i class="vt"></i><small>s</small></b><p class="se"><i id="p2"></i> s</p><span><i class="kj"></i> kJ</span></div><div id="det" hidden></div></div><div id="lieu"><b><i id="lg">‹ </i>Montalivet<i id="ld"> ›</i></b><u></u><s></s></div><canvas id="mer"></canvas><canvas id="rain"></canvas>
+<div id="tabs"><b data-k="montalivet">Montalivet</b><b data-k="soulac">Soulac</b><b data-k="verdon">Le Verdon</b></div><div id="card"><canvas id="sky"></canvas><button id="vue" style="position:absolute;right:24px;top:122px;z-index:3;background:#08141faa;color:#fff;border:2px solid #ffffff55;border-radius:30px;padding:10px 22px;font-weight:600;font-size:26px;font-family:inherit">Bord</button><div id="dos"><div class="gh" id="gh"><span>Houle</span><b><i class="vh"></i><small>m</small></b><svg class="fh" viewBox="-17 -17 34 34"><g transform="rotate(115)"><path d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></g></svg><p class="se"><svg width="22" height="22" viewBox="-17 -17 34 34"><g id="f2"><path d="M0-16L11 14 0 7-11 14Z" fill="#c9b3ff"/></g></svg> <i id="h2"></i> m</p></div><div class="gw" id="gw"></div><div class="gp"><span>Période</span><b><i class="vt"></i><small>s</small></b><p class="se"><i id="p2"></i> s</p><span><i class="kj"></i> kJ</span></div><div id="det" hidden></div></div><div id="lieu"><b><i id="lg">‹ </i><span id="ln"></span><i id="ld"> ›</i></b><u></u><s></s></div><canvas id="mer"></canvas><canvas id="rain"></canvas>
 <svg id="g" width="868" height="1016" viewBox="14 0 868 1016" style="left:0;top:0"></svg>
 <div id="haut"><div class="mot">Motivation <span><i style="height:12px"></i><i style="height:20px"></i><i style="height:27px;opacity:.3"></i></span></div>
 <div class="met"><span id="mT"></span><span>Eau 12°</span><span id="mC"></span><span id="mU"></span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#aeb9c4" stroke-width="1.6"><circle cx="12" cy="12" r="3.4"/><path d="M10.3 3h3.4l.5 2.4 1.7.9 2.3-.8 1.7 3-1.8 1.600v1.800l1.800 1.600-1.700 3-2.300-.800-1.700.900-.500 2.400h-3.400l-.500-2.400-1.700-.900-2.300.800-1.700-3 1.800-1.600v-1.800L4.100 8.500l1.700-3 2.300.8 1.700-.9z"/></svg></div><div class="ph" id="ph">Gros, creux et puissant</div>
@@ -55,7 +56,7 @@ svg{overflow:visible}
 <div id="cad"></div><div id="bas"><b id="mar2"></b><span id="sol">☀️ 8 h 42 – 17 h 29</span><b id="mei"></b></div><div class="rep" id="rH"><span>Houle · <i id="kj" style="font-style:normal"></i> kJ</span><b><i id="vH" style="font-style:normal"></i> <small>m</small> <svg width="34" height="30" viewBox="-17 -15 34 30"><path transform="rotate(115)" d="M0-16L11 14 0 7-11 14Z" fill="#fff"/></svg></b></div>
 <div class="rep" id="rT"><span>Période</span><b><i id="vT" style="font-style:normal"></i> <small>s</small></b></div></div>
 <img src="__BAS__" style="left:0;top:1610px;width:896px">
-</div><div id="essai" class="plie"><button id="pli">Essai</button><b style="line-height:30px">Essai (journée inventée)</b><div id="sty" hidden><button>1 · Dans l'eau</button><button>2 · Repère</button><button>Avant</button></div><label>Houle<input id="iH" type="range" min="0.2" max="6" step="0.1"><output id="oH"></output></label><label>Période<input id="iT" type="range" min="4" max="20" step="1"><output id="oT"></output></label><small id="oC"></small><div class="ch" style="display:flex;gap:8px"><button id="sai" style="flex:1;border:1px solid #92dcfb66;border-radius:12px;background:#14303d;color:#bfe9fb;font:600 14px inherit;font-family:inherit;padding:5px;margin:2px 0 6px">Voir en juin</button><button id="beau" style="flex:1;border:1px solid #92dcfb66;border-radius:12px;background:#14303d;color:#bfe9fb;font:600 14px inherit;font-family:inherit;padding:5px;margin:2px 0 6px">Voir par beau temps</button></div><button id="jour">Pause</button></div><script>
+</div><div id="essai" class="plie"><button id="pli">Essai</button><b style="line-height:30px">Essai (journée inventée)</b><div id="sty" hidden><button>1 · Dans l'eau</button><button>2 · Repère</button><button>Avant</button></div><label>Houle<input id="iH" type="range" min="0.2" max="6" step="0.1"><output id="oH"></output></label><label>Période<input id="iT" type="range" min="4" max="20" step="1"><output id="oT"></output></label><small id="oC"></small><div class="ch" style="display:flex;gap:8px"><button id="sai" style="flex:1;border:1px solid #92dcfb66;border-radius:12px;background:#14303d;color:#bfe9fb;font:600 14px inherit;font-family:inherit;padding:5px;margin:2px 0 6px">Voir en juin</button><button id="beau" style="flex:1;border:1px solid #92dcfb66;border-radius:12px;background:#14303d;color:#bfe9fb;font:600 14px inherit;font-family:inherit;padding:5px;margin:2px 0 6px">Voir par beau temps</button></div><button id="jour">Pause</button></div><script>const VILLES=__VILLES__;
 const Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),stage=$('s');
 function fit(){const k=Math.min(innerWidth/896,innerHeight/1795,.62),x=(innerWidth-896*k)/2;stage.style.transform=`translateX(${x}px) scale(${k})`;const e=$('essai');e.style.left=x+26*k+'px';e.style.width=844*k+'px';e.style.bottom=innerHeight-576*k+'px';}
 fit();addEventListener('resize',fit);
@@ -158,7 +159,7 @@ const wc=wcol(i);$('vent').innerHTML=`<svg width="50" height="54" viewBox="-20 -
  {const c=Math.max(50,Math.min(846,x));g.push(`<rect x="${c-37}" y="928" width="74" height="32" rx="12" fill="#92dcfb"/><text x="${c}" y="952" text-anchor="middle" font-size="24" font-weight="700" fill="#08141f">${H0+i} h</text>`);}
  $('g').innerHTML='<g transform="translate(0,94)">'+g.join('')+'</g></g>';tint();}
 const ROSE=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
-let auto=!Q.has('h'),juin=false;const saison=v=>{juin=v;[RISE,SET]=v?[6.3,21.87]:[8.7,17.48];decoupe();sw=faitSw();TD=faitTD();$('sol').textContent=v?'☀️ 6 h 18 – 21 h 52':'☀️ 8 h 42 – 17 h 29';$('sai').textContent=v?'Voir en décembre':'Voir en juin';sel=-1;ui();};$('sai').onclick=()=>saison(!juin);{const cle={cover,rain,wind,gust,NI,PHR,orage},base={};for(const k in cle)base[k]=[...cle[k]];
+let FA=270;let auto=!Q.has('h'),juin=false;const saison=v=>{juin=v;[RISE,SET]=v?[6.3,21.87]:[8.7,17.48];decoupe();sw=faitSw();TD=faitTD();$('sol').textContent=v?'☀️ 6 h 18 – 21 h 52':'☀️ 8 h 42 – 17 h 29';$('sai').textContent=v?'Voir en décembre':'Voir en juin';sel=-1;ui();};$('sai').onclick=()=>saison(!juin);{const cle={cover,rain,wind,gust,NI,PHR,orage},base={};for(const k in cle)base[k]=[...cle[k]];
  const jours=[['Voir par beau temps'],['Voir la tempête',i=>{cover[i]=[4,8,6,10][i%4];rain[i]=0;}],['Voir la journée normale',i=>{const c=i<8?20:i<10?15:i<12?50:95;cover[i]=c;rain[i]=i<13?0:i<15?.35:i<20?1:.3;orage[i]=i===15?1:0;if(i>14){wind[i]=[48,68,82,78,60,44,40,38,36][i-15];gust[i]=[74,98,121,112,92,70,62,58,55][i-15];NI[i]=0;PHR[i]=gust[i]>=90?'Tempête, reste chez toi !':i===15?'Orage, sors de l\'eau':'Onshore fort, ça ferme';}}]];let j=0;
  const jour=n=>{j=n%3;for(const k in cle)for(let i=0;i<N;i++)cle[k][i]=base[k][i];if(j)for(let i=0;i<N;i++)jours[j][1](i);$('beau').textContent=jours[j][0];sel=-1;ui();};$('beau').onclick=()=>jour(j+1);if(Q.has('beau'))setTimeout(()=>jour(+Q.get('beau')||1),0);}if(Q.has('juin'))setTimeout(()=>saison(true),0);for(const k of['iH','iT'])$(k).oninput=()=>{const h=+$('iH').value,p=+$('iT').value;lire(false);essai=[h,p];chiffres(sel);};
 const lire=x=>{auto=x;if(x){essai=null;sel=-1;}$('jour').textContent=x?'Pause':'Faire défiler la journée';};
@@ -260,14 +261,14 @@ const pluieGL=(()=>{const c=$('rain'),g=c.getContext('webgl',{antialias:false,pr
 let incl=null,face=0,chute=[0,.3,.5,.8],tP=0;
 function pluie(t){const r=at(rain,shown),dt=Math.min(.1,Math.max(0,t-tP));tP=t;if(r<=.02){incl=null;return pluieGL.va(false);}
  const i=Math.max(0,Math.min(N-1,Math.round(shown))),f=wv(i),av=Math.min(1,r*3),fo=Math.max(0,Math.min(1,(r-.4)/.5)),
- cote=278,ec=(dir[i]-cote)*Math.PI/180,v=Math.max(-34,Math.min(34,Math.atan(Math.sin(ec)*f/34)*57.3)),w=Math.max(-28,Math.min(34,-Math.cos(ec)*f*.8)),e=1-Math.exp(-dt*3);if(incl===null){incl=v;face=w;}face+=(w-face)*e;incl+=(v-incl)*e;
+ ec=(dir[i]-FA)*Math.PI/180,v=Math.max(-34,Math.min(34,Math.atan(Math.sin(ec)*f/34)*57.3)),w=Math.max(-28,Math.min(34,-Math.cos(ec)*f*.8)),e=1-Math.exp(-dt*3);if(incl===null){incl=v;face=w;}face+=(w-face)*e;incl+=(v-incl)*e;
  const vit=1+Math.min(.5,f/160);chute=chute.map((c,k)=>(c+dt*vit/(k%2?.52:.46))%1);pluieGL.va(true,face/57.3,incl/57.3,[av*.8,av,fo*.65,fo*.95],chute);}
 function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform2f(U('off'),off[0],off[1]);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));
  gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);tint();}
 // Les nuages suivent le vent de l'heure choisie. On regarde la mer, vers l'ouest : le nord est à droite, le large au fond.
 // Vitesse des nuages selon le vent : visible dès 4 km/h, 5 fois plus vite à 40 qu'à 8, 9 fois à 60.
 const allure=v=>v<1?.04:.09+.0075*v+.0003*v*v;
-const vx=[],vz=[];function vents(){for(let i=0;i<N;i++){const v=allure(wv(i)),r=dir[i]*Math.PI/180;vx[i]=v*Math.cos(r);vz[i]=-v*Math.sin(r);}}
+const vx=[],vz=[];function vents(){for(let i=0;i<N;i++){const v=allure(wv(i)),r=(dir[i]-FA)*Math.PI/180;vx[i]=v*Math.sin(r);vz[i]=v*Math.cos(r);}}
 vents();
 // Hauteur au moment de casser (Komar et Gaughan) : 0,39 g^0,2 (T H²)^0,4. À 1,4 m : 1,8 m avec 7 s, 2,1 m avec 11 s, 2,4 m avec 16 s.
 const casse=(H,T)=>.6157*Math.pow(T*H*H,.4);
@@ -482,10 +483,10 @@ const tFS=`precision mediump float;varying vec3 C;uniform vec3 JR;void main(){gl
 const PHOTO=`precision highp float;varying vec2 P;uniform sampler2D img;uniform vec3 JR;
 vec3 photo(){
   // Le nord est à droite de l'écran (x négatif). La côte penche d'environ 1° sur la photo large.
-  vec3 c=P.y>-60.?vec3(.66,.58,.46):vec3(.30,.33,.24);
-  vec2 ud=vec2((400.-P.x)/800., (75.-P.y)/700.);
-  float near=(1.-smoothstep(300.,398.,abs(P.x)))*smoothstep(-620.,-500.,P.y);
-  if(near>0.) c=mix(c, ud.y<0.?vec3(.66,.58,.46):texture2D(img,clamp(ud,0.,1.)).rgb, near);
+  vec3 c=P.y>-60.?vec3(.66,.58,.46):vec3(.20,.24,.17);
+  vec2 ud=vec2((900.-P.x)/1800., (100.-P.y)/550.);
+  float near=(1.-smoothstep(840.,898.,abs(P.x)))*smoothstep(-448.,-430.,P.y);
+  if(near>0.) c=mix(c, texture2D(img,clamp(ud,0.,1.)).rgb, near);
   c*=vec3(.93,.91,.88);
   vec3 sable=vec3(.70,.61,.48)*(.93+.10*sin(P.y*.55+2.*sin(P.x*.05))*sin(P.x*.021+P.y*.13));
   c=mix(c,sable,smoothstep(-34.,-16.,P.y));
@@ -526,13 +527,13 @@ for(const g of [nearG,seaG]){const nx=g.xs.length,nz=g.zs.length,u=[],e=[],w=(a,
   g.ub=mk(u);g.gb=mk(e);g.dim=[nx,nz];g.tx=[0,1].map(()=>{const t=gl.createTexture();gl.bindTexture(3553,t);gl.texImage2D(3553,0,6408,nx,nz,0,6408,5121,null);
     for(const [k,v] of [[10241,9728],[10240,9728],[10242,33071],[10243,33071]])gl.texParameteri(3553,k,v);const f=gl.createFramebuffer();gl.bindFramebuffer(36160,f);gl.framebufferTexture2D(36160,36064,3553,t,0);gl.bindFramebuffer(36160,null);return{t,f};});}
 const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(34962,b);gl.bufferData(34962,d,35044);return b;};
-const G=__GEO__;
+
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), i16=s=>new Int16Array(bytes(s).buffer);
-const gx=i16(G.grid), landG=grid(Array.from(gx.slice(0,G.nx),v=>v/10), Array.from(gx.slice(G.nx),v=>v/10));
-const terr=buf(Float32Array.from(i16(G.terr),v=>v/100));
-const bP=i16(G.bpos), bpos=buf(Float32Array.from(bP,v=>v/10)), bsh=buf(Float32Array.from(bytes(G.bsh),v=>v/255)), bn=bP.length/3;
-const tP=i16(G.tpos), tpos=buf(Float32Array.from(tP,v=>v/10)), tcol=buf(bytes(G.tcol)), tn=tP.length/3
-;
+let landG=null,terr,bpos,bsh,bn=0,tpos,tcol,tn=0;
+function ville(G,im){if(landG)for(const b of[landG.vb,landG.ub,landG.gb,landG.ib,terr,bpos,bsh,tpos,tcol])gl.deleteBuffer(b);
+ const gx=i16(G.grid),bP=i16(G.bpos),tP=i16(G.tpos);landG=grid(Array.from(gx.slice(0,G.nx),v=>v/10),Array.from(gx.slice(G.nx),v=>v/10));
+ terr=buf(Float32Array.from(i16(G.terr),v=>v/100));bpos=buf(Float32Array.from(bP,v=>v/10));bsh=buf(Float32Array.from(bytes(G.bsh),v=>v/255));bn=bP.length/3;
+ tpos=buf(Float32Array.from(tP,v=>v/10));tcol=buf(bytes(G.tcol));tn=tP.length/3;upload(tex,im);cx=vx=0;$('ln').textContent=G.nom;}
 const img=new Image(),tex=gl.createTexture();
 function upload(tx,im){gl.bindTexture(3553,tx);const c=document.createElement('canvas');c.width=c.height=2048;c.getContext('2d').drawImage(im,0,0,2048,2048);
   gl.texImage2D(3553,0,6407,6407,33635,c);c.width=c.height=1;gl.generateMipmap(3553);gl.texParameteri(3553,10241,9987);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);}
@@ -593,7 +594,7 @@ const calcMV=()=>{const pitch=Math.atan((hor-HC/2)/(HC/2*FY)),f=[-Math.sin(yaw)*
 // Bord : debout sur le sable. Vague : dans l'eau, juste devant l'endroit où ça casse. Large : d'en haut, toute la plage.
 const VUES=[['Vue du ciel',()=>[120,190,-430,.16,120,2.3]],['Bord',()=>[10,7.5,-54,.06,S,1700/349]],['Vague',()=>{const b=casse(houle,periode);return[10,3.4+.6*b,Math.max(-40,rupture(b,1)-82),.1,S,4.3];}]];
 // zc : zoom affiché (0 = ciel, 1 = bord, 2 = vague), za : zoom demandé. En descendant du ciel, on dépasse d'abord la ville, puis on perd de la hauteur : jamais à travers un immeuble.
-let nomV=-1,cx=+Q.get('x')||0,vx=0;const LIM=600,maille=()=>Math.round(cx/(964/149))*964/149;
+let nomV=-1,cx=+Q.get('x')||0,vx=0;const LIM=550,maille=()=>Math.round(cx/(964/149))*964/149;
 // Largeur de côte parcourue par un glissement d'un bord à l'autre de l'écran.
 const large=()=>zc<1?520*Math.pow(150/520,zc):150*Math.pow(100/150,zc-1);
 long=dx=>{cx=Math.max(-LIM,Math.min(LIM,cx+dx*large()));};elan=v=>{vx=v;};
@@ -622,7 +623,7 @@ const comps=T=>{const q=Math.min(1,Math.max(0,(T-5)/11)), dT=.17-.08*q, sp=(27-2
 const rupture=(HB,b)=>{const z=Math.max((1.53*HB*b-.6)/.02,6);return 420*(1-Math.exp(-z/420));};
 let CY=null,last=0,qual=Q.has('h')?1:.5;
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
-const DV=dir.map(d=>{const r=Math.PI/180,D=d+180;return[Math.cos((D-8)*r),Math.cos((D-98)*r)];});
+let DV;const vise=()=>DV=dir.map(d=>{const r=Math.PI/180,D=d+180;return[Math.cos((D-FA+270)*r),Math.cos((D-FA+180)*r)];});vise();
 // Lumière de l'heure : la même que celle du ciel, pour que l'horizon se raccorde.
 function lumiere(){const el=elev(shown),cov=at(cover,shown)/100,ra=Math.min(1,at(rain,shown)*1.6),day=ss(-.34,.3,el),dusk=ss(-.42,-.04,el)*(1-ss(.1,.42,el)),gris=ss(.55,1,cov);
  let lo=mx(mx([.03,.055,.105],[.62,.78,.9],day),[.95,.52,.28],dusk*.75*(1-gris*.75));const g0=mx([.1,.125,.16],[.68,.72,.76],day);
@@ -655,16 +656,19 @@ let camT=0;function draw(t){if(!pret)return;camera(Math.min(100,(t-camT)*1000));
 // Préparation morceau par morceau, notée avant chaque étape (journal gardé après un plantage).
 let lignes=[];const ecrit=x=>{lignes.push(Math.round(performance.now())+' ms '+x);try{localStorage.setItem('journalJournee',lignes.join('\n'))}catch(e){}};
 try{const j=localStorage.getItem('journalJournee');if(j&&!/PRÊT/.test(j)){const b=document.createElement('button');b.textContent='La page a planté : copier le journal';b.style.cssText='position:fixed;z-index:9;left:14px;right:14px;top:14px;background:#3a2313;color:#ffc957;border:0;border-radius:12px;padding:12px;font:600 14px system-ui';b.onclick=async()=>{try{await navigator.clipboard.writeText(j);b.textContent='Journal copié';}catch(e){b.textContent=j;b.style.whiteSpace='pre-line';}};document.body.append(b);}}catch(e){}
+let villeK=null;async function choisis(k){villeK=k;const V=VILLES[k],im=new Image();await new Promise(r=>{im.onload=r;im.src=V.img;});if(villeK!==k)return;FA=V.face;vise();vents();ville(V,im);
+ document.querySelectorAll('#tabs b').forEach(b=>b.className=b.dataset.k===k?'on':'');}
 async function demarre(){const pas=async(n,f)=>{if(!Q.has('h')){ecrit(n);await new Promise(r=>setTimeout(r,30));}f();};
- await pas('photo de la plage',()=>{});await new Promise(r=>{img.onload=r;img.src='__IMG__';});upload(tex,img);await pas('plage',()=>{land=prog(landVS,landFS);bati=prog(bVS,bFS);trees=prog(tVS,tFS);});await pas('calcul des vagues',()=>{sim=prog(simVS,simFS);});await pas('mer',()=>{sea=prog(seaVS,seaFS);});await pas('embruns',()=>{emb=prog(eVS,eFS);});await pas('repères',()=>{pin=prog(pVS,pFS);surfeur=prog(sVS,sFS);});
+ await pas('plage',()=>{land=prog(landVS,landFS);bati=prog(bVS,bFS);trees=prog(tVS,tFS);});await pas('ville',()=>{});await choisis(Q.get('ville')||'montalivet');await pas('calcul des vagues',()=>{sim=prog(simVS,simFS);});await pas('mer',()=>{sea=prog(seaVS,seaFS);});await pas('embruns',()=>{emb=prog(eVS,eFS);});await pas('repères',()=>{pin=prog(pVS,pFS);surfeur=prog(sVS,sFS);});
  pret=true;await pas('première image',()=>draw(+Q.get('t')||0));}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();pret=false;ecrit('contexte 3D perdu');});
-return{draw,demarre,ecrit,moins:m=>{qual=Math.max(.4,qual*m);},plus:()=>{qual=Math.min(1,qual*1.12);},get q(){return qual},get w(){return cv.width+' x '+cv.height}};})();
+return{draw,demarre,choisis,ecrit,moins:m=>{qual=Math.max(.4,qual*m);},plus:()=>{qual=Math.min(1,qual*1.12);},get q(){return qual},get w(){return cv.width+' x '+cv.height}};})();
 // La mer à chaque image, le ciel une image sur deux. Si le téléphone peine, on dessine moins de pixels ; s'il est à l'aise, plus.
 let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1;function loop(ms){const dt=Math.min(ms-lastT,200);if(ms-lastT>1500)som=nb=0;lastT=ms;
  som+=dt;if(++nb>=20||som>1200){const m=som/nb;if(m>34){if(calme<4)plafond=Math.max(.4,M.q*.95);if(M.q>.4)M.moins(.82);else if(q>.5){q=Math.max(.5,q*.82);taille();n+=n%2;}calme=0;}else if(m<22&&++calme>2&&M.q<plafond){M.plus();calme=0;}som=nb=0;}
  const e=1-Math.exp(-dt/260),av=shown;shown+=(hour-shown)*e;const e2=1-Math.exp(-dt/400);flA+=(((flC-flA)%360+540)%360-180)*(1-Math.exp(-dt/220));$('gfl').setAttribute('transform','rotate('+flA.toFixed(1)+')');houle=essai?houle+(essai[0]-houle)*e2:at(HO,shown);periode=essai?periode+(essai[1]-periode)*e2:at(PE,shown);if(auto){hour+=dt/2600;if(hour>=H0+N-1)hour=H0;ui();}for(let i=0;i<N;i++)vents1[i]+=(wv(i)-vents1[i])*e;
  pousse(dt/1000,shown-av);if(n%2===0)draw(ms/1000);M.draw(ms/1000);pluie(ms/1000);if(++n===90)M.ecrit('PRÊT, '+M.w);requestAnimationFrame(loop);}
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+document.querySelectorAll('#tabs b').forEach(b=>b.onclick=()=>M.choisis(b.dataset.k));
 ui();pousse(+Q.get('t')||0,0);draw(+Q.get('t')||3);for(let i=0;i<N;i++)vents1[i]=wv(i);M.demarre().then(()=>{if(!Q.has('h'))requestAnimationFrame(loop);else setTimeout(()=>pluie(+Q.get('t')||0),600);});
 </script></body></html>

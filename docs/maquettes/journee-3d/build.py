@@ -11,5 +11,9 @@ h=h.replace('__MER__',b(Image.open(R+'bg_surface_ridee.webp').convert('RGB').cro
 import base64 as _b
 brut=lambda f:'data:image/webp;base64,'+_b.b64encode(open(f,'rb').read()).decode()
 h=h.replace('__SABLE__',b(Image.open(R+'bg_sable.webp').convert('RGB'),quality=80)).replace('__AVERSE__',brut('pluie_averse.webp')).replace('__BATTANTE__',brut('pluie_battante.webp'))
-h=h.replace('__IMG__','data:image/jpeg;base64,'+base64.b64encode(open('../v3d/ign/pt.jpg','rb').read()).decode()).replace('__GEO__',open('../v3d/geo.json').read())
+import json
+C='../cote/';VI={}
+for k,f in(('montalivet',270),('soulac',305),('verdon',285)):
+    g=json.load(open(C+k+'/geo.json'));g['face']=f;g['img']='data:image/jpeg;base64,'+_b.b64encode(open(C+k+'/photo.jpg','rb').read()).decode();VI[k]=g
+h=h.replace('__VILLES__',json.dumps(VI,ensure_ascii=False))
 open('repere.html','w').write(h)
