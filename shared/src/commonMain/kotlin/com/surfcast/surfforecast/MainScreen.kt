@@ -693,7 +693,8 @@ fun MainScreen(
                             CardGear.listState = mainListState
                             // Simple, onglet Journée : tout tient sur l'écran, on ne défile plus (sauf tiroir de réglages ouvert).
                             val simpleDay = SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day"
-                            LaunchedEffect(simpleDay) { if (simpleDay) mainListState.scrollToItem(0) }
+                            // Les réglages refermés, la page revient en haut : sinon la webcam restait cachée au-dessus, sans pouvoir défiler.
+                            LaunchedEffect(simpleDay, CardGear.open) { if (simpleDay && CardGear.open == null) mainListState.scrollToItem(0) }
                             LazyColumn(
                                 state = mainListState,
                                 userScrollEnabled = !simpleDay || CardGear.open != null,
