@@ -2,6 +2,10 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Vagues en 3D (29 décembre 2026)
+
+Maquette animée `docs/maquettes/montalivet-3d.html` (photo aérienne IGN, curseurs houle / période / vent), à juger sur le téléphone. Ensuite seulement : où la mettre dans l'appli et ce qu'elle remplace.
+
 ## Ciel en thème clair (29 décembre 2026)
 
 Le ciel doit suivre l'heure choisie et la pluie : sombre la nuit même en thème clair, gris quand il pleut.
