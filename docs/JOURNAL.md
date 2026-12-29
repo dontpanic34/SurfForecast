@@ -12,6 +12,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 29 décembre 2026
+- Le propriétaire veut, avant tout APK, une maquette de l'écran entier comme sur son téléphone : `docs/maquettes/apk-complet.html` (page Jour, faite à partir de sa capture : courbe dans l'eau, point et heure seuls, vent sous le sable avec la direction sur l'heure choisie). Taille et période restent en gros en haut seulement ; le graphique de la semaine n'est pas touché. Pages Semaine, +, réglages : pas reproduites (captures à demander). À valider avant de coder.
 - Reproche du propriétaire : des éléments ont disparu de l'écran sans qu'il soit prévenu. Règle « ne rien retirer sans le demander » ajoutée à `DECISIONS.md`.
 - Retour du propriétaire : la direction du vent en lettres (ONO, SO…) doit s'afficher sur l'heure choisie seulement. Ajoutée dans la maquette `vent-sous-sable.html` ; à reprendre dans l'appli (en Simple elle avait été retirée).
 - Retour du propriétaire : le vent sous le sable est gardé ; la courbe de houle doit être **dans l'eau**, pas dans le ciel. Maquette `vent-sous-sable.html` mise à jour (0 m au-dessus du sable, les grosses houles montent vers l'horizon).

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette : l'appli entière, page Jour</title>
+<style>body{margin:0;background:#0d1b22;font-family:Inter,Roboto,system-ui,sans-serif}
+svg{display:block;width:100%;max-width:448px;margin:0 auto;height:auto;touch-action:none;user-select:none}</style></head><body>
+<svg id="app" viewBox="0 150 896 1849"></svg>
+<script>
+// Heures de la journée (case, position, houle, période, kJ, vent, direction d'où il vient, rafales, air, ciel, couleur). 6 h, 7 h, 8 h : valeurs relevées sur le téléphone ; le reste est inventé.
+const O='#ff9a1f',R='#ff6f5e',Y='#ffd633';
+const C=[[1,36,2.0,12,1250,9,'NO',18,8,'0,1 mm',O],[4,93,2.0,12,1260,10,'NO',20,8,'0,1 mm',O],[6,140,2.0,12,1264,17,'NNO',29,8,'0,1 mm',R],[7,188,2.0,13,1280,12,'N',24,10,'0,1 mm',O],[8,235,2.0,13,1278,6,'NNE',12,9,'27 %',O],[9,282,2.0,13,1270,7,'NE',13,9,'30 %',O],[10,330,2.0,13,1265,7,'NE',14,10,'35 %',Y],[11,377,2.0,13,1260,5,'ENE',10,11,'35 %',Y],[12,425,2.0,13,1255,4,'E',9,12,'40 %',Y],[13,472,2.0,13,1250,6,'SSE',12,12,'45 %',O],[14,519,2.0,13,1245,8,'S',15,13,'50 %',O],[15,566,2.0,13,1240,8,'S',15,13,'60 %',O],[16,614,1.9,13,1230,8,'SSO',16,12,'70 %',O],[17,661,1.9,13,1220,7,'S',14,11,'80 %',O],[18,708,1.9,13,1210,7,'S',14,11,'80 %',O],[20,802,1.9,13,1200,7,'S',15,10,'70 %',O],[23,851,1.8,12,1180,10,'SSE',19,9,'60 %',O]];
+const CARD=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+const deg=d=>CARD.indexOf(d)*22.5;
+const photo=c=>{const taille=c[2]<0.8?'petite':c[2]<1.8?'moyenne':c[2]<3.2?'grosse':'enorme';if(c[5]<8)return taille+'-glassy';const e=Math.abs(((deg(c[6])-90+540)%360)-180);return taille+'-'+(e<=45?'offshore':e<=100?'sideshore':'onshore')};
+let sel=3;
+const HZ=1085,Y0=1405,Y3=1125, yS=s=>Y0-s/3*(Y0-Y3);
+const X=[36,...C.slice(1).map(c=>c[1])];
+// marée : basse mer (trait haut) 2:30 et 15:04, pleine mer (trait bas) 9:05 et 21:37, placées comme sur le téléphone
+const TP=[[0,1452],[55,1444],[135,1470],[262,1494],[400,1464],[545,1440],[700,1467],[837,1492],[896,1480]];
+const tideY=x=>{let i=0;while(i<TP.length-2&&x>TP[i+1][0])i++;const[a,ya]=TP[i],[b,yb]=TP[i+1];return ya+(yb-ya)*(1-Math.cos(Math.PI*Math.max(0,Math.min(1,(x-a)/(b-a)))))/2};
+const T=(t,x,y,s,w=800,col='#fff',anchor='middle',halo=4)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" stroke="#0b1624" stroke-opacity=".75" stroke-width="${halo}" paint-order="stroke">${t}</text>`;
+const arrow=(x,y,d,col,k)=>`<path transform="translate(${x} ${y}) rotate(${(deg(d)+180)%360}) scale(${k})" d="M0,-17 L13,13 L0,6 L-13,13 Z" fill="${col}"/>`;
+function draw(){const c=C[sel],x=X[sel];
+ let line='';for(let i=14;i<=882;i+=4)line+=(line?' L':'M')+i+' '+tideY(i).toFixed(1);
+ let s=`<defs><clipPath id="card"><rect x="14" y="757" width="868" height="1021" rx="30"/></clipPath>
+ <clipPath id="sand"><path d="${line} L882 1532 L14 1532 Z"/></clipPath><clipPath id="water"><path d="${line} L882 ${HZ} L14 ${HZ} Z"/></clipPath>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56688a"/><stop offset="1" stop-color="#9fb0c6"/></linearGradient>
+ <filter id="blur" x="-5%" y="-100%" width="110%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+ <pattern id="sa" patternUnits="userSpaceOnUse" width="480" height="320"><image href="img/sable.webp" width="480" height="320" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+ <image href="img/apk-haut.webp" x="0" y="150" width="896" height="607"/>
+ <rect x="0" y="757" width="896" height="1021" fill="#0d1b22"/>
+ <g clip-path="url(#card)">
+  <rect x="14" y="757" width="868" height="${HZ-757}" fill="url(#sky)"/>
+  <image href="img/sky_voile.webp" x="14" y="757" width="868" height="${HZ-757}" preserveAspectRatio="none" opacity=".8"/>
+  <image href="img/apk-nuages.webp" x="14" y="760" width="868" height="${HZ-770}" preserveAspectRatio="xMidYMid slice" opacity=".55"/>
+  ${c[9].includes('mm')?[0,1,2,3].map(i=>`<image href="img/sky_rain.webp" x="${14+i*217}" y="757" width="217" height="${HZ-757}" preserveAspectRatio="xMidYMid slice" opacity=".5"/>`).join(''):''}
+  <image href="img/m-${photo(c)}.webp" x="14" y="${HZ}" width="868" height="${1532-HZ}" preserveAspectRatio="xMidYMin slice"/>`;
+ // bord de mer et sable
+ s+=`<g clip-path="url(#water)"><path d="${line}" transform="translate(0,-12)" fill="none" stroke="#bfe6de" stroke-opacity=".45" stroke-width="30" filter="url(#blur)"/></g>
+  <g clip-path="url(#sand)"><rect x="14" y="1395" width="868" height="137" fill="#c2a77a"/><rect x="14" y="1395" width="868" height="137" fill="url(#sa)"/><path d="${line}" transform="translate(0,12)" fill="none" stroke="#5e4626" stroke-opacity=".55" stroke-width="28" filter="url(#blur)"/></g>
+  <path d="${line}" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="4"/><path d="${line}" transform="translate(0,-8)" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="16 9 7 14 26 12"/>`;
+ // le ruban et la phrase de la nuit
+ s+=`<rect x="14" y="1532" width="868" height="139" fill="#14252f"/><image href="img/apk-ruban.webp" x="14" y="1645" width="868" height="26"/><image href="img/apk-phrase.webp" x="14" y="1671" width="868" height="107"/>`;
+ // en-tête de l'encart
+ s+=`<image href="img/apk-motiv.webp" x="44" y="786" width="218" height="40" style="clip-path:inset(0 round 20px)"/>`
+  +T(c[9].includes('mm')?'🌧':'⛅',492,816,28)+T(c[8]+'°',545,816,28)+T('☁',587,815,28,800,'#5aa9e8')+T(c[9],652,816,28)+T('UV 0',741,816,28)+T('⚙',815,822,44,400,'#cfd8e2')
+  +T('Gros, avec du vent de travers',44,873,40,900,'#ff9a1f','start',5)
+  +T('Houle  '+c[4]+' kJ',178,918,27,600,'#dbe3ec')+T(c[2].toFixed(1).replace('.',',')+'<tspan font-size="32"> m</tspan>',165,973,52,800)+`<path transform="translate(240 958) rotate(115)" d="M0,-17 L13,13 L0,6 L-13,13 Z" fill="#fff"/>`
+  +T('Période',448,918,27,600,'#dbe3ec')+T(c[3]+'<tspan font-size="32"> s</tspan>',448,973,52,800)
+  +T('Vent',718,918,27,600,'#dbe3ec')+T(c[5]+'<tspan font-size="32"> km/h</tspan>',718,973,52,800)+T(c[6]+' · rafales '+c[7],718,1010,27,700,'#dbe3ec')
+  +`<path d="M313 895V1018M583 895V1018" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>`;
+ // houle : dans l'eau ; repères 3, 2, 1 m à gauche
+ let h='';C.forEach((d,i)=>h+=(i?' L':'M')+X[i]+' '+yS(d[2]).toFixed(1));h='M20 '+yS(C[0][2])+' '+h.replace('M','L')+' L877 '+yS(C[C.length-1][2]);
+ s+=[3,2,1].map(m=>T(m,30,yS(m)-10,26)).join('')+`<path d="${h}" fill="none" stroke="#0b121a" stroke-opacity=".55" stroke-width="12" stroke-linejoin="round"/><path d="${h}" fill="none" stroke="#ff9a1f" stroke-width="7" stroke-linejoin="round"/>`
+  +`<circle cx="${x}" cy="${yS(c[2])}" r="13" fill="#fff" stroke="#0b121a" stroke-width="4"/>`+T(c[0]+':00',Math.max(70,x),yS(c[2])+48,32,900,'#fff','middle',6);
+ s+=T('🌡 12°',862,1370,28,800,'#fff','end');
+ // marée : heures, Now, heure choisie, coef
+ s+=T('2:30',75,tideY(75)+30,25)+T('9:05',262,tideY(262)-14,25)+T('15:04',545,tideY(545)+32,25)+T('21:37',837,tideY(837)-14,25)
+  +`<circle cx="36" cy="${tideY(36)}" r="10" fill="#2fc46c" stroke="#fff" stroke-width="3.5"/>`+T('Now',44,tideY(36)-18,23,800,'#2fc46c')
+  +`<circle cx="${x}" cy="${tideY(x)}" r="10" fill="#4a9bf2" stroke="#fff" stroke-width="3.5"/>`+T('<tspan fill="#4a9bf2">↗</tspan> coef 78',864,1522,28,800,'#fff','end');
+ // vent sous le sable : l'heure choisie seule sur sa ligne, avec sa direction
+ C.forEach((d,i)=>{if(i===sel||![4,6,8,10,12,14,16,18,20,23].includes(d[0]))return;s+=arrow(X[i],1596,d[6],d[10],.85)+T(d[5],X[i],1633,23)});
+ s+=arrow(x,1555,c[6],c[10],1)+T(c[6]+' '+c[5],Math.max(70,Math.min(826,x)),1592,27,900);
+ s+=`</g><image href="img/apk-bas.webp" x="0" y="1778" width="896" height="221"/>`;
+ document.getElementById('app').innerHTML=s}
+const app=document.getElementById('app');
+function pick(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(app.getScreenCTM().inverse());if(p.y<1030||p.y>1671)return;sel=X.reduce((b,v,i)=>Math.abs(v-p.x)<Math.abs(X[b]-p.x)?i:b,0);draw()}
+app.onpointerdown=e=>{app.setPointerCapture(e.pointerId);pick(e)};app.onpointermove=e=>{if(e.buttons)pick(e)};
+draw();
+</script></body></html>
