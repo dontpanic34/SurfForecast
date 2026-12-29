@@ -13,6 +13,7 @@
 - Maquette (gen63) : ligne marée et courbe retirées à sa demande, 3D plus haute ; artefact mis à jour. Vérifié en navigateur seulement (ciel, dune, bord).
 - Maquette (gen64, gen65) : trois encarts recentrés sur le sable, houle secondaire au toucher, coef retiré, échelle de houle depuis 0 ; artefact mis à jour. Vérifié en navigateur seulement. Lèvre des vagues en cours chez un autre agent.
 - Maquette (gen66) : échelle de houle façon Yadusurf, plus de « m » sur les courbes ; artefact mis à jour. Vérifié en navigateur seulement.
+- Idées pour la note (houles croisées, période, angle) rangées dans `docs/IDEES_NOTE_HOULE.md`, comparées à la note actuelle. Rien de codé.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).

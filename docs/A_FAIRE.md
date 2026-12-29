@@ -194,3 +194,7 @@ Maquette `docs/maquettes/ciel-heure/` à valider avant de coder. Disparaîtrait 
 - Régler la taille des vagues d'après son ressenti (curseurs taille et période).
 - Si validé : décider comment porter la 3D dans l'appli Android et sur le site, et que faire sur les téléphones trop lents.
 - Maquette : ciel (gen45) à valider ; eau, écume et oyats (gen46) à valider ; mode « Placer » (tout déplacer et redimensionner, « C'est OK » enregistré) à faire.
+
+## Note : houles croisées (idée gardée, pas validée)
+
+La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la primaire. Essayer une pénalité de croisement sur ses sessions, lui montrer l'effet, puis attendre son go. Détails : `docs/IDEES_NOTE_HOULE.md`.
