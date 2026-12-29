@@ -39,6 +39,7 @@
 - Maquette (gen91) : houle primaire et secondaire sur trois lignes, avec les degrés. Dans l'artefact.
 - Maquette (gen92) : deux houles plus grosses, sur toute la hauteur de l'encart. Dans l'artefact.
 - Maquette (gen93, essai) : encart vent réorganisé, kJ au-dessus de la direction pour les deux houles. Dans l'artefact.
+- Maquette (gen89, gen90, gen94) : Soulac dégagé, eau refaite, encarts rééquilibrés et houle plus grosse. Dans l'artefact.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
