@@ -1,6 +1,17 @@
 # Journal des modifications
 
 
+## Maquette « journée 3D » : vrai sable en vue Bord, détails au-dessus de leur chiffre, rafales (29 décembre, gen42)
+
+État : maquette mise à jour, à valider ; rien dans l'appli, pas d'APK.
+
+- Sable des vues Bord et Dune : la vraie photo de l'appli (`bg_sable.webp`, le haut sec, assemblé en carré répétable) à la place de l'aplat flou. Bande mouillée qui suit la marée et la houle, plus sombre sous la pluie.
+- Ligne de chiffres, version B : chaque détail est centré au-dessus de son chiffre (houle secondaire / houle, kJ / période, rafales / vent), sans points entre les détails ; rien ne bouge s'il n'y a pas de houle secondaire.
+- Rafales écrites « 18 rafales » (chiffre d'abord, le mot comme une unité), partout à la place de « raf. 18 ». Version C : le vent se décale un peu à gauche pour que rien ne se touche.
+- Thème clair : icônes météo de la carte marée renforcées. Repère « 1 m » descendu sous la courbe.
+- Vérifié en captures (jour, pluie en clair, nuit, Dune) et cas longs (houle secondaire 2,3 m 14 s, 4695 kJ, 128 rafales, 100 km/h) en B, A et C : pas de chevauchement.
+- Pas vérifié : sur un vrai téléphone (netteté du sable quand la 3D réduit sa qualité, fluidité) ; thème clair en plein soleil ; chiffres en nœuds et Beaufort non capturés (plus courts que km/h).
+
 ## Maquette « journée 3D » : thème clair, soleil, couleur des phrases (29 décembre, gen40 et gen41)
 
 État : maquette mise à jour, à valider ; rien dans l'appli, pas d'APK.

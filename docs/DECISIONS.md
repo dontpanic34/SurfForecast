@@ -223,3 +223,7 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - Pas de pastille de couleur devant la phrase : la 1re ligne est écrite dans la couleur de la note, la 2e reste neutre.
 - Lever et coucher du soleil tout en bas à droite de la carte Motivation, sans rien retirer de la 2e ligne.
 - Pastille « Modèles » en haut à droite de la carte marée, en face du coef.
+
+## Ligne de chiffres sur la plage (29 décembre, dit par le propriétaire)
+- Chaque détail est centré au-dessus de SON chiffre, toujours à la même place : houle secondaire au-dessus de la houle primaire, kJ au-dessus de la période, rafales au-dessus du vent.
+- Rafales : le chiffre d'abord, puis « rafales » en toutes lettres, comme une unité (« 18 rafales »).

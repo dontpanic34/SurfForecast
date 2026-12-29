@@ -12,6 +12,9 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 | Fond : 3D seulement, rien dans les réglages généraux ; secours en images si la 3D plante, 3D réessayée au lancement suivant (proposé) | sans objet | à faire |
 | Chiffres en une ligne sur la plage, disposition B, direction sous la flèche, sans « N » | fait | à faire |
 | Ligne de chiffres déplaçable et agrandissable en entier | fait | à faire |
+| Vrai sable en vues Bord et Dune (`bg_sable.webp`), à valider | fait | à faire |
+| Détails centrés au-dessus de leur chiffre, « 18 rafales » | fait | à faire |
+| Icônes météo lisibles en clair, repère « 1 m » hors de la courbe | fait | à faire |
 | « Marée » et « Montante / Descendante » retirés, Modèles à la place | fait | à faire |
 | Aucune ligne verticale | fait | à faire |
 | Heure choisie : flèche qui monte, comme la vue avancée (reprendre le code de `TimelineWindRow`), autres flèches plus petites | fait | à faire |
