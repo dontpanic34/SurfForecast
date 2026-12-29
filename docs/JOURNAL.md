@@ -29,6 +29,7 @@
 - Maquette (gen78) : mousse allégée sur les grosses vagues cassées. Dans l'artefact.
 - Maquette (gen79, gen80) : casse des vagues selon la période, jauge de marée. Dans l'artefact.
 - Maquette (gen81) : jauge de marée couchée entre les deux lignes, avec le temps restant. Dans l'artefact.
+- Maquette (gen82) : « Haute » et « Basse » devant les heures de marée. Dans l'artefact.
 - Appli, branche à part : « Maint. » et « vent de travers » (non compilé, non publié).
 - Maquette (gen52) : vague « Séries » au choix par un bouton, avec notre décor ; artefact mis à jour (privé). Vérifié en navigateur seulement. Rien dans l'appli ni sur le site.
 - Nouvelle session : tâche programmée à 20 h 51 (Paris) pour préparer les retours de l'appli (voir PASSATION.md).
