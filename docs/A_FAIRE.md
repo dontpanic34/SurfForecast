@@ -17,10 +17,11 @@ Vent (flèche à gauche, km/h sous le chiffre, rafales tout en bas) ; houle prim
 ## Prochaine APK : vue du ciel de la côte française (demande du 29 décembre, 23 h)
 - Les 41 spots français sont générés (photos IGN nettes, relief, bâtiments), scripts dans `docs/maquettes/journee-3d/cote/`, rapport `docs/COTE.md`. **Pas branchés dans l'appli.** Images à refaire avec les scripts (une dizaine de minutes).
 - À faire : refaire les 41 fichiers (38 Mo) ; décidé : toutes les images embarquées dans l'APK (agent dessus) ; brancher `seaTown()` ; utiliser le cap du rivage mesuré ; afficher « © IGN » ; corriger le point de Longeville (1,7 km du rivage) ; relire les 41 à l'oeil (côtes courbes, estuaires).
-- Bâtiments trop hauts (sa remarque) : hauteurs multipliées par 1,6, correction prête (gen98), attend son accord. À mettre aussi dans l'appli.
+- Bâtiments trop hauts (sa remarque) : hauteurs multipliées par 1,6, correction prête (`gen98.py`). **Il est d'accord, mais plus tard** : ne pas l'appliquer avant qu'il le dise. À mettre alors dans la maquette et dans l'appli.
 - **Avant l'APK des 41 spots** : l'APK passerait de 23 à 37 Mo environ ; le site l'héberge et Cloudflare Pages refuserait plus de 25 Mio par fichier (limite à vérifier). Trouver où le mettre, ou alléger les images.
 - Vues de la côte, à décider avec lui : Longeville (Le Rocher, ou Les Conches / Bud Bud où sont deux webcams), La Torche (Porzh Karn ou Tronoën), orientation dans la base (compte pour la note ; mesure / base : Tarnos 297/265, Les Sables 234/200, Boucau 292/270, Hossegor 281/260, Jard 183/210, Morgat 100/160). Porspoder douteux.
 - Vue Dune : des bâtiments cachent aussi la mer (Hendaye, Guéthary, Les Sables-d'Olonne, Quiberon surtout) ; ajouté au travail de l'agent.
+- Vue du ciel de l'appli : rappel de sa part, ne pas trop dézoomer pour ne pas voir trop de ville. La maquette a déjà la vue rapprochée ; l'appli a encore l'ancienne, et la planche des 41 spots a été faite avec. À reprendre dans `mer3d.html`, puis revoir les 41 spots avec ce cadrage.
 - Vue Dune des 41 spots vérifiée (`cote/points_de_vue.json`). Dans l'appli l'oeil est à 25 m : par le calcul, 38 bons sans rien toucher ; restent Bidart (10 m), Hourtin (60 m) et Quiberon (120 m). Avec l'oeil à 14 m comme dans la maquette : 23 bons, 3 dégagés en 15 à 20 m, 15 demandent un oeil plus haut (16 à 30 m). **Décidé (29 décembre)** : monter l'oeil juste ce qu'il faut sur ces 15 spots ; agent dessus, avec vérification en images.
 - (Soulac corrigé dans la maquette, 25 m ; son idée : se déplacer un peu sur la côte, le moins possible, jamais 100 m ; à vérifier sur les 41 spots français.) Défaut vu à Soulac en vue Dune : une dune plus haute que l'oeil (14 m) cache toute la mer. Régler la hauteur et la place de l'oeil selon le relief de chaque spot, sinon d'autres spots auront le même problème.
 - Flou seulement hors de France (Espagne, Portugal, Maroc : images à 10 m, sans bâtiments) : pas dans cette APK. Pour mieux : autoriser les orthophotos espagnoles et portugaises.
@@ -51,7 +52,7 @@ Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) su
 | Heure choisie : flèche qui monte, comme la vue avancée (reprendre le code de `TimelineWindRow`), autres flèches plus petites | fait | à faire |
 | Échelle de la houle 1 à 4 m, tassée au-delà de 2,50 m | fait | à faire |
 | Carte marée / vent / houle redimensionnable, tout grandit ensemble | fait | à faire |
-| Vue du ciel : moins au milieu de la ville | fait | à faire |
+| Vue du ciel : moins au milieu de la ville | fait | à faire (caméra `-430` à passer à `-340`, comme `gen38.py`) |
 | « Now » en anglais sur la marée | absent de la maquette | fait sur branche (non compilé) |
 
 ## Vagues en 3D (29 décembre 2026)
