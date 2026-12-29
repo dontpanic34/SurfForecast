@@ -1,0 +1,13 @@
+import base64,io
+from PIL import Image
+R='/tmp/wt-unified/shared/src/commonMain/composeResources/drawable/'
+s=Image.open('/root/.claude/uploads/004dc712-1e07-5f68-9686-5a616b488fef/d0ec97dd-image.png').convert('RGB');k=1080/896
+def b(im,f='JPEG',**o):
+    x=io.BytesIO();im.save(x,f,**o);return 'data:image/%s;base64,'%f.lower()+base64.b64encode(x.getvalue()).decode()
+c=lambda a,z:s.crop((0,round(a*k),1080,round(z*k)))
+h=open('src.html').read()
+h=h.replace('__HAUT__',b(c(165,752),quality=88)).replace('__BAS__',b(c(1775,1960),quality=88))
+h=h.replace('__MER__',b(Image.open(R+'bg_surface_ridee.webp').convert('RGB').crop((0,70,1600,330)),quality=82))
+h=h.replace('__SABLE__',b(Image.open(R+'bg_sable.webp').convert('RGB'),quality=80)).replace('__PLUIE__',b(Image.open(R+'sky_rain.webp').convert('RGBA'),'WEBP',quality=80))
+h=h.replace('__IMG__','data:image/jpeg;base64,'+base64.b64encode(open('../v3d/ign/pt.jpg','rb').read()).decode()).replace('__GEO__',open('../v3d/geo.json').read())
+open('repere.html','w').write(h)

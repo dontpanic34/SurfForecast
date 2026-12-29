@@ -109,3 +109,7 @@ L'effet de pluie actuel (longs traits blancs) fait filtre. À faire : images gé
 ## Ciel de l'appli : une seule heure à la fois
 
 Maquette `docs/maquettes/ciel-heure/` à valider avant de coder. Disparaîtrait : le ciel de toute la journée étalé de gauche à droite, remplacé par la bande d'icônes heure par heure.
+
+## Houle et vent dans le décor 3D (maquette `docs/maquettes/journee-3d/`, 29 décembre)
+- À valider par le propriétaire sur son téléphone : lisibilité, fluidité (ciel et mer 3D ensemble).
+- Si validé : décider comment porter la 3D dans l'appli Android et sur le site, et que faire sur les téléphones trop lents.
