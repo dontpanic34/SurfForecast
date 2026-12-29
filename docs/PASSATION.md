@@ -78,6 +78,7 @@ Tous les agents ont fini. Ce qui compte est dans le dépôt (branche `claude/ele
 Refaire les vues aériennes (les images ne sont pas gardées, une dizaine de minutes), depuis le dossier `cote/` :
 
 ```
+pip install rasterio numpy pillow
 python3 -I spots.py <chemin de SurfSpotsData.kt>
 python3 -I tout.py spots.json out/
 python3 -I bilan.py
