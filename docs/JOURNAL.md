@@ -1,7 +1,7 @@
 # Journal des modifications
 
 
-## Prochaine version (unified) : écrite, pas encore envoyée
+## APK 1.0.1018 (unified)
 
 - Nuages pris chez le modèle européen (ECMWF) ; pluie et température restent chez Météo-France.
 
