@@ -9,6 +9,7 @@
 - Disposition en cartes d'après la capture du propriétaire : webcam ; motivation, météo et phrases ; 3D ; marée, vent, houle, heures ; jours avec la courbe de la semaine.
 - Pastille Modèles, phrases sur deux lignes et pivot en vue du ciel réunis (gen27 à gen30).
 - Retiré ou réduit : webcam moitié moins haute, 3D un peu plus petite, bandeau sous la 3D supprimé.
+- Menu du bas retiré (demande du propriétaire), 3D plus haute (gen31). Sans lui, la maquette n'a plus d'accès au journal (+) ni à la page Semaine.
 - Pas vérifié : pincement et pivot à deux doigts depuis la nouvelle disposition, téléphone réel.
 
 ## Maquettes du 29 décembre 2026 : ciel à l'heure choisie, vent dans la 3D (rien dans l'appli)

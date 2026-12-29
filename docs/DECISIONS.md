@@ -213,3 +213,4 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 
 - Le travail demandé est confié à d'autres agents pour que le propriétaire puisse continuer à discuter.
 - Les trois traits de couleur des jours reprennent le code de la vue avancée (`dayBandsInTimeOrder`), sans le recoder.
+- Affichage Simple : plus de menu du bas, plus de vues Jour et Semaine. Un seul écran.
