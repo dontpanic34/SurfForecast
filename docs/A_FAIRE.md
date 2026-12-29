@@ -4,11 +4,8 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 ## Prochaine version de l'APK (code écrit sur `unified` en local, attendre le « go » pour envoyer)
 
-- Écrit : rangée de jours sous les vents, « km/h » et lever/coucher retirés, grosses flèches de marée sur la courbe.
-- Demandé ensuite, maquette montrée (`maquettes/img/vent-dans-la-pastille.png`), à valider : le vent remonte dans une pastille sous houle/période/vent, flèches de la vue avancée (dernière maquette : `maquettes/img/vent-et-barre-des-heures.png`), avec la barre des heures du site en moins haute sous la mer.
-- Demandé : la phrase « 🌙 Cette nuit… » seulement la nuit (aujourd'hui elle reste affichée le jour).
-- Non écrit, à valider : pastille derrière les textes du haut, soleils sur l'horizon.
-- À vérifier sur une capture de la 1.0.1014 : taille de la barre du bas et de la bande des vents.
+- Écrit : vent de la vue avancée dans une pastille sous houle/période/vent ; barre des heures avancée réduite ; rangée de 7 jours ; « km/h » retiré ; grosses flèches de marée ; phrase seulement la nuit ; température de l'eau remontée.
+- Non écrit : soleils sur l'horizon (non validés ; le lever et le coucher sont dans la barre des heures).
 
 ## À trancher / valider par le propriétaire
 - **Modèles à la volée** (publié le 14 décembre) : essai sur téléphone (bouton « Modèles », bande des heures, 7 boutons dans la barre) ; plus tard, si utile, compter EWAM et GWAM dans la moyenne après comparaison aux bouées.
