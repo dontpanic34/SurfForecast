@@ -6,7 +6,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvre », faite dans la maquette (bouton « Vague », trois choix). Refaite d'après ses photos : un pic qui s'ouvre des deux côtés. À juger sur son téléphone (aspect et fluidité).
 
 ## Ordre des chiffres sur le sable (29 décembre, 21 h)
-Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle secondaire ; au bout la marée (« 78 coef » aussi gros que la houle, puis les 4 marées : flèche qui monte + 2 hautes, flèche qui descend + 2 basses, la prochaine en plus gros) ; plus de courbe de marée dans la carte ; titres Vent / Houle / Marée et séparateurs ; jours de la semaine cliquables. Fait dans la maquette ; à porter dans l'appli (remplace « disposition B »). Ses largeurs élargies dans « Placer » montrent des encarts à optimiser.
+Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle secondaire ; au bout la marée (plus de coef ; les 4 marées : flèche qui monte + 2 hautes, flèche qui descend + 2 basses, la prochaine en plus gros) ; plus de courbe de marée dans la carte ; titres Vent / Houle / Marée et séparateurs ; jours de la semaine cliquables. Fait dans la maquette ; à porter dans l'appli (remplace « disposition B »). Ses largeurs élargies dans « Placer » montrent des encarts à optimiser.
 
 ## Programmé le 29 décembre à 20 h 51 (Paris)
 Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Commencé : « Maint. » et « vent de travers » faits (non compilés) ; le reste à faire.
