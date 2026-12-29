@@ -38,6 +38,8 @@ Maquette animée sources dans `docs/maquettes/montalivet-3d/` (`python3 data.py 
 
 La plage et la ville en 3D n'existent que pour Montalivet. Avant de montrer la vue du ciel sur un autre spot, il faut sa propre photo aérienne et ses bâtiments (IGN, France seulement), sinon on verrait Montalivet sous un autre nom. À trancher : bloquer la vue du ciel hors de Montalivet en attendant, ou préparer d'abord les autres spots.
 
+Côte entière (voir `docs/COTE.md`) : 179 spots générés par script. Reste, après accord : où héberger les fichiers et les télécharger à la demande dans l'appli ; corriger les coordonnées de spots signalées ; autoriser les hôtes d'orthophotos (Espagne, Portugal) pour de meilleures images ; relire les côtes courbes et les estuaires.
+
 ## Longer toute la côte en 3D (idée du propriétaire, 29 décembre 2026)
 
 - Naviguer au doigt de Montalivet au Verdon (environ 20 km), avec les noms des spots plantés en vue du ciel : Montalivet, Le Gurp, L'Amélie, Soulac, Le Verdon. Puis toute la côte aquitaine.

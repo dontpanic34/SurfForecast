@@ -3,6 +3,13 @@
 
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
 - Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
+## Vues aériennes de toute la côte : essai et génération (29 décembre)
+
+État : scripts et rapport dans le dépôt ; fichiers produits hors dépôt ; rien dans l'appli ni sur le site.
+
+- 179 spots sur 180 générés au format des villes de la 3D (France en images IGN ; Espagne, Portugal, Maroc en Sentinel-2 à 10 m), 70 Mo en version légère. Rapport : `docs/COTE.md` ; scripts : `docs/maquettes/journee-3d/cote/`.
+- Des coordonnées de spots de la base sont à plus de 1,5 km du rivage (liste dans le rapport).
+
 ## Maquette « journée 3D » : vrai sable en vue Bord, détails au-dessus de leur chiffre, rafales (29 décembre, gen42)
 
 État : maquette mise à jour, à valider ; rien dans l'appli, pas d'APK.
