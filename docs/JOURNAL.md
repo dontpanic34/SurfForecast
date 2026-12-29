@@ -20,7 +20,7 @@
 - Maquette (gen69) : le message « La page a planté » ne s'affiche plus quand on ferme la page trop tôt. La nouvelle vague (gen70), retirée quelques minutes par erreur, est remise dans l'artefact.
 - Maquette (gen71) : courbe de houle plus haute, vent remonté, échelle discrète à deux chiffres, « Modèles » déplacé dans la 3D. Dans l'artefact, à valider sur son téléphone.
 - Maquette (gen72) : vent collé en haut, courbe de houle aérée, lignes d'échelle retirées. Dans l'artefact.
-- Maquette, en cours : vitesse unique de la mousse, et mousse qui avance avec la vague (elle semblait reculer).
+- Maquette (gen70 refait) : vitesse unique de la mousse, et mousse qui avance avec la vague (elle semblait reculer). Dans l'artefact, à juger sur son téléphone.
 - Maquette (gen73) : plus haut et plus bas du jour à gauche de la courbe de houle, échelle fixe. Dans l'artefact.
 - Maquette (gen75) : trois journées d'exemple (0,9 à 4,5 m, 1 à 2,2 m, 0 à 2,5 m). Dans l'artefact.
 - Maquette (gen74) : échelle de houle régulière jusqu'à 3 m, resserrée de 3 à 5 m, arrêtée là. Dans l'artefact.
