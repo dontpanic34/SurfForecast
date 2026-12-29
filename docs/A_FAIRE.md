@@ -6,6 +6,13 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 Maquette animée sources dans `docs/maquettes/montalivet-3d/` (`python3 data.py `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone.`docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. python3 geo.py `docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone.`docs/maquettes/montalivet-3d.html` (photos aériennes IGN, curseurs houle / période / vent, vue large au zoom), à juger sur le téléphone. python3 build.py`) : photos, relief et bâtiments IGN, curseurs houle / période / vent, zoom. À juger sur le téléphone. Ensuite seulement : où la mettre dans l'appli et ce qu'elle remplace.
 
+## Vagues plus réalistes, sur tous les téléphones (29 décembre 2026)
+
+- Rendre les vagues 3D plus réalistes que la maquette actuelle (forme de la vague, écume, reflets, lumière dans l'eau). Maquette d'abord.
+- Elles doivent s'ouvrir dans un simple navigateur, sur iPhone (Safari) comme sur Android, quel que soit le modèle.
+- Qualité réglée toute seule selon la fluidité : la maquette ajuste déjà la netteté ; reste à alléger aussi les vagues et l'écume sur les petits téléphones.
+- À essayer sur un vrai iPhone et sur un Android modeste. Pas encore commencé.
+
 ## Ciel en thème clair (29 décembre 2026)
 
 Le ciel doit suivre l'heure choisie et la pluie : sombre la nuit même en thème clair, gris quand il pleut.
