@@ -13,6 +13,7 @@ object SkyGraphSettings {
     const val DEFAULT_WEEK = 43
     const val DEFAULT_DAY = 43
     const val DEFAULT_WATER = 40
+    const val DEFAULT_WATER_DAY = 35 // la journée : la mer un peu plus basse (demande du propriétaire)
     const val DEFAULT_TIDE = 30
     const val DEFAULT_CURVE = 28
 
@@ -21,7 +22,7 @@ object SkyGraphSettings {
     var dayPct by mutableIntStateOf(DEFAULT_DAY)
         private set
     /** Échelle de la mer du jour (la semaine a la sienne : [waterWeekPct]). */
-    var waterPct by mutableIntStateOf(DEFAULT_WATER)
+    var waterPct by mutableIntStateOf(DEFAULT_WATER_DAY)
         private set
     var waterWeekPct by mutableIntStateOf(DEFAULT_WATER)
         private set
@@ -100,7 +101,7 @@ object SkyGraphSettings {
     fun setWater(p: Int) { waterPct = p.coerceIn(20, 60); persist("graph_water_pct", waterPct) }
     fun setWaterWeek(p: Int) { waterWeekPct = p.coerceIn(20, 60); persist("graph_water_week_pct", waterWeekPct) }
     /** Remet à zéro les réglages du jour (hauteur, échelle de la mer, marée). */
-    fun resetDay() { setDay(DEFAULT_DAY); setWater(DEFAULT_WATER); setTide(DEFAULT_TIDE); setCurve(DEFAULT_CURVE) }
+    fun resetDay() { setDay(DEFAULT_DAY); setWater(DEFAULT_WATER_DAY); setTide(DEFAULT_TIDE); setCurve(DEFAULT_CURVE) }
     /** Remet à zéro les réglages de la semaine (hauteur, échelle de la mer). */
     fun resetWeek() { setWeek(DEFAULT_WEEK); setWaterWeek(DEFAULT_WATER) }
     fun reset() { resetDay(); resetWeek() }

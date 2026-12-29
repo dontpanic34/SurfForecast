@@ -3,6 +3,7 @@
 
 ## Prochaine version (unified) : écrite, pas encore envoyée
 
+- « Échelle de la mer » de la journée à 35 % par défaut (au lieu de 40).
 - Le vent remonte dans une pastille sous houle / période / vent, avec la rangée de la vue avancée (même axe des heures, nuit regroupée).
 - Sous la mer : la barre des heures de la vue avancée, moins haute ; puis une rangée de 7 jours.
 - « km/h » et horaires du soleil de l'ancienne bande retirés ; grosses flèches de marée sur la courbe.
