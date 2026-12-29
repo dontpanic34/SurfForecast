@@ -81,12 +81,12 @@ const move=e=>{const r=card.getBoundingClientRect();hour=Math.max(H0,Math.min(H0
 card.onpointerdown=e=>{down=true;card.setPointerCapture(e.pointerId);move(e)};card.onpointermove=e=>down&&move(e);card.onpointerup=card.onpointercancel=()=>down=false;
 // ---- Le ciel ----
 const cv=$('sky'),gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:Q.has('h')});let q=1;const taille=()=>{cv.width=434*q|0;cv.height=334*q|0};taille();
-const FS=`precision highp float;uniform vec2 R;uniform float t,off,cov,ra,el,sx;uniform sampler2D n;
+const FS=`precision highp float;uniform vec2 R;uniform vec2 off;uniform float t,cov,ra,el,sx;uniform sampler2D n;
 float N3(vec3 x){vec3 p=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 uv=(p.xy+vec2(37.,17.)*p.z)+f.xy;vec2 g=texture2D(n,(uv+.5)/256.).yx;return mix(g.x,g.y,f.z);}
 float base,topp;
 float dens(vec3 p,bool fin){
  float hh=(p.y-1.)/.42; if(hh<0.||hh>1.)return 0.;
- vec3 q=p*vec3(2.6,2.9,2.6)+vec3(-off,t*.018,off*.18);
+ vec3 q=p*vec3(2.6,2.9,2.6)+vec3(-off.x,t*.012,-off.y);
  float s=N3(q*.5)*.42+N3(q*1.05+3.1)*.34+N3(q*2.3)*.16;
  s+=fin?N3(q*4.9)*.075+N3(q*10.3)*.04:.055;
  float th=mix(.735,.22,pow(cov,.85));
@@ -142,12 +142,15 @@ gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,
  gl.bindTexture(3553,gl.createTexture());gl.texImage2D(3553,0,6408,256,256,0,6408,5121,px);for(const [k,v] of [[10241,9729],[10240,9729],[10242,10497],[10243,10497]])gl.texParameteri(3553,k,v);}
 const U=k=>gl.getUniformLocation(P,k),elev=h=>{const v=Math.sin(Math.PI*(h-RISE)/(SET-RISE));return h>RISE-3&&h<SET+3?Math.max(-.6,v):-.6};
 function tint(){const e=elev(shown),d=Math.min(1,Math.max(0,(e+.1)/.4)),k=.62*(1-d)+.16*Math.max(0,at(cover,shown)/100-.6);for(const i of['nuit','nuit2'])if($(i))$(i).setAttribute('opacity',(i==='nuit'?k:k*.75).toFixed(3));}
-function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform1f(U('off'),t*.32+(shown-H0)*1.2);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));
+function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform2f(U('off'),off[0],off[1]);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));
  gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);$('rain').style.opacity=Math.min(.75,r*1.2);tint();}
 // 30 images par seconde ; si le téléphone peine, on dessine moins de pixels.
+// Les nuages suivent le vent de l'heure choisie. On regarde la mer, vers l'ouest : le nord est à droite, le large au fond.
+const vx=wind.map((v,i)=>v*Math.cos(dir[i]*Math.PI/180)), vz=wind.map((v,i)=>-v*Math.sin(dir[i]*Math.PI/180));
+let off=[3,2];const pousse=(dt,dh)=>{const k=.0065*dt+.03*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};
 let lastT=0,som=0,nb=0;function loop(ms){const dt=ms-lastT;if(dt>30){lastT=ms;
   if(dt<1500){som+=dt;if(++nb>=20||som>1200){if(som/nb>46&&q>.5){q=Math.max(.5,q*.82);taille();}som=nb=0;}}
-  shown+=(hour-shown)*(1-Math.exp(-Math.min(dt,200)/260));draw(ms/1000);}requestAnimationFrame(loop);}
+  const av=shown;shown+=(hour-shown)*(1-Math.exp(-Math.min(dt,200)/260));pousse(Math.min(dt,200)/1000,shown-av);draw(ms/1000);}requestAnimationFrame(loop);}
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());
-ui();draw(+Q.get('t')||3);if(!Q.has('h'))requestAnimationFrame(loop);
+ui();pousse(+Q.get('t')||0,0);draw(+Q.get('t')||3);if(!Q.has('h'))requestAnimationFrame(loop);
 </script></body></html>
