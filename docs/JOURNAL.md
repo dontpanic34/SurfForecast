@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Maquette (gen48) : en vue Dune, les oyats sont ceux de l'image fournie par le propriétaire (détourée : oyats_detoure.webp), balancés par le vent, assombris la nuit et sous la pluie. Pas encore dans l'appli.
 - Maquette (gen47) : retour aux nuages en volume habituels (les photos de nuages posées à plat sont retirées) ; le ciel reste plus grand. Pas encore dans l'appli.
 - Maquette (gen46) : eau et écume faites avec les images générées par le propriétaire (eau_gemini.webp, ecume_gemini.webp) ; vue Dune sans ville ni photo aérienne floue devant, du vrai sable et des oyats dessinés. Pas encore dans l'appli ; pas essayé sur téléphone.
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
