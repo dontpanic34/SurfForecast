@@ -7,7 +7,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 #card{left:14px;top:592px;width:868px;height:1016px;border-radius:32px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #sky{left:0;top:0;width:868px;height:386px}#mer{left:0;top:0;width:868px;height:698px}#g,#haut,.rep{z-index:2}#g{z-index:1}
 #rain{left:0;top:0;width:868px;height:698px;overflow:hidden;opacity:0}
-#rain .inc{position:absolute;left:-45%;top:-5%;width:190%;height:110%}#rain .inc div{position:absolute;left:0;top:calc(var(--h)*-1);width:100%;height:calc(100% + var(--h));animation:r linear infinite;will-change:transform}
+#rain .inc{position:absolute;left:-90%;top:-60%;width:280%;height:220%}#rain .inc div{position:absolute;left:0;top:calc(var(--h)*-1);width:100%;height:calc(100% + var(--h));animation:r linear infinite;will-change:transform}
 #rain .a{background:url(__AVERSE__)}#rain .b{background:url(__BATTANTE__)}
 #rain .inc .p1{--h:600px;background-size:600px 600px;animation-duration:.52s}#rain .inc .p2{--h:350px;background-size:350px 350px;animation-duration:.46s;background-position:120px 0}
 @keyframes r{to{transform:translateY(var(--h))}}
@@ -228,9 +228,9 @@ gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,
  gl.bindTexture(3553,gl.createTexture());gl.texImage2D(3553,0,6408,256,256,0,6408,5121,px);for(const [k,v] of [[10241,9729],[10240,9729],[10242,10497],[10243,10497]])gl.texParameteri(3553,k,v);}
 const U=k=>gl.getUniformLocation(P,k),elev=h=>{const v=Math.sin(Math.PI*(h-RISE)/(SET-RISE));return h>RISE-3&&h<SET+3?Math.max(-.6,v):-.6};
 function tint(){const e=elev(shown),d=Math.min(1,Math.max(0,(e+.1)/.4)),k=.62*(1-d)+.16*Math.max(0,at(cover,shown)/100-.6);for(const i of['nuit','nuit2'])if($(i))$(i).setAttribute('opacity',(i==='nuit'?k:k*.75).toFixed(3));}
-const inc=$('inc'),couches=[...inc.children];let incl=null;
+const inc=$('inc'),couches=[...inc.children];let incl=null,face=0;
 function pluie(r){$('rain').style.opacity=r>.02?1:0;if(r<=.02)return;const i=Math.max(0,Math.min(N-1,Math.round(shown))),f=wv(i),av=Math.min(1,r*3),fo=Math.max(0,Math.min(1,(r-.4)/.5)),
- v=Math.max(-32,Math.min(32,Math.atan(Math.cos(dir[i]*Math.PI/180)*f/34)*57.3));incl=incl===null?v:incl+(v-incl)*.08;inc.style.transform='skewX('+(-incl).toFixed(1)+'deg)';
+ cote=278,ec=(dir[i]-cote)*Math.PI/180,v=Math.max(-34,Math.min(34,Math.atan(Math.sin(ec)*f/34)*57.3)),w=Math.max(-28,Math.min(34,-Math.cos(ec)*f*.8));if(incl===null)face=w;face+=(w-face)*.08;incl=incl===null?v:incl+(v-incl)*.08;inc.style.transform='perspective(1100px) rotateX('+face.toFixed(1)+'deg) skewX('+incl.toFixed(1)+'deg)';
  couches.forEach((c,k)=>{c.style.opacity=(k<2?av*[.8,1][k]:fo*[.65,.95][k-2]).toFixed(2);const an=c.getAnimations()[0];if(an)an.playbackRate=1+Math.min(.5,f/160);});}
 function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform2f(U('off'),off[0],off[1]);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));
  gl.uniform1f(U('el'),elev(shown));gl.uniform1f(U('sx'),(X(shown)-14)/868);gl.drawArrays(4,0,3);pluie(r);tint();}
