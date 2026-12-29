@@ -10,14 +10,14 @@ Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle seconda
 
 ## Maquette, en cours (29 décembre, 23 h)
 - Casse selon la période et jauge de marée : dans la maquette, à juger sur son téléphone.
-- Mousse de la vague (vitesse unique, avance avec la vague) : faite, jugée « pas mal du tout » sur son téléphone. Mousse allégée sur les grosses vagues : à juger. Reste : petites pointes au bord de l'écume, mousse floue en vue Bord.
-- Eau peu crédible (sa remarque) : texture à refaire. Il n'a jamais vu de comparaison A / B / C, ne plus la lui proposer telle quelle.
+- Mousse de la vague (vitesse unique, avance avec la vague) : faite, jugée « pas mal du tout » sur son téléphone. Mousse allégée sur les grosses vagues : à juger. Petites pointes au bord de l'écume : il ne les voit pas, abandonné. Mousse floue en vue Bord : confiée à l'agent de l'eau, secondaire.
+- Eau peu crédible (sa remarque) : texture à refaire, agent dessus. Il n'a jamais vu de comparaison A / B / C, ne plus la lui proposer telle quelle.
 - À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D, échelle de houle régulière jusqu'à 3 m puis resserrée jusqu'à 5 m (remplace « tassée au-delà de 2,50 m »).
 
 ## Prochaine APK : vue du ciel de la côte française (demande du 29 décembre, 23 h)
 - Les 41 spots français sont générés (photos IGN nettes, relief, bâtiments), scripts dans `docs/maquettes/journee-3d/cote/`, rapport `docs/COTE.md`. **Pas branchés dans l'appli.** Images à refaire avec les scripts (une dizaine de minutes).
-- À faire : refaire les 41 fichiers (38 Mo) ; choisir avec lui : dans l'APK, ou téléchargés à l'ouverture d'un spot ; brancher `seaTown()` ; utiliser le cap du rivage mesuré ; afficher « © IGN » ; corriger le point de Longeville (1,7 km du rivage) ; relire les 41 à l'oeil (côtes courbes, estuaires).
-- Défaut vu à Soulac en vue Dune : une dune plus haute que l'oeil (14 m) cache toute la mer. Régler la hauteur et la place de l'oeil selon le relief de chaque spot, sinon d'autres spots auront le même problème.
+- À faire : refaire les 41 fichiers (38 Mo) ; décidé : toutes les images embarquées dans l'APK (agent dessus) ; brancher `seaTown()` ; utiliser le cap du rivage mesuré ; afficher « © IGN » ; corriger le point de Longeville (1,7 km du rivage) ; relire les 41 à l'oeil (côtes courbes, estuaires).
+- (Agent dessus ; son idée : se déplacer un peu sur la côte.) Défaut vu à Soulac en vue Dune : une dune plus haute que l'oeil (14 m) cache toute la mer. Régler la hauteur et la place de l'oeil selon le relief de chaque spot, sinon d'autres spots auront le même problème.
 - Flou seulement hors de France (Espagne, Portugal, Maroc : images à 10 m, sans bâtiments) : pas dans cette APK. Pour mieux : autoriser les orthophotos espagnoles et portugaises.
 - L'envoi de l'APK attend toujours son accord.
 
