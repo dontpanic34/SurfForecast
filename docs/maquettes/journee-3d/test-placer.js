@@ -6,7 +6,7 @@ const cadre=()=>p.evaluate(()=>{const i=document.querySelector('#plo i.on');if(!
 const cles=await p.$$eval('#plt option',o=>o.map(x=>x.value).filter(v=>v&&!v.startsWith('h_')));
 let vide=[],ok=0,rate=[];
 for(const k of cles){await p.selectOption('#plt select',k);await p.waitForTimeout(60);let r=await cadre();if(!r){vide.push(k);continue}
- const bas=await p.evaluate(()=>!document.querySelector('#plt').className);if((r.y+r.h/2>560)===bas){await p.click('#plt [data-g=pos]')}
+ r=await cadre();
  const cx=r.x+r.w/2,cy=r.y+r.h/2;await p.mouse.move(cx,cy);await p.mouse.down();await p.mouse.move(cx+14,cy-10,{steps:3});await p.mouse.up();await p.waitForTimeout(450);
  const a=await cadre();if(a&&a.k===k&&Math.abs(a.x-r.x-14)<4&&Math.abs(a.y-r.y+10)<4)ok++;else rate.push(k+' -> '+(a?a.k+' '+Math.round(a.x-r.x)+','+Math.round(a.y-r.y):'rien'));
  await p.selectOption('#plt select',k);await p.click('#plt [data-g=r]');await p.waitForTimeout(120);}
