@@ -12,6 +12,12 @@ Vent (rafales dessous) ; houle primaire et période, puis kJ, puis houle seconda
 - Mousse de la vague : vitesse unique, et qui avance avec la vague (agent dessus).
 - À porter ensuite dans l'appli, après accord : vent collé en haut, plus haut et plus bas du jour à gauche, « Modèles » dans la 3D, échelle de houle régulière jusqu'à 3 m puis resserrée jusqu'à 5 m (remplace « tassée au-delà de 2,50 m »).
 
+## Prochaine APK : vue du ciel de la côte française (demande du 29 décembre, 23 h)
+- Les 41 spots français sont générés (photos IGN nettes, relief, bâtiments), scripts dans `docs/maquettes/journee-3d/cote/`, rapport `docs/COTE.md`. **Pas branchés dans l'appli.** Images à refaire avec les scripts (une dizaine de minutes).
+- À faire : refaire les 41 fichiers (38 Mo) ; choisir avec lui : dans l'APK, ou téléchargés à l'ouverture d'un spot ; brancher `seaTown()` ; utiliser le cap du rivage mesuré ; afficher « © IGN » ; corriger le point de Longeville (1,7 km du rivage) ; relire les 41 à l'oeil (côtes courbes, estuaires).
+- Flou seulement hors de France (Espagne, Portugal, Maroc : images à 10 m, sans bâtiments) : pas dans cette APK. Pour mieux : autoriser les orthophotos espagnoles et portugaises.
+- L'envoi de l'APK attend toujours son accord.
+
 ## Programmé le 29 décembre à 20 h 51 (Paris)
 Préparer les retours de l'appli (tableau ci-dessous, et PASSATION section 5) sur `claude/loving-archimedes-odjqrg` partie de `unified`. Sans push sur `unified`, sans APK. Commencé : « Maint. » et « vent de travers » faits (non compilés) ; le reste à faire.
 
