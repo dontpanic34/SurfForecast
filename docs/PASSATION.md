@@ -1,0 +1,78 @@
+# Passation : reprendre Surf Log
+
+État au 29 décembre (vers 17 h 20 UTC). Ce fichier est fait pour qu'une autre IA reprenne le travail sans rien connaître de la conversation.
+
+## 1. Le projet
+
+- Appli de prévisions de surf, Kotlin Multiplatform / Compose.
+- Dépôt GitHub : `dontpanic34/SurfForecast` (public : **jamais de clé, mot de passe ni identifiant** dans les fichiers).
+- Branches :
+  - `web` : le site surflog.fr. **Ne rien y changer sans accord.**
+  - `unified` : l'appli Android. Pousser dessus lance la fabrication de l'APK.
+  - `claude/elegant-franklin-gjwm1y` : la maquette et la documentation à jour (dont ce fichier).
+
+## 2. À lire avant de travailler (branche `claude/elegant-franklin-gjwm1y`)
+
+1. `CLAUDE.md`
+2. `docs/DECISIONS.md` : les règles du propriétaire et ce qui est tranché.
+3. `docs/A_FAIRE.md` : les tâches, et le tableau « appli / maquette » des retours sur la 1.0.1020.
+4. `docs/JOURNAL.md` : ce qui a été fait, daté.
+5. `docs/COTE.md` : les vues aériennes de tous les spots.
+6. `docs/maquettes/phrases-2.md` : les nouvelles phrases.
+
+## 3. Les règles du propriétaire (les plus importantes)
+
+- Tout en **français**, réponses **courtes**. S'il demande si c'est fait : « non, en cours ».
+- **Répondre avant d'agir** quand il pose une question.
+- **Maquette d'abord**, puis son « go », puis le code. Aucun APK sans accord explicite.
+- **Ne rien retirer sans le demander** ; annoncer tout ce qui disparaît ou se déplace.
+- Ne rien ajouter qu'il n'a pas demandé.
+- Montrer des images plutôt que décrire.
+- Toujours garder les réglages de la personne.
+- Tout sur l'écran principal sans défiler, lisible en dix secondes, la 3D garde la plus grande place.
+- Couleurs des notes exactement celles de l'appli (« Parfait » en vert foncé).
+- Vent : « glassy, offshore, side-off, side-on, onshore » ou « vent de travers » ; **jamais « sideshore »** (l'appli l'écrit encore dans `DayPhrase.kt`, à corriger). Directions abrégées (ESE, SSO).
+- Réutiliser le code existant de la vue avancée (vent, trois traits de couleur `dayBandsInTimeOrder`), sans le recoder.
+- Économiser le quota.
+- Ne pas demander de secret dans le chat ; ne pas lire `/api/report`.
+
+## 4. Où en est-on
+
+### Appli Android
+- Dernier APK : **1.0.1020** (commit `882e28c2` sur `unified`).
+- Fabrication : https://github.com/dontpanic34/SurfForecast/actions/runs/52557295525 ; le fichier est l'artefact `surflog-apk-<numéro>` (connexion GitHub nécessaire). Le prochain sera le 1.0.1021.
+- Contenu : un seul écran, trois vues (Ciel, Dune, Bord) avec pivot, cartes, semaine sous la journée, sans menu du bas, pastille Modèles, webcam qui garde son zoom. Anciennes phrases.
+- Scène 3D : `app/src/main/assets/mer3d.html` (WebView). Écran : `shared/src/commonMain/kotlin/com/surfcast/surfforecast/Day3DScene.kt`, `DailyTimelineCard.kt`.
+- Depuis la 1.0.1020, **aucun code d'appli n'a changé**.
+
+### Bug connu de l'appli
+Pas de ciel à 12 h en vue Dune sur son téléphone (bande unie au-dessus de la mer). Non reproduit en navigateur, cause non prouvée. Correction prévue : toile du ciel `#sky` à la taille de la bande visible sans la décaler hors écran, dégradé de secours derrière, signaler l'échec du shader.
+
+### Maquette
+- Page en ligne, privée (visible par le propriétaire seulement) : https://claude.ai/artifact/FT9YU2Gfiv2mGdDSCbuJXG
+- Une IA qui n'est pas Claude ne peut pas l'ouvrir : lui donner le fichier `repere.html` de l'archive de la maquette (remise au propriétaire avec cette passation).
+- Sources : `docs/maquettes/journee-3d/` (`gen*.py` appliqués l'un après l'autre sur `src.html`, puis `build.py`). Le dépôt seul ne suffit pas à reconstruire la page : il faut l'archive (modèle, images, scripts de capture).
+- Contenu actuel : ligne de chiffres sur la plage (houle secondaire au-dessus de la houle, kJ au-dessus de la période, « 18 km/h rafales » au-dessus du vent), thème clair et sombre, soleil dans la carte Motivation, phrase colorée sans pastille, bouton qui fait défiler les phrases, Modèles en face du coef, hauteur de marée par appui long, horizon plus bas avec nuages en volume, vrai sable, oyats, textures d'eau et d'écume.
+
+### Vues aériennes
+179 spots sur 180 générés (France, Espagne, Portugal, Maroc), scripts dans `docs/maquettes/journee-3d/cote/`, rapport dans `docs/COTE.md`. Les images ne sont pas dans le dépôt (les scripts les refont en une dizaine de minutes). Rien n'est branché dans l'appli. France : nettes ; ailleurs : floues, sans bâtiments. Legzira manque ; 17 spots ont des coordonnées loin du rivage.
+
+## 5. Ce qui reste à faire, dans l'ordre
+
+1. **Mode « Placer » dans la maquette** (en cours au moment d'écrire ; vérifier `git log` pour savoir s'il a été livré). Le propriétaire déplace et redimensionne **chaque élément séparément** : courbes de houle, vent, marée ; heures, pastilles d'heures, icônes ; courbe de la semaine, flèches de vent, sélecteur de jour ; sur la 3D houle et période primaires et secondaires, kJ, rafales, vent. Boutons « Remettre », « C'est OK » (enregistre dans la base de l'artefact, `reglages/base`) et « Copier mes réglages ». Quand il dit OK, ces réglages deviennent la base.
+2. Oyats : réagir nettement plus au vent fort (couchés et agités), à peine par vent calme.
+3. **Vagues : en pause** à sa demande. Ensuite : il trouve l'eau avec les nouvelles textures « moins jolie qu'avant » (comparer : A eau d'avant, B eau nouvelle + écume d'avant, C eau nouvelle + écume dense `deferlante_gemini.webp`) ; il veut une **vraie lèvre qui casse** (surplomb, déroulé, embruns, face brillante, lèvre turquoise, eau claire au bord, sable mouillé), inspirée du niveau visuel d'Horizon Forbidden West, sans rien copier. Il essaie aussi de la faire produire par ChatGPT (fichier HTML WebGL 1 autonome avec `maj({hauteur, periode, vent, directionVent, maree, heure})`), à adapter quand il l'envoie.
+4. Après son « go » : porter dans l'appli tous les retours (tableau de `docs/A_FAIRE.md`), le thème clair, le correctif du ciel, « Maint. » au lieu de « Now », le repère « 1 m » qui touche la courbe, la poignée qui doit agrandir marée, vent et houle. En pleine nuit, l'étiquette de hauteur recouvre le repère « 2 m ».
+5. Phrases : les nouvelles sont dans la maquette seulement. Celles proposées par l'IA (« Pas terrible aujourd'hui » et variantes) ne sont pas validées.
+6. Plus tard : vagues selon la marée pour chaque plage (il faut ses observations), navigation le long de la côte Montalivet → Le Verdon, choix de la barre du haut (A par défaut, B, C), site web après accord.
+
+## 6. Comment travailler
+
+- GitHub : se connecter avec un compte qui a accès au dépôt (ou donner à l'IA un accès, sans coller de jeton dans le chat).
+- APK : commit sur `unified`, puis donner le lien de l'exécution « APK d'essai (unified) » (`.github/workflows/build-apk.yml`).
+- À chaque modification : `docs/JOURNAL.md` (et `docs/A_FAIRE.md`) dans le même commit.
+- Images qu'il génère avec Gemini (eau, écume, oyats, déferlante) : lui écrire un prompt détaillé ; textures vues pile du dessus, raccordables, fond noir pour l'écume, magenta uni pour les découpes. Il les envoie dans le chat.
+
+## 7. Message à coller à la nouvelle IA
+
+> Reprends le projet Surf Log du dépôt GitHub dontpanic34/SurfForecast. Lis d'abord `docs/PASSATION.md` sur la branche `claude/elegant-franklin-gjwm1y`, puis les fichiers qu'il cite. Réponds en français et court. Ne code rien dans l'appli et ne lance aucun APK sans mon accord.
