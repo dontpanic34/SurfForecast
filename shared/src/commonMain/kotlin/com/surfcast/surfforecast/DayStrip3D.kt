@@ -255,10 +255,10 @@ internal fun DayStrip3D(
             val curY = if (live) curveY(curX) else selY
             nowX?.takeIf { !live }?.let { x ->
                 val y = curveY(x)
-                drawLine(NOW_COLOR, Offset(x, y), Offset(x, barY), 1.2f * dp)
                 drawCircle(Color(0xFF0B1820), 4.6f * dp, Offset(x, y)); drawCircle(NOW_COLOR, 3.2f * dp, Offset(x, y))
+                // « Now » au-dessus du point ; dessous quand le curseur est tout près.
+                put("Now", x.coerceIn(14 * dp, w - 14 * dp), if (abs(x - selX) < 34 * dp) y + 16 * dp else y - 8 * dp, style(11f, NOW_COLOR, FontWeight.ExtraBold))
             }
-            drawLine(Color.White.copy(alpha = 0.75f), Offset(curX, curY), Offset(curX, barY), 1.2f * dp)
             for ((i, c) in day.cells.withIndex()) {
                 val x = xOf(i.toFloat())
                 val d = day
@@ -274,6 +274,8 @@ internal fun DayStrip3D(
             }
             drawRoundRect(Color.White, Offset(selX - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round, style = Stroke(1.6.dp.toPx()))
             drawCircle(Color(0xFF0B1820), 5.6f * dp, Offset(curX, curY)); drawCircle(Color.White, 3.8f * dp, Offset(curX, curY))
+            // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus.
+            if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + 17 * dp, style(11f, NOW_COLOR, FontWeight.ExtraBold))
             put(formatDecimal(day.hours[shownAt].waveHeight, 1, ','), curX, if (curY < top + 14 * dp) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
             val lay = measurer.measure("${shown.rawTime.hour} h", TextStyle(color = Color(0xFF08141F), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false)
             val pw = lay.size.width + 14.dp.toPx()

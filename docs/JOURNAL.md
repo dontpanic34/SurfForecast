@@ -5,7 +5,7 @@
 État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified`. Vérifié : compilation, tests, images et gestes dans un navigateur. Pas essayé sur téléphone.
 
 - Graphique du jour : la journée reste en place (plus de blanc), le curseur suit le doigt. Depuis 22 h ou plus, un coup sec vers la droite passe au lendemain ; depuis 2 h ou moins, vers la gauche, à la veille. Retirés : la frise qui glissait et la ligne de minuit.
-- Retour du repère « maintenant », à sa place exacte entre deux heures, qui avance seul.
+- Retour du repère « maintenant » (point bleu écrit « Now »), à sa place exacte entre deux heures, qui avance seul. Plus de trait vertical sous les curseurs.
 - Marées sur la 3D : la prochaine en jaune léger, les autres grisées.
 - Houle secondaire sur le sable seulement si elle gêne (au moins 7 s, un tiers de la primaire, 45° d'écart ; seuils proposés, pas vérifiés). La note n'a pas changé. Le toucher sur la scène montre toujours tout.
 - Clapot dans la ligne de la phrase à partir de 0,3 m.
