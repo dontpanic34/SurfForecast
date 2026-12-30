@@ -12,7 +12,7 @@ const T=(x,y,t,s,c='#fff',w=600,a='middle',e='')=>`<text x="${x}" y="${y}" text-
 const F=(x,y,a,e,c)=>`<path transform="translate(${x},${y}) rotate(${a}) scale(${e})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`;
 const P=[[0,Y(CEL[0].houle)],...CEL.map((c,k)=>[X(k),Y(c.houle)]),[NB*LARG,Y(CEL[TOT-1].houle)]];
 const seg=(a,b)=>`C${(a[0]+b[0])/2},${a[1]} ${(a[0]+b[0])/2},${b[1]} ${b}`;
-let o=`<path d="M${P[0]}${P.slice(1).map((p,i)=>seg(P[i],p)).join('')}V924H0Z" fill="#2a8c97" fill-opacity=".28"/>`;
+let o=`<linearGradient id="feau" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3aa9c4" stop-opacity=".5"/><stop offset="1" stop-color="#3aa9c4" stop-opacity=".04"/></linearGradient><path d="M${P[0]}${P.slice(1).map((p,i)=>seg(P[i],p)).join('')}V924H0Z" fill="url(#feau)"/>`;
 const cn=k=>couleur(CEL[Math.max(0,Math.min(TOT-1,k))].note);
 for(let k=0;k<P.length-1;k++){const a=P[k],b=P[k+1];o+=`<linearGradient id="fq${k}" gradientUnits="userSpaceOnUse" x1="${a[0]}" x2="${b[0]}" y1="0" y2="0"><stop stop-color="${cn(k-1)}"/><stop offset="1" stop-color="${cn(k)}"/></linearGradient><path d="M${a}${seg(a,b)}" fill="none" stroke="url(#fq${k})" stroke-width="5"/>`;}
 for(let d=1;d<NB;d++)o+=`<path d="M${d*LARG} 676V1004" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>`;
@@ -38,7 +38,6 @@ function dessine(){
  let e='';for(const m of[1,2,3,4,5])e+=`<path d="M15 ${Y(m)}H23" stroke="#ffffff66" stroke-width="2.5"/>`;
  const yh=Math.min(Y(hm),...gauche)-11;let yb=Math.max(Y(bm),...gauche)+29;if(yb>920)yb=Math.min(Y(bm),...gauche)-12;
  const halo='stroke="#10222d" stroke-width="5" paint-order="stroke"';e+=T(30,yh,vg(hm),23,'#e6eef2',700,'start',halo);if(Math.abs(yb-yh)>24)e+=T(30,yb,vg(bm),23,'#e6eef2',700,'start',halo);q('#fe').innerHTML=e;
- q('#fv').innerHTML=`<rect x="${MIL-34}" y="644" width="68" height="398" rx="18" fill="#92dcfb" opacity=".11"/>`;
  q('#fc').innerHTML=F(MIL,657,c.dir,1.15,col)+T(MIL,688,ROSE[Math.round(from/22.5)%16],21,col,800)+T(MIL,713,uv2(c.vent),25,'#fff',800)+`<path d="M${MIL-24} 722H${MIL+24}" stroke="${col}" stroke-width="5" stroke-linecap="round"/><path d="M${MIL} ${y}V974" stroke="#fff" stroke-width="2.5" opacity=".75"/><rect x="${MIL-LC/2+3}" y="974" width="${LC-6}" height="14" rx="4" fill="none" stroke="#fff" stroke-width="4"/><circle cx="${MIL}" cy="${y}" r="10" fill="#fff" stroke="#0b1820" stroke-width="4"/>`+T(MIL,y<836?y+36:y-17,vg(c.houle),26,'#fff',800,'middle','stroke="#10222d" stroke-width="6" paint-order="stroke"')+`<rect x="${MIL-37}" y="1002" width="74" height="33" rx="14" fill="#92dcfb"/>`+T(MIL,1026,c.h+' h',23,'#08141f',800);
  // la 3D, la marée et les chiffres suivent le curseur
  if(k!==vu){vu=k;if(c.d!==jour){jour=c.d;choisirJour(c.d);}hour=c.h;sel=-1;ui();}
@@ -56,6 +55,11 @@ const lache=e=>{if(!pris||e.pointerId!==pris.id)return;const s=pris;pris=null;if
 g.addEventListener('pointerup',lache);g.addEventListener('pointercancel',lache);
 // un jour touché dans la semaine : la frise y va, à la même heure
 setInterval(()=>{if(!pris&&!anim&&JS!==jour){const q0=CEL[vu<0?0:vu].q;jour=JS;vu=-1;p=X(JS*NC+q0);dessine();}},200);
+// une seule houle : hauteur, kJ, puis flèche, direction et degrés en dessous
+const ho=document.querySelector('#t3h'),ref=ho.querySelector('.duo .l2'),lig=document.createElement('div');lig.id='dir1';ho.querySelector('.kjl').after(lig);
+const lig1=()=>{const h=ref.innerHTML;if(lig.innerHTML!==h)lig.innerHTML=h;const deux=getComputedStyle(ho.querySelector('.duo')).display!=='none';lig.style.display=deux?'none':'flex';ho.querySelector('.gr .fl').style.display=deux?'':'none';};
+new MutationObserver(lig1).observe(ho,{subtree:true,childList:true,attributes:true,characterData:true,attributeFilter:['transform','class']});lig1();
+const css=document.createElement('style');css.textContent='#dir1{justify-content:center;align-items:center;gap:6px;font-size:22px;font-weight:700;color:#fff;line-height:26px;text-shadow:0 1px 4px #000c,0 0 3px #000a}#dir1 svg{width:24px;height:28px}';document.head.appendChild(css);
 window.frise=()=>({jour,heure:CEL[vu].h,JS,hour,p});
 dessine();
 },1800));
