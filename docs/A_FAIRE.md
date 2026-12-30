@@ -288,3 +288,4 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - Textes pour Gemini : commencer par ce qui change ; « garde exactement » en tête lui fait presque tout garder. Joindre l'image sans vent.
 - Premier essai d'onshore : plan d'eau bon, mais la vague creuse encore ; gardé pour l'onshore modéré (`1m-onshore-modere.webp`), attend son avis. Gemini recopie la vague de l'image jointe : pour l'onshore fort et le travers, joindre `decor-sans-vagues.webp` (vagues effacées) et décrire les vagues.
 - Remarque de lui : sans vent et offshore se ressemblent trop (creux tous les deux). Proposé : l'image sans vent actuelle devient l'offshore léger, et un vrai sans vent à part (miroir, vague ronde).
+- À sa demande, le plan d'eau de l'onshore modéré est gardé, vagues effacées : `decor-onshore-sans-vagues.webp`, à joindre pour les prochains onshore. Sert aussi pour « pas de vagues, vent onshore ».
