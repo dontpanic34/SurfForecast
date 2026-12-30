@@ -57,9 +57,9 @@ g.addEventListener('pointerup',lache);g.addEventListener('pointercancel',lache);
 setInterval(()=>{if(!pris&&!anim&&JS!==jour){const q0=CEL[vu<0?0:vu].q;jour=JS;vu=-1;p=X(JS*NC+q0);dessine();}},200);
 // une seule houle : hauteur, kJ, puis flèche, direction et degrés en dessous
 const ho=document.querySelector('#t3h'),ref=ho.querySelector('.duo .l2'),lig=document.createElement('div');lig.id='dir1';ho.querySelector('.kjl').after(lig);
-const lig1=()=>{const h=ref.innerHTML;if(lig.innerHTML!==h)lig.innerHTML=h;const deux=getComputedStyle(ho.querySelector('.duo')).display!=='none';lig.style.display=deux?'none':'flex';ho.querySelector('.gr .fl').style.display=deux?'':'none';};
+const lig1=()=>{const h=ref.innerHTML;if(lig.innerHTML!==h)lig.innerHTML=h;const deux=getComputedStyle(ho.querySelector('.duo')).display!=='none';lig.style.display=deux?'none':'flex';ho.querySelector('.gr .fl').style.display=deux?'':'none';ho.classList.toggle('seule',!deux);};
 new MutationObserver(lig1).observe(ho,{subtree:true,childList:true,attributes:true,characterData:true,attributeFilter:['transform','class']});lig1();
-const css=document.createElement('style');css.textContent='#dir1{justify-content:center;align-items:center;gap:6px;font-size:22px;font-weight:700;color:#fff;line-height:26px;text-shadow:0 1px 4px #000c,0 0 3px #000a}#dir1 svg{width:24px;height:28px}';document.head.appendChild(css);
+const css=document.createElement('style');css.textContent='#dir1{justify-content:center;align-items:center;gap:6px;font-size:22px;font-weight:700;color:#fff;line-height:26px;text-shadow:0 1px 4px #000c,0 0 3px #000a}#dir1 svg{width:24px;height:28px}#card #tri #t3h.seule .gr{display:flex!important;justify-content:center!important}#card #tri #t3h.seule .gr>b{position:static!important;transform:none!important;margin:0!important;left:auto!important;right:auto!important;width:auto!important}';document.head.appendChild(css);
 window.frise=()=>({jour,heure:CEL[vu].h,JS,hour,p});
 dessine();
 },1800));
