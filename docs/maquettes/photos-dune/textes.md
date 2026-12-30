@@ -12,7 +12,9 @@ Joindre `cadrage.png`.
 ## 2. 2 m, offshore fort
 Joindre la photo 1 validée.
 
-> Garde exactement la même photo : même cadrage, même horizon, même sable, même herbe, même lumière, même ciel, même surfeur au même endroit et à la même taille. Change seulement la mer : la vague casse au même endroit, avec son pied à la même place, mais elle est exactement deux fois plus haute que sur cette photo. Elle est creuse, avec une face lisse et propre. Vent fort qui souffle de la terre vers le large : de longs embruns blancs partent de la crête vers l'arrière, vers l'horizon. Petites rides fines sur l'eau, aucun mouton. Les herbes penchent vers la mer.
+> Garde exactement la même photo : même cadrage, même horizon, même sable, même herbe, même lumière, même ciel, même surfeur au même endroit et à la même taille. Change seulement la mer. La vague casse au même endroit, avec son pied à la même place, mais elle est exactement deux fois plus haute que sur cette photo. Elle est creuse, avec une face lisse et propre à gauche, et déroule vers la gauche.
+> La mousse doit être celle d'une vraie vague puissante de 2 mètres. Juste à droite de la lèvre qui tombe, l'eau explose : la mousse y est aussi haute que la vague, épaisse, irrégulière, avec des gerbes et des éclaboussures qui montent au-dessus de la crête. Plus on va vers la droite, plus la partie a cassé depuis longtemps : la mousse devient plus basse, plus étalée et plus proche de la plage, sans bord net. Aucune partie de vague verte et intacte à droite de la mousse. Devant et derrière, de l'eau blanche, des traînées d'écume et des bulles. Pas de bourrelet de mousse régulier, plat ou cotonneux.
+> Vent fort qui souffle de la terre vers le large : de longs embruns blancs partent de la crête vers l'arrière, vers l'horizon. Petites rides fines sur l'eau, aucun mouton. Les herbes penchent vers la mer.
 
 ## 3. 3,5 m, onshore fort
 Joindre la photo 1 validée, pas la 2.
