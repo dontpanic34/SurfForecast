@@ -2,6 +2,14 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Nuit du 30 décembre : où on en est (rien sur le site, aucune nouvelle APK)
+- **Houle secondaire** : étudiée. Présente 42 % du temps sur 5 spots, elle ajoute +5 cm au bord en médiane, +66 cm au plus (calculs, jamais comparés à des vagues vues). Les fonds et la direction pèsent bien plus. Rapport et page d'essai : `docs/maquettes/nuit/houle-rapport.md`, `houle.html`. À décider.
+- **Glisser entre les jours** : maquette `docs/maquettes/nuit/jours.html`. À juger au doigt.
+- **Pics en double** : corrigé sur `claude/loving-archimedes-odjqrg`, testé ; pas sur le site ni dans l'APK. La capture du 30 reste inexpliquée.
+- **Lisibilité sur le sable et photo de secours** : faites sur la même branche, vérifiées en images, pas sur téléphone.
+- **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
+- Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
+
 ## Priorité : houle secondaire et taille au bord (demande du 30 décembre)
 - Se renseigner (sources sérieuses) : la houle secondaire change-t-elle vraiment la taille des vagues surfées au bord ? Comment la combiner avec la primaire ?
 - Si oui, réfléchir à une façon d'écrire « au large 2 m, au bord 1,40 m » dans l'appli (Duckrew l'affiche : au large, période, au bord avec un repère du corps). Au large = la bouée, au bord = les vagues surfées. La formule du bord existe déjà (`SwellAtShore`), avec la primaire seule.

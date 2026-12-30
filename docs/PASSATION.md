@@ -87,6 +87,14 @@ python3 -I planche.py out planche.jpg lacanau somo
 
 **La liste complète des tâches** : section 5 ci-dessous (ordre de priorité) et `docs/A_FAIRE.md` (détail, tableau appli / maquette). En cas de désaccord, ce fichier est le plus récent.
 
+## Nuit du 30 décembre : maquettes et correctifs (rien sur le site, aucune nouvelle APK)
+- **Houle secondaire** : étudiée. Présente 42 % du temps sur 5 spots, elle ajoute +5 cm au bord en médiane, +66 cm au plus (calculs, jamais comparés à des vagues vues). Les fonds et la direction pèsent bien plus. Rapport et page d'essai : `docs/maquettes/nuit/houle-rapport.md`, `houle.html`. À décider.
+- **Glisser entre les jours** : maquette `docs/maquettes/nuit/jours.html`. À juger au doigt.
+- **Pics en double** : corrigé sur `claude/loving-archimedes-odjqrg`, testé ; pas sur le site ni dans l'APK. La capture du 30 reste inexpliquée.
+- **Lisibilité sur le sable et photo de secours** : faites sur la même branche, vérifiées en images, pas sur téléphone.
+- **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
+- Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
+
 ## 5. Ce qui reste à faire
 
 Sa dernière demande de travail : « continuer tout le projet, pas juste la vague ».

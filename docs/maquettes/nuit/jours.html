@@ -1,0 +1,134 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surf Log, la frise qui glisse</title>
+<style>
+html,body{margin:0;background:#0b161e;font-family:Inter,Roboto,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#tel{width:411px;margin:0 auto;padding-top:24px}
+#g{display:block;width:398.2px;margin-left:6.4px;touch-action:pan-y;cursor:grab}
+#g text{font-variant-numeric:tabular-nums}
+#jw{width:398.2px;height:106.5px;margin:4px 0 0 6.4px;overflow:hidden}
+#jours{display:flow-root;width:868px;height:232px;background:#10222d;border-radius:32px;transform:scale(.45875);transform-origin:0 0;cursor:pointer;color:#fff}
+#jours svg{display:block}#jours>svg{margin-top:12px;overflow:visible}
+.vj{display:flex;padding:0 6px;height:44px}.vj>div{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:23px;font-weight:800}
+.r{display:flex;padding:0 6px}.r>div{flex:1;border-radius:20px;text-align:center;font-size:22px;line-height:28px;font-weight:700;padding:6px 0 8px;white-space:nowrap}
+.r span{display:flex;gap:4px;margin:6px 14px 0}.r i{flex:1;height:9px;border-radius:5px}.r .on{background:#92dcfb;color:#08141f}.r .on i{outline:1.5px solid #08141f}
+</style>
+<div id="tel">
+<svg id="g" viewBox="14 638 868 410" aria-label="La journée heure par heure"></svg>
+<div id="jw"><div id="jours"></div></div>
+</div>
+<script>
+// Données d'exemple (inventées). Sept jours, le même lever (8 h 42) et coucher (17 h 29).
+const RISE=8.7,SET=17.48,LARG=868,MIL=448,ND=7;
+const JOURS=[['Auj. 29','2,0',13,[6,3,1],[7,70,1]],['Dem. 30','1,6',12,[3,3,3],[15,150,1]],['jeu. 31','4,4',15,[3,1,0],[28,95,2]],['ven. 1','5,3',16,[0,0,0],[34,110,2]],['sam. 2','3,4',14,[1,3,4],[19,150,1]],['dim. 3','1,2',9,[3,4,4],[10,250,0]],['lun. 4','2,0',11,[5,3,1],[6,265,0]]];
+const NOTES=['155,28,49','229,57,53','255,154,31','255,210,31','26,156,130','43,212,122','15,138,82'].map(c=>'rgb('+c+')');
+const ROSE=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+// Les cases d'un jour : la nuit par blocs de trois heures, le jour heure par heure (comme la maquette).
+const CASES=[];{const a=Math.floor(RISE-.5),b=Math.floor(SET+.5),nuit=(d,f)=>{for(let h=d;h<f;h+=3)CASES.push([h,Math.min(f,h+3)]);};nuit(0,a);for(let h=a;h<=b;h++)CASES.push([h,h+1]);nuit(b+1,24);}
+const NC=CASES.length,LC=LARG/NC,TOT=ND*NC;
+const lisse=(pts,x)=>{let k=0;while(k<pts.length-2&&x>pts[k+1][0])k++;const[a,u]=pts[k],[b,v]=pts[k+1],f=Math.max(0,Math.min(1,(x-a)/(b-a)));return u+(v-u)*f*f*(3-2*f);};
+// Hauteur, vent et direction : des points à travers la semaine, reliés sans saut à minuit.
+const HP=[[0,.9],[7,1.1],[13,1.7],[18,2],[24,1.8],[36,1.6],[46,1.3],[55,2.2],[63,3.6],[70,4.4],[80,4.9],[86,5.3],[94,4.8],[104,3.9],[110,3.4],[122,2.4],[130,1.5],[135,1.2],[148,1.3],[157,2],[168,1.6]];
+const VP=[[0,5],[5,8],[9,7],[13,20],[16,18],[24,10],[36,15],[48,18],[62,28],[72,30],[84,34],[90,45],[100,30],[108,19],[120,14],[136,10],[150,8],[160,6],[168,9]];
+const DP=[[0,280],[9,290],[13,383],[18,430],[24,440],[36,510],[62,455],[84,470],[108,510],[134,610],[160,625],[168,620]];
+const CEL=[];for(let d=0;d<ND;d++)CASES.forEach(([a,b],q)=>{const h=Math.floor((a+b-1)/2),t=d*24+h+.5;
+  CEL.push({d,q,h,houle:lisse(HP,t),vent:Math.round(lisse(VP,t)),dir:Math.round(lisse(DP,t))%360,note:JOURS[d][3][h<11?0:h<15?1:2]});});
+const CIEL=['🌙 🌙 ☀️ ☀️ ⛅ 🌧️ 🌙','☁️ 🌤️ ⛅ ☁️ ☁️','☁️ 🌧️ 🌧️ ☁️ ☁️','🌧️ 🌧️ ⛈️ 🌧️ ☁️','☁️ ⛅ 🌤️ ⛅ 🌙','🌙 ☀️ ☀️ ☀️ 🌙','🌙 🌤️ ⛅ ☁️ ☁️'].map(s=>s.split(' '));
+const vg=v=>v.toFixed(1).replace('.',',');
+const wcol=v=>v<=10?'#ffd83b':v<=20?'#ff9a1f':'#ff5a55';
+const YS=h=>797.5-40.8*Math.min(h,3)-15.455*Math.max(0,Math.min(h,6)-3)+116;
+const XT=k=>(k+.5)*LC; // place d'une case sur la frise entière
+const txt=(x,y,t,s,c='#fff',w=600,a='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${s}" font-weight="${w}" ${extra}>${t}</text>`;
+const fleche=(x,y,dir,e,c)=>`<path transform="translate(${x},${y}) rotate(${dir}) scale(${e})" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`;
+
+// ---- La frise : dessinée une fois pour les sept jours, puis seulement déplacée ----
+function frise(){
+  let vent='',houle='',icones='',cases='',heures='';
+  const P=[[0,YS(CEL[0].houle)],...CEL.map((c,k)=>[XT(k),YS(c.houle)]),[ND*LARG,YS(CEL[TOT-1].houle)]];
+  const seg=([a,b],[c,e])=>`C${(a+c)/2},${b} ${(a+c)/2},${e} ${c},${e}`;
+  houle+=`<path d="M${P[0]}${P.slice(1).map((p,i)=>seg(P[i],p)).join('')}V924H0Z" fill="#2a8c97" fill-opacity=".28"/>`;
+  const cn=k=>NOTES[CEL[Math.max(0,Math.min(TOT-1,k))].note];
+  for(let k=0;k<P.length-1;k++){const a=P[k],c=P[k+1];
+    houle+=`<linearGradient id="q${k}" gradientUnits="userSpaceOnUse" x1="${a[0]}" x2="${c[0]}" y1="0" y2="0"><stop stop-color="${cn(k-1)}"/><stop offset="1" stop-color="${cn(k)}"/></linearGradient><path d="M${a}${seg(a,c)}" fill="none" stroke="url(#q${k})" stroke-width="6" stroke-linecap="round"/>`;}
+  CEL.forEach((c,k)=>{const x=XT(k),l=Math.max(0,Math.sin(Math.PI*(c.h+.5-RISE)/(SET-RISE))),[a,b]=CASES[c.q];
+    if(k%NC===CASES.findIndex(z=>c.h>=z[0]&&c.h<z[1])&&k%2===0)vent+=`<g data-k="${k}">${fleche(x,657,c.dir,.92,wcol(c.vent))}${txt(x,689,c.vent,22,'#dbe7ee',700)}</g>`;
+    cases+=`<rect x="${x-LC/2+3}" y="974" width="${LC-6}" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:'#1a2d38'}"/>`;
+    for(const h of[0,3,6,9,12,15,18,21])if(h>=a&&h<b)heures+=`<g data-h="${k}">${txt(x,1025,h+' h',22,'#9fb1bd')}</g>`;});
+  for(let d=0;d<ND;d++){const L=CIEL[d];L.forEach((ic,i)=>{const x=d*LARG+LARG*(i+.5)/L.length,lune=ic==='🌙';icones+=txt(x,lune?954:958,ic,lune?17:26);});}
+  return `<g>${vent}</g><g>${houle}</g><g>${icones}</g><g>${cases}</g><g>${heures}</g>`;
+}
+const g=document.getElementById('g');
+g.innerHTML=`<clipPath id="carte"><rect x="14" y="638" width="868" height="410" rx="32"/></clipPath>
+<rect x="14" y="638" width="868" height="410" rx="32" fill="#10222d"/>
+<g clip-path="url(#carte)"><g id="frise">${frise()}</g><g id="echelle"></g><g id="curseur"></g></g>`;
+const $=i=>document.getElementById(i),F=$('frise'),VENTS=[...F.querySelectorAll('[data-k]')],HEURES=[...F.querySelectorAll('[data-h]')];
+
+// ---- La position : p est l'abscisse de la frise qui passe sous le curseur ----
+const MIN=XT(0),MAX=XT(TOT-1);
+let p=XT(CASES.findIndex(c=>13<c[1])),vit=0,anim=0,dernierK=-1,dernierJour=-1;
+const borne=x=>Math.max(MIN,Math.min(MAX,x));
+const hauteur=x=>{const k=Math.max(0,Math.min(TOT-2,Math.floor(x/LC-.5))),f=Math.max(0,Math.min(1,(x-XT(k))/LC));
+  // la même courbe de Bézier que le dessin : on cherche le point à cette abscisse
+  let a=0,b=1;for(let i=0;i<20;i++){const t=(a+b)/2,u=1-t,px=1.5*u*u*t*.0+3*u*u*t*.5+3*u*t*t*.5+t*t*t;if(px<f)a=t;else b=t;}
+  const t=(a+b)/2,s=t*t*(3-2*t),y0=YS(CEL[k].houle),y1=YS(CEL[k+1].houle);return y0+(y1-y0)*s;};
+function jours(j){
+  const H=JOURS.map(q=>+q[1].replace(',','.')),x=k=>6+856*(k+.5)/7,y=h=>64-h*8;
+  let v=`<svg width="868" height="92" viewBox="0 0 868 92"><polyline points="0,${y(H[0])} ${H.map((h,k)=>x(k)+','+y(h)).join(' ')} 868,${y(H[6])}" fill="none" stroke="#38bdf8" stroke-width="3.5"/>`;
+  H.forEach((h,k)=>{v+=`<circle cx="${x(k)}" cy="${y(h)}" r="${k!==j?4:8}" fill="${k!==j?'#38bdf8':'#9be0ff'}" stroke="#08141f" stroke-width="2"/>${txt(x(k),y(h)-12,JOURS[k][1],21,'#fff',700)}${txt(x(k),y(h)+25,JOURS[k][2]+' s',17,'#8ea3b0',400)}`;});
+  $('jours').innerHTML=v+'</svg><div class="vj">'+JOURS.map(q=>{const[vv,d,c]=q[4],col=['#2bd47a','#ff9a1f','#ff5a55'][c];return`<div style="color:${col}"><svg width="30" height="30" viewBox="-15 -15 30 30"><path transform="rotate(${d})" d="M0-13L9 12 0 6-9 12Z" fill="currentColor"/></svg>${vv}</div>`;}).join('')
+   +'</div><div class="r">'+JOURS.map((q,k)=>`<div class="${k===j?'on':''}">${q[0]}<span>${q[3].map(n=>`<i style="background:${NOTES[n]}"></i>`).join('')}</span></div>`).join('')+'</div>';
+}
+function dessine(){
+  const dx=MIL-p;F.setAttribute('transform',`translate(${dx},0)`);
+  const k=Math.max(0,Math.min(TOT-1,Math.floor(p/LC))),c=CEL[k],y=hauteur(p),col=wcol(c.vent),from=(c.dir+180)%360;
+  // Comme aujourd'hui : pas de flèche collée à la grosse, ni d'heure sous la pastille.
+  for(const e of VENTS)e.setAttribute('opacity',Math.max(0,Math.min(1,(Math.abs(XT(+e.dataset.k)-p)/LC-1.05)/.6)));
+  for(const e of HEURES)e.setAttribute('opacity',Math.max(0,Math.min(1,(Math.abs(XT(+e.dataset.h)-p)/LC-1.05)/.4)));
+  // L'échelle à gauche : le plus gros et le plus petit du jour sous le curseur, poussés hors du passage de la courbe.
+  const vus=CEL.filter(z=>z.d===c.d).map(z=>z.houle),hm=Math.max(...vus),bm=Math.min(...vus);
+  let ech='';for(const m of[1,2,3,4,5])ech+=`<path d="M15 ${YS(m)}H23" stroke="#ffffff66" stroke-width="2.5"/>`;
+  const gauche=[];for(let s=26;s<=82;s+=8){const t=s-dx;if(t>=0&&t<=ND*LARG)gauche.push(hauteur(t));}
+  const haut=Math.min(YS(hm),...gauche)-11;let bas=Math.max(YS(bm),...gauche)+29;if(bas>920)bas=Math.min(YS(bm),...gauche)-12;
+  const halo='stroke="#10222d" stroke-width="5" paint-order="stroke"';
+  ech+=txt(30,haut,vg(hm),23,'#e6eef2',700,'start',halo);if(Math.abs(bas-haut)>24)ech+=txt(30,bas,vg(bm),23,'#e6eef2',700,'start',halo);
+  $('echelle').innerHTML=ech;
+  // Le curseur fixe : la grosse flèche, le point et sa hauteur, le trait sous la courbe, la case, la pastille de l'heure.
+  const sous=y<916;
+  $('curseur').innerHTML=fleche(MIL,657,c.dir,1.15,col)+txt(MIL,688,ROSE[Math.round(from/22.5)%16],21,col,800)+txt(MIL,713,c.vent,25,'#fff',800)
+   +`<path d="M${MIL-24} 722H${MIL+24}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`
+   +`<path d="M${MIL} ${y}V974" stroke="#fff" stroke-width="2.5" opacity=".75"/>`
+   +`<rect x="${MIL-LC/2+3}" y="974" width="${LC-6}" height="14" rx="4" fill="none" stroke="#fff" stroke-width="4"/>`
+   +`<circle cx="${MIL}" cy="${y}" r="10" fill="#fff" stroke="#0b1820" stroke-width="4"/>`
+   +txt(MIL,y<Z800?y+36:y-17,vg(c.houle),26,'#fff',800,'middle','stroke="#10222d" stroke-width="6" paint-order="stroke" id="haut"')
+   +`<rect x="${MIL-37}" y="1002" width="74" height="33" rx="14" fill="#92dcfb"/>`+txt(MIL,1026,c.h+' h',23,'#08141f',800,'middle','id="heure"');
+  if(c.d!==dernierJour){dernierJour=c.d;jours(c.d);}
+  dernierK=k;
+}
+const Z800=YS(1.9);
+window.etat=()=>({p,k:dernierK,jour:CEL[dernierK].d,heure:CEL[dernierK].h,bouge:!!anim||!!pris});
+
+// ---- Le mouvement ----
+const stop=()=>{cancelAnimationFrame(anim);anim=0;};
+function vers(cible,duree){stop();const de=p,t0=performance.now();
+  const pas=t=>{const f=Math.max(0,Math.min(1,(t-t0)/duree));p=de+(cible-de)*(1-Math.pow(1-f,3));dessine();anim=f<1?requestAnimationFrame(pas):0;};anim=requestAnimationFrame(pas);}
+const cran=x=>XT(Math.max(0,Math.min(TOT-1,Math.floor(x/LC))));
+// L'élan : la vitesse s'éteint doucement, et l'arrêt tombe pile sur une case.
+const TAU=325;
+function lance(v){stop();if(Math.abs(v)<.15){vers(cran(p),180);return;}
+  const cible=borne(cran(p+v*TAU));const de=p,d=cible-de,t0=performance.now();
+  const pas=t=>{const e=Math.exp(-Math.max(0,t-t0)/TAU);p=cible-d*e;if(Math.abs(cible-p)<.5){p=cible;anim=0;}else anim=requestAnimationFrame(pas);dessine();};anim=requestAnimationFrame(pas);}
+let pris=null;
+const echelle=()=>LARG/g.getBoundingClientRect().width;
+g.addEventListener('pointerdown',e=>{if(pris)return;stop();pris={id:e.pointerId,x:e.clientX,p,t:[[e.timeStamp,e.clientX]],loin:false};g.setPointerCapture(e.pointerId);});
+g.addEventListener('pointermove',e=>{if(!pris||e.pointerId!==pris.id)return;const d=e.clientX-pris.x;if(Math.abs(d)>6)pris.loin=true;if(!pris.loin)return;
+  p=borne(pris.p-d*echelle());pris.t.push([e.timeStamp,e.clientX]);while(pris.t.length>2&&e.timeStamp-pris.t[0][0]>100)pris.t.shift();dessine();});
+function lache(e){if(!pris||e.pointerId!==pris.id)return;const s=pris;pris=null;
+  if(e.type==='pointercancel'){vers(cran(p),180);return;}
+  if(!s.loin){const r=g.getBoundingClientRect(),x=14+(e.clientX-r.left)*echelle();vers(borne(cran(p+x-MIL)),320);return;} // un toucher : cette heure vient au curseur
+  const[t0,x0]=s.t[0],[t1,x1]=s.t[s.t.length-1];lance(e.timeStamp-t1>80||t1===t0?0:-(x1-x0)/(t1-t0)*echelle());}
+g.addEventListener('pointerup',lache);g.addEventListener('pointercancel',lache);
+// Les jours du bas : comme avant, un toucher y va, à la même heure.
+let dj=null;$('jours').addEventListener('pointerdown',e=>dj=[e.clientX,e.clientY]);
+$('jours').addEventListener('pointerup',e=>{if(!dj||Math.hypot(e.clientX-dj[0],e.clientY-dj[1])>10)return;const r=$('jours').getBoundingClientRect(),j=Math.max(0,Math.min(6,Math.floor(((e.clientX-r.left)/r.width*868-6)/856*7)));
+  const q=CEL[dernierK].q;vers(XT(j*NC+q),500);});
+dessine();
+</script></html>
