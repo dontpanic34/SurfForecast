@@ -5,10 +5,17 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## Priorité : houle secondaire et taille au bord (demande du 30 décembre)
 - Se renseigner (sources sérieuses) : la houle secondaire change-t-elle vraiment la taille des vagues surfées au bord ? Comment la combiner avec la primaire ?
 - Si oui, réfléchir à une façon d'écrire « au large 2 m, au bord 1,40 m » dans l'appli (Duckrew l'affiche : au large, période, au bord avec un repère du corps). Au large = la bouée, au bord = les vagues surfées. La formule du bord existe déjà (`SwellAtShore`), avec la primaire seule.
+- Sa piste : se servir des relevés de profondeur (bathymétrie, plateau continental : EMODnet, SHOM) pour calculer ce que chaque houle, primaire et secondaire ensemble, donne au bord. Départ : la feuille « Ce que ça donne au bord » (Komar et Gaughan calée sur Montalivet, 1,3 m à 14 s = 1,6 m).
 - La vue de la bouée a disparu de l'écran principal : la remettre peut-être derrière un toucher, pas urgent. Maquette d'abord.
 
 ## Naviguer entre les jours en glissant (il aime, 30 décembre)
 - Comme Duckrew : la ligne du temps défile sous un curseur fixe au milieu et passe d'un jour au suivant sans s'arrêter, sans toucher les jours du bas. Maquette à lui proposer après l'APK.
+
+## Bug : liste « PIC » du journal remplie de doublons (30 décembre, priorité)
+- Capture à 1 h 20 sur iPhone : en ajoutant une session à Montalivet, la section PIC affiche une quarantaine de pastilles « Montalivet » identiques.
+- Sa demande : « je ne veux plus de bug de ce type ». Trouver d'où viennent les doublons (pics enregistrés en double ?), les nettoyer sans rien perdre, empêcher le retour, et ajouter un test. Regarder les autres listes du même genre.
+
+- Cause probable : `SessionLogUi.kt` crée un pic au nom du spot quand la liste est vide ; les doublons déjà enregistrés restent. `addMicroSpot` refuse aujourd'hui un nom existant : vérifier la version du site (branche `web`), et n'afficher qu'un pic par nom.
 
 ## Vague « Séries » (29 décembre)
 Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvre », faite dans la maquette (bouton « Vague », trois choix). Refaite d'après ses photos : un pic qui s'ouvre des deux côtés. À juger sur son téléphone (aspect et fluidité).
