@@ -95,6 +95,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
 - Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
+## 30 décembre : APK 1025
+
+`unified` = `bb2f0bfa`, APK `surflog-apk-1025` (run n° 25). Webcam : bouton ↻, pubs GoSurf bloquées (`admysports.com`), lecteur Viewsurf démarré à sa meilleure qualité ; clapot seulement au toucher de la houle ; période de la houle secondaire convertie en période de pic ; journal relu avant chaque écriture (utile au site, pas encore en ligne) ; A-frame refait, centré et remis au hasard. Détail dans le `docs/JOURNAL.md` de `unified`. Pas essayé sur téléphone. Ses réponses à la liste des tâches sont dans le `docs/A_FAIRE.md` de `unified`.
+
 ## 30 décembre : APK 1024
 
 `unified` = `37f3a763`, APK `surflog-apk-1024` (run n° 24, réussi). Graphique du jour fixe avec curseur qui suit le doigt, repère Now, prochaine marée en jaune, clapot dans la phrase, houle secondaire seulement si elle gêne ; quatre modèles de vague au hasard (sections, gauche, droite, vague de merde ; A-frame retiré à sa demande) ; échelle fixe par vue (Bord 1, Dune 1,25) ; marée de la 3D selon le coefficient. Détail dans le `docs/JOURNAL.md` de `unified`. Site inchangé. Pas essayé sur téléphone.
