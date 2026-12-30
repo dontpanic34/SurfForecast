@@ -2,6 +2,14 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Priorité : houle secondaire et taille au bord (demande du 30 décembre)
+- Se renseigner (sources sérieuses) : la houle secondaire change-t-elle vraiment la taille des vagues surfées au bord ? Comment la combiner avec la primaire ?
+- Si oui, réfléchir à une façon d'écrire « au large 2 m, au bord 1,40 m » dans l'appli (Duckrew l'affiche : au large, période, au bord avec un repère du corps). Au large = la bouée, au bord = les vagues surfées. La formule du bord existe déjà (`SwellAtShore`), avec la primaire seule.
+- La vue de la bouée a disparu de l'écran principal : la remettre peut-être derrière un toucher, pas urgent. Maquette d'abord.
+
+## Naviguer entre les jours en glissant (il aime, 30 décembre)
+- Comme Duckrew : la ligne du temps défile sous un curseur fixe au milieu et passe d'un jour au suivant sans s'arrêter, sans toucher les jours du bas. Maquette à lui proposer après l'APK.
+
 ## Vague « Séries » (29 décembre)
 Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvre », faite dans la maquette (bouton « Vague », trois choix). Refaite d'après ses photos : un pic qui s'ouvre des deux côtés. À juger sur son téléphone (aspect et fluidité).
 
