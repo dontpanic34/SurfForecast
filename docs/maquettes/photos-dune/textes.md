@@ -10,26 +10,28 @@ Cadrage : vue de la dune, marée moyenne, sable sur le cinquième du bas, surfeu
 ## Photo de base : `2m-glassy.webp` (Gemini, 30 décembre)
 Demandée à 1 m, elle fait environ 2,3 m mesurée par rapport au surfeur : elle devient la photo 2 m sans vent, et la base de toutes les autres (sauf avis contraire du propriétaire). Image 1248 x 831, horizon à 219, pied de la vague à 441, 1 m = 23 points à cet endroit.
 
-## Textes suivants, chacun en joignant `2m-glassy.webp`
+## Nouvelle méthode (30 décembre) : une photo par vent, les tailles sont calculées
+Les générateurs n'arrivent pas à changer la taille en gardant la même vue. `taille.py` étire ou tasse chaque vague en hauteur, pied presque en place, et l'eau plate compense ; horizon, plage et surfeur ne bougent pas. Essayé à 1, 1,5 et 3,5 m sur les deux photos : crédible. Il faut donc 5 photos à 2 m au lieu de 27 ; deux sont faites. Limite : à 1 m offshore, les embruns restent un peu hauts.
 
-### 2 m, offshore fort
+## Les 3 photos qui manquent, en joignant `2m-glassy.webp`
+
+### Vent de travers
 
 ```text
-Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, mêmes vagues à la même place et à la même taille, même couleur d'eau. Change seulement le vent : vent fort qui souffle de la terre vers le large.
-Un voile d'embruns fin part de la crête de chaque vague vers l'arrière, vers l'horizon, sur toutes les lignes. Les faces des vagues sont un peu plus creuses et bien lisses. Petites rides sombres et fines sur toute l'eau, aucun mouton. Les herbes penchent vers la mer. Pas d'explosion de mousse, pas de tube géant.
+Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, mêmes vagues à la même place et à la même taille. Change seulement le vent : vent modéré qui souffle de travers, de la gauche vers la droite, le long de la plage.
+Des rides obliques bien visibles couvrent toute l'eau, et les faces des vagues sont striées, moins lisses. Un peu d'embruns file vers la droite sur les crêtes. Presque aucun mouton. Rien d'autre ne change.
 ```
 
-### 1 m, sans vent
+### Onshore modéré
 
 ```text
-Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, même couleur d'eau, même style de vagues. Change seulement la taille de la houle : toutes les vagues, du bord jusqu'à l'horizon, sont deux fois plus petites en hauteur.
-La vague principale garde son pied au même endroit, mais ne dépasse pas un quart de la hauteur du surfeur sur l'image. Elle casse doucement, avec une mousse basse. La ligne de derrière ne casse plus, celles du fond se devinent à peine. Devant, la mousse est toute petite et il y a beaucoup moins d'écume. Aucun vent, surface lisse et satinée, pas un miroir.
+Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, mêmes lignes de vagues à la même place et à la même taille. Change seulement le vent : vent modéré qui souffle du large vers la plage.
+L'eau est clapoteuse, avec quelques petits moutons. Les faces des vagues sont bosselées, les crêtes s'effritent et la mousse coule sur la face au lieu de tomber devant. Pas d'embruns vers le large. Eau un peu plus grise. Rien d'autre ne change.
 ```
 
-### 3,5 m, onshore fort
+### Onshore fort
 
 ```text
-Garde exactement cette photo pour le décor : même plage, même surfeur, même cadrage, même bord de l'eau. Change toute la mer : houle de 3,5 mètres avec un vent fort qui souffle du large vers la plage.
-Les plus grosses vagues sont une fois et demie plus hautes que la vague principale de cette photo, pas plus : à peu près la hauteur du surfeur sur l'image. Leur sommet reste nettement sous l'horizon. Quatre ou cinq lignes irrégulières se suivent, qui s'écroulent un peu partout sur la largeur, dont une ou deux loin au large. Entre elles et la plage, plusieurs bandes de mousse, avec de l'eau brune et sableuse visible entre les bandes. Surface hachée, petits moutons, eau plus grise. Horizon droit. Les herbes penchent vers la terre.
-C'est un mauvais jour de surf sur une plage des Landes, pas une tempête en pleine mer : pas de vague géante, pas de murs d'eau, pas d'embruns partout.
+Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, mêmes lignes de vagues à la même place et à la même taille. Change seulement le vent : vent fort qui souffle du large vers la plage.
+Mer hachée, moutons blancs partout jusqu'à l'horizon. Les vagues s'écroulent à plusieurs endroits sur la largeur, avec des crêtes déchirées et des faces en désordre. Plus de mousse entre les vagues et le bord, eau grise et sableuse. Les vagues ne sont pas plus hautes que sur la photo. Ce n'est pas une tempête : pas de murs d'eau, pas d'embruns partout. Rien d'autre ne change.
 ```
