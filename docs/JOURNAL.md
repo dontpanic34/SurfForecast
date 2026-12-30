@@ -1,10 +1,13 @@
 # Journal des modifications
 
-## 30 décembre : marée, deux chevrons qui avancent (branche de travail, pas d'APK)
+## 30 décembre : encart 3D, chevrons de la marée, heure sans pastille (APK)
 
-État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Compilation et tests passent. Pas vu sur téléphone.
+État : poussé sur `unified` (APK), pas sur le site. Compilation et tests passent. Pas vu sur téléphone.
 
 - La flèche de la marée ressemblait à celle du vent : remplacée par deux chevrons qui glissent sans arrêt, vers le haut quand la mer monte, vers le bas quand elle descend (modèle 6 de la maquette, son choix). La lueur bleue de l'ancienne flèche part avec elle.
+- L'heure n'est plus dans une pastille, qui avait l'air d'un bouton : « Montalivet à 16 h ».
+- « Vue du ciel » s'appelle « Vue large ».
+- Bouton 2D / 3D : pas codé, il attend les photos vues de la dune (deux reçues sur 27, toutes deux à 2 m).
 
 ## 30 décembre : webcam de Montalivet, « Vagues seulement » (APK)
 

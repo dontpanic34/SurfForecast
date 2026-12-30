@@ -269,9 +269,9 @@ internal fun Day3DScene(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(spotName, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
-                Spacer(modifier = Modifier.width(7.dp))
-                Text("${hourly.rawTime.hour}:00", fontSize = 11.5.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, softWrap = false,
-                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xBB08141F)).padding(horizontal = 8.dp, vertical = 2.dp))
+                // Du texte simple, pas une pastille : l'heure ne se touche pas.
+                Text(" " + tr("à {0} h", hourly.rawTime.hour), fontSize = 14.sp, lineHeight = 19.sp, maxLines = 1, softWrap = false,
+                    style = TextStyle(color = Color.White, fontWeight = FontWeight.SemiBold, shadow = inkShadow))
             }
             best?.let {
                 Text(tr("Meilleur : {0} h à {1} h", it.first, it.second), maxLines = 1,
@@ -291,7 +291,7 @@ internal fun Day3DScene(
         }
         // La vue du moment ; un toucher passe à la suivante.
         if (threeD) Text(
-            tr(listOf("Vue du ciel", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
             modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
                 .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
                 .clickable {

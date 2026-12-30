@@ -213,7 +213,8 @@ private val CORE: Map<String, List<String>> = mapOf(
     "Comprendre" to t("Learn", "Verstehen", "Begrijpen", "Entender"),
     "Réglages" to t("Settings", "Einstellungen", "Instellingen", "Ajustes"),
     // Page Jour en 3D
-    "Vue du ciel" to t("Sky view", "Von oben", "Van boven", "Vista aérea"),
+    "Vue large" to t("Wide view", "Weite Sicht", "Brede blik", "Vista amplia"),
+    "à {0} h" to t("at {0}:00", "um {0} Uhr", "om {0} u", "a las {0} h"),
     "Bord" to t("Shore", "Strand", "Kust", "Orilla"),
     "Vague" to t("Wave", "Welle", "Golf", "Ola"),
     "Dune" to t("Dune", "Düne", "Duin", "Duna"),
