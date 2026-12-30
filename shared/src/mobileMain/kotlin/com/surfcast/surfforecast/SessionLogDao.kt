@@ -47,6 +47,35 @@ interface SessionLogDao {
     @Insert
     suspend fun insertMicroSpot(spot: MicroSpotEntity): Long
 
+    @Query("SELECT * FROM micro_spots")
+    suspend fun allMicroSpots(): List<MicroSpotEntity>
+
+    @Query("UPDATE sessions SET microSpotId = :keptId WHERE microSpotId = :replacedId")
+    suspend fun moveSessionsToMicroSpot(replacedId: Long, keptId: Long)
+
+    @Query("DELETE FROM micro_spots WHERE id = :id")
+    suspend fun deleteMicroSpotById(id: Long)
+
+    /** Lecture et ajout dans la même transaction : deux demandes en même temps ne font qu'un pic. */
+    @Transaction
+    suspend fun insertMicroSpotIfAbsent(spot: MicroSpotEntity): Long {
+        val key = spot.toModel().picKey()
+        return allMicroSpots().firstOrNull { it.toModel().picKey() == key }?.id ?: insertMicroSpot(spot)
+    }
+
+    /** Nettoie les pics en double déjà enregistrés ; les sessions passent sur le pic gardé avant la suppression. */
+    @Transaction
+    suspend fun mergeDuplicateMicroSpots() {
+        val all = allMicroSpots()
+        val merge = mergeDuplicatePics(all.map { it.toModel() })
+        if (merge.replaced.isEmpty()) return
+        merge.kept.filter { it.id in merge.replaced.values }.forEach { updateMicroSpot(it.toEntity()) }
+        merge.replaced.forEach { (replaced, kept) ->
+            moveSessionsToMicroSpot(replaced, kept)
+            deleteMicroSpotById(replaced)
+        }
+    }
+
     @androidx.room.Update
     suspend fun updateMicroSpot(spot: MicroSpotEntity)
 

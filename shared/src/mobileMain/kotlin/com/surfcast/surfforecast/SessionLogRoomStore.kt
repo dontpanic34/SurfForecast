@@ -2,6 +2,7 @@ package com.surfcast.surfforecast
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 
 /** Journal de bord sur la base Room (Android/iOS). */
 class SessionLogRoomStore(private val dao: SessionLogDao) : SessionLogStore {
@@ -9,7 +10,10 @@ class SessionLogRoomStore(private val dao: SessionLogDao) : SessionLogStore {
         dao.getAllQuiverBoards().map { list -> list.map { it.toModel() } }
 
     override fun getMicroSpotsForSpot(parentSpotName: String): Flow<List<MicroSpot>> =
-        dao.getMicroSpotsForSpot(parentSpotName).map { list -> list.map { it.toModel() } }
+        dao.getMicroSpotsForSpot(parentSpotName)
+            // Les doublons enregistrés par d'anciennes versions sont fusionnés avant la première lecture.
+            .onStart { dao.mergeDuplicateMicroSpots() }
+            .map { list -> list.map { it.toModel() } }
 
     override fun getReferenceSessions(minRating: Int): Flow<List<SurfSessionWithRelations>> =
         dao.getReferenceSessions(minRating).map { list -> list.map { it.toModel() } }
@@ -23,7 +27,7 @@ class SessionLogRoomStore(private val dao: SessionLogDao) : SessionLogStore {
 
     override suspend fun deleteQuiverBoard(board: QuiverBoard) = dao.deleteQuiverBoard(board.toEntity())
 
-    override suspend fun insertMicroSpot(spot: MicroSpot): Long = dao.insertMicroSpot(spot.toEntity())
+    override suspend fun insertMicroSpot(spot: MicroSpot): Long = dao.insertMicroSpotIfAbsent(spot.toEntity())
 
     override suspend fun updateMicroSpot(spot: MicroSpot) = dao.updateMicroSpot(spot.toEntity())
 

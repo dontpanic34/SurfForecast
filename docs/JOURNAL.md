@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## 30 décembre : pics en double, verrouillage dans le stockage (branche `nuit-bug`, pas en ligne)
+
+- Nouvelle capture du propriétaire (une quarantaine de pastilles « Montalivet » dans « PIC »). La cause d'origine (pic par défaut recréé à chaque changement de spot) est corrigée depuis le 26 décembre et le site en ligne (1.0.584) la contient ; **pourquoi la capture du 30 montre encore des doublons n'est pas établi** (page restée ouverte avec une ancienne version, ou ancienne sauvegarde importée : ce dernier cas était un vrai trou).
+- Le magasin refuse lui-même un deuxième pic du même nom sur un spot (site et Android ; sur Android, lecture et ajout dans la même transaction).
+- Doublons déjà enregistrés fusionnés au chargement et à l'import (site), et à la première lecture des pics (Android, jamais nettoyé jusqu'ici). Les sessions sont rattachées au pic gardé ; la fiche (marée, hauteurs, notes) d'un double est reprise.
+- La fenêtre de session n'affiche jamais deux pastilles du même nom.
+- Planches : pas de fusion (deux planches peuvent porter le même nom) ; favoris : 5 cases fixes, rien à nettoyer.
+- Vérifié : tests `:shared:testAndroidHostTest`. Pas vérifié : la vraie base SQLite Android (test avec un DAO simulé), la compilation web, l'écran sur téléphone.
+
 
 ## APK du 30 décembre (unified) : la maquette portée dans l'appli
 

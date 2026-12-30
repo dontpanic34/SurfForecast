@@ -260,7 +260,8 @@ fun SessionLogEntryDialog(
     var showSpotPicker by remember { mutableStateOf(false) }
     var spotQuery by remember { mutableStateOf("") }
     // Seulement les pics du spot choisi (la liste peut encore être celle du spot d'avant pendant un instant).
-    val spotPics = microSpots.filter { it.parentSpotName == spotName }
+    // Jamais deux pastilles du même nom, même si le stockage en contenait.
+    val spotPics = microSpots.filter { it.parentSpotName == spotName }.distinctBy { it.picKey() }
 
     val dayHours = hoursFor(dayOffset)
     // Jour sans conditions (jour passé, ou autre spot que celui affiché) : on les demande.
