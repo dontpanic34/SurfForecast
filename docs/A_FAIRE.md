@@ -20,6 +20,9 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## Photo de secours (quand la 3D ne marche pas), 30 décembre
 - La photo doit remplir toute la scène : la vague en haut, de l'eau en dessous, sous les chiffres. Plus de vide sombre au-dessus.
 
+## Taille des vagues dans la 3D (30 décembre, à valider par lui)
+- La 3D dessinait plus gros que « Au bord » (2,4 m contre 1,8 m pour 1,6 m à 12 s). Maquette d'essai à 10 pastilles (`gen99.py`). S'il valide : même formule dans l'appli (`casse` dans mer3d.html et `breakingHeight`).
+
 ## Vague « Séries » (29 décembre)
 Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvre », faite dans la maquette (bouton « Vague », trois choix). Refaite d'après ses photos : un pic qui s'ouvre des deux côtés. À juger sur son téléphone (aspect et fluidité).
 
