@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 30 décembre : marée, deux chevrons qui avancent (branche de travail, pas d'APK)
+
+État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Compilation et tests passent. Pas vu sur téléphone.
+
+- La flèche de la marée ressemblait à celle du vent : remplacée par deux chevrons qui glissent sans arrêt, vers le haut quand la mer monte, vers le bas quand elle descend (modèle 6 de la maquette, son choix). La lueur bleue de l'ancienne flèche part avec elle.
+
 ## 30 décembre : webcam de Montalivet, « Vagues seulement » (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Compilation et tests passent. Le script a été essayé avec le vrai lecteur et le vrai direct, sur ordinateur, puis simulé sur des heures (`docs/outils-webcam/simule.js`) : jamais d'image hors zone, retard de 2 min au plus avec la zone de départ. Pas vus : le panneau dans l'appli, le téléphone, la vraie nuit, la pluie.

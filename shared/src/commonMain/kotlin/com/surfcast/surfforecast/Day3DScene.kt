@@ -589,7 +589,7 @@ private fun SandSwell(hourly: HourlyUiModel, k: Float) {
     }
 }
 
-/** La marée : les deux hautes, le sens (une lueur monte dans la flèche), le temps qui reste, le coefficient, les deux basses ; la prochaine en grand. */
+/** La marée : les deux hautes, le sens (deux chevrons qui avancent, vers le haut si la mer monte), le temps qui reste, le coefficient, les deux basses ; la prochaine en grand. */
 @Composable
 private fun SandTide(tide: TideWindow, q: Float, coef: Int?, approx: Boolean, k: Float) {
     val density = LocalDensity.current
@@ -602,9 +602,8 @@ private fun SandTide(tide: TideWindow, q: Float, coef: Int?, approx: Boolean, k:
             UText((if (approx) "≈" else "") + "${min / 60}:${(min % 60).toString().padStart(2, '0')}", if (on) (if (approx) 28f else 32f) else (if (approx) 23f else 26f), k, if (on) FontWeight.ExtraBold else FontWeight.Bold, if (on) Color(0xFFFFE9A3) else Color(0xFF9DAAB3), line = 1f)
         }
     }
-    val glow = androidx.compose.animation.core.rememberInfiniteTransition()
-    // 2 s de lueur, une demi-seconde de repos.
-    val beat = glow.animateFloat(0f, 1.25f, androidx.compose.animation.core.infiniteRepeatable(tween(2550, easing = androidx.compose.animation.core.LinearEasing)))
+    val slide = androidx.compose.animation.core.rememberInfiniteTransition()
+    val step = slide.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(tween(1400, easing = androidx.compose.animation.core.LinearEasing)))
     val left = max(0, ((tide.next.hour - q) * 60).roundToInt())
     val rest = if (left < 60) "$left min" else "${left / 60} h ${(left % 60).toString().padStart(2, '0')}"
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -613,22 +612,20 @@ private fun SandTide(tide: TideWindow, q: Float, coef: Int?, approx: Boolean, k:
         times(true)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.width(d(44f)), contentAlignment = Alignment.Center) {
-                Canvas(modifier = Modifier.size(d(30f))) {
-                    val s = size.width / 40f; val c = center
-                    rotate(if (rising) 45f else 135f, c) {
-                        windArrow(c, s, Color.White)
-                        val p = beat.value
-                        if (p < 1f) {
-                            val tip = Offset(c.x, c.y - 20f * s)
-                            for (side in listOf(-14f, 14f)) {
-                                val foot = Offset(c.x + side * s, c.y + 18f * s)
-                                fun at(f: Float) = Offset(foot.x + (tip.x - foot.x) * f, foot.y + (tip.y - foot.y) * f)
-                                val a = at((p * 1.3f - 0.3f).coerceIn(0f, 1f)); val b = at((p * 1.3f).coerceIn(0f, 1f))
-                                drawLine(Color(0x665CD0FF), a, b, 11f * s, StrokeCap.Round); drawLine(Color(0xFF5CD0FF), a, b, 5f * s, StrokeCap.Round)
-                            }
-                            val lit = ((p - 0.7f) / 0.3f).coerceIn(0f, 1f)
-                            if (lit > 0f) drawCircle(Brush.radialGradient(listOf(Color.White, Color(0xE65CD0FF), Color(0x005CD0FF)), tip, 15f * s), 15f * s, tip, alpha = sin(lit * PI.toFloat()))
+                // Plus haut que la ligne : le dessin déborde sans écarter les heures.
+                Canvas(modifier = Modifier.width(d(44f)).height(d(28f))) {
+                    val s = 1.74f * k; val way = if (rising) 1f else -1f
+                    for (n in -1..2) {
+                        // y : 15 à l'arrivée, -15 au départ ; bleu derrière, blanc devant, effacé aux deux bouts.
+                        val y = 15f - (n + step.value) * 11f
+                        val a = 1f - abs(y / 15f).let { it * it * it }
+                        if (a <= 0f) continue
+                        val path = Path().apply {
+                            moveTo(center.x - 9f * s, center.y + (y + 4f) * way * s); lineTo(center.x, center.y + (y - 4f) * way * s); lineTo(center.x + 9f * s, center.y + (y + 4f) * way * s)
                         }
+                        fun line(c: Color, w: Float) = drawPath(path, c, alpha = a, style = Stroke(w * s, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+                        line(Color(0x73000000), 5.4f)
+                        line(androidx.compose.ui.graphics.lerp(Color(0xFF8FD8FF), Color.White, (1f - (y + 15f) / 30f).coerceIn(0f, 1f)), 3.6f)
                     }
                 }
             }
