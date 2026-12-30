@@ -13,6 +13,11 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Sa demande : elle ressemble trop à celle du vent. `docs/maquettes/fleche-maree.html` : A double chevron, B la mer avec une flèche, C triangle.
 - Son choix : le 6 de `docs/maquettes/fleche-maree-chevrons.html` (double, qui avance). Codé sur la branche de travail, pas d'APK.
 
+## Webcam : « Direct » affiché à tort (30 décembre, à corriger avec son accord)
+- La caméra 2/3 de Montalivet (« plage nord », n° 6596) n'est pas un direct : c'est une courte vidéo enregistrée, rejouée en boucle (celle de 16 h 00 encore servie à 17 h 06). La pastille « Direct » de l'appli y est fausse, depuis l'APK 1026.
+- Correction proposée : lire dans la page le type et la date de la caméra choisie (`playerOptions.collection`, `type` : `live`, `video` ou `pano` ; `media.date`), et écrire « Filmé à 16 h 00 » sans point rouge. Vaut pour toutes les caméras Viewsurf. GoSurf : à vérifier.
+- Seule la 1/3 (n° 6590) est en direct chez Viewsurf à Montalivet.
+
 ## Webcam qui tourne : choisir où regarder (30 décembre, « Vagues seulement » codé, APK 1026 ; il en est content)
 - Retour après l'APK 1026 : la double flèche ne veut rien dire pour lui, et il veut contrôler le déplacement en mode vagues. Maquette `docs/maquettes/webcam/glisser-sur-image.html`, attend son accord : glisser sur l'image promène dans le dernier passage ; la double flèche disparaît, la pastille « Direct » ou « Vagues » ouvre les réglages ; zoomé, glisser à l'horizontale déplace la caméra, à la verticale déplace l'image. Mesuré sur le vrai direct : 50 ms par déplacement une fois la vidéo chargée, de 0,1 à 1,3 s sinon.
 - Sa demande : la caméra 1/3 de Montalivet tourne et filme parfois la dune ; pouvoir choisir où regarder, 40 s de retard acceptées.
