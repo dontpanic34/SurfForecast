@@ -646,6 +646,29 @@ object SurfWebcamHelper {
         })();
     """
 
+    /** Régies de pub des pages de webcam. GoSurf les charge toutes par admysports.com. */
+    private val adHosts = listOf(
+        "admysports.com", "doubleclick.net", "googlesyndication.com", "googleadservices.com", "adnxs.com",
+        "criteo.com", "criteo.net", "outbrain.com", "taboola.com", "smartadserver.com"
+    )
+
+    /** Vrai si [url] vient d'une régie de pub : l'appli ne la charge pas dans la webcam. */
+    fun isAdUrl(url: String): Boolean {
+        val host = url.substringAfter("://", "").substringBefore('/').substringBefore('?').substringBefore(':').lowercase()
+        return adHosts.any { host == it || host.endsWith(".$it") }
+    }
+
+    /**
+     * Lecteur Viewsurf : relance une fois le lecteur en partant de la meilleure qualité (son propre réglage « max »),
+     * au lieu de démarrer en bas. Il redescend seul si la connexion ne suit pas. Le son est coupé, la lecture part seule.
+     */
+    const val VIEWSURF_START_JS =
+        "(function(){try{if(!window.__qmax&&typeof playerOptions!=='undefined'&&typeof PlayerUI!=='undefined'&&window.playerui){" +
+            "window.__qmax=true;playerOptions.collection.forEach(function(c){if('startLevel' in c)c.startLevel='max';});" +
+            "playerui.unmount();playerui=new PlayerUI('#vs-player',playerOptions);playerui.mount();}}catch(e){}" +
+            "try{var v=document.querySelector('video');if(v){v.muted=true;v.setAttribute('playsinline','true');" +
+            "var p=v.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}})();"
+
     const val CLEAN_FULLSCREEN_JS = """
         (function() {
             try {
@@ -712,6 +735,11 @@ object SurfWebcamHelper {
                         margin: 0 !important;
                         padding: 0 !important;
                         z-index: 2147483640 !important;
+                    }
+
+                    ins.adsbygoogle, [id^="google_ads"], [id*="div-gpt-ad"], iframe[id^="aswift"], iframe[title*="advertisement" i],
+                    iframe[src*="doubleclick"], iframe[src*="googlesyndication"], iframe[src*="safeframe"], iframe:not([src]), iframe[src="about:blank"] {
+                        display: none !important;
                     }
 
                     #player, .video-js, video, iframe {

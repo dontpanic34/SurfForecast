@@ -37,10 +37,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 
 /** Relance la vidéo du lecteur Viewsurf, son coupé (l'autoplay muet est toujours permis). */
-private const val INLINE_AUTOPLAY_JS =
-    "(function(){try{var v=document.querySelector('video');if(v){v.muted=true;v.setAttribute('playsinline','true');" +
-        "var p=v.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}})();"
-
 /**
  * Affichage Simple : la webcam du spot dans l'écran, sous le graphique (maquette `simple-onglets.html`).
  * Un toucher passe à la caméra suivante (« 1/2 › ») ; ⛶ ouvre le lecteur plein écran habituel. Le zoom à deux doigts
@@ -78,10 +74,14 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             }
             webChromeClient = WebChromeClient()
             webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(view: WebView?, request: android.webkit.WebResourceRequest?): android.webkit.WebResourceResponse? =
+                    if (SurfWebcamHelper.isAdUrl(request?.url?.toString().orEmpty())) android.webkit.WebResourceResponse("text/plain", "UTF-8", null)
+                    else super.shouldInterceptRequest(view, request)
+
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
                     val c = camState.value
-                    view?.evaluateJavascript(if (c.isViewsurfPlayer) INLINE_AUTOPLAY_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS, null)
+                    view?.evaluateJavascript(if (c.isViewsurfPlayer) SurfWebcamHelper.VIEWSURF_START_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS, null)
                 }
             }
         }
@@ -166,6 +166,9 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         Box(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp).size(10.dp).clip(RoundedCornerShape(50)).background(Color(0xFFFF453A)))
         Text("⛶", fontSize = 17.sp, color = Color.White,
             modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).clickable { onFullscreen() }.padding(6.dp))
+        // Image figée : recharge la caméra affichée, sans toucher au zoom.
+        Text("↻", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 42.dp, bottom = 4.dp).clickable { webView.loadUrl(cam.pageUrl) }.padding(6.dp))
         if (cams.size > 1) {
             Row(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 13.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (i in cams.indices) Box(modifier = Modifier.size(width = if (i == index) 17.dp else 7.dp, height = 7.dp).clip(RoundedCornerShape(50))

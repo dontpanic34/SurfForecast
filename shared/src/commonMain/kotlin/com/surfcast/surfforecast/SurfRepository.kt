@@ -286,7 +286,8 @@ class SurfRepository(
 
         for (i in timeArr.indices) {
             secHeights.add(secHArr.doubleAt(i) ?: 0.0)
-            secPeriods.add(secPArr.doubleAt(i) ?: 0.0)
+            // Moyenne comme celle de la houle principale : même conversion en période de pic.
+            secPeriods.add((secPArr.doubleAt(i) ?: 0.0) * meanToPeak)
             secDirs.add(secDArr.doubleAt(i)?.toFloat() ?: 0f)
             times.add(LocalDateTime.parse(timeArr[i].jsonPrimitive.content))
 
@@ -1005,7 +1006,7 @@ class SurfRepository(
             timeFormatted = formatHour(t), rawTime = t, waveHeight = h, wavePeriod = p, waveDirection = dir,
             windWaveHeight = arr(marine, "wind_wave_height").doubleAt(i) ?: 0.0,
             secondaryHeight = arr(marine, "secondary_swell_wave_height").doubleAt(i) ?: 0.0,
-            secondaryPeriod = arr(marine, "secondary_swell_wave_period").doubleAt(i) ?: 0.0,
+            secondaryPeriod = (arr(marine, "secondary_swell_wave_period").doubleAt(i) ?: 0.0) * MEAN_TO_PEAK_PERIOD,
             secondaryDirection = arr(marine, "secondary_swell_wave_direction").doubleAt(i)?.toFloat() ?: 0f,
             energyKj = calculateWaveEnergyReal(h, p),
             windSpeedKmh = speed.roundToInt(),

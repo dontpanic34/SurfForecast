@@ -51,6 +51,28 @@ class JsonSessionLogStoreTest {
     }
 
     @Test
+    fun oldTabDoesNotEraseWhatAnotherTabSaved() = runTest {
+        val prefs = InMemoryKeyValueStore()
+        val first = JsonSessionLogStore(prefs)
+        val board = first.insertQuiverBoard(QuiverBoard(model = "Fish", family = "fish", lengthLitrage = "5'8", finSetup = "twin"))
+        val spot = first.insertMicroSpot(MicroSpot(parentSpotName = "Soulac", name = "Nord"))
+        // L'onglet ouvert depuis longtemps a lu le journal avant les ajouts de l'autre.
+        val oldTab = JsonSessionLogStore(prefs)
+        first.logSession(1_000, 2_000, spot, board, condition, 4, "nouvel onglet", null)
+        oldTab.logSession(3_000, 4_000, spot, board, condition, 3, "vieil onglet", null)
+        val all = JsonSessionLogStore(prefs).getAllSessions().first()
+        assertEquals(listOf("vieil onglet", "nouvel onglet"), all.map { it.session.comment })
+        assertEquals(2, all.map { it.session.id }.toSet().size)
+        assertEquals(2, oldTab.getAllSessions().first().size)
+        // Une planche supprimée ailleurs mais encore choisie ici : la session reste visible.
+        val gun = oldTab.insertQuiverBoard(QuiverBoard(model = "Gun", family = "gun", lengthLitrage = "7'2", finSetup = "thruster"))
+        val other = JsonSessionLogStore(prefs)
+        other.deleteQuiverBoard(other.getAllQuiverBoards().first().first { it.id == gun })
+        oldTab.logSession(5_000, 6_000, spot, gun, condition, 5, "gun", null)
+        assertEquals("Gun", JsonSessionLogStore(prefs).getAllSessions().first().first().quiverBoard.model)
+    }
+
+    @Test
     fun sessionCanBeEditedThenDeleted() = runTest {
         val prefs = InMemoryKeyValueStore()
         val store = JsonSessionLogStore(prefs)

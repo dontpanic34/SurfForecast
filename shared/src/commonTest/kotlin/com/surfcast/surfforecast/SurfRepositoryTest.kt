@@ -111,7 +111,8 @@ class SurfRepositoryTest {
         }
         val h = repository(engine).getHybridForecast(45.38, -1.16, ForecastEngineConfig(), today).hourly[0]
         assertEquals(0.6, h.secondaryHeight, 1e-9)
-        assertEquals(12.0, h.secondaryPeriod, 1e-9)
+        // 12 s de période moyenne, convertie en période de pic comme la houle principale.
+        assertEquals(14.4, h.secondaryPeriod, 1e-9)
         assertEquals(200f, h.secondaryDirection)
     }
 

@@ -3,6 +3,17 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 
+## Réponses du propriétaire à la liste (30 décembre)
+
+- Webcam : juger sur téléphone le bouton ↻, les pubs GoSurf et la netteté.
+- Note : à revoir ensemble ; la houle secondaire croisée y compte encore comme un bonus, un peu plus souvent depuis la conversion de sa période.
+- Lui envoyer la liste des phrases, et l'orientation des 14 plages incertaines.
+- Vues à corriger (Longeville, La Torche, Porspoder) : il s'en occupe et donnera les bons endroits.
+- Pas de réglage de taille pour la webcam et la semaine. Le soleil de la 3D reste comme il est.
+- Taille au bord selon la marée, à partir des relevés de fonds : proposition à faire d'abord.
+- Android ne relit pas la note prévue d'une session : à corriger.
+- Nouvel écran sur le site : à la fin, quand tout sera réglé.
+
 ## Nouvelles vagues (30 décembre) : à juger sur téléphone
 
 - L'échelle de la vue Dune (1,25), la fluidité et le mouvement des quatre vagues.
@@ -21,7 +32,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 ## À vérifier sur le téléphone (APK du 30 décembre)
 - La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est faux, à revoir.
-- Taille de la webcam et de la semaine : plus de réglage depuis que l'engrenage a disparu. Les remettre dans les Réglages généraux ?
+
 
 ## À trancher / valider par le propriétaire
 - **Page Jour en 3D** (1.0.1019, 29 décembre) : à essayer sur téléphone (fluidité avec la webcam, batterie, déplacement des blocs, poignées). Ensuite seulement : le site.

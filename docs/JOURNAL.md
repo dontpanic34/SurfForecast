@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## 30 décembre : webcam, journal et houle secondaire (branche de travail, pas d'APK)
+
+État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Vérifié : compilation et tests. Pas essayé sur téléphone.
+
+- Webcam : bouton ↻ à côté du plein écran, qui recharge la caméra affichée quand elle se fige ; le zoom est gardé.
+- Pubs GoSurf : la page charge toutes ses pubs par `admysports.com`, bloqué maintenant dans la petite webcam et en plein écran (`isAdUrl`). La petite webcam n'avait aucun blocage. Les cadres de pub Google sont aussi cachés : le nettoyage de la page les agrandissait par-dessus la vidéo (capture du 30 décembre, caméra 3/3). Sans cette régie, le lecteur vidéo se charge quand même (vu sur ordinateur).
+- Webcams Viewsurf : le lecteur officiel démarre à sa meilleure qualité (`startLevel` « max ») au lieu de choisir seul. Gain réel à juger sur téléphone : le direct n'a pas pu être lu depuis l'ordinateur. L'image de Montalivet fait 1920×1080, celle de Capbreton 3840×2160.
+- Journal du site : relu avant chaque écriture (`JsonSessionLogStore`), un vieil onglet n'efface plus les sessions ajoutées ailleurs. Un onglet ouvert avant la mise à jour garde l'ancien défaut jusqu'à son rechargement.
+- Période de la houle secondaire convertie en période de pic (× 1,2) comme la principale. Sur 60 jours et 5 spots, elle compte dans la note 24 à 39 % du temps au lieu de 20 à 31 %, et s'affiche 1,2 à 7,8 % du temps au lieu de 1 à 5 %.
+
 ## 30 décembre : nouvelles vagues, échelle fixe et marée selon le coefficient (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images fixes sur ordinateur (1, 2 et 4 m). Pas essayé sur téléphone, animation continue pas vue.

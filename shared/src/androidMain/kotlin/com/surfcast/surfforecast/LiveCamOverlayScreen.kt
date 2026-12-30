@@ -270,7 +270,7 @@ fun LiveCamOverlayScreen(
                 private fun prepare(view: WebView?) {
                     val cam = activeCameraState.value ?: return
                     view?.evaluateJavascript(
-                        if (cam.isViewsurfPlayer) AUTOPLAY_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS,
+                        if (cam.isViewsurfPlayer) SurfWebcamHelper.VIEWSURF_START_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS,
                         null
                     )
                 }
@@ -342,8 +342,7 @@ fun LiveCamOverlayScreen(
 
                 override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
                     val url = request?.url?.toString() ?: ""
-                    val adPatterns = listOf("googleads", "doubleclick", "adnxs", "criteo", "outbrain", "taboola", "smartadserver")
-                    return if (adPatterns.any { url.contains(it) }) WebResourceResponse("text/plain", "UTF-8", null)
+                    return if (SurfWebcamHelper.isAdUrl(url)) WebResourceResponse("text/plain", "UTF-8", null)
                     else super.shouldInterceptRequest(view, request)
                 }
             }
@@ -488,10 +487,6 @@ fun LiveCamOverlayScreen(
 }
 
 /** Relance la vidéo du lecteur Viewsurf (coupée du son : l'autoplay muet est toujours permis). */
-private const val AUTOPLAY_JS =
-    "(function(){try{var v=document.querySelector('video');if(v){v.muted=true;v.setAttribute('playsinline','true');" +
-        "var p=v.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}})();"
-
 /** Pose le WebView unique dans la mise en page courante (il est d'abord retiré de l'ancienne). */
 @Composable
 private fun CamWebView(webView: WebView, modifier: Modifier = Modifier) {

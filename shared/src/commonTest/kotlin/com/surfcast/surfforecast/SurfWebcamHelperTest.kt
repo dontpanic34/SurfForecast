@@ -104,4 +104,12 @@ class SurfWebcamHelperTest {
     fun medocAtlantiqueIsGone() {
         kotlin.test.assertTrue(SurfWebcamHelper.allSpotsWithCameras.flatMap { it.cameras }.none { "medoc" in it.pageUrl })
     }
+
+    @Test
+    fun adsAreBlockedButNotTheWebcams() {
+        kotlin.test.assertTrue(SurfWebcamHelper.isAdUrl("https://static.admysports.com/hb/site/gosurf/hb_gosurf.js"))
+        kotlin.test.assertTrue(SurfWebcamHelper.isAdUrl("https://securepubads.g.doubleclick.net/tag/js/gpt.js"))
+        kotlin.test.assertFalse(SurfWebcamHelper.isAdUrl("https://gosurf.fr/page?u=doubleclick.net"))
+        for (c in SurfWebcamHelper.allSpotsWithCameras.flatMap { it.cameras }) kotlin.test.assertFalse(SurfWebcamHelper.isAdUrl(c.pageUrl))
+    }
 }

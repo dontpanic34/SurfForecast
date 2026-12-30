@@ -23,12 +23,18 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     )
 
     private val json = Json { ignoreUnknownKeys = true }
-    private val state = MutableStateFlow(load())
+    private val state = MutableStateFlow(load() ?: Data())
 
-    private fun load(): Data {
+    /**
+     * Le journal tel qu'il est enregistré maintenant. À relire avant chaque écriture : un autre onglet a pu le changer
+     * depuis, et repartir de la copie en mémoire effacerait ses sessions. Enregistrement absent ou illisible : la copie en mémoire.
+     */
+    private fun latest(): Data = load() ?: state.value
+
+    private fun load(): Data? {
         val stored = prefs.getString(KEY, null)
             ?.let { runCatching { json.decodeFromString(Data.serializer(), it) }.getOrNull() }
-            ?: return Data()
+            ?: return null
         val clean = stored.withoutDuplicatePics()
         if (clean !== stored) prefs.putString(KEY, json.encodeToString(Data.serializer(), clean))
         return clean
@@ -69,31 +75,31 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     override fun getAllSessions(): Flow<List<SurfSessionWithRelations>> = state.map { it.withRelations() }
 
     override suspend fun insertQuiverBoard(board: QuiverBoard): Long {
-        val d = state.value
+        val d = latest()
         save(d.copy(boards = d.boards + board.copy(id = d.nextId), nextId = d.nextId + 1))
         return d.nextId
     }
 
     override suspend fun updateQuiverBoard(board: QuiverBoard) {
-        val d = state.value
+        val d = latest()
         save(d.copy(boards = d.boards.map { if (it.id == board.id) board else it }))
     }
 
     override suspend fun deleteQuiverBoard(board: QuiverBoard) {
-        val d = state.value
+        val d = latest()
         check(d.sessions.none { it.quiverId == board.id }) { "Planche utilisée par une session" }
         save(d.copy(boards = d.boards.filterNot { it.id == board.id }))
     }
 
     override suspend fun insertMicroSpot(spot: MicroSpot): Long {
-        val d = state.value
+        val d = latest()
         d.microSpots.firstOrNull { it.picKey() == spot.picKey() }?.let { return it.id }
         save(d.copy(microSpots = d.microSpots + spot.copy(id = d.nextId), nextId = d.nextId + 1))
         return d.nextId
     }
 
     override suspend fun updateMicroSpot(spot: MicroSpot) {
-        val d = state.value
+        val d = latest()
         save(d.copy(microSpots = d.microSpots.map { if (it.id == spot.id) spot else it }))
     }
 
@@ -107,7 +113,10 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
         comment: String?,
         mediaUri: String?
     ): Long {
-        val d = state.value
+        val d = latest()
+        // Planche ou pic supprimé entre-temps dans un autre onglet : remis, sinon la session enregistrée serait invisible.
+        val board = state.value.boards.firstOrNull { it.id == quiverId }?.takeIf { d.boards.none { b -> b.id == quiverId } }
+        val pic = state.value.microSpots.firstOrNull { it.id == microSpotId }?.takeIf { d.microSpots.none { m -> m.id == microSpotId } }
         val conditionId = d.nextId
         val sessionId = d.nextId + 1
         val session = SurfSession(
@@ -123,6 +132,8 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
         )
         save(
             d.copy(
+                boards = d.boards + listOfNotNull(board),
+                microSpots = d.microSpots + listOfNotNull(pic),
                 conditions = d.conditions + condition.copy(id = conditionId),
                 sessions = d.sessions + session,
                 nextId = d.nextId + 2
@@ -132,19 +143,19 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     }
 
     override suspend fun updateSession(session: SurfSession) {
-        val d = state.value
+        val d = latest()
         save(d.copy(sessions = d.sessions.map { if (it.id == session.id) session else it }))
     }
 
     override suspend fun deleteSession(sessionId: Long) {
-        val d = state.value
+        val d = latest()
         val gone = d.sessions.firstOrNull { it.id == sessionId } ?: return
         val rest = d.sessions.filterNot { it.id == sessionId }
         save(d.copy(sessions = rest, conditions = d.conditions.filterNot { c -> c.id == gone.conditionId && rest.none { it.conditionId == c.id } }))
     }
 
     /** Copie complète du journal (fichier de sauvegarde). */
-    fun exportJson(): String = json.encodeToString(Data.serializer(), state.value)
+    fun exportJson(): String = json.encodeToString(Data.serializer(), latest())
 
     /** Remplace tout le journal par une sauvegarde ; false (rien modifié) si le fichier est illisible. */
     fun importJson(text: String): Boolean {
