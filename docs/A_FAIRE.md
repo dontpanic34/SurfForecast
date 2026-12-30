@@ -3,6 +3,11 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 
+## Modèles de vague (30 décembre) : à valider
+
+- L'aspect des quatre nouvelles vagues, et la règle d'alternance selon le vent (voir le journal).
+- Fluidité sur téléphone.
+
 ## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone
 
 - Glisser la frise sous la 3D, toucher un jour de la semaine, changer de spot.

@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## 30 décembre : quatre nouveaux modèles de vague (branche locale `vagues-modeles`, maquette)
+
+État : commit local, ni poussé ni publié, à valider. Vérifié en images sur ordinateur (1, 2 et 4 m, 8 à 14 s, vues Bord et Dune surtout) ; pas essayé sur téléphone.
+
+- En plus de l'A-frame (inchangée au pixel près) : vague à sections, gauche, droite, vague de merde. Une gauche déroule de gauche à droite de l'écran, vue de la plage.
+- Chaque vague reçoit son modèle très au large et le garde, même si le vent change. `window.vague(0 à 4)` force un modèle, `window.vague()` rend l'alternance.
+- Règle proposée : vent de terre ou faible, environ un quart pour chacun des quatre beaux modèles et 4 % de vagues de merde ; vent de mer de 20 km/h, 27 % ; vent de mer de 35 km/h et plus, 66 % ; vent de côté fort (40 km/h), 29 %. Rarement deux fois de suite le même beau modèle.
+- `mer3d.html` : les formules sont en double (shader et objet `DEF` en JavaScript) ; à changer ensemble, sinon la lèvre se décolle. La hauteur annoncée (`HB`, `amp`) n'est pas touchée.
+
 ## 30 décembre : retours après l'APK 1022 (branche de travail, pas d'APK)
 
 État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified`. Vérifié : compilation, tests, images et gestes dans un navigateur. Pas essayé sur téléphone.
