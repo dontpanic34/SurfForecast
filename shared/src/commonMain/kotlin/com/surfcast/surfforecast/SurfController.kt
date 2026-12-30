@@ -1005,13 +1005,8 @@ class SurfController(
 
     fun addMicroSpot(parentSpotName: String, name: String) {
         val dao = sessionLogStore ?: return
-        scope.launch {
-            // Jamais deux pics du même nom sur un même spot.
-            val existing = dao.getMicroSpotsForSpot(parentSpotName).first()
-            if (existing.none { it.name.equals(name, ignoreCase = true) }) {
-                dao.insertMicroSpot(MicroSpot(parentSpotName = parentSpotName, name = name))
-            }
-        }
+        // Le magasin refuse lui-même un deuxième pic du même nom sur un spot.
+        scope.launch { dao.insertMicroSpot(MicroSpot(parentSpotName = parentSpotName, name = name)) }
     }
 
     fun updateMicroSpot(spot: MicroSpot) {

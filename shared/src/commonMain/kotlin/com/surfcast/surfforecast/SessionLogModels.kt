@@ -72,6 +72,33 @@ data class SurfSessionWithRelations(
     val condition: ConditionSnapshot
 )
 
+/** Deux pics sont le même s'ils ont le même spot et le même nom (sans tenir compte de la casse ni des espaces autour). */
+fun MicroSpot.picKey(): Pair<String, String> = parentSpotName to name.trim().lowercase()
+
+/** [kept] : les pics fusionnés à garder ; [replaced] : identifiant supprimé -> identifiant du pic gardé. */
+data class PicMerge(val kept: List<MicroSpot>, val replaced: Map<Long, Long>)
+
+/**
+ * Fusionne les pics en double : on garde le plus ancien (plus petit identifiant) et on lui ajoute
+ * les réglages de fiche (marée, hauteurs, notes) que seul un double portait.
+ */
+fun mergeDuplicatePics(pics: List<MicroSpot>): PicMerge {
+    val replaced = mutableMapOf<Long, Long>()
+    val kept = pics.sortedBy { it.id }.groupBy { it.picKey() }.values.map { same ->
+        same.drop(1).forEach { replaced[it.id] = same.first().id }
+        same.reduce { keep, other ->
+            keep.copy(
+                tidePhase = if (keep.tidePhase == "any") other.tidePhase else keep.tidePhase,
+                minHeight = keep.minHeight ?: other.minHeight,
+                maxHeight = keep.maxHeight ?: other.maxHeight,
+                notes = if (other.notes.isBlank() || other.notes in keep.notes) keep.notes
+                else listOf(keep.notes, other.notes).filter { it.isNotBlank() }.joinToString("\n")
+            )
+        }
+    }
+    return PicMerge(kept, replaced)
+}
+
 /** Accès au journal de bord (mêmes opérations que l'ancien SessionLogDao Room). */
 interface SessionLogStore {
     fun getAllQuiverBoards(): Flow<List<QuiverBoard>>
@@ -83,6 +110,7 @@ interface SessionLogStore {
     suspend fun updateQuiverBoard(board: QuiverBoard)
     /** Échoue si la planche est utilisée par une session enregistrée. */
     suspend fun deleteQuiverBoard(board: QuiverBoard)
+    /** Ajoute un pic ; si le spot en a déjà un de ce nom, rien n'est ajouté et son identifiant est rendu. */
     suspend fun insertMicroSpot(spot: MicroSpot): Long
     /** Met à jour la fiche d'un banc (marée, hauteur, notes). */
     suspend fun updateMicroSpot(spot: MicroSpot)

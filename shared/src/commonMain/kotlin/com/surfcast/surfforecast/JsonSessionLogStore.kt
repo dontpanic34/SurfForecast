@@ -25,24 +25,23 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     private val json = Json { ignoreUnknownKeys = true }
     private val state = MutableStateFlow(load())
 
-    private fun load(): Data = (prefs.getString(KEY, null)
-        ?.let { runCatching { json.decodeFromString(Data.serializer(), it) }.getOrNull() }
-        ?: Data()).withoutDuplicatePics()
+    private fun load(): Data {
+        val stored = prefs.getString(KEY, null)
+            ?.let { runCatching { json.decodeFromString(Data.serializer(), it) }.getOrNull() }
+            ?: return Data()
+        val clean = stored.withoutDuplicatePics()
+        if (clean !== stored) prefs.putString(KEY, json.encodeToString(Data.serializer(), clean))
+        return clean
+    }
 
-    /** Pics en double (même spot, même nom) : on garde le premier et on y rattache les sessions. */
+    /** Pics en double : fusionnés, et leurs sessions rattachées au pic gardé. */
     private fun Data.withoutDuplicatePics(): Data {
-        val keep = mutableMapOf<Pair<String, String>, Long>()
-        val remap = mutableMapOf<Long, Long>()
-        val pics = microSpots.filter { pic ->
-            val key = pic.parentSpotName to pic.name.lowercase()
-            val first = keep[key]
-            if (first == null) { keep[key] = pic.id; true } else { remap[pic.id] = first; false }
-        }
-        if (remap.isEmpty()) return this
+        val merge = mergeDuplicatePics(microSpots)
+        if (merge.replaced.isEmpty()) return this
         return copy(
-            microSpots = pics,
-            sessions = sessions.map { s -> remap[s.microSpotId]?.let { s.copy(microSpotId = it) } ?: s }
-        ).also { prefs.putString(KEY, json.encodeToString(Data.serializer(), it)) }
+            microSpots = merge.kept,
+            sessions = sessions.map { s -> merge.replaced[s.microSpotId]?.let { s.copy(microSpotId = it) } ?: s }
+        )
     }
 
     private fun save(data: Data) {
@@ -88,6 +87,7 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
 
     override suspend fun insertMicroSpot(spot: MicroSpot): Long {
         val d = state.value
+        d.microSpots.firstOrNull { it.picKey() == spot.picKey() }?.let { return it.id }
         save(d.copy(microSpots = d.microSpots + spot.copy(id = d.nextId), nextId = d.nextId + 1))
         return d.nextId
     }
@@ -151,7 +151,8 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
         val data = runCatching { json.decodeFromString(Data.serializer(), text) }.getOrNull() ?: return false
         // Un fichier quelconque (JSON valide mais autre chose) donnerait un journal vide : refusé.
         if (data.boards.isEmpty() && data.sessions.isEmpty() && data.microSpots.isEmpty()) return false
-        save(data)
+        // Une ancienne sauvegarde peut contenir des pics en double : on les fusionne avant de l'installer.
+        save(data.withoutDuplicatePics())
         return true
     }
 

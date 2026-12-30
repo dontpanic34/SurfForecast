@@ -97,4 +97,56 @@ class JsonSessionLogStoreTest {
         assertFalse(store.importJson("{}"))
         assertEquals(1, store.getAllQuiverBoards().first().size)
     }
+
+    // Journal tel qu'il a pu être enregistré avec le bug : 40 pics « Montalivet », des sessions sur plusieurs d'entre eux.
+    private fun journalWithDuplicates(): String {
+        val pics = (1..40).joinToString(",") { id ->
+            val extra = if (id == 7) ""","tidePhase":"falling","minHeight":1.0,"notes":"banc nord"""" else ""
+            """{"id":$id,"parentSpotName":"Montalivet","name":"Montalivet"$extra}"""
+        }
+        val sessions = listOf(1, 7, 40).joinToString(",") {
+            """{"id":${100 + it},"startTime":$it,"endTime":${it + 1},"microSpotId":$it,"quiverId":50,"conditionId":60,"rating":4}"""
+        }
+        return """{"boards":[{"id":50,"model":"Fish","family":"twin","lengthLitrage":"32L","finSetup":"twin"}],""" +
+            """"microSpots":[$pics,{"id":41,"parentSpotName":"Soulac","name":"Montalivet"}],""" +
+            """"conditions":[{"id":60,"energyKj":300,"waveHeight":1.4,"wavePeriod":12.0,"waveDirection":280,""" +
+            """"windSpeedKmh":5,"windDirection":90,"tideCoeff":93,"isNearHighTide":true}],"sessions":[$sessions],"nextId":200}"""
+    }
+
+    private suspend fun assertCleaned(store: JsonSessionLogStore) {
+        val pic = store.getMicroSpotsForSpot("Montalivet").first().single()
+        assertEquals(1L, pic.id)
+        assertEquals("falling", pic.tidePhase)
+        assertEquals(1.0, pic.minHeight)
+        assertEquals("banc nord", pic.notes)
+        // Même nom sur un autre spot : ce n'est pas un double.
+        assertEquals(41L, store.getMicroSpotsForSpot("Soulac").first().single().id)
+        val sessions = store.getAllSessions().first()
+        assertEquals(listOf(140L, 107L, 101L), sessions.map { it.session.id })
+        assertTrue(sessions.all { it.session.microSpotId == 1L })
+    }
+
+    @Test
+    fun duplicatePicsAreMergedOnLoadWithoutLosingSessions() = runTest {
+        val prefs = InMemoryKeyValueStore()
+        prefs.putString("session_log_json", journalWithDuplicates())
+        assertCleaned(JsonSessionLogStore(prefs))
+        // Le nettoyage est bien enregistré.
+        assertCleaned(JsonSessionLogStore(prefs))
+    }
+
+    @Test
+    fun duplicatePicsAreMergedOnImport() = runTest {
+        val store = JsonSessionLogStore(InMemoryKeyValueStore())
+        assertTrue(store.importJson(journalWithDuplicates()))
+        assertCleaned(store)
+    }
+
+    @Test
+    fun samePicIsNeverInsertedTwice() = runTest {
+        val store = JsonSessionLogStore(InMemoryKeyValueStore())
+        val ids = listOf("Montalivet", "Montalivet", " montalivet ").map { store.insertMicroSpot(MicroSpot(parentSpotName = "Montalivet", name = it)) }
+        assertEquals(1, ids.distinct().size)
+        assertEquals(1, store.getMicroSpotsForSpot("Montalivet").first().size)
+    }
 }
