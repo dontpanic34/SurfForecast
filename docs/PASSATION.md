@@ -95,9 +95,11 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
 - Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
-## 30 décembre : après l'APK 1022 (dans aucun APK)
+## 30 décembre : APK 1024
 
-Sur `claude/loving-archimedes-odjqrg` (`18f30c3e`), pas sur `unified` : graphique du jour fixe avec curseur qui suit le doigt, repère Now, prochaine marée en jaune, clapot dans la phrase, houle secondaire seulement si elle gêne ; cinq modèles de vague qui alternent avec un A-frame refait ; échelle fixe par vue (Bord 1, Dune 1,25) ; marée de la 3D selon le coefficient. Détail dans le `docs/JOURNAL.md` de cette branche. Pas essayé sur téléphone. Prochain APK sur ordre du propriétaire.
+`unified` = `37f3a763`, APK `surflog-apk-1024` (run n° 24, réussi). Graphique du jour fixe avec curseur qui suit le doigt, repère Now, prochaine marée en jaune, clapot dans la phrase, houle secondaire seulement si elle gêne ; quatre modèles de vague au hasard (sections, gauche, droite, vague de merde ; A-frame retiré à sa demande) ; échelle fixe par vue (Bord 1, Dune 1,25) ; marée de la 3D selon le coefficient. Détail dans le `docs/JOURNAL.md` de `unified`. Site inchangé. Pas essayé sur téléphone.
+
+À corriger, vu au passage : à Montalivet, le soleil de la 3D se lève au-dessus de la mer. À décider avec lui : la note compte encore la houle secondaire croisée comme un bonus.
 
 ## 30 décembre : APK 1022 (nouvel écran Jour)
 
