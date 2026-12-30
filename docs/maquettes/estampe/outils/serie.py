@@ -85,6 +85,9 @@ if __name__=='__main__':
     import sys;qui=sys.argv[1:]
     for j,(cle,nom,pt,gr) in enumerate(VENTS):
         if qui and cle not in qui:continue
+        # mer plate : l'eau de ce vent, sans aucune vague
+        e=S[pt][6];p=texture(etend(e),cle);p=np.dstack([p,np.where(np.arange(H)[:,None]<HB,0,255.)*np.ones((1,W))]);efface(Image.fromarray(p.round().clip(0,255).astype('uint8'),'RGBA').crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-00.webp',quality=76)
+        if 'plat' in qui:continue
         for i,m in enumerate(T):
             im=scene(pt,gr,m,cle);efface(im.crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-{int(m*10):02d}.webp',quality=76)
             g=CIEL.copy();g.paste(im,(0,0),im);x,y=i*(w+6),j*(h+28);d.text((x+5,y+2),f'{nom} {m} m'.replace('.',','),font=F,fill='white');c.paste(g.crop((0,0,W,780)).resize((w,h),3),(x,y+28))

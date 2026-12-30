@@ -20,4 +20,4 @@ def efface(im):
     f=e.copy()
     for _ in range(500):
         n=f.copy();n[1:-1,1:-1]=(f[:-2,1:-1]+f[2:,1:-1]+f[1:-1,:-2]+f[1:-1,2:])/4;f=np.where(M[...,None],n,e)
-    c[y0:y1,x0:x1]=np.where(M[...,None],p+f.clip(-40,40),o);a[...,:3]=c.clip(0,255);return Image.fromarray(a.round().astype('uint8'),'RGBA')
+    c[y0:y1,x0:x1]=np.where(M[...,None],p+(f*.4+f.mean(2,keepdims=True)*.6).clip(-16,16),o);a[...,:3]=c.clip(0,255);return Image.fromarray(a.round().astype('uint8'),'RGBA')

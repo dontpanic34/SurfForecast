@@ -2,7 +2,7 @@ import base64,glob,os,json,io,re
 import numpy as np
 from PIL import Image
 u=lambda b:'data:image/webp;base64,'+base64.b64encode(b).decode();n=lambda f:os.path.basename(f).rsplit('.',1)[0]
-b={n(f):u(open(f,'rb').read()) for f in glob.glob('serie/*.webp') if not n(f).startswith('ciel') and not n(f).endswith('-00')}
+b={n(f):u(open(f,'rb').read()) for f in glob.glob('serie/*.webp') if not n(f).startswith('ciel')}
 for f in glob.glob('nuages/*.png'):
     if n(f) in('b2','b5','b8'):continue
     im=Image.open(f)
