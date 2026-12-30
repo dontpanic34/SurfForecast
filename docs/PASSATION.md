@@ -97,7 +97,7 @@ python3 -I planche.py out planche.jpg lacanau somo
 
 ## 30 décembre : APK 1025
 
-`unified` = `bb2f0bfa`, APK `surflog-apk-1025` (run n° 25). Webcam : bouton ↻, pubs GoSurf bloquées (`admysports.com`), lecteur Viewsurf démarré à sa meilleure qualité ; clapot seulement au toucher de la houle ; période de la houle secondaire convertie en période de pic ; journal relu avant chaque écriture (utile au site, pas encore en ligne) ; A-frame refait, centré et remis au hasard. Détail dans le `docs/JOURNAL.md` de `unified`. Pas essayé sur téléphone. Ses réponses à la liste des tâches sont dans le `docs/A_FAIRE.md` de `unified`.
+`unified` = `bb2f0bfa`, APK `surflog-apk-1025` (run n° 25). Webcam : bouton ↻, pubs GoSurf bloquées (`admysports.com`), lecteur Viewsurf démarré à sa meilleure qualité (sans effet à Montalivet : une seule qualité, vérifié ensuite) ; clapot seulement au toucher de la houle ; période de la houle secondaire convertie en période de pic ; journal relu avant chaque écriture (utile au site, pas encore en ligne) ; A-frame refait, centré et remis au hasard. Détail dans le `docs/JOURNAL.md` de `unified`. Pas essayé sur téléphone. Ses réponses à la liste des tâches sont dans le `docs/A_FAIRE.md` de `unified`.
 
 ## 30 décembre : APK 1024
 

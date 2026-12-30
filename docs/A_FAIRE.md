@@ -6,7 +6,13 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## Webcam qui tourne : choisir où regarder (30 décembre, maquette à valider)
 - Sa demande : la caméra 1/3 de Montalivet tourne et filme parfois la dune ; pouvoir choisir où regarder, 40 s de retard acceptées.
 - Maquette `docs/maquettes/webcam/choisir-ou-regarder.html` (les images `FOND` et `PANO` sont à remettre : sa capture et la photo panoramique) : bande à glisser, mode « Vagues seulement » entre deux poignées, retard affiché.
-- Avant de coder : vérifier dans le lecteur du direct jusqu'où on peut revenir en arrière, la durée d'un tour, sa régularité, et si l'image peut être lue pour reconnaître l'endroit.
+- Direct vérifié le 30 décembre (ordinateur, lecteur officiel, 5 min 30 mesurées, pas sur téléphone) : c'est faisable.
+  - Retour en arrière : 2 minutes dès l'ouverture (12 morceaux de 10 s) ; le lecteur y va en environ une demi-seconde.
+  - Rotation régulière : 10 points par seconde (image ramenée à 480 de large), avec des pauses de 10 à 20 s ; environ 2 min 25 d'un bout à l'autre, 4 min 50 l'aller-retour. La dune (nord) occupe environ 70 s, le parking (sud) environ 55 s.
+  - L'image du lecteur est lisible par l'appli (`canvas`), donc on peut reconnaître l'endroit. À essayer : la nuit, la pluie.
+  - « Vagues seulement » : pendant la dune, rejouer les 70 s juste avant, puis revenir au direct ; retard d'environ 70 s, toujours dans les 2 minutes.
+  - Bande libre : un endroit peut dater de plus de 2 minutes, absent à l'ouverture ; la maquette (40 s) est trop optimiste.
+- Qualité : ce direct n'a qu'une seule version, 1920×1080, environ 400 kbit/s. Le démarrage à la meilleure qualité ajouté dans l'APK 1025 ne change donc rien à Montalivet ; les autres caméras Viewsurf ne sont pas vérifiées.
 
 ## Houle secondaire et clapot (30 décembre, maquette en cours)
 - Sa demande : n'afficher la secondaire que si on la juge mauvaise pour le spot ; sinon, glisser le clapot dans l'encart de façon esthétique.
