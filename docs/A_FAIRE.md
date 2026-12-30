@@ -17,6 +17,9 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 - Cause probable : `SessionLogUi.kt` crée un pic au nom du spot quand la liste est vide ; les doublons déjà enregistrés restent. `addMicroSpot` refuse aujourd'hui un nom existant : vérifier la version du site (branche `web`), et n'afficher qu'un pic par nom.
 
+## Photo de secours (quand la 3D ne marche pas), 30 décembre
+- La photo doit remplir toute la scène : la vague en haut, de l'eau en dessous, sous les chiffres. Plus de vide sombre au-dessus.
+
 ## Vague « Séries » (29 décembre)
 Jugée « pas fou » sur son téléphone ; il a choisi « notre vague avec lèvre », faite dans la maquette (bouton « Vague », trois choix). Refaite d'après ses photos : un pic qui s'ouvre des deux côtés. À juger sur son téléphone (aspect et fluidité).
 
