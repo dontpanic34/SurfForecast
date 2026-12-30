@@ -28,10 +28,25 @@ function teint(i,t,mir,w,h){const k=document.createElement('canvas');k.width=Mat
 const VG={5:[628,1.0],10:[598,1.12]},LG={5:[[180,500,.52],[1390,470,.46]],10:[[150,492,.52],[1420,478,.5]],15:[[1450,398,.42],[130,404,.42]],20:[[1470,318,.36],[90,322,.36]],25:[[1490,300,.33],[80,304,.33]],30:[[1500,278,.3]],35:[[1510,262,.28]]};
 async function mer(n,R,teinte){const g=$('#mer').getContext('2d'),m=+M[$('#s').value],w=E.w,ok=m&&E.c!=='nuit'&&E.c!=='orage'&&w!=='onfort'&&w!=='traversfort';const A=await Promise.all(['assise','assis','nosef','noseh'].map(im));if(n!==tour)return;g.clearRect(0,0,1600,1000);if(!ok)return;
 const nb=E.c==='brume'?0:w==='on'?1:2,p=R()<.5?0:1;LG[m].slice(0,nb).forEach(([x,y,z],j)=>{const i=A[(p+j)%2],a=i.width*z|0,b=i.height*z|0,t=teint(i,teinte,0,a,b),q=t.getContext('2d');q.globalCompositeOperation='destination-out';const d=q.createLinearGradient(0,b*.8,0,b*.9);d.addColorStop(0,'rgba(0,0,0,0)');d.addColorStop(1,'#000');q.fillStyle=d;q.fillRect(0,b*.8,a,b*.2);g.drawImage(t,x-a/2,y-b*.84);g.strokeStyle='rgba(248,242,226,.8)';g.lineWidth=2;for(const [u,v,l] of [[-.5,.02,.34],[.12,.04,.42],[-.2,.1,.5]]){g.beginPath();g.moveTo(x+u*a,y+v*b);g.quadraticCurveTo(x+(u+l/2)*a,y+v*b+4,x+(u+l)*a,y+v*b);g.stroke()}});
-if(VG[m]&&w!=='on'){const [y,z0]=VG[m],z=z0*.92,i=A[2+(R()<.5?0:1)],droite=R()<.5,a=i.width*z|0,b=i.height*z|0,x=droite?1200:560,s=droite?1:-1;
+const f=E.f||(m<=10&&w!=='on'?'nose':m<10?'':(L=>L[R()*L.length|0])(m>=15&&/^off|sans/.test(w)?['tube','tube','cut','top']:['cut','top']));if(!f)return;
+if(f==='nose'){const [y,z0]=VG[m],z=z0*.92,i=A[2+(R()<.5?0:1)],droite=R()<.5,a=i.width*z|0,b=i.height*z|0,x=droite?1200:560,s=droite?1:-1;
 // sillage : la trace blanche derriere la planche remonte vers la mousse
 g.fillStyle='rgba(248,242,226,.9)';g.beginPath();g.moveTo(x-s*a*.12,y+3);g.bezierCurveTo(x-s*a*.45,y-14,x-s*a*.6,y-30,x-s*a*.78,y-36);g.bezierCurveTo(x-s*a*.66,y-18,x-s*a*.5,y+6,x+s*a*.3,y+9);g.closePath();g.fill();
-g.drawImage(teint(i,teinte,!droite,a,b),x-a/2,y-b+4);g.strokeStyle='rgba(248,242,226,.95)';g.lineWidth=3.5;g.lineCap='round';g.beginPath();g.moveTo(x-s*a*.42,y-18);g.quadraticCurveTo(x,y+7,x+s*a*.34,y+5);g.stroke();for(let k=0;k<9;k++){g.beginPath();g.arc(x-s*a*(.2+R()*.5),y-26-R()*22,1.5+R()*2,0,7);g.fill()}}}
+g.drawImage(teint(i,teinte,!droite,a,b),x-a/2,y-b+4);g.strokeStyle='rgba(248,242,226,.95)';g.lineWidth=3.5;g.lineCap='round';g.beginPath();g.moveTo(x-s*a*.42,y-18);g.quadraticCurveTo(x,y+7,x+s*a*.34,y+5);g.stroke();for(let k=0;k<9;k++){g.beginPath();g.arc(x-s*a*(.2+R()*.5),y-26-R()*22,1.5+R()*2,0,7);g.fill()}}
+else{const gros=m>=20,pied=gros?(w==='on'?533:554):656,face={10:134,15:182,20:195,25:220,30:245,35:269}[m],z={10:.72,15:.64,20:.56,25:.53,30:.5,35:.48}[m],i=await im(f+(R()<.5?'f':'h'));if(n!==tour)return;
+const droite=R()<.5,s=droite?1:-1,a=i.width*z|0,b=i.height*z|0,bx=gros?(droite?1085:625):(droite?1130:640),B='rgba(248,242,226,';
+const [dx,dy]={tube:[30,.30],cut:[190,.42],top:[105,.66]}[f],x=bx+s*dx,y=pied-face*dy;
+// gerbe : gouttes et trainees projetees derriere la planche
+const gerbe=(x,y,vx,vy,k,l)=>{for(let j=0;j<k;j++){const u=R(),e=(R()-.5)*.9,px=x+vx*u*l-vy*e*l*u*.5,py=y+vy*u*l+vx*e*l*u*.5+u*u*l*.18;g.fillStyle=B+(1-u*.55)+')';g.beginPath();g.ellipse(px,py,(1-u)*7+1.4,(1-u)*4.5+1.2,Math.atan2(vy,vx),0,7);g.fill()}};
+if(f==='tube'){const k=document.createElement('canvas');k.width=a;k.height=b;const q=k.getContext('2d');q.drawImage(teint(i,teinte,!droite,a,b),0,0);
+// la levre retombe devant l'arriere de la planche : bord irregulier
+q.globalCompositeOperation='destination-out';q.beginPath();const lim=v=>(droite?.30-.10*v:.70+.10*v)*a;q.moveTo(droite?0:a,0);for(let v=0;v<=1.01;v+=.08)q.lineTo(lim(v)+(R()-.5)*a*.07,v*b);q.lineTo(droite?0:a,b);q.fill();
+g.drawImage(k,x-a/2,y-b+3);gerbe(x-s*a*.22,y-4,-s,-.25,26,a*.5);g.strokeStyle=B+'.9)';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x-s*a*.25,y-10);g.quadraticCurveTo(x+s*a*.1,y+6,x+s*a*.42,y+4);g.stroke()}
+if(f==='cut'){// il revient vers la mousse
+g.strokeStyle=B+'.5)';g.lineCap='round';for(const [e,l] of [[0,3],[7,1.6]]){g.lineWidth=l;g.beginPath();g.moveTo(bx+s*20,y+face*.12+e);g.bezierCurveTo(x+s*a*.2,y+face*.2+e,x+s*a*1.15,y+face*.12+e,x+s*a*.42,y-b*.2+e);g.stroke()}g.strokeStyle=B+'.9)';
+g.drawImage(teint(i,teinte,droite,a,b),x-a/2,y-b+4);gerbe(x+s*a*.34,y-b*.16,s*.75,-.55,46,a*.62);g.lineWidth=3;g.beginPath();g.moveTo(x+s*a*.4,y-b*.12);g.quadraticCurveTo(x,y+8,x-s*a*.36,y+3);g.stroke()}
+if(f==='top'){g.strokeStyle=B+'.5)';g.lineCap='round';for(const [e,l] of [[0,3],[8,1.6]]){g.lineWidth=l;g.beginPath();g.moveTo(bx+s*6,pied-face*.12+e);g.quadraticCurveTo(x-s*4,pied-face*.1+e,x-s*a*.12,y+2);g.stroke()}
+gerbe(x-s*a*.1,y-6,-s*.55,-.85,60,a*.75);g.drawImage(teint(i,teinte,!droite,a,b),x-a/2,y-b+4);gerbe(x-s*a*.16,y+2,-s*.9,-.2,20,a*.35)}}}
 async function vue(){const n=++tour,c=C[E.c],R=hasard(graine*97+E.c.length*13),A=await Promise.all([im(E.w+'-'+M[$('#s').value]),im('fond-'+c[1])]);const L={};await Promise.all(['g5','g6','g7','g8','g9','g10','g11',...CU,...BA,...PT,...GR,...PL].map(async k=>L[k]=await im(k)));if(n!==tour)return;
 let g=$('#ciel').getContext('2d');g.clearRect(0,0,1600,1000);g.drawImage(A[1],0,0,1600,182);
 if(E.c==='nuit'){g.fillStyle='#ece4cc';for(let i=0;i<60;i++){g.beginPath();g.arc(R()*1600,R()*165,R()<.8?1.6:2.6,0,7);g.fill()}}
