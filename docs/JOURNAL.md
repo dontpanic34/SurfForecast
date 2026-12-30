@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## 30 décembre : A-frame refait, à valider (branche `aframe-refait`, pas en ligne)
+
+État : commit local, pas poussé, pas d'APK. **Il n'est toujours pas tiré au sort** : le propriétaire doit d'abord valider les images. `window.vague(0)` le force.
+
+- Le pic en tente est remplacé par deux morceaux de houle qui se croisent : vue du ciel, la crête fait un V arrondi (le pic au large, les épaules plus près du bord) ; sommet rond, épaules longues et douces, casse qui part du pic vers les deux côtés.
+- Hauteur annoncée inchangée ; au pic, même hauteur que la gauche à 2 % près (calcul, 1, 2 et 4 m).
+- Il déroule plus vite que l'ancien : environ 6 s pour 40 m de chaque côté, contre 8.
+- Vérifié en images fixes sur ordinateur : 1, 2 et 4 m ; 8, 13 et 17 s ; vues Bord et Dune ; lèvre collée. Les quatre autres modèles : mer et ciel identiques au pixel près sur les cas comparés (2 m à 13 s vue Bord, 4 m à 8 s vue Dune).
+- Pas vu : le mouvement continu, le téléphone, le vent de mer, la fluidité (un peu plus de calcul par A-frame).
+- Limite : à 8 s, surtout à 4 m, un côté casse jusqu'à 2 s avant l'autre à 40 m du pic (la houle elle-même n'a pas la même taille des deux côtés).
+
 ## 30 décembre : nouvelles vagues, échelle fixe et marée selon le coefficient (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images fixes sur ordinateur (1, 2 et 4 m). Pas essayé sur téléphone, animation continue pas vue.

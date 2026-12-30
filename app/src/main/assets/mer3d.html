@@ -103,10 +103,13 @@ function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.widt
 const allure=v=>v<1?.04:.09+.0075*v+.0003*v*v;
 const vx=[],vz=[];function vents(){for(let i=0;i<N;i++){const v=allure(wind[i]),r=(dir[i]-FA)*Math.PI/180;vx[i]=v*Math.sin(r);vz[i]=v*Math.cos(r);}}
 vents();
-// Modèles de déferlement : mêmes formules que « retard », « zCasse » et « bosses » du shader. À changer ensemble, sinon la lèvre se décolle.
+// Modèles de déferlement : mêmes formules que « retard », « xPic », « avance », « zCasse » et « bosses » du shader. À changer ensemble, sinon la lèvre se décolle.
 const DEF=(()=>{const sin=Math.sin,pas=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},mod=(a,b)=>a-b*Math.floor(a/b);
  const ids=new Array(16).fill(null),mo=new Float32Array(16);let force=null;
+ // A-frame : place du pic, et avance des épaules (en cycles) qui met la crête en V.
+ const pic=k=>12+12*sin(k*2.4),avance=(dx,T)=>{const u=.07*(Math.sqrt(dx*dx+196)-14)/T;return u/(1+u/.24);};
  const retard=(x,k,m)=>{const i=mod(k,64);
+  if(!m){const e=x-pic(k);return Math.sqrt(e*e+100)-10;}
   if(m===4){const u=(x+9*sin(i*1.9)+5*sin(x*.05+i))/27,n=Math.floor(u),a=13*sin(n*2.3+i*1.7),b=13*sin((n+1)*2.3+i*1.7);return Math.max(0,17+a+(b-a)*pas(.62,1,u-n)+2.5*sin(x*.33+i)+1.5*sin(x*.71-i));}
   if(m>1){const u=mod(52+8*sin(i*2.4)-(x-2)*(m===3?-1:1)+62,240)-62;return u<0?-2.3*u:u;}
   let e=999;const n=Math.floor(x/30+.5);for(let s=n-1;s<n+2;s++)e=Math.min(e,Math.max(Math.abs(x-30*s-6*sin(s*2.1+i*1.7))-5.5-3.5*sin(s*3.7+i*2.3),0)*1.5+15+15*sin(s*2.6+i*1.3));return e;};
@@ -115,14 +118,14 @@ const DEF=(()=>{const sin=Math.sin,pas=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(
    p=[0,1+1.5*(1-pas(8,11,T))+1.5*pas(14,18,T),1.2-.8*s,1.2-.8*s,.12+4*s],av=mod(k-1,16);
   if(ids[av]===k-1&&mo[av]<4)p[mo[av]]*=.15; // rarement deux fois de suite le même
   let r=Math.random()*p.reduce((a,b)=>a+b),m=0;while(m<4&&r>=p[m])r-=p[m++];return m;};
- return{mo,retard,
+ return{mo,retard,pic,avance,
   // k0 : la vague qui touche le bord. Chacune reçoit son modèle très au large, douze vagues à l'avance, et le garde.
   suit(k0,on,W,T){for(let k=k0-1;k<k0+13;k++){const i=mod(k,16);if(ids[i]!==k){ids[i]=k;mo[i]=force===null?tire(k,on,W,T):force;}}},
   de:k=>mo[mod(k,16)],
   force(n){force=n==null?null:n;ids.fill(null);},
-  zone:(Z0,e,m)=>m>1&&m<4?Math.max(Z0*1.15-.55*Math.max(e-5,0),Z0*.5):Math.max(Z0-.72*Math.max(e-5,0),Z0*.42),
+  zone:(Z0,e,m)=>!m?Z0*(.3+.82*Math.exp(-1.5*e/(.82*Z0))):m>1&&m<4?Math.max(Z0*1.15-.55*Math.max(e-5,0),Z0*.5):Math.max(Z0-.72*Math.max(e-5,0),Z0*.42),
   bosses:(x,k,m)=>m===4?1+.10*sin(x*.071+k*1.3+1.7*sin(x*.037-k))+.05*sin(x*.17-k*2.1+1.4*sin(x*.06+k)):1};})();
-// L'A-frame (0) n'est plus tiré au sort : à refaire autrement (deux houles qui se croisent). Forcer un modèle (0 A-frame, 1 sections, 2 gauche, 3 droite, 4 fermeture) ; sans argument : retour à l'alternance.
+// L'A-frame (0) n'est pas tiré au sort (poids 0 dans « tire ») : refait en deux houles qui se croisent, il attend l'accord du propriétaire. Forcer un modèle (0 A-frame, 1 sections, 2 gauche, 3 droite, 4 fermeture) ; sans argument : retour à l'alternance.
 window.vague=n=>DEF.force(n);
 // Taille d'un mètre de vague selon la vue : ciel (0), Dune (1), Bord (2).
 const ECH=z=>z<1?1+(ECHELLE[1]-1)*z:ECHELLE[1]+(ECHELLE[2]-ECHELLE[1])*(z-1),ECHELLE=[1,1.25,1];
@@ -174,23 +177,25 @@ float retard(float x,float k,float m){
 }
 // Festons du front de casse : presque aucun sur une belle gauche ou droite.
 float lisse(float k){float m=modele(k);return m<.5||m>1.5&&m<3.5?.3:1.;}
+// A-frame : place du pic, et avance (en cycles) des épaules sur lui. La crête forme un V arrondi vu du ciel : le pic reste au large, les bras sont plus près du bord.
+float xPic(float k){return 12.+12.*sin(k*2.4);}
+float avance(float dx,float T){float u=.07*(sqrt(dx*dx+196.)-14.)/T;return u/(1.+u/.24);}
 float ecart(float x,float k){
   if(k==eK&&x==eX)return eE;
   eK=k;eX=x;float mo=modele(k); if(mo>.5){eE=retard(x,k,mo);return eE;}
-  float e=abs(x-12.-12.*sin(k*2.4)); // A-frame : un seul pic, les deux côtés pareils
-  eE=e;return e;
+  float e=x-xPic(k);eE=sqrt(e*e+100.)-10.;return eE; // A-frame : un seul pic arrondi, les deux côtés pareils
 }
 // Où la crête casse (distance au bord), pour Z0 au pic. Gauche et droite partent de plus loin et déroulent sans se presser.
 float zCasse(float Z0,float x,float k){
   float mo=modele(k),e=max(ecart(x,k)-5.,0.);
-  if(mo<.5)return max(Z0*1.12-max(ecart(x,k)-4.,0.),Z0*.36);
+  if(mo<.5)return Z0*(.3+.82*exp(-1.5*ecart(x,k)/(.82*Z0)));
   if(mo>1.5&&mo<3.5)return max(Z0*1.15-.55*e,Z0*.5);
   return max(Z0-.72*e,Z0*.42);
 }
 // Pour la hauteur : l'épaule d'une belle gauche ou droite baisse plus doucement.
 float ecartH(float x,float k){float m=modele(k);return ecart(x,k)*(m>1.5&&m<3.5?.55:1.);}
-// La crête le long de la vague : 1,3 au pic partout. L'A-frame est un toit : le sommet au milieu, deux épaules droites qui descendent.
-float epaule(float x,float k){float e=ecartH(x,k);return modele(k)<.5?1.3*(.34+.66*exp(-(sqrt(e*e+16.)-4.)/34.)):1.+.3*exp(-pow(e/70.,2.));}
+// La crête le long de la vague : 1,3 au pic partout. L'A-frame : un sommet rond, deux longues épaules qui baissent en douceur.
+float epaule(float x,float k){float e=ecartH(x,k);return modele(k)<.5?1.3*(.44+(1.-.44)/(1.+e*e/1100.)):1.+.3*exp(-pow(e/70.,2.));}
 // Relief de la crête : égal à 1 sauf pour la fermeture, bosselée.
 float bosses(float x,float k){return modele(k)>3.5?1.+.10*sin(x*.071+k*1.3+1.7*sin(x*.037-k))+.05*sin(x*.17-k*2.1+1.4*sin(x*.06+k)):1.;}`;
 const WAVE=`
@@ -205,13 +210,21 @@ vec4 cycles(float z){
 float bank(vec2 p){return .35+1.35*sn(vec2((p.x+p.y*.18)*.0105,3.7));}
 // La somme des quatre houles s'écrit comme une seule vague dont la hauteur (amp) et la crête varient :
 // c'est leur rencontre qui fait les séries, les accalmies et les pics.
-void swell(vec2 p, out float ph, out float amp){
+void train(vec2 p, out float ph, out float amp){
   vec4 f=cycles(p.y)+CY+p.x*KX;
   vec3 a=6.28318*(f.yzw-f.x+vec3(.13,.47,.71)), w=vec3(.38,.29,.2);
   vec2 z=vec2(1.+dot(w,cos(a)), dot(w,sin(a)));
   amp=mix(.28+.64*length(z),.97,.68); // séries adoucies : chaque vague montre la taille annoncée
   if(DR>.5)ph=f.x+atan(z.y,z.x)/6.28318+.19+.06*sin(p.x*.026+p.y*.006+1.)+.05*sin(p.x*.011-p.y*.009+2.4);
   else ph=f.x + atan(z.y,z.x)/6.28318 + .30*vn(p*vec2(.009,.0035)) + .08*vn(p*vec2(.045,.01));
+}
+// L'A-frame : deux morceaux de houle arrivent de biais et se croisent au pic. Leurs crêtes font un V régulier autour de lui (« avance »),
+// sans l'inclinaison ni les ondulations des autres vagues. La correction s'annule à mi-chemin des vagues voisines, qui ne bougent pas. Même calcul que « phase » en JavaScript.
+void swell(vec2 p, out float ph, out float amp){
+  train(p,ph,amp);
+  float k=floor(ph+.5);
+  if(DR>.5&&modele(k)<.5){float f=ph-k,xp=xPic(k),q,a;train(vec2(xp,p.y),q,a);
+    ph+=clamp(q-ph+avance(p.x-xp,T),-.24,.24)*(1.-4.*f*f);}
 }
 // Où cette vague casse : quand sa hauteur dépasse une part de la profondeur. Les grosses des séries cassent plus au large.
 float zBreak(float x,float y,float amp){
@@ -391,7 +404,7 @@ void main(){
   float roll=smoothstep(.55,.95,st)*smoothstep(-.07,-.03,d0)*(1.-smoothstep(.05+.1*fn,.14+.16*fn,d0));
   // L'écume laissée derrière : elle reste plusieurs secondes, portée vers la plage, se troue puis disparaît.
   float age=fract(ph), sec=age*T, zm=zb*.95/max(amp,.5);
-  if(DR>.5){float id=floor(ph)+floor(CY.x);if(age>.25)zm=modele(id)<.5?max((62.+17.*HB*amp)*1.12-max(ecart(p.x,id)-4.,0.),30.):zCasse(clamp(62.+17.*HB*amp,75.,150.),p.x,id);}
+  if(DR>.5){float id=floor(ph)+floor(CY.x);if(age>.25)zm=zCasse(clamp(62.+17.*HB*amp,75.,150.),p.x,id);}
   float zone=mix(st, 1.-smoothstep(.75*zm,1.05*zm,p.y), smoothstep(.25,.8,age));
   vec2 pd=p+vec2(0.,7.*(1.-exp(-sec/1.6)));
   float pat=zone>.01?mix(.55,fbt(pd*.13)*.55+fbt(pd*.5+3.)*.5,.25+.75*k):0.;
@@ -539,19 +552,22 @@ const crete=(()=>{const S=.02,D0=.6,G=9.81,pi2=6.28318,fr=Math.fround,ff=v=>v-Ma
  const sn=(x,y)=>.65*vn(.8*x-.6*y,.6*x+.8*y)+.35*vn((.6*x+.8*y)*2.1+7.3,(-.8*x+.6*y)*2.1+7.3);
  let amp=1,P,TT,KX,CY;
  const cyc=(z,i)=>{const T=TT[i],h=S*Math.max(z,0)+D0,hs=G*T*T/39.478;return 2*Math.sqrt(G*Math.min(h,hs))/(G*S*T)+Math.max(h-hs,0)/(S*Math.sqrt(G*hs)*T)+CY[i];};
- const phase=(x,z)=>{const f=cyc(z,0)+x*KX[0];let a=1,b=0;for(let i=1;i<4;i++){const w=[0,.38,.29,.2][i],g=pi2*(cyc(z,i)+x*KX[i]-f+[0,.13,.47,.71][i]);a+=w*Math.cos(g);b+=w*Math.sin(g);}
+ const train=(x,z)=>{const f=cyc(z,0)+x*KX[0];let a=1,b=0;for(let i=1;i<4;i++){const w=[0,.38,.29,.2][i],g=pi2*(cyc(z,i)+x*KX[i]-f+[0,.13,.47,.71][i]);a+=w*Math.cos(g);b+=w*Math.sin(g);}
   amp=mi(.28+.64*Math.hypot(a,b),.97,.68);return f+Math.atan2(b,a)/pi2+.19+.06*Math.sin(x*.026+z*.006+1)+.05*Math.sin(x*.011-z*.009+2.4);};
+ // A-frame : la crête en V (voir « swell » dans le shader)
+ const phase=(x,z)=>{const p=train(x,z),k=Math.floor(p+.5);if(DEF.de(k))return p;
+  const a=amp,f=p-k,xp=DEF.pic(k),q=train(xp,z);amp=a;return p+Math.min(.24,Math.max(-.24,q-p+DEF.avance(x-xp,TT[0])))*(1-4*f*f);};
  // remplit lvD : pour chaque vague (la plus proche du bord d'abord), z, hauteur, âge ; rend les vagues à dessiner
- const bord=o=>{({TT,KX}=o.cp);CY=o.CY.map(fr);return Math.floor(phase(o.hx,0));};
- return Object.assign((o)=>{({TT,KX}=o.cp);CY=o.CY.map(fr);const{t,H,HB,T,W,wd,hx,pas}=o,on=-wd[1]*st(3,14,W),fo=Math.min(W/45,1.3),ck=fo*(.55+.45*on),k0=Math.floor(phase(hx,0)),R=LR.length,vues=[],bd=Math.min(1,Math.max(0,o.bd)),g0=Math.max(st(4,5.6,HB),1-st(8,11,T)),cr=(.36-.19*g0)*(1-bd)+.09*bd,gr=Math.max(g0,bd);
-  for(let l=0;l<LN;l++){const k=k0+l,id=((k%64)+64)%64,xp=12+12*Math.sin(k*2.4),mo=DEF.de(k),li=mo===1||mo===4?1:.3;lvK[l]=id*3.7;let z=0,vue=false;
+ const bord=o=>{({TT,KX}=o.cp);CY=o.CY.map(fr);return Math.floor(train(o.hx,0));};
+ return Object.assign((o)=>{({TT,KX}=o.cp);CY=o.CY.map(fr);const{t,H,HB,T,W,wd,hx,pas}=o,on=-wd[1]*st(3,14,W),fo=Math.min(W/45,1.3),ck=fo*(.55+.45*on),k0=Math.floor(train(hx,0)),R=LR.length,vues=[],bd=Math.min(1,Math.max(0,o.bd)),g0=Math.max(st(4,5.6,HB),1-st(8,11,T)),cr=(.36-.19*g0)*(1-bd)+.09*bd,gr=Math.max(g0,bd);
+  for(let l=0;l<LN;l++){const k=k0+l,id=((k%64)+64)%64,mo=DEF.de(k),li=mo===1||mo===4?1:.3;lvK[l]=id*3.7;let z=0,vue=false;
    for(let c=0;c<LC;c++){const x=(c-(LC-1)/2)*pas+hx;
     if(!c){const C=Math.max(k-CY[0]-x*KX[0]-.3,0)*G*S*T*.5;z=Math.min(420,Math.max(-5,(C*C/G-D0)/S));if(l>2&&z>260+4*HB)break;} // trop au large : rien à dessiner
     for(let i=c?2:6;i--;){const a=phase(x,z+1),b=phase(x,z-1);z+=Math.max(-20,Math.min(20,(k-phase(x,z))*2/Math.max(a-b,.004)));}
     z=Math.max(-10,Math.min(440,z));phase(x,z);
-    const Z0=Math.max(75,Math.min(150,62+17*HB*amp)),dx=mo?DEF.retard(x,k,mo):Math.abs(x-xp),zb=mo?DEF.zone(Z0,dx,mo):Math.max(Z0*1.12-Math.max(dx-4,0),Z0*.36),dh=mo===2||mo===3?dx*.55:dx,
+    const Z0=Math.max(75,Math.min(150,62+17*HB*amp)),dx=DEF.retard(x,k,mo),zb=DEF.zone(Z0,dx,mo),dh=mo===2||mo===3?dx*.55:dx,
      q=(Math.sqrt(G*(S*(zb+li*(1.1*Math.sin(x*.19+id*2.7)+.8*Math.sin(x*.37-id*1.9)))+D0))-Math.sqrt(G*(S*Math.max(z,0)+D0)))*2/(G*S)/(.4+.95*Math.sqrt(HB)),s=Math.min(1,Math.max(0,q)),
-     ha=1.28*HB*amp*(1.5-.5*st(zb,zb+40+25*H,z))*(mo?1+.3*Math.exp(-dh*dh/4900):1.3*(.34+.66*Math.exp(-(Math.sqrt(dh*dh+16)-4)/34)))*DEF.bosses(x,k,mo),
+     ha=1.28*HB*amp*(1.5-.5*st(zb,zb+40+25*H,z))*(mo?1+.3*Math.exp(-dh*dh/4900):1.3*(.44+(1-.44)/(1+dh*dh/1100)))*DEF.bosses(x,k,mo),
      bo=.5+.20*Math.sin(x*.11+t*.3)+.17*Math.sin(x*.23-t*.4+2)+.12*Math.sin(x*.41+t*.6+4);
     let Y=mi(ha,ha*(1.05+.09*Math.exp(-dh*dh/1764)+.2*(bo-.32)),st(.35,1,s))*mi(cr,1,st(.44+.04*gr,.76+.20*gr,z/Z0))*mi(.6,1,st(0,.35*Z0,z));
     if(ck>.05&&q>-3&&q<29){const a=x*wd[0]+z*wd[1],b=-x*wd[1]+z*wd[0];Y+=st(4,90,z)*ck*(sn(a*.11-t*.55,b*.045)*2.6*(1-.5*s)+vn(a*.23-t*.8,b*.1+4)*1.2);}
