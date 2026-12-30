@@ -179,7 +179,6 @@ fun DailyTimelineCard(
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName) {
             seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, seaTownFacing(town) ?: idealSwellDirection, tideCurve, town)
         }
-        val tick by produceState(nowLocalDateTime()) { while (true) { delay(60_000); value = nowLocalDateTime() } }
         var showVoices by remember { mutableStateOf(false) }
         if (showVoices) ModelsExplorerDialog(
             groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
@@ -188,21 +187,19 @@ fun DailyTimelineCard(
         )
         SceneTheme {
             Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, motivationLabel != null, onMotivationSelect)
+                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, sun, motivationLabel != null, onMotivationSelect)
                 Day3DScene(
                     dayJson = json, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
-                    windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset
+                    windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
+                    spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = tides?.coefficient?.takeIf { !tides.abroad },
+                    approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
                         Day3DCurves(
-                            hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex,
-                            nowHour = tick.takeIf { it.date == selectedDate }?.let { it.hour + it.minute / 60f },
-                            tideCurve = tideCurve, tideMarks = tideMarks(dayTides, 0f, 24f), sunrise = sunrise, sunset = sunset,
-                            approxTide = tides?.let { it.estimated || it.abroad } == true, windUnit = windUnit, beachFacing = idealSwellDirection,
-                            surferLevel = surferLevel, onHourSelected = onHourSelected,
-                            coef = tides?.coefficient?.takeIf { !tides.abroad }, sun = sun, onModels = { showVoices = true }
+                            hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex, sunrise = sunrise, sunset = sunset,
+                            windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, onHourSelected = onHourSelected
                         )
                         TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
                     }
@@ -834,7 +831,7 @@ private fun WeekStrip3D(
                     if (p == null) return@forEachIndexed
                     val here = days[i] == selected
                     drawCircle(if (here) Color(0xFF9BE0FF) else Color(0xFF38BDF8), (if (here) 3.8f else 2.2f).dp.toPx(), pts[i])
-                    put(formatDecimal(p.waveHeight, 1, ',') + " m", pts[i].x, pts[i].y - 5.dp.toPx(), 10f, Color.White)
+                    put(formatDecimal(p.waveHeight, 1, ','), pts[i].x, pts[i].y - 5.dp.toPx(), 10f, Color.White)
                     put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 13.dp.toPx(), 8.5f, Color(0xFF8EA3B0))
                 }
             }

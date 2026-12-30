@@ -41,15 +41,16 @@ class SceneItem(val key: String) {
  * et Période. Tout est gardé d'une ouverture à l'autre.
  */
 object Scene3D {
+    const val MIN_PCT = 50
+    const val MAX_PCT = 115
     const val MIN_CAM = 70f
     const val MIN_SCENE = 170f
-    const val MIN_CURVES = 120f
-    const val DEFAULT_CURVES = 150f
+    const val MIN_CURVES = 80f
+    const val DEFAULT_CURVES = 118f
 
-    val swell = SceneItem("houle")
-    val wind = SceneItem("vent")
-    val period = SceneItem("periode")
-    private val items = listOf(swell, wind, period)
+    /** La ligne de chiffres posée sur le sable : vent, houle, marée. Elle se déplace et change de taille d'un bloc. */
+    val stats = SceneItem("sable")
+    private val items = listOf(stats)
 
     /** La hauteur de la caméra : 0 vue du ciel, 1 dune, 2 bord. */
     var zoom by mutableStateOf(1f)
@@ -73,12 +74,12 @@ object Scene3D {
         for (i in items) {
             i.x = get("s3d_${i.key}_x", -1).coerceIn(-1, 1000)
             i.y = get("s3d_${i.key}_y", -1).coerceIn(-1, 1000)
-            i.pct = get("s3d_${i.key}_pct", 100).coerceIn(50, 250)
+            i.pct = get("s3d_${i.key}_pct", 100).coerceIn(MIN_PCT, MAX_PCT)
         }
         zoom = get("s3d_zoom", 100).coerceIn(0, 200) / 100f
         camDp = get("s3d_cam_dp", 0).coerceIn(0, 600).toFloat()
         sceneDp = get("s3d_scene_dp", 300).coerceIn(MIN_SCENE.toInt(), 900).toFloat()
-        curvesDp = get("s3d_curves_dp", DEFAULT_CURVES.toInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
+        curvesDp = get("s3d_curves2_dp", (get("s3d_curves_dp", 150) * DEFAULT_CURVES / 150f).roundToInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
     }
 
     fun save(i: SceneItem) {
@@ -103,7 +104,7 @@ object Scene3D {
 
     fun saveSizes() {
         SkyGraphSettings.persist("s3d_cam_dp", camDp.roundToInt())
-        SkyGraphSettings.persist("s3d_curves_dp", curvesDp.roundToInt())
+        SkyGraphSettings.persist("s3d_curves2_dp", curvesDp.roundToInt())
         saveScene()
     }
 
@@ -130,6 +131,23 @@ internal fun bestWindow(hours: List<Int>, bands: List<ScoreBand>, sunrise: Float
     return hours[a] to hours[b] + 1
 }
 
+/** Les quatre marées autour de l'heure [q] : [marks] dans l'ordre, la prochaine, et la part déjà écoulée depuis la précédente. */
+internal class TideWindow(val marks: List<TideMark>, val next: TideMark, val done: Float)
+
+internal fun tideWindow(day: List<TideMark>, q: Float): TideWindow? {
+    if (day.isEmpty()) return null
+    val l = day.sortedBy { it.hour }.toMutableList()
+    // Après la dernière marée du jour : la suivante, environ 6 h 12 plus tard.
+    while (l.size < 4 || l.last().hour <= q) l += TideMark(l.last().hour + 6.21f, !l.last().high)
+    val p = l.indexOfFirst { it.hour > q }
+    val first = max(0, p - 3)
+    val before = l.getOrNull(p - 1)?.hour ?: (l[p].hour - 6.21f)
+    return TideWindow(l.subList(first, first + 4).toList(), l[p], ((q - before) / (l[p].hour - before)).coerceIn(0f, 1f))
+}
+
+/** Hauteur d'une houle sur la courbe, en parts de 0 à 1 : l'écart entre 3 et 5 m est resserré, au-delà de 5 m la courbe ne monte plus. */
+internal fun swellScale(h: Double): Float = ((330 * min(h, 3.0) + 125 * max(0.0, min(h, 5.0) - 3)) / 1240).toFloat()
+
 /** La journée telle que la scène 3D la lit : 24 valeurs par série (une heure absente reprend la plus proche). */
 internal fun seaDayJson(
     key: String, hours: List<HourlyUiModel>, selectedHour: Int, sunrise: Float, sunset: Float, beachFacing: Int?, tides: List<TideMark>, town: String = ""
@@ -143,6 +161,7 @@ internal fun seaDayJson(
         append(",\"h\":").append(serie { it.waveHeight.coerceIn(0.05, 12.0) })
         append(",\"p\":").append(serie { it.wavePeriod.coerceIn(4.0, 22.0) })
         append(",\"wind\":").append(serie { windFeelKmh(it).toDouble() })
+        append(",\"raf\":").append(serie { it.windGustKmh.toDouble() })
         append(",\"dir\":").append(serie { ((SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(it.windDirectionStr)) + 180f) % 360f).toDouble() })
         append(",\"cover\":").append(serie { it.cloudCover.toDouble() })
         append(",\"rain\":").append(serie { rainAmountForCode(it.weatherCode).toDouble().coerceIn(0.0, 1.0) })

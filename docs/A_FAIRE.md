@@ -2,6 +2,10 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## À vérifier sur le téléphone (APK du 30 décembre)
+- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est faux, à revoir.
+- Taille de la webcam et de la semaine : plus de réglage depuis que l'engrenage a disparu. Les remettre dans les Réglages généraux ?
+
 ## À trancher / valider par le propriétaire
 - **Page Jour en 3D** (1.0.1019, 29 décembre) : à essayer sur téléphone (fluidité avec la webcam, batterie, déplacement des blocs, poignées). Ensuite seulement : le site.
 - **Revoir les phrases** avec le propriétaire (demande du 29 décembre) : une proposition en deux lignes est dans la maquette, pas dans l'appli.

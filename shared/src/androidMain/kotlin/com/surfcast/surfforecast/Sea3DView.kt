@@ -33,6 +33,7 @@ private object Sea3DView {
     private var loaded = false
     private var day: String? = null
     private var hour = -1
+    private var skipped = false
 
     private class Bridge(val prefs: KeyValueStore) {
         @JavascriptInterface fun pret() { prefs.putInt(TRIES, 0) }
@@ -55,7 +56,9 @@ private object Sea3DView {
         val app = context.applicationContext
         val prefs = SharedPreferencesStore(app)
         val tries = prefs.getInt(TRIES, 0)
-        if (tries >= 2) return null
+        // Deux démarrages ratés de suite : les images pour cette fois, et la 3D réessaie à la prochaine ouverture de l'appli.
+        if (tries >= 2) { if (!skipped) { skipped = true; prefs.putInt(TRIES, 1) }; return null }
+        if (skipped) return null
         // Remis à zéro quand la scène tourne : un démarrage qui tue l'appli reste compté.
         prefs.putInt(TRIES, tries + 1)
         val v = runCatching { WebView(app) }.getOrNull() ?: return null
@@ -100,7 +103,7 @@ private object Sea3DView {
 
     fun pause() { view?.onPause() }
     fun resume() { view?.onResume() }
-    fun retry(context: Context) { SharedPreferencesStore(context.applicationContext).putInt(TRIES, 0) }
+    fun retry(context: Context) { skipped = false; SharedPreferencesStore(context.applicationContext).putInt(TRIES, 0) }
 }
 
 @Composable

@@ -82,7 +82,8 @@ object SkyGraphSettings {
     // "3" 3D : la mer et le ciel en 3D, les chiffres posés dessus (le choix par défaut depuis la 1019 ; clé neuve pour que tous le voient).
     var simpleBg by mutableStateOf("3")
     private val BGS = listOf("A", "C", "D", "P", "3")
-    fun loadSimpleBg(i: Int) { simpleBg = BGS.getOrElse(i) { "3" } }
+    // Plus de choix du fond : la 3D partout (les images prennent le relais si elle plante). L'ancien choix reste enregistré.
+    fun loadSimpleBg(@Suppress("UNUSED_PARAMETER") i: Int) { simpleBg = "3" }
     fun chooseSimpleBg(v: String) { simpleBg = v; if (v == "3") { Sea3DHost.failed = false; Sea3DHost.retry() }; persist("simple_bg3", BGS.indexOf(v).coerceAtLeast(0)) }
     // Simple : la hauteur du bandeau de la semaine (1 petite, 2 moyenne, 3 grande).
     var simpleWeekSize by mutableStateOf(2)

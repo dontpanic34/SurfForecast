@@ -1,6 +1,19 @@
 # Journal des modifications
 
 
+## APK du 30 décembre (unified) : la maquette portée dans l'appli
+
+État : envoyé à la construction, pas encore essayé sur téléphone. Vérifié : compilation, tests, page 3D et écran dans un navigateur.
+
+- **3D** : vague avec lèvre, sable réel, herbes, horizon de la maquette, vue du ciel plus proche, bâtiments à leur vraie hauteur, point de vue Dune réglé par plage (`yeux.json`), 41 spots français en vue du ciel, certains non vérifiés.
+- **Sur le sable** : vent (rafales centrées dessous), houle (primaire et secondaire côte à côte), marée (4 heures, jauge, flèche animée, coefficient). Une seule ligne, déplaçable et redimensionnable (appui long, « Remettre en place »).
+- **Carte du haut** : nouvelles phrases sur deux lignes, soleil à droite.
+- **Sur la 3D** : nom du spot, heure, meilleur moment, pastille Modèles.
+- **Barre du haut** fine, noms des spots entiers. **Webcam** plus haute.
+- **Courbes** : vent collé en haut, nouvelle échelle de houle, ni marée ni traits verticaux, tout grandit avec la poignée.
+- **Disparu** : engrenage de la carte Motivation (avec lui le choix du fond et les tailles de webcam et de semaine), ligne et courbe de marée, voile sombre, blocs Houle, Période et Vent séparés (leurs anciennes places ne sont pas reprises), unité « m » dans la semaine.
+- **3D en panne** : images le temps de cette ouverture, puis la 3D réessaie à la suivante.
+
 ## APK 1.0.1020 (unified)
 
 État : envoyé à la construction le 29 décembre, pas encore essayé sur téléphone. Affichage Simple seulement, d'après la maquette `journee-3d`.

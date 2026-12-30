@@ -27,7 +27,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
@@ -97,7 +102,9 @@ fun SpotHeader(
     ) {
         // Loupe à gauche, les favoris en pastilles au centre (l'actif est plein), le thème à droite. Plus de titre ni de chevrons :
         // le nom du spot actif est dans sa pastille ; la loupe ouvre le choix du spot.
-        Row(
+        if (SkyGraphSettings.simpleView) SimpleBar(spotName, filled.map { favorites[it]!! to it }, activeIndex, overlay, whereToSurfDot, onOpenSpots, onSelectIndex,
+            Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, themeToggle)
+        else Row(
             modifier = Modifier.fillMaxWidth().offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) },
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -149,6 +156,54 @@ fun SpotHeader(
             // Pas de largeur fixe : en affichage Simple il y a deux boutons (thème et Réglages), une case de 44 dp cachait le second.
             Box(modifier = Modifier.widthIn(min = if (overlay) 38.dp else 44.dp).clip(RoundedCornerShape(50)).background(if (overlay) OVER_WEBCAM else Color.Transparent), contentAlignment = Alignment.Center) { themeToggle() }
         }
+    }
+}
+
+/**
+ * Affichage Simple : deux capsules fines. À gauche la loupe et les spots, leurs noms toujours entiers (la capsule défile s'ils ne tiennent
+ * pas tous) ; à droite le thème, le journal et les réglages.
+ */
+@Composable
+private fun SimpleBar(
+    spotName: String, spots: List<Pair<String, Int>>, activeIndex: Int, overlay: Boolean, dot: Boolean,
+    onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit, modifier: Modifier, actions: @Composable () -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    val back = if (overlay) Color(0x8C08141F) else colors.surfaceVariant
+    val ink = if (overlay) Color.White else colors.onBackground
+    var menuOpen by remember { mutableStateOf(false) }
+    // Le spot ouvert n'est pas un favori : on l'ajoute, actif, pour toujours voir où on est.
+    val names: List<Pair<String, Int?>> = if (spots.any { it.first == spotName }) spots else spots + (spotName to null)
+    val scroll = androidx.compose.foundation.rememberScrollState()
+    var activeX by remember { mutableStateOf(0) }
+    LaunchedEffect(spotName, activeX) { scroll.animateScrollTo(activeX.coerceIn(0, scroll.maxValue)) }
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = Modifier.weight(1f)) {
+            Row(modifier = Modifier.height(28.dp).clip(RoundedCornerShape(50)).background(back), verticalAlignment = Alignment.CenterVertically) {
+                Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(start = 9.dp, end = 5.dp), contentAlignment = Alignment.Center) {
+                    Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = ink, modifier = Modifier.size(17.dp))
+                    if (dot) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 5.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
+                }
+                Row(modifier = Modifier.weight(1f, fill = false).horizontalScroll(scroll).padding(end = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                    names.forEach { (name, idx) ->
+                        val on = name == spotName
+                        Box(modifier = if (on) Modifier.onGloballyPositioned { activeX = (it.positionInParent().x).toInt() } else Modifier) {
+                            Text(
+                                name, fontSize = 11.5.sp, lineHeight = 15.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.SemiBold, maxLines = 1, softWrap = false,
+                                color = if (on) Color(0xFF08141F) else ink,
+                                modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) Color(0xFF92DCFB) else Color.Transparent)
+                                    .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                            // Un pic à soi : un petit point vert dans le coin.
+                            if (MyPeaks.find(name) != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 3.dp).size(5.dp).clip(CircleShape).background(Color(0xFF1E9E8A)))
+                            if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(modifier = Modifier.width(6.dp))
+        Box(modifier = Modifier.height(28.dp).clip(RoundedCornerShape(50)).background(back).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) { actions() }
     }
 }
 

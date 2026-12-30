@@ -723,20 +723,20 @@ fun MainScreen(
                                             // Simple : plus de menu en bas, le journal est ici.
                                             if (SkyGraphSettings.simpleView) Box(
                                                 modifier = Modifier.coachTarget("add", coachTargets).clip(RoundedCornerShape(10.dp))
-                                                    .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 6.dp, vertical = 8.dp)
-                                            ) { JournalIcon(color = topInk, modifier = Modifier.size(20.dp)) }
+                                                    .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 7.dp, vertical = 5.dp)
+                                            ) { JournalIcon(color = topInk, modifier = Modifier.size(17.dp)) }
                                             Column(
                                                 modifier = Modifier.clip(RoundedCornerShape(10.dp))
-                                                    .clickable { viewModel.changeThemeMode(if (darkTop) "light" else "dark") }.padding(horizontal = if (SkyGraphSettings.simpleView) 5.dp else 8.dp, vertical = 6.dp),
+                                                    .clickable { viewModel.changeThemeMode(if (darkTop) "light" else "dark") }.padding(horizontal = if (SkyGraphSettings.simpleView) 7.dp else 8.dp, vertical = if (SkyGraphSettings.simpleView) 4.dp else 6.dp),
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
-                                                ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = if (overlay) Color(0xFF08141F) else MaterialTheme.colorScheme.background, iconColor = topInk, modifier = Modifier.size(24.dp))
+                                                ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = if (overlay) Color(0xFF08141F) else MaterialTheme.colorScheme.background, iconColor = topInk, modifier = Modifier.size(if (SkyGraphSettings.simpleView) 19.dp else 24.dp))
                                             }
                                             if (SkyGraphSettings.simpleView) {
                                                 Box(
                                                     modifier = Modifier.coachTarget("settings", coachTargets).clip(RoundedCornerShape(10.dp))
-                                                        .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 6.dp, vertical = 6.dp)
-                                                ) { Icon(imageVector = SurfIcons.Settings, contentDescription = tr("Réglages"), tint = topInk, modifier = Modifier.size(22.dp)) }
+                                                        .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 7.dp, vertical = 5.dp)
+                                                ) { Icon(imageVector = SurfIcons.Settings, contentDescription = tr("Réglages"), tint = topInk, modifier = Modifier.size(17.dp)) }
                                             }
                                           }
                                         }
@@ -1435,7 +1435,7 @@ fun DynamicCardsSection(
                 BoxWithConstraints(modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp).fillMaxWidth()) {
                     val over = headerOnCam(spotName)
                     // Fond 3D : la webcam a la hauteur de la maquette (moins haute), tant que la personne n'a pas tiré la poignée.
-                    val natural = if (!Scene3D.active) maxWidth / ratio else maxWidth * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.30f; 3 -> 0.5625f; else -> 0.39f }
+                    val natural = if (!Scene3D.active) maxWidth / ratio else maxWidth * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.30f; 3 -> 0.5625f; else -> 0.46f }
                     val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
                     SideEffect { InlineCamHost.topInset = if (over) 44f else 0f }
                     cam(spotName, { InlineCamHost.openFull(spotName) },
