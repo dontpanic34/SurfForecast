@@ -57,7 +57,7 @@ const pts=[[0,Y(h[0])],...h.map((v,k)=>[X(k),Y(v)]),[868,Y(h[6])]],d='M'+pts[0]+
 const tx=(x,y,t,z,c,w=700)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="${w}" fill="${c}">${t}</text>`;
 let o=`<svg id="sem" viewBox="0 0 868 312" width="868" height="312" style="visibility:visible;position:absolute;left:0;top:0;pointer-events:none"><defs><linearGradient id="eau" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3aa9c4" stop-opacity=".5"/><stop offset="1" stop-color="#3aa9c4" stop-opacity=".04"/></linearGradient></defs>`;
 o+=`<rect x="${6+W*on}" y="0" width="${W}" height="312" rx="18" fill="#92dcfb" opacity=".11"/><path d="${d}V196H0Z" fill="url(#eau)"/><path d="${d}" fill="none" stroke="#8fdcfb" stroke-width="4.5"/>`;
-for(let k=1;k<7;k++)o+=`<path d="M${6+W*k} 6V306" stroke="#ffffff55" stroke-width="2" stroke-dasharray="3 7"/>`;
+for(let k=1;k<7;k++)o+=`<path d="M${6+W*k} 44V262" stroke="#ffffff55" stroke-width="2" stroke-dasharray="3 7"/>`;
 o+=`<rect x="${6+W*on+2}" y="250" width="${W-4}" height="58" rx="16" fill="#92dcfb"/>`;
 R.forEach((r,k)=>{const x=X(k),y=Y(h[k]),v=V[k],c=v.style.color||getComputedStyle(v).color,rot=(v.querySelector('path').getAttribute('transform')||'').match(/-?[\d.]+/)[0],vit=v.textContent.trim(),lab=[...r.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),noir=k===on?'#08141f':'#fff';
 o+=`<circle cx="${x}" cy="${y}" r="${k===on?10:5}" fill="#fff"/>`+tx(x,y-15,H[k]+' m',27,'#fff',800)+tx(x,y+31,P[k],23,'#b7ccd8',500);
