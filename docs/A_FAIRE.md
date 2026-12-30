@@ -3,6 +3,11 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 
+## Webcam qui tourne : choisir où regarder (30 décembre, maquette à valider)
+- Sa demande : la caméra 1/3 de Montalivet tourne et filme parfois la dune ; pouvoir choisir où regarder, 40 s de retard acceptées.
+- Maquette `docs/maquettes/webcam/choisir-ou-regarder.html` (les images `FOND` et `PANO` sont à remettre : sa capture et la photo panoramique) : bande à glisser, mode « Vagues seulement » entre deux poignées, retard affiché.
+- Avant de coder : vérifier dans le lecteur du direct jusqu'où on peut revenir en arrière, la durée d'un tour, sa régularité, et si l'image peut être lue pour reconnaître l'endroit.
+
 ## Houle secondaire et clapot (30 décembre, maquette en cours)
 - Sa demande : n'afficher la secondaire que si on la juge mauvaise pour le spot ; sinon, glisser le clapot dans l'encart de façon esthétique.
 - Proposé, pas validé : au moins 7 s, au moins un tiers de la primaire, au moins 45° d'écart ; pastille « ≈ Clapot » sous la direction. La note compte aujourd'hui la secondaire comme un bonus : à revoir avec.
