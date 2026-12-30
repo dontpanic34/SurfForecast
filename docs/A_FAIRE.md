@@ -14,6 +14,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Son choix : le 6 de `docs/maquettes/fleche-maree-chevrons.html` (double, qui avance). Codé sur la branche de travail, pas d'APK.
 
 ## Webcam qui tourne : choisir où regarder (30 décembre, « Vagues seulement » codé, APK 1026 ; il en est content)
+- Retour après l'APK 1026 : la double flèche ne veut rien dire pour lui, et il veut contrôler le déplacement en mode vagues. Maquette `docs/maquettes/webcam/glisser-sur-image.html`, attend son accord : glisser sur l'image promène dans le dernier passage ; la double flèche disparaît, la pastille « Direct » ou « Vagues » ouvre les réglages ; zoomé, glisser à l'horizontale déplace la caméra, à la verticale déplace l'image. Mesuré sur le vrai direct : 50 ms par déplacement une fois la vidéo chargée, de 0,1 à 1,3 s sinon.
 - Sa demande : la caméra 1/3 de Montalivet tourne et filme parfois la dune ; pouvoir choisir où regarder, 40 s de retard acceptées.
 - Maquette `docs/maquettes/webcam/choisir-ou-regarder.html` (les images `FOND` et `PANO` sont à remettre : sa capture et la photo panoramique) : bande à glisser, mode « Vagues seulement » entre deux poignées, retard affiché.
 - Direct vérifié le 30 décembre (ordinateur, lecteur officiel, 5 min 30 mesurées, pas sur téléphone) : c'est faisable.
