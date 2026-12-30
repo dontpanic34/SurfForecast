@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## 30 décembre : retours après l'APK 1022 (branche de travail, pas d'APK)
+
+État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified`. Vérifié : compilation, tests, images et gestes dans un navigateur. Pas essayé sur téléphone.
+
+- Graphique du jour : la journée reste en place (plus de blanc), le curseur suit le doigt. Depuis 22 h ou plus, un coup sec vers la droite passe au lendemain ; depuis 2 h ou moins, vers la gauche, à la veille. Retirés : la frise qui glissait et la ligne de minuit.
+- Retour du repère « maintenant », à sa place exacte entre deux heures, qui avance seul.
+- Marées sur la 3D : la prochaine en jaune léger, les autres grisées.
+- Houle secondaire sur le sable seulement si elle gêne (au moins 7 s, un tiers de la primaire, 45° d'écart ; seuils proposés, pas vérifiés). La note n'a pas changé. Le toucher sur la scène montre toujours tout.
+- Clapot dans la ligne de la phrase à partir de 0,3 m.
+
 ## 30 décembre : nouvel écran Jour et nouvelle taille de vague (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images et glissement dans un navigateur, thème sombre. **Pas essayé sur téléphone** ; l'habillage de la webcam Android et le thème clair ne sont pas vérifiés en image.

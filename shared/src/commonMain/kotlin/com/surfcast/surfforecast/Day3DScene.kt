@@ -201,8 +201,13 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
         }
         Text(tr(phrase.feel), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = band.textColor(), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(tr(phrase.detail), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-                style = TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium))
+            Row(modifier = Modifier.weight(1f)) {
+                val st = TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium)
+                Text(tr(phrase.detail), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), style = st)
+                // Le clapot, seulement quand il gêne.
+                if (hourly.windWaveHeight >= CHOP_BOTHERS) Text(" · " + tr("clapot").replaceFirstChar { it.uppercase() } + " " + oneDecimal(hourly.windWaveHeight) + " m",
+                    maxLines = 1, softWrap = false, style = st.copy(color = chopColor(hourly.windWaveHeight), fontWeight = FontWeight.ExtraBold))
+            }
             if (sun != null) {
                 fun hm(t: kotlinx.datetime.LocalTime) = "${t.hour} h ${t.minute.toString().padStart(2, '0')}"
                 Spacer(modifier = Modifier.width(6.dp))
@@ -328,6 +333,13 @@ internal fun Day3DScene(
 private const val BLOCK_PAD = 5
 internal val SECOND_SWELL = Color(0xFFC9B3FF)
 private fun HourlyUiModel.hasSecondSwell() = secondaryHeight >= 0.2 && secondaryPeriod > 0.0
+
+/** La secondaire gêne quand elle est assez longue, assez grosse face à la primaire et d'une autre direction. */
+internal fun secondSwellBothers(height: Double, period: Double, direction: Float, mainHeight: Double, mainDirection: Float): Boolean =
+    height >= 0.2 && period >= 7.0 && height >= mainHeight / 3 && abs(((direction - mainDirection) % 360f + 540f) % 360f - 180f) >= 45f
+
+/** Hauteur de clapot à partir de laquelle il gêne (mêmes repères que la note). */
+private const val CHOP_BOTHERS = 0.3
 
 /**
  * Un bloc posé sur la scène. Appui long : il se détache et suit le doigt ; il reste ensuite entouré, et le rond de son coin (ou deux
@@ -548,7 +560,7 @@ private fun SandSwell(hourly: HourlyUiModel, k: Float) {
         UText("${period.roundToInt()}", s, k, FontWeight.ExtraBold, c, spacing = -1.5f, line = 1f, modifier = Modifier.alignByBaseline())
         UText(" s", unit, k, FontWeight.Bold, c, line = 1f, modifier = Modifier.alignByBaseline())
     }
-    if (!hourly.hasSecondSwell()) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    if (!secondSwellBothers(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, hourly.waveHeight, hourly.waveDirection)) Column(horizontalAlignment = Alignment.CenterHorizontally) {
         UText(tr("Houle"), 23f, k)
         Spacer(modifier = Modifier.height(d(8f)))
         value(hourly.waveHeight, hourly.wavePeriod, 76f, 24f, Color.White)
@@ -593,7 +605,7 @@ private fun SandTide(tide: TideWindow, q: Float, coef: Int?, approx: Boolean, k:
         for (m in tide.marks.filter { it.high == high }) Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
             val min = (m.hour * 60).roundToInt() % 1440
             val on = m === tide.next
-            UText((if (approx) "≈" else "") + "${min / 60}:${(min % 60).toString().padStart(2, '0')}", if (on) (if (approx) 28f else 32f) else (if (approx) 23f else 26f), k, if (on) FontWeight.ExtraBold else FontWeight.Bold, line = 1f)
+            UText((if (approx) "≈" else "") + "${min / 60}:${(min % 60).toString().padStart(2, '0')}", if (on) (if (approx) 28f else 32f) else (if (approx) 23f else 26f), k, if (on) FontWeight.ExtraBold else FontWeight.Bold, if (on) Color(0xFFFFE9A3) else Color(0xFF9DAAB3), line = 1f)
         }
     }
     val glow = androidx.compose.animation.core.rememberInfiniteTransition()
