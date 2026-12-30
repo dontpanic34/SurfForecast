@@ -1,5 +1,8 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -118,9 +121,12 @@ internal fun DrawScope.drawCover(img: ImageBitmap, left: Float, top: Float, w: F
  * Images générées (docs/maquettes/images-generees) : le plan d'eau selon le vent (lisse, ridé, haché, démonté), le reflet selon
  * la lumière (matin et soir doré, jour blanc, couvert gris, nuit argenté) et la vague de l'heure choisie selon la houle (petite,
  * grosse, massive) et le vent (offshore, de travers, onshore). Le ciel au-dessus reste celui de la journée.
+ *
+ * [full] : seule dans la scène (3D en panne), la photo la remplit toute : un ciel, l'horizon près du haut, la vague dans la
+ * moitié haute et l'eau dessous, sous les chiffres.
  */
 @Composable
-internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, night: Boolean, sunrise: Float = 7f, sunset: Float = 20f) {
+internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, night: Boolean, sunrise: Float = 7f, sunset: Float = 20f, full: Boolean = false) {
     val kind = surfaceKind(hour, beachFacing)
     val stormy = kind == 2 && windFeelKmh(hour) > 30
     val surface = imageResource(when { stormy -> Res.drawable.bg_surface_demontee; kind == 2 -> Res.drawable.bg_surface_hachee
@@ -140,11 +146,21 @@ internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, n
     // La nuit : tout plus sombre et bleuté.
     val tint = if (night) ColorFilter.tint(Color(0xFF51637A), BlendMode.Modulate) else null
     Canvas(modifier = Modifier.fillMaxWidth().height(height)) {
-        val hz = size.height * 0.42f
+        val hz = size.height * (if (full) 0.17f else 0.42f)
+        if (full) {
+            val sky = when {
+                night -> listOf(Color(0xFF07111F), Color(0xFF1D3147))
+                hour.cloudCover >= 75 -> listOf(Color(0xFF56656F), Color(0xFF9AA8AE))
+                golden -> listOf(Color(0xFF4F6C92), Color(0xFFE3B58A))
+                else -> listOf(Color(0xFF3F78AE), Color(0xFFAFD0E2))
+            }
+            drawRect(Brush.verticalGradient(sky, 0f, hz), size = Size(size.width, hz))
+        }
         clipRect(0f, hz - 1f, size.width, size.height) {
             // Le plan d'eau, recalé pour que son horizon tombe sur la ligne d'horizon de la scène.
             if (surface.width > 1) {
-                var sc = (size.height - hz) / (surface.height * (1f - horizonShare))
+                // En plein cadre, le sable du bas de l'image sort de la scène : il n'y a que de l'eau.
+                var sc = (size.height - hz) / (surface.height * ((if (full) 0.76f else 1f) - horizonShare))
                 if (surface.width * sc < size.width) sc = size.width / surface.width
                 val dw = surface.width * sc; val dh = surface.height * sc
                 drawImage(surface, IntOffset.Zero, IntSize(surface.width, surface.height),
@@ -159,17 +175,27 @@ internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, n
                     alpha = if (night) 0.30f else 0.55f, colorFilter = tint, filterQuality = FilterQuality.Medium)
             }
         }
-        // La vague, posée sur le bas de la scène, plus haute quand la houle grossit dans sa classe.
+        // La vague, posée sur le bas de la scène (en plein cadre : au-dessus des chiffres), plus haute quand la houle grossit dans sa classe.
         if (wave != null && wave.width > 1) {
             val t = when { hm < 1.2 -> ((hm - 0.3) / 0.9); hm < 2.5 -> ((hm - 1.2) / 1.3); else -> ((hm - 2.5) / 2.0) }.toFloat().coerceIn(0f, 1f)
-            val wh = size.height * (0.42f + 0.22f * t) * (if (hm < 1.2) 0.85f else 1f)
+            val wh = size.height * (if (full) 0.36f + 0.20f * t else 0.42f + 0.22f * t) * (if (hm < 1.2) 0.85f else 1f)
+            val base = if (full) size.height * 0.64f else size.height
             val ww = maxOf(size.width, wh * wave.width / wave.height)
-            drawImage(wave, IntOffset.Zero, IntSize(wave.width, wave.height),
-                IntOffset(((size.width - ww) / 2f).roundToInt(), (size.height - wh).roundToInt()), IntSize(ww.roundToInt(), wh.roundToInt()),
+            fun paint() = drawImage(wave, IntOffset.Zero, IntSize(wave.width, wave.height),
+                IntOffset(((size.width - ww) / 2f).roundToInt(), (base - wh).roundToInt()), IntSize(ww.roundToInt(), wh.roundToInt()),
                 colorFilter = tint, filterQuality = FilterQuality.Medium)
+            if (!full) paint() else {
+                // Le pied de la vague se fond dans l'eau du dessous, sans bord net.
+                val area = Rect(0f, base - wh, size.width, base)
+                drawIntoCanvas { it.saveLayer(area, Paint()) }
+                paint()
+                drawRect(Brush.verticalGradient(0.62f to Color.Black, 1f to Color.Transparent, startY = area.top, endY = area.bottom),
+                    topLeft = area.topLeft, size = area.size, blendMode = BlendMode.DstIn)
+                drawIntoCanvas { it.restore() }
+            }
         }
         // Un voile pour garder les chiffres lisibles.
-        drawRect(Color(0xFF05101A).copy(alpha = 0.28f))
+        drawRect(Color(0xFF05101A).copy(alpha = if (full) 0.18f else 0.28f))
     }
 }
 

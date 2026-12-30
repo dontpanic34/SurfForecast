@@ -257,7 +257,7 @@ internal fun Day3DScene(
         val threeD = host != null && !Sea3DHost.failed
         val hh = hourly.rawTime.hour + 0.5f
         if (host != null && threeD) host(dayJson, hourly.rawTime.hour, Modifier.fillMaxSize())
-        else SceneBackdrop(Scene3D.sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset)
+        else SceneBackdrop(Scene3D.sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset, full = true)
         LaunchedEffect(minZoom, threeD) { if (threeD) Sea3DHost.zoom(max(Scene3D.zoom, minZoom)) }
 
         SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, onDetail = { detail = !detail })
@@ -524,7 +524,7 @@ private fun SandWind(hourly: HourlyUiModel, k: Float, windUnit: String, beachFac
             left = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     SandArrow(42f, k, color) { angle.value }
-                    UText(dir, 21f, k, FontWeight.ExtraBold, color)
+                    UText(dir, 23f, k, FontWeight.ExtraBold, if (color == SurfUnitsHelper.WIND_RED) SurfUnitsHelper.WIND_RED_ON_DARK else color)
                 }
             }, right = {}, gap = d(6f)
         ) { UText(value, if (value.length > 2) 60f else 72f, k, FontWeight.ExtraBold, spacing = -2f, line = 1f) }
@@ -654,7 +654,7 @@ internal fun nextWindUnit(unit: String): String = when (unit) { "kmh" -> "knots"
 /** La flèche de vent de la maquette, pointe vers le haut avant rotation ; [s] : pixels par unité. */
 private fun DrawScope.windArrow(c: Offset, s: Float, color: Color) {
     val p = Path().apply { moveTo(c.x, c.y - 20f * s); lineTo(c.x + 14f * s, c.y + 18f * s); lineTo(c.x, c.y + 9f * s); lineTo(c.x - 14f * s, c.y + 18f * s); close() }
-    drawPath(p, Color(0xFF0A141C), style = Stroke(2.5f * s))
+    drawPath(p, Color(0xFF0A141C), style = Stroke(maxOf(2.5f * s, 2.dp.toPx())))
     drawPath(p, color)
 }
 

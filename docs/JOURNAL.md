@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Page Jour : lisibilité sur la scène et photo de secours (branche nuit-ecran)
+
+État : commit local, pas poussé, pas d'APK. Vérifié en images dans un navigateur (lignes de chiffres composées sur les rendus 3D du sable, de l'eau, du ciel, de nuit, de pluie et sur des aplats clairs, les trois couleurs de vent, une et deux houles, valeurs extrêmes), compilation et tests ; pas essayé sur téléphone.
+
+- **Ligne sur le sable** : le contour sombre suffit ; direction du vent un peu plus grande, en rouge clair quand le vent est rouge ; contour des flèches d'au moins 2 dp.
+- **3D en panne** : la photo remplit toute la scène (ciel, horizon près du haut, vague dans la moitié haute, eau dessous sous les chiffres). Le fond « Scène » en images de la carte du jour ne change pas.
+- À savoir : la version navigateur de développement (`wasmJsBrowserDevelopmentExecutableDistribution`) échoue sur `shared/webpack.config.d/safari-forwarders.js` (il ne trouve rien à réécrire dans une construction non minifiée) ; mis de côté le temps de la vérification, pas modifié.
+
 
 ## APK du 30 décembre (unified) : la maquette portée dans l'appli
 
