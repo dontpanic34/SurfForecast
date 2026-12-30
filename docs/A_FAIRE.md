@@ -7,7 +7,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Sa demande : l'heure ne doit plus ressembler à un bouton (« Montalivet à 16 h ») ; bouton 2D / 3D dans l'angle, la vue (Dune, Large, Bord) à sa gauche ; en 2D, des photos vues de la dune.
 - Aucune photo vue de la dune dans l'appli : seulement des vagues détourées vues de près et des plans d'eau (`bg_*.webp`).
 - Proposé : 27 photos générées, un seul cadrage. Plat (2 : lisse, ridé) ; 0,5, 1, 1,5, 2,5 et 3,5 m, chacune en glassy, offshore fort, vent de travers, onshore modéré, onshore fort (25). Commencer par 3 essais.
-- Cadrage accepté (A), avec un peu de plage devant, à sa demande : `docs/maquettes/photos-dune/cadrage.png` et les textes des 3 essais dans `textes.md`. Il les fait générer, puis on compare avant les 24 autres.
+- Cadrage accepté (A), avec un peu de plage devant, à sa demande : `docs/maquettes/photos-dune/cadrage.png` et les textes des 3 essais dans `textes.md`. Photo 1 (1 m glassy) reçue et bonne, essayée dans l'encart ; les photos 2 et 3 en partent, puis on compare avant les 24 autres.
 
 ## Flèche de la marée (30 décembre, trois propositions montrées, attend son choix)
 - Sa demande : elle ressemble trop à celle du vent. `docs/maquettes/fleche-maree.html` : A double chevron, B la mer avec une flèche, C triangle.
