@@ -95,6 +95,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
 - Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
+## 30 décembre : APK 1028
+
+`unified` = `0517dd50`, APK `surflog-apk-1028` (run n° 28) : webcam qui tourne, glisser sur l'image en mode Vagues, pastille en haut à gauche à la place de la double flèche ; « Filmé à 16 h 00 » au lieu du faux « Direct » sur les caméras enregistrées, plus rien sur GoSurf. Le glissement n'a été essayé que sur une caméra simulée (`docs/outils-webcam/glisse.js`) : à essayer de jour.
+
 ## 30 décembre : APK 1027
 
 `unified` = `36e72ac4`, APK `surflog-apk-1027` (run n° 27) : chevrons de la marée qui avancent, « Montalivet à 16 h » sans pastille, « Vue large » à la place de « Vue du ciel ». Pas vu sur téléphone. À suivre : bouton 2D / 3D avec des photos vues de la dune, voir `docs/A_FAIRE.md` et `docs/maquettes/photos-dune/` (une photo à 2 m par vent, tailles calculées ; 2 sur 5 reçues).
