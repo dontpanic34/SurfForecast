@@ -103,7 +103,7 @@ const allure=v=>v<1?.04:.09+.0075*v+.0003*v*v;
 const vx=[],vz=[];function vents(){for(let i=0;i<N;i++){const v=allure(wind[i]),r=(dir[i]-FA)*Math.PI/180;vx[i]=v*Math.sin(r);vz[i]=v*Math.cos(r);}}
 vents();
 const ecart=(dx,k,c)=>{const e=Math.abs(dx);if(!c)return e;let m=999;const n=Math.floor(dx/46+.5);for(let j=n-1;j<n+2;j++)m=Math.min(m,Math.abs(dx-46*j-11*Math.sin(j*2.1+k*1.7))+8+8*Math.sin(j*4.3+k*2.9));return e+(m-e)*c;};
-const casse=(H,T)=>.6157*Math.pow(T*H*H,.4);
+const casse=(H,T)=>1.6*Math.pow(T*H*H/(14*1.69),.4);
 let houle=1.2,periode=10,vents1=wind.slice();
 let off=[3,2];const pousse=(dt,dh)=>{const k=dt+1.6*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};
 const M=(()=>{const cv=$('mer'),gl=cv.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false});

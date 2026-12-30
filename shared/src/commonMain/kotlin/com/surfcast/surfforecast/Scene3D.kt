@@ -115,9 +115,9 @@ object Scene3D {
     fun resetSizes() { camDp = 0f; curvesDp = DEFAULT_CURVES; saveSizes() }
 }
 
-/** Hauteur de la vague au moment de casser (Komar et Gaughan) : la période compte, 1,4 m donne 1,8 m à 7 s et 2,4 m à 16 s. */
+/** Hauteur de la vague au moment de casser : la loi de Komar et Gaughan, calée comme « Au bord » sur Montalivet (1,3 m à 14 s donne 1,6 m). */
 internal fun breakingHeight(heightM: Double, periodS: Double): Double =
-    if (heightM <= 0.0 || periodS <= 0.0) 0.0 else 0.6157 * (periodS * heightM * heightM).pow(0.4)
+    if (heightM <= 0.0 || periodS <= 0.0) 0.0 else 1.6 * (periodS * heightM * heightM / (14.0 * 1.3 * 1.3)).pow(0.4)
 
 /** La meilleure plage de la journée, entre le lever et le coucher : (première heure, heure de fin), ou null si rien n'est « Bon ». */
 internal fun bestWindow(hours: List<Int>, bands: List<ScoreBand>, sunrise: Float, sunset: Float): Pair<Int, Int>? {

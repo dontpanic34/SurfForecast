@@ -65,7 +65,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** La page et les cartes de la maquette : toujours sombres. */
-internal val SCENE_DARK = Color(0xFF0A151C)
+internal val SCENE_DARK = Color(0xFF08121A)
 internal val SCENE_CARD = Color(0xFF10222D)
 
 /** Les mesures de la maquette : la carte fait 868 unités de large. */
@@ -289,7 +289,7 @@ internal fun Day3DScene(
         }
         // La vue du moment ; un toucher passe à la suivante.
         if (threeD) Text(
-            tr(listOf("Vue du ciel", "Dune", "Bord")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            tr(listOf("Vue du ciel", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
             modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
                 .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
                 .clickable {

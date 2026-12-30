@@ -21,8 +21,9 @@ class Scene3DTest {
     @AfterTest fun remise() { Scene3D.camDp = 0f; Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES }
 
     @Test fun la_periode_compte_dans_la_taille_au_deferlement() {
-        assertEquals(1.8, breakingHeight(1.4, 7.0), 0.1)
-        assertEquals(2.4, breakingHeight(1.4, 16.0), 0.15)
+        assertEquals(1.6, breakingHeight(1.3, 14.0), 0.01)
+        assertEquals(1.29, breakingHeight(1.4, 7.0), 0.05)
+        assertEquals(1.79, breakingHeight(1.4, 16.0), 0.05)
         assertEquals(0.0, breakingHeight(0.0, 10.0))
     }
 

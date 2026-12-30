@@ -2,6 +2,14 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+
+## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone
+
+- Glisser la frise sous la 3D, toucher un jour de la semaine, changer de spot.
+- Webcam : point rouge, « 1/3 », plein écran, zoom.
+- Thème clair.
+- La nouvelle taille des vagues au bord.
+
 ## Lisibilité sur la 3D (30 décembre, capture 1.0.1021)
 - La direction du vent sous la flèche se lit mal sur le sable. Contour sombre ajouté dans le code (pas encore dans une APK, pas encore vu en image). À vérifier sur tous les fonds : sable, eau, ciel, nuit, pluie, toutes les couleurs de vent.
 

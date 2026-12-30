@@ -1,5 +1,8 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import android.annotation.SuppressLint
 import android.view.GestureDetector
 import android.view.MotionEvent
@@ -159,14 +162,18 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             frame
         })
         val chip = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xB3081018)).padding(horizontal = 7.dp, vertical = 3.dp)
-        Text("● LIVE", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color.White,
-            modifier = Modifier.align(Alignment.TopStart).padding(top = InlineCamHost.topInset.dp).padding(8.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFFE2433A)).padding(horizontal = 6.dp, vertical = 2.dp))
-        Text("⛶", fontSize = 15.sp, color = Color.White,
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = InlineCamHost.topInset.dp).padding(8.dp).then(chip).clickable { onFullscreen() })
-        Text(cam.camName, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
-            modifier = Modifier.align(Alignment.BottomStart).padding(8.dp).then(chip))
-        if (cams.size > 1) Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
-            modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
+        // Point rouge : en direct. En bas au milieu, un trait par caméra ; « 1/3 » en haut à droite.
+        Box(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp).size(10.dp).clip(RoundedCornerShape(50)).background(Color(0xFFFF453A)))
+        Text("⛶", fontSize = 17.sp, color = Color.White,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).clickable { onFullscreen() }.padding(6.dp))
+        if (cams.size > 1) {
+            Row(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 13.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (i in cams.indices) Box(modifier = Modifier.size(width = if (i == index) 17.dp else 7.dp, height = 7.dp).clip(RoundedCornerShape(50))
+                    .background(if (i == index) Color.White else Color(0x80FFFFFF)))
+            }
+            Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
+                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
+        }
     }
 }
 

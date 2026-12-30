@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## 30 décembre : nouvel écran Jour et nouvelle taille de vague (APK)
+
+État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images et glissement dans un navigateur, thème sombre. **Pas essayé sur téléphone** ; l'habillage de la webcam Android et le thème clair ne sont pas vérifiés en image.
+
+- Haut de page : spots en texte soulignés ; webcam réduite avec colonne Réglages, Où surfer, Carnet, Thème ; point rouge, traits des caméras, « 1/3 › » en haut à droite. Retirés : « ● LIVE », le nom sous la webcam, les pastilles des spots.
+- Fond plus sombre que les encarts (thème sombre seulement) ; « Vue Dune », « Vue Bord ».
+- Frise des 7 jours sous la 3D, qui glisse et passe d'un jour à l'autre (ligne de minuit) ; elle remplace la courbe d'un jour et sa ligne d'heures. La semaine est plus haute, courbe partant de zéro, voile sur le jour choisi.
+- Taille de vague au bord (3D, « Au bord ») : calée sur Montalivet (1,3 m à 14 s donne 1,6 m), au lieu d'environ un tiers de plus.
+- Bâtiments à leur vraie hauteur : déjà dans la 1.0.1021.
+- Comprend les deux blocs ci-dessous (lisibilité, pics en double), jusque-là pas poussés.
+
 ## Page Jour : lisibilité sur la scène et photo de secours (branche nuit-ecran)
 
 État : commit local, pas poussé, pas d'APK. Vérifié en images dans un navigateur (lignes de chiffres composées sur les rendus 3D du sable, de l'eau, du ciel, de nuit, de pluie et sur des aplats clairs, les trois couleurs de vent, une et deux houles, valeurs extrêmes), compilation et tests ; pas essayé sur téléphone.

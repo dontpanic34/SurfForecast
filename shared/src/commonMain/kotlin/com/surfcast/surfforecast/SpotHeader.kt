@@ -69,6 +69,8 @@ fun SpotHeader(
     whereToSurfDot: Boolean = false,
     // Posé sur la webcam : sans fond, pastilles à moitié transparentes.
     overlay: Boolean = false,
+    // Les boutons sont dans la colonne à droite de la webcam : la barre ne garde que les spots.
+    rail: Boolean = false,
     themeToggle: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
@@ -91,7 +93,7 @@ fun SpotHeader(
     var menuOpen by remember { mutableStateOf(false) }
     val density = LocalDensity.current
     Column(
-        modifier = Modifier.fillMaxWidth().background(if (overlay) Color.Transparent else colors.background).padding(horizontal = 4.dp, vertical = 2.dp)
+        modifier = Modifier.fillMaxWidth().background(if (overlay) Color.Transparent else if (Scene3D.active && isDarkSurfaceTheme()) SCENE_DARK else colors.background).padding(horizontal = 4.dp, vertical = 2.dp)
             .pointerInput(filled, activeIndex) {
                 detectHorizontalDragGestures(
                     onDragStart = { drag = 0f },
@@ -102,7 +104,9 @@ fun SpotHeader(
     ) {
         // Loupe à gauche, les favoris en pastilles au centre (l'actif est plein), le thème à droite. Plus de titre ni de chevrons :
         // le nom du spot actif est dans sa pastille ; la loupe ouvre le choix du spot.
-        if (SkyGraphSettings.simpleView) SimpleBar(spotName, filled.map { favorites[it]!! to it }, activeIndex, overlay, whereToSurfDot, onOpenSpots, onSelectIndex,
+        if (SkyGraphSettings.simpleView && Scene3D.active) SpotTabs(spotName, filled.map { favorites[it]!! to it }, whereToSurfDot, onOpenSpots, onSelectIndex,
+            Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, if (rail) null else themeToggle)
+        else if (SkyGraphSettings.simpleView) SimpleBar(spotName, filled.map { favorites[it]!! to it }, activeIndex, overlay, whereToSurfDot, onOpenSpots, onSelectIndex,
             Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, themeToggle)
         else Row(
             modifier = Modifier.fillMaxWidth().offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) },
@@ -204,6 +208,44 @@ private fun SimpleBar(
         }
         Spacer(modifier = Modifier.width(6.dp))
         Box(modifier = Modifier.height(28.dp).clip(RoundedCornerShape(50)).background(back).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) { actions() }
+    }
+}
+
+/** Accueil en 3D : la loupe puis les spots en simple texte, l'actif souligné. */
+@Composable
+private fun SpotTabs(
+    spotName: String, spots: List<Pair<String, Int>>, dot: Boolean, onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit,
+    modifier: Modifier, actions: (@Composable () -> Unit)?
+) {
+    val dark = isDarkSurfaceTheme()
+    val ink = if (dark) Color.White else MaterialTheme.colorScheme.onBackground
+    var menuOpen by remember { mutableStateOf(false) }
+    val names: List<Pair<String, Int?>> = if (spots.any { it.first == spotName }) spots else spots + (spotName to null)
+    Row(modifier = modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
+            Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = ink, modifier = Modifier.size(21.dp))
+            // Avec la colonne de boutons, le point « Où surfer » est sur son bouton.
+            if (dot && actions != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
+        }
+        Row(modifier = Modifier.weight(1f).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
+            names.forEach { (name, idx) ->
+                val on = name == spotName
+                Box(modifier = Modifier.padding(horizontal = 7.dp)) {
+                    Column(
+                        modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)
+                            .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }.padding(vertical = 3.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false, color = if (on) ink else ink.copy(alpha = 0.6f))
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Box(modifier = Modifier.fillMaxWidth().height(2.5.dp).background(if (on) Color(0xFF22D3EE) else Color.Transparent))
+                    }
+                    if (MyPeaks.find(name) != null) Box(modifier = Modifier.align(Alignment.TopEnd).size(5.dp).clip(CircleShape).background(Color(0xFF1E9E8A)))
+                    if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
+                }
+            }
+        }
+        actions?.invoke()
     }
 }
 

@@ -197,11 +197,16 @@ fun DailyTimelineCard(
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
-                        Day3DCurves(
-                            hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex, sunrise = sunrise, sunset = sunset,
-                            windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, onHourSelected = onHourSelected
-                        )
-                        TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
+                        // La semaine glisse sous le curseur ; sans choix du jour, la journée seule.
+                        if (onSelectDate != null) DayStrip3D(
+                            groupedByDate, dailySunInfo, selectedDate, hour, windUnit, idealSwellDirection, surferLevel, onSelectDate, onHourSelected
+                        ) else {
+                            Day3DCurves(
+                                hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex, sunrise = sunrise, sunset = sunset,
+                                windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, onHourSelected = onHourSelected
+                            )
+                            TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
+                        }
                     }
                     SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-11).dp).height(18.dp)) { dy -> Scene3D.dragCurves(dy) }
                 }
@@ -816,33 +821,47 @@ private fun WeekStrip3D(
     // La même heure que la semaine de l'affichage Avancé : la plus grosse des heures de jour, et sa période.
     val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.waveHeight } }
     val measurer = rememberTextMeasurer()
+    val on = days.indexOf(selected)
     Box(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+        // Le voile du jour choisi et les pointillés entre les jours, arrêtés avant le haut et le bas.
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val w = size.width / days.size
+            if (on >= 0) drawRoundRect(Color(0xFF92DCFB).copy(alpha = 0.11f), Offset(w * on + 1.dp.toPx(), 0f),
+                androidx.compose.ui.geometry.Size(w - 2.dp.toPx(), size.height), androidx.compose.ui.geometry.CornerRadius(9.dp.toPx()))
+            val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
+            for (i in 1 until days.size) drawLine(Color.White.copy(alpha = 0.33f), Offset(w * i, size.height * 0.14f), Offset(w * i, size.height * 0.84f), 1.dp.toPx(), pathEffect = dash)
+        }
         Column {
-            Canvas(modifier = Modifier.fillMaxWidth().height(44.dp)) {
+            Canvas(modifier = Modifier.fillMaxWidth().height(94.dp)) {
                 val w = size.width / days.size
-                val top = max(3.0, peaks.maxOf { it?.waveHeight ?: 0.0 })
-                val pts = peaks.indices.map { Offset(w * (it + 0.5f), 29.dp.toPx() - 14.dp.toPx() * ((peaks[it]?.waveHeight ?: 0.0) / top).toFloat()) }
-                for (i in 1 until pts.size) drawLine(Color(0xFF38BDF8), pts[i - 1], pts[i], 1.7.dp.toPx())
+                val top = peaks.maxOf { it?.waveHeight ?: 0.0 }.coerceAtLeast(0.5)
+                // L'échelle part de zéro : on voit d'un coup d'œil la différence entre 1,8 m et 4 m.
+                val pts = peaks.indices.map { Offset(w * (it + 0.5f), 72.dp.toPx() - 52.dp.toPx() * ((peaks[it]?.waveHeight ?: 0.0) / top).toFloat()) }
+                val all = listOf(Offset(0f, pts.first().y)) + pts + Offset(size.width, pts.last().y)
+                fun Path.seg(a: Offset, b: Offset) { val m = (a.x + b.x) / 2f; cubicTo(m, a.y, m, b.y, b.x, b.y) }
+                val fill = Path().apply { moveTo(0f, size.height); lineTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]); lineTo(size.width, size.height); close() }
+                drawPath(fill, Brush.verticalGradient(listOf(Color(0x803AA9C4), Color(0x0A3AA9C4))))
+                val line = Path().apply { moveTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]) }
+                drawPath(line, Color(0xFF8FDCFB), style = Stroke(2.dp.toPx()))
                 fun put(t: String, x: Float, y: Float, sp: Float, c: Color) {
                     val lay = measurer.measure(t, TextStyle(color = c, fontSize = sp.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
                     drawText(lay, topLeft = Offset(x - lay.size.width / 2f, y - lay.firstBaseline))
                 }
                 peaks.forEachIndexed { i, p ->
                     if (p == null) return@forEachIndexed
-                    val here = days[i] == selected
-                    drawCircle(if (here) Color(0xFF9BE0FF) else Color(0xFF38BDF8), (if (here) 3.8f else 2.2f).dp.toPx(), pts[i])
-                    put(formatDecimal(p.waveHeight, 1, ','), pts[i].x, pts[i].y - 5.dp.toPx(), 10f, Color.White)
-                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 13.dp.toPx(), 8.5f, Color(0xFF8EA3B0))
+                    drawCircle(Color.White, (if (i == on) 4.5f else 2.3f).dp.toPx(), pts[i])
+                    put(formatDecimal(p.waveHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, Color.White)
+                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 15.dp.toPx(), 10f, Color(0xFFB7CCD8))
                 }
             }
             // Le vent de chaque jour : le créneau de 13 h, comme la semaine de l'affichage Avancé avec un créneau par jour.
-            Row(modifier = Modifier.fillMaxWidth().height(20.dp)) {
+            Row(modifier = Modifier.fillMaxWidth().height(22.dp)) {
                 for (d in days) Row(modifier = Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     windSlots(groupedByDate[d].orEmpty(), hoursForDensity(1)).firstOrNull()?.let { h ->
                         val color = windFeelColor(h, beachFacing, surferLevel)
-                        NavArrow(color, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(h.windDirectionStr)) + 180f) % 360f, 11.dp)
+                        NavArrow(color, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(h.windDirectionStr)) + 180f) % 360f, 12.dp)
                         Spacer(modifier = Modifier.width(2.dp))
-                        Text(SurfUnitsHelper.formatWindValue(windFeelKmh(h), windUnit), fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1, softWrap = false)
+                        Text(SurfUnitsHelper.formatWindValue(windFeelKmh(h), windUnit), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1, softWrap = false)
                     }
                 }
             }
@@ -850,10 +869,10 @@ private fun WeekStrip3D(
                 for (date in days) {
                     val here = date == selected
                     Column(
-                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(9.dp)).background(if (here) Color(0xFF93DCFF) else Color.Transparent).padding(vertical = 3.dp),
+                        modifier = Modifier.weight(1f).padding(horizontal = 1.dp).clip(RoundedCornerShape(9.dp)).background(if (here) Color(0xFF93DCFF) else Color.Transparent).padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(stripDayName(date, today), fontSize = 10.5.sp, lineHeight = 13.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
+                        Text(stripDayName(date, today), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
                             color = if (here) Color(0xFF0B1F2C) else Color.White)
                         DayBars(bands[date].orEmpty(), here)
                     }
