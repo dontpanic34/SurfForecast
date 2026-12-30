@@ -5,9 +5,9 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 ## Nouvelles vagues (30 décembre) : à juger sur téléphone
 
-- Le nouvel A-frame, l'échelle de la vue Dune (1,25), la fluidité et le mouvement des cinq vagues.
+- L'échelle de la vue Dune (1,25), la fluidité et le mouvement des quatre vagues.
 - L'amplitude de la marée selon le coefficient.
-- APK à lancer seulement sur ordre du propriétaire.
+- Plus tard, si voulu : un bel A-frame (deux houles qui se croisent).
 
 ## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone
 

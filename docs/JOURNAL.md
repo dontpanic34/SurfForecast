@@ -1,19 +1,19 @@
 # Journal des modifications
 
-## 30 décembre : nouvelles vagues, échelle fixe et marée selon le coefficient (branche de travail, pas d'APK)
+## 30 décembre : nouvelles vagues, échelle fixe et marée selon le coefficient (APK)
 
-État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified`. Vérifié : compilation, tests, images fixes sur ordinateur (1, 2 et 4 m). Pas essayé sur téléphone, animation continue pas vue.
+État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images fixes sur ordinateur (1, 2 et 4 m). Pas essayé sur téléphone, animation continue pas vue.
 
-- Cinq modèles qui alternent : A-frame, vague à sections, gauche, droite, vague de merde (validés le 30 décembre). Chaque vague garde le sien jusqu'au bord. `window.vague(0 à 4)` en force un, `window.vague()` rend l'alternance.
-- A-frame refait : un seul pic, plus haut au milieu, deux épaules qui descendent pareil de chaque côté. Retiré : l'ancien A-frame, dont une période courte faisait plusieurs pics et une période très longue une barre. À la place, ces périodes donnent plus souvent la vague à sections.
-- Vagues de merde : 4 % par vent de terre ou faible, davantage par vent de mer (environ 27 % à 20 km/h, 66 % à 35 km/h et plus ; un peu moins si la période est courte ou très longue).
+- Quatre modèles qui alternent : vague à sections, gauche, droite, vague de merde (validés le 30 décembre). Chaque vague garde le sien jusqu'au bord. `window.vague(0 à 4)` en force un, `window.vague()` rend l'alternance.
+- Retiré à la demande du propriétaire : l'A-frame (déformé). Son code reste, jamais tiré au sort ; s'il revient, le refaire autrement (deux houles qui se croisent). Périodes courtes ou très longues : plus souvent la vague à sections.
+- Vagues de merde : 4 % par vent de terre ou faible, davantage par vent de mer (environ 31 % à 20 km/h, deux tiers à 35 km/h et plus ; un peu moins si la période est courte ou très longue).
 - Échelle : un mètre de vague garde la même taille à l'écran où que la vague casse (`EC`, `ECHELLE`). Vue Bord : échelle 1. Vue Dune : 1,25 (proposé, à juger). Le ciel garde 1. Les chiffres annoncés ne changent pas.
 - Marée : la ligne d'eau, et la zone où ça casse avec elle, bougent selon le coefficient (entier à 95, la moitié à 47 ; 70 si inconnu). `coef` passe par `seaDayJson`.
 - `mer3d.html` : les formules des vagues sont en double (shader et JavaScript) ; à changer ensemble, sinon la lèvre se décolle.
 
-## 30 décembre : retours après l'APK 1022 (branche de travail, pas d'APK)
+## 30 décembre : retours après l'APK 1022 (APK)
 
-État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified`. Vérifié : compilation, tests, images et gestes dans un navigateur. Pas essayé sur téléphone.
+État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images et gestes dans un navigateur. Pas essayé sur téléphone.
 
 - Graphique du jour : la journée reste en place (plus de blanc), le curseur suit le doigt. Depuis 22 h ou plus, un coup sec vers la droite passe au lendemain ; depuis 2 h ou moins, vers la gauche, à la veille. Retirés : la frise qui glissait et la ligne de minuit.
 - Retour du repère « maintenant » (point bleu écrit « Now »), à sa place exacte entre deux heures, qui avance seul. Plus de trait vertical sous les curseurs.
