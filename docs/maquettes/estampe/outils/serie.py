@@ -45,7 +45,7 @@ S={'miroir':('miroir.jpg',514,441,[(0,482),(140,468),(300,448),(430,434),(478,42
  'onfort':('onfort.jpg',486,430,[(0,430),(40,430),(200,430),(340,410),(450,420),(640,424),(700,418),(810,418),(860,430),(940,424),(1100,426),(1248,440)],372,338,MOUT),
  'gros':('gros.jpg',432,275,[(0,318),(150,296),(300,270),(380,184),(520,190),(590,262),(690,262),(710,186),(840,214),(930,274),(1050,290),(1248,312)],None,None,CALME),
  'groson':('groson.jpg',416,316,[(0,346),(180,326),(330,310),(400,298),(460,276),(540,284),(700,312),(840,304),(880,290),(960,314),(1080,316),(1248,324)],None,None,MOUT)}
-def refait(nom,m,voile=1,eau=None,teinte=None,cle=''):
+def refait(nom,m,voile=1,eau=None,teinte=None,cle='',serie=None):
     f0,P,cr,ligne,P2,h2,eau0=S[nom];eau=eau0 if eau is None else eau;a=lit(f0);f=HAUT[m]*(.92 if nom=='groson' else 1)/(P-cr);eau=texture(etend(eau),cle);z=(P2 and h2-16 or 256);zz=(1-doux(np.arange(H).astype(float),z-14,z))[:,None,None];zz[:HB]=0;a=a*(1-zz)+eau*zz
     Y,X=np.mgrid[0:H,0:W].astype(float);fl=1+(f-1)*(.75 if f>1 else 0)
     # fond : l'eau sans vague, et la deuxieme vague qui suit la meme taille
@@ -54,6 +54,12 @@ def refait(nom,m,voile=1,eau=None,teinte=None,cle=''):
     if P2:
         g=min(f,1.45,(P2-HZ-3)/(P2-h2));y2=np.where(Y<P2+8,P2-(P2-Y)/g,Y);l2=prend(a,640+(X-640)/(1+(g-1)*(.75 if g>1 else 0)),y2)
         q2=(doux(y2,h2-6,h2+4)*(1-doux(y2,P2,P2+10)))[...,None];q2=q2*(Y>HB)[...,None];fond=fond*(1-q2)+l2*q2
+    # grosses houles : les vagues suivantes de la serie, prises dans l'image du meme vent, entre l'horizon et la crete
+    if serie:
+        _,_,_,_,p2,q0,_=S[serie];src=lit(S[serie][0]);crete=P-HAUT[m]*(.92 if nom=='groson' else 1);place=crete-HB
+        for pied,haut,dx,mir,lx in((HB+place*.44,place*.17,430,1,.62),(crete+place*.10,place*.42,-215,0,1.0)):
+            g=haut/(p2-q0);yy=p2-(pied-Y)/g;xx=((W-1-X) if mir else X)+dx;xx=640+(xx-640)/lx;xx=np.abs((xx+(W-1))%(2*(W-1))-(W-1))
+            l=prend(src,xx,yy);q4=(doux(yy,q0-5,q0+9)*(1-doux(yy,p2-2,p2+13)))[...,None]*(Y>HB+1)[...,None];fond=fond*(1-q4)+l*q4
     k=1+(fl-1)*(1-doux(Y,P,P+34));cx=655;x=cx+(X-cx)/k;y=np.where(Y<P,P-(P-Y)/f,Y);av=prend(a,x,y)
     xs,ys=zip(*ligne);c=np.interp(x,xs,ys);bord=doux(y,c-2,c+7)
     # au-dessus de la crete pleine, seuls embruns et gouttes comptent : clairs sur l'eau
@@ -70,7 +76,7 @@ def refait(nom,m,voile=1,eau=None,teinte=None,cle=''):
     return Image.fromarray(np.dstack([c,A*255]).round().clip(0,255).astype('uint8'),'RGBA')
 VENTS=[('sansvent','Sans vent','miroir',('gros',0,MIROIR,(196,222,222))),('offleger','Offshore léger','offleger',('gros',.35,None,None)),('offfort','Offshore fort','offfort',('gros',1,None,None)),('travers','Travers','travers',('gros',0,None,(135,160,170))),('traversfort','Travers fort','traversfort',('groson',1,None,None)),('on','Onshore modéré','on',('groson',1,None,None)),('onfort','Onshore fort','onfort',('groson',1,None,(120,135,135)))]
 T=[.5,1,1.5,2,2.5,3,3.5]
-def scene(pt,gr,m,cle):return refait(pt,m,cle=cle) if m<2 else refait(gr[0],m,*gr[1:],cle=cle)
+def scene(pt,gr,m,cle):return refait(pt,m,cle=cle) if m<2 else refait(gr[0],m,*gr[1:],cle=cle,serie=pt)
 CIEL=Image.open('base.jpg').convert('RGB')
 if __name__=='__main__':
     os.makedirs('serie',exist_ok=True);F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',20);w,h=300,188
