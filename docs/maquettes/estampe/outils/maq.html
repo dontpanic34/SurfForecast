@@ -17,7 +17,7 @@ const C={degage:['Dégagé','jour','#fff','#fff',['g6',1080,58,.46],[],1],peu:['
 couvert:['Couvert','gris','#d2d9de','#e2e6e8',0,[[GR,5,1.25,1.7,40,95],[GR,6,1,1.35,110,172]]],pluie:['Pluie','sombre','#b6c0ca','#d5dade',0,[[GR,4,1.3,1.7,40,90,'#a9b3bb'],[PL,5,.95,1.25,130,178]]],orage:['Orage','orage','#929eac','#c4cad0',0,[[PL,5,1.1,1.5,60,120],[['g5'],1,.78,.82,176,180],[PL,2,.8,1,150,178]]],
 brume:['Brume','brume','#e6e8e6','#fff',0,[]],soir:['Coucher de soleil','soir','#ffcea8','#ffc7a0',['g7',860,118,.6],[[BA,2,.9,1.3,60,130],[CU,2,.6,.8,120,165]],1],nuit:['Nuit','nuit','#58689a','#5a6a98',['g8',1120,66,.52],[[BA,2,.9,1.2,80,150]]]};
 // personnage : [image, pieds x, pieds y dans l'image], pose au meme endroit et a la meme echelle que l'ancien surfeur
-const Q={longboard:['Longboardeuse',190,397],court:['Court à l\'eau',118,320],poncho:['Poncho',70,330],chien:['Avec son chien',135,199],parapluie:['Parapluie',98,368],lanterne:['Lanterne',60,325]};
+const Q={longboard:['Longboardeuse',126,373],court:['Court à l\'eau',70,320],poncho:['Poncho',72,327],chien:['Avec son chien',145,199],parapluie:['Parapluie',113,367],lanterne:['Lanterne',72,325]};
 const choix=(m,w,c)=>c==='nuit'?'lanterne':c==='pluie'||c==='orage'?'parapluie':m>=25?'poncho':w==='on'||w==='onfort'||w==='traversfort'?'chien':m<=10?'longboard':'court';
 const $=q=>document.querySelector(q),E={w:'sansvent',c:'peu'},X={};let graine=3,tour=0;$('#p').style.backgroundImage='url('+I.pluie+')';
 const im=k=>X[k]=X[k]||(async()=>{const i=new Image();i.src=I[k];await i.decode();return i})();
