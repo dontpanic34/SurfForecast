@@ -1463,7 +1463,7 @@ private fun SimpleHeader(
                     withStyle(SpanStyle(color = mute)) { append(" / ") }
                     withStyle(SpanStyle(color = violet)) { append(compassName(hourly.secondaryDirection.roundToInt()) + " " + hourly.secondaryDirection.roundToInt() + "°") }
                 }
-                if (hourly.windWaveHeight >= 0.1) withStyle(SpanStyle(color = mute)) { append(" · " + tr("clapot") + " " + m1(hourly.windWaveHeight) + " m") }
+                if (hourly.windWaveHeight >= 0.1) withStyle(SpanStyle(color = mute)) { append(" · " + tr("clapot").replaceFirstChar { it.uppercase() } + " " + m1(hourly.windWaveHeight) + " m") }
             }, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
         }
     }

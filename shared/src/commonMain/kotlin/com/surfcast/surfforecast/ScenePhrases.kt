@@ -51,7 +51,7 @@ internal fun scenePhrase(h: HourlyUiModel, band: ScoreBand, why: String, beachFa
         why == WHY_SHELTERED -> "abrite"
         why == WHY_TOO_SMALL || why == "Taille un peu juste" -> if (band == ScoreBand.TOO_SMALL || size < 0.8) "petit" else "taille"
         why == WHY_WIND_MEMORY -> "avant"
-        "clapot" in why -> { f = if (why.startsWith("Beaucoup")) 1 else 0; "clapot" }
+        "clapot" in why -> "clapot" // jamais écrit dans la phrase : il se lit en touchant la houle
         "afales" in why -> "rafales"
         why.startsWith("Houle trop courte") || why.startsWith("Houle un peu courte") -> if (n < 4) "courte" else ""
         why == "Houle de travers" -> "travers"
@@ -100,8 +100,7 @@ internal fun scenePhrase(h: HourlyUiModel, band: ScoreBand, why: String, beachFa
     var wind = if (calm) "Glassy" else name + force
     val gusty = !calm && (cause == "rafales" || g - v >= 15)
     if (gusty) wind += if (v >= 30) " et rafaleux" else ", rafales"
-    if (cause == "clapot") wind = (if (f > 0) "Gros clapot, " else "Léger clapot, ") + wind.replaceFirstChar { it.lowercase() }
-    else if (cause == "avant") wind += ", mer encore agitée"
+    if (cause == "avant") wind += ", mer encore agitée"
     else if (!calm && !gusty && (t == "onshore" || t == "side-on")) wind += if (v >= 45) ", mer démontée" else if (v >= 20) ", mer hachée" else ""
     if (storm && !calm) wind = name + if (t == "onshore") " violent, mer démontée" else " très fort et rafaleux"
     // Toujours sur une ligne : on enlève les précisions, jamais la taille ni le type de vent.

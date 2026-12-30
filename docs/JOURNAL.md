@@ -4,6 +4,7 @@
 
 État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Vérifié : compilation et tests. Pas essayé sur téléphone.
 
+- Clapot retiré de la phrase du haut (la hauteur, et les mots « Gros clapot » ou « Léger clapot »), à sa demande : il se lit seulement en touchant la houle, écrit « Clapot » avec une majuscule. La note en tient toujours compte.
 - Webcam : bouton ↻ à côté du plein écran, qui recharge la caméra affichée quand elle se fige ; le zoom est gardé.
 - Pubs GoSurf : la page charge toutes ses pubs par `admysports.com`, bloqué maintenant dans la petite webcam et en plein écran (`isAdUrl`). La petite webcam n'avait aucun blocage. Les cadres de pub Google sont aussi cachés : le nettoyage de la page les agrandissait par-dessus la vidéo (capture du 30 décembre, caméra 3/3). Sans cette régie, le lecteur vidéo se charge quand même (vu sur ordinateur).
 - Webcams Viewsurf : le lecteur officiel démarre à sa meilleure qualité (`startLevel` « max ») au lieu de choisir seul. Gain réel à juger sur téléphone : le direct n'a pas pu être lu depuis l'ordinateur. L'image de Montalivet fait 1920×1080, celle de Capbreton 3840×2160.

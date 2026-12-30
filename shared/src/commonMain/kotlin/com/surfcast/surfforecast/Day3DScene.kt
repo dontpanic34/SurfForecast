@@ -204,9 +204,6 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
             Row(modifier = Modifier.weight(1f)) {
                 val st = TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium)
                 Text(tr(phrase.detail), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), style = st)
-                // Le clapot, seulement quand il gêne.
-                if (hourly.windWaveHeight >= CHOP_BOTHERS) Text(" · " + tr("clapot").replaceFirstChar { it.uppercase() } + " " + oneDecimal(hourly.windWaveHeight) + " m",
-                    maxLines = 1, softWrap = false, style = st.copy(color = chopColor(hourly.windWaveHeight), fontWeight = FontWeight.ExtraBold))
             }
             if (sun != null) {
                 fun hm(t: kotlinx.datetime.LocalTime) = "${t.hour} h ${t.minute.toString().padStart(2, '0')}"
@@ -319,7 +316,7 @@ internal fun Day3DScene(
                 "${oneDecimal(h)} m · ${p.roundToInt()} s · ${rose16(dir)} (${dir.roundToInt()}°)", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = c, maxLines = 1)
             line(hourly.waveHeight, hourly.wavePeriod, hourly.waveDirection, Color.White)
             if (hourly.hasSecondSwell()) line(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, SECOND_SWELL)
-            if (hourly.windWaveHeight >= 0.1) Text(tr("clapot") + " " + oneDecimal(hourly.windWaveHeight) + " m", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF9FB1BD), maxLines = 1)
+            if (hourly.windWaveHeight >= 0.1) Text(tr("clapot").replaceFirstChar { it.uppercase() } + " " + oneDecimal(hourly.windWaveHeight) + " m", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF9FB1BD), maxLines = 1)
         }
         if (editing != null) Text(
             tr("Remettre en place"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
@@ -337,9 +334,6 @@ private fun HourlyUiModel.hasSecondSwell() = secondaryHeight >= 0.2 && secondary
 /** La secondaire gêne quand elle est assez longue, assez grosse face à la primaire et d'une autre direction. */
 internal fun secondSwellBothers(height: Double, period: Double, direction: Float, mainHeight: Double, mainDirection: Float): Boolean =
     height >= 0.2 && period >= 7.0 && height >= mainHeight / 3 && abs(((direction - mainDirection) % 360f + 540f) % 360f - 180f) >= 45f
-
-/** Hauteur de clapot à partir de laquelle il gêne (mêmes repères que la note). */
-private const val CHOP_BOTHERS = 0.3
 
 /**
  * Un bloc posé sur la scène. Appui long : il se détache et suit le doigt ; il reste ensuite entouré, et le rond de son coin (ou deux
