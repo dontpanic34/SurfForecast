@@ -11,6 +11,8 @@ html,body{margin:0;background:#0b161e;font-family:Inter,Roboto,system-ui,sans-se
 .vj{display:flex;padding:0 6px;height:44px}.vj>div{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:23px;font-weight:800}
 .r{display:flex;padding:0 6px}.r>div{flex:1;border-radius:20px;text-align:center;font-size:22px;line-height:28px;font-weight:700;padding:6px 0 8px;white-space:nowrap}
 .r span{display:flex;gap:4px;margin:6px 14px 0}.r i{flex:1;height:9px;border-radius:5px}.r .on{background:#92dcfb;color:#08141f}.r .on i{outline:1.5px solid #08141f}
+.vj>div+div,.r>div+div{box-shadow:-1px 0 0 0 transparent;background-image:repeating-linear-gradient(#ffffff47 0 3px,#0000 3px 10px);background-size:2px 100%;background-repeat:no-repeat}
+.vj>div.v{background-color:#92dcfb17}
 </style>
 <div id="tel">
 <svg id="g" viewBox="14 638 868 410" aria-label="La journée heure par heure"></svg>
@@ -54,7 +56,9 @@ function frise(){
     cases+=`<rect x="${x-LC/2+3}" y="974" width="${LC-6}" height="14" rx="4" fill="${l>0?`rgb(${70+185*l|0},${62+138*l|0},${45+37*l|0})`:'#1a2d38'}"/>`;
     for(const h of[0,3,6,9,12,15,18,21])if(h>=a&&h<b)heures+=`<g data-h="${k}">${txt(x,1025,h+' h',22,'#9fb1bd')}</g>`;});
   for(let d=0;d<ND;d++){const L=CIEL[d];L.forEach((ic,i)=>{const x=d*LARG+LARG*(i+.5)/L.length,lune=ic==='🌙';icones+=txt(x,lune?954:958,ic,lune?17:26);});}
-  return `<g>${vent}</g><g>${houle}</g><g>${icones}</g><g>${cases}</g><g>${heures}</g>`;
+  let voile='',minuit='';for(let d=0;d<ND;d++){voile+=`<rect data-v="${d}" x="${d*LARG}" y="638" width="${LARG}" height="410" fill="#92dcfb" opacity="0"/>`;
+    if(d)minuit+=`<path d="M${d*LARG} 648V1040" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>`;}
+  return `<g>${voile}</g><g>${minuit}</g><g>${vent}</g><g>${houle}</g><g>${icones}</g><g>${cases}</g><g>${heures}</g>`;
 }
 const g=document.getElementById('g');
 g.innerHTML=`<clipPath id="carte"><rect x="14" y="638" width="868" height="410" rx="32"/></clipPath>
@@ -73,8 +77,10 @@ const hauteur=x=>{const k=Math.max(0,Math.min(TOT-2,Math.floor(x/LC-.5))),f=Math
 function jours(j){
   const H=JOURS.map(q=>+q[1].replace(',','.')),x=k=>6+856*(k+.5)/7,y=h=>64-h*8;
   let v=`<svg width="868" height="92" viewBox="0 0 868 92"><polyline points="0,${y(H[0])} ${H.map((h,k)=>x(k)+','+y(h)).join(' ')} 868,${y(H[6])}" fill="none" stroke="#38bdf8" stroke-width="3.5"/>`;
+  v+=`<rect x="${6+856*j/7}" y="0" width="${856/7}" height="92" fill="#92dcfb" opacity=".09"/>`;
+  for(let k=1;k<7;k++)v+=`<path d="M${6+856*k/7} 4V92" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="3 7"/>`;
   H.forEach((h,k)=>{v+=`<circle cx="${x(k)}" cy="${y(h)}" r="${k!==j?4:8}" fill="${k!==j?'#38bdf8':'#9be0ff'}" stroke="#08141f" stroke-width="2"/>${txt(x(k),y(h)-12,JOURS[k][1],21,'#fff',700)}${txt(x(k),y(h)+25,JOURS[k][2]+' s',17,'#8ea3b0',400)}`;});
-  $('jours').innerHTML=v+'</svg><div class="vj">'+JOURS.map(q=>{const[vv,d,c]=q[4],col=['#2bd47a','#ff9a1f','#ff5a55'][c];return`<div style="color:${col}"><svg width="30" height="30" viewBox="-15 -15 30 30"><path transform="rotate(${d})" d="M0-13L9 12 0 6-9 12Z" fill="currentColor"/></svg>${vv}</div>`;}).join('')
+  $('jours').innerHTML=v+'</svg><div class="vj">'+JOURS.map(q=>{const[vv,d,c]=q[4],col=['#2bd47a','#ff9a1f','#ff5a55'][c];return`<div class="${q===JOURS[j]?'v':''}" style="color:${col}"><svg width="30" height="30" viewBox="-15 -15 30 30"><path transform="rotate(${d})" d="M0-13L9 12 0 6-9 12Z" fill="currentColor"/></svg>${vv}</div>`;}).join('')
    +'</div><div class="r">'+JOURS.map((q,k)=>`<div class="${k===j?'on':''}">${q[0]}<span>${q[3].map(n=>`<i style="background:${NOTES[n]}"></i>`).join('')}</span></div>`).join('')+'</div>';
 }
 function dessine(){
@@ -100,6 +106,7 @@ function dessine(){
    +`<circle cx="${MIL}" cy="${y}" r="10" fill="#fff" stroke="#0b1820" stroke-width="4"/>`
    +txt(MIL,y<Z800?y+36:y-17,vg(c.houle),26,'#fff',800,'middle','stroke="#10222d" stroke-width="6" paint-order="stroke" id="haut"')
    +`<rect x="${MIL-37}" y="1002" width="74" height="33" rx="14" fill="#92dcfb"/>`+txt(MIL,1026,c.h+' h',23,'#08141f',800,'middle','id="heure"');
+  for(const e of F.querySelectorAll('[data-v]'))e.setAttribute('opacity',+e.dataset.v===c.d?.06:0);
   if(c.d!==dernierJour){dernierJour=c.d;jours(c.d);}
   dernierK=k;
 }
