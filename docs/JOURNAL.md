@@ -1,8 +1,8 @@
 # Journal des modifications
 
-## 30 décembre : webcam, journal et houle secondaire (branche de travail, pas d'APK)
+## 30 décembre : webcam, journal et houle secondaire (APK)
 
-État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Vérifié : compilation et tests. Pas essayé sur téléphone.
+État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation et tests. Pas essayé sur téléphone.
 
 - Clapot retiré de la phrase du haut (la hauteur, et les mots « Gros clapot » ou « Léger clapot »), à sa demande : il se lit seulement en touchant la houle, écrit « Clapot » avec une majuscule. La note en tient toujours compte.
 - Webcam : bouton ↻ à côté du plein écran, qui recharge la caméra affichée quand elle se fige ; le zoom est gardé.
@@ -10,6 +10,15 @@
 - Webcams Viewsurf : le lecteur officiel démarre à sa meilleure qualité (`startLevel` « max ») au lieu de choisir seul. Gain réel à juger sur téléphone : le direct n'a pas pu être lu depuis l'ordinateur. L'image de Montalivet fait 1920×1080, celle de Capbreton 3840×2160.
 - Journal du site : relu avant chaque écriture (`JsonSessionLogStore`), un vieil onglet n'efface plus les sessions ajoutées ailleurs. Un onglet ouvert avant la mise à jour garde l'ancien défaut jusqu'à son rechargement.
 - Période de la houle secondaire convertie en période de pic (× 1,2) comme la principale. Sur 60 jours et 5 spots, elle compte dans la note 24 à 39 % du temps au lieu de 20 à 31 %, et s'affiche 1,2 à 7,8 % du temps au lieu de 1 à 5 %.
+
+## 30 décembre : A-frame refait et remis (APK)
+
+État : poussé sur `unified` (APK), pas sur le site. Vérifié en images fixes sur ordinateur (1, 2 et 4 m ; 8, 12 et 13 s ; Bord et Dune). Pas vus : le mouvement continu, le téléphone, la fluidité, le vent de mer.
+
+- Mélange demandé par le propriétaire des deux essais : le toit marqué de l'ancien, le sommet rond et la crête en V arrondi du nouveau (deux houles qui se croisent). Vitesse de déroulement entre les deux.
+- Pic au milieu de l'écran, à 3 m près ; il était décalé vers la gauche.
+- De nouveau tiré au hasard avec les quatre autres : environ une vague sur cinq par vent de terre ou faible, moins par vent de mer. `window.vague(0)` le force.
+- Limite : à 8 s, surtout à 4 m, un côté peut casser avant l'autre (la houle n'a pas la même taille des deux côtés).
 
 ## 30 décembre : nouvelles vagues, échelle fixe et marée selon le coefficient (APK)
 
@@ -59,7 +68,6 @@
 - La fenêtre de session n'affiche jamais deux pastilles du même nom.
 - Planches : pas de fusion (deux planches peuvent porter le même nom) ; favoris : 5 cases fixes, rien à nettoyer.
 - Vérifié : tests `:shared:testAndroidHostTest`. Pas vérifié : la vraie base SQLite Android (test avec un DAO simulé), la compilation web, l'écran sur téléphone.
-
 
 ## APK du 30 décembre (unified) : la maquette portée dans l'appli
 
@@ -343,73 +351,51 @@ Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche**
 
 - **Station Météo-France : « Vendays-Montalivet »** : le nom de la station arrive sans son dernier T (« VENDAYS-MONTALIVE ») ; l'appli le remet (table de corrections `STATION_NAME_FIXES`).
 
-
 - **Mémoire du journal : 14 jours, une copie par jour** : `ForecastHistoryStore` garde maintenant une seule copie par jour et par spot (aujourd'hui et demain, au lieu de 60 copies de 3 jours) pendant 14 jours au lieu de 2. Le formulaire de session propose « Jours plus anciens » (jusqu'à 14 jours) quand l'appli en a gardé les conditions.
 - **« Tu as surfé ? » à heures fixes** : le matin dès le lever du soleil (2 h) et vers midi (12 h à 14 h), on parle d'hier ; le soir dès le coucher du soleil (3 h), on parle d'aujourd'hui. Hors de ces créneaux le bandeau est caché. « Non » ou « Noter ma session » le cache pour le jour concerné.
 - **Météo : UV réels et cheminées à la température** : AROME et ECMWF ne fournissent pas l'indice UV (d'où « UV 0 » en plein soleil) : il est demandé à part au modèle par défaut d'Open-Meteo. La hauteur des cheminées de l'encart Météo suit la température (5 à 35 °C), la couleur dit toujours le ciel.
 - **Marée du déroulé : la courbe (choix n°4)** à la place de la rampe : courbe lisse, points aux marées avec leur heure, point blanc à l'heure choisie, phrase « Descendant · 68 · Plein bas dans 1 h 43 » (« Plein haut », « Plein bas », sans le mot coef). Hauteur réglable dans l'engrenage du déroulé (« Hauteur de la courbe de marée », 14 à 48 px, 28 par défaut).
 
-
 - **« Ressemble à ta session » : seulement de jour** : la phrase du jour ne propose plus une heure de nuit (minuit…) ; seules les heures entre le lever et le coucher du soleil sont retenues pour la ressemblance.
-
 
 - **Déroulé semaine : 3 créneaux par jour par défaut** (au lieu d'un) : trois encarts et trois icônes par jour à l'ouverture. Ceux qui avaient déjà choisi une densité (1, 2 ou 3) la gardent ; réglable dans l'engrenage de l'encart semaine.
 
-
 - **Marée du déroulé : rampe dégradée** (choix du propriétaire) : à la place de la barre et des flèches, une rampe qui monte (bleu, Montant) ou descend (vert, Descendant), en dégradé, collée sous le graphique. Un point blanc sur la rampe marque l'heure choisie ; un petit point marque l'heure actuelle quand elle est ailleurs. Le mot et les horaires restent dessous. **Hauteur réglable** dans l'engrenage du déroulé (« Hauteur de la rampe de marée », 8 à 28 px, 14 par défaut). Vérifié dans un navigateur.
-
 
 - **Retirer une planche du matériel sans toucher au journal** : « Supprimer » une planche qui a déjà servi dans une session ne l'efface plus de force (ce qui était refusé) : elle est retirée de la liste du matériel, du choix d'une nouvelle session et de la planche du jour, mais **reste dans les sessions anciennes** (décision du propriétaire : on garde la trace d'une planche cassée ou vendue). Une planche jamais utilisée est toujours supprimée pour de bon. Les identifiants retirés sont gardés dans les préférences (`archived_boards`), sans changer la base Room.
 
-
 - **Journal : direction de la houle et chiffres arrondis** : la direction de la houle était déjà enregistrée mais jamais affichée ; l'historique montre maintenant « houle 1,4 m · 12 s · WNW (285°) · vent 7 km/h ESE ». La période s'affiche à la seconde près (fini 12.399999) et les nouvelles sessions enregistrent la hauteur à 2 décimales et la période à 1 décimale.
-
 
 - **Modifier ou supprimer une session du journal** (Historique : sur chaque session, liens « Modifier » et « Supprimer ») : « Modifier » rouvre le ressenti, le début (par pas de 10 min), la durée (20 min à 5 h), la planche et la note personnelle ; les conditions relevées au départ ne changent pas. « Supprimer » demande confirmation, retire la session et ses conditions. Nouveaux `updateSession` et `deleteSession` dans les deux stockages (navigateur et Room). Test `sessionCanBeEditedThenDeleted`.
 
-
 - **Fichiers de relecture des traductions** : `scripts/traduction/export_xlsx.py` produit un Excel par langue (en, de, nl, es) : écran, français, traduction actuelle, colonne « Correction » à remplir, commentaire. 1 118 textes, environ 6 800 mots en français. Envoyés au propriétaire pour relecture humaine ; les corrections reviendront par ces fichiers (script d'import à écrire à ce moment-là).
-
 
 - **Modifier une planche déjà renseignée** (Réglages > Matériel, ou « Mon matériel » du journal) : un lien « Modifier » sur chaque planche rouvre le formulaire rempli (nom, type, longueur, largeur, épaisseur, volume exact, ailerons) ; « Enregistrer » met à jour la planche **en gardant son identifiant**, donc les sessions déjà notées avec cette planche gardent leur lien. Nouveau `updateQuiverBoard` dans les deux stockages (navigateur et Room). Test `editedBoardKeepsItsIdAndItsSessions`.
 
-
 - **Taille du texte : « Normal » par défaut** (et non plus « Grand ») sur une installation neuve ; Grand et Très grand restent au choix dans Réglages > Affichage. Un choix déjà enregistré est conservé (une installation récente qui avait reçu « Grand » automatiquement doit repasser en Normal à la main). **Visite guidée** : l'étape « Le journal » devient « Noter une session » et montre le bouton + (« Appuie sur le + pour noter une session en dix secondes… Retrouve-les ensuite dans l'onglet Journal »).
-
 
 - **Liaison KV dans le dépôt** : la liaison `STATS` réglée dans le tableau de bord Cloudflare n'était pas reprise par la publication faite depuis GitHub (le relais répondait 503). Ajout de `wrangler.toml` à la racine (liaison KV avec l'identifiant de l'espace, date de compatibilité 2026-10-07). Les clés restent des secrets Cloudflare. Si les marées ou les mesures cessent de répondre après ce changement, retirer `wrangler.toml` et republier.
 
-
 - **Deuxième fenêtre de profil supprimée** : la visite guidée de l'accueil ne contient plus l'étape « Ton profil » (bouton « Renseigner mon profil »), qui redemandait le questionnaire déjà posé juste avant. Restent deux étapes : « Étoiles et couleurs » et « Le journal ». Le questionnaire reste accessible dans Réglages > Profil.
-
 
 - **Page de statistiques corrigée** : une apostrophe mal échappée cassait tout le script de la page (le bouton « Entrer » ne faisait rien). Corrigé et vérifié dans un navigateur avec de fausses données. Ajouts : bouton « Voir / Masquer » pour afficher la clé, touche Entrée, et vrais messages d'erreur (clé refusée, stockage non relié, réseau).
 
-
 - **« Pour changer de modèle : Réglages. » cliquable** dans la feuille « Modèles à H h » : un appui ferme la feuille et ouvre directement Réglages > Sources et modèles.
-
 
 - **Incident de construction Android corrigé** : les constructions `unified` 391 à 402 échouaient parce que j'avais copié `app/build.gradle.kts` de la branche de travail (ancienne appli, sans la liaison au module `:shared`). **Règle pour publier sur `unified` : ne jamais copier `app/` depuis la branche de travail** ; seule la ligne `versionName` (2.0.x) y est modifiée à la main. Rétabli au commit 96e2642 (compilation `:app:compileDebugKotlin` vérifiée).
 
-
 - **« Modèles partagés » devient cliquable** (Houle/déroulé et Vent) : un appui ouvre une feuille « Modèles à H h » avec la prévision de chaque modèle pour l'heure choisie (houle : MF-WAM, ECMWF, GFS en hauteur · période · direction ; vent : ECMWF, GFS, AROME HD, AROME). Lecture seule ; pour changer de modèle, Réglages (décision du propriétaire).
-
 
 - **Marées : copie durable contre les pannes d'api-maree.fr** : à chaque réponse valide, le relais `/api/maree/tide-extrema` range les jours reçus dans le KV Cloudflare (`maree:<site>`, fusionnés, 60 jours, partagés entre tous les centres de données ; avant, la copie de secours n'existait que dans le centre qui l'avait reçue). Si le service tombe, le relais rend les jours demandés qu'il connaît ; pour une date jamais vue, l'appli retombe sur les marées estimées (≈). Utilise la liaison KV `STATS` (clés `maree:`).
 
-
 - **Utilisateurs actifs** dans la page de statistiques : aujourd'hui, 7 jours, 30 jours (identifiants anonymes distincts), courbe des 30 derniers jours et nouveaux du jour. Le suivi commence à la mise en ligne. Après une clé fausse, la réponse est ralentie de 1,5 s. Limite : l'offre gratuite du KV Cloudflare permet environ 1 000 écritures par jour (~500 utilisateurs actifs par jour) ; au-delà, offre payante ou base D1.
-
 
 - **Accès aux statistiques** : 7 appuis sur le numéro de version (en bas des Réglages) font apparaître, dans Aide, une ligne « Développeur » qui ouvre `surflog.fr/api/stats/` (clé demandée, retenue par le navigateur). Secours : taper cette adresse directement.
 - **Statistiques anonymes (en préparation)** : l'appli envoie au plus une fois par jour (et seulement si ça change) un identifiant aléatoire, sa version, sa langue, le niveau et les réponses au questionnaire (aucune position ni identité, décision du propriétaire : pas de case à accepter). Relais `functions/api/stats` (Cloudflare) : `POST /api/stats/report`, page `/api/stats/` (sans donnée, demande la clé) et `GET /api/stats/summary` réservé par la clé secrète `STATS_KEY`. Stockage dans un espace KV lié sous le nom `STATS`. **Ne fonctionne qu'après réglage Cloudflare** (voir A_FAIRE.md).
 
-
 - **Encart Actuellement : « Mesures en direct »** (ou « En direct » si la place manque) : les deux longues phrases deviennent deux pastilles avec icône (balise océanique en cône 1,5 m · 10 s ; parabole inclinée pour la station 8 km/h E). Un appui affiche une ligne de détail (nom, distance, max ou rafales, heure de mesure) ; un second appui la referme. Traductions ajoutées.
 
-
 - **Point « maintenant »** : petit point (plus petit que celui de la sélection) sur la cheminée de l'heure actuelle dans Houle, Vent, Météo et sur la barre de l'encart Actuellement (aujourd'hui seulement, masqué si c'est l'heure sélectionnée).
-
 
 - **Langue et V2 (en préparation, pas encore publié)** : la langue enregistrée passe sur une nouvelle clé (`app_language_v2`) : tout le monde repart sur la langue du système (cause probable du « espagnol » : une préférence restaurée par la sauvegarde Android après réinstallation). Message d'accueil (questionnaire de niveau + visite guidée) rejoué pour tous (`onboarding_v2_done`, `coach_home_v2_done`). Version de l'APK : 2.0.x. À publier avec le nouvel encart « Actuellement ».
 
