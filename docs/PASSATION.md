@@ -95,6 +95,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
 - Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
+## 30 décembre : APK 1027
+
+`unified` = `36e72ac4`, APK `surflog-apk-1027` (run n° 27) : chevrons de la marée qui avancent, « Montalivet à 16 h » sans pastille, « Vue large » à la place de « Vue du ciel ». Pas vu sur téléphone. À suivre : bouton 2D / 3D avec des photos vues de la dune, voir `docs/A_FAIRE.md` et `docs/maquettes/photos-dune/` (une photo à 2 m par vent, tailles calculées ; 2 sur 5 reçues).
+
 ## 30 décembre : APK 1026, « Vagues seulement »
 
 `unified` = `e79d597d`, APK `surflog-apk-1026` (run n° 26) : webcam 1/3 de Montalivet, bouton ↔, zone à deux poignées, rejoue le dernier passage sur les vagues quand la caméra part ailleurs. Détail dans le `docs/JOURNAL.md` de `unified`. Pas vu sur téléphone.
