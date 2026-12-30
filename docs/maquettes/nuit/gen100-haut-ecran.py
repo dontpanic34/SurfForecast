@@ -2,8 +2,7 @@ import sys
 s=open(sys.argv[1],encoding='utf-8').read()
 ADD=r'''<style>
 #hd,#essai,#plb,#tb,#vagueB,#phx,#tt{display:none!important}
-body,#s{background:#10222d!important}
-#card,#card #scene,#haut{box-shadow:none!important;border:0!important}
+body,#s{background:#08121a!important}
 #vue::before{content:'Vue '}
 #nh{position:absolute;left:0;top:0;width:896px;height:96px;display:flex;align-items:center;color:#fff;z-index:5}
 #nh button,#nr button{background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:0}
@@ -12,7 +11,7 @@ body,#s{background:#10222d!important}
 #nh .sp{flex:1;display:flex;justify-content:space-around}
 #nh .sp button{font-size:29px;font-weight:700;color:#98a9b4;padding:14px 8px 12px}
 #nh .sp button{border-bottom:6px solid transparent!important;outline:0!important;box-shadow:none!important;border-radius:0!important}#nh .sp button.on{color:#fff;border-bottom-color:#22d3ee!important}
-#nr{position:absolute;left:768px;top:100px;width:124px;height:308px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;z-index:5}
+#nr{position:absolute;left:770px;top:100px;width:112px;height:308px;background:#10222d;border-radius:28px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;z-index:5}
 #nr button{color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:20px;font-weight:600;white-space:nowrap}
 #cam{position:absolute!important;left:14px!important;top:100px!important;width:746px!important;height:308px!important;border-radius:28px!important;overflow:hidden;background-size:132% auto!important;background-position:50% 74%!important}
 #cam .lv,#cam .nm{display:none}
@@ -22,18 +21,18 @@ body,#s{background:#10222d!important}
 #cam .pts{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:14px}
 #cam .pts u{width:15px;height:15px;border-radius:8px;background:#ffffff80}
 #cam .pts u:first-child{width:38px;background:#fff}
-#haut{top:418px!important;left:0!important;width:896px!important;height:134px!important;background:none!important;border-radius:0!important}
-#haut .mot{border:2px solid #2d5266!important;border-radius:30px;padding:6px 18px!important;left:16px!important;top:4px!important}
+#haut{top:420px!important;left:14px!important;width:868px!important;height:134px!important;background:#10222d!important;border-radius:32px!important}
+#haut .mot{border:2px solid #2d5266!important;border-radius:30px;padding:4px 16px!important;left:16px!important;top:8px!important}
 #haut .met{top:12px!important;right:24px!important}
-#haut #ph{left:30px!important;top:58px!important}
-#haut #ph2{left:30px!important;top:96px!important}
+#haut #ph{left:24px!important;top:60px!important}
+#haut #ph2{left:24px!important;top:96px!important}
 #haut #hsol{right:24px}
-#card{top:560px!important;left:0!important;transform:scale(1.0323);transform-origin:0 0}
-#card #scene{border-radius:0!important}
-#card #bg3{border-radius:0!important}
-#jours{top:1606px!important;left:14px!important;background:none!important;border:0!important;border-radius:0!important;height:312px!important;overflow:hidden}
+#card{top:564px!important}
+#card #scene{border-radius:32px!important}
+#card #bg3{border-radius:0 0 32px 32px!important}
+#jours{top:1562px!important;left:14px!important;width:868px!important;background:#10222d!important;border:0!important;border-radius:32px!important;height:312px!important;overflow:hidden}
 #jours>*:not(#sem){visibility:hidden}
-#s{height:1924px!important}
+#s{height:1886px!important}
 </style>
 <script>addEventListener('load',()=>setTimeout(()=>{
 const S=document.getElementById('s'),q=x=>document.querySelector(x);
@@ -66,9 +65,15 @@ o+=`<path transform="translate(${x-22},221) rotate(${rot}) scale(1.15)" d="M0-13
 [...r.querySelectorAll('i')].forEach((i,n)=>o+=`<rect x="${x-46+32*n}" y="289" width="28" height="8" rx="4" fill="${i.style.background}" ${k===on?'stroke="#08141f" stroke-width="1.2"':''}/>`)});
 J.insertAdjacentHTML('beforeend',o+'</svg>')};
 new MutationObserver(()=>{if(!J.querySelector('#sem'))sem()}).observe(J,{childList:true,subtree:true});sem();
+const G=document.getElementById('g');
+const voile=()=>{const p=[...G.querySelectorAll('rect')].find(r=>r.getAttribute('fill')==='#92dcfb'&&r.getAttribute('width')==='74');if(!p)return;
+const fond=G.querySelector('rect[y="522"]');let v=G.querySelector('#voile');const x=+p.getAttribute('x')+37-34;
+if(!v){v=document.createElementNS('http://www.w3.org/2000/svg','rect');v.id='voile';[['y',528],['width',68],['height',398],['rx',18],['fill','#92dcfb'],['opacity','.11']].forEach(a=>v.setAttribute(...a));fond.after(v)}
+if(v.getAttribute('x')!=String(x))v.setAttribute('x',x)};
+new MutationObserver(voile).observe(G,{subtree:true,childList:true,attributes:true});voile();
 },300))</script>'''
 assert 'innerHeight/1795' in s
-s=s.replace('innerHeight/1795','innerHeight/1924')
+s=s.replace('innerHeight/1795','innerHeight/1886')
 i=s.rfind('</body>')
 s=s[:i]+ADD+s[i:] if i>0 else s+ADD
 open(sys.argv[2],'w',encoding='utf-8').write(s)
