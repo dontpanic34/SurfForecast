@@ -65,13 +65,8 @@ o+=`<path transform="translate(${x-22},221) rotate(${rot}) scale(1.15)" d="M0-13
 [...r.querySelectorAll('i')].forEach((i,n)=>o+=`<rect x="${x-46+32*n}" y="289" width="28" height="8" rx="4" fill="${i.style.background}" ${k===on?'stroke="#08141f" stroke-width="1.2"':''}/>`)});
 J.insertAdjacentHTML('beforeend',o+'</svg>')};
 new MutationObserver(()=>{if(!J.querySelector('#sem'))sem()}).observe(J,{childList:true,subtree:true});sem();
-const G=document.getElementById('g');
-const voile=()=>{const p=[...G.querySelectorAll('rect')].find(r=>r.getAttribute('fill')==='#92dcfb'&&r.getAttribute('width')==='74');if(!p)return;
-const fond=G.querySelector('rect[y="522"]');let v=G.querySelector('#voile');const x=+p.getAttribute('x')+37-34;
-if(!v){v=document.createElementNS('http://www.w3.org/2000/svg','rect');v.id='voile';[['y',528],['width',68],['height',398],['rx',18],['fill','#92dcfb'],['opacity','.11']].forEach(a=>v.setAttribute(...a));fond.after(v)}
-if(v.getAttribute('x')!=String(x))v.setAttribute('x',x)};
-new MutationObserver(voile).observe(G,{subtree:true,childList:true,attributes:true});voile();
 },300))</script>'''
+ADD+='<script>'+open(__file__.rsplit('/',1)[0]+'/frise.js' if '/' in __file__ else 'frise.js',encoding='utf-8').read()+'</script>'
 assert 'innerHeight/1795' in s
 s=s.replace('innerHeight/1795','innerHeight/1886')
 i=s.rfind('</body>')
