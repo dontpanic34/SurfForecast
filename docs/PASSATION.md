@@ -95,6 +95,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
 - Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
+## 30 décembre : « Vagues seulement » codé, pas d'APK
+
+Sur `claude/loving-archimedes-odjqrg` : webcam 1/3 de Montalivet, bouton ↔, zone à deux poignées, rejoue le dernier passage sur les vagues quand la caméra part ailleurs. Détail dans le `docs/JOURNAL.md` de cette branche. Attend son accord pour l'APK. Pas vu sur téléphone.
+
 ## 30 décembre : APK 1025
 
 `unified` = `bb2f0bfa`, APK `surflog-apk-1025` (run n° 25). Webcam : bouton ↻, pubs GoSurf bloquées (`admysports.com`), lecteur Viewsurf démarré à sa meilleure qualité (sans effet à Montalivet : une seule qualité, vérifié ensuite) ; clapot seulement au toucher de la houle ; période de la houle secondaire convertie en période de pic ; journal relu avant chaque écriture (utile au site, pas encore en ligne) ; A-frame refait, centré et remis au hasard. Détail dans le `docs/JOURNAL.md` de `unified`. Pas essayé sur téléphone. Ses réponses à la liste des tâches sont dans le `docs/A_FAIRE.md` de `unified`.
