@@ -7,6 +7,7 @@ def decoupe(f,pre,cols=3,rangs=4):
     al=(1-(m-6)/(mf-26)).clip(0,1);al[al<.06]=0
     c=((a-(1-al[...,None])*fond)/np.maximum(al,.06)[...,None]).clip(0,255)
     v=np.minimum(c[...,0],c[...,2])-c[...,1];trop=v.clip(0)[...,None];c-=trop*np.array([1,0,1])      # dernier reste de rose
+    g=np.maximum(c[...,0],c[...,2]);c[...,1]=np.where((al<.99)&(c[...,1]>g),g*.97,c[...,1])   # ni lisere vert
     os.makedirs('nuages',exist_ok=True);R=[]
     for j in range(rangs):
         for i in range(cols):
