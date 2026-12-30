@@ -106,7 +106,7 @@ function dessine(){
    +`<circle cx="${MIL}" cy="${y}" r="10" fill="#fff" stroke="#0b1820" stroke-width="4"/>`
    +txt(MIL,y<Z800?y+36:y-17,vg(c.houle),26,'#fff',800,'middle','stroke="#10222d" stroke-width="6" paint-order="stroke" id="haut"')
    +`<rect x="${MIL-37}" y="1002" width="74" height="33" rx="14" fill="#92dcfb"/>`+txt(MIL,1026,c.h+' h',23,'#08141f',800,'middle','id="heure"');
-  for(const e of F.querySelectorAll('[data-v]'))e.setAttribute('opacity',+e.dataset.v===c.d?.06:0);
+  for(const e of F.querySelectorAll('[data-v]'))e.setAttribute('opacity',0);
   if(c.d!==dernierJour){dernierJour=c.d;jours(c.d);}
   dernierK=k;
 }
