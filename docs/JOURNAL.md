@@ -1,13 +1,15 @@
 # Journal des modifications
 
-## 30 décembre : quatre nouveaux modèles de vague (branche locale `vagues-modeles`, maquette)
+## 30 décembre : nouvelles vagues, échelle fixe et marée selon le coefficient (branche de travail, pas d'APK)
 
-État : commit local, ni poussé ni publié, à valider. Vérifié en images sur ordinateur (1, 2 et 4 m, 8 à 14 s, vues Bord et Dune surtout) ; pas essayé sur téléphone.
+État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified`. Vérifié : compilation, tests, images fixes sur ordinateur (1, 2 et 4 m). Pas essayé sur téléphone, animation continue pas vue.
 
-- En plus de l'A-frame (inchangée au pixel près) : vague à sections, gauche, droite, vague de merde. Une gauche déroule de gauche à droite de l'écran, vue de la plage.
-- Chaque vague reçoit son modèle très au large et le garde, même si le vent change. `window.vague(0 à 4)` force un modèle, `window.vague()` rend l'alternance.
-- Règle proposée : vent de terre ou faible, environ un quart pour chacun des quatre beaux modèles et 4 % de vagues de merde ; vent de mer de 20 km/h, 27 % ; vent de mer de 35 km/h et plus, 66 % ; vent de côté fort (40 km/h), 29 %. Rarement deux fois de suite le même beau modèle.
-- `mer3d.html` : les formules sont en double (shader et objet `DEF` en JavaScript) ; à changer ensemble, sinon la lèvre se décolle. La hauteur annoncée (`HB`, `amp`) n'est pas touchée.
+- Cinq modèles qui alternent : A-frame, vague à sections, gauche, droite, vague de merde (validés le 30 décembre). Chaque vague garde le sien jusqu'au bord. `window.vague(0 à 4)` en force un, `window.vague()` rend l'alternance.
+- A-frame refait : un seul pic, plus haut au milieu, deux épaules qui descendent pareil de chaque côté. Retiré : l'ancien A-frame, dont une période courte faisait plusieurs pics et une période très longue une barre. À la place, ces périodes donnent plus souvent la vague à sections.
+- Vagues de merde : 4 % par vent de terre ou faible, davantage par vent de mer (environ 27 % à 20 km/h, 66 % à 35 km/h et plus ; un peu moins si la période est courte ou très longue).
+- Échelle : un mètre de vague garde la même taille à l'écran où que la vague casse (`EC`, `ECHELLE`). Vue Bord : échelle 1. Vue Dune : 1,25 (proposé, à juger). Le ciel garde 1. Les chiffres annoncés ne changent pas.
+- Marée : la ligne d'eau, et la zone où ça casse avec elle, bougent selon le coefficient (entier à 95, la moitié à 47 ; 70 si inconnu). `coef` passe par `seaDayJson`.
+- `mer3d.html` : les formules des vagues sont en double (shader et JavaScript) ; à changer ensemble, sinon la lèvre se décolle.
 
 ## 30 décembre : retours après l'APK 1022 (branche de travail, pas d'APK)
 

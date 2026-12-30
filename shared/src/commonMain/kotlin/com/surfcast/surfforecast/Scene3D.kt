@@ -150,7 +150,7 @@ internal fun swellScale(h: Double): Float = ((330 * min(h, 3.0) + 125 * max(0.0,
 
 /** La journée telle que la scène 3D la lit : 24 valeurs par série (une heure absente reprend la plus proche). */
 internal fun seaDayJson(
-    key: String, hours: List<HourlyUiModel>, selectedHour: Int, sunrise: Float, sunset: Float, beachFacing: Int?, tides: List<TideMark>, town: String = ""
+    key: String, hours: List<HourlyUiModel>, selectedHour: Int, sunrise: Float, sunset: Float, beachFacing: Int?, tides: List<TideMark>, town: String = "", coef: Int? = null
 ): String {
     val at = (0..23).map { h -> hours.minByOrNull { abs(it.rawTime.hour - h) } }
     fun num(v: Double) = ((v * 100).roundToInt() / 100.0).toString()
@@ -168,6 +168,8 @@ internal fun seaDayJson(
         append(",\"lever\":").append(num(sunrise.toDouble())).append(",\"coucher\":").append(num(sunset.toDouble()))
         append(",\"face\":").append(beachFacing ?: 270).append(",\"ville\":\"").append(town).append('"')
         append(",\"maree\":").append(tides.joinToString(",", "[", "]") { "[" + num(it.hour.toDouble()) + "," + (if (it.high) 1 else 0) + "]" })
+        // La mer monte et descend plus ou moins selon le coefficient ; sans coefficient, une marée moyenne.
+        if (coef != null) append(",\"coef\":").append(coef)
         append("}")
     }
 }

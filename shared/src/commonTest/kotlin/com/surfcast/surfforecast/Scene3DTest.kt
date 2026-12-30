@@ -29,7 +29,8 @@ class Scene3DTest {
 
     @Test fun la_journee_envoyee_a_la_scene_est_du_json_complet() {
         // Seulement 6 h à 20 h : les heures absentes reprennent la plus proche.
-        val json = seaDayJson("L'Alexandrin \"x\" 2026-12-29", (6..20).map { hour(it) }, 10, 8.7f, 17.5f, 278, listOf(TideMark(2.5f, false), TideMark(9f, true)))
+        val json = seaDayJson("L'Alexandrin \"x\" 2026-12-29", (6..20).map { hour(it) }, 10, 8.7f, 17.5f, 278, listOf(TideMark(2.5f, false), TideMark(9f, true)), coef = 47)
+        assertTrue("\"coef\":47" in json)
         val o = Json.parseToJsonElement(json).jsonObject
         for (k in listOf("h", "p", "wind", "dir", "cover", "rain")) assertEquals(24, o[k]!!.jsonArray.size, k)
         // Vent de sud-sud-ouest (202,5°) : il souffle vers 22,5°.

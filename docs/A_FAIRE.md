@@ -3,10 +3,11 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 
-## Modèles de vague (30 décembre) : à valider
+## Nouvelles vagues (30 décembre) : à juger sur téléphone
 
-- L'aspect des quatre nouvelles vagues, et la règle d'alternance selon le vent (voir le journal).
-- Fluidité sur téléphone.
+- Le nouvel A-frame, l'échelle de la vue Dune (1,25), la fluidité et le mouvement des cinq vagues.
+- L'amplitude de la marée selon le coefficient.
+- APK à lancer seulement sur ordre du propriétaire.
 
 ## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone
 

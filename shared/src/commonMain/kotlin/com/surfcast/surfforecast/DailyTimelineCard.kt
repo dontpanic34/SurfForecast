@@ -176,8 +176,9 @@ fun DailyTimelineCard(
         val tides = dailyTides[selectedDate]
         val cells = remember(curveHours, sun) { buildTimeCells(curveHours, sun, tight = true) }
         val town = seaTown(shoreSpotName.orEmpty())
-        val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName) {
-            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, seaTownFacing(town) ?: idealSwellDirection, tideCurve, town)
+        val coef = tides?.coefficient?.takeIf { !tides.abroad }
+        val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName, coef) {
+            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, seaTownFacing(town) ?: idealSwellDirection, tideCurve, town, coef)
         }
         var showVoices by remember { mutableStateOf(false) }
         if (showVoices) ModelsExplorerDialog(
@@ -192,7 +193,7 @@ fun DailyTimelineCard(
                     dayJson = json, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
-                    spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = tides?.coefficient?.takeIf { !tides.abroad },
+                    spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
                     approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {

@@ -11,7 +11,8 @@ let hour=12,shown=12,long=()=>{},elan=()=>{};
 window.__levre=true;const SR={on:false};let cap=0,tour=0,tourV=0;const card={style:{}};
 // La carte fait 868 unités de large ; sa hauteur suit la place que l'appli lui donne, l'horizon reste à la même proportion.
 let HC=698,S=375;const mesure=()=>{HC=868*Math.max(60,innerHeight)/Math.max(60,innerWidth);S=HC*375/698;$('sky').style.height=(S+11)/HC*100+'%';};mesure();
-const niveau=h=>{const k=MAR.findIndex(m=>m[0]>h);if(k<1)return .5;const [a,u]=MAR[k-1],[b,v]=MAR[k];return u+(v-u)*(.5-.5*Math.cos(Math.PI*(h-a)/(b-a)));};
+// L'amplitude suit le coefficient : entière à 95, la moitié à 47.
+let COEF=70;const niveau=h=>{const k=MAR.findIndex(m=>m[0]>h);if(k<1)return .5;const [a,u]=MAR[k-1],[b,v]=MAR[k];return .5+(u+(v-u)*(.5-.5*Math.cos(Math.PI*(h-a)/(b-a)))-.5)*Math.min(1.1,Math.max(.3,COEF/95));};
 const at=(a,h)=>{const i=Math.max(0,Math.min(N-1,h-H0)),k=Math.min(N-2,i|0);return a[k]+(a[k+1]-a[k])*(i-k)};
 const cv=$('sky'),gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});let q=1;const taille=()=>{cv.width=434*q|0;cv.height=Math.max(40,193*q*(S+11)/386|0)};taille();
 const FS=`precision highp float;uniform vec2 R;uniform vec2 off;uniform float t,cov,ra,el,sx,cap;uniform sampler2D n;
@@ -102,7 +103,6 @@ function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.widt
 const allure=v=>v<1?.04:.09+.0075*v+.0003*v*v;
 const vx=[],vz=[];function vents(){for(let i=0;i<N;i++){const v=allure(wind[i]),r=(dir[i]-FA)*Math.PI/180;vx[i]=v*Math.sin(r);vz[i]=v*Math.cos(r);}}
 vents();
-const ecart=(dx,k,c)=>{const e=Math.abs(dx);if(!c)return e;let m=999;const n=Math.floor(dx/46+.5);for(let j=n-1;j<n+2;j++)m=Math.min(m,Math.abs(dx-46*j-11*Math.sin(j*2.1+k*1.7))+8+8*Math.sin(j*4.3+k*2.9));return e+(m-e)*c;};
 // Modèles de déferlement : mêmes formules que « retard », « zCasse » et « bosses » du shader. À changer ensemble, sinon la lèvre se décolle.
 const DEF=(()=>{const sin=Math.sin,ff=v=>v-Math.floor(v),pas=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},mod=(a,b)=>a-b*Math.floor(a/b);
  const ids=new Array(16).fill(null),mo=new Float32Array(16);let force=null;
@@ -111,19 +111,21 @@ const DEF=(()=>{const sin=Math.sin,ff=v=>v-Math.floor(v),pas=(a,b,x)=>{x=Math.mi
   if(m>1){const u=mod(52+8*sin(i*2.4)-(x-2)*(m===3?-1:1)+62,240)-62;return u<0?-2.3*u:u;}
   let e=999;const n=Math.floor(x/30+.5);for(let s=n-1;s<n+2;s++)e=Math.min(e,Math.max(Math.abs(x-30*s-6*sin(s*2.1+i*1.7))-5.5-3.5*sin(s*3.7+i*2.3),0)*1.5+15+15*sin(s*2.6+i*1.3));return e;};
  // Tirage d'une vague : s = saleté du plan d'eau, 0 (vent de terre ou faible) à 1 (vent de mer de 35 km/h et plus).
- const tire=(k,on,W)=>{const s=Math.min(1,Math.max(0,on)*pas(12,35,W)+.35*(1-Math.abs(on))*pas(25,45,W)),
-   p=[1-.4*s,1,1.2-.8*s,1.2-.8*s,.12+4*s],av=mod(k-1,16);
+ const tire=(k,on,W,T)=>{const s=Math.min(1,Math.max(0,on)*pas(12,35,W)+.35*(1-Math.abs(on))*pas(25,45,W)),
+   p=[1-.4*s,1+1.5*(1-pas(8,11,T))+1.5*pas(14,18,T),1.2-.8*s,1.2-.8*s,.12+4*s],av=mod(k-1,16);
   if(ids[av]===k-1&&mo[av]<4)p[mo[av]]*=.15; // rarement deux fois de suite le même
   let r=ff(sin(k*12.9898)*43758.5453)*p.reduce((a,b)=>a+b),m=0;while(m<4&&r>=p[m])r-=p[m++];return m;};
  return{mo,retard,
   // k0 : la vague qui touche le bord. Chacune reçoit son modèle très au large, douze vagues à l'avance, et le garde.
-  suit(k0,on,W){for(let k=k0-1;k<k0+13;k++){const i=mod(k,16);if(ids[i]!==k){ids[i]=k;mo[i]=force===null?tire(k,on,W):force;}}},
+  suit(k0,on,W,T){for(let k=k0-1;k<k0+13;k++){const i=mod(k,16);if(ids[i]!==k){ids[i]=k;mo[i]=force===null?tire(k,on,W,T):force;}}},
   de:k=>mo[mod(k,16)],
   force(n){force=n==null?null:n;ids.fill(null);},
   zone:(Z0,e,m)=>m>1&&m<4?Math.max(Z0*1.15-.55*Math.max(e-5,0),Z0*.5):Math.max(Z0-.72*Math.max(e-5,0),Z0*.42),
   bosses:(x,k,m)=>m===4?1+.10*sin(x*.071+k*1.3+1.7*sin(x*.037-k))+.05*sin(x*.17-k*2.1+1.4*sin(x*.06+k)):1};})();
 // Forcer un modèle (0 A-frame, 1 sections, 2 gauche, 3 droite, 4 fermeture) ; sans argument : retour à l'alternance.
 window.vague=n=>DEF.force(n);
+// Taille d'un mètre de vague selon la vue : ciel (0), Dune (1), Bord (2).
+const ECH=z=>z<1?1+(ECHELLE[1]-1)*z:ECHELLE[1]+(ECHELLE[2]-ECHELLE[1])*(z-1),ECHELLE=[1,1.25,1];
 const casse=(H,T)=>1.6*Math.pow(T*H*H/(14*1.69),.4);
 let houle=1.2,periode=10,vents1=wind.slice();
 let off=[3,2];const pousse=(dt,dh)=>{const k=dt+1.6*dh;off[0]+=at(vx,shown)*k;off[1]+=at(vz,shown)*k;};
@@ -138,13 +140,14 @@ uniform float t,H,T,W,HB;
 uniform vec2 WD;
 uniform float DR;
 uniform float BD;
+// Échelle : un mètre de vague garde la même taille à l'écran, où qu'elle casse. EC : facteur, distance de l'œil au bord.
+uniform vec2 EC;
 // MO : le modèle de déferlement de 16 vagues qui se suivent (0 A-frame, 1 sections, 2 gauche, 3 droite, 4 fermeture).
 uniform mat4 MO;
 float sn(vec2 p){return .65*vn(mat2(.8,.6,-.6,.8)*p)+.35*vn(mat2(.6,-.8,.8,.6)*p*2.1+7.3);}
 const float S=.02,D0=.6,G=9.81;
 float onsh(){return -WD.y*smoothstep(3.,14.,W);}
 float force(){return min(W/45.,1.3);}
-float pente(){return .72-.69*smoothstep(14.,18.,T);}
 // Le même point demande plusieurs fois le modèle et l'écart : le dernier résultat est gardé.
 float mK=-999.,mM=0.,eK=-999.,eX=0.,eE=0.;
 float modele(float k){
@@ -170,25 +173,24 @@ float retard(float x,float k,float m){
   return e;
 }
 // Festons du front de casse : presque aucun sur une belle gauche ou droite.
-float lisse(float k){float m=modele(k);return m>1.5&&m<3.5?.3:1.;}
+float lisse(float k){float m=modele(k);return m<.5||m>1.5&&m<3.5?.3:1.;}
 float ecart(float x,float k){
   if(k==eK&&x==eX)return eE;
   eK=k;eX=x;float mo=modele(k); if(mo>.5){eE=retard(x,k,mo);return eE;}
-  float dx=x-12.-22.*sin(k*2.4),e=abs(dx),c=1.-smoothstep(8.,11.,T);
-  if(c>0.){float m=999.,n=floor(dx/46.+.5);
-    for(int i=-1;i<2;i++){float j=n+float(i);m=min(m,abs(dx-46.*j-11.*sin(j*2.1+k*1.7))+8.+8.*sin(j*4.3+k*2.9));}
-    e=mix(e,m,c);}
+  float e=abs(x-12.-12.*sin(k*2.4)); // A-frame : un seul pic, les deux côtés pareils
   eE=e;return e;
 }
 // Où la crête casse (distance au bord), pour Z0 au pic. Gauche et droite partent de plus loin et déroulent sans se presser.
 float zCasse(float Z0,float x,float k){
   float mo=modele(k),e=max(ecart(x,k)-5.,0.);
-  if(mo<.5)return max(Z0-pente()*e,Z0*.42);
+  if(mo<.5)return max(Z0*1.12-max(ecart(x,k)-4.,0.),Z0*.36);
   if(mo>1.5&&mo<3.5)return max(Z0*1.15-.55*e,Z0*.5);
   return max(Z0-.72*e,Z0*.42);
 }
 // Pour la hauteur : l'épaule d'une belle gauche ou droite baisse plus doucement.
 float ecartH(float x,float k){float m=modele(k);return ecart(x,k)*(m>1.5&&m<3.5?.55:1.);}
+// La crête le long de la vague : 1,3 au pic partout. L'A-frame est un toit : le sommet au milieu, deux épaules droites qui descendent.
+float epaule(float x,float k){float e=ecartH(x,k);return modele(k)<.5?1.3*(.34+.66*exp(-(sqrt(e*e+16.)-4.)/34.)):1.+.3*exp(-pow(e/70.,2.));}
 // Relief de la crête : égal à 1 sauf pour la fermeture, bosselée.
 float bosses(float x,float k){return modele(k)>3.5?1.+.10*sin(x*.071+k*1.3+1.7*sin(x*.037-k))+.05*sin(x*.17-k*2.1+1.4*sin(x*.06+k)):1.;}`;
 const WAVE=`
@@ -250,12 +252,12 @@ float wave(vec2 p, float d, float st, float zb, float ph, float amp){
     // l'amas de mousse garde la hauteur de la crête, un peu plus haut au centre : jamais sous les épaules.
     // Il ne baisse qu'avec toute la vague, une fois qu'elle a cassé partout et qu'elle approche du bord.
     float dx=ecartH(p.x,floor(ph+.5)),Z0=clamp(62.+17.*HB*amp,75.,150.);
-    float haut=1.28*HB*amp*(1.+.5*steep)*(1.+.3*exp(-pow(dx/70.,2.)))*bosses(p.x,floor(ph+.5));
+    float haut=1.28*HB*amp*(1.+.5*steep)*epaule(p.x,floor(ph+.5))*bosses(p.x,floor(ph+.5));
     bore=.86*haut*prof*(1.05+.09*exp(-pow(dx/42.,2.))+.20*(.18+.20*sin(p.x*.11+t*.3)+.17*sin(p.x*.23-t*.4+2.)+.12*sin(p.x*.41+t*.6+4.)));
     float gros=max(smoothstep(4.,5.6,HB),1.-smoothstep(8.,11.,T)),creux=mix(mix(.36,.17,gros),.09,BD);gros=max(gros,BD);
     fond=mix(creux,1.,smoothstep(.44+.04*gros,.76+.20*gros,p.y/Z0))*mix(.6,1.,smoothstep(0.,.35*Z0,p.y));
   }
-  float y=mix(green*(1.+.3*DR*exp(-pow(ecartH(p.x,floor(ph+.5))/70.,2.)))*mix(1.,bosses(p.x,floor(ph+.5)),DR),bore,smoothstep(.35,1.,st))*fond;
+  float y=mix(green*mix(1.,epaule(p.x,floor(ph+.5)),DR)*mix(1.,bosses(p.x,floor(ph+.5)),DR),bore,smoothstep(.35,1.,st))*fond;
   // L'éclaboussure quand la lèvre retombe.
   y+=(1.-DR)*H*1.1*smoothstep(.2,.55,st)*(1.-smoothstep(.6,1.,st))*exp(-pow((d+.06)/.035,2.))*sn(vec2(p.x*.22,t*2.5))*smoothstep(6.,11.,T);
   float u2=fract(ph*1.73 - p.x*.0071 + .35*vn(p*.018));
@@ -265,7 +267,7 @@ float wave(vec2 p, float d, float st, float zb, float ph, float amp){
   float ck=force()*(.55+.45*onsh()); 
   if(ck>.05){ vec2 c=vec2(dot(p,WD), dot(p,vec2(-WD.y,WD.x)));
     y+=smoothstep(4.,90.,p.y)*ck*(sn(vec2(c.x*.11-t*.55, c.y*.045))*2.6*(1.-.5*st) + vn(vec2(c.x*.23-t*.8, c.y*.10+4.))*1.2); }
-  return y*smoothstep(-7.,6.+6.*H,p.y);
+  return y*smoothstep(-7.,6.+6.*H,p.y)*EC.x*(clamp(62.+17.*HB*amp,75.,150.)+EC.y);
 }
 // La lèvre se jette vers la plage (le haut de la vague passe devant son pied).
 float lipThrow(vec2 p, float d, float st, float amp){
@@ -389,7 +391,7 @@ void main(){
   float roll=smoothstep(.55,.95,st)*smoothstep(-.07,-.03,d0)*(1.-smoothstep(.05+.1*fn,.14+.16*fn,d0));
   // L'écume laissée derrière : elle reste plusieurs secondes, portée vers la plage, se troue puis disparaît.
   float age=fract(ph), sec=age*T, zm=zb*.95/max(amp,.5);
-  if(DR>.5){float id=floor(ph)+floor(CY.x);if(age>.25)zm=modele(id)<.5?max(62.+17.*HB*amp-pente()*max(ecart(p.x,id)-5.,0.),30.):zCasse(clamp(62.+17.*HB*amp,75.,150.),p.x,id);}
+  if(DR>.5){float id=floor(ph)+floor(CY.x);if(age>.25)zm=modele(id)<.5?max((62.+17.*HB*amp)*1.12-max(ecart(p.x,id)-4.,0.),30.):zCasse(clamp(62.+17.*HB*amp,75.,150.),p.x,id);}
   float zone=mix(st, 1.-smoothstep(.75*zm,1.05*zm,p.y), smoothstep(.25,.8,age));
   vec2 pd=p+vec2(0.,7.*(1.-exp(-sec/1.6)));
   float pat=zone>.01?mix(.55,fbt(pd*.13)*.55+fbt(pd*.5+3.)*.5,.25+.75*k):0.;
@@ -541,19 +543,19 @@ const crete=(()=>{const S=.02,D0=.6,G=9.81,pi2=6.28318,fr=Math.fround,ff=v=>v-Ma
   amp=mi(.28+.64*Math.hypot(a,b),.97,.68);return f+Math.atan2(b,a)/pi2+.19+.06*Math.sin(x*.026+z*.006+1)+.05*Math.sin(x*.011-z*.009+2.4);};
  // remplit lvD : pour chaque vague (la plus proche du bord d'abord), z, hauteur, âge ; rend les vagues à dessiner
  const bord=o=>{({TT,KX}=o.cp);CY=o.CY.map(fr);return Math.floor(phase(o.hx,0));};
- return Object.assign((o)=>{({TT,KX}=o.cp);CY=o.CY.map(fr);const{t,H,HB,T,W,wd,hx,pas}=o,on=-wd[1]*st(3,14,W),fo=Math.min(W/45,1.3),ck=fo*(.55+.45*on),k0=Math.floor(phase(hx,0)),R=LR.length,vues=[],bd=Math.min(1,Math.max(0,o.bd)),g0=Math.max(st(4,5.6,HB),1-st(8,11,T)),cr=(.36-.19*g0)*(1-bd)+.09*bd,gr=Math.max(g0,bd),pe=.72-.69*st(14,18,T),pc=1-st(8,11,T);
-  for(let l=0;l<LN;l++){const k=k0+l,id=((k%64)+64)%64,xp=12+22*Math.sin(k*2.4),mo=DEF.de(k),li=mo===2||mo===3?.3:1;lvK[l]=id*3.7;let z=0,vue=false;
+ return Object.assign((o)=>{({TT,KX}=o.cp);CY=o.CY.map(fr);const{t,H,HB,T,W,wd,hx,pas}=o,on=-wd[1]*st(3,14,W),fo=Math.min(W/45,1.3),ck=fo*(.55+.45*on),k0=Math.floor(phase(hx,0)),R=LR.length,vues=[],bd=Math.min(1,Math.max(0,o.bd)),g0=Math.max(st(4,5.6,HB),1-st(8,11,T)),cr=(.36-.19*g0)*(1-bd)+.09*bd,gr=Math.max(g0,bd);
+  for(let l=0;l<LN;l++){const k=k0+l,id=((k%64)+64)%64,xp=12+12*Math.sin(k*2.4),mo=DEF.de(k),li=mo===1||mo===4?1:.3;lvK[l]=id*3.7;let z=0,vue=false;
    for(let c=0;c<LC;c++){const x=(c-(LC-1)/2)*pas+hx;
     if(!c){const C=Math.max(k-CY[0]-x*KX[0]-.3,0)*G*S*T*.5;z=Math.min(420,Math.max(-5,(C*C/G-D0)/S));if(l>2&&z>260+4*HB)break;} // trop au large : rien à dessiner
     for(let i=c?2:6;i--;){const a=phase(x,z+1),b=phase(x,z-1);z+=Math.max(-20,Math.min(20,(k-phase(x,z))*2/Math.max(a-b,.004)));}
     z=Math.max(-10,Math.min(440,z));phase(x,z);
-    const Z0=Math.max(75,Math.min(150,62+17*HB*amp)),dx=mo?DEF.retard(x,k,mo):ecart(x-xp,k,pc),zb=mo?DEF.zone(Z0,dx,mo):Math.max(Z0-pe*Math.max(dx-5,0),Z0*.42),dh=li<1?dx*.55:dx,
+    const Z0=Math.max(75,Math.min(150,62+17*HB*amp)),dx=mo?DEF.retard(x,k,mo):Math.abs(x-xp),zb=mo?DEF.zone(Z0,dx,mo):Math.max(Z0*1.12-Math.max(dx-4,0),Z0*.36),dh=mo===2||mo===3?dx*.55:dx,
      q=(Math.sqrt(G*(S*(zb+li*(1.1*Math.sin(x*.19+id*2.7)+.8*Math.sin(x*.37-id*1.9)))+D0))-Math.sqrt(G*(S*Math.max(z,0)+D0)))*2/(G*S)/(.4+.95*Math.sqrt(HB)),s=Math.min(1,Math.max(0,q)),
-     ha=1.28*HB*amp*(1.5-.5*st(zb,zb+40+25*H,z))*(1+.3*Math.exp(-dh*dh/4900))*DEF.bosses(x,k,mo),
+     ha=1.28*HB*amp*(1.5-.5*st(zb,zb+40+25*H,z))*(mo?1+.3*Math.exp(-dh*dh/4900):1.3*(.34+.66*Math.exp(-(Math.sqrt(dh*dh+16)-4)/34)))*DEF.bosses(x,k,mo),
      bo=.5+.20*Math.sin(x*.11+t*.3)+.17*Math.sin(x*.23-t*.4+2)+.12*Math.sin(x*.41+t*.6+4);
     let Y=mi(ha,ha*(1.05+.09*Math.exp(-dh*dh/1764)+.2*(bo-.32)),st(.35,1,s))*mi(cr,1,st(.44+.04*gr,.76+.20*gr,z/Z0))*mi(.6,1,st(0,.35*Z0,z));
     if(ck>.05&&q>-3&&q<29){const a=x*wd[0]+z*wd[1],b=-x*wd[1]+z*wd[0];Y+=st(4,90,z)*ck*(sn(a*.11-t*.55,b*.045)*2.6*(1-.5*s)+vn(a*.23-t*.8,b*.1+4)*1.2);}
-    Y*=st(-7,6+6*H,z);
+    Y*=st(-7,6+6*H,z)*o.ec[0]*(Z0+o.ec[1]);
     if(z>3&&q>-2.6&&q<28)vue=true;
     for(let r=0,i=(l*R*LC+c)*4;r<R;r++,i+=LC*4){lvD[i]=z;lvD[i+1]=Y;lvD[i+2]=q;lvD[i+3]=x;}}
    if(vue)vues.unshift(l);}
@@ -728,9 +730,10 @@ let camT=0;function draw(t){if(!pret)return;camera(Math.min(100,(t-camT)*1000));
  else CY=CY.map((c,i)=>c+Math.min(.1,Math.max(0,t-last))/cp.TT[i]);last=t;
  const k=innerWidth/868*Math.min(devicePixelRatio||1,2)*qual,w=868*k|0,h=HC*k|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
  gl.clearColor(0,0,0,0);gl.clear(16640);const L=lumiere(),W=at(vents1,shown),d=norm([at(DV.map(v=>v[0]),shown),at(DV.map(v=>v[1]),shown)]);
- DEF.suit(crete.bord({cp,CY,hx:maille()}),-d[1]*ss(3,14,W),W);
+ DEF.suit(crete.bord({cp,CY,hx:maille()}),-d[1]*ss(3,14,W),W,T);
  const clean=()=>{for(let i=0;i<6;i++)gl.disableVertexAttribArray(i);},at2=(p,n,b,z)=>{const l=gl.getAttribLocation(p,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.bindBuffer(34962,b);gl.vertexAttribPointer(l,z,5126,false,0,0);};
- const reg=(p,g)=>{gl.useProgram(p);const U=n=>gl.getUniformLocation(p,n);gl.uniform1f(U('t'),t);gl.uniform2fv(U('WD'),d);gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);gl.uniformMatrix4fv(U('MO'),false,DEF.mo);
+ const ey=32-32*niveau(shown)-eye[2],ec=[ECH(zc)*Math.pow(Math.max(.05,casse(H,T))/1.8,zc<1?0:.27*(zc-1))/(93-eye[2]),ey];
+ const reg=(p,g)=>{gl.useProgram(p);const U=n=>gl.getUniformLocation(p,n);gl.uniform1f(U('t'),t);gl.uniform2fv(U('WD'),d);gl.uniform4fv(U('TT'),cp.TT);gl.uniform4fv(U('KX'),cp.KX);gl.uniform4fv(U('CY'),CY);gl.uniformMatrix4fv(U('MO'),false,DEF.mo);gl.uniform2fv(U('EC'),ec);
   gl.uniform1f(U('DR'),window.__levre?1:0);gl.uniform1f(U('BD'),Math.min(1,Math.max(0,zc-1)));gl.uniform1f(U('OX'),g===nearG?maille():0);gl.uniform1f(U('HX'),maille());gl.uniform1f(U('TZ'),22-32*niveau(shown));gl.uniform1f(U('H'),H*(SR.on?.12:1));gl.uniform1f(U('HB'),casse(H,T)*(SR.on?.3:1));gl.uniform1f(U('T'),T);gl.uniform1f(U('W'),W);gl.uniform3fv(U('eye'),eye);gl.uniformMatrix4fv(U('m'),false,MV);gl.uniform2fv(U('dim'),g.dim);gl.uniform3fv(U('JR'),L.jr);gl.uniform3fv(U('HZ'),L.hz);gl.uniform1f(U('GR'),L.gris);
   gl.activeTexture(33987);gl.bindTexture(3553,p===sim?null:g.tx[0].t);gl.activeTexture(33988);gl.bindTexture(3553,p===sim?null:g.tx[1].t);gl.activeTexture(33986);gl.bindTexture(3553,grain);gl.activeTexture(33984);gl.uniform1i(U('tA'),3);gl.uniform1i(U('tB'),4);gl.uniform1i(U('grain'),2);return U;};
  for(const g of [seaG,nearG]){clean();const U=reg(sim,g);at2(sim,'a',g.vb,2);at2(sim,'u',g.ub,2);gl.disable(3042);gl.disable(2929);gl.viewport(0,0,...g.dim);g.tx.forEach((x,i)=>{gl.bindFramebuffer(36160,x.f);gl.uniform1f(U('pass'),i);gl.drawArrays(0,0,g.dim[0]*g.dim[1]);});gl.bindFramebuffer(36160,null);}
@@ -742,7 +745,7 @@ let camT=0;function draw(t){if(!pret)return;camera(Math.min(100,(t-camT)*1000));
  gl.enable(3042);gl.blendFuncSeparate(770,771,1,771);
  for(const g of [seaG,nearG]){clean();const U=reg(sea,g);gl.uniform1i(U('eau'),14);gl.uniform1i(U('ecm'),15);gl.uniform1f(U('hole'),g===seaG?1:0);at2(sea,'a',g.vb,2);at2(sea,'u',g.ub,2);at2(sea,'g',g.gb,2);gl.bindBuffer(34963,g.ib);gl.drawElements(4,g.n,5123,0);}
  if(SR.on){clean();SR.dessine(gl,{t,HB:Math.max(.3,casse(H,T)),T,W,onsh:-d[1],zb:rupture(casse(H,T),1),TZ:22-32*niveau(shown),x0:10+cx,eye,m:MV,JR:L.jr,HZ:L.hz,px:h*FY*.5});}
- if(window.__levre)nappe(reg,clean,at2,{bd:zc-1,t,cp,CY,H,HB:casse(H,T),T,W,wd:d});
+ if(window.__levre)nappe(reg,clean,at2,{ec,bd:zc-1,t,cp,CY,H,HB:casse(H,T),T,W,wd:d});
  gl.depthMask(false);if(H>.2&&!SR.on&&!window.__levre){clean();const U=reg(emb,nearG);gl.uniform1f(U('px'),h*FY*.5);at2(emb,'a',eb,3);at2(emb,'u',eu,2);gl.drawArrays(0,0,EN);}
  gl.depthMask(true);}
 // Préparation morceau par morceau, notée avant chaque étape (journal gardé après un plantage).
@@ -759,7 +762,7 @@ return{draw,oyats,demarre,choisis,zoom,vise,za:()=>za,vise,ecrit,moins:m=>{qual=
 let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1;
 function cale(){shown=hour;houle=at(HO,shown);periode=at(PE,shown);vents1=wind.slice();}
 // La journée de l'appli. Nouveau jour ou nouveau spot : on s'y met d'un coup, sinon tout glisse en douceur.
-window.maj=d=>{const neuf=d.cle!==window.cle;window.cle=d.cle;cover=d.cover;rain=d.rain;wind=d.wind;gust=d.raf||d.wind.map(v=>v*1.4);dir=d.dir;HO=d.h;PE=d.p;RISE=d.lever;SET=d.coucher;FA=d.face;MAR=d.maree;vents();M.vise();if(neuf){hour=d.heure;cale();}demande=d.ville||'';if(prete)M.choisis(demande);};
+window.maj=d=>{const neuf=d.cle!==window.cle;window.cle=d.cle;cover=d.cover;rain=d.rain;wind=d.wind;gust=d.raf||d.wind.map(v=>v*1.4);dir=d.dir;HO=d.h;PE=d.p;RISE=d.lever;SET=d.coucher;FA=d.face;MAR=d.maree;COEF=d.coef||70;vents();M.vise();if(neuf){hour=d.heure;cale();}demande=d.ville||'';if(prete)M.choisis(demande);};
 let demande='',prete=false;
 window.heure=h=>{hour=h;};window.tourne=a=>{if(M.za()<.3)tourV-=a;};window.zoom=v=>M.zoom(v);window.longe=d=>{elan(0);long(d);};window.lance=v=>elan(v);
 addEventListener('resize',()=>{mesure();taille();n+=n%2;});
