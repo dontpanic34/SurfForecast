@@ -8,4 +8,5 @@ for f in glob.glob('nuages/*.png'):
     im=Image.open(f)
     if n(f)=='g9':a=np.array(im);a[...,:3]=(252,247,230);im=Image.fromarray(a)
     o=io.BytesIO();im.save(o,'WEBP',quality=84);b[n(f)]=u(o.getvalue())
+for f in glob.glob('persos/*.png'):o=io.BytesIO();Image.open(f).save(o,'WEBP',quality=86);b[n(f)]=u(o.getvalue())
 h=open('maq.html').read();open('vue-2d-estampe.html','w').write(h.replace('__I__',json.dumps(b)));print(len(b))

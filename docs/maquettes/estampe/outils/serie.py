@@ -3,7 +3,7 @@
 import numpy as np,sys,os
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from tailles2 import prend,doux
-from surfeur import surfeur
+from efface import efface
 HZ,OEIL=227,4.42;W,H=1248,832
 def lit(f):return np.array(Image.open(f).convert('RGB'),float)
 CALME,MOUT=lit('decor-sans-vagues.png'),lit('decor-onshore-sans-vagues.png')
@@ -86,6 +86,6 @@ if __name__=='__main__':
     for j,(cle,nom,pt,gr) in enumerate(VENTS):
         if qui and cle not in qui:continue
         for i,m in enumerate(T):
-            im=scene(pt,gr,m,cle);surfeur(im.crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-{int(m*10):02d}.webp',quality=76)
+            im=scene(pt,gr,m,cle);efface(im.crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-{int(m*10):02d}.webp',quality=76)
             g=CIEL.copy();g.paste(im,(0,0),im);x,y=i*(w+6),j*(h+28);d.text((x+5,y+2),f'{nom} {m} m'.replace('.',','),font=F,fill='white');c.paste(g.crop((0,0,W,780)).resize((w,h),3),(x,y+28))
     c.save('serie-'+(qui[0] if qui else 'tout')+'.png')
