@@ -7,41 +7,29 @@ Cadrage : vue de la dune, marée moyenne, sable sur le cinquième du bas, surfeu
 - Une seule vague isolée, tube parfait vert émeraude ; mousse en explosion ; la 3 ressemble à une tempête en pleine mer.
 - Bon repère : pied de la vague à 60 % de la hauteur de l'image, 1 m = un tiers de la hauteur du surfeur, 2 m = deux tiers, 3,5 m = un peu plus que le surfeur.
 
-## Textes pour Gemini, une image à la fois
+## Photo de base : `2m-glassy.webp` (Gemini, 30 décembre)
+Demandée à 1 m, elle fait environ 2,3 m mesurée par rapport au surfeur : elle devient la photo 2 m sans vent, et la base de toutes les autres (sauf avis contraire du propriétaire). Image 1248 x 831, horizon à 219, pied de la vague à 441, 1 m = 23 points à cet endroit.
 
-### 1. Joindre l'image 1 de ChatGPT, et si possible une vraie photo de line-up des Landes
+## Textes suivants, chacun en joignant `2m-glassy.webp`
+
+### 2 m, offshore fort
 
 ```text
-La première image jointe sert seulement pour le décor : garde la plage, l'herbe, le surfeur, l'horizon, la lumière, le ciel et le cadrage exactement pareils. Efface toute la mer et refais-la entièrement : les vagues de cette image sont fausses, ne t'en inspire pas. S'il y a une deuxième image, c'est une vraie photo : inspire-toi de ses vagues et de sa couleur d'eau.
-
-Je veux une vraie photo de plage des Landes un jour ordinaire, prise au téléobjectif depuis la dune, comme une photo de webcam ou de reportage. Pas une illustration, pas une photo de magazine.
-
-TAILLE DES VAGUES
-Le surfeur est beaucoup plus près que les vagues, donc elles paraissent petites par rapport à lui. Vagues de 1 mètre : la vague qui casse ne dépasse pas un tiers de la hauteur du surfeur sur l'image. Son pied est à 60 % de la hauteur de l'image en partant du haut.
-
-FORME DU LINE-UP
-Des lignes de vagues longues et basses, parallèles à la plage, qui traversent toute la largeur de l'image. Elles cassent à deux ou trois endroits différents, avec des épaules vertes entre les parties cassées. Pas une seule grosse vague isolée au centre, pas de tube parfait. Derrière, deux ou trois lignes de la même houle, de plus en plus fines vers l'horizon. Devant, une petite ligne de mousse basse qui avance vers le sable.
-
-MOUSSE
-Une bande blanche basse et irrégulière, à peine plus haute que la vague, qui laisse derrière elle une traînée d'écume. Pas d'explosion, pas de gerbe.
-
-EAU
-Gris-vert à bleu-gris, un peu trouble et sableuse près du bord. Pas de vert émeraude, pas de couleurs saturées. Aucun vent : surface lisse et satinée, mais pas un miroir parfait, pas de grand reflet de la vague.
-
-Personne dans l'eau. Marée moyenne, bord de l'eau au même endroit que sur l'image.
+Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, mêmes vagues à la même place et à la même taille, même couleur d'eau. Change seulement le vent : vent fort qui souffle de la terre vers le large.
+Un voile d'embruns fin part de la crête de chaque vague vers l'arrière, vers l'horizon, sur toutes les lignes. Les faces des vagues sont un peu plus creuses et bien lisses. Petites rides sombres et fines sur toute l'eau, aucun mouton. Les herbes penchent vers la mer. Pas d'explosion de mousse, pas de tube géant.
 ```
 
-### 2. Ensuite, même conversation : 2 m, offshore fort
+### 1 m, sans vent
 
 ```text
-Garde cette image : même décor, même surfeur, même cadrage, même bord de l'eau, même couleur d'eau. Change toute la mer : houle de 2 mètres avec un vent fort qui souffle de la terre vers le large.
-Les vagues qui cassent font deux tiers de la hauteur du surfeur sur l'image, pas plus. Leur pied reste à 60 % de la hauteur de l'image. Toutes les lignes, jusqu'à l'horizon, grandissent dans la même proportion. Elles restent longues, parallèles et bien rangées, et cassent à deux ou trois endroits, un peu plus creuses. Un voile d'embruns fin part de chaque crête vers l'horizon. Petites rides sombres sur l'eau, aucun mouton. Deux lignes de mousse entre les vagues et le bord. Herbes penchées vers la mer. Pas de tube géant, pas d'explosion de mousse.
+Garde exactement cette photo : même décor, même surfeur, même cadrage, même bord de l'eau, même couleur d'eau, même style de vagues. Change seulement la taille de la houle : toutes les vagues, du bord jusqu'à l'horizon, sont deux fois plus petites en hauteur.
+La vague principale garde son pied au même endroit, mais ne dépasse pas un quart de la hauteur du surfeur sur l'image. Elle casse doucement, avec une mousse basse. La ligne de derrière ne casse plus, celles du fond se devinent à peine. Devant, la mousse est toute petite et il y a beaucoup moins d'écume. Aucun vent, surface lisse et satinée, pas un miroir.
 ```
 
-### 3. Puis : 3,5 m, onshore fort
+### 3,5 m, onshore fort
 
 ```text
-Reprends la première image, celle à 1 mètre : même décor, même surfeur, même cadrage, même bord de l'eau. Change toute la mer : houle de 3,5 mètres avec un vent fort qui souffle du large vers la plage.
-Les plus grosses vagues font à peine plus que la hauteur du surfeur sur l'image, et leur sommet reste nettement sous l'horizon. Quatre ou cinq lignes irrégulières se suivent, qui cassent et s'écroulent un peu partout sur la largeur, dont une ou deux loin au large. Entre elles et la plage, plusieurs bandes de mousse, avec de l'eau brune et sableuse visible entre les bandes. Surface hachée, petits moutons. Horizon droit. Herbes penchées vers la terre.
+Garde exactement cette photo pour le décor : même plage, même surfeur, même cadrage, même bord de l'eau. Change toute la mer : houle de 3,5 mètres avec un vent fort qui souffle du large vers la plage.
+Les plus grosses vagues sont une fois et demie plus hautes que la vague principale de cette photo, pas plus : à peu près la hauteur du surfeur sur l'image. Leur sommet reste nettement sous l'horizon. Quatre ou cinq lignes irrégulières se suivent, qui s'écroulent un peu partout sur la largeur, dont une ou deux loin au large. Entre elles et la plage, plusieurs bandes de mousse, avec de l'eau brune et sableuse visible entre les bandes. Surface hachée, petits moutons, eau plus grise. Horizon droit. Les herbes penchent vers la terre.
 C'est un mauvais jour de surf sur une plage des Landes, pas une tempête en pleine mer : pas de vague géante, pas de murs d'eau, pas d'embruns partout.
 ```
