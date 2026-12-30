@@ -1,5 +1,22 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -53,6 +70,11 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
     val cam = cams[index.coerceIn(0, cams.lastIndex)]
     val camState = rememberUpdatedState(cam)
     val countState = rememberUpdatedState(cams.size)
+    // Webcam qui tourne : « Vagues seulement » (`camvagues.js`), choix gardé pour chaque caméra.
+    val rotating = CamWaves.cams[cam.pageUrl]
+    var waves by remember(cam.pageUrl) { mutableStateOf(CamWaves.load(prefs.getString(camWavesKey(cam.pageUrl), ""))) }
+    var panelOpen by remember(cam.pageUrl) { mutableStateOf(false) }
+    var camStatus by remember(cam.pageUrl) { mutableStateOf(listOf("direct", "0", "")) }
 
     val webView = remember {
         WebView(context).apply {
@@ -82,6 +104,7 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                     super.onPageFinished(view, url)
                     val c = camState.value
                     view?.evaluateJavascript(if (c.isViewsurfPlayer) SurfWebcamHelper.VIEWSURF_START_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS, null)
+                    if (view != null) CamWaves.cams[c.pageUrl]?.let { view.evaluateJavascript(camWavesJs(context, it), null) }
                 }
             }
         }
@@ -156,14 +179,43 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         if (webView.url != cam.pageUrl) webView.loadUrl(cam.pageUrl)
     }
 
-    Box(modifier = modifier.background(Color.Black)) {
-        AndroidView(modifier = Modifier.fillMaxSize(), factory = {
+    if (rotating != null && (waves.on || panelOpen)) LaunchedEffect(cam.pageUrl, waves, panelOpen) {
+        while (true) {
+            // Le zoom est relu à chaque fois : seule la partie visible de l'image compte.
+            val w = frame.width.takeIf { it > 0 } ?: 1
+            webView.evaluateJavascript(
+                "(function(){if(!window.CamVagues)return '';CamVagues.regle(${waves.on},${waves.from},${waves.to},${webView.scaleX},${webView.translationX / w},$panelOpen);return CamVagues.etat();})()"
+            ) { r ->
+                val p = r.orEmpty().trim('"').split(";")
+                if (p.size == 3) camStatus = p
+            }
+            kotlinx.coroutines.delay(700)
+        }
+    } else if (rotating != null) LaunchedEffect(cam.pageUrl, waves) {
+        camStatus = listOf("direct", "0", "")
+        webView.evaluateJavascript("window.CamVagues&&CamVagues.regle(false,0,1,1,0,false)", null)
+    }
+
+    Box(modifier = modifier.background(Color.Black).clipToBounds()) {
+        // Panneau ouvert : l'image monte un peu, la mer reste visible au-dessus.
+        AndroidView(modifier = Modifier.fillMaxSize().offset(y = if (panelOpen) (-30).dp else 0.dp), factory = {
             (frame.parent as? ViewGroup)?.removeView(frame)
             frame
         })
         val chip = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xB3081018)).padding(horizontal = 7.dp, vertical = 3.dp)
-        // Point rouge : en direct. En bas au milieu, un trait par caméra ; « 1/3 » en haut à droite.
-        Box(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp).size(10.dp).clip(RoundedCornerShape(50)).background(Color(0xFFFF453A)))
+        // En haut à gauche : direct (point rouge) ou retard de ce qu'on regarde (point bleu).
+        val delayed = waves.on && camStatus[0] in listOf("rejoue", "cherche", "avance")
+        Row(modifier = Modifier.align(Alignment.TopStart).padding(8.dp).then(chip), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(if (delayed) Color(0xFF7CC7F0) else Color(0xFFFF453A)))
+            Text(if (waves.on) CamWaves.label(camStatus[0], camStatus[1].toIntOrNull() ?: 0) else "Direct", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        }
+        if (rotating != null && panelOpen) {
+            CamWavesPanel(rotating, waves, camStatus[2].toFloatOrNull(), Modifier.align(Alignment.BottomCenter),
+                onChange = { waves = it }, onSave = { prefs.putString(camWavesKey(cam.pageUrl), waves.save()) }, onClose = { panelOpen = false })
+            return@Box
+        }
+        if (rotating != null) Text("↔", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = if (waves.on) Color(0xFF8FD8FF) else Color.White,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 80.dp, bottom = 3.dp).clickable { panelOpen = true }.padding(6.dp))
         Text("⛶", fontSize = 17.sp, color = Color.White,
             modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).clickable { onFullscreen() }.padding(6.dp))
         // Image figée : recharge la caméra affichée, sans toucher au zoom.
@@ -196,4 +248,64 @@ private fun restoreCamZoom(v: WebView, prefs: KeyValueStore, url: String) {
     v.scaleX = scale; v.scaleY = scale
     v.translationX = (parts.getOrNull(1) ?: 0f) * (frame?.width ?: 0)
     v.translationY = (parts.getOrNull(2) ?: 0f) * (frame?.height ?: 0)
+}
+
+private fun camWavesKey(url: String) = "cam_waves_$url"
+
+/** Le script et ses images repères, donnés au lecteur une fois la page chargée. */
+private fun camWavesJs(context: android.content.Context, cam: RotatingCam): String {
+    val script = context.assets.open("camvagues.js").use { it.readBytes().decodeToString() }
+    val marks = android.util.Base64.encodeToString(context.assets.open(cam.marks).use { it.readBytes() }, android.util.Base64.NO_WRAP)
+    return "$script\nCamVagues.charge('data:image/png;base64,$marks',${cam.positions},${cam.total});"
+}
+
+/** La plage entière, deux poignées pour la zone gardée, et le choix Direct ou Vagues seulement. */
+@Composable
+private fun CamWavesPanel(cam: RotatingCam, waves: CamWaves, seen: Float?, modifier: Modifier, onChange: (CamWaves) -> Unit, onSave: () -> Unit, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val strip = remember(cam) { context.assets.open(cam.strip).use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }
+    val now = rememberUpdatedState(waves)
+    val blue = Color(0xFF7CC7F0)
+    val shade = Color(0xB807121A)
+    Column(modifier = modifier.fillMaxWidth().background(Brush.verticalGradient(0f to Color.Transparent, 0.3f to Color(0xE007121A)))
+        .pointerInput(Unit) { detectDragGestures { _, _ -> } }.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp)) {
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth().height(38.dp)) {
+            val w = maxWidth
+            Image(strip, contentDescription = "Toute la plage", contentScale = ContentScale.FillBounds, modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp)))
+            if (waves.on) {
+                Box(modifier = Modifier.width(w * waves.from).fillMaxHeight().background(shade))
+                Box(modifier = Modifier.align(Alignment.CenterEnd).width(w * (1f - waves.to)).fillMaxHeight().background(shade))
+            }
+            Box(modifier = Modifier.offset(x = w * waves.from).width(w * (waves.to - waves.from)).fillMaxHeight()
+                .border(2.dp, if (waves.on) blue else blue.copy(alpha = 0.45f), RoundedCornerShape(5.dp)))
+            // Ce que la webcam montre en ce moment.
+            if (seen != null) Box(modifier = Modifier.offset(x = w * seen.coerceIn(0f, 1f) - 1.dp).width(3.dp).fillMaxHeight().background(Color(0xFFFF453A)))
+            for (left in listOf(true, false)) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.offset(x = w * (if (left) waves.from else waves.to) - 18.dp).width(36.dp).fillMaxHeight()
+                    .pointerInput(left) {
+                        detectDragGestures(onDragEnd = onSave, onDragCancel = onSave) { change, drag ->
+                            change.consume()
+                            val c = now.value.copy(on = true)
+                            val dx = drag.x / w.toPx()
+                            onChange(if (left) c.moveFrom(c.from + dx) else c.moveTo(c.to + dx))
+                        }
+                    }) {
+                    Box(modifier = Modifier.width(9.dp).height(26.dp).clip(RoundedCornerShape(5.dp)).background(Color(0xFF07121A)).padding(1.5.dp).clip(RoundedCornerShape(4.dp)).background(blue))
+                }
+            }
+        }
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val pick = { on: Boolean -> onChange(now.value.copy(on = on)) }
+            CamPill("Direct", !waves.on) { pick(false) }
+            CamPill("Vagues seulement", waves.on) { pick(true) }
+            Spacer(modifier = Modifier.weight(1f))
+            CamPill("OK", false) { onSave(); onClose() }
+        }
+    }
+}
+
+@Composable
+private fun CamPill(text: String, on: Boolean, onClick: () -> Unit) {
+    Text(text, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = if (on) Color(0xFF06202E) else Color.White,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) Color(0xFF8FD8FF) else Color(0x2EFFFFFF)).clickable { onClick() }.padding(horizontal = 11.dp, vertical = 5.dp))
 }

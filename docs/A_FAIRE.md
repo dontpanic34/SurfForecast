@@ -18,6 +18,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 - L'échelle de la vue Dune (1,25), la fluidité et le mouvement des quatre vagues.
 - L'amplitude de la marée selon le coefficient.
+- « Vagues seulement » (webcam 1/3 de Montalivet) : attend son accord pour un APK, puis à juger sur téléphone, de jour et à la tombée de la nuit.
 - Le nouvel A-frame, mélange des deux essais : le juger en mouvement.
 
 ## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone

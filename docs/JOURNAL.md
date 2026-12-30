@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## 30 décembre : webcam de Montalivet, « Vagues seulement » (branche de travail, pas d'APK)
+
+État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Compilation et tests passent. Le script a été essayé avec le vrai lecteur et le vrai direct, sur ordinateur, puis simulé sur des heures (`docs/outils-webcam/simule.js`) : jamais d'image hors zone, retard de 2 min au plus avec la zone de départ. Pas vus : le panneau dans l'appli, le téléphone, la vraie nuit, la pluie.
+
+- La caméra 1/3 tourne et filme parfois la dune ou le parking. Bouton ↔ : la plage entière avec deux poignées, « Direct » ou « Vagues seulement », OK. Choix gardé pour cette caméra (`cam_waves_…`). Au départ : Direct.
+- Quand la caméra sort de la zone, `camvagues.js` rejoue le dernier passage dans la zone puis revient au direct. Il recule dans ce que le lecteur garde déjà : rien n'est enregistré sur le téléphone. Retard affiché : 1 min 20 à 2 min environ avec la zone de départ.
+- L'endroit est reconnu en comparant le sable et les barrières à 19 images repères (`cam_montalivet_reperes.png`), prises le 30 décembre. Image méconnaissable : direct normal, sans rien deviner. Si la plage change beaucoup (tempête, travaux), refaire les repères avec `docs/outils-webcam/` (`suit.py`, puis `atlas.py`, et reporter les positions dans `CamWaves.kt`).
+- Seule la partie visible après zoom compte pour la zone.
+- Le point rouge passe en haut à gauche avec le mot « Direct », pour toutes les caméras (maquette). Plein écran inchangé : toujours le direct.
+- Bande libre de la maquette : pas codée, à sa demande.
+
 ## 30 décembre : webcam, journal et houle secondaire (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation et tests. Pas essayé sur téléphone.
