@@ -1,8 +1,8 @@
 # Journal des modifications
 
-## 30 décembre : webcam, glisser sur l'image et heure de tournage (branche de travail, pas d'APK)
+## 30 décembre : webcam, glisser sur l'image et heure de tournage (APK)
 
-État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Pas vu sur téléphone.
+État : poussé sur `unified` (APK), pas sur le site. Pas vu sur téléphone.
 
 - En mode « Vagues seulement », glisser à l'horizontale promène dans les 2 dernières minutes de la webcam qui tourne ; en lâchant, la vidéo repart de là, et reste dans la zone gardée. Zoomé, glisser à la verticale déplace l'image. En mode « Direct », rien ne change.
 - La double flèche disparaît : la pastille en haut à gauche (« Direct ▾ », « Vagues · il y a X s ▾ ») ouvre les réglages. Une aide « Glisse pour regarder la plage » s'affiche jusqu'au premier glissement.
