@@ -1,0 +1,14 @@
+<meta charset="utf-8">
+<style>body{margin:0;background:#0b1720;font:700 13px Roboto,Inter,sans-serif;color:#fff;width:400px}h3{margin:12px 12px 6px;font-size:13.5px}.r{display:flex;gap:8px;padding:0 10px}
+.c{position:relative;width:186px;height:104px;border-radius:12px;background:linear-gradient(#8a7150,#77603f);text-align:center;text-shadow:0 1px 3px #000d,0 0 2px #000}
+.c small{position:absolute;left:0;right:0;font-size:10.5px}.h{position:absolute;font-size:15px;width:60px}.h.g{color:#aab8c0}.h.y{color:#ffe08a}
+.b{position:absolute;left:46px;top:43px;width:92px;height:15px;border:1.5px solid #fff;border-radius:9px;background:#0c1c26;overflow:hidden;font-size:11px;line-height:15px}.b u{position:absolute;left:0;top:0;bottom:0;background:#5b8fa8}.b b{position:relative}
+.k{position:absolute;left:146px;top:43px;font-size:13px}.a{position:absolute;left:12px;top:36px;filter:drop-shadow(0 1px 1.5px #000c)}.t{position:absolute;left:10px;top:8px;font-size:11px;color:#cfe}</style><script>
+const L='stroke-linecap="round" stroke-linejoin="round" fill="none"',bleu='#8fd8ff';
+const f={
+'Aujourd’hui : la même que le vent':u=>`<svg width="28" height="28" viewBox="-14 -14 28 28"><path transform="rotate(${u?45:135})" d="M0-12L7 9L0 5L-7 9Z" fill="#fff" stroke="#123"/></svg>`,
+'A. Double chevron':u=>`<svg width="28" height="30" viewBox="-14 -15 28 30"><g transform="scale(1 ${u?1:-1})"><path d="M-8-1L0-9L8-1" stroke="#fff" stroke-width="3.6" ${L}/><path d="M-8 9L0 1L8 9" stroke="${bleu}" stroke-width="3.6" ${L}/></g></svg>`,
+'B. La mer qui monte ou descend':u=>`<svg width="30" height="30" viewBox="-15 -15 30 30"><g transform="translate(0 ${u?-2:-3})"><path d="${u?'M0 5V-9M-6-3L0-9L6-3':'M0-10V4M-6-2L0 4L6-2'}" stroke="#fff" stroke-width="3" ${L}/></g><path d="M-13 11q3.2-4 6.5 0t6.5 0t6.5 0t6.5 0" stroke="${bleu}" stroke-width="3" ${L}/></svg>`,
+'C. Triangle plein, tout simple':u=>`<svg width="28" height="28" viewBox="-14 -14 28 28"><path transform="scale(1 ${u?1:-1})" d="M0-8L9 7H-9Z" fill="${bleu}" stroke="${bleu}" stroke-width="3" stroke-linejoin="round"/></svg>`};
+for(const n in f){document.write('<h3>'+n+'</h3><div class=r>');for(const u of[1,0])document.write(`<div class=c><small style="top:4px">Haute</small><div class="h ${u?'g':'g'}" style="left:36px;top:19px">10:01</div><div class="h ${u?'y':'g'}" style="left:94px;top:19px">22:35</div><div class=a>${f[n](u)}</div><div class=b><u style="width:${u?35:60}%"></u><b>${u?'4 h 10':'2 h 20'}</b></div><div class=k>66</div><div class="h g" style="left:36px;top:63px">3:22</div><div class="h ${u?'g':'y'}" style="left:94px;top:63px">15:57</div><small style="bottom:4px">Basse</small></div>`);document.write('</div>')}
+document.write('<div class=r style="margin:6px 0 10px"><div style="width:186px;text-align:center">Monte</div><div style="width:186px;text-align:center">Descend</div></div>')</script>

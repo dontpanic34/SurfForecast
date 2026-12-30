@@ -8,6 +8,9 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Aucune photo vue de la dune dans l'appli : seulement des vagues détourées vues de près et des plans d'eau (`bg_*.webp`).
 - Proposé : 27 photos générées, un seul cadrage. Plat (2 : lisse, ridé) ; 0,5, 1, 1,5, 2,5 et 3,5 m, chacune en glassy, offshore fort, vent de travers, onshore modéré, onshore fort (25). Commencer par 3 essais.
 
+## Flèche de la marée (30 décembre, trois propositions montrées, attend son choix)
+- Sa demande : elle ressemble trop à celle du vent. `docs/maquettes/fleche-maree.html` : A double chevron, B la mer avec une flèche, C triangle. Conseillé : B.
+
 ## Webcam qui tourne : choisir où regarder (30 décembre, « Vagues seulement » codé, APK 1026 ; il en est content)
 - Sa demande : la caméra 1/3 de Montalivet tourne et filme parfois la dune ; pouvoir choisir où regarder, 40 s de retard acceptées.
 - Maquette `docs/maquettes/webcam/choisir-ou-regarder.html` (les images `FOND` et `PANO` sont à remettre : sa capture et la photo panoramique) : bande à glisser, mode « Vagues seulement » entre deux poignées, retard affiché.
