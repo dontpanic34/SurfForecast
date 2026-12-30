@@ -284,3 +284,5 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - `docs/maquettes/estampe/tailles.py` en tire 0,5 / 1,5 / 2 / 2,5 m (`planche.webp`), décor au pixel près ; attend son avis. Le 0,5 m ressemble plutôt à 0,7 m.
 - À générer : offshore fort, vent de travers, onshore modéré, onshore fort ; puis mer plate et 3 à 3,5 m. Le bouton 2D / 3D vient après.
 - Essai avec un surfeur dans le tube et un longboardeur en hang five : raté, abandonné (« pas ouf tant pis »). La deuxième vague de cet essai est gardée, sans les surfeurs : `1m-sans-vent-2-vagues.webp`, proposée comme nouvelle base, attend son avis.
+- Offshore fort reçu (`1m-offshore-fort.webp`), décor identique au sans vent. `tailles.py` refait : les deux vagues grandissent, la principale passe devant ; 1,5 et 2 m sont maintenant à la vraie proportion (la première planche les faisait trop petites). À 2 m la deuxième vague est presque cachée. Au-delà de 2 m, il faut une image à part. Prochain : onshore fort, puis travers et onshore modéré.
+- Textes pour Gemini : commencer par ce qui change ; « garde exactement » en tête lui fait presque tout garder. Joindre l'image sans vent.
