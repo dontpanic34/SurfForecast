@@ -7,7 +7,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 - L'échelle de la vue Dune (1,25), la fluidité et le mouvement des quatre vagues.
 - L'amplitude de la marée selon le coefficient.
-- A-frame refait (branche `aframe-refait`, pas poussé) : le propriétaire doit valider les images. Si oui : lui donner un poids dans `tire` (`mer3d.html`, premier nombre de `p`, 0 aujourd'hui), puis le regarder en mouvement sur téléphone.
+- Le nouvel A-frame, mélange des deux essais : le juger en mouvement.
 
 ## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone
 
