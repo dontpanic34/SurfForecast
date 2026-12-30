@@ -283,3 +283,4 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - Il préfère une estampe générée par IA à une photo réaliste. Première image reçue, validée par lui comme 1 m sans vent : `docs/maquettes/estampe/1m-sans-vent.webp`. Un seul décor (ciel, plage, herbes, surfeur), seul le plan d'eau change.
 - `docs/maquettes/estampe/tailles.py` en tire 0,5 / 1,5 / 2 / 2,5 m (`planche.webp`), décor au pixel près ; attend son avis. Le 0,5 m ressemble plutôt à 0,7 m.
 - À générer : offshore fort, vent de travers, onshore modéré, onshore fort ; puis mer plate et 3 à 3,5 m. Le bouton 2D / 3D vient après.
+- Essai avec un surfeur dans le tube et un longboardeur en hang five : raté, abandonné (« pas ouf tant pis »). La deuxième vague de cet essai est gardée, sans les surfeurs : `1m-sans-vent-2-vagues.webp`, proposée comme nouvelle base, attend son avis.
