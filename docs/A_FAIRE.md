@@ -2,6 +2,11 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+
+## Houle secondaire et clapot (30 décembre, maquette en cours)
+- Sa demande : n'afficher la secondaire que si on la juge mauvaise pour le spot ; sinon, glisser le clapot dans l'encart de façon esthétique.
+- Proposé, pas validé : au moins 7 s, au moins un tiers de la primaire, au moins 45° d'écart ; pastille « ≈ Clapot » sous la direction. La note compte aujourd'hui la secondaire comme un bonus : à revoir avec.
+
 ## Nuit du 30 décembre : où on en est (rien sur le site, aucune nouvelle APK)
 - **Houle secondaire** : étudiée. Présente 42 % du temps sur 5 spots, elle ajoute +5 cm au bord en médiane, +66 cm au plus (calculs, jamais comparés à des vagues vues). Les fonds et la direction pèsent bien plus. Rapport et page d'essai : `docs/maquettes/nuit/houle-rapport.md`, `houle.html`. À décider.
 - **Glisser entre les jours** : maquette `docs/maquettes/nuit/jours.html`. À juger au doigt.
