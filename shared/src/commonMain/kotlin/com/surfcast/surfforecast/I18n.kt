@@ -214,6 +214,10 @@ private val CORE: Map<String, List<String>> = mapOf(
     "Réglages" to t("Settings", "Einstellungen", "Instellingen", "Ajustes"),
     // Page Jour en 3D
     "Vue large" to t("Wide view", "Weite Sicht", "Brede blik", "Vista amplia"),
+    "Direct" to t("Live", "Live", "Live", "En directo"),
+    "Filmé à {0}" to t("Filmed at {0}", "Gefilmt um {0}", "Gefilmd om {0}", "Grabado a las {0}"),
+    "Filmé le {0} à {1}" to t("Filmed {0} at {1}", "Gefilmt am {0} um {1}", "Gefilmd op {0} om {1}", "Grabado el {0} a las {1}"),
+    "Glisse pour regarder la plage" to t("Slide to look along the beach", "Wischen, um den Strand entlang zu schauen", "Veeg om langs het strand te kijken", "Desliza para recorrer la playa"),
     "à {0} h" to t("at {0}:00", "um {0} Uhr", "om {0} u", "a las {0} h"),
     "Bord" to t("Shore", "Strand", "Kust", "Orilla"),
     "Vague" to t("Wave", "Welle", "Golf", "Ola"),

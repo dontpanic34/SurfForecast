@@ -23,10 +23,29 @@ data class CamWaves(val on: Boolean = false, val from: Float = 0.10f, val to: Fl
 
         /** Ce que répond `CamVagues.etat()` : phase, retard en secondes, endroit filmé. */
         fun label(phase: String, delaySeconds: Int): String = when (phase) {
-            "rejoue" -> "Vagues · il y a $delaySeconds s"
+            "rejoue", "main" -> "Vagues · il y a $delaySeconds s"
             "cherche", "avance" -> "Cherche les vagues…"
             else -> "Direct"
         }
+
+        /**
+         * Ce que montre une caméra Viewsurf, d'après sa page : `live|`, `video|2026-12-30T16:00:09+01:00` ou `pano|…` (heure locale du spot).
+         * Beaucoup sont de courtes vidéos enregistrées, parfois vieilles de plusieurs jours : jamais « Direct » pour elles. Vide : on ne sait pas.
+         */
+        fun source(answer: String, today: String): String {
+            val type = answer.substringBefore('|')
+            val date = answer.substringAfter('|', "")
+            if (type == "live") return tr("Direct")
+            if ((type != "video" && type != "pano") || date.length < 16) return ""
+            val hour = "${date.substring(11, 13).toIntOrNull() ?: return ""} h ${date.substring(14, 16)}"
+            return if (date.substring(0, 10) == today) tr("Filmé à {0}", hour) else tr("Filmé le {0} à {1}", "${date.substring(8, 10)}/${date.substring(5, 7)}", hour)
+        }
+
+        /** Demande à la page Viewsurf le type et la date de la caméra choisie (`?i=` : son numéro, en base64). */
+        const val SOURCE_JS =
+            "(function(){try{var c=playerOptions.collection,i=new URLSearchParams(location.search).get('i'),n=i?atob(i).split(':')[0]:''," +
+                "m=c.filter(function(o){return o.id===n})[0]||c.filter(function(o){return o['default']})[0]||c[0];" +
+                "return m.type+'|'+((m.media&&m.media.date)||'')}catch(e){return ''}})()"
 
         val cams: Map<String, RotatingCam> = mapOf(
             "https://pv.viewsurf.com/1704/Vendays-Montalivet-Plage" to RotatingCam(

@@ -52,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import kotlin.math.abs
 
 /** Relance la vidéo du lecteur Viewsurf, son coupé (l'autoplay muet est toujours permis). */
 /**
@@ -74,6 +75,11 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
     val rotating = CamWaves.cams[cam.pageUrl]
     var waves by remember(cam.pageUrl) { mutableStateOf(CamWaves.load(prefs.getString(camWavesKey(cam.pageUrl), ""))) }
     var panelOpen by remember(cam.pageUrl) { mutableStateOf(false) }
+    var source by remember(cam.pageUrl) { mutableStateOf("") }
+    var hint by remember(cam.pageUrl) { mutableStateOf(prefs.getString("cam_slide_seen", "").isNullOrEmpty()) }
+    val sourceState = rememberUpdatedState<(String, String) -> Unit> { url, s -> if (url == cam.pageUrl) source = s }
+    val slideState = rememberUpdatedState(rotating != null && waves.on)
+    val slideDone = rememberUpdatedState { hint = false; prefs.putString("cam_slide_seen", "1") }
     var camStatus by remember(cam.pageUrl) { mutableStateOf(listOf("direct", "0", "")) }
 
     val webView = remember {
@@ -104,6 +110,9 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                     super.onPageFinished(view, url)
                     val c = camState.value
                     view?.evaluateJavascript(if (c.isViewsurfPlayer) SurfWebcamHelper.VIEWSURF_START_JS else SurfWebcamHelper.CLEAN_FULLSCREEN_JS, null)
+                    if (c.isViewsurfPlayer) view?.evaluateJavascript(CamWaves.SOURCE_JS) { r ->
+                        sourceState.value(c.pageUrl, CamWaves.source(r.orEmpty().trim('"'), java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris")).toString()))
+                    }
                     if (view != null) CamWaves.cams[c.pageUrl]?.let { view.evaluateJavascript(camWavesJs(context, it), null) }
                 }
             }
@@ -139,6 +148,8 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                     return true
                 }
             })
+            // Sens du geste en cours sur une webcam qui tourne : 0 pas encore connu, 1 horizontal, 2 vertical.
+            var slide = 0
             val taps = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
                 override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
                     if (countState.value > 1) index = (index + 1) % countState.value
@@ -150,8 +161,17 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                     return true
                 }
                 override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+                    if (slideState.value && e1 != null && width > 0) {
+                        // « Vagues seulement » : à l'horizontale on se promène sur la plage, à la verticale on déplace l'image zoomée.
+                        if (slide == 0 && e2.pointerCount == 1) slide = if (abs(e2.x - e1.x) > abs(e2.y - e1.y)) 1 else 2
+                        if (slide == 1) {
+                            if (e2.pointerCount == 1) webView.evaluateJavascript("window.CamVagues&&CamVagues.glisse(${(e2.x - e1.x) / width})", null)
+                            return true
+                        }
+                    }
                     if (webView.scaleX <= 1f || e2.pointerCount > 1) return false
-                    webView.translationX -= dx; webView.translationY -= dy
+                    if (slide != 2) webView.translationX -= dx
+                    webView.translationY -= dy
                     clampPan()
                     return true
                 }
@@ -159,8 +179,12 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             // Le cadre garde tous les gestes : la page de la webcam ne reçoit plus les touchers (elle n'en a pas besoin).
             setOnTouchListener { v, event ->
                 v.parent?.requestDisallowInterceptTouchEvent(true)
+                if (event.actionMasked == MotionEvent.ACTION_DOWN) slide = 0
+                // Deux doigts : on pince, on ne se promène plus jusqu'à la fin du geste.
+                if (event.actionMasked == MotionEvent.ACTION_POINTER_DOWN) { if (slide == 1) webView.evaluateJavascript("window.CamVagues&&CamVagues.lache()", null); slide = 3 }
                 scaler.onTouchEvent(event); taps.onTouchEvent(event)
                 val end = event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL
+                if (end && slide == 1) { webView.evaluateJavascript("window.CamVagues&&CamVagues.lache()", null); slideDone.value() }
                 if (end && webView.scaleX > 1f) saveCamZoom(webView, prefs, camState.value.pageUrl)
                 // Ramenée à ×1 en pinçant : on oublie aussi le zoom gardé.
                 if (end && webView.scaleX <= 1f) prefs.putString(camZoomKey(camState.value.pageUrl), "")
@@ -203,19 +227,31 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             frame
         })
         val chip = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xB3081018)).padding(horizontal = 7.dp, vertical = 3.dp)
-        // En haut à gauche : direct (point rouge) ou retard de ce qu'on regarde (point bleu).
-        val delayed = waves.on && camStatus[0] in listOf("rejoue", "cherche", "avance")
-        Row(modifier = Modifier.align(Alignment.TopStart).padding(8.dp).then(chip), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(if (delayed) Color(0xFF7CC7F0) else Color(0xFFFF453A)))
-            Text(if (waves.on) CamWaves.label(camStatus[0], camStatus[1].toIntOrNull() ?: 0) else "Direct", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        // En haut à gauche : direct (point rouge), retard de ce qu'on regarde (point bleu), ou heure de la vidéo enregistrée (sans point).
+        // Une pastille seulement là où elle se touche : la webcam qui tourne y ouvre ses réglages. Ailleurs, du texte simple.
+        val delayed = waves.on && camStatus[0] in listOf("rejoue", "main", "cherche", "avance")
+        val label = if (rotating != null && waves.on) CamWaves.label(camStatus[0], camStatus[1].toIntOrNull() ?: 0) else if (rotating != null) tr("Direct") else source
+        if (label.isNotEmpty()) Row(
+            modifier = Modifier.align(Alignment.TopStart).padding(8.dp).then(
+                if (rotating != null) Modifier.clip(RoundedCornerShape(50)).background(Color(0xC7081018)).border(1.dp, Color(0x55FFFFFF), RoundedCornerShape(50))
+                    .clickable { panelOpen = !panelOpen }.padding(horizontal = 10.dp, vertical = 5.dp)
+                else Modifier.padding(horizontal = 2.dp)
+            ),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (delayed || rotating != null || label == tr("Direct"))
+                Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(if (delayed) Color(0xFF7CC7F0) else Color(0xFFFF453A)))
+            Text(label, maxLines = 1, style = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold,
+                shadow = androidx.compose.ui.graphics.Shadow(Color.Black, androidx.compose.ui.geometry.Offset(0f, 1f), 5f)))
+            if (rotating != null) Text("▾", fontSize = 12.sp, color = Color(0xCCFFFFFF))
         }
+        if (rotating != null && waves.on && hint && !panelOpen && camStatus[0] != "perdu" && camStatus[2].isNotEmpty()) Text(tr("Glisse pour regarder la plage"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White,
+            modifier = Modifier.align(Alignment.Center).clip(RoundedCornerShape(50)).background(Color(0xC7081018)).padding(horizontal = 14.dp, vertical = 7.dp))
         if (rotating != null && panelOpen) {
             CamWavesPanel(rotating, waves, camStatus[2].toFloatOrNull(), Modifier.align(Alignment.BottomCenter),
                 onChange = { waves = it }, onSave = { prefs.putString(camWavesKey(cam.pageUrl), waves.save()) }, onClose = { panelOpen = false })
             return@Box
         }
-        if (rotating != null) Text("↔", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = if (waves.on) Color(0xFF8FD8FF) else Color.White,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 80.dp, bottom = 3.dp).clickable { panelOpen = true }.padding(6.dp))
         Text("⛶", fontSize = 17.sp, color = Color.White,
             modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).clickable { onFullscreen() }.padding(6.dp))
         // Image figée : recharge la caméra affichée, sans toucher au zoom.

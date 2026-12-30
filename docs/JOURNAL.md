@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## 30 décembre : webcam, glisser sur l'image et heure de tournage (branche de travail, pas d'APK)
+
+État : poussé sur `claude/loving-archimedes-odjqrg`, pas sur `unified` ni sur le site. Pas vu sur téléphone.
+
+- En mode « Vagues seulement », glisser à l'horizontale promène dans les 2 dernières minutes de la webcam qui tourne ; en lâchant, la vidéo repart de là, et reste dans la zone gardée. Zoomé, glisser à la verticale déplace l'image. En mode « Direct », rien ne change.
+- La double flèche disparaît : la pastille en haut à gauche (« Direct ▾ », « Vagues · il y a X s ▾ ») ouvre les réglages. Une aide « Glisse pour regarder la plage » s'affiche jusqu'au premier glissement.
+- « Direct » était écrit à tort sur toutes les caméras. L'appli lit maintenant le type et la date dans la page Viewsurf : « Direct », ou « Filmé à 16 h 00 », ou « Filmé le 10/11 à 17 h 30 ». Sur GoSurf, qui ne dit rien, plus rien n'est écrit.
+- Mesuré sur une caméra simulée (`docs/outils-webcam/glisse.js`) : endroit voulu atteint dans 88 à 93 % des cas 15 s après l'ouverture, 98 à 100 % après 2 min 30, en moins d'une demi-seconde le plus souvent. Pas essayé sur le vrai direct : il faisait nuit, la plage n'est pas reconnue et l'appli reste sur le direct.
+
 ## 30 décembre : encart 3D, chevrons de la marée, heure sans pastille (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Compilation et tests passent. Pas vu sur téléphone.

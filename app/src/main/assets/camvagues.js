@@ -88,8 +88,57 @@
     repli = a; phase = but < a ? 'avance' : 'rejoue'; va(but); return true;
   }
 
+  function note(t, p) {
+    var ok = dans(p);
+    H = H.filter(function (h) { return Math.abs(h.t - t) > .3 && h.t > fin() - 300; });
+    H.push({ t: t, p: p, ok: ok }); H.sort(function (a, b) { return a.t - b.t; });
+    return ok;
+  }
+
+  /*
+   * Glisser sur l'image : aller à l'instant où la caméra filmait l'endroit voulu (`vise`), le plus proche de l'instant montré.
+   * Un endroit est entre deux lectures si elles sont de part et d'autre : on coupe entre les deux. Sinon on sonde plus loin.
+   */
+  var vise = null, depart = 0, pose = null, suivi = null, essais = 0, attente = 0;
+  function borne(p) {                                  // l'endroit voulu reste dans la zone gardée et là où la caméra peut aller
+    var v = vue(), c = (v[0] + v[1]) / 2 * IMG, l = (v[1] - v[0]) / 2 * IMG, a = S.a * total + l - c, b = S.b * total - l - c;
+    if (a > b) a = b = (a + b) / 2;
+    return Math.max(0, Math.min(total - IMG, Math.max(a, Math.min(b, p))));
+  }
+  function sens() { return vise <= borne(-1e6) + 40 ? 1 : vise >= borne(1e6) - 40 ? -1 : 0; }   // bord gauche, bord droit, ou ailleurs
+  function suis() {
+    if (vise === null || !video() || V.seeking || !R) return;
+    var t = V.currentTime, r = lis();
+    if (r.c >= SEUIL) { x = r.p; note(t, r.p); if (Math.abs(r.p - vise) < 8) { cache(false); return; } }
+    if (++essais > 24) { cache(false); return; }
+    var but = null, d = 1e9, i;
+    for (i = 1; i < H.length; i++) {
+      var m = H[i - 1], n = H[i];
+      if ((m.p - vise) * (n.p - vise) > 0 || n.t - m.t < .35) continue;
+      var k = n.p === m.p ? .5 : Math.max(.12, Math.min(.88, (vise - m.p) / (n.p - m.p))), c = n.t - m.t > 14 && essais % 2 ? (m.t + n.t) / 2 : m.t + (n.t - m.t) * k;
+      // Au bord de la zone, mieux vaut un passage où la caméra y entre : en lâchant, la vidéo continue sans sortir.
+      var e = Math.abs(c - t) + (sens() * (n.p - m.p) < 0 ? 40 : 0);
+      if (e < d) { d = e; but = c; }
+    }
+    if (but === null) {
+      cache(true);
+      for (var u = debut() + 1; u < fin() - 2; u += 10) {
+        if (H.some(function (h) { return Math.abs(h.t - u) < 5; })) continue;
+        if (Math.abs(u - t) < d) { d = Math.abs(u - t); but = u; }
+      }
+      if (but === null) {                              // jamais filmé dans ce qui reste : le plus près
+        H.forEach(function (h) { var e = Math.abs(h.p - vise); if (h.ok && e < d && h.t >= debut()) { d = e; but = h.t; } });
+        cache(false); essais = 99;
+        if (but === null || Math.abs(but - t) < .5) return;
+      }
+    }
+    V.currentTime = but;
+  }
+  function ecoute() { if (suivi !== V) { suivi = V; V.addEventListener('seeked', function () { try { if (phase === 'main') suis(); } catch (e) {} }); } }
+
   function tour() {
     if (!R || !(S.on || S.lire) || !video()) return;
+    if (phase === 'main') { if (vise !== null && !V.seeking && Date.now() - attente > 300) suis(); return; }
     if (occupe) {                                       // un saut est en cours
       if (V.seeking || V.readyState < 3) { if (Date.now() - occupe < 8000) return; }
       occupe = false;
@@ -100,9 +149,7 @@
       return;
     }
     perdu = 0; x = r.p;
-    var ok = dans(r.p);
-    H = H.filter(function (h) { return Math.abs(h.t - t) > .3 && h.t > fin() - 300; });
-    H.push({ t: t, p: r.p, ok: ok }); H.sort(function (p, q) { return p.t - q.t; });
+    var ok = note(t, r.p);
     if (!S.on) return;
     if (phase === 'perdu') phase = 'direct';
     if (ok) {
@@ -115,6 +162,10 @@
     }
     if (phase === 'attend') { if (Date.now() - essai > 30000) phase = 'direct'; return; }
     if (phase === 'direct' && ++dehors < 2) return;     // une lecture isolée ne suffit pas
+    if (pose !== null && t - pose < 6) {                // lâché juste avant la sortie : on garde l'endroit choisi un moment de plus
+      var la = pose; pose = null; if (t - la > 0) { va(Math.max(debut(), la - 8)); return; }
+    }
+    pose = null;
     cache(true);
     if (phase === 'avance') { if (t < repli - 12) va(t + 12); else { phase = 'rejoue'; va(repli); } return; }    // reparti trop tôt : on avance jusqu'aux vagues
     if (phase === 'rejoue') { direct(); return; }
@@ -144,7 +195,22 @@
       var avant = S.on;
       S = { on: on, a: a, b: b, z: z || 1, dx: dx || 0, lire: lire };
       H.forEach(function (h) { if (V) h.ok = dans(h.p); });
-      if (on !== avant) { dehors = 1; phase = 'direct'; if (video()) { cache(false); direct(); if (!on) phase = 'direct'; } }
+      if (on !== avant) { dehors = 1; vise = null; pose = null; phase = 'direct'; if (video()) { cache(false); direct(); if (!on) phase = 'direct'; } }
+    },
+    /** Doigt sur l'image : `d`, le chemin depuis le début du geste, en largeurs du cadre de l'appli. */
+    glisse: function (d) {
+      if (!S.on || !R || !video() || x === null || phase === 'perdu') return;
+      ecoute();
+      if (phase !== 'main') { if (phase === 'cherche' || phase === 'avance') return; phase = 'main'; depart = x; V.pause(); }
+      var r = V.getBoundingClientRect(), w = Math.min(r.width, r.height * V.videoWidth / V.videoHeight);
+      vise = borne(depart - d * innerWidth / S.z / w * IMG); essais = 0; attente = Date.now(); suis();
+    },
+    /** Doigt levé : la vidéo repart de l'endroit choisi. */
+    lache: function () {
+      if (phase !== 'main') return;
+      cache(false); vise = null; pose = V.currentTime; dehors = 0; reprises = 0;
+      phase = fin() - V.currentTime > DIRECT + 12 ? 'rejoue' : 'direct';
+      var p = V.play(); if (p && p.catch) p.catch(function () {});
     },
     etat: function () {
       if (!video()) return '';
