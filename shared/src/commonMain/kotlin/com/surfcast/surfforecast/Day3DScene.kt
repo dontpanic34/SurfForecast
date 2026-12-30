@@ -551,16 +551,15 @@ private fun SandSwell(hourly: HourlyUiModel, k: Float) {
     if (!hourly.hasSecondSwell()) Column(horizontalAlignment = Alignment.CenterHorizontally) {
         UText(tr("Houle"), 23f, k)
         Spacer(modifier = Modifier.height(d(8f)))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                SandArrow(36f, k, Color.White) { (hourly.waveDirection + 180f) % 360f }
-                UText(rose16(hourly.waveDirection), 20f, k, FontWeight.ExtraBold)
-            }
-            Spacer(modifier = Modifier.width(d(10f)))
-            value(hourly.waveHeight, hourly.wavePeriod, 76f, 24f, Color.White)
-        }
+        value(hourly.waveHeight, hourly.wavePeriod, 76f, 24f, Color.White)
         Spacer(modifier = Modifier.height(d(6f)))
         UText("${hourly.energyKj} kJ", 23f, k, FontWeight.Bold)
+        Spacer(modifier = Modifier.height(d(3f)))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SandArrow(20f, k, Color.White) { (hourly.waveDirection + 180f) % 360f }
+            Spacer(modifier = Modifier.width(d(7f)))
+            UText("${rose16(hourly.waveDirection)} ${hourly.waveDirection.roundToInt()}°", 21f, k, FontWeight.ExtraBold)
+        }
     } else Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
         @Composable fun one(title: String, height: Double, period: Double, kj: Int, dir: Float, c: Color) =
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
