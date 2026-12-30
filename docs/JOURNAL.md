@@ -4,7 +4,7 @@
 
 État : poussé sur `unified` (APK), pas sur le site. Vérifié : compilation, tests, images fixes sur ordinateur (1, 2 et 4 m). Pas essayé sur téléphone, animation continue pas vue.
 
-- Quatre modèles qui alternent : vague à sections, gauche, droite, vague de merde (validés le 30 décembre). Chaque vague garde le sien jusqu'au bord. `window.vague(0 à 4)` en force un, `window.vague()` rend l'alternance.
+- Quatre modèles qui alternent : vague à sections, gauche, droite, vague de merde (validés le 30 décembre). Chaque vague garde le sien jusqu'au bord. Ordre tiré au hasard, différent à chaque ouverture ; le vent change seulement les chances. `window.vague(0 à 4)` en force un, `window.vague()` rend l'alternance.
 - Retiré à la demande du propriétaire : l'A-frame (déformé). Son code reste, jamais tiré au sort ; s'il revient, le refaire autrement (deux houles qui se croisent). Périodes courtes ou très longues : plus souvent la vague à sections.
 - Vagues de merde : 4 % par vent de terre ou faible, davantage par vent de mer (environ 31 % à 20 km/h, deux tiers à 35 km/h et plus ; un peu moins si la période est courte ou très longue).
 - Échelle : un mètre de vague garde la même taille à l'écran où que la vague casse (`EC`, `ECHELLE`). Vue Bord : échelle 1. Vue Dune : 1,25 (proposé, à juger). Le ciel garde 1. Les chiffres annoncés ne changent pas.
