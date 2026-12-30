@@ -2,6 +2,9 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Lisibilité sur la 3D (30 décembre, capture 1.0.1021)
+- La direction du vent sous la flèche se lit mal sur le sable. Contour sombre ajouté dans le code (pas encore dans une APK, pas encore vu en image). À vérifier sur tous les fonds : sable, eau, ciel, nuit, pluie, toutes les couleurs de vent.
+
 ## À vérifier sur le téléphone (APK du 30 décembre)
 - La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est faux, à revoir.
 - Taille de la webcam et de la semaine : plus de réglage depuis que l'engrenage a disparu. Les remettre dans les Réglages généraux ?

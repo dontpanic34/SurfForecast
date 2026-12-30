@@ -431,8 +431,13 @@ private fun SceneBlock(item: SceneItem, w: Float, h: Float, home: (Float, Float)
 private fun UText(text: String, units: Float, u: Float, weight: FontWeight = FontWeight.SemiBold, color: Color = Color.White, spacing: Float = 0f, line: Float = 1.16f, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     fun sz(v: Float): TextUnit = with(density) { (v * u).toSp() }
-    Text(text, maxLines = 1, softWrap = false, modifier = modifier,
-        style = TextStyle(color = color, fontSize = sz(units), lineHeight = sz(units * line), letterSpacing = sz(spacing), fontWeight = weight, shadow = inkShadow))
+    val style = TextStyle(color = color, fontSize = sz(units), lineHeight = sz(units * line), letterSpacing = sz(spacing), fontWeight = weight)
+    // Un contour sombre sous chaque lettre : une couleur (orange sur le sable, violet sur l'eau) se lit sur tous les fonds.
+    Box(modifier = modifier) {
+        Text(text, maxLines = 1, softWrap = false, style = style.copy(color = Color(0xD9081018), shadow = inkShadow,
+            drawStyle = Stroke(width = with(density) { (3f * u + units * u * 0.05f).coerceAtLeast(2.dp.toPx()) }, join = androidx.compose.ui.graphics.StrokeJoin.Round)))
+        Text(text, maxLines = 1, softWrap = false, style = style)
+    }
 }
 
 /** Une flèche blanche ou colorée de la maquette, qui montre où ça va ; [units] : sa largeur. */
