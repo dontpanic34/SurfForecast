@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marée : les chevrons</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:400px;background:#0b1720;font:700 13px Roboto,Inter,sans-serif;color:#fff;padding:8px 10px 20px}
+h3{margin:14px 2px 1px;font-size:14px}p{margin:0 2px 6px;font-weight:500;font-size:12.5px;color:#b5c5cf}.r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c{position:relative;height:104px;border-radius:12px;background:linear-gradient(#8a7150,#77603f);overflow:hidden;text-shadow:0 1px 3px #000d,0 0 2px #000}.i{position:absolute;left:50%;top:0;width:180px;margin-left:-90px;height:100%;text-align:center}
+.i small{position:absolute;left:0;right:0;font-size:10.5px}.h{position:absolute;font-size:15px;width:60px;color:#aab8c0}.y{color:#ffe08a}
+.b{position:absolute;left:44px;top:43px;width:92px;height:15px;border:1.5px solid #fff;border-radius:9px;background:#0c1c26;overflow:hidden;font-size:11px;line-height:13px}.b u{position:absolute;left:0;top:0;bottom:0;background:#5b8fa8}.b b{position:relative}
+.k{position:absolute;left:143px;top:43px}.a{position:absolute;left:7px;top:32px;width:32px;height:38px;filter:drop-shadow(0 1px 1.5px #000c)}
+.l{display:flex;justify-content:space-around;position:sticky;top:0;background:#0b1720;padding:6px 0;z-index:2}</style></head><body>
+<div class="l"><span>Monte</span><span>Descend</span></div><div id="z"></div>
+<script>
+const N=['1. Double, panneau d’autoroute','2. Triple, panneau d’autoroute','3. Triple, de plus en plus grand','4. Triple, une lueur traverse','5. Triple plein, comme un vrai panneau','6. Double, qui avance'],
+D=['Les deux s’allument l’un après l’autre.','Les trois s’allument l’un après l’autre, puis pause.','Le plus grand est du côté où va la mer.','Toujours visibles, un reflet bleu les parcourt.','Chevrons épais aux bouts coupés, même allumage que le 2.','Les chevrons glissent, comme un tapis roulant.'];
+let H='';N.forEach((n,i)=>{H+=`<h3>${n}</h3><p>${D[i]}</p><div class="r">`;for(const u of[1,0])H+=`<div class="c"><div class="i"><small style="top:4px">Haute</small><div class="h" style="left:34px;top:19px">10:01</div><div class="h ${u?'y':''}" style="left:92px;top:19px">22:35</div><canvas class="a" data-i="${i}" data-u="${u}" width="128" height="152"></canvas><div class="b"><u style="width:${u?35:60}%"></u><b>${u?'4 h 10':'2 h 20'}</b></div><div class="k">66</div><div class="h" style="left:34px;top:63px">3:22</div><div class="h ${u?'':'y'}" style="left:92px;top:63px">15:57</div><small style="bottom:4px">Basse</small></div></div>`;H+='</div>'});document.getElementById('z').innerHTML=H;
+const mix=(k)=>{k=Math.max(0,Math.min(1,k));return`rgb(${143+112*k|0},${216+39*k|0},255)`},bosse=(x)=>Math.exp(-x*x);
+function chev(g,y,w,h,e,coul,al,plein){g.globalAlpha=al;g.strokeStyle=g.fillStyle=coul;if(plein){g.beginPath();g.moveTo(-w,y+h/2-e/2);g.lineTo(0,y-h/2-e/2);g.lineTo(w,y+h/2-e/2);g.lineTo(w,y+h/2+e/2);g.lineTo(0,y-h/2+e/2);g.lineTo(-w,y+h/2+e/2);g.closePath();g.fill()}else{g.lineWidth=e;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(-w,y+h/2);g.lineTo(0,y-h/2);g.lineTo(w,y+h/2);g.stroke()}g.globalAlpha=1}
+// t en secondes ; k : 0 = premier allumé (en arrière), dernier = la pointe
+function dessine(c,t){const g=c.getContext('2d'),i=+c.dataset.i;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,128,152);g.setTransform(4,0,0,c.dataset.u==='1'?4:-4,64,76);
+const T=1.8,f=(t%T)/T,all=(k,n)=>{const d=f*(n+1.2)-k-.5;return .42+.58*(d<0?bosse(d*2.6):bosse(d*1.1))};
+if(i===0)for(let k=0;k<2;k++){const a=all(k,2);chev(g,5.5-k*10,9,8,3.6,mix(a),a)}
+if(i===1)for(let k=0;k<3;k++){const a=all(k,3);chev(g,9.5-k*9,9,7.5,3.2,mix(a),a)}
+if(i===2)for(let k=0;k<3;k++){const a=all(k,3),w=5+k*2.4;chev(g,9.5-k*8.6,w,w*.8,2.6+k*.5,mix(a),a)}
+if(i===3){const y=22-f*44,q=g.createLinearGradient(0,y+11,0,y-11);q.addColorStop(0,'#fff');q.addColorStop(.5,'#3db8ff');q.addColorStop(1,'#fff');for(let k=0;k<3;k++)chev(g,9.5-k*9,9,7.5,3.2,q,1)}
+if(i===4)for(let k=0;k<3;k++){const a=all(k,3);chev(g,9.5-k*9.5,10,7.5,5,mix(a),a,1)}
+if(i===5){const s=(t%1.4)/1.4;for(let k=-1;k<3;k++){const y=15-(k+s)*11,a=Math.max(0,1-Math.pow(Math.abs(y)/15,3));if(a>0)chev(g,y,9,8,3.6,mix(1-(y+15)/30),a)}}}
+const C=[...document.querySelectorAll('canvas')];window.fige=null;(function b(n){C.forEach(c=>dessine(c,window.fige??n/1000));requestAnimationFrame(b)})(0);
+</script></body></html>
