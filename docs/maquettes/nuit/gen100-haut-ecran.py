@@ -2,7 +2,8 @@ import sys
 s=open(sys.argv[1],encoding='utf-8').read()
 ADD=r'''<style>
 #hd,#essai,#plb,#tb,#vagueB,#phx,#tt{display:none!important}
-#s{background:#0b1a26!important}
+body,#s{background:#10222d!important}
+#card,#card #scene,#haut{box-shadow:none!important;border:0!important}
 #vue::before{content:'Vue '}
 #nh{position:absolute;left:0;top:0;width:896px;height:96px;display:flex;align-items:center;color:#fff;z-index:5}
 #nh button,#nr button{background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:0}
@@ -30,9 +31,9 @@ ADD=r'''<style>
 #card{top:560px!important;left:0!important;transform:scale(1.0323);transform-origin:0 0}
 #card #scene{border-radius:0!important}
 #card #bg3{border-radius:0!important}
-#jours{top:1606px!important;left:14px!important;background:none!important;border:0!important;border-radius:0!important;height:280px!important;overflow:hidden}
+#jours{top:1606px!important;left:14px!important;background:none!important;border:0!important;border-radius:0!important;height:312px!important;overflow:hidden}
 #jours>*:not(#sem){visibility:hidden}
-#s{height:1892px!important}
+#s{height:1924px!important}
 </style>
 <script>addEventListener('load',()=>setTimeout(()=>{
 const S=document.getElementById('s'),q=x=>document.querySelector(x);
@@ -52,22 +53,22 @@ q('#cam').insertAdjacentHTML('beforeend','<i class="rd"></i><span class="pts"><u
 const J=q('#jours');
 const sem=()=>{if(J.querySelector('#sem'))return;const R=[...J.querySelectorAll('.r>div')],V=[...J.querySelectorAll('.vj>div')],s0=J.querySelector('svg');if(R.length!==7||!s0)return;
 const T=[...s0.querySelectorAll('text')].map(t=>t.textContent),H=T.filter((t,i)=>i%2===0),P=T.filter((t,i)=>i%2===1),h=H.map(t=>parseFloat(t.replace(',','.')));
-const W=856/7,X=k=>6+W*(k+.5),min=Math.min(...h),max=Math.max(...h),Y=v=>112-58*(v-min)/((max-min)||1),on=Math.max(0,R.findIndex(d=>d.classList.contains('on')));
+const W=856/7,X=k=>6+W*(k+.5),min=Math.min(...h),max=Math.max(...h),Y=v=>170-124*v/(max||1),on=Math.max(0,R.findIndex(d=>d.classList.contains('on')));
 const pts=[[0,Y(h[0])],...h.map((v,k)=>[X(k),Y(v)]),[868,Y(h[6])]],d='M'+pts[0]+pts.slice(1).map((p,i)=>{const a=pts[i],m=(a[0]+p[0])/2;return`C${m},${a[1]} ${m},${p[1]} ${p}`}).join('');
 const tx=(x,y,t,z,c,w=700)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="${w}" fill="${c}">${t}</text>`;
-let o=`<svg id="sem" viewBox="0 0 868 280" width="868" height="280" style="visibility:visible;position:absolute;left:0;top:0;pointer-events:none"><defs><linearGradient id="eau" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3aa9c4" stop-opacity=".5"/><stop offset="1" stop-color="#3aa9c4" stop-opacity=".04"/></linearGradient></defs><rect width="868" height="280" rx="22" fill="#112a3a"/>`;
-o+=`<rect x="${6+W*on}" y="0" width="${W}" height="280" fill="#92dcfb" opacity=".13"/><path d="${d}V205H0Z" fill="url(#eau)"/><path d="${d}" fill="none" stroke="#8fdcfb" stroke-width="4.5"/>`;
-for(let k=1;k<7;k++)o+=`<path d="M${6+W*k} 6V274" stroke="#ffffff55" stroke-width="2" stroke-dasharray="3 7"/>`;
-o+=`<rect x="${6+W*on+2}" y="220" width="${W-4}" height="58" rx="16" fill="#92dcfb"/>`;
+let o=`<svg id="sem" viewBox="0 0 868 312" width="868" height="312" style="visibility:visible;position:absolute;left:0;top:0;pointer-events:none"><defs><linearGradient id="eau" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3aa9c4" stop-opacity=".5"/><stop offset="1" stop-color="#3aa9c4" stop-opacity=".04"/></linearGradient></defs>`;
+o+=`<rect x="${6+W*on}" y="0" width="${W}" height="312" rx="18" fill="#92dcfb" opacity=".11"/><path d="${d}V196H0Z" fill="url(#eau)"/><path d="${d}" fill="none" stroke="#8fdcfb" stroke-width="4.5"/>`;
+for(let k=1;k<7;k++)o+=`<path d="M${6+W*k} 6V306" stroke="#ffffff55" stroke-width="2" stroke-dasharray="3 7"/>`;
+o+=`<rect x="${6+W*on+2}" y="250" width="${W-4}" height="58" rx="16" fill="#92dcfb"/>`;
 R.forEach((r,k)=>{const x=X(k),y=Y(h[k]),v=V[k],c=v.style.color||getComputedStyle(v).color,rot=(v.querySelector('path').getAttribute('transform')||'').match(/-?[\d.]+/)[0],vit=v.textContent.trim(),lab=[...r.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),noir=k===on?'#08141f':'#fff';
 o+=`<circle cx="${x}" cy="${y}" r="${k===on?10:5}" fill="#fff"/>`+tx(x,y-15,H[k]+' m',27,'#fff',800)+tx(x,y+31,P[k],23,'#b7ccd8',500);
-o+=`<path transform="translate(${x-22},192) rotate(${rot}) scale(1.15)" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`+tx(x+14,201,vit,26,c,800)+tx(x,248,lab,25,noir,800);
-[...r.querySelectorAll('i')].forEach((i,n)=>o+=`<rect x="${x-46+32*n}" y="259" width="28" height="8" rx="4" fill="${i.style.background}" ${k===on?'stroke="#08141f" stroke-width="1.2"':''}/>`)});
+o+=`<path transform="translate(${x-22},221) rotate(${rot}) scale(1.15)" d="M0-13L9 12 0 6-9 12Z" fill="${c}"/>`+tx(x+14,230,vit,26,c,800)+tx(x,278,lab,25,noir,800);
+[...r.querySelectorAll('i')].forEach((i,n)=>o+=`<rect x="${x-46+32*n}" y="289" width="28" height="8" rx="4" fill="${i.style.background}" ${k===on?'stroke="#08141f" stroke-width="1.2"':''}/>`)});
 J.insertAdjacentHTML('beforeend',o+'</svg>')};
 new MutationObserver(()=>{if(!J.querySelector('#sem'))sem()}).observe(J,{childList:true,subtree:true});sem();
 },300))</script>'''
 assert 'innerHeight/1795' in s
-s=s.replace('innerHeight/1795','innerHeight/1892')
+s=s.replace('innerHeight/1795','innerHeight/1924')
 i=s.rfind('</body>')
 s=s[:i]+ADD+s[i:] if i>0 else s+ADD
 open(sys.argv[2],'w',encoding='utf-8').write(s)
