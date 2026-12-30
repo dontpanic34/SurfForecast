@@ -95,6 +95,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
 - Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
+## 30 décembre : après l'APK 1022 (dans aucun APK)
+
+Sur `claude/loving-archimedes-odjqrg` (`18f30c3e`), pas sur `unified` : graphique du jour fixe avec curseur qui suit le doigt, repère Now, prochaine marée en jaune, clapot dans la phrase, houle secondaire seulement si elle gêne ; cinq modèles de vague qui alternent avec un A-frame refait ; échelle fixe par vue (Bord 1, Dune 1,25) ; marée de la 3D selon le coefficient. Détail dans le `docs/JOURNAL.md` de cette branche. Pas essayé sur téléphone. Prochain APK sur ordre du propriétaire.
+
 ## 30 décembre : APK 1022 (nouvel écran Jour)
 
 `unified` = `54243b31`, APK `surflog-apk-1022` (run n° 22, réussi). Nouvel écran Jour (maquette), frise des 7 jours reliée à la 3D (`DayStrip3D.kt`, `CamRail.kt`), taille de vague au bord recalée, lisibilité sur le sable, pics en double. Site inchangé. Pas essayé sur téléphone : webcam Android, thème clair.
