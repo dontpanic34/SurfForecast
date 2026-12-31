@@ -37,7 +37,7 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 ## 5. Idées demandées (maquette d'abord)
 - Bouée dans la vue 3D (vue du ciel), infos au toucher.
 - Troisième vue « Carte » : la houle arriver, couleurs selon la taille.
-- Parapluie sans planche dans le dessin 2D : maquette **validée** (pose au hasard, dès qu'il pleut), à coder (`docs/refonte-suite/parapluie/`).
+- Parapluie sans planche dans le dessin 2D : **codé** (`docs/refonte-suite/parapluie/parapluie.patch`), à appliquer avec le prochain APK, sur son ordre (`docs/refonte-suite/parapluie/`).
 - Refaire la pluie.
 - Spot sans webcam : revoir la disposition, garder les boutons à droite (ils ne doivent pas monter en haut).
 - Unifier la vue x4 de la carte (Où surfer) et le choix du spot.
