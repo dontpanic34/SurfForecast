@@ -1,0 +1,9 @@
+# PROPOSITION, pas active : à insérer dans .github/workflows/collect-forecasts.yml (branche main), entre « Relever les mesures des stations »
+# et « Enregistrer », avec scripts/collect/ww3.py et scripts/collect/ww3_points.json. Aucun horaire à changer.
+      - name: Relever la houle côtière WW3 (Météo-France / Shom, Licence Ouverte 2.0)
+        # Un échec ici ne doit pas empêcher d'enregistrer le reste.
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install -q numpy h5py
+          python3 scripts/collect/ww3.py ../data-wt/data

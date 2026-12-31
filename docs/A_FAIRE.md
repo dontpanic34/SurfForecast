@@ -1,5 +1,8 @@
 # À faire
 
+## Taille au bord (31 décembre) : préparé, attend sa décision
+Voir `TAILLE_AU_BORD.md` (les quatre questions sont en section 9). Ensuite : relevé WW3 sur `main`, recalcul des parts chaque mois (`scripts/houle/taille_bord/ajuster.py`), 20 à 30 observations pour vérifier.
+
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.

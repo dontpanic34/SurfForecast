@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Taille au bord, spot par spot : calcul complet préparé (`docs/TAILLE_AU_BORD.md`, un fichier de parts pour 400 spots), relevé WW3 léger essayé sur de vrais fichiers, deux maquettes. Une seule observation pour caler : environ ± 20 %. Rien dans l'appli, rien sur `main`. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Houle au bord, sept jours calmes de l'archive Shom : WW3 colle aux deux jours observés à Capbreton (environ 1,5 m), notre SWAN trop haut aux Océanides (1,9 à 2,0 m). Écart constant à La Gravière (69 % contre 99 %), sans observation chiffrée pour trancher. Rien dans l'appli. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Houle au bord, 30 novembre : archive Shom reçue. À Capbreton, WW3 donne 1,4 à 1,5 m pour environ 1,5 m observé ; notre SWAN 1,3 à 1,9 m. Une seule journée, à l'œil. Rien dans l'appli. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Tri des 403 spots refait à quatre critères (houle, exposition à 10°, forme de la côte, abri) : 26 doublons au lieu de 115, dont 12 nets, 7 douteux et 7 qui attendent l'essai à fonds fins. Le Gurp et Montalivet sortent différents. La Sud prise à la position confirmée par le propriétaire. `docs/TRI_SPOTS.md`. Aucun spot retiré, rien dans l'appli. **En attente de sa décision.** État : branche.
