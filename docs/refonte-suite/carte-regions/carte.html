@@ -34,10 +34,21 @@ nav button{height:54px;min-width:48px;display:flex;align-items:center;justify-co
 .grp b{background:#0e6f82;color:#fff}.grp::after,.fav::after,.top::after{content:"";position:absolute;inset:0;border-radius:13px;border:1.5px solid #8FD8FF}
 .top::after{border:2px solid #fff}.top svg{margin:0 5px 0 0}
 .fav{color:#FFD21F}.fav::after{border:2px solid #FFD21F}
+#ld{position:absolute;left:0;top:92px;bottom:106px;width:74%;max-width:420px;overflow-y:auto;overscroll-behavior:contain;background:#08141c;border-right:1px solid #2f6a7a;touch-action:pan-y;display:none}
+#ld.o{display:block}
+#ld .zh{position:sticky;top:0;z-index:1;height:26px;padding:4px 12px;background:#0d3244;color:#8FD8FF;font-size:13px;font-weight:800}
+#ld .r{display:flex;align-items:stretch;min-height:52px;border-top:1px solid #ffffff14}
+#ld .r.ch{background:#12455a;box-shadow:inset 4px 0 0 #8FD8FF}
+#ld .r .n{flex:1;display:flex;align-items:center;gap:9px;padding:5px 0 5px 9px;text-align:left}
+#ld .n b{flex:none;width:52px;text-align:center;border-radius:8px;padding:3px 0;font-weight:800;font-size:14px}
+#ld .n span{display:block;font-weight:700;font-size:14.5px;line-height:1.2}
+#ld .n small{display:block;font-size:12px;color:#9fb0bb;font-weight:500}#ld .n small svg{margin-right:4px;vertical-align:-1px;color:#fff}
+#ld .e{flex:none;width:42px;display:grid;place-items:center;color:#5f7a89}#ld .e.o{color:#FFD21F}#ld .e.o svg{fill:currentColor}
+#ld .fin{height:60%}
 #ign{position:absolute;right:8px;bottom:112px;font-size:11px;text-shadow:0 0 3px #000,0 1px 4px #000;pointer-events:none}
 /* Outils de la maquette : volontairement différents du style de l'appli */
 #outils{position:absolute;left:0;right:0;bottom:0;height:106px;flex-wrap:wrap;align-content:center;row-gap:8px;background:#e9e6df;color:#1c1b19;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px}
-#outils>div{flex:1}#outils>#dessin{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#dessin button{flex:1;height:34px;border-radius:8px;font-weight:700;font-size:13.5px;white-space:nowrap}#dessin [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
+#outils>div{flex:1}#outils>#dessin{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#dessin button{flex:auto;height:34px;border-radius:8px;font-weight:700;font-size:13px;white-space:nowrap}#dessin [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
 #etat{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gris{height:44px;padding:0 14px;border-radius:8px;background:#1c1b19;color:#fff;font-weight:700;white-space:nowrap}
 .clair{background:#cfcac0;color:#1c1b19}
@@ -65,9 +76,10 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}dt{color:#9
 @media(prefers-reduced-motion:reduce){.tiroir,.tiroir.o,#dit{transition:none}}
 </style></head><body>
 <div id="carte" role="application" aria-label="Carte des spots" tabindex="0"><canvas id="fond"></canvas><canvas id="traits"></canvas><div id="pastilles"></div></div>
+<div id="ld" role="list" aria-label="Spots du nord au sud"></div>
 <header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent">Vendredi 10 h · vent <b>12</b> km/h E, offshore</div></header>
 <div id="ign">© IGN</div>
-<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Trait et vague</button><button data-d="C" aria-pressed="false">C. Deux côtés</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
+<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Vague</button><button data-d="C" aria-pressed="false">C. Deux côtés</button><button data-d="D" aria-pressed="false">D. Liste</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
 <section class="tiroir" id="fiche" aria-label="Fiche du spot"><h2></h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="h"><b></b><span></span></div><dl></dl>
 <button id="bfav"><svg class="t" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span></span></button>
@@ -120,6 +132,7 @@ const ech=z=>256*2**z, milieu=()=>(HAUT+H-BAS)/2;
 const COTE=S.filter(s=>!['La Chambrette','Belharra'].includes(s.n));
 // La carte suit la côte : le centre ne s'en éloigne jamais de plus de 28 % de la largeur.
 function tenir(v){
+  if(DESSIN=='D')return v;
   v.z=borne(v.z,ZMIN,ZMAX); const e=ech(v.z); let m=1e9,qx,qy;
   for(let i=0;i<COTE.length-1;i++){const a=COTE[i],b=COTE[i+1],dx=b.x-a.x,dy=b.y-a.y,t=borne(((v.x-a.x)*dx+(v.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),px=a.x+t*dx,py=a.y+t*dy,d=Math.hypot(v.x-px,v.y-py);if(d<m){m=d;qx=px;qy=py}}
   const r=Math.min(W,700)*(DESSIN=='B'?.55:.28)/e; if(m>r){v.x=qx+(v.x-qx)*r/m;v.y=qy+(v.y-qy)*r/m}
@@ -164,10 +177,10 @@ function grouper(){
     }}
   racines=u;
 }
-/* ---------- Dessin C : une pastille par spot, n'importe où il y a de la place (mer comme terre) ----------
-   Trait de longueur et d'angle libres jusqu'au point. Aucune pastille n'en touche une autre ni ne cache un point, aucun trait
-   n'en croise un autre ni ne traverse une pastille. Un groupe seulement si aucune place n'existe. Au recalcul, chaque
-   pastille préfère rester où elle était ; entre deux recalculs, elle suit la carte. */
+/* ---------- Dessin C : une pastille par spot, n'importe où il y a de la place (mer comme terre), jamais de groupe ----------
+   Trait de longueur et d'angle libres jusqu'au point. Aucune pastille n'en touche une autre ni ne cache un point. Les traits
+   évitent de se croiser tant que c'est possible. Écran plein : des points restent sans nom, jamais les favoris ni le meilleur
+   spot. Au recalcul, chaque pastille préfère rester où elle était ; entre deux recalculs, elle suit la carte. */
 let plan=null; const gabarit=new Map();
 function largeurC(n){
   const k=n.pid+(favoris.includes(n.m[0].n)?'f':''); let w=gabarit.get(k);
@@ -221,53 +234,61 @@ function places(n,ctx){
 }
 // Gêne entre deux pastilles : recouvrement, traits croisés, trait sur une pastille.
 const gene=(a,b)=>a.bb[0]>b.bb[1]||b.bb[0]>a.bb[1]||a.bb[2]>b.bb[3]||b.bb[2]>a.bb[3]?0:(a.q.x<b.q.x+b.q.w+3&&b.q.x<a.q.x+a.q.w+3&&Math.abs(a.q.y-b.q.y)<27?3:0)+(coupe(...a.g,...b.g)?1:0)+(traverse(a.g,b.q)?1:0)+(traverse(b.g,a.q)?1:0);
+// Deux pastilles l'une sur l'autre : la seule gêne jamais tolérée.
+const dessus=(a,b)=>a.q.x<b.q.x+b.q.w+3&&b.q.x<a.q.x+a.q.w+3&&Math.abs(a.q.y-b.q.y)<27;
 // Recherche : chaque pastille gênée prend la place la moins gênée ; une gêne qui dure pèse de plus en plus lourd.
-// Renvoie la pastille qui ne tient pas, sinon null. Reproductible (pas de hasard libre).
-function disposer(u,ctx){
-  const N=u.length; if(!N)return null;
-  const P=u.map(n=>places(n,ctx)), sans=u.find((n,i)=>!P[i].length); if(sans)return sans;
-  const poids=u.map(()=>Array(N).fill(300)), pos=Array(N).fill(null);
+// Sans « souple », ni contact ni trait croisé. Avec, un trait peut en croiser un autre : mieux vaut nommer le spot.
+// Reproductible (pas de hasard libre). Renvoie les places trouvées et les pastilles encore gênées.
+function chercher(u,P,ctx,souple){
+  const N=u.length, poids=u.map(()=>Array(N).fill(300)), pos=Array(N).fill(null);
   let g=1; const alea=()=>(g=g*16807%2147483647)/2147483647, t0=performance.now();
+  const dur=souple?(a,b)=>dessus(a,b)?3:0:gene, mou=souple?(a,b)=>70*gene(a,b):()=>0;
   const choisir=i=>{let best=null,bv=Infinity;
     for(const k of P[i]){if(k.base>=bv)break; let v=k.base*(1+alea()*.15);
-      for(let o=0;o<N&&v<bv;o++)if(o!==i&&pos[o]){const t=gene(k,pos[o]);if(t)v+=t*poids[i][o]}
+      for(let o=0;o<N&&v<bv;o++)if(o!==i&&pos[o]){const t=dur(k,pos[o]);v+=t?t*poids[i][o]:mou(k,pos[o])}
       if(v<bv){bv=v;best=k}}
     pos[i]=best};
-  const ordre=u.map((n,i)=>i).sort((a,b)=>u[a].ecran[1]-u[b].ecran[1]);
+  const ordre=u.map((n,i)=>i).sort((a,b)=>u[b].g-u[a].g||u[a].ecran[1]-u[b].ecran[1]);
   ordre.forEach(choisir);
   let fautifs=[];
   for(let tour=0;tour<ctx.tours&&(tour<6||performance.now()-t0<ctx.delai);tour++){
     const f=new Set();
-    for(let i=0;i<N;i++)for(let o=i+1;o<N;o++)if(gene(pos[i],pos[o])){f.add(i);f.add(o);poids[i][o]=poids[o][i]=poids[i][o]+250}
+    for(let i=0;i<N;i++)for(let o=i+1;o<N;o++)if(dur(pos[i],pos[o])){f.add(i);f.add(o);poids[i][o]=poids[o][i]=poids[i][o]+250}
     fautifs=[...f]; if(!f.size)break;
     for(const i of fautifs.sort(()=>alea()-.5))choisir(i);
   }
-  if(!fautifs.length){
-    // Une fois sans gêne : raccourcir les traits sans rien gêner.
-    for(let tour=0;tour<2;tour++)for(const i of ordre){for(const k of P[i]){if(k.base>=pos[i].base)break;
-      let libre=true;for(let o=0;o<N&&libre;o++)if(o!==i&&gene(k,pos[o]))libre=false; if(libre){pos[i]=k;break}}}
-    u.forEach((n,i)=>{const [ax,ay]=n.ecran,q=pos[i].q;n.dx=q.x-ax;n.dy=q.y-ay;n.cote=q.x+q.w/2<ax?-1:1});return null;
-  }
-  return fautifs.map(i=>u[i]).sort((a,b)=>a.serre-b.serre)[0];
+  // Raccourcir les traits sans rien gêner de plus.
+  if(!fautifs.length)for(let tour=0;tour<2;tour++)for(const i of ordre){for(const k of P[i]){if(k.base>=pos[i].base)break;
+    let libre=true;for(let o=0;o<N&&libre;o++)if(o!==i&&(dur(k,pos[o])||mou(k,pos[o])>mou(pos[i],pos[o])))libre=false; if(libre){pos[i]=k;break}}}
+  return {pos,fautifs};
 }
-function unite(m){const s=m[m.length>>1];return {m,pid:m.length>1?'c'+m[0].i+'-'+m.at(-1).i:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:m.some(garde),z:V.z}}
-function calculerC(){
-  const e=ech(V.z), ecran=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()], pts=[], zone=vol?.c??zoneCourante(); let u=[];
-  for(const s of S){const [x,y]=ecran(s); if(x<-4||x>W+4||y<HAUT-4||y>H-BAS+4)continue; pts.push([x,y]);
-    if(s.zone==zone&&x>4&&x<W-4&&y>HAUT+14&&y<H-BAS-14)u.push(unite([s]))}
-  const ctx={pts,delai:doigts.size||vol||elan?25:700,tours:doigts.size||vol||elan?10:150};
-  const prets=n=>{n.ecran=ecran(n);n.w=largeurC(n);n.serre=Math.min(...pts.map(([x,y])=>Math.hypot(x-n.ecran[0],y-n.ecran[1])||1e9));
-    const a=plan?.places.get(n.pid);n.avant=a?[n.ecran[0]+a[0],n.ecran[1]+a[1]]:null;n.prefere??=1;return n};
-  u.forEach(prets); u.forEach((n,i)=>n.prefere=i%2?1:-1);
-  for(let tour=0;tour<40;tour++){
-    const rate=disposer(u,ctx); if(!rate)break;
-    // Vraiment pas de place : ce spot rejoint son plus proche voisin ; un favori ou le meilleur spot reste seul.
-    const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), libres=u.filter(n=>!n.g);
-    const q=rate.g?libres.sort((a,b)=>d(a,rate)-d(b,rate))[0]:rate; if(!q){u=u.filter(n=>n!==rate);continue}
-    const v=libres.filter(n=>n!==q).sort((a,b)=>d(a,q)-d(b,q))[0];
-    u=u.filter(n=>n!==q&&n!==v); if(v)u.push(prets(unite([...q.m,...v.m].sort((a,b)=>a.i-b.i))));
+// Les pastilles (dans l'ordre de priorité) qu'on arrive à poser ; les autres restent de simples points.
+function disposer(u,ctx){
+  u=u.filter(n=>{n.places=places(n,ctx);return n.places.length});
+  if(!u.length)return u;
+  const P=u.map(n=>n.places); let res=u.length<30?chercher(u,P,ctx,false):null;
+  if(!res||res.fautifs.length)res=chercher(u,P,ctx,true);
+  const reste=u.map((n,i)=>i);
+  for(;;){                                   // encore des contacts : on retire la moins prioritaire des plus gênées
+    let pire=-1,score=0;
+    for(const i of reste){let t=0;for(const o of reste)if(o!==i&&dessus(res.pos[i],res.pos[o]))t++;
+      if(!t)continue; const v=(u[i].g?0:1000)+t*100+i; if(v>score){score=v;pire=i}}
+    if(pire<0)break; reste.splice(reste.indexOf(pire),1);
   }
-  return u.filter(n=>n.dx!=null).sort((a,b)=>a.cle-b.cle);
+  return reste.map(i=>{const n=u[i],[ax,ay]=n.ecran,q=res.pos[i].q;n.dx=q.x-ax;n.dy=q.y-ay;n.cote=q.x+q.w/2<ax?-1:1;return n});
+}
+function unite(m){const s=m[0];return {m,pid:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:m.some(garde),z:V.z}}
+function calculerC(){
+  const e=ech(V.z), ecran=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()], pts=[], zone=vol?.c??zoneCourante(), vus=[];
+  for(const s of S){const [x,y]=ecran(s); if(x<-4||x>W+4||y<HAUT-4||y>H-BAS+4)continue; pts.push([x,y]);
+    if(x>4&&x<W-4&&y>HAUT+14&&y<H-BAS-14)vus.push(s)}
+  // Au zoom d'une zone : ses spots, plus les favoris et le meilleur spot. Plus large : tous les spots visibles,
+  // les favoris et le meilleur d'abord, puis ceux de la zone, puis les autres répartis le long de la côte.
+  const large=V.z<vueZone(zone).z-.35, rang=s=>garde(s)?0:s.zone==zone?1:2;
+  const u=vus.filter(s=>large||rang(s)<2).sort((a,b)=>rang(a)-rang(b)||a.i*13%31-b.i*13%31).slice(0,34).map(s=>unite([s]));
+  const vite=doigts.size||vol||elan, ctx={pts,delai:vite?25:500,tours:vite?10:120};
+  u.forEach((n,i)=>{n.ecran=ecran(n);n.w=largeurC(n);const a=plan?.places.get(n.pid);n.avant=a?[n.ecran[0]+a[0],n.ecran[1]+a[1]]:null;n.prefere=n.cle%2?1:-1});
+  return disposer(u,ctx).sort((a,b)=>a.cle-b.cle);
 }
 let dernier=0;
 function visiblesC(){
@@ -371,6 +392,7 @@ function peindre(t,dt){
 }
 function tracer(){
   ct.setTransform(R,0,0,R,0,0); ct.clearRect(0,0,W,H); const e=ech(V.z),pt=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()];
+  if(DESSIN=='D')return tracerD(pt);
   ct.lineCap=ct.lineJoin='round';
   for(const p of P.values()){
     if(p.n.m.length>1&&p.but){ct.globalAlpha=.42*p.h;ct.strokeStyle='#8FD8FF';ct.lineWidth=13;ct.beginPath();p.n.m.forEach((s,i)=>i?ct.lineTo(...pt(s)):ct.moveTo(...pt(s)));ct.stroke()}
@@ -383,6 +405,60 @@ function tracer(){
   return n;
 }
 
+/* ---------- Dessin D : la liste du nord au sud, et à droite le trait de côte qui suit la partie affichée ---------- */
+const ld=$('#ld'); let choisi=null, bande=null, vusD=[];
+function ligneD(s){
+  const c=NOTES[s.note],f=favoris.includes(s.n),t=s.n==MEILLEUR;
+  return `<div class="r${s===choisi?' ch':''}" role="listitem" data-i="${s.i}"><button class="n"><b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b><span><span>${s.n}</span><small>${t?SVG(COUPE,13):''}${s.v} km/h E${t?' · meilleur spot':''}</small></span></button><button class="e${f?' o':''}" aria-label="${f?'Retirer des favoris':'Ajouter aux favoris'} : ${s.n}"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg></button></div>`;
+}
+function remplirD(){ld.innerHTML=ZONES.map((z,i)=>`<div class="zh" data-zh="${i}">${z[0]}</div>`+S.filter(s=>s.zone==i).map(ligneD).join('')).join('')+'<div class="fin"></div>'}
+function allerZoneD(i,doux_=true){const l=S.find(s=>s.zone==i),el=ld.querySelector(`.r[data-i="${l.i}"]`);ld.scrollTo({top:el.offsetTop-26,behavior:doux_&&!calme?'smooth':'auto'});reveiller()}
+function marquerD(){ld.querySelectorAll('.r').forEach(e=>e.classList.toggle('ch',S[e.dataset.i]===choisi));reveiller()}
+function choisirD(s,defiler){
+  choisi=s; marquerD();
+  if(defiler){const el=ld.querySelector(`.r[data-i="${s.i}"]`);ld.scrollTo({top:el.offsetTop-(ld.clientHeight-el.offsetHeight)/2,behavior:calme?'auto':'smooth'})}
+}
+// Vue voulue : le bout de côte des spots affichés dans la liste, cadré dans la bande de droite.
+function vueD(){
+  const h=ld.clientHeight,t=ld.scrollTop;
+  vusD=[...ld.querySelectorAll('.r')].filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>t+26&&m<t+h}).map(e=>S[e.dataset.i]);
+  if(!vusD.length)return null;
+  const l=vusD.filter(s=>s.n!='Belharra'), q=l.length?l:vusD, xs=q.map(s=>s.x),ys=q.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  const bw=W-ld.offsetWidth;
+  return {x:(a+b)/2,y:(c+d)/2,z:Math.min(13.8,Math.log2(Math.min((bw-28)/(b-a||1e-9),(h-48)/(d-c||1e-9))/256))};
+}
+function suivreD(dt){
+  const c=vueD(); if(!c)return false;
+  const k=calme||!bande?1:1-Math.exp(-dt/170); bande??={...c};
+  bande.x+=(c.x-bande.x)*k;bande.y+=(c.y-bande.y)*k;bande.z+=(c.z-bande.z)*k;
+  const reste=Math.abs(c.z-bande.z)+Math.hypot(c.x-bande.x,c.y-bande.y)*ech(c.z)/100;
+  V={z:bande.z,x:bande.x-(ld.offsetWidth+(W-ld.offsetWidth)/2-W/2)/ech(bande.z),y:bande.y};
+  return reste>.005;
+}
+// Trois formes distinctes : losange pour le meilleur spot, étoile pour un favori, anneau pour le spot choisi.
+function tracerD(pt){
+  const forme=(x,y,pts,fond)=>{ct.beginPath();pts.forEach(([a,b],i)=>i?ct.lineTo(x+a,y+b):ct.moveTo(x+a,y+b));ct.closePath();ct.fillStyle=fond;ct.fill();ct.stroke()};
+  const etoile=Array.from({length:10},(_,i)=>{const r=i%2?3.6:8.5,a=i*Math.PI/5;return [r*Math.sin(a),-r*Math.cos(a)]});
+  ct.strokeStyle='#06202c';ct.lineWidth=1.2;let n=0;
+  for(const s of S){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue; n++;
+    ct.fillStyle='#ffffffe0';ct.beginPath();ct.arc(x,y,2.6,0,7);ct.fill();ct.stroke()}
+  for(const s of S){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue;
+    if(favoris.includes(s.n))forme(x,y,etoile,'#FFD21F');
+    if(s.n==MEILLEUR)forme(x,y,[[0,-8],[7,0],[0,8],[-7,0]],'#fff')}
+  if(choisi){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=2.5;ct.beginPath();ct.arc(x,y,12,0,7);ct.stroke();ct.beginPath();ct.moveTo(x-12,y);ct.lineTo(x-24,y);ct.stroke();
+    if(!favoris.includes(choisi.n)&&choisi.n!=MEILLEUR){ct.fillStyle='#8FD8FF';ct.beginPath();ct.arc(x,y,4.5,0,7);ct.fill()}}
+  return n;
+}
+ld.addEventListener('scroll',()=>reveiller(),{passive:true});
+ld.addEventListener('pointerdown',()=>fermer());
+ld.onclick=ev=>{const l=ev.target.closest('.r');if(!l)return;const s=S[l.dataset.i];
+  if(ev.target.closest('.e'))basculer(s); else if(s===choisi)fiche(s); else choisirD(s)};
+// Toucher la bande : le point le plus proche, et la liste défile jusqu'à lui.
+function toucherBande(x,y){
+  const e=ech(V.z);let m=30,q=null;for(const s of S){const d=Math.hypot((s.x-V.x)*e+W/2-x,(s.y-V.y)*e+milieu()-y);if(d<m){m=d;q=s}}
+  if(q)choisirD(q,true);
+}
+
 /* ---------- Boucle : ne tourne que si quelque chose bouge ---------- */
 let actif=false,avant=0,vol=null,elan=null,compte={};
 function reveiller(){if(!actif){actif=true;avant=0;requestAnimationFrame(image1)}}
@@ -391,12 +467,16 @@ function image1(t){
   if(vol){vol.t0??=t; const q=Math.min(1,(t-vol.t0)/vol.d),k=q<.5?4*q**3:1-(2-2*q)**3/2,{a,b:c}=vol,z=a.z+(c.z-a.z)*k;
     const f=Math.abs(c.z-a.z)<.01?1-k:(2**-z-2**-c.z)/(2**-a.z-2**-c.z); V={z,x:c.x+(a.x-c.x)*f,y:c.y+(a.y-c.y)*f}; b=true; if(q==1){V={...c};vol=null}}
   else if(elan){const e=ech(V.z);V.x-=elan.x*dt/e;V.y-=elan.y*dt/e;const f=Math.exp(-dt/300);elan.x*=f;elan.y*=f;tenir(V);b=true;if(Math.hypot(elan.x,elan.y)<.02)elan=null}
-  b=peindre(t,dt)|b; b=poser(dt)|b; const n=tracer(); etat(n);
+  if(DESSIN=='D'){vol=elan=null;b=suivreD(dt)}
+  b=peindre(t,dt)|b; if(DESSIN!='D')b=poser(dt)|b; const n=tracer(); etat(n);
   if(b||doigts.size)requestAnimationFrame(image1); else actif=false;
 }
 function aller(c,d=650){elan=null; c=tenir({...c}); if(calme)V=c; else vol={a:{...V},b:c,d}; reveiller()}
 function zoneCourante(){let m=1e9,z;for(const s of COTE){const d=Math.hypot(s.x-V.x,s.y-V.y);if(d<m){m=d;z=s.zone}}return z}
 function etat(n){
+  if(DESSIN=='D'){compte={n:vusD.length,noms:vusD.length,grp:0,c:vusD[0]?.zone??4};
+    const t=`${vusD.length} spots dans la liste`; if($('#etat').textContent!=t)$('#etat').textContent=t;
+    const e=$('#zone span'); if(e.textContent!=ZONES[compte.c][0])e.textContent=ZONES[compte.c][0]; return}
   const l=[...P.values()].filter(p=>p.but&&p.vu), noms=l.filter(p=>p.n.m.length==1).length;
   compte={n,noms,grp:l.length-noms,c:vol?.c??zoneCourante()}; const t=`Zoom ${fr(V.z)} · ${n} spot${n>1?'s':''}, ${noms} nom${noms>1?'s':''}`; if($('#etat').textContent!=t)$('#etat').textContent=t;
   const e=$('#zone span'); if(e.textContent!=ZONES[compte.c][0])e.textContent=ZONES[compte.c][0];
@@ -408,7 +488,7 @@ const autour=(z,px,py,v=V)=>{z=borne(z,ZMIN,ZMAX);const f=1/ech(v.z)-1/ech(z);re
 const point=()=>{const l=[...doigts.values()];return l.length<2?{x:l[0].x,y:l[0].y,d:0}:{x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2,d:Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)}};
 const reprise=()=>{base=doigts.size?{...point(),v:{...V}}:null};
 carte.addEventListener('pointerdown',ev=>{
-  if(ev.button)return; fermer(); const enVol=vol||elan; vol=elan=null; doigts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); reprise(); trace=[];
+  if(ev.button)return; fermer(); if(DESSIN=='D'){toucherBande(ev.clientX,ev.clientY);return} const enVol=vol||elan; vol=elan=null; doigts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); reprise(); trace=[];
   if(doigts.size==1){appui={x:ev.clientX,y:ev.clientY,t:ev.timeStamp,el:ev.target.closest('[data-pid]'),star:!!ev.target.closest('[data-star]')};
     clearTimeout(long); long=setTimeout(()=>{const n=appui?.el&&P.get(appui.el.dataset.pid)?.n;if(n&&n.m.length==1){appui=null;basculer(n.m[0])}},520)}
   else{appui=null;clearTimeout(long)} reveiller()});
@@ -429,10 +509,11 @@ const fin=ev=>{
     if(l.length>1){const a=l[0],b=l.at(-1),d=Math.max(8,b.t-a.t),x=(b.x-a.x)/d,y=(b.y-a.y)/d;if(Math.hypot(x,y)>.12&&!calme)elan={x:borne(x,-3,3),y:borne(y,-3,3)}}}
   if(deux)trace=[]; appui=null; reveiller()};
 addEventListener('pointerup',fin); addEventListener('pointercancel',fin);
-carte.addEventListener('wheel',ev=>{ev.preventDefault();vol=elan=null;V=tenir(autour(V.z-borne(ev.deltaY*(ev.deltaMode?16:1),-160,160)*(ev.ctrlKey?.012:.0035),ev.clientX,ev.clientY));reveiller()},{passive:false});
+carte.addEventListener('wheel',ev=>{ev.preventDefault();if(DESSIN=='D')return;vol=elan=null;V=tenir(autour(V.z-borne(ev.deltaY*(ev.deltaMode?16:1),-160,160)*(ev.ctrlKey?.012:.0035),ev.clientX,ev.clientY));reveiller()},{passive:false});
 for(const t of ['gesturestart','gesturechange','contextmenu','dblclick'])document.addEventListener(t,ev=>{if(!ev.target.closest?.('#reglages'))ev.preventDefault()});
 carte.addEventListener('click',ev=>{const el=ev.target.closest('[data-pid]');if(el&&ev.detail===0)toucher(P.get(el.dataset.pid).n)}); // clavier
 carte.addEventListener('keydown',ev=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key],e=ech(V.z);
+  if(DESSIN=='D')return;
   if(d)aller({z:V.z,x:V.x+d[0]*120/e,y:V.y+d[1]*120/e},200);else if('+='.includes(ev.key))aller({...V,z:V.z+.5},200);else if(ev.key=='-')aller({...V,z:V.z-.5},200)});
 
 /* ---------- Toucher une pastille ---------- */
@@ -447,7 +528,7 @@ function fiche(s){
   const o=s.o??275,a=Math.abs((90-o+540)%360-180),v=a>135?'offshore':a>100?'side-off':a>80?'vent de travers':a>45?'side-on':'onshore';
   f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h E, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
   majFav(); $('#reglages').classList.remove('o'); f.classList.add('o');
-  const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
+  const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(DESSIN!='D'&&y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
 }
 function majFav(){const o=favoris.includes(ouverte.n);$('#bfav').classList.toggle('o',o);$('#bfav span').textContent=o?'Retirer des favoris':'Ajouter aux favoris'}
 function fermer(){document.querySelectorAll('.tiroir').forEach(t=>t.classList.remove('o'));ouverte=null}
@@ -457,14 +538,14 @@ function basculer(s){
   if(favoris.includes(s.n)){favoris=favoris.filter(n=>n!=s.n);dire(s.n+' retiré des favoris')}
   else if(favoris.length>2){dire('Déjà 3 favoris : retires-en un');return}
   else{favoris.push(s.n);dire(s.n+' en favori')}
-  ecrire('carte-favoris',favoris); grouper(); for(const p of P.values())p.n={...p.n}; if(ouverte)majFav(); reveiller();
+  ecrire('carte-favoris',favoris); if(DESSIN=='D'){const t=ld.scrollTop;remplirD();ld.scrollTop=t} grouper(); for(const p of P.values())p.n={...p.n}; if(ouverte)majFav(); reveiller();
 }
 $('#bfav').onclick=()=>basculer(ouverte);
 
 /* ---------- Outil de la maquette : mémoriser un réglage ---------- */
 let gardes=lire('carte-reglages-v2',[]);
 const latlon=v=>[Math.atan(Math.sinh(Math.PI*(1-2*v.y)))*180/Math.PI,v.x*360-180];
-const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':g.d=='C'?'C (deux côtés de la côte)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
+const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':g.d=='C'?'C (deux côtés de la côte)':g.d=='D'?'D (liste et trait de côte)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
 function listeReglages(){
   $('#liste').innerHTML=gardes.map((g,i)=>`<li><div>${texte(g)}</div><span class="a"><button class="gris" data-f="copier" data-i="${i}">Copier</button><button class="gris clair" data-f="revoir" data-i="${i}">Revoir</button><button class="gris clair" data-f="oter" data-i="${i}">Supprimer</button></span></li>`).join('')||'<li>Aucun réglage mémorisé.</li>';
 }
@@ -472,7 +553,7 @@ $('#garder').onclick=()=>{const [lat,lon]=latlon(V),km=Math.round((H-HAUT-BAS)/e
   const {n,noms,grp,c}=compte; gardes.unshift({d:DESSIN,zone:ZONES[c][0],z:V.z,x:V.x,y:V.y,lat,lon,km,n,noms,grp,c,w:W,h:H}); gardes=gardes.slice(0,8); ecrire('carte-reglages-v2',gardes); listeReglages(); fermer(); $('#reglages').classList.add('o'); $('#reglages').scrollTop=0};
 $('#liste').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const g=gardes[b.dataset.i];
   if(b.dataset.f=='oter'){gardes.splice(b.dataset.i,1);ecrire('carte-reglages-v2',gardes);listeReglages()}
-  else if(b.dataset.f=='revoir'){fermer();dessiner(g.d||'A');aller({x:g.x,y:g.y,z:g.z})}
+  else if(b.dataset.f=='revoir'){fermer();dessiner(g.d||'A');if(g.d=='D')allerZoneD(g.c);else aller({x:g.x,y:g.y,z:g.z})}
   else{const d=b.closest('li').querySelector('div');let ok=false;try{await navigator.clipboard.writeText(d.textContent);ok=true}catch{const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
     b.textContent=ok?'Copié':'Texte sélectionné'}};
 
@@ -486,16 +567,17 @@ function vueZone(i){
   const z=Math.min(ZMAX,Math.log2(Math.min(70/(b-a||1e-9),(H-HAUT-BAS-60)/(d-c||1e-9))/256));
   return {z,x:b-(Math.min(W,700)/2-14+Math.max(0,W-700)/2)/ech(z),y:(c+d)/2};
 }
-function ouvrir(i,d=750){fermer();aller(vueZone(i),d);if(vol)vol.c=i}
+function ouvrir(i,d=750){fermer();if(DESSIN=='D'){allerZoneD(i);return}aller(vueZone(i),d);if(vol)vol.c=i}
 const voisine=k=>ouvrir((compte.c+k+ZONES.length)%ZONES.length);
 $('#avant').onclick=()=>voisine(-1); $('#apres').onclick=()=>voisine(1);
 $('#zones ul').innerHTML=ZONES.map((z,i)=>`<li><button data-z="${i}"><span>${z[0]}</span><small>${S.filter(s=>s.zone==i).length} spots</small></button></li>`).join('');
 $('#zone').onclick=()=>{fermer();document.querySelectorAll('#zones [data-z]').forEach(b=>b.setAttribute('aria-current',b.dataset.z==compte.c));$('#zones').classList.add('o')};
 $('#zones ul').onclick=ev=>{const b=ev.target.closest('button');if(b)ouvrir(+b.dataset.z)};
 function dessiner(d){
-  if(d==DESSIN)return; DESSIN=d; PAS=d=='B'?31:29; plan=null; ecrire('carte-dessin',d);
+  if(d==DESSIN)return; const avantD=DESSIN=='D', z=compte.c??4; DESSIN=d;
+  ld.classList.toggle('o',d=='D'); if(d=='D'){remplirD();allerZoneD(z,false);bande=null} PAS=d=='B'?31:29; plan=null; ecrire('carte-dessin',d);
   document.querySelectorAll('#dessin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d));
-  for(const p of P.values())p.el.remove(); P.clear(); grouper(); reveiller();
+  for(const p of P.values())p.el.remove(); P.clear(); grouper(); if(avantD){vol=elan=null;V=tenir(vueZone(z))} reveiller();
 }
 $('#dessin').onclick=ev=>{const b=ev.target.closest('button');if(b){fermer();dessiner(b.dataset.d)}};
 function taille(){
@@ -505,6 +587,6 @@ function taille(){
 new ResizeObserver(taille).observe(carte);
 Promise.all(['700 13px Barlow','800 13px Barlow'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{
   grouper(); listeReglages(); taille(); V=tenir(vueZone(4)); for(const p of P.values())p.el.remove(); P.clear(); reveiller(); document.body.dataset.pret=1});
-window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get compte(){return compte}}; // pour les vérifications
+window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get choisi(){return choisi},get compte(){return compte}}; // pour les vérifications
 }
 </script></body></html>
