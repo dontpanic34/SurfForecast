@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## 31 décembre : phrases de la carte au-dessus de la 3D
+
+État : codé, compilation et tests passent. Pas d'APK, pas vu sur téléphone.
+
+- Chaque situation a maintenant deux phrases, qui alternent selon le jour (`FEELS`, `ScenePhrases.kt`). Le propriétaire a laissé le choix des textes. Neuf nouvelles : « Ça manque de jus ! », « De la houle, mais le vent gâche tout ! », « Le vent casse l'ambiance ! », « Propre, mais accroche-toi au take-off ! », « C'est du sérieux aujourd'hui ! », « Un peu gros pour toi aujourd'hui ! », « Tempête, on reste au chaud ! », « Ça tonne, on n'y va pas ! », « Rien d'excitant aujourd'hui ».
+- Disparaît : « Va falloir pomper un peu ! » (doublon de « Va falloir pomper ! »). La deuxième ligne ne change pas.
+- Les nouvelles phrases sont traduites en quatre langues ; les anciennes ne le sont pas et restent en français.
+- Décision du propriétaire : la deuxième houle croisée est abandonnée. On ne change ni la note, ni l'affichage, ni les sessions.
+
 ## 31 décembre : journal de session, la note prévue relue sur Android
 
 État : codé, compilation et 299 tests passent. Pas d'APK, pas vu sur téléphone. Le site n'était pas touché par ce défaut.

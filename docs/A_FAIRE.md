@@ -6,8 +6,8 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## Réponses du propriétaire à la liste (30 décembre)
 
 - Webcam : juger sur téléphone le bouton ↻, les pubs GoSurf et la netteté.
-- Note : à revoir ensemble ; la houle secondaire croisée y compte encore comme un bonus, un peu plus souvent depuis la conversion de sa période.
-- Lui envoyer la liste des phrases, et l'orientation des 14 plages incertaines.
+- **DÉCISION (31 décembre)** : deuxième houle croisée : abandonnée, on ne change ni la note, ni l'affichage, ni les sessions.
+- Lui envoyer l'orientation des 14 plages incertaines. Les phrases : choisies le 31 décembre à sa demande (voir le journal).
 - Vues à corriger (Longeville, La Torche, Porspoder) : il s'en occupe et donnera les bons endroits.
 - Pas de réglage de taille pour la webcam et la semaine. Le soleil de la 3D reste comme il est.
 - Taille au bord selon la marée, à partir des relevés de fonds : proposition à faire d'abord.

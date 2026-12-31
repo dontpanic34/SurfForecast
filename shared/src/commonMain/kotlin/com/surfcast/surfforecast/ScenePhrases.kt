@@ -8,22 +8,22 @@ import kotlin.math.abs
  */
 internal data class ScenePhrase(val feel: String, val detail: String)
 
-private val FEELS: Map<String, List<String>> = mapOf(
+internal val FEELS: Map<String, List<String>> = mapOf(
     "parfait" to listOf("C'est calé, fonce !", "C'est le jour, fonce !"),
     "tresbon" to listOf("Y a bon, c'est bien propre !", "Y a bon, file à l'eau !"),
     "bon" to listOf("Y a de quoi s'amuser !", "Y a moyen de se faire plaisir !"),
     "correct" to listOf("Ça se tente !", "Ça peut le faire !"),
     "petit" to listOf("Sors la grosse planche !", "Jour de longboard !"),
-    "mou" to listOf("Va falloir pomper un peu !", "Va falloir pomper !"),
+    "mou" to listOf("Va falloir pomper !", "Ça manque de jus !"),
     "flat" to listOf("Va pêcher !", "Sors la canne à pêche !"),
-    "onshore" to listOf("Y a de la taille, mais c'est le chantier !"),
-    "travers" to listOf("Dommage pour le vent !"),
-    "offshore" to listOf("C'est propre, mais ça souffle !"),
-    "gros" to listOf("Ça envoie du lourd !"),
-    "tropgros" to listOf("Ça risque d'être chaud pour toi !"),
-    "tempete" to listOf("Aujourd'hui, c'est canapé !"),
-    "orage" to listOf("Orage, reste au sec !"),
-    "bof" to listOf("Pas terrible aujourd'hui"),
+    "onshore" to listOf("Y a de la taille, mais c'est le chantier !", "De la houle, mais le vent gâche tout !"),
+    "travers" to listOf("Dommage pour le vent !", "Le vent casse l'ambiance !"),
+    "offshore" to listOf("C'est propre, mais ça souffle !", "Propre, mais accroche-toi au take-off !"),
+    "gros" to listOf("Ça envoie du lourd !", "C'est du sérieux aujourd'hui !"),
+    "tropgros" to listOf("Ça risque d'être chaud pour toi !", "Un peu gros pour toi aujourd'hui !"),
+    "tempete" to listOf("Aujourd'hui, c'est canapé !", "Tempête, on reste au chaud !"),
+    "orage" to listOf("Orage, reste au sec !", "Ça tonne, on n'y va pas !"),
+    "bof" to listOf("Pas terrible aujourd'hui", "Rien d'excitant aujourd'hui"),
 )
 
 /** Force de la gêne du vent : -1 aucune, 0 un peu, 1 nettement, 2 fort, 3 très fort. */
