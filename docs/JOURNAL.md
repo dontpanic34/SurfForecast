@@ -919,3 +919,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Maquette des secteurs et essais de prévisions rangés dans `docs/refonte-suite/`, passation complète, suite des lots et tâche de 12 h 41 arrêtées à sa demande. Rien en ligne.
 - 31 décembre : maquette carte Europe : lecture 1x, 2x, 4x ; choix houle / période / vent ; échelle de couleurs de Surfline. Vent sur la mer encore provisoire. Maquette seulement, rien en ligne.
 - 31 décembre : maquette carte Europe : chiffres en zones fixes (14 sur la côte, 6 au large). Rien en ligne.
+- 31 décembre : maquette carte Europe : 12 spots repères sur la vue Europe. Vue Espagne : les spots du nord ne s'affichent pas (chevauchement), à régler. Rien en ligne.

@@ -92,13 +92,20 @@ const q=G=>{const r=[];for(let m=-1;m<3;m++){const J=Math.max(0,Math.min(NY-1,j+
 const heading=(lat,lon,t)=>Math.atan2(-sample(VG,lat,lon,t),sample(UG,lat,lon,t));
 // un chiffre par zone, à une place fixe : nom, lat et lon du point lu, décalage du chiffre à l'écran (x, y), alignement
 const ZONES=[
-["Bretagne",47.3,-5.6,17,0,"right"],["Vendée",46.3,-2.8,10,0,"right"],["Gironde",45.2,-1.4,-4,-2,"right"],["Landes",44.1,-1.45,-4,0,"right"],["Pays Basque",43.5,-1.7,-4,7,"right"],
+["Bretagne",47.3,-5.6,17,0,"right"],["Vendée",46.3,-2.8,10,0,"right"],["Gironde",45.2,-1.4,-4,-2,"right"],["Landes",44.1,-1.45,-4,0,"right"],["Pays Basque",43.5,-1.7,-4,13,"right"],
 ["Nord Espagne",43.7,-5.2,0,-7,"center"],["Ouest Espagne",43.0,-9.4,-4,0,"right"],
 ["Nord Portugal",41.0,-8.9,-4,0,"right"],["Centre Portugal",39.1,-9.6,-4,0,"right"],["Sud Portugal",37.0,-9.1,-4,6,"right"],
-["Andalousie",36.3,-6.5,0,6,"center"],["Nord Maroc",34.3,-6.9,-4,4,"right"],["Centre Maroc",32.3,-9.5,-4,4,"right"],["Sud Maroc",30.3,-10.1,-4,4,"right"],
+["Andalousie",36.3,-6.5,-1,9,"right"],["Nord Maroc",34.3,-6.9,-4,4,"right"],["Centre Maroc",32.3,-9.5,-4,4,"right"],["Sud Maroc",30.3,-10.1,-4,4,"right"],
 // au large
 ["Irlande",52.5,-15,0,0,"center"],["Gascogne",45.6,-5.8,0,0,"center"],["Large Galice",45,-13,0,0,"center"],["Large Portugal",39,-15,0,0,"center"],["Large Maroc",33,-15,0,0,"center"],["Méditerranée",37.6,1.2,0,0,"center"]];
 function zones(t){for(const[,lat,lon,dx,dy,al]of ZONES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<125||y>H-110)continue;text(MODES[mode].fmt(MODES[mode].val(lat,lon,t)),x+dx,y+dy+5,15,800,"#fff",al)}}
+// spots repères de la vue Europe : nom, lat, lon, décalage du nom (x, y), alignement
+const REPERES=[
+["La Torche",47.84,-4.35,8,0,"left"],["Lacanau",45.0,-1.2,8,0,"left"],["Hossegor",43.67,-1.44,8,-1,"left"],
+["Somo",43.46,-3.73,-14,14,"center"],["Pantín",43.64,-8.11,-2,14,"left"],["El Palmar",36.23,-6.07,7,-2,"left"],
+["Espinho",41.01,-8.65,8,0,"left"],["Peniche",39.34,-9.36,8,0,"left"],["Sagres",37.01,-8.94,6,-6,"left"],
+["Rabat",34.03,-6.85,8,0,"left"],["Safi",32.31,-9.26,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
+function reperes(){for(const[n,lat,lon,dx,dy,al]of REPERES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<125||y>H-110)continue;g.fillStyle="#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.stroke();text(n,x+dx,y+dy+4,12.5,700,"#fff",al)}}
 let seaData=null;
 function isSea(x,y){const n=2**Z0,mx=((view.x+(x-W/2)/scale())*n-x0)*256|0,my=((view.y+(y-H/2)/scale())*n-y0)*256|0;return mx>=0&&my>=0&&mx<mw&&my<mh&&seaData[(my*mw+mx)*4+3]>128}
 const MODES={
@@ -182,7 +189,7 @@ if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.t
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
 const a=Math.max(0,Math.min(1,(6-view.z)/.5));if(a>0)drawSwell(t,a,dt);
-hits=[];if(lv)drawSpots(t,lv);else zones(t);
+hits=[];if(lv)drawSpots(t,lv);else{zones(t);reperes()}
 ui();requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
 const HOME=()=>fly(wx(-6),wy(41.5),4.6);

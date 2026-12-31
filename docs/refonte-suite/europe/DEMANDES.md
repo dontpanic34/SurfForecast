@@ -26,3 +26,4 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 
 ## Demandé ensuite (31 décembre), fait dans la maquette, à valider
 - Des zones fixes avec un chiffre chacune, à la place des chiffres qui suivent les vagues, et des chiffres au large. Remplace « un chiffre par zone qui suit la zone ». Liste dans `proto.html` (ZONES).
+- 3 spots par pays avec leur nom sur la vue Europe (fait dans la maquette, à valider). Spots de référence cités : Lacanau plutôt que Montalivet, Hossegor plutôt que Capbreton, Biscarrosse entre les deux. Spots par niveau de zoom : à revoir avec le propriétaire.
