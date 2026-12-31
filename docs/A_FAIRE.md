@@ -2,6 +2,7 @@
 
 ## Liste complète des spots (31 décembre, `docs/SPOTS_AJOUTES.md`)
 - Comparer les différences de prévision entre spots (demande du propriétaire).
+- Maquette d'une carte de région qui reste une carte avec 30 à 40 spots (zoom, secteurs ou noms plus courts).
 - Trancher les doublons douteux et déplacer Siouville, Saint-Tugen, Tronoën et Hourtin si le propriétaire le veut.
 - Vérifier les orientations douteuses, et la fluidité sur téléphone des cartes chargées (Landes, Finistère Sud, Pays basque).
 
