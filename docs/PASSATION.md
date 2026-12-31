@@ -32,6 +32,7 @@
 - **Observations Montalivet** : question tous les jours à 12 h 41 (tâche planifiée), réponses dans `OBSERVATIONS_MONTALIVET.md`.
 - **Spots** : il peut faire lui-même un fichier « région ; nom ; position » à ajouter. Liste provisoire de 144 noms d'autres annuaires (`SPOTS_LISTE.md`, `spots-liste.json`). Sa décision (31 décembre) : ajouter des noms et positions relevés sur Duckrew est possible, sans leurs textes. Recherche dans OpenStreetMap proposée (hôte `overpass-api.de` à autoriser), pas de réponse.
 - **Todo et audits** : haut de `A_FAIRE.md` et `AUDITS.md` (Litto3D, bouée dans la 3D, troisième vue carte).
+- **Liste courante** : `TODO.md`, complétée le 31 décembre (refonte, comparaison des spots, « Ouvrir dans Brave »).
 - **Connu** : Porspoder montre toujours le bourg en 3D ; Capbreton réglé à 300° alors que la mesure donne environ 290° (question restée sans réponse ; du sud au nord : Les Océanides, La Piste, Santosha, Le Prévent).
 
 ## Compiler

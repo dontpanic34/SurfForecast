@@ -14,7 +14,12 @@ La liste courante. Détails dans `PASSATION.md`, `A_FAIRE.md`, `AUDITS.md`, `AUD
 - Petites tâches faites sans agent : oui ou non.
 - Flèche de marée, encart 3D, Webcam « Direct » affiché à tort : voir `A_FAIRE.md`.
 
-## 3. Refonte (audit 1029), accueil intouché
+## 3. Refonte graphique autour de la vue simple (et audit 1029)
+En cours : réglages, carnet, « Où surfer » d'abord. Maquettes v2 montrées, **attend son avis**. Rien de codé.
+
+Demandé (voir `A_FAIRE.md`) : supprimer complètement « Ouvrir dans Brave » ; une photo de vague par niveau de profil ; carnet allégé (juste la ligne des sessions) ; à la place du coefficient, la marée où il surfe le plus.
+
+Audit 1029 :
 1. Reproduire et corriger : « + » sur la ligne Sessions, niveaux tronqués, formulaire de planche hors écran, deux fenêtres superposées.
 2. Carnet et matériel.
 3. Modèles (la maquette supprime la marée : à refaire) et choix du spot.
@@ -23,6 +28,8 @@ La liste courante. Détails dans `PASSATION.md`, `A_FAIRE.md`, `AUDITS.md`, `AUD
 Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retiré), maquette, accord.
 
 ## 4. Spots
+- Fait : comparaison avec les spots relevés sur Duckrew (France : 49 présents, 31 à vérifier, 300 manquants). Aucun ajout.
+- **Attend sa réponse** : ajouter d'abord les 15 manquants de Gironde et des Landes ?
 - Ajouter les spots manquants (voir la décision du 31 décembre en haut de `A_FAIRE.md`), classés par région, avec orientation mesurée.
 - Son fichier « région ; nom ; position » s'il le fait.
 - Porspoder : la 3D montre encore le bourg.
