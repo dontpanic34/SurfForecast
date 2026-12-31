@@ -26,38 +26,38 @@ object SurfDatabase {
                     name = "Nouvelle-Aquitaine",
                     subRegions = listOf(
                         SurfSubRegionItem("Gironde", listOf(
-                            SurfSpotItem("Le Verdon", 45.5480, -1.0960, 285),
+                            SurfSpotItem("Le Verdon", 45.54821, -1.09811, 275),
                             SurfSpotItem("La Chambrette", 45.54747, -1.05450, 30), // orientation lue sur la photo
-                            SurfSpotItem("Soulac", 45.5140, -1.1300, 305),
-                            SurfSpotItem("L'Amélie", 45.4950, -1.1440, 295),
-                            SurfSpotItem("Le Gurp", 45.4370, -1.1550, 280),
+                            SurfSpotItem("Soulac", 45.5140, -1.1300, 300),
+                            SurfSpotItem("L'Amélie", 45.48507, -1.15168, 290),
+                            SurfSpotItem("Le Gurp", 45.43486, -1.15285, 285),
                             SurfSpotItem("Vensac", 45.40640, -1.16080, 270),
                             SurfSpotItem("Montalivet", 45.3800, -1.1590, 270),
                             SurfSpotItem("Le Pin Sec", 45.26835, -1.16559, 280),
-                            SurfSpotItem("Hourtin", 45.1850, -1.1770, 275),
-                            SurfSpotItem("Carcans", 45.0830, -1.1960, 275),
+                            SurfSpotItem("Hourtin", 45.22340, -1.17219, 275),
+                            SurfSpotItem("Carcans", 45.08288, -1.19244, 275),
                             SurfSpotItem("Lacanau Nord", 45.00950, -1.20220, 275),
-                            SurfSpotItem("Lacanau", 44.9980, -1.2050, 275),
+                            SurfSpotItem("Lacanau", 44.99789, -1.20265, 275),
                             SurfSpotItem("Lacanau Sud", 44.99440, -1.20320, 275),
                             SurfSpotItem("Super Sud (Lacanau)", 44.97960, -1.20452, 275),
                             SurfSpotItem("Le Porge", 44.8870, -1.2180, 275),
                             SurfSpotItem("La Jenny", 44.8350, -1.2290, 280),
-                            SurfSpotItem("Le Grand Crohot", 44.7950, -1.2400, 280),
-                            SurfSpotItem("Le Truc Vert", 44.7150, -1.2470, 275),
+                            SurfSpotItem("Le Grand Crohot", 44.79841, -1.23470, 280),
+                            SurfSpotItem("Le Truc Vert", 44.71515, -1.25093, 275),
                             SurfSpotItem("La Garonne", 44.69780, -1.25353, 275),
                             SurfSpotItem("L'Horizon", 44.65490, -1.25940, 275),
-                            SurfSpotItem("Le Cap Ferret", 44.6280, -1.2480, 275),
-                            SurfSpotItem("La Pointe du Cap Ferret", 44.61790, -1.25430, 205), // orientation douteuse
+                            SurfSpotItem("Le Cap Ferret", 44.63321, -1.26005, 265),
+                            SurfSpotItem("La Pointe du Cap Ferret", 44.62199, -1.25175, 205),
                             SurfSpotItem("La Lagune", 44.54690, -1.24990, 290),
-                            SurfSpotItem("La Salie", 44.5200, -1.2510, 260),
+                            SurfSpotItem("La Salie", 44.51912, -1.25483, 255),
                             SurfSpotItem("Le Wharf", 44.51570, -1.25630, 260) // orientation douteuse
                         )),
                         SurfSubRegionItem("Landes", listOf(
                             SurfSpotItem("Le Vivier", 44.45852, -1.25386, 280),
                             SurfSpotItem("Biscarrosse Plage Nord", 44.44908, -1.25590, 275),
-                            SurfSpotItem("Biscarrosse", 44.4480, -1.2540, 275),
+                            SurfSpotItem("Biscarrosse", 44.44556, -1.25690, 275),
                             SurfSpotItem("Biscarrosse Plage Sud", 44.44231, -1.25653, 275),
-                            SurfSpotItem("Remember", 44.22200, -1.29850, 275),
+                            SurfSpotItem("Remember", 44.21836, -1.29838, 275),
                             SurfSpotItem("Mimizan", 44.2080, -1.2980, 280),
                             SurfSpotItem("Lespecier", 44.16436, -1.30733, 280),
                             SurfSpotItem("Contis", 44.0930, -1.3250, 280),
@@ -65,26 +65,26 @@ object SurfDatabase {
                             SurfSpotItem("Vielle-Saint-Girons", 43.9530, -1.3650, 280),
                             SurfSpotItem("Arnaoutchot (Arna)", 43.91131, -1.37487, 280),
                             SurfSpotItem("La Lette Blanche", 43.90259, -1.37774, 285),
-                            SurfSpotItem("Moliets", 43.8540, -1.3930, 290),
+                            SurfSpotItem("Moliets", 43.8540, -1.3930, 285),
                             SurfSpotItem("Messanges", 43.8160, -1.4050, 280),
                             SurfSpotItem("Les Sablères", 43.79300, -1.41360, 280),
-                            SurfSpotItem("Vieux-Boucau", 43.78830, -1.41439, 270), // position approchée
+                            SurfSpotItem("Vieux-Boucau", 43.78830, -1.41439, 280),
                             SurfSpotItem("Soustons Plage", 43.77608, -1.41833, 280), // orientation lue sur la photo
                             SurfSpotItem("Les Casernes", 43.72331, -1.43287, 280),
                             SurfSpotItem("Le Penon", 43.70895, -1.43649, 280),
                             SurfSpotItem("Les Bourdaines", 43.69804, -1.43820, 275),
-                            SurfSpotItem("Seignosse", 43.6980, -1.4360, 270),
+                            SurfSpotItem("Seignosse", 43.69789, -1.43988, 275),
                             SurfSpotItem("Les Estagnots", 43.68701, -1.44050, 275), // orientation lue sur la photo
                             SurfSpotItem("Les Culs Nus", 43.67999, -1.44057, 275), // orientation lue sur la photo
-                            SurfSpotItem("La Gravière", 43.67168, -1.44145, 270),
+                            SurfSpotItem("La Gravière", 43.67168, -1.44145, 275),
                             SurfSpotItem("Hossegor", 43.6650, -1.4420, 280),
                             SurfSpotItem("La Centrale", 43.66220, -1.44420, 290),
-                            SurfSpotItem("La Sud", 43.66032, -1.44423, 285),
-                            SurfSpotItem("Notre Dame", 43.65769, -1.44581, 270), // position approchée
+                            SurfSpotItem("La Sud", 43.65824, -1.44639, 290),
+                            SurfSpotItem("Notre Dame", 43.65694, -1.44692, 290),
                             SurfSpotItem("L'Estacade", 43.65479, -1.44548, 285), // orientation lue sur la photo
                             SurfSpotItem("Le Prévent", 43.64989, -1.44590, 285),
                             SurfSpotItem("Santosha", 43.64773, -1.44556, 285),
-                            SurfSpotItem("Capbreton", 43.6420, -1.4450, 300),
+                            SurfSpotItem("Capbreton", 43.64267, -1.44735, 285),
                             SurfSpotItem("La Piste (VVF)", 43.64103, -1.44694, 290),
                             SurfSpotItem("Les Océanides", 43.63677, -1.44900, 290),
                             SurfSpotItem("La Pointe", 43.62627, -1.45776, 295),
@@ -96,68 +96,68 @@ object SurfDatabase {
                         SurfSubRegionItem("Pays Basque", listOf(
                             SurfSpotItem("Tarnos", 43.5350, -1.5170, 300),
                             SurfSpotItem("Boucau", 43.5326, -1.5199, 300), // plage de la Digue, rive nord de l'Adour
-                            SurfSpotItem("La Barre", 43.52690, -1.51900, 295), // position approchée, orientation lue sur la photo
+                            SurfSpotItem("La Barre", 43.52640, -1.52421, 295), // orientation lue sur la photo
                             SurfSpotItem("Les Cavaliers", 43.52104, -1.52660, 290),
                             SurfSpotItem("Les Dunes (Anglet)", 43.51790, -1.52900, 295),
                             SurfSpotItem("L'Océan", 43.51440, -1.53190, 300),
                             SurfSpotItem("La Madrague (Anglet)", 43.51226, -1.53594, 300),
                             SurfSpotItem("Les Corsaires", 43.50740, -1.53750, 295),
                             SurfSpotItem("Marinella", 43.50409, -1.53891, 300),
-                            SurfSpotItem("Anglet", 43.5040, -1.5360, 300),
+                            SurfSpotItem("Anglet", 43.50499, -1.53922, 300),
                             SurfSpotItem("Les Sables d'Or", 43.50200, -1.54085, 300),
-                            SurfSpotItem("Le Club", 43.49921, -1.54397, 300),
-                            SurfSpotItem("La Petite Chambre d'Amour", 43.49580, -1.54660, 310),
+                            SurfSpotItem("Le Club", 43.49921, -1.54397, 295),
+                            SurfSpotItem("La Petite Chambre d'Amour", 43.49580, -1.54660, 300),
                             SurfSpotItem("Miramar", 43.48830, -1.55550, 305),
                             SurfSpotItem("La Grande Plage", 43.48481, -1.55892, 320),
-                            SurfSpotItem("Biarritz", 43.4830, -1.5600, 315),
+                            SurfSpotItem("Biarritz", 43.48451, -1.55963, 320),
                             SurfSpotItem("La Côte des Basques", 43.47544, -1.56777, 290),
                             SurfSpotItem("Marbella", 43.46780, -1.57350, 300),
-                            SurfSpotItem("Milady", 43.46468, -1.57727, 300), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Milady", 43.46464, -1.57538, 300), // orientation lue sur la photo
                             SurfSpotItem("Ilbarritz", 43.45453, -1.58452, 300),
                             SurfSpotItem("Erretegia", 43.44610, -1.59021, 305),
                             SurfSpotItem("Bidart", 43.4380, -1.5950, 300),
-                            SurfSpotItem("L'Uhabia", 43.43160, -1.60010, 335),
+                            SurfSpotItem("L'Uhabia", 43.43160, -1.60010, 320),
                             SurfSpotItem("Parlementia", 43.42786, -1.60700, 325),
                             SurfSpotItem("Les Alcyons", 43.42690, -1.61550, 330),
-                            SurfSpotItem("Guéthary", 43.4240, -1.6110, 325),
-                            SurfSpotItem("Cenitz", 43.42250, -1.62010, 325),
+                            SurfSpotItem("Guéthary", 43.42606, -1.61073, 325),
+                            SurfSpotItem("Cenitz", 43.42250, -1.62010, 315),
                             SurfSpotItem("Mayarco", 43.41870, -1.62550, 315),
                             SurfSpotItem("Lafitenia", 43.41403, -1.62812, 310),
                             SurfSpotItem("Erromardie", 43.40768, -1.64013, 330),
-                            SurfSpotItem("Saint-Jean-de-Luz", 43.4070, -1.6370, 325),
+                            SurfSpotItem("Saint-Jean-de-Luz", 43.40803, -1.63934, 325),
                             SurfSpotItem("Belharra", 43.40320, -1.69260, 315), // orientation lue sur la photo, orientation douteuse, récif au large
                             SurfSpotItem("Sainte-Barbe (Saint-Jean-de-Luz)", 43.39907, -1.66618, 320), // orientation lue sur la photo, orientation douteuse
                             SurfSpotItem("Les Deux Jumeaux", 43.37840, -1.75770, 320),
-                            SurfSpotItem("Hendaye", 43.3730, -1.7740, 340)
+                            SurfSpotItem("Hendaye", 43.3730, -1.7740, 350)
                         )),
                         SurfSubRegionItem("Charente-Maritime", listOf(
                             SurfSpotItem("Le Lizay", 46.25630, -1.51740, 325),
                             SurfSpotItem("Petit Bec", 46.25349, -1.51971, 315),
-                            SurfSpotItem("La Conche des Baleines", 46.24640, -1.54040, 340),
-                            SurfSpotItem("Grignon", 46.20150, -1.52950, 205),
+                            SurfSpotItem("La Conche des Baleines", 46.24401, -1.53864, 340),
+                            SurfSpotItem("Grignon", 46.20150, -1.52950, 200),
                             SurfSpotItem("La Pergola", 46.18970, -1.43260, 205),
                             SurfSpotItem("Le Pas des Bœufs", 46.17480, -1.38870, 210),
                             SurfSpotItem("Gros Jonc", 46.17180, -1.38050, 215),
                             SurfSpotItem("Les Gouillauds", 46.16702, -1.36869, 220),
-                            SurfSpotItem("Les Grenettes", 46.16135, -1.35753, 225), // position approchée
+                            SurfSpotItem("Les Grenettes", 46.16187, -1.36312, 225),
                             SurfSpotItem("Chef de Baie", 46.14769, -1.20995, 195),
-                            SurfSpotItem("Chassiron", 46.04175, -1.40322, 330), // position approchée, orientation lue sur la photo
-                            SurfSpotItem("Les Boulassiers", 46.00875, -1.33555, 45), // position approchée
+                            SurfSpotItem("Chassiron", 46.04751, -1.41212, 310),
+                            SurfSpotItem("Les Boulassiers", 46.01025, -1.33422, 45),
                             SurfSpotItem("Les Huttes", 46.00855, -1.39272, 245),
                             SurfSpotItem("Plaisance", 45.99710, -1.31830, 50),
-                            SurfSpotItem("Les Sables Vignier", 45.96190, -1.38620, 265),
-                            SurfSpotItem("La Cotinière", 45.91637, -1.33043, 225), // position approchée, orientation lue sur la photo
+                            SurfSpotItem("Les Sables Vignier", 45.96190, -1.38620, 270),
+                            SurfSpotItem("La Cotinière", 45.91515, -1.33266, 225), // orientation lue sur la photo
                             SurfSpotItem("La Rémigeasse", 45.89550, -1.28870, 230),
                             SurfSpotItem("Les Allassins", 45.86980, -1.25870, 245),
                             SurfSpotItem("Vert Bois", 45.86600, -1.25780, 250),
-                            SurfSpotItem("Grand-Village", 45.85420, -1.24750, 255), // position en retrait de la plage
-                            SurfSpotItem("Saint-Trojan", 45.84110, -1.25320, 260),
+                            SurfSpotItem("Grand-Village", 45.85067, -1.25130, 260),
+                            SurfSpotItem("Saint-Trojan", 45.84132, -1.24931, 260),
                             SurfSpotItem("Pointe Espagnole", 45.77902, -1.24155, 290),
                             SurfSpotItem("La Côte Sauvage", 45.73114, -1.23825, 265),
                             SurfSpotItem("La Grande Côte", 45.65250, -1.12470, 220),
                             SurfSpotItem("Nauzan", 45.63790, -1.07730, 205),
-                            SurfSpotItem("Pontaillac", 45.62550, -1.05210, 235), // orientation douteuse
-                            SurfSpotItem("Royan Grande Plage", 45.61797, -1.01581, 215) // position approchée
+                            SurfSpotItem("Pontaillac", 45.62676, -1.05178, 215),
+                            SurfSpotItem("Royan Grande Plage", 45.61797, -1.01581, 230)
                         ))
                     )
                 ),
@@ -171,97 +171,97 @@ object SurfDatabase {
                             SurfSpotItem("Les Salins", 46.76159, -2.04205, 225),
                             SurfSpotItem("Les Mouettes", 46.74893, -2.02133, 225),
                             SurfSpotItem("La Pège", 46.73910, -2.00800, 225),
-                            SurfSpotItem("Parée Préneau", 46.73602, -1.98655, 225), // position approchée
-                            SurfSpotItem("Riez", 46.72040, -1.98310, 240),
-                            SurfSpotItem("Sion", 46.71394, -1.97811, 265), // position approchée
+                            SurfSpotItem("Parée Préneau", 46.73060, -1.99573, 225),
+                            SurfSpotItem("Riez", 46.72040, -1.98310, 235),
+                            SurfSpotItem("Sion", 46.71394, -1.97811, 270),
                             SurfSpotItem("Les Vieilles", 46.69490, -2.31220, 170), // orientation lue sur la photo, orientation douteuse
                             SurfSpotItem("Saint-Gilles-Croix-de-Vie", 46.6901, -1.9400, 230), // Grande Plage
-                            SurfSpotItem("Les Dunes", 46.65557, -1.89590, 250), // position approchée
-                            SurfSpotItem("La Sauzaie", 46.64237, -1.89087, 230), // position approchée
-                            SurfSpotItem("La Parée", 46.62450, -1.87610, 245),
+                            SurfSpotItem("Les Dunes", 46.60708, -1.85562, 250),
+                            SurfSpotItem("La Sauzaie", 46.64547, -1.90135, 240),
+                            SurfSpotItem("La Parée", 46.62450, -1.87610, 250),
                             SurfSpotItem("La Normandelière", 46.61360, -1.86170, 225),
                             SurfSpotItem("Sauveterre", 46.55258, -1.83322, 250),
-                            SurfSpotItem("L'Aubraie", 46.51710, -1.80797, 260), // position approchée, orientation lue sur la photo
+                            SurfSpotItem("L'Aubraie", 46.51205, -1.81833, 260), // orientation lue sur la photo
                             SurfSpotItem("Les Sables-d'Olonne", 46.4805, -1.7611, 245), // Tanchet
                             SurfSpotItem("Le Veillon", 46.43438, -1.65860, 220),
-                            SurfSpotItem("La Mine", 46.41467, -1.63043, 205),
-                            SurfSpotItem("Jard-sur-Mer", 46.4086, -1.5791, 190),
+                            SurfSpotItem("La Mine", 46.41562, -1.62771, 235),
+                            SurfSpotItem("Jard-sur-Mer", 46.40879, -1.57520, 190),
                             SurfSpotItem("Le Rocher", 46.39910, -1.50660, 220),
                             SurfSpotItem("Les Conches", 46.38871, -1.49373, 240),
                             SurfSpotItem("Longeville", 46.3837, -1.4899, 245), // Bud Bud
                             SurfSpotItem("La Terrière", 46.36100, -1.47640, 255),
                             SurfSpotItem("L'Embarcadère", 46.34270, -1.42790, 150),
-                            SurfSpotItem("Le Phare", 46.34240, -1.46210, 200),
-                            SurfSpotItem("La Tranche-sur-Mer", 46.3400, -1.4380, 170)
+                            SurfSpotItem("Le Phare", 46.34240, -1.46210, 190),
+                            SurfSpotItem("La Tranche-sur-Mer", 46.3400, -1.4380, 165)
                         )),
                         SurfSubRegionItem("Loire-Atlantique", listOf(
-                            SurfSpotItem("Valentin", 47.27820, -2.49870, 215),
-                            SurfSpotItem("La Govelle", 47.26742, -2.45288, 220), // position approchée
+                            SurfSpotItem("Valentin", 47.27966, -2.49686, 215),
+                            SurfSpotItem("La Govelle", 47.26614, -2.45408, 235),
                             SurfSpotItem("La Baule", 47.28150, -2.40020, 175),
                             SurfSpotItem("Pornichet", 47.26760, -2.35130, 230),
                             SurfSpotItem("Bonne Source", 47.24970, -2.33010, 215),
-                            SurfSpotItem("La Courance", 47.23981, -2.27228, 160),
-                            SurfSpotItem("Préfailles", 47.12770, -2.22230, 215),
+                            SurfSpotItem("La Courance", 47.23981, -2.27228, 185),
+                            SurfSpotItem("Préfailles", 47.12770, -2.22230, 225),
                             SurfSpotItem("Saint-Brevin-l'Océan", 47.22720, -2.17860, 240),
                             SurfSpotItem("Gohaud", 47.19090, -2.16220, 280),
-                            SurfSpotItem("L'Ermitage", 47.20620, -2.16130, 265)
+                            SurfSpotItem("L'Ermitage", 47.20620, -2.16130, 260)
                         )),
                         SurfSubRegionItem("Morbihan", listOf(
-                            SurfSpotItem("La Falaise", 47.76386, -3.52603, 240),
+                            SurfSpotItem("La Falaise", 47.76386, -3.52603, 225),
                             SurfSpotItem("Le Loch", 47.75539, -3.51492, 230),
                             SurfSpotItem("Pen er Malo", 47.74580, -3.50700, 245),
-                            SurfSpotItem("Les Moules (Fort-Bloqué)", 47.73665, -3.50189, 250), // position approchée
-                            SurfSpotItem("Les Kaolins", 47.72370, -3.49280, 235),
-                            SurfSpotItem("Toulhars", 47.70800, -3.37860, 130),
-                            SurfSpotItem("Gâvres", 47.6950, -3.3460, 180),
+                            SurfSpotItem("Les Moules (Fort-Bloqué)", 47.73665, -3.50189, 250),
+                            SurfSpotItem("Les Kaolins", 47.72257, -3.48775, 230),
+                            SurfSpotItem("Toulhars", 47.70800, -3.37860, 155),
+                            SurfSpotItem("Gâvres", 47.6950, -3.3460, 170),
                             SurfSpotItem("Le Magouëro", 47.66590, -3.25100, 220),
                             SurfSpotItem("Donnant (Belle-Île)", 47.32628, -3.23600, 255),
-                            SurfSpotItem("La Barre d'Étel", 47.65020, -3.20169, 225), // orientation lue sur la photo, orientation douteuse
-                            SurfSpotItem("Kerhillio", 47.63320, -3.20113, 245),
+                            SurfSpotItem("La Barre d'Étel", 47.64081, -3.20866, 225), // orientation lue sur la photo
+                            SurfSpotItem("Kerhillio", 47.63320, -3.20113, 240),
                             SurfSpotItem("Quiberon", 47.5180, -3.1550, 260),
                             SurfSpotItem("Port Blanc (Quiberon)", 47.52060, -3.15450, 245),
                             SurfSpotItem("Port Bara", 47.51420, -3.15170, 260),
                             SurfSpotItem("La Guérite", 47.59270, -3.14860, 245),
                             SurfSpotItem("Mané Guen", 47.57650, -3.14010, 260),
-                            SurfSpotItem("Sainte-Barbe", 47.60805, -3.13639, 235), // position approchée, orientation lue sur la photo
-                            SurfSpotItem("Penthièvre (l'isthme)", 47.55513, -3.13391, 265), // position approchée, orientation lue sur la photo
+                            SurfSpotItem("Sainte-Barbe", 47.59855, -3.15182, 240),
+                            SurfSpotItem("Penthièvre (l'isthme)", 47.55459, -3.13698, 260),
                             SurfSpotItem("La Grande Plage (Quiberon)", 47.47930, -3.12100, 185),
-                            SurfSpotItem("Men-Dû", 47.57650, -3.04780, 160),
-                            SurfSpotItem("Suscinio", 47.50470, -2.72880, 170),
+                            SurfSpotItem("Men-Dû", 47.57853, -3.04859, 175),
+                            SurfSpotItem("Suscinio", 47.50659, -2.72880, 170),
                             SurfSpotItem("Penvins", 47.49770, -2.69070, 210),
                             SurfSpotItem("La Mine d'Or", 47.47360, -2.49050, 260)
                         )),
                         SurfSubRegionItem("Finistère Sud", listOf(
                             SurfSpotItem("La Baie des Trépassés", 48.04640, -4.70700, 285),
-                            SurfSpotItem("Pors Théolen", 48.06130, -4.67250, 0), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Pors Théolen", 48.06130, -4.67250, 325),
                             SurfSpotItem("Pen Hat", 48.27550, -4.61810, 230),
-                            SurfSpotItem("Porz Naye", 48.28270, -4.61310, 0), // orientation lue sur la photo, orientation douteuse
-                            SurfSpotItem("Véryac'h", 48.26200, -4.61260, 165),
-                            SurfSpotItem("Cabestan", 48.01200, -4.59770, 225),
-                            SurfSpotItem("Saint-Tugen", 48.02322, -4.59333, 210), // position approchée
+                            SurfSpotItem("Porz Naye", 48.27981, -4.61279, 350),
+                            SurfSpotItem("Véryac'h", 48.26200, -4.61260, 180),
+                            SurfSpotItem("Cabestan", 48.01157, -4.59283, 225),
+                            SurfSpotItem("Saint-Tugen", 48.01401, -4.59649, 225),
                             SurfSpotItem("Lervily", 48.00010, -4.56590, 170),
                             SurfSpotItem("Kerloc'h", 48.25780, -4.55850, 185),
                             SurfSpotItem("Lostmarc'h", 48.20970, -4.55400, 250),
-                            SurfSpotItem("Kersiguénou", 48.25410, -4.55290, 270), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Kersiguénou", 48.25255, -4.54716, 240),
                             SurfSpotItem("Goulien", 48.24500, -4.54570, 280),
-                            SurfSpotItem("La Palue", 48.20522, -4.54401, 270), // position approchée
+                            SurfSpotItem("La Palue", 48.20162, -4.55191, 260),
                             SurfSpotItem("Kersiny", 48.00550, -4.51360, 190),
-                            SurfSpotItem("Morgat", 48.2250, -4.5020, 125),
+                            SurfSpotItem("Morgat", 48.22771, -4.50267, 105),
                             SurfSpotItem("Gwendrez", 47.99170, -4.48170, 235),
                             SurfSpotItem("Pors Poulhan", 47.98500, -4.46280, 195),
-                            SurfSpotItem("Penhors", 47.94323, -4.40275, 225), // position approchée
-                            SurfSpotItem("Plovan", 47.90910, -4.37960, 245),
-                            SurfSpotItem("Trez-Bellec", 48.21330, -4.37540, 240),
+                            SurfSpotItem("Penhors", 47.93853, -4.40042, 225),
+                            SurfSpotItem("Plovan", 47.91013, -4.37625, 245),
+                            SurfSpotItem("Trez-Bellec", 48.21427, -4.37279, 240),
                             SurfSpotItem("Kermabec", 47.87620, -4.36040, 255),
                             SurfSpotItem("Pors Carn", 47.83006, -4.35007, 305), // orientation lue sur la photo
                             SurfSpotItem("La Torche", 47.8420, -4.3492, 260), // plage au nord de la pointe
-                            SurfSpotItem("Tronoën", 47.85610, -4.32889, 260), // position approchée
-                            SurfSpotItem("Le Ris", 48.09470, -4.30290, 320), // orientation lue sur la photo
-                            SurfSpotItem("Pentrez", 48.18980, -4.30040, 240),
+                            SurfSpotItem("Tronoën", 47.85166, -4.34845, 260),
+                            SurfSpotItem("Le Ris", 48.09111, -4.29884, 320), // orientation lue sur la photo
+                            SurfSpotItem("Pentrez", 48.18980, -4.30040, 245),
                             SurfSpotItem("Pors ar Vag", 48.16980, -4.29310, 295),
-                            SurfSpotItem("Sainte-Anne-la-Palud", 48.13950, -4.27670, 260),
+                            SurfSpotItem("Sainte-Anne-la-Palud", 48.13991, -4.27209, 260),
                             SurfSpotItem("Le Goudoul", 47.79300, -4.23090, 175),
-                            SurfSpotItem("Lesconil", 47.79848, -4.21405, 160), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Lesconil", 47.79966, -4.20252, 195),
                             SurfSpotItem("Kersidan", 47.79620, -3.82200, 180),
                             SurfSpotItem("Dourveil", 47.79370, -3.81200, 215),
                             SurfSpotItem("Trénez", 47.78860, -3.70290, 215),
@@ -270,56 +270,56 @@ object SurfDatabase {
                             SurfSpotItem("Les Grands Sables", 47.76580, -3.54780, 180)
                         )),
                         SurfSubRegionItem("Finistère Nord", listOf(
-                            SurfSpotItem("Porsmoguer", 48.40380, -4.77820, 240), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Porsmoguer", 48.40516, -4.77379, 245),
                             SurfSpotItem("Le Gouérou", 48.45650, -4.77170, 295),
-                            SurfSpotItem("Blancs Sablons", 48.36744, -4.76051, 290), // position approchée
-                            SurfSpotItem("Porspoder", 48.5329, -4.7528, 300), // Penfoul (Landunvez) ; angle incertain, entre 290 et 330
-                            SurfSpotItem("Le Trez-Hir", 48.34930, -4.69890, 125),
+                            SurfSpotItem("Blancs Sablons", 48.36895, -4.76410, 305),
+                            SurfSpotItem("Porspoder", 48.5329, -4.7528, 320), // Penfoul (Landunvez) ; angle incertain, entre 290 et 330
+                            SurfSpotItem("Le Trez-Hir", 48.34784, -4.70286, 105),
                             SurfSpotItem("Porsmilin", 48.35570, -4.67990, 180),
                             SurfSpotItem("Tréompan", 48.57010, -4.67500, 320),
                             SurfSpotItem("Trégana", 48.35260, -4.66600, 205),
                             SurfSpotItem("Déolen", 48.34555, -4.64070, 185), // orientation douteuse
                             SurfSpotItem("Le Minou", 48.33820, -4.61690, 185), // orientation douteuse
                             SurfSpotItem("Sainte-Anne-du-Portzic", 48.36160, -4.55330, 150), // orientation lue sur la photo, orientation douteuse
-                            SurfSpotItem("La Grève Blanche", 48.62960, -4.52960, 350),
-                            SurfSpotItem("Le Vougot", 48.63100, -4.45890, 315),
+                            SurfSpotItem("La Grève Blanche", 48.62960, -4.52960, 0),
+                            SurfSpotItem("Le Vougot", 48.63100, -4.45890, 310),
                             SurfSpotItem("Boutrouilles", 48.65460, -4.40900, 0), // orientation lue sur la photo, orientation douteuse
-                            SurfSpotItem("Keremma", 48.64990, -4.26990, 345),
-                            SurfSpotItem("Moguériec", 48.69350, -4.08740, 340),
-                            SurfSpotItem("Le Dossen", 48.70028, -4.05498, 275), // position approchée, orientation lue sur la photo
-                            SurfSpotItem("Primel-Trégastel", 48.71290, -3.81080, 25),
+                            SurfSpotItem("Keremma", 48.64990, -4.26990, 350),
+                            SurfSpotItem("Moguériec", 48.69064, -4.08595, 355),
+                            SurfSpotItem("Le Dossen", 48.69818, -4.05626, 265),
+                            SurfSpotItem("Primel-Trégastel", 48.71290, -3.81080, 30),
                             SurfSpotItem("Poul Rodou", 48.69100, -3.70030, 20),
                             SurfSpotItem("Le Moulin de la Rive", 48.68740, -3.67670, 345),
                             SurfSpotItem("Les Sables Blancs", 48.69226, -3.66308, 325), // orientation lue sur la photo
                             SurfSpotItem("Porz ar Villiec", 48.69410, -3.64790, 355)
                         )),
                         SurfSubRegionItem("Côtes-d'Armor", listOf(
-                            SurfSpotItem("Saint-Efflam", 48.66980, -3.60320, 10),
-                            SurfSpotItem("Tresmeur", 48.76570, -3.58170, 245),
+                            SurfSpotItem("Saint-Efflam", 48.66980, -3.60320, 5),
+                            SurfSpotItem("Tresmeur", 48.76643, -3.57995, 235),
                             SurfSpotItem("Beg Léguer", 48.73680, -3.55100, 260),
-                            SurfSpotItem("Goas Lagorn", 48.74550, -3.54970, 255),
-                            SurfSpotItem("Trestraou", 48.81561, -3.45573, 15),
+                            SurfSpotItem("Goas Lagorn", 48.74550, -3.54970, 265),
+                            SurfSpotItem("Trestraou", 48.81561, -3.45573, 10),
                             SurfSpotItem("Trestrignel", 48.82010, -3.43230, 355),
-                            SurfSpotItem("Trestel", 48.81944, -3.35474, 335), // position approchée
+                            SurfSpotItem("Trestel", 48.81944, -3.35474, 335),
                             SurfSpotItem("Port-Blanc (Penvénan)", 48.83576, -3.31052, 5),
                             SurfSpotItem("Le Palus", 48.67570, -2.88240, 50),
                             SurfSpotItem("Port Goret", 48.67190, -2.86490, 350),
                             SurfSpotItem("Les Rosaires", 48.56420, -2.75190, 20),
                             SurfSpotItem("Le Val-André", 48.58917, -2.55424, 305),
-                            SurfSpotItem("Caroual", 48.62020, -2.48040, 315),
-                            SurfSpotItem("Sables-d'Or-les-Pins", 48.64450, -2.40730, 345),
+                            SurfSpotItem("Caroual", 48.61902, -2.47818, 315),
+                            SurfSpotItem("Sables-d'Or-les-Pins", 48.64123, -2.40718, 0),
                             SurfSpotItem("Les Grèves d'en Bas", 48.66170, -2.35380, 315),
                             SurfSpotItem("La Fosse", 48.66600, -2.34540, 320),
-                            SurfSpotItem("Cap Fréhel", 48.68831, -2.31813, 0), // position approchée
+                            SurfSpotItem("Cap Fréhel", 48.68831, -2.31813, 0),
                             SurfSpotItem("Saint-Cast", 48.63170, -2.25330, 70)
                         )),
                         SurfSubRegionItem("Ille-et-Vilaine", listOf(
                             SurfSpotItem("La Garde Guérin", 48.63470, -2.13600, 325),
-                            SurfSpotItem("Longchamp", 48.63680, -2.12230, 340),
+                            SurfSpotItem("Longchamp", 48.63680, -2.12230, 335),
                             SurfSpotItem("L'Écluse", 48.63650, -2.05430, 15),
-                            SurfSpotItem("Le Sillon", 48.65660, -2.01330, 335),
-                            SurfSpotItem("La Hoguette", 48.66160, -2.00020, 320),
-                            SurfSpotItem("Rochebonne", 48.66610, -1.99280, 305),
+                            SurfSpotItem("Le Sillon", 48.65366, -2.01116, 335),
+                            SurfSpotItem("La Hoguette", 48.65986, -1.99833, 325),
+                            SurfSpotItem("Rochebonne", 48.66382, -1.98964, 305),
                             SurfSpotItem("Du Guesclin", 48.69260, -1.89960, 330)
                         ))
                     )
@@ -328,22 +328,22 @@ object SurfDatabase {
                     name = "Normandie & Nord",
                     subRegions = listOf(
                         SurfSubRegionItem("Manche", listOf(
-                            SurfSpotItem("La Baie d'Écalgrain", 49.69130, -1.94010, 265),
+                            SurfSpotItem("La Baie d'Écalgrain", 49.69147, -1.93601, 265),
                             SurfSpotItem("Urville-Nacqueville", 49.67830, -1.73250, 0),
-                            SurfSpotItem("L'Anse du Brick", 49.66880, -1.48780, 315),
+                            SurfSpotItem("L'Anse du Brick", 49.66880, -1.48780, 335),
                             SurfSpotItem("Collignon", 49.65700, -1.56950, 15),
                             SurfSpotItem("Vauville", 49.63470, -1.85060, 255),
                             SurfSpotItem("Biville", 49.60960, -1.84330, 265),
-                            SurfSpotItem("Siouville", 49.55077, -1.81987, 285), // position approchée, orientation lue sur la photo
-                            SurfSpotItem("Diélette", 49.54883, -1.86259, 320), // position approchée
+                            SurfSpotItem("Siouville", 49.56889, -1.84345, 285), // orientation lue sur la photo
+                            SurfSpotItem("Diélette", 49.54987, -1.86554, 320),
                             SurfSpotItem("Sciotot", 49.50120, -1.84620, 255),
                             SurfSpotItem("Le Rozel", 49.48010, -1.84630, 270),
                             SurfSpotItem("Surtainville", 49.46100, -1.83070, 245),
-                            SurfSpotItem("Baubigny", 49.42220, -1.82570, 270),
+                            SurfSpotItem("Baubigny", 49.42257, -1.82182, 270),
                             SurfSpotItem("Hattainville", 49.39970, -1.82340, 260),
-                            SurfSpotItem("Carteret", 49.37787, -1.78695, 220), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Carteret", 49.37161, -1.79337, 205),
                             SurfSpotItem("Bréville-sur-Mer", 48.87530, -1.57440, 280),
-                            SurfSpotItem("Kairon", 48.79450, -1.57220, 270),
+                            SurfSpotItem("Kairon", 48.79428, -1.57003, 270),
                             SurfSpotItem("Carolles", 48.75670, -1.57350, 275)
                         )),
                         SurfSubRegionItem("Normandie", listOf(
@@ -352,39 +352,39 @@ object SurfDatabase {
                             SurfSpotItem("Asnelles", 49.34230, -0.58260, 350),
                             SurfSpotItem("Courseulles-sur-Mer", 49.33600, -0.45140, 5),
                             SurfSpotItem("Luc-sur-Mer", 49.32050, -0.35470, 30),
-                            SurfSpotItem("Houlgate", 49.30240, -0.07610, 330),
+                            SurfSpotItem("Houlgate", 49.30436, -0.07823, 330),
                             SurfSpotItem("Blonville-sur-Mer", 49.34020, 0.02800, 320),
                             SurfSpotItem("Deauville", 49.36060, 0.06430, 310),
                             SurfSpotItem("Sainte-Adresse", 49.50640, 0.06980, 225),
                             SurfSpotItem("Trouville", 49.37010, 0.08010, 305),
                             SurfSpotItem("Le Havre", 49.49570, 0.08970, 250),
                             SurfSpotItem("Antifer", 49.64700, 0.15310, 265),
-                            SurfSpotItem("Étretat", 49.71040, 0.20190, 315),
+                            SurfSpotItem("Étretat", 49.71040, 0.20190, 305),
                             SurfSpotItem("Vaucottes", 49.73800, 0.29090, 340),
-                            SurfSpotItem("Yport", 49.74010, 0.30840, 355),
-                            SurfSpotItem("Fécamp", 49.76050, 0.36530, 305), // orientation lue sur la photo, orientation douteuse
+                            SurfSpotItem("Yport", 49.74010, 0.30840, 5),
+                            SurfSpotItem("Fécamp", 49.75990, 0.36103, 300),
                             SurfSpotItem("Les Petites Dalles", 49.82540, 0.52390, 315),
                             SurfSpotItem("Saint-Aubin-sur-Mer", 49.89500, 0.87110, 345),
-                            SurfSpotItem("Quiberville", 49.90740, 0.92240, 340),
-                            SurfSpotItem("Pourville", 49.91568, 1.03101, 345), // position approchée
-                            SurfSpotItem("Dieppe", 49.93450, 1.09250, 355), // orientation douteuse
-                            SurfSpotItem("Berneval", 49.96590, 1.19470, 335),
-                            SurfSpotItem("Le Tréport", 50.06180, 1.36620, 330)
+                            SurfSpotItem("Quiberville", 49.90513, 0.92375, 340),
+                            SurfSpotItem("Pourville", 49.91750, 1.03014, 345),
+                            SurfSpotItem("Dieppe", 49.92988, 1.07645, 325),
+                            SurfSpotItem("Berneval", 49.96739, 1.19379, 335),
+                            SurfSpotItem("Le Tréport", 50.06180, 1.36620, 310)
                         )),
                         SurfSubRegionItem("Hauts-de-France", listOf(
                             SurfSpotItem("Bray-Dunes", 51.08050, 2.51420, 335),
                             SurfSpotItem("Leffrinckoucke", 51.06260, 2.44940, 340),
-                            SurfSpotItem("Malo-les-Bains", 51.05350, 2.39930, 350),
-                            SurfSpotItem("Petit-Fort-Philippe", 51.01150, 2.11370, 320),
+                            SurfSpotItem("Malo-les-Bains", 51.05172, 2.40003, 350),
+                            SurfSpotItem("Petit-Fort-Philippe", 51.00924, 2.11618, 320),
                             SurfSpotItem("Wissant", 50.88830, 1.65980, 315),
-                            SurfSpotItem("Cap Gris-Nez", 50.87110, 1.58341, 305), // position approchée
-                            SurfSpotItem("Wimereux", 50.76860, 1.60500, 310),
+                            SurfSpotItem("Cap Gris-Nez", 50.87110, 1.58341, 315),
+                            SurfSpotItem("Wimereux", 50.76860, 1.60500, 280),
                             SurfSpotItem("Le Portel", 50.71170, 1.57150, 280),
                             SurfSpotItem("Équihen-Plage", 50.66730, 1.56870, 260),
                             SurfSpotItem("Hardelot", 50.63660, 1.57570, 270),
                             SurfSpotItem("Berck", 50.40460, 1.55900, 280),
                             SurfSpotItem("Ault", 50.10395, 1.44800, 305),
-                            SurfSpotItem("Mers-les-Bains", 50.06730, 1.38220, 320)
+                            SurfSpotItem("Mers-les-Bains", 50.06730, 1.38220, 310)
                         ))
                     )
                 ),
@@ -392,14 +392,14 @@ object SurfDatabase {
                     name = "Méditerranée",
                     subRegions = listOf(
                         SurfSubRegionItem("Languedoc-Roussillon", listOf(
-                            SurfSpotItem("Canet-Plage", 42.70080, 3.03840, 95), // orientation lue sur la photo
+                            SurfSpotItem("Canet-Plage", 42.69820, 3.03758, 95), // orientation lue sur la photo
                             SurfSpotItem("Leucate-Plage", 42.89820, 3.05460, 100),
-                            SurfSpotItem("Le Racou", 42.53820, 3.05630, 40),
-                            SurfSpotItem("Port-la-Nouvelle", 43.00950, 3.06190, 125),
-                            SurfSpotItem("Les Chalets", 43.10260, 3.11790, 115), // orientation lue sur la photo
+                            SurfSpotItem("Le Racou", 42.53820, 3.05630, 55),
+                            SurfSpotItem("Port-la-Nouvelle", 43.00950, 3.06190, 115),
+                            SurfSpotItem("Les Chalets", 43.10260, 3.11790, 120),
                             SurfSpotItem("Le Môle (Cap d'Agde)", 43.28398, 3.52259, 125),
                             SurfSpotItem("La Roquille", 43.28830, 3.52630, 115),
-                            SurfSpotItem("La Fontaine", 43.39230, 3.66100, 120),
+                            SurfSpotItem("La Fontaine", 43.39230, 3.66100, 140),
                             SurfSpotItem("Le Lazaret", 43.39200, 3.67310, 195),
                             SurfSpotItem("Palavas", 43.52770, 3.93500, 150), // orientation lue sur la photo, orientation douteuse
                             SurfSpotItem("Carnon", 43.54050, 3.96790, 160),
@@ -408,75 +408,75 @@ object SurfDatabase {
                         )),
                         SurfSubRegionItem("Provence", listOf(
                             SurfSpotItem("Les Saintes-Maries-de-la-Mer", 43.45660, 4.44490, 150),
-                            SurfSpotItem("Les Arnettes", 43.32840, 5.04040, 200),
+                            SurfSpotItem("Les Arnettes", 43.32840, 5.04040, 220),
                             SurfSpotItem("Carro", 43.33060, 5.04170, 165),
-                            SurfSpotItem("Le Verdon (Martigues)", 43.33210, 5.05020, 215),
-                            SurfSpotItem("La Couronne", 43.33565, 5.05733, 170), // position approchée, orientation lue sur la photo
+                            SurfSpotItem("Le Verdon (Martigues)", 43.33210, 5.05020, 200),
+                            SurfSpotItem("La Couronne", 43.32841, 5.05503, 170), // orientation lue sur la photo
                             SurfSpotItem("Sausset", 43.32870, 5.11460, 190),
                             SurfSpotItem("Le Rouet", 43.33450, 5.17470, 170),
                             SurfSpotItem("La Pointe Rouge", 43.24470, 5.37100, 310),
                             SurfSpotItem("Le Prado", 43.26270, 5.37140, 230),
-                            SurfSpotItem("Bonneveine", 43.25360, 5.37350, 265), // orientation douteuse
+                            SurfSpotItem("Bonneveine", 43.25360, 5.37350, 280),
                             SurfSpotItem("Le Liouquet", 43.18200, 5.66720, 200)
                         )),
                         SurfSubRegionItem("Côte d'Azur", listOf(
-                            SurfSpotItem("Le Cap Saint-Louis", 43.17800, 5.67510, 195),
+                            SurfSpotItem("Le Cap Saint-Louis", 43.17800, 5.67510, 185),
                             SurfSpotItem("Les Lecques", 43.17610, 5.68970, 230),
-                            SurfSpotItem("La Madrague (Saint-Cyr-sur-Mer)", 43.16790, 5.69490, 275),
-                            SurfSpotItem("Renécros", 43.13420, 5.74940, 235), // orientation douteuse
+                            SurfSpotItem("La Madrague (Saint-Cyr-sur-Mer)", 43.16790, 5.69490, 285),
+                            SurfSpotItem("Renécros", 43.13409, 5.75076, 265),
                             SurfSpotItem("La Coudoulière", 43.09810, 5.81090, 230),
                             SurfSpotItem("Bonnegrâce", 43.11110, 5.81100, 245),
                             SurfSpotItem("Brutal Beach", 43.10840, 5.81240, 255),
                             SurfSpotItem("Les Sablettes", 43.07860, 5.89572, 185), // orientation lue sur la photo
                             SurfSpotItem("Le Mourillon", 43.10690, 5.94500, 185),
                             SurfSpotItem("L'Almanarre", 43.07751, 6.12636, 235),
-                            SurfSpotItem("L'Ayguade", 43.10380, 6.17640, 135),
+                            SurfSpotItem("L'Ayguade", 43.10380, 6.17640, 130),
                             SurfSpotItem("Le Lavandou", 43.13450, 6.36710, 120),
                             SurfSpotItem("Cavalière", 43.15040, 6.43020, 185),
                             SurfSpotItem("Cavalaire", 43.17570, 6.53480, 115),
                             SurfSpotItem("La Nartelle", 43.32160, 6.66540, 85),
-                            SurfSpotItem("Pampelonne", 43.22830, 6.66590, 90),
+                            SurfSpotItem("Pampelonne", 43.22785, 6.66286, 90),
                             SurfSpotItem("Fréjus-Plage", 43.42300, 6.75790, 165),
-                            SurfSpotItem("La Napoule", 43.52400, 6.94330, 110),
+                            SurfSpotItem("La Napoule", 43.52312, 6.94298, 150),
                             SurfSpotItem("Aérospatiale", 43.53830, 6.95610, 150),
                             SurfSpotItem("Palm Beach", 43.53480, 7.03790, 135),
-                            SurfSpotItem("Gazagnaire", 43.53930, 7.03950, 120),
+                            SurfSpotItem("Gazagnaire", 43.53930, 7.03950, 105),
                             SurfSpotItem("La Salis", 43.57050, 7.12900, 35),
                             SurfSpotItem("Villeneuve-Loubet", 43.62924, 7.13406, 115),
-                            SurfSpotItem("Le Cros-de-Cagnes", 43.65940, 7.17060, 180),
+                            SurfSpotItem("Le Cros-de-Cagnes", 43.65740, 7.16937, 180),
                             SurfSpotItem("Saint-Laurent-du-Var", 43.65750, 7.19500, 170),
-                            SurfSpotItem("Villefranche-sur-Mer", 43.70270, 7.32010, 225) // orientation douteuse
+                            SurfSpotItem("Villefranche-sur-Mer", 43.70545, 7.31931, 225)
                         )),
                         SurfSubRegionItem("Corse", listOf(
                             SurfSpotItem("Farinole", 42.73470, 9.34430, 285),
                             SurfSpotItem("Grisgione", 42.73370, 9.46130, 95),
-                            SurfSpotItem("La Roya", 42.67560, 9.28650, 0),
+                            SurfSpotItem("La Roya", 42.67560, 9.28650, 20),
                             SurfSpotItem("L'Arinella", 42.67150, 9.44680, 85),
-                            SurfSpotItem("L'Ostriconi", 42.66240, 9.06040, 300), // orientation lue sur la photo
-                            SurfSpotItem("Lozari", 42.64330, 9.01540, 335),
+                            SurfSpotItem("L'Ostriconi", 42.66240, 9.06040, 295),
+                            SurfSpotItem("Lozari", 42.64191, 9.01664, 330),
                             SurfSpotItem("Bodri", 42.63000, 8.91320, 320),
-                            SurfSpotItem("Algajola", 42.61420, 8.87590, 300),
+                            SurfSpotItem("Algajola", 42.61201, 8.87409, 305),
                             SurfSpotItem("Calvi", 42.55650, 8.77600, 0),
-                            SurfSpotItem("Galéria", 42.41380, 8.64484, 15),
+                            SurfSpotItem("Galéria", 42.41328, 8.64702, 10),
                             SurfSpotItem("Arone", 42.20720, 8.57930, 210),
                             SurfSpotItem("Peru", 42.14610, 8.59190, 245),
-                            SurfSpotItem("Sagone", 42.11350, 8.69550, 225),
-                            SurfSpotItem("Le Liamone", 42.07240, 8.71940, 270),
-                            SurfSpotItem("Lava", 41.99230, 8.66780, 225),
+                            SurfSpotItem("Sagone", 42.11350, 8.69550, 205),
+                            SurfSpotItem("Le Liamone", 42.07240, 8.71940, 265),
+                            SurfSpotItem("Lava", 41.99230, 8.66780, 240),
                             SurfSpotItem("Capo di Feno", 41.93750, 8.62250, 250),
-                            SurfSpotItem("Le Ricanto", 41.92170, 8.78080, 220),
-                            SurfSpotItem("Marinella (Ajaccio)", 41.91099, 8.67946, 160), // position en retrait de la plage
+                            SurfSpotItem("Le Ricanto", 41.92316, 8.78266, 225),
+                            SurfSpotItem("Marinella (Ajaccio)", 41.90719, 8.67877, 160),
                             SurfSpotItem("Travo", 41.90670, 9.40840, 115),
                             SurfSpotItem("Ruppione", 41.83220, 8.78410, 245),
                             SurfSpotItem("Tarco", 41.74890, 9.40360, 90),
                             SurfSpotItem("Cupabia", 41.73660, 8.78220, 235),
-                            SurfSpotItem("Pinarello", 41.67450, 9.37570, 65),
-                            SurfSpotItem("Arena Bianca", 41.67370, 8.89280, 325),
+                            SurfSpotItem("Pinarello", 41.67408, 9.37349, 70),
+                            SurfSpotItem("Arena Bianca", 41.67370, 8.89280, 310),
                             SurfSpotItem("Capu Laurosu", 41.66600, 8.88070, 285),
-                            SurfSpotItem("Portigliolo", 41.65340, 8.87500, 290),
-                            SurfSpotItem("Campomoro", 41.63050, 8.81580, 20),
-                            SurfSpotItem("Tizzano", 41.53560, 8.85210, 240), // orientation lue sur la photo, orientation douteuse
-                            SurfSpotItem("Roccapina", 41.49580, 8.93430, 180),
+                            SurfSpotItem("Portigliolo", 41.65287, 8.87750, 290),
+                            SurfSpotItem("Campomoro", 41.63050, 8.81580, 10),
+                            SurfSpotItem("Tizzano", 41.53538, 8.85571, 265),
+                            SurfSpotItem("Roccapina", 41.49580, 8.93430, 185),
                             SurfSpotItem("La Tonnara", 41.42620, 9.10500, 280)
                         ))
                     )

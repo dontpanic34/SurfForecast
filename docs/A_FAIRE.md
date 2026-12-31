@@ -10,12 +10,11 @@
 ## Liste complète des spots (31 décembre, `docs/SPOTS_AJOUTES.md`)
 - Comparer les différences de prévision entre spots (demande du propriétaire).
 - Maquette d'une carte de région qui reste une carte avec 30 à 40 spots (zoom, secteurs ou noms plus courts).
-- Trancher les doublons douteux et déplacer Siouville, Saint-Tugen, Tronoën et Hourtin si le propriétaire le veut.
-- Vérifier les orientations douteuses, et la fluidité sur téléphone des cartes chargées (Landes, Finistère Sud, Pays basque).
+- Vérifier la fluidité sur téléphone des cartes chargées (Landes, Finistère Sud, Pays basque).
 
 ## Spots ajoutés le 31 décembre (`docs/SPOTS_AJOUTES.md`)
 - Alléger la liste (doublons probables : Tarnos, Boucau et La Digue ; Biscarrosse et ses deux plages).
-- Recaler sur photo les positions approchées, vérifier les orientations lues sur la photo, placer les 33 spots restants.
+- Voir dans l'appli les 17 vues 3D refaites (positions et orientations corrigées le 31 décembre).
 - Vérifier sur téléphone la carte des Landes et la marée en Méditerranée (estimée).
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
@@ -57,7 +56,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - La direction du vent sous la flèche se lit mal sur le sable. Contour sombre ajouté dans le code (pas encore dans une APK, pas encore vu en image). À vérifier sur tous les fonds : sable, eau, ciel, nuit, pluie, toutes les couleurs de vent.
 
 ## À vérifier sur le téléphone (APK du 30 décembre)
-- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours le bourg (tourné à 300° ; les vues de Penfoul sortent mal : crique et rochers), à choisir avec le propriétaire.
+- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours le bourg (tourné à 320° ; les vues de Penfoul sortent mal : crique et rochers), à choisir avec le propriétaire.
 - Vue du ciel nette (31 décembre, dans l’APK demandé ce jour, avec 22 vues tournées au bon angle) : à vérifier sur téléphone (netteté, temps d’arrivée de la photo, mémoire, fluidité).
 
 
