@@ -28,6 +28,7 @@ Audit 1029 :
 Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retiré), maquette, accord.
 
 ## 4. Spots
+- **Décision (31 décembre)** : un spot ajouté doit avoir une vraie utilité. Les 403 spots de France (sur `claude/refonte`, pas en APK) sont provisoires : on garde ou on filtre selon le résultat du test du modèle côtier Météo-France / Shom. La carte de région attend ce résultat aussi.
 - Fait : comparaison avec les spots relevés sur Duckrew (France : 49 présents, 31 à vérifier, 300 manquants). Aucun ajout.
 - **Attend sa réponse** : ajouter d'abord les 15 manquants de Gironde et des Landes ?
 - Ajouter les spots manquants (voir la décision du 31 décembre en haut de `A_FAIRE.md`), classés par région, avec orientation mesurée.
