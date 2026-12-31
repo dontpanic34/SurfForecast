@@ -929,3 +929,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 31 décembre : maquette carte Europe : jours et heure dans une seule barre. Rien en ligne.
 - 31 décembre : maquette carte Europe : « + » et étoile retirés, loupe gardée. Rien en ligne.
 - Maquette « spot sans webcam » de la vue Nouveau (`docs/refonte-suite/sans-webcam/`) : actuel et deux propositions. Image seulement, pas validée, rien codé.
+- Spot sans webcam : A validée avec « Où surfer » ; deuxième maquette (scène plus basse, A1 / A2), pas validée, rien codé.

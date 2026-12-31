@@ -48,8 +48,8 @@ function motivation(W) {
   return o;
 }
 // la scène, de y = 127 à 525 ; dx : place laissée à droite pour les boutons posés dessus
-function scene(W, dx) {
-  const x = 6, y = 127, h = 398, R = x + W;
+function scene(W, dx, h = 398) {
+  const x = 6, y = 127, R = x + W;
   let o = box(x, y, W, h, `border-radius:14px;overflow:hidden;background:#12303f url(${mer}) center bottom/cover`);
   o += box(x, y + h - 170, W, 170, "border-radius:0 0 14px 14px;background:linear-gradient(#0000,#000b)");
   o += txt(17, y + 9, 'Hourtin <span style="font-weight:700;font-size:14px">à 20 h</span>', 15, 800) + pill(17, y + 34, '<span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#ff5a55;margin-right:5px"></span>Modèles', 76);
@@ -63,21 +63,54 @@ function scene(W, dx) {
   o += mid(c[2] - 26, b - 37, "4:19", 12, 700, "#c5d5dd") + mid(c[2] + 25, b - 37, "16:55", 12, 700, "#c5d5dd") + mid(c[2], b - 22, "Basse", 9, 700);
   return o + box(x + W / 2 - 21, b - 1, 42, 4, "border-radius:2px;background:#9aa9b3");
 }
-const TOUCHES = [["Gear", "Réglages"], ["Journal", "Carnet"], ["Theme", "Thème"]];
-const touches = (x, y, fond) => TOUCHES.map(([n, l], i) => box(x, y + i * 49, 48, 45, `border-radius:13px;border:1px solid #ffffff38;box-shadow:0 2px 4px #0006;background:${fond};display:flex;flex-direction:column;align-items:center;justify-content:center`, icon(n) + `<span style="font-size:8.5px;font-weight:700;line-height:11px">${l}</span>`)).join("");
-const bas = crop(0, 529, 400, 316);
-const ecran = (mode) => {
-  let o = header(mode === "actuel") + bas;
-  if (mode === "actuel") o += motivation(388) + scene(388, 0);
-  if (mode === "A") o += motivation(388) + scene(388, 54) + touches(340, 135, "linear-gradient(#173343e0,#0e1f2ae0)");
-  if (mode === "B") o += motivation(332) + scene(332, 0) + box(342, 68, 52, 457, "border-radius:14px;background:#10232f") + touches(344, 70, "linear-gradient(#173343,#0e1f2a)");
-  return box(0, 0, 400, 845, "background:#08141c;overflow:hidden", o);
-};
-const titres = [["actuel", "Actuel"], ["A", "A : boutons posés sur la scène"], ["B", "B : colonne à côté"]];
+// Deuxième tour : A validée, « Où surfer » dans les boutons, scène moins haute, prévisions du bas remontées.
+const QUATRE = [["Gear", "Réglages"], ["Where", "Où surfer"], ["Journal", "Carnet"], ["Theme", "Thème"]];
+const quatre = () => QUATRE.map(([n, l], i) => box(340, 133 + i * 43, 48, 40, "border-radius:12px;border:1px solid #ffffff38;box-shadow:0 2px 4px #0006;background:linear-gradient(#173343e0,#0e1f2ae0);display:flex;flex-direction:column;align-items:center;justify-content:center", icon(n, 19) + `<span style="font-size:8.5px;font-weight:700;line-height:10px;white-space:nowrap">${l}</span>`)).join("");
+const carte = (y, h, c) => box(6, y, 388, h, "border-radius:14px;background:#10232f;overflow:hidden", c);
+const svg = (w, h, c) => `<svg width="${w}" height="${h}" style="position:absolute;left:0;top:0;overflow:visible">${c}</svg>`;
+const courbe = (pts) => pts.reduce((d, [x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = pts[i - 1], m = (a + x) / 2; return d + ` C${m} ${b} ${m} ${y} ${x} ${y}`; }, "");
+// les heures : coordonnées dans la carte ; la courbe prend toute la hauteur gagnée
+function heures(y, h) {
+  let o = "";
+  [46, 51, 43, 55, 50, 48, 52].forEach((v, i) => { const x = 12 + i * 48.5; o += mid(x, 3, tri([90, 112, 90, 90, 112, 90, 112][i], 9, "#e53935"), 10) + mid(x, 17, v, 10, 700); });
+  o += mid(351, 1, tri(112, 12, "#e53935"), 10) + mid(351, 17, "ONO", 8.5, 800, "#ef4444") + mid(351, 27, "45", 11, 800) + box(341, 41, 20, 2, "background:#e53935");
+  const g = h - 66 - 46, X = [0, 32, 70, 200, 300, 351, 388], Y = [1, .5, .3, .12, .1, .09, .12].map(k => 48 + k * g);
+  const d = courbe(X.map((x, i) => [x, Y[i]]));
+  o += svg(388, h, `<defs><linearGradient id="h${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6e86" stop-opacity=".9"/><stop offset="1" stop-color="#2a6e86" stop-opacity="0"/></linearGradient><linearGradient id="l${h}" gradientUnits="userSpaceOnUse" x1="0" x2="388" y1="0" y2="0"><stop offset=".1" stop-color="#e53935"/><stop offset=".2" stop-color="#ff9a1f"/></linearGradient></defs><path d="${d} L388 ${h - 52} L0 ${h - 52}Z" fill="url(#h${h})"/><path d="${d}" fill="none" stroke="url(#l${h})" stroke-width="2.5"/><circle cx="32" cy="${Y[1]}" r="3.5" fill="#92dcfb"/><circle cx="351" cy="${Y[5]}" r="4" fill="#fff"/>`);
+  o += txt(6, 34, "5,0", 9.5) + txt(32, Y[1] - 17, "Now", 9.5, 700, "#92dcfb", "transform:translateX(-50%)") + mid(351, Y[5] + 5, "5,0", 10, 700) + txt(6, h - 68, "2,1", 9.5);
+  [[48, "rain"], [134, "rain"], [219, "sun"], [315, "rain"]].forEach(([x, t]) => o += mid(x, h - 51, t === "sun" ? '<span style="display:inline-block;width:11px;height:6px;border-radius:5px;background:#b8c4cc"></span>' : meteo(210, 235, 12, 12), 10));
+  ["#1a2d38", "#1a2d38", "#1a2d38", "#1a2d38", "#554a33", "#937944", "#c79c48", "#efb950", "#ffc452", "#efb950", "#c79c48", "#937944", "#554a33", "#1a2d38"].forEach((c, i) => o += box(2 + i * 24.2, h - 34, 22, 11, `border-radius:3px;background:${c}`));
+  o += box(340, h - 35, 23, 13, "border:1.5px solid #fff;border-radius:4px");
+  [[12, "0 h"], [36, "3 h"], [58, "6 h"], [182, "12 h"], [255, "15 h"]].forEach(([x, t]) => o += mid(x, h - 18, t, 10.5, 700, "#9fb0bb"));
+  o += mid(101, h - 19, "8 h 43", 11.5, 800, "#ffc452") + mid(314, h - 19, "17 h 30", 11.5, 800, "#ffc452") + box(334, h - 18, 35, 14, "border-radius:6px;background:#92dcfb") + mid(351, h - 18, "20 h", 10.5, 800, "#08141c", "text-shadow:none");
+  return carte(y, h, o);
+}
+function semaine(y, h) {
+  const g = h - 66 - 36, H = [4.9, 4.6, 3.6, 2.1, 1.2, 2.7, 3.2], T = [13, 13, 13, 11, 9, 10, 14];
+  const pts = H.map((v, i) => [27 + i * 55.6, 20 + (4.9 - v) / 3.7 * g]);
+  const d = courbe([[0, pts[0][1]], ...pts, [388, pts[6][1]]]);
+  let o = box(0, 0, 55, h, "background:#ffffff0f") + svg(388, h, `<defs><linearGradient id="s${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6e86" stop-opacity=".8"/><stop offset="1" stop-color="#2a6e86" stop-opacity="0"/></linearGradient></defs><path d="${d} L388 ${h - 40} L0 ${h - 40}Z" fill="url(#s${h})"/>` + [1, 2, 3, 4, 5, 6].map(i => `<path d="M${i * 55.4} 14V${h - 30}" stroke="#ffffff30" stroke-dasharray="2 5"/>`).join("") + `<path d="${d}" fill="none" stroke="#92dcfb" stroke-width="2"/>` + pts.map(([x, py], i) => `<circle cx="${x}" cy="${py}" r="${i ? 2 : 4}" fill="#fff"/>`).join(""));
+  pts.forEach(([x, py], i) => o += mid(x, py - 17, String(H[i]).replace(".", ",") + " m", 11.5, 800) + mid(x, py + 4, T[i] + " s", 9.5, 700, "#b4c5ce"));
+  ["Auj. 31", "Dem. 1", "sam. 2", "dim. 3", "lun. 4", "mar. 5", "mer. 6"].forEach((j, i) => {
+    const x = pts[i][0], c = ["#e53935", "#e53935", "#e53935", "#ff9a1f", "#ff9a1f", "#e53935", "#e53935"][i];
+    o += mid(x, h - 56, tri([112, 90, 135, 180, 200, 65, 90][i], 10, c) + " " + [50, 82, 26, 11, 18, 28, 26][i], 11, 800, c);
+    if (!i) o += box(3, h - 37, 48, 34, "border-radius:10px;background:#92dcfb");
+    o += mid(x, h - 33, j, 10.5, 800, i ? "#fff" : "#08141c", i ? "" : "text-shadow:none");
+    const s = [["#ff9a1f", "#ff9a1f", "#ff9a1f"], ["#ff9a1f", "#ff9a1f", "#ff9a1f"], ["#ff9a1f", "#e53935", "#ff9a1f"], ["#2bd47a", "#2bd47a", "#2bd47a"], ["#1e9e8a", "#1e9e8a", "#1e9e8a"], ["#e53935", "#e53935", "#e53935"], ["#ff9a1f", "#e53935", "#e53935"]][i];
+    s.forEach((k, n) => o += box(x - 18 + n * 13, h - 13, 11, 3.5, `border-radius:2px;background:${k}`));
+  });
+  return carte(y, h, o);
+}
+// S : hauteur de la scène (398 aujourd'hui)
+function v2(S) {
+  const D = 398 - S, hh = Math.round(140 + D * .45), y = 127 + S + 5, hs = 818 - y - hh - 6;
+  return box(0, 0, 400, 845, "background:#08141c;overflow:hidden", header(false) + motivation(388) + scene(388, 54, S) + quatre() + heures(y, hh) + semaine(y + hh + 6, hs) + crop(0, 822, 400, 23));
+}
+const titres = [[398, "A : scène comme aujourd'hui"], [330, "A1 : scène un peu plus basse"], [275, "A2 : scène nettement plus basse"]];
 const html = `<!doctype html><meta charset=utf-8><style>${face}*{box-sizing:border-box;margin:0;padding:0;font-family:B;color:inherit}body{color:#fff;width:1264px;height:900px;background:#d9dee2;position:relative}</style>`
-  + titres.map(([m, t], i) => box(16 + i * 416, 10, 400, 24, "font-size:18px;font-weight:700;color:#111;white-space:nowrap", t) + box(16 + i * 416, 42, 400, 845, "", ecran(m))).join("");
+  + titres.map(([S, t], i) => box(16 + i * 416, 10, 400, 24, "font-size:18px;font-weight:700;color:#111;white-space:nowrap", t) + box(16 + i * 416, 42, 400, 845, "", v2(S))).join("");
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2, viewport: { width: 1264, height: 900 } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready);
-  await p.screenshot({ path: __dirname + "/maquette.png" }); await b.close();
+  await p.screenshot({ path: __dirname + "/maquette-2.png" }); await b.close();
 })();

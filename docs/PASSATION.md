@@ -3,7 +3,7 @@
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
 ## Spot sans webcam (vue Nouveau)
-Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **Pas validée**, rien codé. À demander : A ou B, et faut-il « Où surfer » dans ces boutons.
+Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **A validée par lui**, avec « Où surfer » parmi les boutons comme avec webcam. Il trouve la scène trop haute sans webcam : `maquette-2.png` propose A1 / A2 (scène plus basse, heures et semaine remontées), **pas validé**. Rien codé. `maquette.js` fabrique `maquette-2.png` ; la version qui fabrique `maquette.png` est au commit 1e3783d.
 
 ## État au 31 décembre, 17 h 30 UTC : tout ce qui est lancé ou en attente
 Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien relancer sans son accord.
