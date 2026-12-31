@@ -28,7 +28,7 @@ const html=`<style>${face}*{box-sizing:border-box;margin:0;padding:0;font-family
 <div style="height:8px;border-radius:4px;background:#ffffff1f;position:relative;margin:6px 4px 10px"><i style="position:absolute;left:23%;width:6%;top:0;bottom:0;border-radius:4px;background:#27c5e8"></i></div>
 <div style="font-size:13px;font-weight:500;color:#8c9ea9">Shortboard</div>
 <div style="font-size:14px;font-weight:700;color:#8FD8FF;margin-top:8px">Aller plus loin ${chv("#8FD8FF",16)}</div></div>
-<div style="display:flex;gap:8px">${tile("Poids","82","kg")}${tile("Âge","34","ans")}</div>
+<div style="display:flex;gap:8px">${tile("Poids","70","kg")}${tile("Âge","30","ans")}</div>
 ${lbl("Mes planches")}
 ${[["G-Skate","Autre","32,5 L","mou",1],["Spun","Autre","34 L","creux, puissant",0],["Xero","Shortboard","31,5 L","petit, mou",0]].map(board).join("")}</div>
 <div style="position:absolute;left:8px;width:384px;bottom:30px;height:52px;border-radius:26px;border:1px solid;${on};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700">+ Ajouter une planche</div>`;
