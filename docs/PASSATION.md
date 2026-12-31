@@ -8,6 +8,7 @@
 - Hors secteur, à trancher : Tarnos, Boucau, La Digue, La Garonne, Le Pélican Mort, Belharra.
 - Secteurs à un seul spot (essai complet, houle seule) : Lacanau, Hossegor · Capbreton, Labenne · Ondres, Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye.
 - Vent **toujours pas comparé** : quota du jour Open-Meteo dépassé (429) ; relancer après 0 h UTC, `essais-previsions/essai.py`.
+- Comparaison reprise sur les 108 spots placés (`essais-previsions/comparer.py`, houle seule : Landes 30 → 12, Pays basque 16 → 7). Sa demande : « on met tous les spots, on allégera en suivant » (ajout fait par une autre session, sur `claude/refonte`) ; ne rien retirer. Le même script prend le vent dès que le service répond.
 - Capbreton : 288° mesurés à 1,2 km, 305° à 2,5 km (jetées) ; **290° proposé, en attente** (rien changé dans l'appli). Script : `essais-previsions/capbreton.py`.
 
 ## Parapluie sans planche (vue 2D estampe)

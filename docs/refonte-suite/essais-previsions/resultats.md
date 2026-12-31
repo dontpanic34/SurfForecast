@@ -27,3 +27,6 @@ La liste des spots essayés n'est pas dans le dépôt : seuls les comptes sont d
 | Bretagne | 5 | 5 | 3,24 m |
 
 Total : 96 spots, 42 prévisions différentes (34 cellules du modèle).
+
+## Reprise sur les 108 spots placés (appli + `spots-liste.json`), houle seule
+`comparer.py`. Vent toujours non comparé (quota Open-Meteo du jour). Landes : 30 spots, 12 prévisions différentes. Pays basque : 16 spots, 7 (plus Tarnos, Boucau, La Digue : 1). Gironde : 17 spots, 12. Total : 108 spots, 65 prévisions (56 cellules). Aucun spot retiré.
