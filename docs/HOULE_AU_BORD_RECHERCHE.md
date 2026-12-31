@@ -54,7 +54,7 @@ Repères : **[lu]** page d'origine ouverte ce jour ; **[testé]** fichier télé
 | **RESOURCECODE (Ifremer)** | 1994 à 2024 | 10 km au large, 200 m en eau peu profonde ; 328 000 points | 36 à 63° N, 12° O à 13,5° E : France atlantique, nord de l'Espagne, Portugal | CC BY-SA 4.0 : citer, et partager à l'identique ce qu'on en tire |
 | **HOMERE (Ifremer)** | 1994 à 2020 | Côtière | Manche, Gascogne | Remplacé par RESOURCECODE |
 
-- La plus utile : l'archive Shom, parce que c'est le même modèle que la prévision. Téléchargement en nombre **non essayé**.
+- La plus utile : l'archive Shom, parce que c'est le même modèle que la prévision. Elle se demande **un jour à la fois, par mail** : pas de téléchargement en nombre trouvé.
 - RESOURCECODE ouvre la porte à l'Espagne atlantique et au Portugal, pas au Maroc. Son site répondait « temporairement en accès restreint » ce jour.
 - Aux bouées, RESOURCECODE annonce une erreur sur la hauteur de 0,25 m à SEM-REV et 0,37 m aux Pierres Noires (2015 à 2019) **[éditeur, lu]**. C'est un calcul après coup : une prévision fait en général moins bien.
 
@@ -130,6 +130,35 @@ Bouée par bouée (erreur quadratique, WW3 côtier puis mélange de l'appli) : C
 - **[déduit]** Les deux voient l'ombre de la fosse de Capbreton : notre calcul n'est pas absurde. Mais WW3 utilise la même famille de cartes des fonds : leur accord n'est pas une preuve de terrain.
 - Là où les fonds sont compliqués, ils se contredisent (La Gravière, Hendaye) et **on ne sait pas lequel a raison**. Près de la fosse, SWAN lit des fonds à 100 m, WW3 a une maille de 650 m et un seul point pour Santosha, Le Prévent et La Piste. Les points comparés ne sont pas au même endroit (environ 1 km à La Gravière) ni à la même profondeur.
 
+### Jours sans tempête (test demandé par le propriétaire)
+Fichiers Météo-France du 17 au 31 décembre 2026 (58 calculs), 6 heures d'analyse de chaque. « Sans tempête » = 1 à 3 m au large, 10 s et plus, peu de mer du vent. **127 heures sur 9 jours** : ce sont les mêmes heures que la comparaison ci-dessus, examinées plus en détail. En réalité 2,0 à 3,0 m, 283 à 313° : **aucune houle de moins de 2 m, aucune houle de sud-ouest ou de nord**.
+
+**Aux bouées**, erreur quadratique de WW3 (prévision 0-24 h) selon la houle au large :
+
+| Bouée | 3 m et moins | Plus de 4 m |
+|---|---|---|
+| Cap Ferret (54 m de fond) | 0,23 m, soit 11 % | 0,56 m, soit 11 % |
+| Saint-Jean-de-Luz (20 m de fond) | 0,20 m, soit 11 % | 0,66 m, soit 16 % |
+
+**Aux plages**, part de la houle du large (moyenne, écart-type). « Voisins » : les quatre points WW3 les plus proches.
+
+| Spot | SWAN | WW3 | WW3, voisins |
+|---|---|---|---|
+| La Gravière | 1,02 ± 0,03 | 0,73 ± 0,04 | 0,69 à 0,84 |
+| La Sud | 0,41 ± 0,05 | 0,60 ± 0,05 | 0,51 à 0,69 |
+| Le Prévent, Santosha | 0,57 ± 0,06 | 0,62 ± 0,04 | 0,51 à 0,62 |
+| La Piste | 0,75 ± 0,06 | 0,62 ± 0,04 | 0,51 à 0,62 |
+| Les Cavaliers | 1,04 ± 0,02 | 0,80 ± 0,05 | 0,70 à 0,80, plus deux points à 0 |
+| Anglet | 1,00 ± 0,02 | 0,77 ± 0,04 | 0,73 à 0,78 |
+| Hendaye | 0,46 ± 0,04 | 0,65 ± 0,06 | 0,29 à 0,64 |
+
+- **L'écart à La Gravière, aux Cavaliers et à Anglet est constant** : ni la tempête, ni la direction (dans la plage vue), ni le choix du point WW3 ne l'expliquent. Les deux calculs diffèrent vraiment.
+- **À Hendaye, le résultat dépend du point WW3 choisi** : on ne peut pas dire que les deux se contredisent.
+- **À La Sud**, les deux donnent moins qu'à La Gravière ; SWAN creuse davantage l'écart.
+- Aucune bouée devant ces plages : **ce test ne dit pas lequel a raison**.
+
+**Archive Shom** : elle se demande jour par jour sur data.shom.fr, avec une adresse mail où arrive le fichier. Disponibilité confirmée pour le 15/09/2025, le 15/09/2026 et le 30/11/2026. Une demande d'essai faite (30/11/2026), réception et délai pas encore connus. Le service public de cartes du Shom remonte seulement au 16/12/2026, toutes les 3 h.
+
 ### Indice : Duckrew, 1er janvier à 10 h (capture du propriétaire)
 Duckrew affiche 3,3 m des Casernes à La Gravière, 1,8 m à La Sud, 2,2 m au Prévent, 2,9 m à La Piste. Notre SWAN met les plages dans le même ordre, avec des écarts plus forts (La Sud × 0,41, Le Prévent × 0,59, La Piste × 0,78 ; houle supposée 295°, 13 s, 3 m).
 WW3 (calcul du 31 décembre, 12 h UTC) donne aussi moins au sud de la fosse : 2,4 à 2,8 m aux deux points les plus proches du Prévent, contre 3,8 à 4,1 m à La Gravière. Mais il prévoit près de 6 m juste au large : ses points côtiers sont en partie dans la zone où ça casse, et ses chiffres changent beaucoup d'un point au voisin (à La Sud, 2,4 à 3,8 m selon le point). **Rien à en conclure sur qui a raison** : ce sont trois calculs, un seul moment, aucune mesure.
@@ -186,7 +215,7 @@ Si WW3 échoue à l'étape 1, on garde l'appli telle quelle.
 ## 13. Ce que je n'ai pas pu ouvrir ou vérifier
 
 - Surfline (refus 403), le site RESOURCECODE et la bibliothèque WW3 d'Ifremer (503), l'article du CDIP chez Taylor & Francis (403), l'article de Caldwell, les notices de qualité de Copernicus (page sans contenu lisible), l'article complet d'O'Reilly 2016.
-- Téléchargement de l'archive Shom 2016 à aujourd'hui, et des fichiers Ifremer : non essayés.
+- Archive Shom : demande par mail, essai en cours (voir section 7). Fichiers Ifremer : non essayés.
 - L'API de Météo-France (avec clé) : page vide sans navigateur. Les fichiers libres suffisent.
 - Le 30 novembre et le 1er décembre, jours observés à Capbreton : fichiers déjà effacés du serveur. L'archive Shom devrait les avoir.
 
