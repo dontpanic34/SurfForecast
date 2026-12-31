@@ -7,7 +7,7 @@
 - Pour tenir avec ce nombre : carte d'une région qui s'allonge et glisse quand les noms ne tiennent pas ; page « Spots » chargée par lots de 25 ; « Où surfer ? » ne garde que des spots à 4 km au moins les uns des autres ; les pics de Hossegor, Seignosse, Anglet, Capbreton et Tarnos ont le type « bancs marqués » comme leur ville.
 - Sans rien pour les nouveaux spots : webcam, vue du ciel en 3D (pas de photo).
 - La vérification lancée à la main compile l'appli Android sans fabriquer d'APK.
-- État : sur `claude/refonte`, pas en APK, pas en ligne.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Rien vu à l'écran (ni la carte des Landes allongée) : téléchargement de la version web refusé par le réseau de la session.
 
 ## Refonte graphique : lots 4, 5 et 6 réunis (31 décembre 2026)
 - En-tête : les 3 favoris avec les conditions de ce soir (lot 5) et un « + » par place libre (lot 4). Seuls les 3 premiers favoris sont lus : les 4e et 5e gardés en mémoire n'y remontent pas.
