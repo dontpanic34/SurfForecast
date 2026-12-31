@@ -1,3 +1,36 @@
+# Passation : suite de la refonte graphique (31 décembre 2026)
+
+À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
+
+## Ton rôle
+Continuer avec lui les **maquettes** (pas le code). Commence par un message très court : où on en est et « par quoi on continue ? ». Ne lance rien sans son accord.
+
+## Règles en plus de celles plus bas
+- Français, réponses courtes ; répondre avant d'agir ; dire franchement quand tu n'es pas d'accord.
+- Maquette en image, comparée à l'actuel ; annoncer tout ce qui disparaît ou se déplace.
+- Peu d'infos ; principales en grand, secondaires en petit et grisé.
+- Pas d'emoji, chevron au trait (jamais ▾), pas d'icône de planche dessinée « moche » dans l'encart, pas de planche justifiée par une phrase.
+- Aucun APK sans accord. Économiser le quota (celui de la semaine est en alerte ; remise à zéro vers le 4 janvier). Pas d'agents.
+
+## En cours ailleurs (ne pas y toucher)
+La refonte est codée par des sessions enchaînées, une par lot (6 lots), sur la branche `claude/refonte` ; lot 1 : session_01Rm26fzNhBnmEH4hKupQuag. Consignes : `docs/refonte/LISEZMOI.md` de cette branche. Enchaînement jamais éprouvé : s'il te demande, regarde avec `get_session` / `list_sessions`. Points notés pour lui : `docs/refonte/QUESTIONS.md`.
+
+## Maquettes validées
+Sur `claude/refonte` : `git fetch origin claude/refonte` puis `docs/refonte/maquettes/` (13 images), `sources/*.js` (code HTML + Node Playwright, `require("playwright")`), `assets/` (police Barlow, icônes, planche d'icônes du propriétaire). Pour une nouvelle maquette, repartir de ces sources (police : `npm pack @expo-google-fonts/barlow`). Les captures d'origine citées par les sources ne sont pas dans le dépôt : partir des maquettes validées.
+
+## À maquetter (rien n'est validé sur ces points)
+1. **Où surfer** (dossier à part ; « la présentation ne va pas »). Images : `docs/refonte-suite/ou-surfer-actuel.png`, `ou-surfer-proposition.png` (proposition ChatGPT).
+2. **Profil, comparer les niveaux** : il préfère la version ChatGPT (`profil-niveaux-proposition-preferee.png`) et veut aussi voir les niveaux autour du sien. Actuel : `profil-actuel.png`.
+3. Visite guidée à compléter avec les favoris ; formulaire d'une planche ; sous-pages des réglages ; thème clair.
+
+Envoyer à la session todo list (`session_01Rm26fysCQKfYwT7fDaH7du`) ce qu'il demande en todo et ce qui est fait.
+
+## En attente
+- Ajouter les 15 spots Gironde / Landes manquants ? (sans réponse)
+- Observation Montalivet du jour : tâche planifiée à 12 h 41, ne pas relancer.
+
+---
+
 # Passation : reprendre Surf Log
 
 État au 31 décembre 2026. À lire en premier, les autres fichiers seulement quand la tâche le demande (`JOURNAL.md` et `A_FAIRE.md` sont longs : n'en lire que le haut). L'ancienne passation est dans `PASSATION_ANCIENNE.md`.
