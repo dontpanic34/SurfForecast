@@ -366,3 +366,4 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - Questions sans réponse : toucher la mer pour lire les valeurs ; terre en gris avec frontières et villes ; fond OpenStreetMap.
 - Carte Europe : choisir avec lui les spots par niveau de zoom ; vue Espagne sans spots du nord.
 - Carte Europe : ajouter le vent à la vue Atlantique (quota Open-Meteo à attendre).
+- Carte Europe : unifier le choix du spot et la vue x4 (mêmes règles : secteurs, fourchettes, points sans traits). Pas pour le moment (propriétaire, 31 décembre).
