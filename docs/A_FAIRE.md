@@ -7,7 +7,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 - Webcam : juger sur téléphone le bouton ↻, les pubs GoSurf et la netteté.
 - **DÉCISION (31 décembre)** : deuxième houle croisée : abandonnée, on ne change ni la note, ni l'affichage, ni les sessions.
-- Lui envoyer l'orientation des 14 plages incertaines. Les phrases : choisies le 31 décembre à sa demande (voir le journal).
+- Orientations des 14 plages incertaines : mesurées, huit emplacements et huit angles corrigés le 31 décembre (pas d'APK, pas en ligne). Les phrases : choisies le 31 décembre à sa demande (voir le journal).
 - Vues à corriger (Longeville, La Torche, Porspoder) : il s'en occupe et donnera les bons endroits.
 - Pas de réglage de taille pour la webcam et la semaine. Le soleil de la 3D reste comme il est.
 - Taille au bord selon la marée, à partir des relevés de fonds : proposition à faire d'abord.
@@ -63,7 +63,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## À faire
 - **Rapports de problème pour l'APK Android** (décidé le 12 novembre, « plus tard ») : le site les envoie déjà ; faire pareil dans l'appli (même relais `/api/report`). Pas de ntfy (décision du 12 novembre) : le propriétaire consulte la carte « Problèmes signalés ». Ancienne note : secret `NTFY_TOPIC` et appli ntfy sur le téléphone du propriétaire.
 - **Page blanche iPhone** : une utilisatrice a toujours un écran blanc après la mise à jour d'iOS. Lui demander d'ouvrir `surflog.fr/diag.html`, « Copier le diagnostic » et de l'envoyer (navigateur, version d'iOS, WebGL), puis réparer selon ce qu'il montre.
-- **Orientations des plages** : France faite à 27 spots sur 41 (voir le journal) ; à vérifier : les 14 spots incertains (jetées, embouchures, rochers) ; Espagne, Portugal et Maroc à mesurer avec une autre source (satellite de la NASA, environ ±10 à 15°).
+- **Orientations des plages** : France faite à 27 spots sur 41 (voir le journal) ; les 14 spots incertains vérifiés le 31 décembre (voir le journal ; l'angle de Penfoul reste incertain) ; Espagne, Portugal et Maroc à mesurer avec une autre source (satellite de la NASA, environ ±10 à 15°).
 - **Vue satellite récente du spot** (Copernicus Sentinel-2, niveau 1) : attend le compte Copernicus Data Space du propriétaire ; identifiants dans les secrets GitHub, jamais dans le dépôt.
 - **Où surfer ? et mode surf trip** (19 octobre) : le calcul, l'écran jour par jour (option B), la ligne des réglages et l'encart sous la vue semaine sont codés (voir le journal). La **carte** est refaite façon carte météo (ruban + pastilles, jour + moment, conseil du coin) : à vérifier sur téléphone ; idée : affiner avec le propriétaire les orientations de plage du catalogue (Gironde d'abord). Reste aussi : la **pastille sous le nom du spot**, les **traductions** (EN, DE, NL, ES), la règle d'apparition à valider (3 jours sur 7 sous 2 étoiles), vérifier sur téléphone (durée du calcul, rayon 500 km, spots sans orientation), puis le cahier à développer ensemble dans `docs/CAHIER_SURF_TRIP.md`.
 - **Vérifier sur téléphone le journal de session refait** (14 octobre) : barre de début, durée, « + Planche », « Prévu · Vécu » en couleur, « + » central de la barre du bas, anciennes sessions (étoiles lues comme des libellés), historique des relevés (Réglages > Aide). Le glisser des encarts (appui long) et les couleurs de la carte Météo aussi.

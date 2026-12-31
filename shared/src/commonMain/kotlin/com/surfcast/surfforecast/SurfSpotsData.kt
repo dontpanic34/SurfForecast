@@ -43,21 +43,21 @@ object SurfDatabase {
                         )),
                         SurfSubRegionItem("Landes", listOf(
                             SurfSpotItem("Biscarrosse", 44.4480, -1.2540, 275),
-                            SurfSpotItem("Mimizan", 44.2080, -1.2980, 270),
-                            SurfSpotItem("Contis", 44.0930, -1.3250, 270),
+                            SurfSpotItem("Mimizan", 44.2080, -1.2980, 280),
+                            SurfSpotItem("Contis", 44.0930, -1.3250, 280),
                             SurfSpotItem("Vielle-Saint-Girons", 43.9530, -1.3650, 280),
                             SurfSpotItem("Moliets", 43.8540, -1.3930, 290),
                             SurfSpotItem("Messanges", 43.8160, -1.4050, 280),
-                            SurfSpotItem("Hossegor", 43.6650, -1.4420, 260),
+                            SurfSpotItem("Hossegor", 43.6650, -1.4420, 280),
                             SurfSpotItem("Capbreton", 43.6420, -1.4450, 300),
                             SurfSpotItem("Seignosse", 43.6980, -1.4360, 270)
                         )),
                         SurfSubRegionItem("Pays Basque", listOf(
-                            SurfSpotItem("Tarnos", 43.5350, -1.5170, 265),
+                            SurfSpotItem("Tarnos", 43.5350, -1.5170, 300),
                             SurfSpotItem("Boucau", 43.5326, -1.5199, 300), // plage de la Digue, rive nord de l'Adour
                             SurfSpotItem("Anglet", 43.5040, -1.5360, 300),
                             SurfSpotItem("Biarritz", 43.4830, -1.5600, 315),
-                            SurfSpotItem("Bidart", 43.4380, -1.5950, 290),
+                            SurfSpotItem("Bidart", 43.4380, -1.5950, 300),
                             SurfSpotItem("Guéthary", 43.4240, -1.6110, 325),
                             SurfSpotItem("Saint-Jean-de-Luz", 43.4070, -1.6370, 325),
                             SurfSpotItem("Hendaye", 43.3730, -1.7740, 340)
@@ -70,16 +70,16 @@ object SurfDatabase {
                         SurfSubRegionItem("Vendée", listOf(
                             SurfSpotItem("La Tranche-sur-Mer", 46.3400, -1.4380, 170),
                             SurfSpotItem("Longeville", 46.3837, -1.4899, 245), // Bud Bud
-                            SurfSpotItem("Jard-sur-Mer", 46.4086, -1.5791, 210),
+                            SurfSpotItem("Jard-sur-Mer", 46.4086, -1.5791, 190),
                             SurfSpotItem("Les Sables-d'Olonne", 46.4805, -1.7611, 245), // Tanchet
                             SurfSpotItem("Saint-Gilles-Croix-de-Vie", 46.6901, -1.9400, 230) // Grande Plage
                         )),
                         SurfSubRegionItem("Bretagne", listOf(
                             SurfSpotItem("La Torche", 47.8420, -4.3492, 260), // plage au nord de la pointe
-                            SurfSpotItem("Gâvres", 47.6950, -3.3460, 200),
+                            SurfSpotItem("Gâvres", 47.6950, -3.3460, 180),
                             SurfSpotItem("Quiberon", 47.5180, -3.1550, 260),
                             SurfSpotItem("Porspoder", 48.5329, -4.7528, 300), // Penfoul (Landunvez) ; angle incertain, entre 290 et 330
-                            SurfSpotItem("Morgat", 48.2250, -4.5020, 160)
+                            SurfSpotItem("Morgat", 48.2250, -4.5020, 125)
                         ))
                     )
                 )

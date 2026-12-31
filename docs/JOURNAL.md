@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 31 décembre : orientation de huit plages corrigée
+
+État : codé, compilation et tests passent. Pas d'APK, pas en ligne, pas vu sur téléphone.
+
+- Accord du propriétaire (« Ok »). Angles mesurés sur le trait de côte et la photo aérienne IGN, à 5° près environ (10° sur les baies courbes) : Hossegor 260 → 280, Tarnos 265 → 300, Mimizan 270 → 280, Contis 270 → 280, Bidart 290 → 300, Jard-sur-Mer 210 → 190, Gâvres 200 → 180, Morgat 160 → 125. Coordonnées inchangées.
+- Effet : le vent offshore / onshore, donc la note et la phrase, changent sur ces spots. Une orientation réglée à la main reste prioritaire.
+- La vue 3D garde ses propres angles (`SEA_TOWNS`, `Scene3D.kt`), calés sur ses photos : non modifiés.
+
 ## 31 décembre : phrases de la carte au-dessus de la 3D
 
 État : codé, compilation et tests passent. Pas d'APK, pas vu sur téléphone.
