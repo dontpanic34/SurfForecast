@@ -959,3 +959,6 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Bouée validée par le propriétaire. APK plus tard, quand il aura tout fini.
 - Bouée : code mis dans l'appli sur `claude/refonte`, sans APK.
 - Spot sans webcam, A2 : codée sur `claude/refonte` (`e1d18855`, `ff1a8838`, autre session), vérifiée ici (compilation, tests, version web). Pas sur `unified`, pas en APK.
+
+## 31 décembre : maquette interactive de la carte de région
+- `docs/refonte-suite/carte-regions/` : page autonome (Gironde, Landes, Pays basque), zoom à deux doigts, groupes selon la place à l'écran, favoris et meilleur spot toujours nommés, fiche fictive, bouton pour mémoriser son zoom préféré. 91 spots lus sur `claude/refonte`, sans les 10 doublons. Vérifiée dans Chromium au format téléphone, pas sur un vrai téléphone. Maquette seulement, rien codé, en attente de son avis.

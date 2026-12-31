@@ -50,3 +50,6 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 ## 7. Plus tard
 - **Idée, à essayer plus tard** : se servir des webcams pour contrôler la taille au bord annoncée par notre modèle. Le propriétaire est sceptique : commencer par un petit essai sur une seule webcam, et abandonner si ça ne marche pas. À voir avant : les conditions d'utilisation des webcams.
 - Écran blanc sur iPhone, puis le site (`web`, rien sans accord).
+
+## Carte de région (maquette interactive envoyée)
+- Attend son avis et le zoom qu'il préfère (bouton « Mémoriser » de la maquette, à coller dans la conversation). Aucun code avant son « go ».
