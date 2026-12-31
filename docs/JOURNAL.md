@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Houle au bord, 30 novembre : archive Shom reçue. À Capbreton, WW3 donne 1,4 à 1,5 m pour environ 1,5 m observé ; notre SWAN 1,3 à 1,9 m. Une seule journée, à l'œil. Rien dans l'appli. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Houle au bord, jours sans tempête : écart constant entre WW3 et notre SWAN à La Gravière, Les Cavaliers et Anglet ; WW3 à 11 % d'erreur aux bouées de Cap Ferret et Saint-Jean-de-Luz. 127 h seulement, aucune houle sous 2 m. Archive Shom demandée par mail (essai). Rien dans l'appli. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Houle au bord : recherche internet et premiers essais, `docs/HOULE_AU_BORD_RECHERCHE.md`. Un modèle public avec les fonds existe pour toute la France (WW3 Météo-France / Shom, gratuit, 3 jours). Comparé aussi à une capture de Duckrew : non concluant. Rien dans l'appli. **En attente de sa décision.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : houle comparée sur les 403 spots de France (208 différentes, provisoire), vent en attente. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)

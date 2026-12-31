@@ -17,7 +17,7 @@ Repères : **[lu]** page d'origine ouverte ce jour ; **[testé]** fichier télé
 - Houle affichée : Open-Meteo (MF-WAM, ECMWF, GFS Wave), sans correction des fonds.
 - `PeakCoefficientsData.kt` : 483 points à environ 6 m de fond, 11 directions × 6 périodes × 2 tailles, calculés avec SWAN et la carte Shom HOMONIM à 100 m. `MyPeaks.kt` s'en sert seulement pour « Mes pics », en rapport entre le pic et le spot voisin, borné de 0,4 à 1,8.
 - `SwellAtShore.kt` : formule de Komar et Gaughan, calée sur une seule valeur (1,3 m à 14 s = 1,6 m à Montalivet).
-- **Vérification sur le terrain** : aucune mesure. `docs/JOURNAL.md` note seulement que SWAN est « cohérent » avec un souvenir de deux jours à Capbreton (30 novembre et 1er décembre). Les contrôles faits comparent SWAN à lui-même. `docs/OBSERVATIONS_MONTALIVET.md` est vide.
+- **Vérification sur le terrain** : aucune mesure (une première comparaison à une observation à l'œil, le 30/11/2026, en section 7). `docs/JOURNAL.md` note seulement que SWAN est « cohérent » avec un souvenir de deux jours à Capbreton (30 novembre et 1er décembre). Les contrôles faits comparent SWAN à lui-même. `docs/OBSERVATIONS_MONTALIVET.md` est vide.
 
 ## 3. Prévisions côtières déjà calculées
 
@@ -157,7 +157,21 @@ Fichiers Météo-France du 17 au 31 décembre 2026 (58 calculs), 6 heures d'anal
 - **À La Sud**, les deux donnent moins qu'à La Gravière ; SWAN creuse davantage l'écart.
 - Aucune bouée devant ces plages : **ce test ne dit pas lequel a raison**.
 
-**Archive Shom** : elle se demande jour par jour sur data.shom.fr, avec une adresse mail où arrive le fichier. Disponibilité confirmée pour le 15/09/2025, le 15/09/2026 et le 30/11/2026. Une demande d'essai faite (30/11/2026), réception et délai pas encore connus. Le service public de cartes du Shom remonte seulement au 16/12/2026, toutes les 3 h.
+**Archive Shom** : elle se demande jour par jour sur data.shom.fr, avec une adresse mail où arrive le lien. Fichier du 30/11/2026 reçu en 12 minutes au plus : 10 Mo, même grille que la prévision (92 757 points), une valeur toutes les 3 h. Le service public de cartes du Shom remonte seulement au 16/12/2026.
+
+### Le 30 novembre 2026, jour observé à Capbreton (archive Shom)
+Première comparaison avec une observation. Propriétaire : Les Océanides le matin, Santosha l'après-midi, « plutôt 1,5 m à 13 s », La Gravière plus gros. Large selon WW3 (44,0 N, 2,6 O) : 2,5 m, 13 s, 302°. De 10 h à 16 h, heure de Paris :
+
+| Spot | Observé | WW3 | SWAN × 2,5 m (large WW3) | SWAN × 2,1 m (annoncé ce jour-là) |
+|---|---|---|---|---|
+| Les Océanides | environ 1,5 m | 1,4 à 1,5 m | 1,9 m | 1,6 m |
+| Santosha | environ 1,5 m | 1,4 à 1,5 m | 1,3 à 1,4 m | 1,2 m |
+| La Gravière | « plus gros » | 1,7 à 1,9 m | 2,5 à 2,6 m | 2,2 m |
+
+- WW3 tombe juste sur Capbreton. SWAN n'est pas loin ; son résultat dépend de la houle du large qu'on lui donne.
+- La Gravière plus grosse : les deux le disent, sans chiffre observé on ne peut pas les départager.
+- **Prudence** : une seule journée, une taille estimée à l'œil et de mémoire, un seul point WW3 pour les deux plages, et la hauteur du modèle avant le bord n'est pas celle de la vague qui casse. Les points voisins vont de 1,2 à 1,75 m.
+- Bouées ce jour-là : Cap Ferret 1,6 à 2,1 m mesuré, 1,8 à 2,1 m pour WW3 ; Saint-Jean-de-Luz 1,5 à 2,1 m mesuré, 1,6 à 2,0 m pour WW3.
 
 ### Indice : Duckrew, 1er janvier à 10 h (capture du propriétaire)
 Duckrew affiche 3,3 m des Casernes à La Gravière, 1,8 m à La Sud, 2,2 m au Prévent, 2,9 m à La Piste. Notre SWAN met les plages dans le même ordre, avec des écarts plus forts (La Sud × 0,41, Le Prévent × 0,59, La Piste × 0,78 ; houle supposée 295°, 13 s, 3 m).
@@ -215,9 +229,9 @@ Si WW3 échoue à l'étape 1, on garde l'appli telle quelle.
 ## 13. Ce que je n'ai pas pu ouvrir ou vérifier
 
 - Surfline (refus 403), le site RESOURCECODE et la bibliothèque WW3 d'Ifremer (503), l'article du CDIP chez Taylor & Francis (403), l'article de Caldwell, les notices de qualité de Copernicus (page sans contenu lisible), l'article complet d'O'Reilly 2016.
-- Archive Shom : demande par mail, essai en cours (voir section 7). Fichiers Ifremer : non essayés.
+- Archive Shom : un seul jour récupéré, le 30/11/2026 (section 7). Fichiers Ifremer : non essayés.
 - L'API de Météo-France (avec clé) : page vide sans navigateur. Les fichiers libres suffisent.
-- Le 30 novembre et le 1er décembre, jours observés à Capbreton : fichiers déjà effacés du serveur. L'archive Shom devrait les avoir.
+- Le 1er décembre, autre jour observé à Capbreton : à demander à l'archive Shom.
 
 ## 14. Sources (consultées le 31 décembre 2026)
 
