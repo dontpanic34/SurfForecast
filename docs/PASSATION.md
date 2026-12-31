@@ -14,7 +14,7 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
 État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. **Codée** dans `docs/refonte-suite/pluie/pluie.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index` ; s’applique avec celui de la bouée 3D). Rendu vérifié dans un navigateur, pas sur téléphone. Ni poussé sur `unified` ni en APK. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## Comparaison des 403 spots de France (provisoire)
-- `essais-previsions/comparer403.py` et `resultats-403.txt` : houle seule 403 → 208 (vent bloqué par le quota, à relancer après 0 h UTC, avec son accord dans cette conversation).
+- `essais-previsions/comparer403.py` et `resultats-403.txt` : houle seule 403 → 208 . Comparaison du vent **abandonnée** (relayé par la conversation principale : même vent à 5 ou 10 km) ; ne pas relancer ni redemander.
 - **Calcul des fonds (SWAN) : ne pas aller plus loin** (relayé par la conversation principale : recherche de méthode d'abord, autre session). Ne proposer aucun retrait sur ces seuls essais.
 
 ## Découpage des secteurs (31 décembre, soir, priorité du propriétaire : « je veux voir le découpage »)
@@ -36,7 +36,7 @@ Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche re�
 Code prêt dans `docs/refonte-suite/bouee-3d/bouee-3d.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index`). Compilation Android et web et tests verts. **Bouée validée par lui.** Codée sur `claude/refonte` (commit `3dfcd1a5`, le correctif y est appliqué). Pas sur `unified` ni en APK : il fera l’APK plus tard, quand il aura tout fini. Le site n'a pas la 3D. Bulle et toucher non essayés sur un téléphone.
 
 ## Spot sans webcam (vue Nouveau)
-Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **A validée par lui**, avec « Où surfer » parmi les boutons comme avec webcam. Il trouve la scène trop haute sans webcam : **Il a choisi A2** (`maquette-2.png`, colonne de droite : scène d'environ 275 dp au lieu de 398, heures et semaine remontées et agrandies). Rien codé, pas d'APK : attendre son « go » pour coder. `maquette.js` fabrique `maquette-2.png` ; la version qui fabrique `maquette.png` est au commit 1e3783d.
+Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **A validée par lui**, avec « Où surfer » parmi les boutons comme avec webcam. Il trouve la scène trop haute sans webcam : **Il a choisi A2** (`maquette-2.png`, colonne de droite : scène d'environ 275 dp au lieu de 398, heures et semaine remontées et agrandies). **Codé sur son « go », sans APK** : correctif `docs/refonte-suite/sans-webcam/a2.patch`, à appliquer sur `claude/refonte` (`git apply`, fait sur `63fef757`). Compilation Android et web et tests verts. Vu sur la version web avec des prévisions inventées (`a2-web.png`). Pas sur `unified` ni `web` : à demander. Compiler ici : JDK 25 et miroir Maven Central de Google (Maven Central renvoie 429). `maquette.js` fabrique `maquette-2.png` ; la version qui fabrique `maquette.png` est au commit 1e3783d.
 
 ## État au 31 décembre, 17 h 30 UTC : tout ce qui est lancé ou en attente
 Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien relancer sans son accord.
