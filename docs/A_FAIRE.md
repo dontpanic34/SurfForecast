@@ -14,7 +14,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 - Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
 - Fait : premier essai sur la houle (MFWAM, 7 jours) : 96 spots essayés, 42 prévisions différentes. Reste : comparer le vent (service injoignable ce jour-là), le modèle long terme, puis proposer les spots gardés. Deux spots aux prévisions identiques peuvent casser différemment : le lui dire.
 - Maquette des secteurs refaite sans traits, envoyée : **pas encore validée**.
-- Découpage avec les noms envoyé (`secteurs/decoupage/`) : manque la liste exacte de la maquette. Vent à comparer. Capbreton : 290° proposé (appli : 300°), attend sa réponse.
+- Découpage avec les noms envoyé (`secteurs/decoupage/`) : manque la liste exacte de la maquette. Vent à comparer. Capbreton : 290° retenu, à changer dans l'appli (encore 300°).
 
 ## À faire à la fin : infos privées (demandé le 31 décembre)
 
