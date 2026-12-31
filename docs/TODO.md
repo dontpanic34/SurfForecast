@@ -1,0 +1,39 @@
+# Todo list (31 décembre 2026)
+
+La liste courante. Détails dans `PASSATION.md`, `A_FAIRE.md`, `AUDITS.md`, `AUDIT_REFONTE_1029.md`, `CONTRE_AUDIT_1029.md`. Rien ne se lance sans en parler au propriétaire ; maquette puis son « go » ; APK sur son ordre seulement.
+
+## 1. Attend seulement son feu vert
+- APK 1030 : barre des spots + quatre boutons webcam en touches avec globe (codés, 312 tests, jamais vus à l'écran).
+
+## 2. Attend sa réponse ou son essai
+- Retour sur l'APK 1029 : vue 2D, bouton 2D / 3D, vue du ciel nette, fluidité, webcam de jour (glisser, chevrons, heure).
+- Capbreton : 300° aujourd'hui, mesure environ 290°.
+- Marée selon le spot (`MAREE.md`) : coder ou non ; « trop d'eau » à grosse marée haute à Montalivet.
+- Observations Montalivet, chaque jour à 12 h 41 (`OBSERVATIONS_MONTALIVET.md`), puis caler la taille au bord.
+- Seuil des baigneurs en 2D : eau à 18 °C ou plus.
+- Petites tâches faites sans agent : oui ou non.
+- Flèche de marée, encart 3D, Webcam « Direct » affiché à tort : voir `A_FAIRE.md`.
+
+## 3. Refonte (audit 1029), accueil intouché
+1. Reproduire et corriger : « + » sur la ligne Sessions, niveaux tronqués, formulaire de planche hors écran, deux fenêtres superposées.
+2. Carnet et matériel.
+3. Modèles (la maquette supprime la marée : à refaire) et choix du spot.
+4. Réglages et leçons.
+
+Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retiré), maquette, accord.
+
+## 4. Spots
+- Ajouter les spots manquants (voir la décision du 31 décembre en haut de `A_FAIRE.md`), classés par région, avec orientation mesurée.
+- Son fichier « région ; nom ; position » s'il le fait.
+- Porspoder : la 3D montre encore le bourg.
+
+## 5. Idées demandées (maquette d'abord)
+- Bouée dans la vue 3D (vue du ciel), infos au toucher.
+- Troisième vue « Carte » : la houle arriver, couleurs selon la taille.
+- Parapluie sans planche dans le dessin 2D (planche d'image à fournir).
+
+## 6. À étudier (`AUDITS.md`)
+- Litto3D (marée, spots rocheux), précision des prévisions contre les bouées, marées, vent mesuré, mentions des sources, vues Espagne et Portugal.
+
+## 7. Plus tard
+- Écran blanc sur iPhone, puis le site (`web`, rien sans accord).
