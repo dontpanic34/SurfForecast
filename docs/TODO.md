@@ -10,7 +10,6 @@ La liste courante. Détails dans `PASSATION.md`, `A_FAIRE.md`, `AUDITS.md`, `AUD
 - **Modèles** (`MODELES.md`) : accord pour retirer DWD-GWAM et DWD-EWAM et changer les poids ? Ou attendre le reclassement de fin janvier.
 - Retour sur l'APK 1029 : vue 2D, bouton 2D / 3D, vue du ciel nette, fluidité, webcam de jour (glisser, chevrons, heure).
 - Capbreton : 300° aujourd'hui, mesure environ 290°.
-- Marée selon le spot (`MAREE.md`) : coder ou non ; « trop d'eau » à grosse marée haute à Montalivet.
 - Observations Montalivet, chaque jour à 12 h 41 (`OBSERVATIONS_MONTALIVET.md`), puis caler la taille au bord.
 - Seuil des baigneurs en 2D : eau à 18 °C ou plus.
 - Petites tâches faites sans agent : oui ou non.
