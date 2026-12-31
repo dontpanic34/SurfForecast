@@ -2,6 +2,10 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Tri des 403 spots (31 décembre, analyse faite, décision attendue)
+
+`docs/TRI_SPOTS.md`, scripts dans `scripts/houle/tri_spots/` (mode d'emploi dans `LISEZMOI.md`). Houle WW3 côtière lue à 12 m de fond devant chaque plage, 354 heures (17 au 31 décembre) : 403 spots → 278 prévisions différentes au seuil retenu, 361 au serré, 207 au large ; 7 des 41 spots d'origine seraient regroupés. **Ne retirer aucun spot, ne rien coder** : il doit choisir. Remplace l'essai provisoire `comparer403.py` (208). Pièges : ne jamais comparer deux points à des fonds différents ; les fichiers WW3 s'effacent après deux semaines ; ne pas comparer le vent.
+
 ## Houle au bord (31 décembre, recherche faite, décision attendue)
 
 Test sur les jours sans tempête fait (section 7 de `docs/HOULE_AU_BORD_RECHERCHE.md`) : l'écart entre WW3 et notre SWAN est constant à La Gravière, aux Cavaliers et à Anglet. Fait aussi : sept jours calmes de l'archive Shom (un jour par demande, reçu par mail ; dont les 30/11 et 1er/12/2026 observés : à Capbreton, WW3 donne environ 1,5 m, comme l'observation), reste à départager La Gravière à la plage.

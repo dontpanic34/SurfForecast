@@ -5,6 +5,10 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## Tri des spots : sa décision attendue (31 décembre)
+
+Proposition chiffrée dans `docs/TRI_SPOTS.md`. À trancher : le seuil (serré 361, retenu 278, large 207 prévisions), que faire des spots regroupés (retirés, ou gardés dans la liste avec la prévision du représentant), et le sort des 7 spots d'origine concernés. À corriger par lui : la liste des spots « les plus connus ». À refaire avec d'autres houles (été, sud-ouest) avant de retirer quoi que ce soit pour de bon.
+
 ## Houle au bord : sa décision attendue (31 décembre)
 
 Test sur les jours sans tempête fait (section 7 de `docs/HOULE_AU_BORD_RECHERCHE.md`) : l'écart entre WW3 et notre SWAN est constant à La Gravière, aux Cavaliers et à Anglet. Fait aussi : sept jours calmes de l'archive Shom (un jour par demande, reçu par mail ; dont les 30/11 et 1er/12/2026 observés : à Capbreton, WW3 donne environ 1,5 m, comme l'observation), reste à départager La Gravière à la plage.

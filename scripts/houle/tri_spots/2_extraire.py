@@ -18,9 +18,10 @@ if __name__ == "__main__":
         k = np.zeros(len(la), bool)
         for s in S: k |= km(s["lat"], s["lon"], la, lo) < 6
         for b in list(BOUEES.values()) + [(44.0, -2.6)]: k |= km(b[0], b[1], la, lo) < 2.5   # le dernier : le large, pour nos coefficients SWAN
-        idx = np.where(k)[0]
+        idx = np.where(k)[0]; num = np.full(len(la), -1); num[idx] = np.arange(len(idx))
+        tri = num[np.asarray(d['tri'][:]) - 1]; tri = tri[(tri >= 0).all(1)]
         with ProcessPoolExecutor(4) as ex: R = list(ex.map(lire, [(f, idx) for f in F]))
         t = np.concatenate([r[0] for r in R]); o = np.argsort(t, kind="stable"); t = t[o]; u = np.r_[True, np.diff(t) > 0]
         data = {v: np.concatenate([r[1][v] for r in R])[o][u] for v in VARS}
-        np.savez_compressed(f"{out}/{m}.npz", t=t[u], lat=la[idx], lon=lo[idx], **data)
+        np.savez_compressed(f"{out}/{m}.npz", t=t[u], lat=la[idx], lon=lo[idx], tri=tri, **data)
         print(m, len(F), "calculs,", len(idx), "points,", u.sum(), "heures")
