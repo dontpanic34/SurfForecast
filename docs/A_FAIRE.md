@@ -5,6 +5,12 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## Refaire la pluie (31 décembre 2026)
+
+Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
+Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
+État : en attente de son avis. La vue 2D n’est pas tranchée. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+
 ## Spot sans webcam, vue Nouveau (31 décembre)
 - Demandé par lui : les boutons à droite, pas dans l'en-tête.
 - **A validée** (boutons sur la scène), avec « Où surfer » comme avec webcam.

@@ -2,6 +2,12 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Refaire la pluie (31 décembre 2026)
+
+Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
+Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
+État : en attente de son avis. La vue 2D n’est pas tranchée. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+
 ## Comparaison des 403 spots de France (provisoire)
 - `essais-previsions/comparer403.py` et `resultats-403.txt` : houle seule 403 → 208 (vent bloqué par le quota, à relancer après 0 h UTC, avec son accord dans cette conversation).
 - **Calcul des fonds (SWAN) : ne pas aller plus loin** (relayé par la conversation principale : recherche de méthode d'abord, autre session). Ne proposer aucun retrait sur ces seuls essais.
