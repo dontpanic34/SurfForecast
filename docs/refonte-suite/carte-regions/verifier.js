@@ -1,20 +1,21 @@
 // Vérifie la page dans Chromium, format téléphone tactile.
-// Usage : node verifier.js page.html dossier_captures [vues|lent|gestes]  (les trois parties peuvent tourner en même temps)
+// Usage : node verifier.js page.html dossier_captures [vues|vuesB|lent|gestes]  (les parties peuvent tourner en même temps)
 const {chromium,devices}=require('playwright'); const [,,page,out,partie]=process.argv;
 (async()=>{
  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true});
  const p=await c.newPage(); const err=[]; p.on('pageerror',e=>err.push(e.message)); p.on('console',m=>m.type()=='error'&&err.push(m.text())); const ext=[]; p.on('request',r=>/^https?:/.test(r.url())&&ext.push(r.url()));
  await p.goto('file://'+page); await p.waitForSelector('body[data-pret]',{timeout:20000});
  const calme=()=>p.waitForFunction(()=>!maquette.actif,null,{timeout:15000});
- const controle=(tot=true)=>p.evaluate(tot=>{const r=[],l=[...document.querySelectorAll('.p')].filter(e=>+e.style.opacity>.05).map(e=>({t:e.innerText.replace(/\n/g,' '),r:e.getBoundingClientRect(),o:+e.style.opacity}));
+ const controle=(tot=true)=>p.evaluate(tot=>{const r=[],l=[...document.querySelectorAll('[data-pid]')].filter(e=>+e.style.opacity>.05).map(e=>({t:e.innerText.replace(/\n/g,' '),r:e.getBoundingClientRect(),o:+e.style.opacity}));
    for(let i=0;i<l.length;i++){const a=l[i].r;if(tot&&(a.left<0||a.right>innerWidth||a.top<92||a.bottom>innerHeight-64))r.push('coupée : '+l[i].t);for(let j=i+1;j<l.length;j++){const b=l[j].r;if(a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5)r.push('chevauche : '+l[i].t+' / '+l[j].t)}}return r},tot);
  const photo=async n=>{await calme();const r=await controle();console.log(n,await p.textContent('#etat'),r.length?r:'ok');await p.screenshot({path:`${out}/${n}.png`})};
+ const Z=['Nord-Medoc','Sud-Medoc','Bassin','Nord-Landes','Sud-Landes','BAB','Sud-PB'];
+ if(partie=='vuesB'){await p.tap('[data-d=B]');for(let z=0;z<7;z++)for(const d of [0,1.3]){await p.evaluate(([z,d])=>{const v=maquette.vueZone(z),l=maquette.S.filter(s=>s.zone==z),q=l[l.length>>1],k=2**-d;maquette.aller({x:q.x+(v.x-q.x)*k,y:q.y+(v.y-q.y)*k,z:v.z+d},200)},[z,d]);await p.waitForTimeout(350);await photo('B-'+Z[z]+'-'+d)}}
  if(!partie||partie=='vues'){
- for(const k of ['Gironde','Landes','Pays basque'])for(const d of [0,1,2.2,4]){
-   await p.evaluate(([k,d])=>{const v=maquette.vueCote(k);const s={Gironde:'Lacanau',Landes:'La Gravière','Pays basque':'La Grande Plage'}[k],q=maquette.S.find(s1=>s1.n==s);maquette.aller(d?{x:q.x,y:q.y,z:v.z+d}:v,300)},[k,d]); await p.waitForTimeout(400); await photo(k.replace(' ','-')+'-'+d)}
+ for(let z=0;z<7;z++)for(const d of [0,1.3]){await p.evaluate(([z,d])=>{const v=maquette.vueZone(z);maquette.aller({...v,z:v.z+d},200)},[z,d]);await p.waitForTimeout(350);await photo('A-'+Z[z]+'-'+d)}
  // Zoom continu aller-retour : aucun chevauchement à aucune image, VIP toujours là, fluidité
  const suivi=await p.evaluate(async()=>{const {aller,S}=maquette,res={im:0,chev:0,absent:0,sauts:0,exemples:[],dt:[]};let stop=false,prev=new Map(),t0=0;
-   const f=t=>{if(t0)res.dt.push(t-t0);t0=t;res.im++;const l=[...document.querySelectorAll('.p')].map(e=>({e,o:+e.style.opacity,r:e.getBoundingClientRect()})).filter(q=>q.o>.02).sort((a,b)=>a.r.top-b.r.top);
+   const f=t=>{if(t0)res.dt.push(t-t0);t0=t;res.im++;const l=[...document.querySelectorAll('[data-pid]')].map(e=>({e,o:+e.style.opacity,r:e.getBoundingClientRect()})).filter(q=>q.o>.02).sort((a,b)=>a.r.top-b.r.top);
      for(let i=1;i<l.length;i++)if(l[i].r.top<l[i-1].r.bottom-.5&&l[i].r.left<l[i-1].r.right&&l[i-1].r.left<l[i].r.right){res.chev++;res.exemples.push(l[i].e.innerText+'/'+l[i-1].e.innerText)}
      const g=S.find(s=>s.n=='La Gravière');const p1=maquette.P.get('s'+g.i);if(!p1||p1.h<1)res.absent++;
      const m=new Map();for(const [k,q] of maquette.P){m.set(k,[q.ay,q.py,q.op]);const a=prev.get(k);if(a&&q.op>.5&&a[2]>.5){const j=Math.abs((q.py-q.ay)-(a[1]-a[0]));if(j>12)res.sauts++}}prev=m;
@@ -31,19 +32,22 @@ const {chromium,devices}=require('playwright'); const [,,page,out,partie]=proces
  if(!partie||partie=='gestes'){
  // Gestes tactiles réels
  const cdp=await c.newCDPSession(p),t=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))}); const vue=()=>p.evaluate(()=>({...maquette.V}));
- await p.tap('nav [data-c=Landes]');await p.waitForTimeout(900);await calme();let a=await vue();
+ await p.evaluate(()=>maquette.aller({...maquette.vueZone(3),z:9.3},200));await p.waitForTimeout(400);await calme();let a=await vue();
  await t('touchStart',[[190,380],[210,420]]);for(let i=1;i<=20;i++){await t('touchMove',[[190-i*3,380-i*5],[210+i*3,420+i*5]]);await p.waitForTimeout(12)}
  let r=await controle(false);await t('touchEnd',[]);await calme();let d=await vue();console.log('pincer',a.z.toFixed(2),'->',d.z.toFixed(2),r.length?r:'ok');await photo('pincer');
  a=d;await t('touchStart',[[200,300]]);for(let i=1;i<=12;i++){await t('touchMove',[[200,300+i*14]]);await p.waitForTimeout(12)}await t('touchEnd',[]);await calme();d=await vue();console.log('glisser',((a.y-d.y)*256*2**d.z).toFixed(0),'px');
  a=await vue();for(let i=0;i<2;i++){await p.touchscreen.tap(20,200);await p.waitForTimeout(60)}await p.waitForTimeout(500);await calme();d=await vue();console.log('double toucher',a.z.toFixed(2),'->',d.z.toFixed(2));
- await p.tap('nav [data-c=Landes]');await p.waitForTimeout(900);await calme();a=await vue();
+ await p.evaluate(()=>maquette.aller({...maquette.vueZone(3),z:9.3},200));await p.waitForTimeout(400);await calme();a=await vue();
  const g=p.locator('.grp').filter({hasText:/spots/});const n=await g.count();let gros=0,mx=0;for(let i=0;i<n;i++){const v=+(await g.nth(i).textContent()).match(/(\d+) spots/)[1];if(v>mx&&+(await g.nth(i).evaluate(e=>e.style.opacity))>.9){mx=v;gros=i}}
  const bb=await g.nth(gros).boundingBox();await p.touchscreen.tap(bb.x+bb.width/2,bb.y+13);await p.waitForTimeout(900);await calme();d=await vue();console.log('groupe de',mx,a.z.toFixed(2),'->',d.z.toFixed(2));await photo('groupe-ouvert');
  await p.evaluate(()=>{const q=maquette.S.find(s=>s.n=='Les Estagnots');maquette.aller({x:q.x,y:q.y,z:12},200)});await p.waitForTimeout(350);await calme();const m=await p.locator('.top').boundingBox();await p.touchscreen.tap(m.x+30,m.y+13);await p.waitForTimeout(500);await calme();await p.screenshot({path:out+'/fiche.png'});console.log('fiche',await p.textContent('#fiche h2'));
  await p.tap('#bfav');console.log('4e favori',await p.textContent('#dit'));await p.tap('#fiche .x');await p.waitForTimeout(300);
  await p.tap('#garder');await p.waitForTimeout(350);await p.screenshot({path:out+'/memoriser.png'});console.log(await p.textContent('#liste div'));await p.tap('[data-f=copier]');await p.waitForTimeout(300);console.log(await p.textContent('[data-f=copier]'));await p.tap('#reglages .x');
  a=await vue();await p.mouse.move(200,400);await p.mouse.wheel(0,300);await calme();d=await vue();console.log('molette',a.z.toFixed(2),'->',d.z.toFixed(2));
- for(const [w,h] of [[360,640],[430,880],[1280,800]]){await p.setViewportSize({width:w,height:h});for(const k of ['Gironde','Landes','Pays basque']){await p.evaluate(k=>maquette.aller(maquette.vueCote(k),200),k);await p.waitForTimeout(350);await calme();const r=await controle();console.log(w,k,await p.textContent('#etat'),r.length?r:'ok');await p.screenshot({path:`${out}/t${w}-${k.replace(' ','-')}.png`})}}
-  }
+ // Titre des zones : liste, chevrons
+ await p.tap('#zone');await p.waitForTimeout(350);await p.screenshot({path:out+'/liste-zones.png'});await p.tap('#zones [data-z="5"]');await p.waitForTimeout(900);await calme();console.log('liste',await p.textContent('#zone'));await p.tap('#apres');await p.waitForTimeout(900);await calme();console.log('chevron',await p.textContent('#zone'));
+ await p.tap('[data-d=B]');await p.waitForTimeout(500);await calme();const st=p.locator('.l [data-star]').first();const bs=await st.boundingBox();await p.touchscreen.tap(bs.x+14,bs.y+15);await p.waitForTimeout(300);console.log('étoile en B :',await p.textContent('#dit'));await p.tap('[data-d=A]');
+ for(const [w,h] of [[360,640],[430,880],[1280,800]])for(const d of ['A','B']){await p.setViewportSize({width:w,height:h});await p.evaluate(d=>maquette.dessiner(d),d);for(const z of [0,4,6]){await p.evaluate(z=>maquette.ouvrir(z,200),z);await p.waitForTimeout(350);await calme();const r=await controle();console.log(w,d,z,await p.textContent('#etat'),r.length?r:'ok');await p.screenshot({path:`${out}/t${w}-${d}-${z}.png`})}}
+ }
  console.log('erreurs',err,'requêtes externes',ext.length); await b.close();
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -235,3 +235,6 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - Parapluie sans planche **validé** : dès qu'il pleut (pluie ou orage), une des six poses au hasard.
 - Tout ce qu'on ajoute en surfeurs et personnages est **aléatoire mais cohérent** avec les conditions (taille, vent, météo, heure).
 - **Une même heure doit pouvoir montrer plusieurs scènes** : nouveau tirage à chaque affichage, pas une scène fixe par heure.
+
+## Zones de la carte de région (31 décembre 2026)
+Noms validés par le propriétaire (retour relayé par la conversation principale) : **Nord-Médoc** (Le Verdon à Montalivet), **Sud-Médoc** (Le Pin Sec à Lacanau, Super Sud compris), **Le Bassin** (Le Porge au Wharf), **Nord-Landes** (Biscarrosse à Vieux-Boucau, Le Vivier compris), **Sud-Landes** (Les Casernes à La Digue de Tarnos), **Le BAB** (Tarnos et Boucau à Milady), **Sud Pays basque** (Ilbarritz à Hendaye). Le Pays basque espagnol reste à part, dans la liste Espagne.
