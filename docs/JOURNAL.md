@@ -5,7 +5,7 @@
 - Composants communs dans `RefonteKit.kt` : couleurs, carte et puces « eau profonde », en-tête de page, chevron au trait. Pas encore employés par les pages (lots 2 à 6).
 - Icônes au trait redessinées ou ajoutées d'après la planche (`SettingsIcons`) : elles changent déjà dans les réglages.
 - Plus de petites flèches pleines : chevrons au trait (encarts, saisie d'une session, type de spot, webcam, visite guidée).
-- État : sur `claude/refonte`, codé, pas en APK, pas en ligne.
+- État : sur `claude/refonte`, codé, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis ; vu sur la version web : police, chevrons, engrenage. Saisie de session, type de spot, webcam et réglages pas vus à l'écran (icônes contrôlées à part) ; rien vu sur téléphone.
 
 ## Barre des spots de l'accueil : style de l'audit (31 décembre 2026)
 - Spot actif en bleu clair (#80D2F3), autres en gris bleuté (#93ADBB), trait plus large sous l'actif, posé sur une fine ligne. Thème clair : actif bleu foncé (#0E6A8A), autres et ligne inchangés de teinte (noir atténué).
