@@ -147,6 +147,8 @@ internal fun RegionMapPage(
         val labelY = spreadLabels(dots.map { it.y }, 31f, top, bottom)
         // Le bout droit du trait de chaque étiquette (au point, ou à la colonne).
         val ends = dots.map { if (column) dots.minOf { d -> d.x } else it.x }
+        val shadow = Shadow(Color.Black, Offset(0f, 2f), 10f)
+        val ink = base.merge(TextStyle(color = Color.White, shadow = shadow))
         Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
           Box(modifier = Modifier.fillMaxWidth().height(h.dp)) {
             Canvas(modifier = Modifier.fillMaxSize()) {
@@ -177,8 +179,6 @@ internal fun RegionMapPage(
                 }
             }
 
-            val shadow = Shadow(Color.Black, Offset(0f, 2f), 10f)
-            val ink = base.merge(TextStyle(color = Color.White, shadow = shadow))
             spots.forEachIndexed { i, spot ->
                 val favorite = spot.name in favorites
                 val now = spotNow(spot.name)
