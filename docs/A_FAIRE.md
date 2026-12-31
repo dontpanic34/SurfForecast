@@ -16,7 +16,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Affichage : la vue simple en premier, et renommer les deux choix en « Nouveau » et « Classique » (validé).
   - « Comprendre » et « Visite guidée » restent sur la page principale des réglages.
   - Réglages validés en trois blocs : affichage et langue ; Comprendre et Visite guidée ; Widget et Plus de réglages.
-  - Refaire la visite guidée pour la nouvelle vue (l’actuelle a été écrite pour la vue classique). Maquette d’abord.
+  - Refaire la visite guidée pour la nouvelle vue (l’actuelle a été écrite pour la vue classique). Maquette en 5 bulles validée.
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
