@@ -30,3 +30,8 @@ Total : 96 spots, 42 prévisions différentes (34 cellules du modèle).
 
 ## Reprise sur les 108 spots placés (appli + `spots-liste.json`), houle seule
 `comparer.py`. Vent toujours non comparé (quota Open-Meteo du jour). Landes : 30 spots, 12 prévisions différentes. Pays basque : 16 spots, 7 (plus Tarnos, Boucau, La Digue : 1). Gironde : 17 spots, 12. Total : 108 spots, 65 prévisions (56 cellules). Aucun spot retiré.
+
+## Avec le calcul des fonds (SWAN, 6 m), `fonds.py`
+Par secteur, même houle du large sur 99 jours, multipliée par le coefficient de chaque spot. « Pareils » : écart de 0,2 m au plus 9 heures sur 10 (entre parenthèses : 0,3 m). Vent non compris, calcul non validé par des mesures.
+Landes : 30 spots → 14 (11). Pays basque : 19 → 11 (10).
+Hossegor · Capbreton (12 → 7), moyenne en m : Culs Nus 2,34, La Nord 2,29 / La Gravière 2,16 / Hossegor 2,05 / La Centrale, La Sud, L'Estacade 0,9 / Le Prévent, Santocha 1,2 / Capbreton, La Piste 1,6 / Les Océanides 1,7.

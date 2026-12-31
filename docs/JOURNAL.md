@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Secteurs : comparaison refaite avec le calcul des fonds (Landes 30 → 14, Pays basque 19 → 11). Essai seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Capbreton vérifié (mesure et photo) : 290° retenu, pas encore dans l'appli. Houle comparée sur 99 jours : mêmes groupes. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : comparaison de la houle reprise sur tous les spots placés (108), vent en attente. Aucun spot retiré. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : images du découpage avec les noms connus du dépôt (la liste exacte de la maquette manque), Capbreton remesuré (290° proposé), vent non comparé (quota). Maquette et essais seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
