@@ -18,7 +18,11 @@ class FavoritesTest {
         return SurfController(scope = backgroundScope, prefs = prefs, repository = SurfRepository(offline))
     }
 
-    private fun saved(vararg names: String) = InMemoryKeyValueStore().apply { for (i in 0 until 5) putString("fav_$i", names.getOrElse(i) { "" }) }
+    private fun saved(vararg names: String) = InMemoryKeyValueStore().apply {
+        // Le contrôleur règle la langue de toute l'appli : sans ceci, les autres tests passeraient dans celle de la machine.
+        putString("app_language_v2", "fr")
+        for (i in 0 until 5) putString("fav_$i", names.getOrElse(i) { "" })
+    }
 
     private fun SurfController.shown() = favoriteSpots.take(FAVORITE_SLOTS)
 
