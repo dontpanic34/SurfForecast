@@ -20,7 +20,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
 /**
- * La mer et le ciel 3D (assets/mer3d.html et assets/villes, fabriqués par docs/maquettes/journee-3d/app.py), sans aucun accès au réseau.
+ * La mer et le ciel 3D (assets/mer3d.html et assets/villes, fabriqués par docs/maquettes/journee-3d/app.py). La page n'a aucun accès au
+ * réseau : seule l'appli va chercher la photo nette de la plage ouverte (PhotoNette).
  * Une seule vue pour toute l'appli : revenir sur la page Jour ne recompile rien. Si la 3D plante ou ne démarre pas deux fois de
  * suite, l'encart passe au fond en images ; rechoisir « 3D » dans l'engrenage redonne sa chance.
  */
@@ -35,7 +36,14 @@ private object Sea3DView {
     private var hour = -1
     private var skipped = false
 
-    private class Bridge(val prefs: KeyValueStore) {
+    private class Bridge(val prefs: KeyValueStore, val app: Context) {
+        /** La page vient de poser la photo embarquée d'une ville : sa version nette suit, si on peut l'avoir. */
+        @JavascriptInterface fun ville(key: String, cadre: String) {
+            PhotoNette.demande(app, key, cadre) { b64 ->
+                main.post { run("nette('$key','data:image/jpeg;base64,$b64')") }
+            }
+        }
+
         @JavascriptInterface fun pret() { prefs.putInt(TRIES, 0) }
         @JavascriptInterface fun souci(message: String) {
             android.util.Log.w("Sea3D", message)
@@ -69,7 +77,7 @@ private object Sea3DView {
         v.settings.domStorageEnabled = true
         v.settings.blockNetworkLoads = true
         v.settings.textZoom = 100
-        v.addJavascriptInterface(Bridge(prefs), "App")
+        v.addJavascriptInterface(Bridge(prefs, app), "App")
         v.webViewClient = object : WebViewClient() {
             override fun onPageFinished(w: WebView?, url: String?) { loaded = true; push() }
             // Sans cette réponse, Android ferme l'appli entière quand le moteur de la page tombe.

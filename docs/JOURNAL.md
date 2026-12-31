@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## 31 décembre : vue du ciel plus nette, vues des spots déplacés refaites
+
+État : codé, compilation et 312 tests passent, pont et recadrage vérifiés, rendus Chromium. Pas d'APK, pas en ligne, pas vu sur téléphone.
+
+- Accord du propriétaire (« La vue du ciel je valide »).
+- Affichage : la photo n'est plus ramenée à 2048 × 2048 en 16 bits ; couleurs pleines, filtrage anisotrope, 4096 de large seulement si le téléphone l'accepte (`mer3d.html`, `app.py`).
+- Photo nette de l'IGN (`PhotoNette.kt`, `Redressement.kt`) : l'appli la télécharge pour le spot ouvert, seulement quand le sol se voit (vue du ciel ou en y montant), après une seconde sur le spot. 1,2 à 1,8 Mo par spot, une douzaine de secondes, puis gardée (60 Mo au plus, les plus anciennes effacées). La page reste sans réseau. La photo embarquée reste affichée en attendant, sans réseau ou en cas d'échec ; nouvel essai à la prochaine ouverture du spot. « © IGN » inchangé.
+- Les 41 fichiers de villes portent le repère de leur photo (`cadre`). Recalage vérifié avec le code de l'appli sur six spots : moins de 10 cm ; Porspoder, environ 1 m.
+- Vues refaites (13) : Longeville (Bud Bud), La Torche (plage nord), Boucau (digue), Les Sables (Tanchet), Saint-Gilles (Grande Plage), Gâvres, Jard, Hossegor, Tarnos, Mimizan, Contis, Bidart, Morgat.
+- Porspoder : la vue de Penfoul sort mal (crique en biais, rochers), l'ancienne est gardée (elle montre toujours le bourg).
+- La 3D prend désormais l'orientation du spot (`SurfSpotsData.kt`, ou celle réglée à la main) : les angles propres de `SEA_TOWNS` sont retirés. Sur les vues non refaites, la photo peut être tournée de quelques degrés par rapport à cet angle (au plus : Capbreton 15°, Hendaye 14°, Porspoder 19°, La Salie et Guéthary 10°, L'Amélie et Moliets 9°).
+- Poids des vues : 41,5 Mo (avant : 42,4 Mo), non compressées.
+
 ## 31 décembre : orientation de huit plages corrigée
 
 État : codé, compilation et tests passent. Pas d'APK, pas en ligne, pas vu sur téléphone.

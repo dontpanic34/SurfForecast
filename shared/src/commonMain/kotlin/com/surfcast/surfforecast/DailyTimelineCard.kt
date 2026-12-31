@@ -178,7 +178,7 @@ fun DailyTimelineCard(
         val town = seaTown(shoreSpotName.orEmpty())
         val coef = tides?.coefficient?.takeIf { !tides.abroad }
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName, coef) {
-            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, seaTownFacing(town) ?: idealSwellDirection, tideCurve, town, coef)
+            seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town, coef)
         }
         val print = printSceneJson(shoreSpotName.orEmpty(), selectedDate, hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection)
         var showVoices by remember { mutableStateOf(false) }

@@ -100,6 +100,67 @@ def rivage(x,la,lo,face):
 
 code=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../montalivet-3d/geo.py')).read();exec(code[code.index('def area'):code.index('rnd=random')])
 
+def cadre(face,la,lo,c0):
+    "Cap (degrés), centre et recul du rivage tous les 10 m de -1000 à 1000 : le repère de la photo (lu par PhotoNette.kt)."
+    return dict(f=round(float(face),2),la=round(float(la),6),lo=round(float(lo),6),c=[round(float(v),1) for v in c0])
+
+def repere(face):
+    F=math.radians(face);S=(math.sin(F),math.cos(F));D=(math.cos(F),-math.sin(F))
+    return lambda x,z:(-x*D[0]+z*S[0],-x*D[1]+z*S[1])
+
+def altitude(dem,R):
+    def dem_at(e,n):
+        c=np.clip((np.asarray(e)+R)/(2*R)*1000-.5,0,998.99);r=np.clip((R-np.asarray(n))/(2*R)*1000-.5,0,998.99);ci,ri=c.astype(int),r.astype(int);fc_,fr_=c-ci,r-ri
+        return (dem[ri,ci]*(1-fc_)+dem[ri,ci+1]*fc_)*(1-fr_)+(dem[ri+1,ci]*(1-fc_)+dem[ri+1,ci+1]*fc_)*fr_
+    return dem_at
+
+def recul(dem_at,EN,eau,fr,R=1250.):
+    "Le rivage le long de la côte, lissé : (abscisses, recul en mètres, courbure)."
+    X=np.arange(-1000,1001,10.);Z=np.arange(400,-600,-4.);bord=[]
+    for xx_ in X:
+        e,n=EN(xx_,Z)
+        if fr: terre=dem_at(e,n)>1.8                   # repère fixe (haute mer), indépendant de la marée de la photo
+        else:
+            c=np.clip(((e+R)/5).astype(int),0,eau.shape[1]-1);r=np.clip(((R-n)/5).astype(int),0,eau.shape[0]-1)
+            terre=~eau[r,c]
+        # premier morceau de terre d'au moins 40 m
+        i=np.where(np.convolve(terre.astype(int),np.ones(10,int),'valid')>=9)[0]
+        bord.append(Z[i[0]] if len(i) else np.nan)
+    bord=np.array(bord);ok=~np.isnan(bord)
+    if not ok.any(): bord[:]=0;ok[:]=True
+    bord=np.interp(X,X[ok],bord[ok]);med=np.array([np.median(bord[max(0,i-9):i+10]) for i in range(len(X))])
+    w_=np.exp(-np.arange(-12,13)**2/50.);w_/=w_.sum();c0=np.convolve(np.pad(med,12,'edge'),w_,'valid')
+    courbure=float(np.ptp(c0[20:-20]))
+    return X,c0,courbure
+
+def borne(X,c0):
+    # Redressement borné : au-delà, la photo se déforme (caps, presqu'îles).
+    m=len(X)//2
+    for sens in(1,-1):
+        for i in range(m+sens,len(X) if sens>0 else -1,sens): c0[i]=np.clip(c0[i],c0[i-sens]-3,c0[i-sens]+3)
+    c0=c0[m]+np.clip(c0-c0[m],-130,130)
+    return c0
+
+def redresser(src,R,EN,off,PW,PH):
+    "La photo dans le repère de la vue : x le long de la côte (900 à -900 m), z de 100 à -450 m (PhotoNette.kt fait le même calcul)."
+    W=src.shape[0];res=W/(2*R)
+    u,v=np.meshgrid((np.arange(PW)+.5)/PW,(np.arange(PH)+.5)/PH);px_=900-1800*u;pz=100-550*v;e,n=EN(px_,pz+off(px_))
+    c=np.clip((e+R)*res-.5,0,W-1.001);r=np.clip((R-n)*res-.5,0,W-1.001);ci,ri=c.astype(int),r.astype(int);fc_,fr_=(c-ci)[...,None],(r-ri)[...,None]
+    return np.clip((src[ri,ci]*(1-fc_)+src[ri,ci+1]*fc_)*(1-fr_)+(src[ri+1,ci]*(1-fc_)+src[ri+1,ci+1]*fc_)*fr_,0,255).astype(np.uint8)
+
+def ign(la1,lo1,R=1250.):
+    "Photo (3200 px de côté) et relief (1000 px) de l'IGN autour d'un point."
+    mla=111320;mlo=mla*math.cos(math.radians(la1))
+    w=1600;src=Image.new('RGB',(2*w,2*w))
+    for i in(0,1):
+        for j in(0,1):
+            s=la1-j*R/mla;ww=lo1+(i-1)*R/mlo
+            u=f"https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={s},{ww},{s+R/mla},{ww+R/mlo}&WIDTH={w}&HEIGHT={w}&FORMAT=image/jpeg"
+            src.paste(Image.open(io.BytesIO(http(u))).convert('RGB'),(i*w,j*w))
+    u=f"https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={la1-R/mla},{lo1-R/mlo},{la1+R/mla},{lo1+R/mlo}&WIDTH=1000&HEIGHT=1000&FORMAT=image/x-bil;bits=32"
+    dem=np.frombuffer(http(u),'<f4').reshape(1000,1000)
+    return np.asarray(src).astype(np.float32),np.where(dem<-50,-1.,dem)
+
 _p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'points.json');POINTS=json.load(open(_p)) if os.path.exists(_p) else {}
 def fabrique(spot,dossier,leger=True):
     k=cle(spot['nom']);fr=spot['pays']=='France';la,lo,face0=spot['lat'],spot['lon'],spot['face']
@@ -111,20 +172,12 @@ def fabrique(spot,dossier,leger=True):
     la1=la+N0/111320;lo1=lo+E0/(111320*math.cos(math.radians(la)))
     R=1250.;K=1.6;mla=111320;mlo=mla*math.cos(math.radians(la1))
     F=math.radians(face);S=(math.sin(F),math.cos(F));D=(math.cos(F),-math.sin(F))
-    EN=lambda x,z:(-x*D[0]+z*S[0],-x*D[1]+z*S[1])
+    EN=repere(face)
     XZ=lambda e,n:(-(e*D[0]+n*D[1]),e*S[0]+n*S[1])
     bb=f"{la1-R/mla},{lo1-R/mlo},{la1+R/mla},{lo1+R/mlo}"
     # ---- photo source sur la grille locale, ligne 0 au nord
     if fr:
-        w=1600;W=2*w;src=Image.new('RGB',(W,W))
-        for i in(0,1):
-            for j in(0,1):
-                s=la1-j*R/mla;ww=lo1+(i-1)*R/mlo
-                u=f"https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={s},{ww},{s+R/mla},{ww+R/mlo}&WIDTH={w}&HEIGHT={w}&FORMAT=image/jpeg"
-                src.paste(Image.open(io.BytesIO(http(u))).convert('RGB'),(i*w,j*w))
-        src=np.asarray(src).astype(np.float32)
-        u=f"https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326&BBOX={bb}&WIDTH=1000&HEIGHT=1000&FORMAT=image/x-bil;bits=32"
-        dem=np.frombuffer(http(u),'<f4').reshape(1000,1000);dem=np.where(dem<-50,-1.,dem)
+        src,dem=ign(la1,lo1,R)
     else:
         dn=np.stack([lire(x['assets'][b]['href'],la1,lo1,R,2.5,mode=Resampling.cubic)[0] for b in('red','green','blue')],axis=2)
         p_=x['properties']
@@ -137,38 +190,16 @@ def fabrique(spot,dossier,leger=True):
             except rasterio.errors.RasterioIOError: continue
             dem=np.where(v!=0,v,dem)
     W=src.shape[0];res=W/(2*R)
-    def dem_at(e,n):
-        c=np.clip((np.asarray(e)+R)/(2*R)*1000-.5,0,998.99);r=np.clip((R-np.asarray(n))/(2*R)*1000-.5,0,998.99);ci,ri=c.astype(int),r.astype(int);fc_,fr_=c-ci,r-ri
-        return (dem[ri,ci]*(1-fc_)+dem[ri,ci+1]*fc_)*(1-fr_)+(dem[ri+1,ci]*(1-fc_)+dem[ri+1,ci+1]*fc_)*fr_
+    dem_at=altitude(dem,R)
     # ---- le rivage le long de la côte : premier point à terre en venant du large
     a=x['assets']
     g_=lire(a['green']['href'],la1,lo1,R,5)[0];n_=lire(a['nir']['href'],la1,lo1,R,5)[0]
     eau=flou((((g_-n_)/(g_+n_+1e-6)>0.02)|((n_<250)&(g_<600))).astype('float32'),2)>.5
-    X=np.arange(-1000,1001,10.);Z=np.arange(400,-600,-4.);bord=[]
-    for xx_ in X:
-        e,n=EN(xx_,Z)
-        c=np.clip(((e+R)/5).astype(int),0,eau.shape[1]-1);r=np.clip(((R-n)/5).astype(int),0,eau.shape[0]-1)
-        terre=~eau[r,c]
-        if fr: terre=dem_at(e,n)>1.8                   # repère fixe (haute mer), indépendant de la marée de la photo
-        # premier morceau de terre d'au moins 40 m
-        i=np.where(np.convolve(terre.astype(int),np.ones(10,int),'valid')>=9)[0]
-        bord.append(Z[i[0]] if len(i) else np.nan)
-    bord=np.array(bord);ok=~np.isnan(bord)
-    if not ok.any(): bord[:]=0;ok[:]=True
-    bord=np.interp(X,X[ok],bord[ok]);med=np.array([np.median(bord[max(0,i-9):i+10]) for i in range(len(X))])
-    w_=np.exp(-np.arange(-12,13)**2/50.);w_/=w_.sum();c0=np.convolve(np.pad(med,12,'edge'),w_,'valid')
-    courbure=float(np.ptp(c0[20:-20]))
+    X,c0,courbure=recul(dem_at,EN,eau,fr)
     pente=float(np.degrees(np.arctan(np.polyfit(X[60:141],c0[60:141],1)[0])))      # rivage de travers dans l'image, sur 800 m au centre
-    # Redressement borné : au-delà, la photo se déforme (caps, presqu'îles).
-    m=len(X)//2
-    for sens in(1,-1):
-        for i in range(m+sens,len(X) if sens>0 else -1,sens): c0[i]=np.clip(c0[i],c0[i-sens]-3,c0[i-sens]+3)
-    c0=c0[m]+np.clip(c0-c0[m],-130,130)
-    off=lambda x:np.interp(x,X,c0)
+    c0=borne(X,c0);off=lambda x:np.interp(x,X,c0)
     PW,PH=3000,916
-    u,v=np.meshgrid((np.arange(PW)+.5)/PW,(np.arange(PH)+.5)/PH);px_=900-1800*u;pz=100-550*v;e,n=EN(px_,pz+off(px_))
-    c=np.clip((e+R)*res-.5,0,W-1.001);r=np.clip((R-n)*res-.5,0,W-1.001);ci,ri=c.astype(int),r.astype(int);fc_,fr_=(c-ci)[...,None],(r-ri)[...,None]
-    im=np.clip((src[ri,ci]*(1-fc_)+src[ri,ci+1]*fc_)*(1-fr_)+(src[ri+1,ci]*(1-fc_)+src[ri+1,ci+1]*fc_)*fr_,0,255).astype(np.uint8)
+    im=redresser(src,R,EN,off,PW,PH)
     photo=Image.fromarray(im)
     taille=((2000,611) if leger else (3000,916)) if fr else (900,275)
     photo.resize(taille,Image.LANCZOS).save(f'{d}/photo.jpg',quality=70 if fr and leger else 82)
@@ -229,8 +260,11 @@ def fabrique(spot,dossier,leger=True):
             nt+=1
     grid=np.round(np.concatenate([xs,zs])*10).astype('<i2')
     geo=dict(nom=spot['nom'],nx=256,nz=140,grid=b64(grid),terr=b64(terr),bpos=b64(pos),bsh=b64(sh),tpos=b64(tp),tcol=b64(tc))
+    if fr: geo['cadre']=cadre(face,la1,lo1,c0)         # de quoi redresser à nouveau la photo, sur le téléphone, avec des images plus fines
     geo['img']='data:image/jpeg;base64,'+base64.b64encode(open(f'{d}/photo.jpg','rb').read()).decode()
-    js=f'{dossier}/{k}.js';open(js+'.tmp','w').write('VILLES.'+k+'='+json.dumps(geo,ensure_ascii=False)+';');os.replace(js+'.tmp',js)
+    texte=json.dumps(geo,ensure_ascii=False)
+    if fr: texte=texte.replace(json.dumps(geo['cadre']),json.dumps(geo['cadre'],separators=(',',':')))
+    js=f'{dossier}/{k}.js';open(js+'.tmp','w').write('VILLES.'+k+'='+texte+';');os.replace(js+'.tmp',js)
     doute=[]
     def part_eau(zmin,zmax):
         gx_,gz_=np.meshgrid(np.arange(-800,801,20.),np.arange(zmin,zmax,10.));e,n=EN(gx_,gz_+off(gx_))

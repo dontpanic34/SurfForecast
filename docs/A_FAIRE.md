@@ -32,7 +32,8 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - La direction du vent sous la flèche se lit mal sur le sable. Contour sombre ajouté dans le code (pas encore dans une APK, pas encore vu en image). À vérifier sur tous les fonds : sable, eau, ciel, nuit, pluie, toutes les couleurs de vent.
 
 ## À vérifier sur le téléphone (APK du 30 décembre)
-- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est faux, à revoir.
+- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours faux (la vue de Penfoul sort mal : crique et rochers), à choisir avec le propriétaire.
+- Vue du ciel nette (31 décembre, pas d’APK) : à vérifier sur téléphone (netteté, temps d’arrivée de la photo, mémoire, fluidité).
 
 
 ## À trancher / valider par le propriétaire

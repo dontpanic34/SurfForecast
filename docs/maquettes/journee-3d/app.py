@@ -57,9 +57,13 @@ mer=rep(mer,"smoothstep(-448.,-430.,P.y);","smoothstep(-448.,-430.,P.y)*PH;")
 mer=rep(mer,"function ville(G,im){if(landG)for(const b of[landG.vb,landG.ub,landG.gb,landG.ib,terr,bpos,bsh,tpos,tcol])gl.deleteBuffer(b);","""function ville(G,im){if(landG)for(const b of[landG.vb,landG.ib,terr,bpos,bsh,tpos,tcol])if(b)gl.deleteBuffer(b);
  if(!G){landG=grid(lin(-1100,1100,3),lin(-60,150,3));terr=buf(new Float32Array(9).fill(-.3));bpos=bsh=tpos=tcol=null;bn=tn=0;cx=vx=dec=0;if(za<1)zc=za=1;return;}""")
 mer=rep(mer,"tn=tP.length/3;upload(tex,im);cx=vx=dec=0;$('ln').textContent=G.nom;","tn=tP.length/3;landG.photo=true;upload(tex,im);cx=vx=dec=0;")
-i=mer.index("let villeK=null;");k=mer.index("async function demarre(){");mer=mer[:i]+"""let villeK;async function choisis(k){if(k===villeK)return;villeK=k;if(!VILLES[k]&&k)await new Promise(r=>{const x=document.createElement('script');x.onload=x.onerror=r;x.src='villes/'+k+'.js';document.head.append(x);});
- const V=VILLES[k];if(!V){if(villeK===k){ville(null);zoomer(vz3);}return;}const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=V.img;});if(villeK!==k)return;ville(V,im);for(const x in VILLES)delete VILLES[x];zoomer(vz3);}
-let vz3=1;const zoom=v=>{vz3=v;zoomer(v);};
+i=mer.index("let villeK=null;");k=mer.index("async function demarre(){");mer=mer[:i]+"""// La photo nette n'est demandée que si le sol se voit (vue du ciel, ou en y montant) : sinon ce serait des données pour rien.
+let repere=null;const reclame=()=>{if(repere&&repere[0]===villeK&&vz3<.99&&App.ville){App.ville(...repere);repere=null;}};
+let villeK;async function choisis(k){if(k===villeK)return;villeK=k;if(!VILLES[k]&&k)await new Promise(r=>{const x=document.createElement('script');x.onload=x.onerror=r;x.src='villes/'+k+'.js';document.head.append(x);});
+ const V=VILLES[k];if(!V){if(villeK===k){ville(null);zoomer(vz3);}return;}const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=V.img;});if(villeK!==k)return;ville(V,im);for(const x in VILLES)delete VILLES[x];zoomer(vz3);repere=V.cadre?[k,JSON.stringify(V.cadre)]:null;reclame();}
+// La photo nette de la ville ouverte, téléchargée et redressée par l'appli : elle remplace l'embarquée, rien d'autre ne change.
+window.nette=(k,src)=>{const im=new Image();im.onload=()=>{if(k===villeK&&landG&&landG.photo)upload(tex,im);};im.src=src;};
+let vz3=1;const zoom=v=>{vz3=v;zoomer(v);reclame();};
 """+mer[k:]
 mer=rep(mer,"await choisis(Q.get('ville')||'montalivet');","await choisis('');")
 mer=rep(mer,"return{draw,demarre,choisis,","return{draw,demarre,choisis,zoom,vise,za:()=>za,")
@@ -83,6 +87,13 @@ mer=rep(mer,"g.setTransform(1,0,0,1,0,0);g.globalAlpha=op;","g.setTransform(K,0,
 mer=rep(mer,"g.setTransform(m,0,p*ky,ky,x+x0+p*y0,y-y0);","g.setTransform(m*K,0,p*ky*K,ky*K,(x+x0+p*y0)*K,(y-y0)*K);")
 mer=rep(mer,"setInterval(oyats,40);","")
 mer=rep(mer,"return{draw,demarre,","return{draw,oyats,demarre,")
+# La photo du sol : 4096 si possible, couleurs pleines, filtrage anisotrope.
+i=mer.index("function upload(tx,im){");k=mer.index("gl.texParameteri(3553,10243,33071);}",i)+len("gl.texParameteri(3553,10243,33071);}")
+mer=mer[:i]+'''function upload(tx,im){gl.bindTexture(3553,tx);const c=document.createElement('canvas'),gros=im.width>2048&&gl.getParameter(3379)>=4096;
+  const essai=(w,h)=>{c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);gl.getError();gl.texImage2D(3553,0,6407,6407,5121,c);return !gl.getError();};
+  // 4096 de large seulement si le téléphone l'accepte (et la photo le mérite), sinon 2048 ; couleurs pleines, netteté en vue rasante.
+  if(!(gros&&essai(4096,im.height>1024?2048:1024)))essai(2048,1024);c.width=c.height=1;gl.generateMipmap(3553);gl.texParameteri(3553,10241,9987);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);
+  const an=gl.getExtension('EXT_texture_filter_anisotropic');an&&gl.texParameterf(3553,an.TEXTURE_MAX_ANISOTROPY_EXT,8);}'''+mer[k:]
 # Point de vue propre à chaque plage : décalage le long de la côte (m) et hauteur de l'œil en vue Dune (yeux.json, par spot).
 yeux=json.load(open(os.path.join(ICI,'yeux.json')))
 mer=rep(mer,"const DECAL={soulac:-25};","const YEUX="+json.dumps(yeux,separators=(',',':'))+",vueDe=j=>{const v=VUES[j][1](),y=YEUX[villeK];if(j===1&&y){v[1]=y[1];v[5]=42/y[1];}return v;};")
