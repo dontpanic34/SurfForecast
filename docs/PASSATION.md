@@ -4,7 +4,7 @@
 
 ## Houle au bord (31 décembre, recherche faite, décision attendue)
 
-Test sur les jours sans tempête fait (section 7 de `docs/HOULE_AU_BORD_RECHERCHE.md`) : l'écart entre WW3 et notre SWAN est constant à La Gravière, aux Cavaliers et à Anglet. Reste à faire : récupérer des jours calmes de l'archive Shom (un jour par demande, reçu par mail ; 30/11/2026 reçu et comparé : à Capbreton, WW3 donne 1,4 à 1,5 m pour environ 1,5 m observé), puis départager La Gravière à la plage.
+Test sur les jours sans tempête fait (section 7 de `docs/HOULE_AU_BORD_RECHERCHE.md`) : l'écart entre WW3 et notre SWAN est constant à La Gravière, aux Cavaliers et à Anglet. Fait aussi : sept jours calmes de l'archive Shom (un jour par demande, reçu par mail ; dont les 30/11 et 1er/12/2026 observés : à Capbreton, WW3 donne environ 1,5 m, comme l'observation), reste à départager La Gravière à la plage.
 Tout est dans `docs/HOULE_AU_BORD_RECHERCHE.md`. Proposé : prendre le WW3 côtier de Météo-France / Shom pour la France, geler notre SWAN (ni jeté ni étendu), vérifier 6 semaines aux bouées puis à Montalivet et Capbreton **avant** tout code dans l'appli. Ne rien lancer sans son accord. À savoir : les fichiers ne restent qu'environ deux semaines sur le serveur ; le point de calcul le plus proche d'un spot n'est pas toujours le bon (Lacanau).
 
 ## Refaire la pluie (31 décembre 2026)

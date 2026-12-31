@@ -173,6 +173,36 @@ Première comparaison avec une observation. Propriétaire : Les Océanides le ma
 - **Prudence** : une seule journée, une taille estimée à l'œil et de mémoire, un seul point WW3 pour les deux plages, et la hauteur du modèle avant le bord n'est pas celle de la vague qui casse. Les points voisins vont de 1,2 à 1,75 m.
 - Bouées ce jour-là : Cap Ferret 1,6 à 2,1 m mesuré, 1,8 à 2,1 m pour WW3 ; Saint-Jean-de-Luz 1,5 à 2,1 m mesuré, 1,6 à 2,0 m pour WW3.
 
+### Sept jours de l'archive Shom (20 et 26 octobre, 11 et 30 novembre, 1er, 5 et 6 décembre 2026)
+De 1,3 à 3,3 m au large, 12 à 18 s, 276 à 312°. Part de la houle du large (moyenne de 9, 12 et 15 h UTC, puis moyenne des 7 jours ; entre parenthèses, le jour le plus bas et le plus haut) :
+
+| Spot | WW3 | SWAN |
+|---|---|---|
+| Montalivet | 81 % (68-111) | 82 % (72-88) |
+| Lacanau | 84 % (72-110) | 90 % (80-97) |
+| Les Bourdaines | 98 % (91-105) | 108 % (97-128) |
+| La Gravière | 69 % (64-76) | 99 % (89-104) |
+| La Sud | 56 % (49-63) | 37 % (24-44) |
+| Santosha | 62 % (58-69) | 55 % (44-65) |
+| La Piste | 62 % (même point WW3) | 72 % (58-82) |
+| Les Océanides | 62 % (même point WW3) | 78 % (71-88) |
+| Les Cavaliers | 77 % (70-81) | 104 % (91-110) |
+| Anglet | 75 % (69-78) | 99 % (88-103) |
+| Hendaye | 64 % (41-72) | 45 % (30-51) |
+
+- **La Gravière, Les Cavaliers, Anglet : SWAN au-dessus de WW3 les 7 jours sur 7**, petite ou moyenne houle.
+- **1er décembre, observé à Capbreton (environ 1,5 m, comme la veille)** : WW3 1,5 m aux Océanides et à Santosha ; SWAN 2,0 m et 1,5 m.
+- 11 novembre (houle d'ouest, 278°) : WW3 dépasse 100 % à Montalivet et Lacanau, SWAN reste à 86 et 94 %.
+
+Aux bouées, erreur quadratique sur ces 7 jours (56 mesures par bouée, une toutes les 3 h) :
+
+| Bouée | WW3 | MF-WAM et ECMWF à parts égales (Open-Meteo) |
+|---|---|---|
+| Cap Ferret | 0,22 m | 0,30 m |
+| Saint-Jean-de-Luz | 0,34 m | 0,25 m |
+
+Toujours match nul au large : WW3 meilleur à Cap Ferret, moins bon à Saint-Jean-de-Luz (2,4 m au lieu de 3,0 m le 26 octobre). L'archive contient les meilleures estimations du jour, pas la prévision faite plusieurs jours avant.
+
 ### Indice : Duckrew, 1er janvier à 10 h (capture du propriétaire)
 Duckrew affiche 3,3 m des Casernes à La Gravière, 1,8 m à La Sud, 2,2 m au Prévent, 2,9 m à La Piste. Notre SWAN met les plages dans le même ordre, avec des écarts plus forts (La Sud × 0,41, Le Prévent × 0,59, La Piste × 0,78 ; houle supposée 295°, 13 s, 3 m).
 WW3 (calcul du 31 décembre, 12 h UTC) donne aussi moins au sud de la fosse : 2,4 à 2,8 m aux deux points les plus proches du Prévent, contre 3,8 à 4,1 m à La Gravière. Mais il prévoit près de 6 m juste au large : ses points côtiers sont en partie dans la zone où ça casse, et ses chiffres changent beaucoup d'un point au voisin (à La Sud, 2,4 à 3,8 m selon le point). **Rien à en conclure sur qui a raison** : ce sont trois calculs, un seul moment, aucune mesure.
@@ -229,9 +259,8 @@ Si WW3 échoue à l'étape 1, on garde l'appli telle quelle.
 ## 13. Ce que je n'ai pas pu ouvrir ou vérifier
 
 - Surfline (refus 403), le site RESOURCECODE et la bibliothèque WW3 d'Ifremer (503), l'article du CDIP chez Taylor & Francis (403), l'article de Caldwell, les notices de qualité de Copernicus (page sans contenu lisible), l'article complet d'O'Reilly 2016.
-- Archive Shom : un seul jour récupéré, le 30/11/2026 (section 7). Fichiers Ifremer : non essayés.
+- Archive Shom : sept jours récupérés (section 7). Fichiers Ifremer : non essayés.
 - L'API de Météo-France (avec clé) : page vide sans navigateur. Les fichiers libres suffisent.
-- Le 1er décembre, autre jour observé à Capbreton : à demander à l'archive Shom.
 
 ## 14. Sources (consultées le 31 décembre 2026)
 
