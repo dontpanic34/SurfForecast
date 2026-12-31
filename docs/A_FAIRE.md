@@ -47,7 +47,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 ## Demandé le 31 décembre (rien de validé pour le code)
 - **Tester Litto3D (Shom/IGN) pour la marée et les spots rocheux** (Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye) : il couvre de la limite de la Charente-Maritime à l'Espagne (relevés 2020-2022) ; les bancs de sable ont bougé depuis ; accès à `diffusion.shom.fr` à autoriser.
-- **Bouée dans la vue 3D** : une bouée posée dans l'océan, correspondant à la bouée la plus proche du spot (`BuoyCatalog`, déjà dans l'appli). Un appui dessus affiche les infos de cette bouée. Visible seulement en vue du ciel. But : redonner une place aux infos de bouée. Maquette d'abord, puis son go.
+- **Bouée dans la vue 3D** : une bouée posée dans l'océan, correspondant à la bouée la plus proche du spot (`BuoyCatalog`, déjà dans l'appli). Un appui dessus affiche les infos de cette bouée. Visible seulement en vue du ciel. But : redonner une place aux infos de bouée. Maquette envoyée le 31 décembre (`docs/refonte-suite/bouee-3d/`), attend son avis, puis son go.
 - **Troisième vue après 2D et 3D : une carte**, comme une carte météo, pour voir la houle arriver, avec des codes couleurs selon la taille. Maquette d'abord, puis son go. À étudier : source et volume des données (une grille de points), place du bouton (2D / 3D / Carte).
 
 ## Encart 3D : l'heure et le bouton 2D / 3D (30 décembre, image montrée, attend son accord)

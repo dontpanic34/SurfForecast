@@ -5,6 +5,9 @@
 ## Parapluie sans planche (vue 2D estampe)
 Prompt et image de référence dans `docs/refonte-suite/parapluie/`. On attend les images du propriétaire. Maquette seulement, aucun code.
 
+## Bouée dans la vue du ciel (31 décembre)
+Maquette seule dans `docs/refonte-suite/bouee-3d/` (bouée dans la scène, puis après un toucher ; mesures d'exemple). **Pas validée**, rien codé. Montalivet : la bouée de `BuoyCatalog` est Cap Ferret, à 84 km.
+
 ## Spot sans webcam (vue Nouveau)
 Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **Pas validée**, rien codé. À demander : A ou B, et faut-il « Où surfer » dans ces boutons.
 
