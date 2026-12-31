@@ -30,7 +30,7 @@
 - **Audit et refonte** : `AUDIT_REFONTE_1029.md`.
 - **Marée** : calcul de la taille selon la marée pour 41 spots, non vérifié, non codé (`MAREE.md`, `maree-regles.json`). Il a répondu « plus ou moins » : à grosse marée haute il y a parfois trop d'eau, ce que le calcul ne voit pas.
 - **Observations Montalivet** : question tous les jours à 12 h 41 (tâche planifiée), réponses dans `OBSERVATIONS_MONTALIVET.md`.
-- **Spots** : il peut faire lui-même un fichier « région ; nom ; position » à ajouter. Liste provisoire de 144 noms d'autres annuaires (`SPOTS_LISTE.md`, `spots-liste.json`). La liste de Duckrew ne se recopie pas sans accord écrit. Recherche dans OpenStreetMap proposée (hôte `overpass-api.de` à autoriser), pas de réponse.
+- **Spots** : il peut faire lui-même un fichier « région ; nom ; position » à ajouter. Liste provisoire de 144 noms d'autres annuaires (`SPOTS_LISTE.md`, `spots-liste.json`). Sa décision (31 décembre) : ajouter des noms et positions relevés sur Duckrew est possible, sans leurs textes. Recherche dans OpenStreetMap proposée (hôte `overpass-api.de` à autoriser), pas de réponse.
 - **Todo et audits** : haut de `A_FAIRE.md` et `AUDITS.md` (Litto3D, bouée dans la 3D, troisième vue carte).
 - **Connu** : Porspoder montre toujours le bourg en 3D ; Capbreton réglé à 300° alors que la mesure donne environ 290° (question restée sans réponse ; du sud au nord : Les Océanides, La Piste, Santosha, Le Prévent).
 
