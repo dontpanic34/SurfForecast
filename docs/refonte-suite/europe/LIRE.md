@@ -1,3 +1,4 @@
 Ouvrir ../maquette.html dans un navigateur. Pour reconstruire : node build.js (dans ce dossier).
+Le vent sur la mer est provisoire (estimé depuis les spots) tant que `python3 vent.py` n'a pas été lancé (quota Open-Meteo du jour atteint le 31 décembre) ; lancé, relancer node build.js.
 data.py télécharge les prévisions, puis z.py calcule les vagues aux spots (à lancer après data.py).
 Photos aériennes : © IGN. Prévisions : Open-Meteo. Police Barlow : licence jointe.

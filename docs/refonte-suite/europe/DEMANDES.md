@@ -1,6 +1,6 @@
 # Carte Europe : dernières demandes de changements
 
-Aucune n'est appliquée dans la maquette jointe.
+Les trois demandes de « Demandé » sont appliquées dans la maquette (31 décembre), en attente d'avis. Référence donnée par le propriétaire : la carte Surfline (échelle verticale à paliers, « 1x » à côté de la lecture, choix par un bouton à chevron). Les images jointes à ce dossier : `europe-avant-apres.png`, `europe-houle-periode-vent.png`.
 
 ## Demandé
 1. Barre de temps avec lecture automatique, à plusieurs vitesses.

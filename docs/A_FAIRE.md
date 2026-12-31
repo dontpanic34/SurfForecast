@@ -360,3 +360,7 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - **DÉCISION : la vue 2D est une image FIXE** (« le but du dessin c'était de plus avoir d'animation, pour le moment laisse tout statique »). Rien ne bouge : chaque heure a sa scène composée une fois (`scenes-fixes.webp`, `vue-2d-estampe.html`). La version animée est gardée dans `outils/maq-anime.html`, non utilisée.
 - **DÉCISION : priorité respectée** (« pas le zbeul sur la vague avec des règles de priorité ignorées ») : une seule personne par côté du pic ; deux sur la même vague seulement si l'une part à droite et l'autre à gauche. Personne au line-up sur la trajectoire d'un surfeur.
 - **Vue 2D codée dans l'appli** (31 décembre, branche `claude/loving-archimedes-odjqrg`, PAS d'APK, pas vue sur téléphone) : bouton 2D / 3D, image fixe d'après l'heure choisie, personnage d'après la note de la personne, baigneurs si plat, beau, moins de 20 km/h et eau à 18 °C ou plus. Détail dans `docs/JOURNAL.md` de cette branche. Reste : l'APK, seulement sur son ordre ; le parapluie sans planche.
+
+## Carte Europe (maquette)
+- Attend son avis sur les trois changements ; mettre le vrai vent sur la mer (`docs/refonte-suite/europe/vent.py`).
+- Questions sans réponse : toucher la mer pour lire les valeurs ; terre en gris avec frontières et villes ; fond OpenStreetMap.

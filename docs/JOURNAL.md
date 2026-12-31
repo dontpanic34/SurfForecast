@@ -917,3 +917,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 31 décembre : `TODO.md` complété (refonte autour de la vue simple, comparaison des spots Duckrew, question des 15 spots de Gironde et des Landes). Docs seulement.
 - Maquette des secteurs (cartes de région) et premier essai réel des prévisions de houle pour regrouper les spots identiques. Rien dans l'appli, rien en ligne.
 - Maquette des secteurs et essais de prévisions rangés dans `docs/refonte-suite/`, passation complète, suite des lots et tâche de 12 h 41 arrêtées à sa demande. Rien en ligne.
+- 31 décembre : maquette carte Europe : lecture 1x, 2x, 4x ; choix houle / période / vent ; échelle de couleurs de Surfline. Vent sur la mer encore provisoire. Maquette seulement, rien en ligne.

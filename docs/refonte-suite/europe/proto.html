@@ -24,11 +24,14 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #row>*{pointer-events:auto}
 #tools{display:flex;flex-direction:column;gap:8px}
 #tools button{width:42px;height:42px;border-radius:21px;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
-#legend{display:flex;gap:8px;padding:8px 10px;font-size:12px;font-weight:700}
-#legend div{display:flex;flex-direction:column;text-align:right}
-#legend span{height:24px;line-height:24px}
-#legend i{width:12px;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-#legend b{height:24px}
+#legend{width:38px;overflow:hidden;display:flex;flex-direction:column;font-size:12px;font-weight:700;text-align:center}
+#legend span{height:19px;line-height:19px}
+#mode{position:relative;align-self:flex-end}
+#modebtn{height:42px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+#modes{position:absolute;bottom:50px;left:0;right:0;display:none;flex-direction:column;overflow:hidden}
+#modes button{height:40px;font-size:14px;font-weight:700}
+#modes button.on{background:linear-gradient(#0e6f82cc,#062235)}
+#speed{font-size:14px;font-weight:800;width:30px;height:40px;flex:none;margin:0 -4px}
 #worth{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;text-align:left;width:100%}
 #worth small{display:block;font-size:13px;font-weight:700;color:#2BD47A}
 #worth strong{font-size:19px}
@@ -47,9 +50,9 @@ input[type=range]{width:100%;accent-color:#27c5e8;height:24px}
 <canvas id="c"></canvas>
 <div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><button id="close" aria-label="Revenir à l'Europe">✕</button></div><div id="days"></div></div>
 <div id="bottom">
-<div id="row"><div id="tools"></div><div id="legend" class="panel"><div><span>6 m +</span><span>4 m</span><span>2 m</span><span>1 m</span><span>0</span></div><i><b style="background:#be54b8"></b><b style="background:#8070d6"></b><b style="background:#48bad8"></b><b style="background:#266ebe"></b><b style="background:#183468"></b></i></div></div>
+<div id="row"><div id="tools"></div><div id="mode"><div id="modes" class="panel"></div><button id="modebtn" class="panel" aria-haspopup="true"></button></div><div id="legend" class="panel"></div></div>
 <button id="worth" class="panel"></button>
-<div id="time" class="panel"><button id="play" aria-label="Lecture"></button><div style="flex:1"><div id="when"></div><input id="range" type="range" min="0" max="23" step="0.1" value="10" aria-label="Heure"><div id="hours"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div></div>
+<div id="time" class="panel"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div style="flex:1"><div id="when"></div><input id="range" type="range" min="0" max="23" step="0.1" value="10" aria-label="Heure"><div id="hours"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div></div>
 </div>
 <div id="sheet"></div>
 </div>
@@ -70,7 +73,11 @@ const SPOTS=[
 const DIR=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
 // vraies prévisions Open-Meteo : houle du large sur une grille de 2°, vent et vagues aux spots
 const DATA=/*DATA*/;
-const NX=DATA.lons.length,NY=DATA.lats.length,NT=168,HG=[],UG=[],VG=[],PG=[];
+const NX=DATA.lons.length,NY=DATA.lats.length,NT=168,HG=[],UG=[],VG=[],PG=[],WS=[],WU=[],WV=[];
+// PROVISOIRE (tant que data.json n'a pas "wg") : vent sur la mer estimé depuis les spots ; juste près des côtes seulement
+if(!DATA.wg){const P=SPOTS.filter(o=>DATA.s[o[0]]);DATA.wg=[];for(const la of DATA.lats)for(const lo of DATA.lons){const w=P.map(o=>1/(((la-o[1])**2+(lo-o[2])**2)**1.5+.5)),S=[],D=[];
+for(let t=0;t<NT;t++){let u=0,v=0,m=0,n=0;P.forEach((o,i)=>{const d=DATA.s[o[0]],k=d[1][t];if(k==null)return;const a=d[2][t]*Math.PI/180;m+=k*w[i];u+=Math.sin(a)*w[i];v+=Math.cos(a)*w[i];n+=w[i]});S.push(n?m/n:0);D.push((Math.atan2(u,v)*180/Math.PI+360)%360)}DATA.wg.push([S,D])}}
+for(let t=0;t<NT;t++){const s=DATA.wg.map(c=>c[0][t]??0),a=DATA.wg.map(c=>((c[1][t]??0)+180)*Math.PI/180);WS.push(s);WU.push(a.map(Math.sin));WV.push(a.map(Math.cos))}
 for(let t=0;t<NT;t++){const h=new Array(NX*NY).fill(null),u=h.slice(),v=h.slice(),p=h.slice();
 DATA.g.forEach((c,i)=>{if(!c||c[0][t]==null)return;const a=(c[1][t]+180)*Math.PI/180;h[i]=c[0][t]/10;u[i]=Math.sin(a);v[i]=Math.cos(a);p[i]=c[2][t]});
 // les points à terre prennent la moyenne de leurs voisins, pour colorer jusqu'à la côte
@@ -85,17 +92,31 @@ const q=G=>{const r=[];for(let m=-1;m<3;m++){const J=Math.max(0,Math.min(NY-1,j+
 const heading=(lat,lon,t)=>Math.atan2(-sample(VG,lat,lon,t),sample(UG,lat,lon,t));
 // un chiffre par zone : les endroits où la houle est la plus forte, suivis d'une heure à l'autre
 let marks=[];
-function zones(t,dt){const c=[];for(let y=130;y<H-120;y+=18)for(let x=34;x<W-34;x+=18){if((x<70&&y>H-260)||(x>W-95&&y>H-260)||!isSea(x,y))continue;const v=swell(latOf(view.y+(y-H/2)/scale()),lonOf(view.x+(x-W/2)/scale()),t);if(v>=1)c.push({x,y,v})}
+function zones(t,dt){const c=[];for(let y=130;y<H-120;y+=18)for(let x=34;x<W-34;x+=18){if((x<70&&y>H-290)||(x>W-95&&y>H-510)||(x>W/2-95&&x<W/2+95&&y>H-190)||!isSea(x,y))continue;const v=MODES[mode].val(latOf(view.y+(y-H/2)/scale()),lonOf(view.x+(x-W/2)/scale()),t);if(v>=MODES[mode].min)c.push({x,y,v})}
 const near=(a,b,d)=>Math.hypot(a.x-b.x,a.y-b.y)<d;
 const peaks=c.filter(a=>!c.some(b=>b!==a&&near(a,b,70)&&b.v>a.v)).sort((a,b)=>b.v-a.v).slice(0,6);
 const next=[];for(const p of peaks){if(next.some(m=>near(p,m,90)))continue;const[la,lo]=[latOf(view.y+(p.y-H/2)/scale()),lonOf(view.x+(p.x-W/2)/scale())];const old=marks.find(m=>{const[x,y]=toScreen(m.lat,m.lon);return Math.hypot(x-p.x,y-p.y)<90});
 const k=old?Math.min(1,dt*4):1,lat=old?old.lat+(la-old.lat)*k:la,lon=old?old.lon+(lo-old.lon)*k:lo,[x,y]=toScreen(lat,lon);next.push({lat,lon,x,y})}
-marks=next;for(const m of marks)text(fr(swell(m.lat,m.lon,t))+" m",m.x,m.y+5,17,800,"#fff","center")}
+marks=next;for(const m of marks)text(MODES[mode].fmt(MODES[mode].val(m.lat,m.lon,t)),m.x,m.y+5,17,800,"#fff","center")}
 let seaData=null;
 function isSea(x,y){const n=2**Z0,mx=((view.x+(x-W/2)/scale())*n-x0)*256|0,my=((view.y+(y-H/2)/scale())*n-y0)*256|0;return mx>=0&&my>=0&&mx<mw&&my<mh&&seaData[(my*mw+mx)*4+3]>128}
-const SHOW=[[24,52,104],[38,110,190],[72,186,216],[128,112,214],[190,84,184]];
-const STEP=[0,1,2,4,6];
-function tone(v){let i=0;while(i<4&&v>=STEP[i+1])i++;const f=i<4?Math.max(0,(v-STEP[i+1]+.2)/.2):0,n=Math.min(4,i+1);return[0,1,2].map(j=>SHOW[i][j]+(SHOW[n][j]-SHOW[i][j])*f)}
+const MODES={
+houle:{name:"Houle",unit:"m",min:1,fmt:v=>fr(v)+" m",val:(la,lo,t)=>swell(la,lo,t),
+stops:[0,.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7,3,4.6,6.1,7.6,9.1,10.7,12.2,13.7],
+cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff 9c1baf 64166f 401047"},
+periode:{name:"Période",unit:"s",min:8,fmt:v=>Math.round(v)+" s",val:(la,lo,t)=>sample(PG,la,lo,t),
+stops:[0,4,6,7,8,9,10,11,12,13,14,15,16,18,20],
+cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff"},
+vent:{name:"Vent",unit:"km/h",min:20,fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>sample(WS,la,lo,t),
+stops:[5,8,13,21,31,39,50,61,72,87,103,119],
+cols:"454545 489494 36dddd 2cd14b e4e417 eaac11 ed702a d32126 f600f5 9c1baf 64166f 320232"}};
+for(const k in MODES){const m=MODES[k];m.cols=m.cols.split(" ");m.rgb=m.cols.map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)))}
+let mode="houle",speed=1;
+function tone(v){const{stops:s,rgb:c}=MODES[mode];let i=0;while(i<s.length-1&&v>=s[i+1])i++;if(i==s.length-1)return c[i];const f=Math.max(0,(v-s[i])/(s[i+1]-s[i]));return[0,1,2].map(j=>c[i][j]+(c[i+1][j]-c[i][j])*f)}
+function legend(){const m=MODES[mode],light=r=>r[0]*.3+r[1]*.6+r[2]*.1>140;
+$("legend").innerHTML=m.stops.map((s,i)=>`<span style="background:#${m.cols[i]};color:${light(m.rgb[i])?"#06121a":"#fff"}">${String(s).replace(".",",")}</span>`).reverse().join("")+`<span>${m.unit}</span>`;
+$("modebtn").innerHTML=m.name+'<svg width=14 height=14 viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
+[...$("modes").children].forEach(b=>b.classList.toggle("on",b.dataset.m==mode))}
 function cond(s,t){const face=s[3],d=DATA.s[s[0]],i=Math.max(0,Math.min(NT-1,Math.round(t))),h=d[0][i]??0,w=Math.round(d[1][i]),wd=Math.round(d[2][i]),
 off=Math.abs(((wd-face+540)%360)-180)/180;
 let stars=4.8-Math.abs(h-1.6)*1.3-(w/11)*(1-off*.9);stars=Math.round(Math.max(1,Math.min(5,stars))*2)/2;
@@ -117,15 +138,15 @@ const level=()=>view.z<5.8?0:view.z<8.6?1:2;
 function drawTiles(z){const n=2**z,s=scale()/n;for(const t of imgs[z]){const px=(t.x/n-view.x)*scale()+W/2,py=(t.y/n-view.y)*scale()+H/2;if(px>W||py>H||px+s<0||py+s<0||!t.i.complete)continue;g.drawImage(t.i,px,py,s+.7,s+.7)}}
 const parts=[];for(let i=0;i<170;i++)parts.push({lat:24+Math.random()*34,lon:-30+Math.random()*30,age:Math.random()*90});
 function drawSwell(t,alpha,dt){const cell=5,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell);small.width=gw;small.height=gh;const s=small.getContext("2d"),d=s.createImageData(gw,gh);
-for(let y=0;y<gh;y++){const lat=latOf(view.y+(y*cell-H/2)/scale());for(let x=0;x<gw;x++){const lon=lonOf(view.x+(x*cell-W/2)/scale()),c=tone(swell(lat,lon,t)),k=(y*gw+x)*4;d.data[k]=c[0];d.data[k+1]=c[1];d.data[k+2]=c[2];d.data[k+3]=232}}s.putImageData(d,0,0);
+for(let y=0;y<gh;y++){const lat=latOf(view.y+(y*cell-H/2)/scale());for(let x=0;x<gw;x++){const lon=lonOf(view.x+(x*cell-W/2)/scale()),c=tone(MODES[mode].val(lat,lon,t)),k=(y*gw+x)*4;d.data[k]=c[0];d.data[k+1]=c[1];d.data[k+2]=c[2];d.data[k+3]=240}}s.putImageData(d,0,0);
 sw.width=W;sw.height=H;const q=sw.getContext("2d");q.imageSmoothingEnabled=true;q.drawImage(small,0,0,gw*cell,gh*cell);
 q.globalCompositeOperation="destination-in";const n=2**Z0;q.drawImage(mask,(x0/n-view.x)*scale()+W/2,(y0/n-view.y)*scale()+H/2,mw/256/n*scale(),mh/256/n*scale());
 // traits de houle
 q.globalCompositeOperation="source-atop";q.lineCap="round";q.lineWidth=1.4;
-for(const p of parts){const v=swell(p.lat,p.lon,t),an=heading(p.lat,p.lon,t),sp=sample(PG,p.lat,p.lon,t)*3*(playing?1.6:1)*dt;p.age+=dt*30;
+for(const p of parts){const wind=mode=="vent",v=wind?sample(WS,p.lat,p.lon,t):swell(p.lat,p.lon,t),an=wind?Math.atan2(-sample(WV,p.lat,p.lon,t),sample(WU,p.lat,p.lon,t)):heading(p.lat,p.lon,t),sp=(wind?v:sample(PG,p.lat,p.lon,t)*3)*(playing?1.6:1)*dt;p.age+=dt*30;
 let[x,y]=toScreen(p.lat,p.lon);x+=Math.cos(an)*sp;y+=Math.sin(an)*sp;p.lon=lonOf(view.x+(x-W/2)/scale());p.lat=latOf(view.y+(y-H/2)/scale());
 if(p.age>90||x<-20||y<-20||x>W+20||y>H+20){p.age=Math.random()*20;p.lon=lonOf(view.x+(Math.random()-.5)*W/scale());p.lat=latOf(view.y+(Math.random()-.5)*H/scale());continue}
-const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos(an),cy=Math.sin(an);q.strokeStyle=`rgba(255,255,255,${a})`;q.beginPath();q.moveTo(x-cy*l,y+cx*l);q.quadraticCurveTo(x+cx*l*.55,y+cy*l*.55,x+cy*l,y-cx*l);q.stroke()}
+const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos(an),cy=Math.sin(an);q.strokeStyle=`rgba(255,255,255,${a})`;q.beginPath();if(wind){const n=4+Math.min(v,60)/5;q.moveTo(x-cx*n,y-cy*n);q.lineTo(x,y)}else{q.moveTo(x-cy*l,y+cx*l);q.quadraticCurveTo(x+cx*l*.55,y+cy*l*.55,x+cy*l,y-cx*l)}q.stroke()}
 g.globalAlpha=alpha;g.drawImage(sw,0,0);g.globalAlpha=1}
 function text(t,x,y,size,weight,color,align){g.font=`${weight} ${size}px X`;g.textAlign=align||"left";g.lineWidth=3.5;g.strokeStyle="#06202ccc";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=color||"#fff";g.fillText(t,x,y);return g.measureText(t).width}
 const WAVE=new Path2D("M0 0 C14 0 20 -18 34 -19 C42 -20 48 -14 45 -9 C43 -13 36 -13 36 -8 C36 -3 41 0 48 0");
@@ -143,7 +164,7 @@ const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in
 let last=performance.now(),uiKey="";
 function ui(){const lv=level(),t=day*24+hour,title=lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
 const key=[lv,title,day,hr,playing].join();if(key==uiKey)return;uiKey=key;
-$("title").textContent=title;$("back").style.visibility=lv?"visible":"hidden";$("legend").style.visibility=lv?"hidden":"visible";
+$("title").textContent=title;$("back").style.visibility=lv?"visible":"hidden";$("legend").style.visibility=$("mode").style.visibility=lv?"hidden":"visible";if(lv)$("modes").style.display="none";
 [...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
 $("when").textContent=DAYS[day]+" · "+hr+" h";
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
@@ -155,7 +176,7 @@ l.map((o,i)=>`<button class="r" data-n="${o.s[0]}"><em>${i+1}</em><div><b>${o.s[
 `<div style="border-top:1px solid #ffffff14;padding-top:12px"><b>Le conseil du coin</b><p class="grey" style="margin-top:4px">Vent ${b.c.kind} à ${b.s[0]} : ${b.c.w} km/h, ${fr(b.c.h)} m.</p></div>`;
 $("x").onclick=()=>el.style.display="none";el.querySelectorAll(".r").forEach(r=>r.onclick=()=>{el.style.display="none";goRegion(SPOTS.find(s=>s[0]==r.dataset.n))})}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-if(playing){hour+=dt*4;if(hour>=24){hour-=24;day=(day+1)%7}$("range").value=hour}
+if(playing){hour+=dt*2*speed;if(hour>=24){hour-=24;day=(day+1)%7}$("range").value=hour}
 if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.to;view.z=a.z+(b.z-a.z)*e;
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
@@ -169,6 +190,10 @@ $("back").onclick=()=>{$("sheet").style.display="none";if(level()==2){const c=CE
 $("close").onclick=()=>{$("sheet").style.display="none";HOME()};
 $("worth").onclick=sheet;
 $("play").onclick=()=>{playing=!playing};
+$("speed").onclick=()=>{speed=speed==4?1:speed*2;$("speed").textContent=speed+"x"};
+for(const k in MODES){const b=document.createElement("button");b.textContent=MODES[k].name;b.dataset.m=k;b.onclick=()=>{mode=k;marks=[];$("modes").style.display="none";legend()};$("modes").appendChild(b)}
+$("modebtn").onclick=()=>{const m=$("modes");m.style.display=m.style.display=="flex"?"none":"flex"};
+legend();
 $("range").oninput=e=>{hour=+e.target.value;playing=false};
 DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d;if(i>4)b.className="far";b.onclick=()=>{day=i};$("days").appendChild(b)});
 const icon=(p,c)=>`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="${c||"#fff"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -178,7 +203,7 @@ const pts=new Map;let moved=0,pinch=null;
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function zoomAt(px,py,z){z=Math.max(4.1,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
 function clamp(){view.x=Math.max(wx(-20),Math.min(wx(6),view.x));view.y=Math.max(wy(56),Math.min(wy(28),view.y))}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display="none"};
 cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const old=pts.get(e.pointerId),p=rel(e);pts.set(e.pointerId,p);
 if(pts.size==1){const dx=p[0]-old[0],dy=p[1]-old[1];moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/scale();view.y-=dy/scale();clamp()}
 else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;moved=99;if(pinch){view.x-=(mx-pinch.mx)/scale();view.y-=(my-pinch.my)/scale();zoomAt(mx,my,view.z+Math.log2(d/pinch.d))}pinch={d,mx,my}}};
