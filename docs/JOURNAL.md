@@ -948,3 +948,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Bouée dans la vue du ciel : go sur la maquette ; codée (`bouee-3d.patch`), compilée et testée. Pas sur `unified`, pas en APK.
 - Bouée : rapprochée un peu à sa demande (maquette et correctif). Pas en APK.
 - Spot sans webcam : maquette A2 validée. Pas codée.
+- Bouée validée par le propriétaire. APK plus tard, quand il aura tout fini.
