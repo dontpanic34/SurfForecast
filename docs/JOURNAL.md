@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Refonte graphique, lot 4 : choix du spot et favoris (31 décembre 2026)
+- Page « Spots » pleine (maquette 04) : recherche, favoris avec la hauteur du moment, onglets pays, tuiles de région (vent, deux vagues ou une seule à la moyenne si l'écart est inférieur à 0,5 m), « + Ajouter mon pic ».
+- Carte d'une région (maquette 07) : photo IGN, une ligne par spot (étoile, nom, vent, vague, hauteur), favoris en jaune. Aucune vue liste.
+- Favoris : 3 places (au lieu de 5), « + » dans l'en-tête pour les places libres. Un spot choisi prend la première place libre ; les 3 prises, il s'ouvre sans rien remplacer. Étoile quand c'est plein : « Remplacer lequel ? ». Toucher « Favoris » : réordonner à la poignée. Les favoris 4 et 5 d'avant restent enregistrés.
+- Choisir un spot (aussi depuis « Où surfer ») ne remplace plus le favori actif.
+- « Mes pics » et « Où surfer ? » restent sur la page (le second en bouton discret, en bas).
+- État : sur `claude/refonte-lot4`, codé, pas en APK, pas en ligne. Pas de compilation Gradle (réseau de la session : dépôt Google et SDK Android refusés). Vérifié à la place avec le compilateur Kotlin et Compose pour ordinateur 1.7.3 : tout le code commun et les tests compilent (sur une copie, avec de petites retouches liées à la version) et 319 tests passent. Écrans dessinés de la même façon, avec des données factices : page Spots (sombre, clair, premier lancement), cartes, réordonner, « Remplacer lequel ? », en-tête. Pas vu : photos IGN, vraies prévisions, recherche tapée, « Mes pics », site, téléphone.
+
 ## Refonte graphique, lot 3 : Carnet (31 décembre 2026)
 - Carnet, saisie d'une session, liste et Mon matériel en pages pleines (maquettes 10 à 13).
 - Carnet : mois, « Ce mois-ci / Sessions / Cette semaine » avec le temps « motivation » (3 barres), jours surfés avec leur couleur (plus de calendrier), répartition, « Tes meilleures sessions » (marée par moment : basse, mi-marée, haute), « Les N sessions », « Mon matériel » et « + Ajouter une session ».
