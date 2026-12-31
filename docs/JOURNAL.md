@@ -6,7 +6,7 @@
 - Capbreton vérifié (mesure et photo) : 290° retenu, pas encore dans l'appli. Houle comparée sur 99 jours : mêmes groupes. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : comparaison de la houle reprise sur tous les spots placés (108), vent en attente. Aucun spot retiré. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : images du découpage avec les noms connus du dépôt (la liste exacte de la maquette manque), Capbreton remesuré (290° proposé), vent non comparé (quota). Maquette et essais seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
-- Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Planche reçue et maquettée : six poses au hasard, dès qu'il pleut (sa règle). Attend son accord. Aucun code. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Maquette validée : six poses au hasard, dès qu'il pleut. Règle : les ajouts sont aléatoires mais cohérents. Pas encore codé. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette (gen53) : notre vague avec lèvre, gerbe d'écume et déroulé ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen54) : un pic qui s'ouvre des deux côtés, mousse haute au centre, voile d'embruns ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen55) : chiffres sur le sable dans l'ordre vent, houle, kJ (demande du propriétaire) ; artefact mis à jour.

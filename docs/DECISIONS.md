@@ -228,3 +228,7 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 ## Ligne de chiffres sur la plage (29 décembre, dit par le propriétaire)
 - Chaque détail est centré au-dessus de SON chiffre, toujours à la même place : houle secondaire au-dessus de la houle primaire, kJ au-dessus de la période, rafales au-dessus du vent.
 - Rafales : le chiffre d'abord, puis « rafales » en toutes lettres, comme une unité (« 18 rafales »).
+
+## Vue 2D : personnages (31 décembre, dit par le propriétaire)
+- Parapluie sans planche **validé** : dès qu'il pleut (pluie ou orage), une des six poses au hasard.
+- Tout ce qu'on ajoute en surfeurs et personnages est **aléatoire mais cohérent** avec les conditions (taille, vent, météo, heure).

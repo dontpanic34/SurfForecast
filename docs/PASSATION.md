@@ -24,7 +24,7 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
 - Houle sur 99 jours (30 septembre au 6 janvier) : mêmes groupes que sur 7 jours (MFWAM). Proposé : un point par groupe sur la carte, tous les spots dans la liste ; en attente.
 
 ## Parapluie sans planche (vue 2D estampe)
-Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche reçue (`planche-parapluie.webp`), découpée (`persos/`) et placée (`maquette.png`, `maquette.py` fait la page à toucher). Sa règle : le parapluie **dès qu'il pleut** (pluie ou orage). Attend son accord ; aucun code dans l'appli.
+Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche reçue (`planche-parapluie.webp`), découpée (`persos/`) et placée (`maquette.png`, `maquette.py` fait la page à toucher). Sa règle : le parapluie **dès qu'il pleut** (pluie ou orage). **Validé par le propriétaire**, à coder plus tard : pose tirée de la graine de l'heure (`printSeed`), aléatoire mais cohérent (`DECISIONS.md`). Aucun code dans l'appli.
 
 ## Bouée dans la vue du ciel (31 décembre)
 **Go donné sur la maquette** (`docs/refonte-suite/bouee-3d/`), avec « un peu plus loin et moins grosse » : fait. Elle doit bouger.
