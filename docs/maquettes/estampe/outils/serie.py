@@ -86,7 +86,7 @@ if __name__=='__main__':
     for j,(cle,nom,pt,gr) in enumerate(VENTS):
         if qui and cle not in qui:continue
         # mer plate : l'eau de ce vent, sans aucune vague
-        e=S[pt][6];p=texture(etend(e),cle);p=np.dstack([p,np.where(np.arange(H)[:,None]<HB,0,255.)*np.ones((1,W))]);efface(Image.fromarray(p.round().clip(0,255).astype('uint8'),'RGBA').crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-00.webp',quality=76)
+        e=S[pt][6];p=texture(etend(e),cle);p=np.dstack([p,np.where(np.arange(H)[:,None]<HB,0,255.)*np.ones((1,W))]);e=efface(Image.fromarray(p.round().clip(0,255).astype('uint8'),'RGBA').crop((0,0,W,780)).resize((800,500),3));v=Image.new('L',(800,500),0);ImageDraw.Draw(v).rectangle((488,334,566,368),fill=255);e.paste(e.crop((92,0,800,500)),(0,0),v.filter(ImageFilter.GaussianBlur(5)).crop((0,0,708,500)));e.save(f'serie/{cle}-00.webp',quality=76)
         if 'plat' in qui:continue
         for i,m in enumerate(T):
             im=scene(pt,gr,m,cle);efface(im.crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-{int(m*10):02d}.webp',quality=76)
