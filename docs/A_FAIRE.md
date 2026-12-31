@@ -11,6 +11,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 ## Demandé le 31 décembre : spots et refonte
 - **Spots relevés sur Duckrew** (France, Portugal, Espagne) : un agent les compare aux nôtres, puis on voit avec lui lesquels ajouter. Le fichier reste hors du dépôt. Sa décision : on peut ajouter des spots (nom et position) ; leurs textes ne sont pas repris.
+- **Ajout des spots** (décidé le 31 décembre) : la France, région par région. La carte d’une région se chevauche au-delà d’une vingtaine de spots : découpage en secteurs proposé, à valider.
 - **Refonte graphique de toute l'appli** autour de la vue simple (webcam, vue 3D ou 2D, houle et semaine sur une page sans défiler), pas des retouches mineures. Maquette d'abord. Retours : statistiques du carnet, il aime la version ChatGPT, avec seulement les jours surfés en couleur à la place du calendrier (visuel montré, attend son avis) ; comparaison des niveaux, il préfère la version ChatGPT, avec les niveaux voisins du sien en plus.
   - Choisi le 31 décembre : matière « eau profonde » (photo d’eau de l’appli) et icônes au trait fournies par lui, redessinées en vectoriel. Police : Barlow. Rien de codé.
   - Demandé sur les maquettes : supprimer complètement « Ouvrir dans Brave » (pas encore fait dans le code) ; une photo de vague par niveau de profil ; dans le carnet, plus de détail de la dernière session, seulement la ligne des sessions ; à la place du coefficient, la marée où il surfe le plus (basse, mi-marée, haute).
