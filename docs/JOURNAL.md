@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Pluie « Fine », en 3D et en 2D (31 décembre 2026)
+- Gouttes rares, pâles et lentes, qui s'effacent vers la plage, à la place des averses rapides et denses (maquettes validées par le propriétaire).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu dans un navigateur, pas sur téléphone.
+
 ## Maquette : carte de région compacte (31 décembre 2026)
 - `docs/maquettes/carte-compacte.html` (image `carte-compacte.png`), sur les Landes : pastilles « hauteur (couleur de la note) + nom » des deux côtés de la côte, pics serrés groupés en une pastille qui zoome, vent écrit une fois en haut, appui long pour le favori. Chiffres inventés.
 - État : maquette en attente du « go », rien dans l'appli.

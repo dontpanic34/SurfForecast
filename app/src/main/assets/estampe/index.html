@@ -104,7 +104,8 @@ S.tps=m?44*(.17+.09*R()+graine):3+graine*5;K['#ciel']=null;compose(S.tps,R);dess
 // tout est pose sur une seule image, puis les calques sont rendus a la memoire
 const v=document.getElementById('v'),z=Math.min(1600,L0*devicePixelRatio)/1600,H=1600*H0/L0,f=toile(1600*z,H*z),o=Math.min(H-1000,haut);g=f.getContext('2d');g.scale(z,z);g.fillStyle='#e7c99b';g.fillRect(0,0,1600,H);
 g.drawImage(K['#ciel'],0,o-haut);const pose1=q=>g.drawImage($(q),0,o,1600,1000);if(E.c==='orage')pose1('#e');pose1('#large');pose1('#sc');if(sol>0)g.drawImage(teint(A[2],t,0,800,A[2].height),0,o+998,1600,A[2].height*2);pose1('#mer');pose1('#qui');pose1('#kv');pose1('#f');
-if(d.pluie)for(let y=0;y<H;y+=1000)g.drawImage(A[3],0,y,1600,1000);
+// pluie « Fine » : gouttes pales, qui s'effacent de l'horizon vers la plage
+if(d.pluie){const r=toile(1600,H),q=r.getContext('2d');for(let y=0;y<H;y+=1000)q.drawImage(A[3],0,y,1600,1000);q.globalCompositeOperation='destination-in';const e=q.createLinearGradient(0,o+150,0,o+650);e.addColorStop(0,'rgba(0,0,0,.45)');e.addColorStop(1,'rgba(0,0,0,.12)');q.fillStyle=e;q.fillRect(0,0,1600,H);g.drawImage(r,0,0);r.width=0}
 v.width=f.width;v.height=f.height;v.getContext('2d').drawImage(f,0,0);for(const q in K){if(K[q])K[q].width=0;delete K[q]}f.width=0;Object.assign(S,{ciel:null,nuages:null,scene:null,eau:null,mer:[],plage:[],large:null,line:[]})}
 // l'appli envoie l'heure choisie ; l'image est refaite quand l'encart change de taille
 let suite=Promise.resolve(),attend=0;function dire(e){try{App.souci(String(e&&e.message||e))}catch(_){}}
