@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 31 décembre : journal de session, la note prévue relue sur Android
+
+État : codé, compilation et 299 tests passent. Pas d'APK, pas vu sur téléphone. Le site n'était pas touché par ce défaut.
+
+- La note prévue était bien enregistrée avec chaque session, mais la requête qui relit les sessions oubliait cette colonne : « Prévu … · Vécu … » n'apparaissait jamais dans l'historique Android. La colonne est ajoutée à la lecture (`SessionLogDao.kt`).
+- La base ne change pas : rien à convertir, rien n'est effacé. Les sessions notées depuis que la note prévue est enregistrée la retrouvent ; les plus anciennes n'en ont pas et restent sans.
+- Un test vérifie que chaque colonne enregistrée est relue.
+
 ## 30 décembre : webcam, glisser sur l'image et heure de tournage (APK)
 
 État : poussé sur `unified` (APK), pas sur le site. Pas vu sur téléphone.

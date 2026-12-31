@@ -11,7 +11,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Vues à corriger (Longeville, La Torche, Porspoder) : il s'en occupe et donnera les bons endroits.
 - Pas de réglage de taille pour la webcam et la semaine. Le soleil de la 3D reste comme il est.
 - Taille au bord selon la marée, à partir des relevés de fonds : proposition à faire d'abord.
-- Android ne relit pas la note prévue d'une session : à corriger.
+- Android ne relit pas la note prévue d'une session : corrigé dans le code (voir le journal), à vérifier sur téléphone au prochain APK.
 - Nouvel écran sur le site : à la fin, quand tout sera réglé.
 
 ## Nouvelles vagues (30 décembre) : à juger sur téléphone
