@@ -22,7 +22,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Vue Nouveau : sous le nom de chaque favori (en haut), les conditions de ce soir : houle en couleur et vent, sur une ligne, favoris séparés par des filets fins (validé). Place à prendre sur la webcam.
   - Carnet : l’emoji 💪 remplacé par une icône au trait (fait sur la maquette). « Ajouter une session » en page pleine, heures et minutes séparées (chevrons, glissement conservé) : validé.
   - Règle : pour « on peut dérouler », toujours un chevron au trait, jamais la petite flèche pleine (▾).
-  - Carnet, liste des sessions (maquette à valider) : filtres gardés, carte allégée (sans kJ ni degrés), « Sauvegarder » et « Restaurer » en bas.
+  - Carnet, liste des sessions (maquette à valider) : filtres gardés, jours avec majuscule, direction de la houle en degrés, marée précise (« 2 h avant marée haute », coef), sans kJ, « Sauvegarder » et « Restaurer » en bas. Au code : l’heure par rapport à la marée n’est pas enregistrée aujourd’hui (seulement la phase et le coef).
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
