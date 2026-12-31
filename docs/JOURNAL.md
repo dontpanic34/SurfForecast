@@ -3,7 +3,7 @@
 ## Dix doublons retirés (31 décembre 2026)
 - France : 403 → 393 spots. Retirés, avec l'accord du propriétaire : Lacanau Sud, La Garonne, L'Horizon, Biscarrosse Plage Nord, Biscarrosse Plage Sud, Cap de l'Homy, La Lette Blanche, Soustons Plage, Les Allassins, Les Conches. Voisin gardé pour chacun : `docs/SPOTS_AJOUTES.md`.
 - Tous dataient du jour même, jamais publiés. Un favori sur un de ces noms n'est plus trouvé : l'appli montre alors le premier spot de la liste (code relu, test ajouté pour la recherche du nom).
-- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation et tests : intégration continue lancée, résultat à noter.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue).
 
 ## Positions et orientations des spots de France corrigées (31 décembre 2026)
 - Demande du propriétaire. Les 403 spots mesurés sur le trait de côte de l'IGN et regardés sur la photo aérienne : 98 déplacés, 109 orientations changées. Angles recoupés avec les mesures de la session du tri (`expositions.csv`). Tableaux, méthode et cas incertains : `docs/SPOTS_AJOUTES.md` ; mesure à relancer avec `scripts/spots/mesure.py`.
@@ -11,7 +11,7 @@
 - Plus gros déplacements : Les Dunes (6,2 km, à Brétignolles), Hourtin (4,3 km, à Hourtin-Plage), Siouville (2,6 km), Sainte-Barbe (Morbihan), Tronoën, Dieppe, L'Amélie. Plus gros angles : La Napoule, Pors Théolen, Lesconil, La Mine, Kersiguénou, Dieppe, Wimereux, Renécros.
 - Vues du ciel en 3D : 17 photos refaites pour suivre le nouvel angle (Le Verdon, Soulac, L'Amélie, Le Gurp, Hourtin, Le Cap Ferret, La Salie, Moliets, Seignosse, Capbreton, Biarritz, Hendaye, Jard-sur-Mer, La Tranche-sur-Mer, Gâvres, Morgat, Porspoder), avec l'IGN seul (`ign_seul.py`). Porspoder montre toujours le bourg.
 - Inchangé : noms, nombre de spots, favoris, webcams, sessions, et l'orientation réglée à la main, qui passe toujours avant celle du catalogue. Les marées, la prévision et « Où surfer ? » suivent la nouvelle position ; un pic personnel suit l'angle du spot du catalogue le plus proche.
-- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation et tests : intégration continue lancée, résultat à noter. Photos 3D contrôlées à plat, pas dans l'appli.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Photos 3D contrôlées à plat, pas dans l'appli.
 
 ## Spot sans webcam, vue Nouveau (31 décembre 2026)
 - Maquette A2 (`docs/refonte-suite/sans-webcam/maquette-2.png`, branche des documents) : les quatre boutons (Réglages, Où surfer, Carnet, Thème) sont posés à droite sur la scène, plus dans l'en-tête ; « Vue large », « 2D » et « © IGN » se décalent à leur gauche.
