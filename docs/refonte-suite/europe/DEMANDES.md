@@ -31,3 +31,4 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - Encore trop chargé : vue Europe allégée à 6 spots, La Torche, Lacanau (ou Hossegor), Zarautz (à voir), Pantín, Peniche, Taghazout (fait dans la maquette, à valider).
 - Ensuite : Sagres pour l’Algarve ; bouton de zoom x1 (vue la plus large lisible, validée par le propriétaire comme principe) puis x2, x3, x4 jusqu’à la vue par secteur, spots ajoutés sans chevauchement (fait dans la maquette, à valider). Peniche ou Ericeira : à confirmer.
 - Vue x1 plus à l’ouest (voir l’Atlantique et les dépressions, côtes au bord droit) ; légende cachable, à gauche, loin des côtes, comme Surfline (fait dans la maquette, à valider). Question ouverte : une vue de tout l’Atlantique pour voir les dépressions se former.
+- Vue de tout l’Atlantique et légende qui ne montre que les couleurs visibles à l’écran : demandées et faites dans la maquette (31 décembre), à valider. Le vent n’y est pas encore.
