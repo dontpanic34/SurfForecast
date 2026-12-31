@@ -1,7 +1,7 @@
 # Journal des modifications
 
 ## 31 décembre : vues décalées corrigées, puis APK
-État : poussé sur `claude/loving-archimedes-odjqrg` ; APK demandé par le propriétaire (« Corrige puis lance tout l'apk »). Rien vu sur téléphone.
+État : dans l'APK `surflog-apk-1029` (`unified` = `f6a36dfb`), demandé par le propriétaire (« Corrige puis lance tout l'apk »). Rien vu sur téléphone.
 - 22 vues refaites pour que la photo suive l'orientation du spot, sans changer d'endroit ni d'orientation : L'Amélie, Le Gurp, Hourtin, Le Porge, La Jenny, Le Grand Crohot, Le Truc Vert, Le Cap Ferret, La Salie, Vielle-Saint-Girons, Moliets, Messanges, Capbreton, Seignosse, Anglet, Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye, La Tranche-sur-Mer, Quiberon, Porspoder. Capbreton reste à 300°.
 - Porspoder : trois cadrages de Penfoul essayés, tous mauvais (crique en biais) ; même vue du bourg qu'avant, tournée à 300°.
 - Biscarrosse : écart de 0,1°, non refaite.
