@@ -767,9 +767,9 @@ object SurfDatabase {
     )
 
     // Le catalogue est fixe : mis à plat une seule fois (plusieurs centaines de spots).
-    private val allSpots by lazy { countries.flatMap { it.regions }.flatMap { it.subRegions }.flatMap { it.spots } }
+    private val flatSpots by lazy { countries.flatMap { it.regions }.flatMap { it.subRegions }.flatMap { it.spots } }
 
-    fun getAllSpots(): List<SurfSpotItem> = allSpots
+    fun getAllSpots(): List<SurfSpotItem> = flatSpots
 
     fun findSpotByName(name: String): SurfSpotItem? {
         // Un pic du téléphone (« Mes pics ») passe avant le catalogue : il se comporte comme un spot.
