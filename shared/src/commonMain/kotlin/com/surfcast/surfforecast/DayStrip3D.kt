@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -47,8 +48,13 @@ import kotlinx.datetime.LocalDate
 
 private class StripDay(
     val date: LocalDate, val hours: List<HourlyUiModel>, val cells: List<TimeCell>, val ratings: List<SlotRating>,
-    val marks: List<Pair<Float, String>>, val sunrise: Float, val sunset: Float
+    val marks: List<Pair<Float, String>>, val sunrise: Float, val sunset: Float, val sun: DailySunInfo?
 )
+
+/** Un repère sous la bande des heures ; plus [priority] est petit, plus il passe devant. */
+private class StripLabel(val text: TextLayoutResult, val left: Float, val priority: Int)
+
+private val SUN_GOLD = Color(0xFFFFC857)
 
 private val NOW_COLOR = Color(0xFF92DCFB)
 
@@ -76,7 +82,7 @@ internal fun DayStrip3D(
             val cells = buildTimeCells(hours, sun, tight = true)
             val scoring = hoursWithWindMemory(date, groupedByDate).associateBy { it.rawTime }
             val ratings = hours.map { calculateSlotRating(scoring[it.rawTime] ?: it, beachFacing, surferLevel, displayedWind = it) }
-            StripDay(date, hours, cells, ratings, weatherMarks(cells, hours, rise, set), rise, set)
+            StripDay(date, hours, cells, ratings, weatherMarks(cells, hours, rise, set), rise, set, sun)
         }.filter { it.cells.isNotEmpty() }
     }
     if (days.isEmpty()) return
@@ -269,17 +275,39 @@ internal fun DayStrip3D(
                     tone = androidx.compose.ui.graphics.lerp(Color(0xFF463E2D), Color(0xFFFFC452), light.coerceIn(0f, 1f))
                 }
                 drawRoundRect(tone, Offset(x - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round)
-                val label = (c.first..c.last).map { d.hours[it].rawTime.hour }.firstOrNull { it % 3 == 0 }
-                if (label != null && abs(x - selX) > cellW * 1.4f) put("$label h", x, barY + barH + 13.dp.toPx(), TextStyle(color = Color(0xFF9FB1BD), fontSize = 10.5.sp, fontWeight = FontWeight.Bold))
+            }
+            // Sous les cases : l'heure choisie passe devant tout, puis le lever et le coucher (à leur place, en doré), puis les heures rondes.
+            val lay = measurer.measure("${shown.rawTime.hour} h", TextStyle(color = Color(0xFF08141F), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false)
+            val pw = lay.size.width + 14.dp.toPx()
+            val pillX = selX.coerceIn(pw / 2, w - pw / 2)
+            val labels = ArrayList<StripLabel>()
+            day.sun?.let { sun ->
+                for (t in listOf(sun.sunrise, sun.sunset)) {
+                    val text = measurer.measure(
+                        "${t.hour} h ${t.minute.toString().padStart(2, '0')}", TextStyle(color = SUN_GOLD, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false
+                    )
+                    val at = timeFraction(day.cells, day.hours, t.hour + t.minute / 60.0) * w
+                    labels += StripLabel(text, (at - text.size.width / 2f).coerceIn(0f, w - text.size.width), 1)
+                }
+            }
+            for ((i, c) in day.cells.withIndex()) {
+                val hour = (c.first..c.last).map { day.hours[it].rawTime.hour }.firstOrNull { it % 3 == 0 } ?: continue
+                val text = measurer.measure("$hour h", TextStyle(color = Color(0xFF9FB1BD), fontSize = 10.5.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
+                labels += StripLabel(text, (xOf(i.toFloat()) - text.size.width / 2f).coerceIn(0f, w - text.size.width), 2)
+            }
+            val taken = arrayListOf(pillX - pw / 2 to pillX + pw / 2)
+            val space = 3.dp.toPx()
+            for (label in labels.sortedBy { it.priority }) {
+                val right = label.left + label.text.size.width
+                if (taken.any { (l, r) -> label.left < r + space && right > l - space }) continue
+                taken += label.left to right
+                drawText(label.text, topLeft = Offset(label.left, barY + barH + 13.dp.toPx() - label.text.firstBaseline))
             }
             drawRoundRect(Color.White, Offset(selX - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round, style = Stroke(1.6.dp.toPx()))
             drawCircle(Color(0xFF0B1820), 5.6f * dp, Offset(curX, curY)); drawCircle(Color.White, 3.8f * dp, Offset(curX, curY))
             // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus.
             if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + 17 * dp, style(11f, NOW_COLOR, FontWeight.ExtraBold))
             put(formatDecimal(day.hours[shownAt].waveHeight, 1, ','), curX, if (curY < top + 14 * dp) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
-            val lay = measurer.measure("${shown.rawTime.hour} h", TextStyle(color = Color(0xFF08141F), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false)
-            val pw = lay.size.width + 14.dp.toPx()
-            val pillX = selX.coerceIn(pw / 2, w - pw / 2)
             drawRoundRect(Color(0xFF92DCFB), Offset(pillX - pw / 2, barY + barH + 2.dp.toPx()), Size(pw, lay.size.height.toFloat()), CornerRadius(6.dp.toPx()))
             drawText(lay, topLeft = Offset(pillX - pw / 2 + 7.dp.toPx(), barY + barH + 2.dp.toPx()))
         }

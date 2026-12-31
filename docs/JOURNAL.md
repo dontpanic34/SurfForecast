@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## Refonte graphique, lot 5 : Vue Nouveau (31 décembre 2026)
+- En-tête (maquette 09) : loupe, les 3 premiers favoris séparés par de fins filets ; sous chaque nom, les conditions de ce soir (20 h) : hauteur dans la couleur de la note, flèche, direction, vitesse sans unité. Les favoris au-delà de 3 restent en mémoire. La webcam est un peu moins haute.
+- Colonne à droite de la webcam et boutons de la webcam : icônes au trait (la mappemonde de « Où surfer » redevient la vague au repère des maquettes).
+- Encart motivation : jusqu'à 3 planches à la place des heures de soleil, tirées des sessions bien notées du même spot aux conditions proches, avec une jauge de ressemblance. La « planche du jour » n'apparaît plus nulle part, vue Classique comprise.
+- Bande des heures : lever et coucher du soleil en doré à leur place ; l'heure choisie passe toujours devant.
+- État : sur `claude/refonte-lot5`, codé, pas en APK, pas en ligne. **Compilation Android et web pas faite** (dépôt de Google bloqué dans la session). Code commun et 312 tests compilés et passés sur ordinateur avec une version plus ancienne de Compose ; `InlineSpotCam.kt` (Android) pas compilé. Rien vu à l'écran.
+
 ## Refonte graphique, lot 3 : Carnet (31 décembre 2026)
 - Carnet, saisie d'une session, liste et Mon matériel en pages pleines (maquettes 10 à 13).
 - Carnet : mois, « Ce mois-ci / Sessions / Cette semaine » avec le temps « motivation » (3 barres), jours surfés avec leur couleur (plus de calendrier), répartition, « Tes meilleures sessions » (marée par moment : basse, mi-marée, haute), « Les N sessions », « Mon matériel » et « + Ajouter une session ».

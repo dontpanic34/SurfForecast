@@ -22,3 +22,12 @@
 - L'astuce du premier journal est gardée, ses deux premières lignes sont adaptées aux nouveaux boutons.
 - Dans la liste, toucher un jour du carnet montre ce jour seul (puce à fermer).
 - Vu en passant, non corrigé : la police Barlow n'a sans doute pas certains signes (→ ● ✕ ★ ☆ ▲) employés ailleurs (« Où surfer », modèles, choix du spot, questionnaire) ; sur le site ils peuvent s'afficher en carré. « → » et « ● » vus en carré pendant ce lot (corrigés dans le carnet et le matériel).
+
+## Lot 5
+- « Ce soir » : 20 h aujourd'hui (comme la maquette), ou l'heure qu'il est après 20 h.
+- Le spot ouvert qui n'est pas un des 3 favoris montrés s'ajoute en 4e nom, comme avant.
+- « Conditions proches » pour les planches : sessions notées 4 ou 5, ressemblance d'au moins 50 sur 100 et énergie dans un rapport de 1 à 2.
+- La colonne de droite garde ses quatre touches séparées (décision du 31 décembre), la maquette montrant un seul bloc ; seules les icônes changent.
+- « Où surfer » : la maquette et les consignes redonnent l'icône vague et repère, à la place de la mappemonde acceptée le 31 décembre. À confirmer.
+- La planche du jour est retirée aussi de la vue Classique (« Actuellement », en-tête de la semaine, graphique).
+- « Direct » garde son chevron seulement sur la webcam qui tourne (la seule où il se touche).

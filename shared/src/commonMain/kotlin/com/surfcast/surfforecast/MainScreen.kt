@@ -692,7 +692,21 @@ fun MainScreen(
                                     // L'icône montre le thème vers lequel on bascule : un soleil en thème sombre, une lune en thème clair.
                                     val darkTop = isDarkSurfaceTheme()
                                     val topInk = if (overlay) Color.White else onSurfaceColor
+                                    // Vue Nouveau : sous chaque favori, les conditions de ce soir.
+                                    val headerSpots = (viewModel.favoriteSpots.filterNotNull().take(HEADER_FAVORITES) + state.spotName).distinct()
+                                    val headerHours by produceState(emptyMap<String, List<HourlyUiModel>>(), headerSpots, state.lastUpdatedTime, Scene3D.active) {
+                                        if (!Scene3D.active) return@produceState
+                                        headerSpots.forEach { name -> viewModel.headerHoursFor(name)?.let { value = value + (name to it) } }
+                                    }
+                                    val facings = headerSpots.map { viewModel.facingFor(it) }
+                                    val evening = remember(headerHours, facings, viewModel.surferLevel, clock) {
+                                        headerSpots.mapIndexedNotNull { i, name ->
+                                            headerHours[name]?.let { eveningConditions(it, facings[i], viewModel.surferLevel, clock) }?.let { name to it }
+                                        }.toMap()
+                                    }
                                     SpotHeader(
+                                        evening = evening,
+                                        windUnit = viewModel.windUnit,
                                         overlay = overlay,
                                         rail = Scene3D.active && hasInlineCam(state.spotName),
                                         spotName = state.spotName,
@@ -718,19 +732,20 @@ fun MainScreen(
                                             if (SkyGraphSettings.simpleView) Box(
                                                 modifier = Modifier.coachTarget("add", coachTargets).clip(RoundedCornerShape(10.dp))
                                                     .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 7.dp, vertical = 5.dp)
-                                            ) { JournalIcon(color = topInk, modifier = Modifier.size(17.dp)) }
+                                            ) { SettingsIcon(SettingsIcons.Journal, topInk, 20.dp) }
                                             Column(
                                                 modifier = Modifier.clip(RoundedCornerShape(10.dp))
                                                     .clickable { viewModel.changeThemeMode(if (darkTop) "light" else "dark") }.padding(horizontal = if (SkyGraphSettings.simpleView) 7.dp else 8.dp, vertical = if (SkyGraphSettings.simpleView) 4.dp else 6.dp),
                                                 horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
-                                                ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = if (overlay) Color(0xFF08141F) else MaterialTheme.colorScheme.background, iconColor = topInk, modifier = Modifier.size(if (SkyGraphSettings.simpleView) 19.dp else 24.dp))
+                                                if (SkyGraphSettings.simpleView) SettingsIcon(SettingsIcons.Theme, topInk, 20.dp)
+                                                else ThemeToggleIcon(isDarkActive = !darkTop, backgroundColor = if (overlay) Color(0xFF08141F) else MaterialTheme.colorScheme.background, iconColor = topInk, modifier = Modifier.size(24.dp))
                                             }
                                             if (SkyGraphSettings.simpleView) {
                                                 Box(
                                                     modifier = Modifier.coachTarget("settings", coachTargets).clip(RoundedCornerShape(10.dp))
                                                         .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 7.dp, vertical = 5.dp)
-                                                ) { Icon(imageVector = SurfIcons.Settings, contentDescription = tr("Réglages"), tint = topInk, modifier = Modifier.size(17.dp)) }
+                                                ) { SettingsIcon(SettingsIcons.Gear, topInk, 20.dp) }
                                             }
                                           }
                                         }
@@ -977,11 +992,6 @@ fun MainScreen(
                                             },
                                             afterTimeline = bestInfo,
                                             hoursForSelectedDay = hoursForSelectedDay,
-                                            boardOfDay = if (GearPrefs.boardDayMode == "header" || GearPrefs.boardDayMode == "both")
-                                                boardOfTheDay(
-                                                    daylightHoursFor(date, groupedByDate, state.dailySunInfo).let { h -> h.minByOrNull { abs(it.rawTime.hour - 13) } },
-                                                    viewModel.quiverBoards.collectAsState().value, idealSwellDirection
-                                                )?.model else null,
                                             dailyTideInfo = dailyTide,
                                             isToday = (date == today),
                                             currentHour = clock.hour,
@@ -1046,8 +1056,6 @@ fun MainScreen(
                                         dawnText = if (isDawnWindow(clock, state.dailySunInfo[today]) && !isNowNight(clock, state.dailySunInfo[today]))
                                             nightPhrase(nightHours(state.hourlyForecast, state.dailySunInfo, clock), idealSwellDirection) else null,
                                         onRefresh = { viewModel.refreshActiveSpot() },
-                                        boardOfDay = if (GearPrefs.boardDayMode == "now" || GearPrefs.boardDayMode == "both")
-                                            boardOfTheDay(closest, viewModel.quiverBoards.collectAsState().value, idealSwellDirection)?.model else null,
                                         rating = calculateSlotRating(
                                             hoursWithWindMemory(today, groupedByDate).firstOrNull { it.rawTime == closest.rawTime } ?: closest,
                                             idealSwellDirection, viewModel.surferLevel
@@ -1302,7 +1310,6 @@ fun DynamicCardsSection(
     dailyHeights: List<Double>,
     dailyFeelsLike: List<Int>,
     dailyStars: List<Float?>,
-    boardOfDay: String? = null,
     dailyLabels: List<SlotRating?> = emptyList(),
     dailyBands: List<List<ScoreBand>> = emptyList(),
     dailyWaterTemps: List<Int?>,
@@ -1321,7 +1328,9 @@ fun DynamicCardsSection(
     // Spot affiché : sert à « Ce que ça donne au bord » dans l'encart Houle.
     spotName: String = ""
 ) {
-    val boardsForBar by viewModel.quiverBoards.collectAsState()
+    // Les planches de l'encart motivation : celles des sessions bien notées du même spot, dans des conditions proches.
+    val ownedBoards by viewModel.quiverBoards.collectAsState()
+    val ratedSessions by viewModel.referenceSessions.collectAsState()
     var selectedHourlyItem by selectedHourState
 
     var draggedKey by remember { mutableStateOf<String?>(null) }
@@ -1439,20 +1448,22 @@ fun DynamicCardsSection(
             if (hasInlineCam(spotName) && cam != null) {
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
-                Row(modifier = Modifier.padding(top = 4.dp).padding(horizontal = if (Scene3D.active) 0.dp else 4.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    BoxWithConstraints(modifier = Modifier.weight(1f)) {
-                        // Fond 3D : webcam réduite, avec les boutons à sa droite, tant que la personne n'a pas tiré la poignée.
-                        val natural = if (!Scene3D.active) maxWidth / ratio else maxWidth * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f }
-                        val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
-                        SideEffect { InlineCamHost.topInset = 0f }
-                        cam(spotName, { InlineCamHost.openFull(spotName) },
-                            Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))
-                                .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
-                        if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 11.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else natural.value, dy) }
-                    }
-                    if (Scene3D.active) {
-                        val railH = if (Scene3D.camDp > 0f) Scene3D.camDp.dp else null
-                        BoxWithConstraints(modifier = Modifier.width(52.dp)) { Box(modifier = Modifier.height(railH?.coerceAtLeast(160.dp) ?: 172.dp)) { camRail() } }
+                BoxWithConstraints(modifier = Modifier.padding(top = 4.dp).padding(horizontal = if (Scene3D.active) 0.dp else 4.dp).fillMaxWidth()) {
+                    // Fond 3D : webcam réduite, avec les boutons à sa droite, tant que la personne n'a pas tiré la poignée.
+                    // La place des conditions sous les favoris est prise ici.
+                    val natural = if (!Scene3D.active) maxWidth / ratio
+                        else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - EVENING_HEADER_EXTRA_DP.dp
+                    val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Box(modifier = Modifier.weight(1f)) {
+                            SideEffect { InlineCamHost.topInset = 0f }
+                            cam(spotName, { InlineCamHost.openFull(spotName) },
+                                Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))
+                                    .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
+                            if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 11.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else natural.value, dy) }
+                        }
+                        // La colonne a la hauteur de la webcam (au moins la place de ses quatre touches).
+                        if (Scene3D.active) Box(modifier = Modifier.width(52.dp).height(h.coerceAtLeast(RAIL_MIN_DP.dp))) { camRail() }
                     }
                 }
                 if (Scene3D.active) Spacer(modifier = Modifier.height(1.dp))
@@ -1510,7 +1521,6 @@ fun DynamicCardsSection(
                                 onToggleCollapse = { viewModel.toggleCardCollapsed(cardKey) },
                                 dragHandleModifier = Modifier,
                                 modifier = if (coachTargets != null) Modifier.fillMaxWidth().coachTarget("weekCard", coachTargets) else Modifier.fillMaxWidth(),
-                                boardOfDay = boardOfDay,
                                 toleranceLabel = null
                             )
                             // Simple, page Semaine : « Où surfer cette semaine ? » sous la semaine (il n'y a pas de webcam, il y a la place).
@@ -1533,7 +1543,7 @@ fun DynamicCardsSection(
                                 onToggleCollapse = { viewModel.toggleCardCollapsed(cardKey) },
                                 dragHandleModifier = Modifier,
                                 modifier = Modifier.fillMaxWidth(),
-                                boardOf = if (GearPrefs.boardDayMode == "none") null else { h -> boardOfTheDay(h, boardsForBar, idealSwellDirection)?.model },
+                                boardsFor = { h -> closeBoards(h, spotName, ratedSessions, ownedBoards, idealSwellDirection, dailyTides[h.rawTime.date]?.coefficient) },
                                 motivationLabel = ToleranceSettings.label(viewModel.toleranceMode),
                                 onMotivationSelect = { viewModel.setTolerance(it) },
                                 shoreSpotName = spotName.takeIf { it.isNotBlank() },

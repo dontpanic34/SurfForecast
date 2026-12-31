@@ -521,6 +521,25 @@ class SurfController(
      */
     private val liveConditionsCache = mutableMapOf<String, Pair<Long, LiveConditions>>()
 
+    private val favoriteHoursCache = mutableMapOf<String, Pair<Long, List<HourlyUiModel>>>()
+
+    /** Les heures d'un favori, pour l'en-tête (spot affiché : déjà chargées ; autre spot : appel réseau, gardé 15 min) ; null sans réseau. */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    suspend fun headerHoursFor(spotName: String): List<HourlyUiModel>? {
+        (_uiState.value as? SurfUiState.Success)?.takeIf { it.spotName == spotName }?.let { return it.hourlyForecast }
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        favoriteHoursCache[spotName]?.takeIf { nowMs - it.first < LIVE_CACHE_MS }?.let { return it.second }
+        val spot = SurfDatabase.findSpotByName(spotName) ?: return null
+        return try {
+            MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly)
+                .also { favoriteHoursCache[spotName] = nowMs to it }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            favoriteHoursCache[spotName]?.second
+        }
+    }
+
     /** Conditions actuelles d'un spot (spot affiché : déjà chargées ; autre spot : appel réseau, gardé 15 min). */
     @OptIn(kotlin.time.ExperimentalTime::class)
     suspend fun liveConditionsFor(spotName: String): LiveConditions? {

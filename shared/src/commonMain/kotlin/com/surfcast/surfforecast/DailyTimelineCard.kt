@@ -110,8 +110,8 @@ fun DailyTimelineCard(
     onMotivationSelect: (Int) -> Unit = {},
     // Affichage « Simple » : la ligne « Au bord » sous le graphique (l'encart Houle n'est pas affiché).
     shoreSpotName: String? = null,
-    // La planche conseillée pour une heure (d'après les réponses du matériel) ; null = pas d'affichage.
-    boardOf: ((HourlyUiModel) -> String?)? = null,
+    // Vue Nouveau : les planches des sessions proches pour une heure ; null = pas d'affichage.
+    boardsFor: ((HourlyUiModel) -> List<CloseBoard>)? = null,
     // Simple : choisir un autre jour depuis la ligne des 7 jours ; null = pas de ligne.
     onSelectDate: ((LocalDate) -> Unit)? = null
 ) {
@@ -189,7 +189,7 @@ fun DailyTimelineCard(
         )
         SceneTheme {
             Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, sun, motivationLabel != null, onMotivationSelect)
+                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, boardsFor?.invoke(hour).orEmpty(), motivationLabel != null, onMotivationSelect)
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
@@ -290,10 +290,6 @@ fun DailyTimelineCard(
                                 "Modèles partagés ›", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFF9A1F), maxLines = 1,
                                 modifier = Modifier.clickable { showVoices = true }
                             )
-                        }
-                        val board = curveHours.getOrNull(selectedIndex)?.let { boardOf?.invoke(it) }
-                        if (board != null) {
-                            Text("Planche : $board", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
                         }
                     }
                     // La phrase, sous l'heure et le libellé.
