@@ -126,7 +126,7 @@ fun SpotHeader(
             // Le spot ouvert n'est pas un favori : on l'ajoute, actif, pour toujours voir où on est.
             if (names.none { it.second }) { if (names.size >= FAVORITE_SLOTS) names.removeAt(names.lastIndex); names += spotName to true }
             val measurer = rememberTextMeasurer()
-            // Mesuré avec la police de l'appli (Inter), en gras comme la pastille active : le nom choisi tient dans toutes.
+            // Mesuré avec la police de l'appli, en gras comme la pastille active : le nom choisi tient dans toutes.
             val pillStyle = androidx.compose.material3.LocalTextStyle.current.merge(TextStyle(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold))
             BoxWithConstraints(modifier = Modifier.weight(1f)) {
                 val gap = 5.dp

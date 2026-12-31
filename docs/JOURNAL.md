@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## Refonte graphique, lot 1 : bases communes (31 décembre 2026)
+- Police Barlow (400, 500, 700, 800) à la place d'Inter, dans toute l'appli ; licence embarquée (`composeResources/files/licences`).
+- Composants communs dans `RefonteKit.kt` : couleurs, carte et puces « eau profonde », en-tête de page, chevron au trait. Pas encore employés par les pages (lots 2 à 6).
+- Icônes au trait redessinées ou ajoutées d'après la planche (`SettingsIcons`) : elles changent déjà dans les réglages.
+- Plus de petites flèches pleines : chevrons au trait (encarts, saisie d'une session, type de spot, webcam, visite guidée).
+- État : sur `claude/refonte`, codé, pas en APK, pas en ligne.
+
 ## Barre des spots de l'accueil : style de l'audit (31 décembre 2026)
 - Spot actif en bleu clair (#80D2F3), autres en gris bleuté (#93ADBB), trait plus large sous l'actif, posé sur une fine ligne. Thème clair : actif bleu foncé (#0E6A8A), autres et ligne inchangés de teinte (noir atténué).
 - Inchangés : loupe, places, hauteur (34 dp), fond de la page, appui et menu du spot.

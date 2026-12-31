@@ -310,13 +310,15 @@ fun SessionLogEntryDialog(
         ) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 12.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        tr("Session") + " · " + spotName + (if (onSpotChange != null) (if (showSpotPicker) " ▴" else " ▾") else ""),
-                        fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface,
+                    Row(
                         modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(8.dp))
                             .then(if (onSpotChange != null) Modifier.clickable { showSpotPicker = !showSpotPicker; spotQuery = "" } else Modifier)
-                            .padding(vertical = 4.dp, horizontal = 2.dp)
-                    )
+                            .padding(vertical = 4.dp, horizontal = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(tr("Session") + " · " + spotName, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface, modifier = Modifier.weight(1f, fill = false))
+                        if (onSpotChange != null) ChevronTrait(if (showSpotPicker) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, colors.onSurface)
+                    }
                     Text("✕", fontSize = 16.sp, color = colors.onSurfaceVariant, modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onDismiss).padding(horizontal = 8.dp, vertical = 2.dp))
                 }
                 // Choix du spot (titre touché) : favoris en pastilles, puis recherche dans tout le catalogue.
@@ -383,10 +385,13 @@ fun SessionLogEntryDialog(
                 val olderDays = availableDayOffsets.filter { it >= 3 }.sorted()
                 if (olderDays.isNotEmpty()) {
                     var showOlder by remember { mutableStateOf(dayOffset >= 3) }
-                    Text(
-                        tr(if (showOlder) "Jours plus anciens ▴" else "Jours plus anciens ▾"), fontSize = 12.sp, color = colors.primary,
-                        modifier = Modifier.padding(top = 6.dp).clip(RoundedCornerShape(50)).clickable { showOlder = !showOlder }.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(top = 6.dp).clip(RoundedCornerShape(50)).clickable { showOlder = !showOlder }.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(tr("Jours plus anciens"), fontSize = 12.sp, color = colors.primary)
+                        ChevronTrait(if (showOlder) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, colors.primary)
+                    }
                     if (showOlder) {
                         Row(
                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -406,7 +411,7 @@ fun SessionLogEntryDialog(
                     }
                 }
 
-                // Début : deux compteurs (heure, minutes de 5 en 5) ; on touche ▴ ▾ ou on glisse sur le chiffre.
+                // Début : deux compteurs (heure, minutes de 5 en 5) ; on touche les chevrons ou on glisse sur le chiffre.
                 Spacer(modifier = Modifier.height(10.dp))
                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(tr("DÉBUT"), fontSize = 11.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant, modifier = Modifier.width(56.dp))
@@ -551,7 +556,7 @@ private fun dayOffsetLabel(offset: Int): String = when (offset) {
 }
 
 /**
- * Un compteur : le chiffre au milieu, ▴ au-dessus et ▾ en dessous. On touche une flèche (±1) ou on glisse verticalement sur le chiffre
+ * Un compteur : le chiffre au milieu, un chevron au-dessus et un en dessous. On touche une flèche (±1) ou on glisse verticalement sur le chiffre
  * (un cran tous les 14 dp, vers le haut = plus). [onStep] reçoit +1 ou −1 ; l'appelant décide de ce que vaut un cran.
  */
 @Composable
@@ -564,7 +569,7 @@ internal fun TimeSpinner(text: String, onStep: (Int) -> Unit) {
         modifier = Modifier.width(56.dp).clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("▴", fontSize = 14.sp, color = colors.primary, modifier = Modifier.fillMaxWidth().clickable { onStep(1) }.padding(vertical = 3.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Box(Modifier.fillMaxWidth().clickable { onStep(1) }.padding(vertical = 3.dp), contentAlignment = Alignment.Center) { ChevronTrait(SettingsIcons.ChevronUp, colors.primary) }
         Text(
             text, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface,
             modifier = Modifier.pointerInput(Unit) {
@@ -579,6 +584,6 @@ internal fun TimeSpinner(text: String, onStep: (Int) -> Unit) {
                 )
             }.padding(horizontal = 6.dp)
         )
-        Text("▾", fontSize = 14.sp, color = colors.primary, modifier = Modifier.fillMaxWidth().clickable { onStep(-1) }.padding(vertical = 3.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Box(Modifier.fillMaxWidth().clickable { onStep(-1) }.padding(vertical = 3.dp), contentAlignment = Alignment.Center) { ChevronTrait(SettingsIcons.ChevronDown, colors.primary) }
     }
 }

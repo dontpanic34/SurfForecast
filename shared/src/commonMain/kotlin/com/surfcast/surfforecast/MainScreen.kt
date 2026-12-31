@@ -1134,7 +1134,7 @@ fun MainScreen(
                     ),
                     CoachStep(
                         "cardHeader", "Régler, plier, déplacer",
-                        "Le ⚙ d'un encart ouvre ses réglages et ses explications. La flèche ▾ le plie ou le déplie. Garde le doigt appuyé sur son titre pour le déplacer."
+                        "Le ⚙ d'un encart ouvre ses réglages et ses explications. Le chevron le plie ou le déplie. Garde le doigt appuyé sur son titre pour le déplacer."
                     ),
                     CoachStep("add", "Noter une session", if (SkyGraphSettings.simpleView) "Touche le carnet, en haut, pour noter une session en dix secondes : l'appli garde les conditions. Tu les retrouves au même endroit." else "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
                 ),
