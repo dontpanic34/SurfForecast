@@ -953,4 +953,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Spot sans webcam : maquette A2 validée. Pas codée.
 - Bouée validée par le propriétaire. APK plus tard, quand il aura tout fini.
 - Bouée : code mis dans l'appli sur `claude/refonte`, sans APK.
-- Spot sans webcam, A2 : codée (`docs/refonte-suite/sans-webcam/a2.patch`), compilée et testée, vue sur la version web. Pas sur `unified`, pas en APK.
+- Spot sans webcam, A2 : codée sur `claude/refonte` (`e1d18855`, `ff1a8838`, autre session), vérifiée ici (compilation, tests, version web). Pas sur `unified`, pas en APK.
