@@ -40,7 +40,7 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 - Parapluie sans planche dans le dessin 2D (planche d'image à fournir).
 - Refaire la pluie.
 - Spot sans webcam : revoir la disposition, garder les boutons à droite (ils ne doivent pas monter en haut).
-- Unifier « x4 » et le choix du spot (ses mots ; « x4 » à préciser).
+- Unifier « Où surfer » et le choix du spot.
 
 ## 6. À étudier (`AUDITS.md`)
 - Litto3D (marée, spots rocheux), précision des prévisions contre les bouées, marées, vent mesuré, mentions des sources, vues Espagne et Portugal.
