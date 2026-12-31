@@ -66,6 +66,15 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Finistère" to t("Finistère", "Finistère", "Finistère", "Finistère"),
     "Côtes-d'Armor" to t("Côtes-d'Armor", "Côtes-d'Armor", "Côtes-d'Armor", "Côtes-d'Armor"),
     "Manche" to t("Manche", "Manche", "Manche", "Manche"),
+    "Finistère Sud" to t("South Finistère", "Süd-Finistère", "Zuid-Finistère", "Finistère Sur"),
+    "Finistère Nord" to t("North Finistère", "Nord-Finistère", "Noord-Finistère", "Finistère Norte"),
+    "Ille-et-Vilaine" to t("Ille-et-Vilaine", "Ille-et-Vilaine", "Ille-et-Vilaine", "Ille-et-Vilaine"),
+    "Normandie" to t("Normandy", "Normandie", "Normandië", "Normandía"),
+    "Hauts-de-France" to t("Hauts-de-France", "Hauts-de-France", "Hauts-de-France", "Hauts-de-France"),
+    "Languedoc-Roussillon" to t("Languedoc-Roussillon", "Languedoc-Roussillon", "Languedoc-Roussillon", "Languedoc-Roussillon"),
+    "Provence" to t("Provence", "Provence", "Provence", "Provenza"),
+    "Côte d'Azur" to t("French Riviera", "Côte d'Azur", "Côte d'Azur", "Costa Azul"),
+    "Corse" to t("Corsica", "Korsika", "Corsica", "Córcega"),
     "Normandie & Nord" to t("Normandy & North", "Normandie & Norden", "Normandië & Noorden", "Normandía y Norte"),
     "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo")
 )

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
 
 /**
  * La page « Spots » (maquettes 04 à 08) : recherche, favoris (3 places), onglets des pays, une tuile par région qui ouvre sa carte,
@@ -91,7 +92,16 @@ fun SpotSelectionDialog(
     val regions = country.regions.flatMap { it.subRegions }.let { list ->
         if (country.name == "France") list.sortedByDescending { s -> s.spots.map { it.latitude }.average() } else list
     }
-    LaunchedEffect(countryName, favorites) { onLoadSpots(favorites + regions.flatMap { r -> r.spots.map { it.name } }) }
+    // Une tuile ne lit que quelques spots répartis dans sa région ; la carte d'une région charge tous les siens.
+    val samples = remember(countryName) { regions.associate { it.name to tileSample(it.spots) } }
+    LaunchedEffect(countryName, favorites) { onLoadSpots(favorites + samples.values.flatten()) }
+    LaunchedEffect(region) { region?.let { r -> onLoadSpots(r.spots.map { it.name }) } }
+    val found = remember(query, MyPeaks.items.size) {
+        if (query.isBlank()) emptyList() else (MyPeaks.items.map { it.name } + SurfDatabase.getAllSpots().map { it.name })
+            .filter { it.contains(query.trim(), ignoreCase = true) }.distinct().take(SEARCH_LIMIT)
+    }
+    // La recherche attend la fin de la frappe avant de demander les prévisions.
+    LaunchedEffect(found) { if (found.isNotEmpty()) { delay(400); onLoadSpots(found) } }
 
     fun open(name: String) {
         if (mandatory) onChosen?.invoke(name) else onSpotSelected(name)
@@ -132,8 +142,6 @@ fun SpotSelectionDialog(
                             SearchField(query) { query = it }
                             if (query.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(10.dp))
-                                val found = (MyPeaks.items.map { it.name } + SurfDatabase.getAllSpots().map { it.name })
-                                    .filter { it.contains(query.trim(), ignoreCase = true) }.distinct()
                                 if (found.isEmpty()) Text(tr("Aucun spot trouvé."), fontSize = 14.sp, color = Refonte.grise(), modifier = Modifier.padding(12.dp))
                                 else CarteRefonte {
                                     found.forEachIndexed { i, name ->
@@ -159,7 +167,7 @@ fun SpotSelectionDialog(
                                     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         pair.forEach { r ->
                                             RegionTile(
-                                                r.name, r.spots.mapNotNull { spotNow(it.name) }, windUnit,
+                                                r.name, samples[r.name].orEmpty().mapNotNull { spotNow(it) }, windUnit,
                                                 chosen = r.spots.any { it.name == currentSpot }, modifier = Modifier.weight(1f)
                                             ) { region = r }
                                         }

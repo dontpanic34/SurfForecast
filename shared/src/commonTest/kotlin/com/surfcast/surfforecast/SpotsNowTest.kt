@@ -2,6 +2,7 @@ package com.surfcast.surfforecast
 
 import androidx.compose.ui.graphics.Color
 import kotlin.test.Test
+import kotlin.test.assertTrue
 import kotlin.test.assertEquals
 
 class SpotsNowTest {
@@ -39,5 +40,26 @@ class SpotsNowTest {
     @Test fun laProvenanceDuVentEnLettres() {
         assertEquals("WNW", compassOf(294f))
         assertEquals("N", compassOf(355f))
+    }
+
+    @Test fun une_tuile_ne_lit_que_quelques_spots_eloignes_les_uns_des_autres() {
+        val spots = (0..9).map { SurfSpotItem("s$it", 44.0 + it * 0.1, -1.3, 270) }
+        val sample = tileSample(spots)
+        assertEquals(TILE_SAMPLE, sample.size)
+        assertTrue("s0" in sample && "s9" in sample, "$sample")
+        assertEquals(listOf("s0", "s1"), tileSample(spots.take(2)))
+    }
+
+    @Test fun les_spots_voisins_partagent_une_prevision() {
+        val spots = listOf(SurfSpotItem("a", 43.660, -1.444), SurfSpotItem("b", 43.665, -1.444), SurfSpotItem("c", 43.720, -1.433))
+        assertEquals(listOf(listOf("a", "b"), listOf("c")), shareScanPoints(spots).map { g -> g.map { it.name } })
+    }
+
+    @Test fun la_page_spots_reste_loin_de_la_limite_d_open_meteo() {
+        // 600 appels par minute au plus : houle et vent pour chaque point des tuiles de France.
+        val tiles = SurfDatabase.countries.first().regions.flatMap { it.subRegions }
+        val sample = tiles.flatMap { tileSample(it.spots) }.map { SurfDatabase.findSpotByName(it)!! }
+        assertTrue(shareScanPoints(sample).size * 2 < 200, "${shareScanPoints(sample).size}")
+        tiles.forEach { assertTrue(shareScanPoints(it.spots).size * 2 < 100, it.name) }
     }
 }

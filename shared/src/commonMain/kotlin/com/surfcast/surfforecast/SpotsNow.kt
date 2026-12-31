@@ -10,6 +10,35 @@ internal const val SPOT_SCAN_MS = 30 * 60 * 1000L
 /** Spots de la page « Spots » demandés à la fois. */
 internal const val SPOT_SCAN_BATCH = 25
 
+/** Deux spots plus proches que ça ont la même prévision (la grille des modèles est plus large) : un seul appel pour les deux. */
+internal const val SPOT_SHARE_KM = 3.0
+
+/** Spots interrogés par tuile de région : la page « Spots » ne demande pas les 400 spots d'un coup (quota d'Open-Meteo). */
+internal const val TILE_SAMPLE = 4
+
+/** Résultats de recherche affichés au plus. */
+internal const val SEARCH_LIMIT = 40
+
+/** Les spots qui représentent une région sur sa tuile : [TILE_SAMPLE] au plus, les plus éloignés les uns des autres. */
+internal fun tileSample(spots: List<SurfSpotItem>, count: Int = TILE_SAMPLE): List<String> {
+    if (spots.size <= count) return spots.map { it.name }
+    val kept = mutableListOf(spots.first())
+    while (kept.size < count) {
+        kept.add(spots.filter { it !in kept }.maxBy { s -> kept.minOf { distanceKm(it.latitude, it.longitude, s.latitude, s.longitude) } })
+    }
+    return kept.map { it.name }
+}
+
+/** Regroupe des spots voisins (moins de [SPOT_SHARE_KM] du premier du groupe) pour ne demander qu'une prévision par groupe. */
+internal fun shareScanPoints(spots: List<SurfSpotItem>): List<List<SurfSpotItem>> {
+    val groups = mutableListOf<MutableList<SurfSpotItem>>()
+    for (spot in spots) {
+        val near = groups.firstOrNull { distanceKm(it[0].latitude, it[0].longitude, spot.latitude, spot.longitude) < SPOT_SHARE_KM }
+        if (near != null) near.add(spot) else groups.add(mutableListOf(spot))
+    }
+    return groups
+}
+
 /**
  * Les conditions de l'heure en cours à un spot, pour la page « Spots » et la carte d'une région. [score] et [color] : le calcul
  * de la vue semaine (niveau du profil, houle, vent) ; [score] vaut -1 quand c'est trop gros.

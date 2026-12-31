@@ -1,5 +1,10 @@
 # À faire
 
+## Liste complète des spots (31 décembre, `docs/SPOTS_AJOUTES.md`)
+- Comparer les différences de prévision entre spots (demande du propriétaire).
+- Trancher les doublons douteux et déplacer Siouville, Saint-Tugen, Tronoën et Hourtin si le propriétaire le veut.
+- Vérifier les orientations douteuses, et la fluidité sur téléphone des cartes chargées (Landes, Finistère Sud, Pays basque).
+
 ## Spots ajoutés le 31 décembre (`docs/SPOTS_AJOUTES.md`)
 - Alléger la liste (doublons probables : Tarnos, Boucau et La Digue ; Biscarrosse et ses deux plages).
 - Recaler sur photo les positions approchées, vérifier les orientations lues sur la photo, placer les 33 spots restants.
