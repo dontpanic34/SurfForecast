@@ -113,7 +113,9 @@ fun DailyTimelineCard(
     // Vue Nouveau : les planches des sessions proches pour une heure ; null = pas d'affichage.
     boardsFor: ((HourlyUiModel) -> List<CloseBoard>)? = null,
     // Simple : choisir un autre jour depuis la ligne des 7 jours ; null = pas de ligne.
-    onSelectDate: ((LocalDate) -> Unit)? = null
+    onSelectDate: ((LocalDate) -> Unit)? = null,
+    // La dernière mesure de la bouée la plus proche : la bouée au loin de la vue du ciel.
+    buoy: BuoyReading? = null
 ) {
     if (groupedByDate.isEmpty()) return
 
@@ -195,7 +197,7 @@ fun DailyTimelineCard(
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
                     spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
-                    approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }
+                    approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }, buoy = buoy
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {

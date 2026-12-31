@@ -1555,7 +1555,8 @@ fun DynamicCardsSection(
                                 motivationLabel = ToleranceSettings.label(viewModel.toleranceMode),
                                 onMotivationSelect = { viewModel.setTolerance(it) },
                                 shoreSpotName = spotName.takeIf { it.isNotBlank() },
-                                onSelectDate = onSelectDate
+                                onSelectDate = onSelectDate,
+                                buoy = viewModel.buoyReading
                             )
                         }
                         "surf" -> {

@@ -1,5 +1,10 @@
 package com.surfcast.surfforecast
 
+import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.TimeZone
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.animation.core.Animatable
@@ -249,7 +254,7 @@ private val BOARD_GAP = 11.dp
 internal fun Day3DScene(
     dayJson: String, printJson: String, town: String, hourly: HourlyUiModel, best: Pair<Int, Int>?,
     windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float,
-    spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit
+    spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit, buoy: BuoyReading? = null
 ) {
     // Quitter la page ou changer d'affichage referme le réglage en cours.
     DisposableEffect(Unit) { onDispose { Scene3D.editing = null; Scene3D.rect = null } }
@@ -293,6 +298,13 @@ internal fun Day3DScene(
         else if (host != null && threeD) host(dayJson, hourly.rawTime.hour, Modifier.fillMaxSize())
         else SceneBackdrop(Scene3D.sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset, full = true)
         LaunchedEffect(minZoom, threeD) { if (threeD) Sea3DHost.zoom(max(Scene3D.zoom, minZoom)) }
+
+        // La bouée la plus proche, au loin : des chiffres secondaires, qu'on ne voit qu'en la touchant.
+        val far = buoy?.takeIf { threeD && town.isNotEmpty() }
+        LaunchedEffect(far, threeD) { if (threeD) Sea3DHost.buoy(if (far == null) -1.0 else far.period ?: 8.0) }
+        var buoyOpen by remember(far?.buoy) { mutableStateOf(false) }
+        val at = Sea3DHost.buoyAt
+        if (far != null && at != null) BuoyOnSea(far, at, wPx, hPx, buoyOpen) { buoyOpen = !buoyOpen }
 
         SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, onDetail = { detail = !detail })
 
@@ -353,6 +365,31 @@ internal fun Day3DScene(
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = d(200f)).clip(RoundedCornerShape(50)).background(Color(0xCC0B1624))
                 .clickable { Scene3D.resetItems(); Scene3D.editing = null }.padding(horizontal = 12.dp, vertical = 4.dp)
         )
+    }
+}
+
+/** La zone à toucher sur la bouée (plus large que son dessin) et, ouverte, sa bulle de deux lignes juste dessous. */
+@Composable
+private fun BuoyOnSea(b: BuoyReading, at: Offset, wPx: Float, hPx: Float, open: Boolean, onTap: () -> Unit) {
+    val half = with(LocalDensity.current) { 22.dp.toPx() }
+    Box(modifier = Modifier.offset { IntOffset((at.x * wPx - half).roundToInt(), (at.y * hPx - half).roundToInt()) }.size(44.dp).clickable(onClick = onTap))
+    if (!open) return
+    val local = b.timeUtc.toInstant(TimeZone.UTC).toLocalDateTime(TimeZone.currentSystemDefault())
+    val values = listOfNotNull(
+        oneDecimal(b.significantHeight).replace('.', ',') + " m", b.period?.let { "${it.roundToInt()} s" }, b.direction?.let { rose16(it.toFloat()) }
+    ).joinToString(" · ")
+    Column(
+        modifier = Modifier.layout { m, c ->
+            val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
+            val x = (at.x * wPx - p.width / 2f).coerceIn(0f, (wPx - p.width).coerceAtLeast(0f))
+            layout(p.width, p.height) { p.place(x.roundToInt(), (at.y * hPx + 14.dp.toPx()).roundToInt()) }
+        }.clip(RoundedCornerShape(10.dp)).background(Color(0xD60A202E)).border(1.dp, Color(0x732F6A7A), RoundedCornerShape(10.dp))
+            .clickable(onClick = onTap).padding(horizontal = 10.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(values, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = Color.White, maxLines = 1)
+        Text("${b.buoy.name} · ${b.distanceKm} km · ${local.hour} h ${local.minute.toString().padStart(2, '0')}",
+            fontSize = 10.5.sp, lineHeight = 14.sp, color = Color(0xFF9FB0BB), maxLines = 1)
     }
 }
 

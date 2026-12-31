@@ -27,6 +27,10 @@ object Sea3DHost {
     var zoom: (Float) -> Unit = {}
     /** Vue du ciel : pivoter la caméra autour du bord de plage (radians). */
     var turn: (Float) -> Unit = {}
+    /** La bouée au loin en vue du ciel : sa période en secondes, qui rythme son balancement ; négatif : pas de bouée. */
+    var buoy: (Double) -> Unit = {}
+    /** Où elle est dessinée, en parts de la scène (0 à 1) ; null tant qu'elle n'est pas visible. */
+    var buoyAt by mutableStateOf<androidx.compose.ui.geometry.Offset?>(null)
 }
 
 /** Un bloc que la personne déplace et agrandit : son centre en millièmes de la scène (-1 : sa place d'origine) et sa taille en %. */
