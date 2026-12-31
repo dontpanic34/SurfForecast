@@ -26,14 +26,14 @@ function poser([dist, f, image]) {
   .o{position:fixed;font-family:B;color:#eef6fa;z-index:99}`;
   document.head.append(css);
   // La bouée : un point de la mer, loin vers l'horizon. Image générée par le propriétaire (bouee.png).
-  const M = window.__MV, p = [-190, 1, 850, 1], q = [0, 1, 2, 3].map(r => p.reduce((t, v, c) => t + M[c * 4 + r] * v, 0));
+  const M = window.__MV, p = [-240, 1, 1150, 1], q = [0, 1, 2, 3].map(r => p.reduce((t, v, c) => t + M[c * 4 + r] * v, 0));
   const box = document.getElementById('sky').parentElement.querySelector('canvas:not(#sky)')?.getBoundingClientRect() || { left: 0, top: 0, width: innerWidth, height: innerHeight };
   const cv = document.getElementById('mer').getBoundingClientRect();
   const x = cv.left + (q[0] / q[3] + 1) / 2 * cv.width, y = cv.top + (1 - q[1] / q[3]) / 2 * cv.height;
   const b = document.createElement('div'); b.className = 'o'; b.id = 'bouee';
-  b.style.cssText = `left:${x - 7}px;top:${y - 15}px;width:14px;height:18px`;
-  b.innerHTML = `<div style="position:absolute;left:-2px;top:15px;width:18px;height:4px;border-radius:50%;background:rgba(234,246,250,.5);filter:blur(.6px)"></div>
-    <img src="${image}" style="position:absolute;left:0;bottom:2px;width:14px;filter:saturate(.85)">`;
+  b.style.cssText = `left:${x - 5.5}px;top:${y - 12}px;width:11px;height:15px`;
+  b.innerHTML = `<div style="position:absolute;left:-1.5px;top:12px;width:14px;height:3px;border-radius:50%;background:rgba(234,246,250,.5);filter:blur(.6px)"></div>
+    <img src="${image}" style="position:absolute;left:0;bottom:2px;width:11px;filter:saturate(.85)">`;
   document.body.append(b);
   console.log('bouee', Math.round(x), Math.round(y));
   const c = document.createElement('div'); c.className = 'o';
