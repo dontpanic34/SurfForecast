@@ -24,7 +24,18 @@ def etend(a):
 # hauteur dessinee (pixels) : de plus en plus serree, pour que la crete ne depasse jamais l'horizon
 HAUT={.5:52,1:105,1.5:142,2:152,2.5:172,3:191,3.5:210}
 # La signature de chaque vent, dessinee sur l'eau libre : traits plus grands vers le bord. dx, dy : sens du trait ; blanc : part de traits clairs ; mout : moutons.
-STYLE={'offleger':(130,20,0,.3,0),'offfort':(1000,13,0,.1,0),'traversfort':(0,1,0,0,30),'on':(120,12,2,.3,26),'onfort':(260,13,4,.3,85)}
+STYLE={}   # plus aucun trait dessine par le code : l'eau vient de la planche eaux.jpg
+# bande de la planche (haut), miroir, contraste, part de la bande gardee (petit = rides plus grosses)
+EAUX={'travers':(36,0,1,1),'traversfort':(315,0,1,1),'offleger':(594,0,.85,1),'offfort':(594,1,1.3,1),'on':(873,0,.9,1),'onfort':(873,1,1.05,1)}
+def mer(e,cle):   # e : decor plat 800x500 ; pose le plan d'eau genere entre l'horizon et l'ecume du bord
+    if cle not in EAUX:return e
+    y,mi,ct,pa=EAUX[cle];b=Image.open('eaux.jpg').convert('RGB').crop((39,y+3,825,y+239))
+    if mi:b=b.transpose(Image.FLIP_LEFT_RIGHT)
+    q=np.array(b.resize((800,262),3),float);a=np.array(e.convert('RGBA'),float);z=a[90:352,:,:3]
+    fl=lambda v:np.stack([np.array(Image.fromarray(v[...,k].astype('uint8')).filter(ImageFilter.GaussianBlur(40)),float) for k in range(3)],2)
+    lq=fl(q);q=(q-lq)*ct+lq*.55+fl(z)*.45                      # teinte accordee au reste du dessin
+    m=np.clip((262-np.arange(262))/22,0,1)[:,None,None];a[90:352,:,:3]=z*(1-m)+q*m
+    return Image.fromarray(a.clip(0,255).round().astype('uint8'),'RGBA')
 def texture(eau,cle):
     if cle not in STYLE:return eau
     n,l,dy,bl,mt=STYLE[cle];k=2;c=Image.new('RGBA',(W*k,540*k),(0,0,0,0));d=ImageDraw.Draw(c);g=np.random.default_rng(len(cle)*7+n)
@@ -101,7 +112,7 @@ if __name__=='__main__':
     for j,(cle,nom,pt,gr) in enumerate(VENTS):
         if qui and cle not in qui:continue
         # mer plate : l'eau de ce vent, sans aucune vague
-        e=S[pt][6];p=texture(etend(e),cle);p=np.dstack([p,np.where(np.arange(H)[:,None]<HB,0,255.)*np.ones((1,W))]);e=efface(Image.fromarray(p.round().clip(0,255).astype('uint8'),'RGBA').crop((0,0,W,780)).resize((800,500),3));v=Image.new('L',(800,500),0);ImageDraw.Draw(v).rectangle((488,334,566,368),fill=255);e.paste(e.crop((92,0,800,500)),(0,0),v.filter(ImageFilter.GaussianBlur(5)).crop((0,0,708,500)));e.save(f'serie/{cle}-00.webp',quality=76)
+        e=S[pt][6];p=texture(etend(e),cle);p=np.dstack([p,np.where(np.arange(H)[:,None]<HB,0,255.)*np.ones((1,W))]);e=efface(Image.fromarray(p.round().clip(0,255).astype('uint8'),'RGBA').crop((0,0,W,780)).resize((800,500),3));v=Image.new('L',(800,500),0);ImageDraw.Draw(v).rectangle((488,334,566,368),fill=255);e.paste(e.crop((92,0,800,500)),(0,0),v.filter(ImageFilter.GaussianBlur(5)).crop((0,0,708,500)));mer(e,cle).save(f'serie/{cle}-00.webp',quality=80)
         if 'plat' in qui:continue
         for i,m in enumerate(T):
             im=scene(pt,gr,m,cle);efface(im.crop((0,0,W,780)).resize((800,500),3)).save(f'serie/{cle}-{int(m*10):02d}.webp',quality=76)
