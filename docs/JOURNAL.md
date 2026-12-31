@@ -923,3 +923,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 31 décembre : maquette carte Europe : chiffres côtiers remplacés par ceux des 12 spots, côté terre. Rien en ligne.
 - 31 décembre : maquette carte Europe : vue Europe allégée à 6 spots. Rien en ligne.
 - 31 décembre : maquette carte Europe : bouton de zoom x1 à x4, Sagres ajouté, forêts de Galice et du nord de l'Espagne plus colorées comme de la mer. Vue Espagne : spots du nord de nouveau visibles en partie. Rien en ligne.
+- 31 décembre : maquette carte Europe : vue x1 recentrée sur l'Atlantique, légende en tiroir à gauche (fermée au départ), outils à droite sur la vue Europe. Rien en ligne.
