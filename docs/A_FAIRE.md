@@ -14,7 +14,7 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
 ## Spot sans webcam, vue Nouveau (31 décembre)
 - Demandé par lui : les boutons à droite, pas dans l'en-tête.
 - **A validée** (boutons sur la scène), avec « Où surfer » comme avec webcam.
-- Scène trop haute à son goût : A1 ou A2 à choisir (`docs/refonte-suite/sans-webcam/maquette-2.png`). Pas codé.
+- **A2 choisie** (`docs/refonte-suite/sans-webcam/maquette-2.png` : scène nettement plus basse). **À coder**, après son « go ».
 
 ## Secteurs et spots français (31 décembre)
 - Demandé par lui : **essais réels** ; dans un même secteur, les spots qui ont les mêmes prévisions sont regroupés en un seul (partout, Bretagne comprise).

@@ -947,3 +947,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Maquette de la bouée : son image détourée (`bouee.png`) remplace le dessin provisoire. Pas validée, rien codé.
 - Bouée dans la vue du ciel : go sur la maquette ; codée (`bouee-3d.patch`), compilée et testée. Pas sur `unified`, pas en APK.
 - Bouée : rapprochée un peu à sa demande (maquette et correctif). Pas en APK.
+- Spot sans webcam : maquette A2 validée. Pas codée.

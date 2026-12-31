@@ -31,7 +31,7 @@ Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche re�
 Code prêt dans `docs/refonte-suite/bouee-3d/bouee-3d.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index`). Compilation Android et web et tests verts. **Ni poussé sur `unified` ni en APK** : attend son accord pour l'APK. Le site n'a pas la 3D. Bulle et toucher non essayés sur un téléphone.
 
 ## Spot sans webcam (vue Nouveau)
-Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **A validée par lui**, avec « Où surfer » parmi les boutons comme avec webcam. Il trouve la scène trop haute sans webcam : `maquette-2.png` propose A1 / A2 (scène plus basse, heures et semaine remontées), **pas validé**. Rien codé. `maquette.js` fabrique `maquette-2.png` ; la version qui fabrique `maquette.png` est au commit 1e3783d.
+Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **A validée par lui**, avec « Où surfer » parmi les boutons comme avec webcam. Il trouve la scène trop haute sans webcam : **Il a choisi A2** (`maquette-2.png`, colonne de droite : scène d'environ 275 dp au lieu de 398, heures et semaine remontées et agrandies). Rien codé, pas d'APK : attendre son « go » pour coder. `maquette.js` fabrique `maquette-2.png` ; la version qui fabrique `maquette.png` est au commit 1e3783d.
 
 ## État au 31 décembre, 17 h 30 UTC : tout ce qui est lancé ou en attente
 Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien relancer sans son accord.
