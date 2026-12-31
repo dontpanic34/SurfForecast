@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## 31 décembre : boutons à côté de la webcam
+
+État : codé, pas d'APK, pas en ligne, pas vu sur téléphone.
+
+- Accord du propriétaire (« A avec le globe »).
+- Les quatre boutons (Réglages, Où surfer, Carnet, Thème) deviennent quatre touches encadrées, en léger relief, sur toute la hauteur de la colonne (`CamRail.kt`). Le bloc uni disparaît.
+- « Où surfer » : une mappemonde remplace la vague, dans cette colonne seulement ; point orange conservé.
+- Mêmes fonctions, même place, même largeur.
+
 ## 31 décembre : vues décalées corrigées, puis APK
 État : dans l'APK `surflog-apk-1029` (`unified` = `f6a36dfb`), demandé par le propriétaire (« Corrige puis lance tout l'apk »). Rien vu sur téléphone.
 - 22 vues refaites pour que la photo suive l'orientation du spot, sans changer d'endroit ni d'orientation : L'Amélie, Le Gurp, Hourtin, Le Porge, La Jenny, Le Grand Crohot, Le Truc Vert, Le Cap Ferret, La Salie, Vielle-Saint-Girons, Moliets, Messanges, Capbreton, Seignosse, Anglet, Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye, La Tranche-sur-Mer, Quiberon, Porspoder. Capbreton reste à 300°.
