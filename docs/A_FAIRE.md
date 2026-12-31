@@ -25,6 +25,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Carnet, liste des sessions (validée) : filtres gardés, jours avec majuscule, direction de la houle en degrés, marée précise (« 2 h avant marée haute », coef), kJ gardés, « Sauvegarder » et « Restaurer » en bas. Au code : l’heure par rapport à la marée n’est pas enregistrée aujourd’hui (seulement la phase et le coef).
   - Règle : les infos secondaires (degrés, kJ, coef…) restent visibles mais en petit et grisé ; la taille et la période sont les infos principales.
   - « Mon matériel » (maquette à valider) : page pleine. « Je la sors » et le réglage « Planche du jour » disparaissent. La planche proposée (tirée des sessions proches) s’affiche seulement dans l’encart motivation : son nom et une jauge de ressemblance de la largeur du nom, sans explication ; rien sans session proche (à valider). La mention « restent sur ton appareil » est retirée.
+  - Encart motivation (maquette à valider) : jusqu’à 3 planches avec leur jauge à la place des heures de soleil ; une phrase longue passe avant les planches. Lever et coucher écrits dans la bande dorée ; l’heure ronde qui les gêne disparaît.
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
