@@ -12,7 +12,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Demandé sur les maquettes : supprimer complètement « Ouvrir dans Brave » (pas encore fait dans le code) ; une photo de vague par niveau de profil ; dans le carnet, plus de détail de la dernière session, seulement la ligne des sessions ; à la place du coefficient, la marée où il surfe le plus (basse, mi-marée, haute).
   - Règle pour chaque page : moins d’infos, seulement ce qui est pertinent.
   - Carnet : « pas mal du tout ». Matériel et planches se gèrent depuis le carnet.
-  - Réglages : retirer « Où surfer » et « Matériel » ; un seul mot pour le widget ; sources, leçons et le reste dans « Plus de réglages » (maquette à valider) ; la langue reste visible.
+  - Réglages : retirer « Où surfer » et « Matériel » ; un seul mot pour le widget ; sources, leçons et le reste dans « Plus de réglages » (validé en maquette) ; la langue reste visible.
   - Affichage : la vue simple en premier, et renommer les deux choix en « Nouveau » et « Classique » (validé).
   - « Comprendre » et « Visite guidée » restent sur la page principale des réglages.
   - Réglages validés en trois blocs : affichage et langue ; Comprendre et Visite guidée ; Widget et Plus de réglages.
@@ -24,8 +24,10 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Règle : pour « on peut dérouler », toujours un chevron au trait, jamais la petite flèche pleine (▾).
   - Carnet, liste des sessions (validée) : filtres gardés, jours avec majuscule, direction de la houle en degrés, marée précise (« 2 h avant marée haute », coef), kJ gardés, « Sauvegarder » et « Restaurer » en bas. Au code : l’heure par rapport à la marée n’est pas enregistrée aujourd’hui (seulement la phase et le coef).
   - Règle : les infos secondaires (degrés, kJ, coef…) restent visibles mais en petit et grisé ; la taille et la période sont les infos principales.
-  - « Mon matériel » (maquette à valider) : page pleine. « Je la sors » et le réglage « Planche du jour » disparaissent. La planche proposée (tirée des sessions proches) s’affiche seulement dans l’encart motivation : son nom et une jauge de ressemblance de la largeur du nom, sans explication ; rien sans session proche (à valider). La mention « restent sur ton appareil » est retirée.
-  - Encart motivation (maquette à valider) : jusqu’à 3 planches avec leur jauge à la place des heures de soleil ; une phrase longue passe avant les planches. Lever et coucher écrits dans la bande dorée ; l’heure ronde qui les gêne disparaît. L’heure sélectionnée passe toujours devant : si elle gêne le lever ou le coucher, celui-ci s’efface.
+  - « Mon matériel » (validé en maquette) : page pleine. « Je la sors » et le réglage « Planche du jour » disparaissent. La planche proposée (tirée des sessions proches) s’affiche seulement dans l’encart motivation : son nom et une jauge de ressemblance de la largeur du nom, sans explication ; rien sans session proche. La mention « restent sur ton appareil » est retirée.
+  - Encart motivation (validé en maquette) : jusqu’à 3 planches avec leur jauge à la place des heures de soleil ; une phrase longue passe avant les planches. Lever et coucher écrits dans la bande dorée ; l’heure ronde qui les gêne disparaît. L’heure sélectionnée passe toujours devant : si elle gêne le lever ou le coucher, celui-ci s’efface.
+  - Tes icônes partout (vue Nouveau refaite avec) : validé. Rien n’est codé.
+  - Reste à maquetter : Où surfer, comparaison des niveaux du profil, visite guidée avec les favoris, formulaire de planche, sous-pages des réglages, thème clair.
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
