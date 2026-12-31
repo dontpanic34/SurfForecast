@@ -10,7 +10,25 @@
   "buoys": {
     "03302": {"name": "Cap Ferret", "lat": 44.6525, "lon": -1.4467},
     "06403": {"name": "Saint-Jean-de-Luz", "lat": 43.4083, "lon": -1.6817},
-    "02911": {"name": "Les Pierres Noires", "lat": 48.2903, "lon": -4.9683}
+    "02911": {"name": "Les Pierres Noires", "lat": 48.2903, "lon": -4.9683},
+    "02922": {"name": "02922", "lat": 48.7283, "lon": -4.0717},
+    "05602": {"name": "05602", "lat": 47.285, "lon": -3.285},
+    "04403": {"name": "04403", "lat": 47.2398, "lon": -2.7805},
+    "08505": {"name": "08505", "lat": 46.9238, "lon": -2.4679},
+    "08504": {"name": "08504", "lat": 46.8332, "lon": -2.295},
+    "01705": {"name": "01705", "lat": 45.61, "lon": -1.0317},
+    "08002": {"name": "08002", "lat": 50.25, "lon": 1.3353},
+    "05008": {"name": "05008", "lat": 49.6941, "lon": -1.6214},
+    "07609": {"name": "07609", "lat": 49.475, "lon": 0.0842},
+    "03001": {"name": "03001", "lat": 43.411, "lon": 4.1625},
+    "03404": {"name": "03404", "lat": 43.3713, "lon": 3.7771},
+    "01305": {"name": "01305", "lat": 43.2083, "lon": 5.23},
+    "01102": {"name": "01102", "lat": 43.0097, "lon": 3.0861},
+    "08302": {"name": "08302", "lat": 42.9667, "lon": 6.2048},
+    "01101": {"name": "01101", "lat": 42.9167, "lon": 3.125},
+    "06601": {"name": "06601", "lat": 42.4895, "lon": 3.1677},
+    "02B05": {"name": "02B05", "lat": 42.2617, "lon": 9.6433},
+    "02A01": {"name": "02A01", "lat": 41.3226, "lon": 8.8775}
   },
   "wave_models": {"MF-WAM": "meteofrance_wave", "ECMWF": "ecmwf_wam", "GFS": "ncep_gfswave016", "DWD-EWAM": "dwd_ewam", "DWD-GWAM": "dwd_gwam"},
   "wx_models": {"AROME_HD": "meteofrance_arome_france_hd", "AROME": "meteofrance_arome_france", "ARPEGE": "meteofrance_arpege_europe", "ECMWF": "ecmwf_ifs025", "GFS": "gfs_seamless"}

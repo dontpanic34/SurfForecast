@@ -57,6 +57,19 @@ def collect_models(spot):
     return out
 
 
+def collect_buoy_models():
+    """Les mêmes modèles de vagues à l'emplacement de chaque bouée : pour les classer contre la mesure. Une seule demande pour toutes."""
+    codes, models = list(CFG["buoys"]), CFG["wave_models"]
+    url = ("https://marine-api.open-meteo.com/v1/marine?latitude=%s&longitude=%s&hourly=wave_height,wave_period,wave_direction&models=%s&forecast_days=%d&timezone=GMT"
+           % (",".join(str(CFG["buoys"][c]["lat"]) for c in codes), ",".join(str(CFG["buoys"][c]["lon"]) for c in codes), ",".join(models.values()), DAYS))
+    out = {}
+    for code, r in zip(codes, get(url)):
+        h = r["hourly"]
+        out[code] = {"time": h["time"], "wave": {name: {v: s for v in ("wave_height", "wave_period", "wave_direction")
+                     if (s := series(h, v, api, len(models))) is not None and any(x is not None for x in s)} for name, api in models.items()}}
+    return out
+
+
 def collect_buoy(code):
     """Candhis n'a pas d'API : les mesures sont dans la page de la station (heures en UTC)."""
     token = base64.b64encode(f"camp={code}".encode()).decode()
@@ -101,7 +114,7 @@ def main():
             print(f"! bouée {code} : {e}", file=sys.stderr)
             return code, None
 
-    codes = sorted({s["buoy"] for s in CFG["spots"]})
+    codes = sorted({s["buoy"] for s in CFG["spots"]} | set(CFG["buoys"]))   # toutes les bouées, pour juger les modèles
     with cf.ThreadPoolExecutor(max_workers=6) as pool:
         spot_jobs = [pool.submit(one_spot, s) for s in CFG["spots"]]
         buoy_jobs = [pool.submit(one_buoy, c) for c in codes]
@@ -113,6 +126,10 @@ def main():
             k, v = j.result()
             if v:
                 run["buoys"][k] = v
+    try:
+        run["buoy_models"] = collect_buoy_models()
+    except Exception as e:
+        print(f"! modèles aux bouées : {e}", file=sys.stderr)
     if not run["spots"]:
         sys.exit("aucun spot relevé")
     folder = os.path.join(out_dir, "runs", now.strftime("%Y-%m-%d"))

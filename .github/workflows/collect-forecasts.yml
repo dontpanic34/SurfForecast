@@ -2,7 +2,7 @@ name: Collecte des prévisions et des bouées
 
 # Relève, quatre fois par jour, les prévisions de chaque modèle et la mesure des bouées, pour comparer ensuite le prévu et le réel.
 # Les relevés sont rangés dans la branche `data` (data/runs/AAAA-MM-JJ/HHZ.json.gz), à part du code.
-# Sources : Open-Meteo (CC BY 4.0), Candhis, Cerema (Etalab 2.0) et les stations Météo-France (licence ouverte, clé dans le secret METEOFRANCE_API_KEY).
+# Sources : Météo-France / Shom (WW3 côtier), Copernicus Marine (IBI), Open-Meteo (CC BY 4.0), Candhis, Cerema (Etalab 2.0) et les stations Météo-France (licence ouverte, clé dans le secret METEOFRANCE_API_KEY).
 on:
   schedule:
     - cron: "17 2,8,14,20 * * *"
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout (scripts)
         uses: actions/checkout@v4
@@ -46,6 +46,26 @@ jobs:
           METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
         continue-on-error: true
         run: python3 scripts/collect/observations.py ../data-wt/data
+
+      - name: Relever la houle côtière WW3 (Météo-France / Shom, Licence Ouverte 2.0)
+        # Un échec ici ou à IBI ne doit pas empêcher d'enregistrer le reste.
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install -q numpy h5py
+          python3 scripts/collect/ww3.py ../data-wt/data
+
+      - name: Relever IBI (Copernicus Marine), prévision du jour
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          COPERNICUSMARINE_USERNAME: ${{ secrets.COPERNICUSMARINE_USERNAME }}
+          COPERNICUSMARINE_PASSWORD: ${{ secrets.COPERNICUSMARINE_PASSWORD }}
+        run: |
+          jour=$(date -u +%F); fin=$(date -u -d "+5 days" +%F)
+          [ -f "../data-wt/data/ibi/${jour}_${fin}.json.gz" ] && exit 0   # une fois par jour suffit
+          pip install -q copernicusmarine
+          python3 scripts/collect/ibi.py ../data-wt/data "$jour" "$fin"
 
       - name: Enregistrer
         run: |
