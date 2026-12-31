@@ -78,7 +78,7 @@ object Scene3D {
     var soloRoomDp by mutableStateOf(560f)
     /** La courbe des heures choisie avec la poignée ; 0 : le partage de départ ([soloSplit]). */
     var soloCurvesDp by mutableStateOf(0f)
-    val solo: SoloSizes get() = soloSplit(soloRoomDp, soloCurvesDp)
+    internal val solo: SoloSizes get() = soloSplit(soloRoomDp, soloCurvesDp)
 
     /** Le fond 3D est affiché (page Jour de l'affichage Simple). */
     val active: Boolean get() = SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day" && SkyGraphSettings.simpleBg == "3"
