@@ -13,6 +13,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Règle pour chaque page : moins d’infos, seulement ce qui est pertinent.
   - Carnet : « pas mal du tout ». Matériel et planches se gèrent depuis le carnet.
   - Réglages : retirer « Où surfer » et « Matériel » ; un seul mot pour le widget ; sources, leçons et le reste dans « Plus de réglages » (maquette à valider) ; la langue reste visible.
+  - Affichage : la vue simple en premier, et renommer les deux choix (proposé : « Nouveau » et « Classique », à valider).
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
