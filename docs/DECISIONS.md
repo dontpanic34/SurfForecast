@@ -232,3 +232,4 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 ## Vue 2D : personnages (31 décembre, dit par le propriétaire)
 - Parapluie sans planche **validé** : dès qu'il pleut (pluie ou orage), une des six poses au hasard.
 - Tout ce qu'on ajoute en surfeurs et personnages est **aléatoire mais cohérent** avec les conditions (taille, vent, météo, heure).
+- **Une même heure doit pouvoir montrer plusieurs scènes** : nouveau tirage à chaque affichage, pas une scène fixe par heure.
