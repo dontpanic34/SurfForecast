@@ -1,7 +1,7 @@
 # Journal des modifications
 
 ## Positions et orientations des spots de France corrigées (31 décembre 2026)
-- Demande du propriétaire. Les 403 spots mesurés sur le trait de côte de l'IGN et regardés sur la photo aérienne : 98 déplacés, 107 orientations changées. Tableaux, méthode et cas incertains : `docs/SPOTS_AJOUTES.md` ; mesure à relancer avec `scripts/spots/mesure.py`.
+- Demande du propriétaire. Les 403 spots mesurés sur le trait de côte de l'IGN et regardés sur la photo aérienne : 98 déplacés, 109 orientations changées. Angles recoupés avec les mesures de la session du tri (`expositions.csv`). Tableaux, méthode et cas incertains : `docs/SPOTS_AJOUTES.md` ; mesure à relancer avec `scripts/spots/mesure.py`.
 - La Sud : 288 m plus au sud-ouest, sur la plage face à la Fédération française de surf, au nord de la digue ; 285° → 290°. Notre Dame : entre La Sud et la digue, 270° → 290°. Capbreton : sur le sable (203 m), 300° → 285° (mesuré 287°).
 - Plus gros déplacements : Les Dunes (6,2 km, à Brétignolles), Hourtin (4,3 km, à Hourtin-Plage), Siouville (2,6 km), Sainte-Barbe (Morbihan), Tronoën, Dieppe, L'Amélie. Plus gros angles : La Napoule, Pors Théolen, Lesconil, La Mine, Kersiguénou, Dieppe, Wimereux, Renécros.
 - Vues du ciel en 3D : 17 photos refaites pour suivre le nouvel angle (Le Verdon, Soulac, L'Amélie, Le Gurp, Hourtin, Le Cap Ferret, La Salie, Moliets, Seignosse, Capbreton, Biarritz, Hendaye, Jard-sur-Mer, La Tranche-sur-Mer, Gâvres, Morgat, Porspoder), avec l'IGN seul (`ign_seul.py`). Porspoder montre toujours le bourg.

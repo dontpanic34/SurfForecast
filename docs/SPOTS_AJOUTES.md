@@ -6,7 +6,7 @@ Les tables ci-dessous donnent les valeurs après la correction du 31 décembre. 
 
 ## Correction des positions et des orientations (31 décembre 2026)
 
-Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limite_terre_mer`, haut de plage) sur 300 m, 600 m, 1,2 km et 2,4 km, puis regardés un par un sur la photo aérienne. 98 spots déplacés, 107 orientations changées (scripts : `scripts/spots/`).
+Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limite_terre_mer`, haut de plage) sur 300 m, 600 m, 1,2 km et 2,4 km, puis regardés un par un sur la photo aérienne. 98 spots déplacés, 109 orientations changées (scripts : `scripts/spots/`).
 
 - Orientation = direction que regarde la plage, arrondie à 5°, sur 1,2 km (300 à 600 m pour une anse) ; changée quand l'écart est d'environ 5° ou plus. L'orientation compte pour le vent sur la vague : pointe = milieu entre ses deux versants ; anse fermée = axe de son ouverture ; plage près d'une jetée = portion sans ouvrage.
 - Position : point ramené au haut de la plage quand il était dans les terres, dans l'eau ou sur une autre plage. Un point déjà sur la bonne plage n'a pas bougé.
@@ -128,6 +128,7 @@ Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limi
 | Spot | Avant | Après |
 |---|---|---|
 | Pors Théolen | 0° | 325° |
+| La Roya | 0° | 35° |
 | Wimereux | 310° | 280° |
 | La Courance | 160° | 185° |
 | Toulhars | 130° | 155° |
@@ -136,9 +137,8 @@ Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limi
 | Le Tréport | 330° | 310° |
 | La Fontaine | 120° | 140° |
 | Les Arnettes | 200° | 220° |
-| La Roya | 0° | 20° |
 | Sagone | 225° | 205° |
-| L'Uhabia | 335° | 320° |
+| L'Uhabia | 335° | 315° |
 | Royan Grande Plage | 215° | 230° |
 | La Falaise | 240° | 225° |
 | Véryac'h | 165° | 180° |
@@ -165,6 +165,7 @@ Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limi
 | Le Cap Saint-Louis | 195° | 185° |
 | La Madrague (Saint-Cyr-sur-Mer) | 275° | 285° |
 | Campomoro | 20° | 10° |
+| Le Liamone | 270° | 260° |
 | Soulac | 305° | 300° |
 | Moliets | 290° | 285° |
 | La Gravière | 270° | 275° |
@@ -187,8 +188,9 @@ Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limi
 | Les Chalets | 115° | 120° |
 | L'Ayguade | 135° | 130° |
 | L'Ostriconi | 300° | 295° |
-| Le Liamone | 270° | 265° |
 | Roccapina | 180° | 185° |
+| Trouville | 305° | 310° |
+| Calvi | 0° | 355° |
 
 ## Deuxième ajout du 31 décembre : toute la liste (403 spots en France)
 
