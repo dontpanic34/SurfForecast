@@ -21,6 +21,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - Favoris : pas d’étoile en haut. Au départ, trois places vides ; un spot choisi prend la première place libre. Sinon, étoile à remplir sur la carte (validé). 3 favoris au lieu de 5 ; au-delà, demander lequel remplacer. Gestion (retrait, ordre) validée. À régler au codage : les personnes qui en ont déjà 4 ou 5.
   - Vue Nouveau : sous le nom de chaque favori (en haut), les conditions de ce soir : houle en couleur et vent, sur une ligne, favoris séparés par des filets fins (validé). Place à prendre sur la webcam.
   - Carnet : l’emoji 💪 remplacé par une icône au trait (fait sur la maquette). « Ajouter une session » en page pleine (maquette à valider).
+  - Règle : pour « on peut dérouler », toujours un chevron au trait, jamais la petite flèche pleine (▾).
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
