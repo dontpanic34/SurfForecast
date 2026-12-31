@@ -24,7 +24,7 @@ Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien rela
 **Tâches planifiées** : toutes désactivées, dont l'observation Montalivet de 12 h 41.
 
 ## Maquette carte Europe (31 décembre)
-- Sources et images : `docs/refonte-suite/europe/` ; demandes dans `DEMANDES.md`. Barre de temps à vitesses, choix houle / période / vent, échelle façon Surfline et chiffres au large fixes, spots repères avec leur chiffre sur la vue Europe : faits dans la maquette, pas validés, rien de codé.
+- Sources et images : `docs/refonte-suite/europe/` ; demandes dans `DEMANDES.md`. Barre de temps à vitesses, choix houle / période / vent, échelle façon Surfline et chiffres au large fixes, 6 spots repères avec leur chiffre sur la vue Europe : faits dans la maquette, pas validés, rien de codé.
 - Reste : vrai vent sur la mer (`python3 vent.py` puis `node build.js`, hôtes `api.open-meteo.com` et `data.geopf.fr` autorisés) ; reposer les trois points « Proposé, sans réponse ».
 
 ## Secteurs et spots français (31 décembre)

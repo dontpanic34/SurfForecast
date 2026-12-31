@@ -95,10 +95,8 @@ const ZONES=[["Irlande",52.5,-15],["Gascogne",45.6,-5.8],["Large Galice",45,-13]
 function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<125||y>H-110||(x<85&&y>H-290))continue;text(MODES[mode].fmt(MODES[mode].val(lat,lon,t)),x,y+5,15,800,"#fff","center")}}
 // spots repères de la vue Europe : nom, lat, lon, décalage (x, y), alignement, spot dont on lit les prévisions si différent
 const REPERES=[
-["La Torche",47.84,-4.35,8,0,"left"],["Lacanau",45.0,-1.2,8,0,"left"],["Hossegor",43.67,-1.44,8,-1,"left","Capbreton"],
-["Somo",43.46,-3.73,0,14,"center"],["Pantín",43.64,-8.11,0,14,"center"],["El Palmar",36.23,-6.07,7,-1,"left"],
-["Espinho",41.01,-8.65,8,0,"left"],["Peniche",39.34,-9.36,8,0,"left"],["Sagres",37.01,-8.94,6,-7,"left"],
-["Rabat",34.03,-6.85,8,0,"left"],["Safi",32.31,-9.26,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
+["La Torche",47.84,-4.35,8,0,"left"],["Lacanau",45.0,-1.2,8,0,"left"],["Zarautz",43.29,-2.17,0,14,"center"],
+["Pantín",43.64,-8.11,0,14,"center"],["Peniche",39.34,-9.36,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
 function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));for(const[n,lat,lon,dx,dy,al,src]of REPERES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<125||y>H-110)continue;g.fillStyle="#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.stroke();
 const d=DATA.s[src||n],v=MODES[mode].fmt(mode=="houle"?d[0][i]:mode=="vent"?d[1][i]:sample(PG,lat,lon,t));
 if(al=="center"){text(n,x+dx,y+dy+4,12,700,"#fff",al);text(v,x+dx,y+dy+18,14,800,"#fff",al)}else{const w=text(n,x+dx,y+dy+4,12,700);g.font="800 14px X";if(x+dx+w+4+g.measureText(v).width>W-44)text(v,x+dx,y+dy+18,14,800);else text(v,x+dx+w+4,y+dy+4,14,800)}}}
