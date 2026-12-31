@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,9 +36,12 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -50,8 +54,8 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 /**
- * L'en-tête du spot, épinglé en haut : une loupe (choix du spot, et « Où surfer ? » dedans), de 1 à 5 favoris en pastilles de même
- * largeur (l'actif est plein, un tap passe à un autre, un balayage de l'en-tête aussi) et le thème. Le spot ouvert qui n'est pas un
+ * L'en-tête du spot, épinglé en haut : une loupe (choix du spot, et « Où surfer ? » dedans), jusqu'à 3 favoris en pastilles de même
+ * largeur (une place libre : « + ») (l'actif est plein, un tap passe à un autre, un balayage de l'en-tête aussi) et le thème. Le spot ouvert qui n'est pas un
  * favori prend une pastille active. Chaque pastille montre le nom le plus long qui tient (voir [shortSpotLabel]).
  */
 /** Le fond des boutons posés sur la webcam. */
@@ -124,7 +128,9 @@ fun SpotHeader(
             }
             val names = filled.map { favorites[it]!! to (it == activeIndex && favorites[it] == spotName) }.toMutableList()
             // Le spot ouvert n'est pas un favori : on l'ajoute, actif, pour toujours voir où on est.
-            if (names.none { it.second }) { if (names.size >= FAVORITE_SLOTS) names.removeAt(names.lastIndex); names += spotName to true }
+            // Avec une place libre, on ne montre que les favoris et les « + » (maquette 05).
+            val free = (FAVORITE_SLOTS - filled.size).coerceAtLeast(0)
+            if (names.none { it.second } && free == 0) names += spotName to true
             val measurer = rememberTextMeasurer()
             // Mesuré avec la police de l'appli, en gras comme la pastille active : le nom choisi tient dans toutes.
             val pillStyle = androidx.compose.material3.LocalTextStyle.current.merge(TextStyle(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold))
@@ -132,7 +138,8 @@ fun SpotHeader(
                 val gap = 5.dp
                 val pad = 7.dp
                 // Les pastilles se partagent la largeur à parts égales ; le nom s'adapte à la place de chacune.
-                val textWidthPx = with(density) { ((maxWidth - gap * (names.size - 1)) / names.size - pad * 2).toPx() }
+                val places = (names.size + free).coerceAtLeast(1)
+                val textWidthPx = with(density) { ((maxWidth - gap * (places - 1)) / places - pad * 2).toPx() }
                 Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
                     names.forEach { (name, on) ->
                         val idx = filled.firstOrNull { favorites[it] == name }
@@ -158,6 +165,7 @@ fun SpotHeader(
                             if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
                         }
                     }
+                    repeat(free) { PlaceLibre(onOpenSpots, Modifier.weight(1f)) }
                 }
             }
             // Pas de largeur fixe : en affichage Simple il y a deux boutons (thème et Réglages), une case de 44 dp cachait le second.
@@ -226,7 +234,9 @@ private fun SpotTabs(
     val accent = if (dark) Color(0xFF80D2F3) else Color(0xFF0E6A8A)
     val idle = if (dark) Color(0xFF93ADBB) else ink.copy(alpha = 0.6f)
     val rule = if (dark) Color(0xFF93ADBB).copy(alpha = 0.22f) else ink.copy(alpha = 0.15f)
-    val names: List<Pair<String, Int?>> = if (spots.any { it.first == spotName }) spots else spots + (spotName to null)
+    // Une place libre : les favoris et les « + » se partagent la largeur (maquettes 05 et 06).
+    val free = (FAVORITE_SLOTS - spots.size).coerceAtLeast(0)
+    val names: List<Pair<String, Int?>> = if (free > 0 || spots.any { it.first == spotName }) spots else spots + (spotName to null)
     Row(
         modifier = modifier.fillMaxWidth().height(34.dp).drawBehind {
             val h = 1.dp.toPx()
@@ -239,10 +249,11 @@ private fun SpotTabs(
             // Avec la colonne de boutons, le point « Où surfer » est sur son bouton.
             if (dot && actions != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
         }
-        Row(modifier = Modifier.weight(1f).fillMaxHeight().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
+        val tabs = Modifier.weight(1f).fillMaxHeight()
+        Row(modifier = if (free > 0) tabs else tabs.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
             names.forEach { (name, idx) ->
                 val on = name == spotName
-                Box(modifier = Modifier.fillMaxHeight().padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
+                Box(modifier = (if (free > 0) Modifier.weight(1f) else Modifier).fillMaxHeight().padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
                     Box {
                         Column(
                             modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max).fillMaxHeight()
@@ -258,7 +269,7 @@ private fun SpotTabs(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false, color = if (on) accent else idle)
+                            Text(name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = if (on) accent else idle)
                             // La place de l'ancien trait : le nom reste à la même hauteur.
                             Spacer(modifier = Modifier.height(5.5.dp))
                         }
@@ -267,8 +278,29 @@ private fun SpotTabs(
                     if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
                 }
             }
+            repeat(free) { PlaceLibre(onOpenSpots, Modifier.weight(1f)) }
         }
         actions?.invoke()
+    }
+}
+
+/** Une place de favori libre : un « + » dans un contour en pointillés, qui ouvre le choix du spot. */
+@Composable
+private fun PlaceLibre(onClick: () -> Unit, modifier: Modifier) {
+    val dark = isDarkSurfaceTheme()
+    val trait = if (dark) Color(0xFF5F7F8E) else MaterialTheme.colorScheme.outline
+    Box(
+        modifier = modifier.padding(horizontal = 7.dp).height(28.dp).clip(RoundedCornerShape(50)).clickable(onClickLabel = tr("Choisir un spot"), onClick = onClick)
+            .drawBehind {
+                val w = 1.5.dp.toPx()
+                drawRoundRect(
+                    trait, topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = CornerRadius(size.height / 2),
+                    style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())))
+                )
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Text("+", fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = if (dark) Color(0xFF8FD8FF) else MaterialTheme.colorScheme.primary)
     }
 }
 

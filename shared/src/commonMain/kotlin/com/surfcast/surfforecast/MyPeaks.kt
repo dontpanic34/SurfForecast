@@ -11,8 +11,11 @@ import kotlin.math.roundToInt
  * ou un point GPS) et un nom. Le pic reste sur le téléphone : la prévision demandée aux services est celle du spot public le plus
  * proche (sa position à lui), et la houle est ensuite corrigée par le rapport des coefficients SWAN entre le pic et ce spot.
  */
-/** Le nombre de places de favoris en haut de l'écran (de 1 à 5 remplies, au choix). */
-const val FAVORITE_SLOTS = 5
+/** Le nombre de places de favoris en haut de l'écran (maquettes 05 à 08). */
+const val FAVORITE_SLOTS = 3
+
+/** Places gardées en mémoire : les favoris au-delà des 3 affichés (de 1 à 5 avant la refonte) ne sont pas effacés. */
+const val FAVORITE_STORAGE = 5
 
 data class MyPeak(val name: String, val latitude: Double, val longitude: Double)
 

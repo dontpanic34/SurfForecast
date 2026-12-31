@@ -159,11 +159,11 @@ fun MainScreen(
     if (!viewModel.spotChosen && uiState !is SurfUiState.Loading) {
         SpotSelectionDialog(
             currentFavorites = viewModel.favoriteSpots,
+            currentSpot = null,
+            spotNow = viewModel::spotNow,
+            onLoadSpots = viewModel::loadSpotsNow,
+            windUnit = viewModel.windUnit,
             onDismiss = {},
-            onSpotSelected = {},
-            onAssignToSlot = { _, _ -> },
-            onRemoveFromSlot = {},
-            onOpenLiveCam = {},
             mandatory = true,
             onChosen = { viewModel.chooseFirstSpot(it) }
         )
@@ -206,10 +206,14 @@ fun MainScreen(
         SpotSelectionDialog(
             currentFavorites = viewModel.favoriteSpots,
             onDismiss = { showSpotDialog = false },
-            onSpotSelected = { newSpot -> viewModel.updateActiveSpotFavorite(newSpot) },
-            onAssignToSlot = { spotName, slotIndex -> viewModel.assignSpotToFavoriteSlot(spotName, slotIndex) },
-            onRemoveFromSlot = { slotIndex -> viewModel.removeFavoriteSlot(slotIndex) },
-            onOpenLiveCam = { spotWithCam -> openLiveCam(spotWithCam) },
+            currentSpot = (uiState as? SurfUiState.Success)?.spotName,
+            spotNow = viewModel::spotNow,
+            onLoadSpots = viewModel::loadSpotsNow,
+            windUnit = viewModel.windUnit,
+            onSpotSelected = { viewModel.openSpot(it) },
+            onToggleFavorite = { viewModel.toggleFavorite(it) },
+            onReplaceFavorite = { name, slot -> viewModel.replaceFavorite(name, slot) },
+            onMoveFavorite = { from, to -> viewModel.moveFavorite(from, to) },
             // « Où surfer ? » est maintenant dans le choix du spot (décision du 3 décembre 2026), avec son point orange.
             onOpenWhereToSurf = { showSpotDialog = false; viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
             whereToSurfDot = whereDotHolder[0],
@@ -221,7 +225,7 @@ fun MainScreen(
     if (showAddPeak) {
         AddPeakDialog(
             platform = satellitePlatform?.invoke() ?: SatellitePlatform(),
-            freeFavorite = viewModel.favoriteSpots.any { it == null },
+            freeFavorite = viewModel.favoriteSpots.take(FAVORITE_SLOTS).any { it == null },
             onSave = { peak, favorite -> viewModel.addPeak(peak, favorite); showAddPeak = false; showSpotDialog = false },
             onDismiss = { showAddPeak = false }
         )
@@ -239,7 +243,7 @@ fun MainScreen(
                 radiusKm = viewModel.whereRadius, state = viewModel.whereState,
                 onRadius = { viewModel.loadWhereToSurf(it, whereName, weekStarsHolder[0]) },
                 onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, whereName, weekStarsHolder[0]) },
-                onPickSpot = { viewModel.updateActiveSpotFavorite(it); showWhereToSurf = false },
+                onPickSpot = { viewModel.openSpot(it); showWhereToSurf = false },
                 onDismiss = { showWhereToSurf = false }
             )
         }
@@ -705,12 +709,7 @@ fun MainScreen(
                                         whereToSurfDot = (WhereToSurf.needsWhereToSurf(dailyStars) &&
                                             nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it },
                                         onToggleFavorite = {
-                                            val slot = viewModel.favoriteSpots.indexOf(state.spotName)
-                                            if (slot >= 0) viewModel.removeFavoriteSlot(slot)
-                                            else {
-                                                val free = viewModel.favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
-                                                if (free >= 0) viewModel.assignSpotToFavoriteSlot(state.spotName, free) else showSpotDialog = true
-                                            }
+                                            if (!viewModel.toggleFavorite(state.spotName)) showSpotDialog = true
                                         },
                                         themeToggle = {
                                           Row(verticalAlignment = Alignment.CenterVertically) {
@@ -861,7 +860,7 @@ fun MainScreen(
                                             microSpots = microSpots.orEmpty(),
                                             microSpotsReady = microSpots != null,
                                             onAddMicroSpot = { name -> viewModel.addMicroSpot(sessionSpot, name) },
-                                            favoriteSpots = viewModel.favoriteSpots.filterNotNull(),
+                                            favoriteSpots = viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull(),
                                             allSpotNames = remember { SurfDatabase.getAllSpots().map { it.name }.distinct().sorted() },
                                             onSpotChange = { sessionSpot = it },
                                             onUpdateMicroSpot = { viewModel.updateMicroSpot(it) },
@@ -955,7 +954,7 @@ fun MainScreen(
                                                                 radiusKm = viewModel.whereRadius, state = viewModel.whereState,
                                                                 onRadius = { viewModel.loadWhereToSurf(it, state.spotName, weekStarsHolder[0]) },
                                                                 onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) },
-                                                                onPickSpot = { viewModel.updateActiveSpotFavorite(it); SkyGraphSettings.simpleTab = "day" },
+                                                                onPickSpot = { viewModel.openSpot(it); SkyGraphSettings.simpleTab = "day" },
                                                                 onDismiss = null,
                                                                 title = "Où surfer cette semaine ?",
                                                                 extra = {

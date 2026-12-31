@@ -156,12 +156,19 @@ class SurfController(
     var isRefreshing by mutableStateOf(false)
         private set
 
-    // Jusqu'à 5 favoris (décision du 3 décembre 2026) ; une place vide = null.
+    // 3 favoris affichés (maquettes 05 à 08) ; une place vide = null. Les places 4 et 5 ne sont que gardées en mémoire.
     var favoriteSpots = mutableStateListOf<String?>("Montalivet", "Lacanau", "Capbreton", null, null)
         private set
 
     var activeFavoriteIndex by mutableIntStateOf(0)
         private set
+
+    // Le spot ouvert quand il n'est pas un favori (les 3 places sont prises) ; null = le favori actif.
+    private var visitingSpot: String? = null
+
+    // Les conditions des autres spots (page « Spots » et cartes de région) : heures et moment du relevé.
+    private val spotScans = mutableStateMapOf<String, Pair<Long, List<HourlyUiModel>>>()
+    private val spotScansPending = HashSet<String>()
 
     var themeMode by mutableStateOf(prefs.getString("theme_mode", "system") ?: "system")
         private set
@@ -374,7 +381,20 @@ class SurfController(
         favoriteSpots.addAll(defaults.mapIndexed { i, d -> prefs.getString("fav_$i", d)?.takeIf { it.isNotEmpty() } })
         MyPeaks.load(prefs)
 
-        activeFavoriteIndex = prefs.getInt("active_fav_index", 0).coerceIn(0, FAVORITE_SLOTS - 1)
+        var active = prefs.getInt("active_fav_index", 0).coerceIn(0, FAVORITE_STORAGE - 1)
+        // Une fois, au passage à 3 places : les favoris sont resserrés, les 3 premiers s'affichent, les autres restent enregistrés.
+        if (!prefs.getBoolean("fav_three_v1", false)) {
+            val shown = favoriteSpots.getOrNull(active)
+            val compact = compactFavorites(favoriteSpots.toList())
+            favoriteSpots.clear()
+            favoriteSpots.addAll(compact)
+            active = compact.indexOf(shown).coerceAtLeast(0)
+            if (active >= FAVORITE_SLOTS) { visitingSpot = shown; active = 0 }
+            for (i in compact.indices) prefs.putString("fav_$i", compact[i] ?: "")
+            prefs.putInt("active_fav_index", active)
+            prefs.putBoolean("fav_three_v1", true)
+        }
+        activeFavoriteIndex = active.coerceIn(0, FAVORITE_SLOTS - 1)
 
         val savedOrder = prefs.getString("cards_order", null)
         if (savedOrder != null) {
@@ -419,7 +439,7 @@ class SurfController(
     }
 
     private fun saveFavorites() {
-        for (i in 0 until FAVORITE_SLOTS) prefs.putString("fav_$i", favoriteSpots.getOrNull(i) ?: "")
+        for (i in 0 until FAVORITE_STORAGE) prefs.putString("fav_$i", favoriteSpots.getOrNull(i) ?: "")
         prefs.putInt("active_fav_index", activeFavoriteIndex)
     }
 
@@ -428,6 +448,7 @@ class SurfController(
         favoriteSpots[0] = name
         for (i in 1 until favoriteSpots.size) favoriteSpots[i] = null
         activeFavoriteIndex = 0
+        visitingSpot = null
         saveFavorites()
         spotChosen = true
         prefs.putBoolean("spot_chosen", true)
@@ -437,26 +458,98 @@ class SurfController(
     fun selectFavoriteIndex(index: Int) {
         if (index in favoriteSpots.indices && favoriteSpots[index] != null) {
             activeFavoriteIndex = index
+            visitingSpot = null
             saveFavorites()
             loadActiveSpot(initialLoad = false)
         }
     }
 
-    fun assignSpotToFavoriteSlot(spotName: String, slotIndex: Int) {
-        if (slotIndex in favoriteSpots.indices) {
-            favoriteSpots[slotIndex] = spotName
-            saveFavorites()
-            if (activeFavoriteIndex == slotIndex) {
-                loadActiveSpot(initialLoad = false)
+    private fun shownSpotName(): String =
+        visitingSpot ?: favoriteSpots.getOrNull(activeFavoriteIndex) ?: favoriteSpots.take(FAVORITE_SLOTS).firstOrNull { it != null } ?: "Montalivet"
+
+    /** Place de favori (0 à 2) du spot, ou -1. */
+    private fun favoriteSlotOf(name: String): Int = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it.equals(name, ignoreCase = true) }
+
+    private fun putFavorite(name: String, slot: Int) {
+        // Un favori gardé en mémoire (places 4 et 5) qui revient à l'écran ne doit pas y être deux fois.
+        for (i in FAVORITE_SLOTS until favoriteSpots.size) if (favoriteSpots[i].equals(name, ignoreCase = true)) favoriteSpots[i] = null
+        favoriteSpots[slot] = name
+    }
+
+    /** Le spot affiché reste le même après un changement de favoris. */
+    private fun keepShowing(name: String) {
+        val slot = favoriteSlotOf(name)
+        if (slot >= 0) { activeFavoriteIndex = slot; visitingSpot = null } else visitingSpot = name
+        saveFavorites()
+    }
+
+    /** Ouvre un spot choisi : il prend la première place de favori libre ; les 3 prises, il s'affiche sans toucher aux favoris. */
+    fun openSpot(name: String) {
+        var slot = favoriteSlotOf(name)
+        if (slot < 0) {
+            slot = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
+            if (slot >= 0) putFavorite(name, slot)
+        }
+        if (slot >= 0) { activeFavoriteIndex = slot; visitingSpot = null } else visitingSpot = name
+        saveFavorites()
+        loadActiveSpot(initialLoad = false)
+    }
+
+    /** L'étoile d'un spot : le retire des favoris ou l'y ajoute. Faux = les 3 places sont prises (« Remplacer lequel ? »). */
+    fun toggleFavorite(name: String): Boolean {
+        val shown = shownSpotName()
+        val slot = favoriteSlotOf(name)
+        if (slot >= 0) favoriteSpots[slot] = null
+        else {
+            val free = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
+            if (free < 0) return false
+            putFavorite(name, free)
+        }
+        keepShowing(shown)
+        return true
+    }
+
+    fun replaceFavorite(name: String, slot: Int) {
+        if (slot !in 0 until FAVORITE_SLOTS) return
+        val shown = shownSpotName()
+        putFavorite(name, slot)
+        keepShowing(shown)
+    }
+
+    /** Change l'ordre des favoris ([from] et [to] : rangs parmi les places occupées). */
+    fun moveFavorite(from: Int, to: Int) {
+        val names = favoriteSpots.take(FAVORITE_SLOTS).filterNotNull().toMutableList()
+        if (from !in names.indices || to !in names.indices || from == to) return
+        val shown = shownSpotName()
+        names.add(to, names.removeAt(from))
+        for (i in 0 until FAVORITE_SLOTS) favoriteSpots[i] = names.getOrNull(i)
+        keepShowing(shown)
+    }
+
+    /** Charge les conditions des spots de la page « Spots » (un seul modèle, gardé 30 min). */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    fun loadSpotsNow(names: List<String>) {
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        val wanted = names.distinct()
+            .filter { it !in spotScansPending && (spotScans[it]?.let { s -> nowMs - s.first > SPOT_SCAN_MS } != false) }
+            .mapNotNull { name -> SurfDatabase.findSpotByName(name)?.let { name to it } }
+        if (wanted.isEmpty()) return
+        spotScansPending.addAll(wanted.map { it.first })
+        scope.launch {
+            try {
+                val fetched = runCatching { repository.fetchRegionScan(wanted.map { it.second.latitude to it.second.longitude }, days = 2) }.getOrNull()
+                wanted.forEachIndexed { i, (name, _) -> fetched?.getOrNull(i)?.let { spotScans[name] = nowMs to MyPeaks.adjust(name, it) } }
+            } finally {
+                spotScansPending.removeAll(wanted.map { it.first }.toSet())
             }
         }
     }
 
-    fun removeFavoriteSlot(slotIndex: Int) {
-        if (slotIndex in favoriteSpots.indices) {
-            favoriteSpots[slotIndex] = null
-            saveFavorites()
-        }
+    /** Les conditions de l'heure en cours à un spot, notées comme la vue semaine ; null tant qu'elles ne sont pas chargées. */
+    fun spotNow(name: String): SpotNow? {
+        val hours = (_uiState.value as? SurfUiState.Success)?.takeIf { it.spotName == name }?.hourlyForecast
+            ?: spotScans[name]?.second ?: return null
+        return spotNowFrom(hours, nowLocalDateTime(), facingFor(name), surferLevel)
     }
 
     /** Ajoute un pic sur le téléphone ; [favorite] = le mettre aussi à la première place de favori libre. */
@@ -465,35 +558,29 @@ class SurfController(
         MyPeaks.items.removeAll { it.name.equals(clean.name, ignoreCase = true) }
         MyPeaks.items.add(clean)
         MyPeaks.save(prefs)
+        spotScans.remove(clean.name)
         if (favorite) {
-            val free = favoriteSpots.indexOfFirst { it == null }
-            if (free >= 0) { favoriteSpots[free] = clean.name; activeFavoriteIndex = free; saveFavorites() }
+            val free = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
+            if (free >= 0) { favoriteSpots[free] = clean.name; activeFavoriteIndex = free; visitingSpot = null; saveFavorites() }
         }
-        if (favorite || favoriteSpots.getOrNull(activeFavoriteIndex) == clean.name) loadActiveSpot(initialLoad = false)
+        if (favorite || shownSpotName() == clean.name) loadActiveSpot(initialLoad = false)
     }
 
     /** Supprime un pic du téléphone (et sa place de favori). */
     fun deletePeak(name: String) {
+        val wasShown = shownSpotName().equals(name, ignoreCase = true)
         MyPeaks.items.removeAll { it.name.equals(name, ignoreCase = true) }
         MyPeaks.save(prefs)
-        val slot = favoriteSpots.indexOfFirst { it.equals(name, ignoreCase = true) }
-        if (slot >= 0) {
-            favoriteSpots[slot] = null
-            if (activeFavoriteIndex == slot) {
-                activeFavoriteIndex = favoriteSpots.indexOfFirst { it != null }.coerceAtLeast(0)
-                if (favoriteSpots[activeFavoriteIndex] == null) favoriteSpots[activeFavoriteIndex] = "Montalivet"
-                saveFavorites()
-                loadActiveSpot(initialLoad = false)
-            } else saveFavorites()
+        spotScans.remove(name)
+        for (i in favoriteSpots.indices) if (favoriteSpots[i].equals(name, ignoreCase = true)) favoriteSpots[i] = null
+        if (visitingSpot.equals(name, ignoreCase = true)) visitingSpot = null
+        if (wasShown) {
+            val slot = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it != null }
+            activeFavoriteIndex = slot.coerceAtLeast(0)
+            if (slot < 0) favoriteSpots[0] = "Montalivet"
         }
-    }
-
-    fun updateActiveSpotFavorite(newSpotName: String) {
-        if (activeFavoriteIndex in favoriteSpots.indices) {
-            favoriteSpots[activeFavoriteIndex] = newSpotName
-            saveFavorites()
-            loadActiveSpot(initialLoad = false)
-        }
+        saveFavorites()
+        if (wasShown) loadActiveSpot(initialLoad = false)
     }
 
     /** Consultation rapide d'un spot (ex: "Spots proches") sans toucher aux favoris. */
@@ -595,7 +682,7 @@ class SurfController(
     }
 
     private fun loadActiveSpot(initialLoad: Boolean = false) {
-        val spotName = favoriteSpots.getOrNull(activeFavoriteIndex) ?: "Montalivet"
+        val spotName = shownSpotName()
         val spot = SurfDatabase.findSpotByName(spotName) ?: SurfDatabase.getAllSpots().first()
 
         scope.launch {

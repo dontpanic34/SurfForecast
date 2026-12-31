@@ -22,3 +22,13 @@
 - L'astuce du premier journal est gardée, ses deux premières lignes sont adaptées aux nouveaux boutons.
 - Dans la liste, toucher un jour du carnet montre ce jour seul (puce à fermer).
 - Vu en passant, non corrigé : la police Barlow n'a sans doute pas certains signes (→ ● ✕ ★ ☆ ▲) employés ailleurs (« Où surfer », modèles, choix du spot, questionnaire) ; sur le site ils peuvent s'afficher en carré. « → » et « ● » vus en carré pendant ce lot (corrigés dans le carnet et le matériel).
+
+## Lot 4
+- « Charente-Mar. » est sur la maquette mais le catalogue n'a pas de spot en Charente-Maritime : pas de tuile (cinq en France).
+- Page Spots : « Où surfer ? » gardé sous « + Ajouter mon pic » (la vue Classique n'a pas d'autre bouton), et « Mes pics » gardé sous les régions.
+- Réordonner les favoris : la maquette ne dit pas comment y aller. Choix sans rien ajouter à l'écran : toucher le mot « Favoris » (ou appui long sur un favori). Peu visible.
+- Hauteurs et vent de la page et des cartes : l'heure en cours, un seul modèle (comme « Où surfer »), sauf le spot ouvert qui reprend les chiffres de l'accueil. Ils peuvent donc différer un peu après ouverture d'un autre spot.
+- Vent d'une tuile : celui du spot du milieu de la région. Couleurs des vagues et des flèches : celles de l'appli.
+- Carte : pas d'étiquette à droite d'un point. Quand la côte va d'est en ouest (Bretagne, Vendée, Pays Basque, Espagne du nord), les étiquettes sont en colonne, reliées par des traits, et la photo est vue de plus loin. Les noms très longs sont coupés.
+- Vue Simple sans 3D (barre en capsule) : pas de « + » ajoutés.
+- L'en-tête a été modifié pour les « + » : à réunir avec le lot 5, qui le redessine (`SpotHeader.kt`).
