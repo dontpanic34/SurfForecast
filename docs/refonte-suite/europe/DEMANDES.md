@@ -23,3 +23,6 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - Étoiles et classement simplifiés, ce ne sont pas ceux de l'appli.
 - Recherche, favoris et « + » ne font rien. La Gironde seule est nette au zoom.
 - Rien n'est validé ni codé dans l'appli.
+
+## Demandé ensuite (31 décembre), fait dans la maquette, à valider
+- Des zones fixes avec un chiffre chacune, à la place des chiffres qui suivent les vagues, et des chiffres au large. Remplace « un chiffre par zone qui suit la zone ». Liste dans `proto.html` (ZONES).

@@ -90,24 +90,25 @@ const cr=(a,b,c,d,f)=>b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
 function swell(lat,lon,t){t=Math.max(0,Math.min(NT-1.001,t));const x=Math.max(0,Math.min(NX-1.001,(lon-DATA.lons[0])/2)),y=Math.max(0,Math.min(NY-1.001,(lat-DATA.lats[0])/2)),i=x|0,j=y|0,a=x-i,b=y-j,k=t|0,f=t-k;
 const q=G=>{const r=[];for(let m=-1;m<3;m++){const J=Math.max(0,Math.min(NY-1,j+m))*NX,at=n=>G[J+Math.max(0,Math.min(NX-1,i+n))];r.push(cr(at(-1),at(0),at(1),at(2),a))}return cr(r[0],r[1],r[2],r[3],b)};return Math.max(0,q(HG[k])*(1-f)+q(HG[k+1])*f)}
 const heading=(lat,lon,t)=>Math.atan2(-sample(VG,lat,lon,t),sample(UG,lat,lon,t));
-// un chiffre par zone : les endroits où la houle est la plus forte, suivis d'une heure à l'autre
-let marks=[];
-function zones(t,dt){const c=[];for(let y=130;y<H-120;y+=18)for(let x=34;x<W-34;x+=18){if((x<70&&y>H-290)||(x>W-95&&y>H-510)||(x>W/2-95&&x<W/2+95&&y>H-190)||!isSea(x,y))continue;const v=MODES[mode].val(latOf(view.y+(y-H/2)/scale()),lonOf(view.x+(x-W/2)/scale()),t);if(v>=MODES[mode].min)c.push({x,y,v})}
-const near=(a,b,d)=>Math.hypot(a.x-b.x,a.y-b.y)<d;
-const peaks=c.filter(a=>!c.some(b=>b!==a&&near(a,b,70)&&b.v>a.v)).sort((a,b)=>b.v-a.v).slice(0,6);
-const next=[];for(const p of peaks){if(next.some(m=>near(p,m,90)))continue;const[la,lo]=[latOf(view.y+(p.y-H/2)/scale()),lonOf(view.x+(p.x-W/2)/scale())];const old=marks.find(m=>{const[x,y]=toScreen(m.lat,m.lon);return Math.hypot(x-p.x,y-p.y)<90});
-const k=old?Math.min(1,dt*4):1,lat=old?old.lat+(la-old.lat)*k:la,lon=old?old.lon+(lo-old.lon)*k:lo,[x,y]=toScreen(lat,lon);next.push({lat,lon,x,y})}
-marks=next;for(const m of marks)text(MODES[mode].fmt(MODES[mode].val(m.lat,m.lon,t)),m.x,m.y+5,17,800,"#fff","center")}
+// un chiffre par zone, à une place fixe : nom, lat et lon du point lu, décalage du chiffre à l'écran (x, y), alignement
+const ZONES=[
+["Bretagne",47.3,-5.6,17,0,"right"],["Vendée",46.3,-2.8,10,0,"right"],["Gironde",45.2,-1.4,-4,-2,"right"],["Landes",44.1,-1.45,-4,0,"right"],["Pays Basque",43.5,-1.7,-4,7,"right"],
+["Nord Espagne",43.7,-5.2,0,-7,"center"],["Ouest Espagne",43.0,-9.4,-4,0,"right"],
+["Nord Portugal",41.0,-8.9,-4,0,"right"],["Centre Portugal",39.1,-9.6,-4,0,"right"],["Sud Portugal",37.0,-9.1,-4,6,"right"],
+["Andalousie",36.3,-6.5,0,6,"center"],["Nord Maroc",34.3,-6.9,-4,4,"right"],["Centre Maroc",32.3,-9.5,-4,4,"right"],["Sud Maroc",30.3,-10.1,-4,4,"right"],
+// au large
+["Irlande",52.5,-15,0,0,"center"],["Gascogne",45.6,-5.8,0,0,"center"],["Large Galice",45,-13,0,0,"center"],["Large Portugal",39,-15,0,0,"center"],["Large Maroc",33,-15,0,0,"center"],["Méditerranée",37.6,1.2,0,0,"center"]];
+function zones(t){for(const[,lat,lon,dx,dy,al]of ZONES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<125||y>H-110)continue;text(MODES[mode].fmt(MODES[mode].val(lat,lon,t)),x+dx,y+dy+5,15,800,"#fff",al)}}
 let seaData=null;
 function isSea(x,y){const n=2**Z0,mx=((view.x+(x-W/2)/scale())*n-x0)*256|0,my=((view.y+(y-H/2)/scale())*n-y0)*256|0;return mx>=0&&my>=0&&mx<mw&&my<mh&&seaData[(my*mw+mx)*4+3]>128}
 const MODES={
-houle:{name:"Houle",unit:"m",min:1,fmt:v=>fr(v)+" m",val:(la,lo,t)=>swell(la,lo,t),
+houle:{name:"Houle",unit:"m",fmt:v=>fr(v)+" m",val:(la,lo,t)=>swell(la,lo,t),
 stops:[0,.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7,3,4.6,6.1,7.6,9.1,10.7,12.2,13.7],
 cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff 9c1baf 64166f 401047"},
-periode:{name:"Période",unit:"s",min:8,fmt:v=>Math.round(v)+" s",val:(la,lo,t)=>sample(PG,la,lo,t),
+periode:{name:"Période",unit:"s",fmt:v=>Math.round(v)+" s",val:(la,lo,t)=>sample(PG,la,lo,t),
 stops:[0,4,6,7,8,9,10,11,12,13,14,15,16,18,20],
 cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff"},
-vent:{name:"Vent",unit:"km/h",min:20,fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>sample(WS,la,lo,t),
+vent:{name:"Vent",unit:"km/h",fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>sample(WS,la,lo,t),
 stops:[5,8,13,21,31,39,50,61,72,87,103,119],
 cols:"454545 489494 36dddd 2cd14b e4e417 eaac11 ed702a d32126 f600f5 9c1baf 64166f 320232"}};
 for(const k in MODES){const m=MODES[k];m.cols=m.cols.split(" ");m.rgb=m.cols.map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)))}
@@ -181,7 +182,7 @@ if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.t
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
 const a=Math.max(0,Math.min(1,(6-view.z)/.5));if(a>0)drawSwell(t,a,dt);
-hits=[];if(lv)drawSpots(t,lv);else zones(t,dt);
+hits=[];if(lv)drawSpots(t,lv);else zones(t);
 ui();requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
 const HOME=()=>fly(wx(-6),wy(41.5),4.6);
@@ -191,7 +192,7 @@ $("close").onclick=()=>{$("sheet").style.display="none";HOME()};
 $("worth").onclick=sheet;
 $("play").onclick=()=>{playing=!playing};
 $("speed").onclick=()=>{speed=speed==4?1:speed*2;$("speed").textContent=speed+"x"};
-for(const k in MODES){const b=document.createElement("button");b.textContent=MODES[k].name;b.dataset.m=k;b.onclick=()=>{mode=k;marks=[];$("modes").style.display="none";legend()};$("modes").appendChild(b)}
+for(const k in MODES){const b=document.createElement("button");b.textContent=MODES[k].name;b.dataset.m=k;b.onclick=()=>{mode=k;$("modes").style.display="none";legend()};$("modes").appendChild(b)}
 $("modebtn").onclick=()=>{const m=$("modes");m.style.display=m.style.display=="flex"?"none":"flex"};
 legend();
 $("range").oninput=e=>{hour=+e.target.value;playing=false};
