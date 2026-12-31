@@ -247,7 +247,7 @@ $("days").onpointerdown=e=>{const i=[...$("days").children].indexOf(e.target.clo
 $("days").onpointermove=e=>{if(e.pointerId===prise)heureDe(e)};
 $("days").onpointerup=$("days").onpointercancel=()=>{prise=null};
 const icon=(p,c)=>`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="${c||"#fff"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-$("tools").innerHTML=`<button aria-label="Rechercher">${icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>')}</button><button aria-label="Favoris">${icon('<path d="M12 3l2.7 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.3 9.4l6-.8z"/>',"#FFD21F")}</button><button aria-label="Ajouter mon pic">${icon('<path d="M12 5v14M5 12h14"/>')}</button>`;
+$("tools").innerHTML=`<button aria-label="Rechercher">${icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>')}</button>`;
 ["x0,5","x1","x2","x3","x4"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>zoomTo(i);$("zoom").appendChild(b)});
 // glisser, pincer, toucher, molette
 const pts=new Map;let moved=0,pinch=null;
