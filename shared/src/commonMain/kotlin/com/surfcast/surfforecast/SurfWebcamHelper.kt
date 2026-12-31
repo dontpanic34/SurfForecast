@@ -256,22 +256,14 @@ object SurfWebcamHelper {
     /**
      * Lien webcam d'une caméra du catalogue : le relais surflog.fr/api/cam vérifie l'adresse GoSurf du catalogue et y envoie
      * tout droit (plus de page de résultats à choisir) ; si GoSurf a changé son numéro, il retombe sur la recherche « !ducky ».
-     * Avec « Webcams dans Brave » (Android), le lien est une adresse « intent » : Chrome lance Brave s'il est installé
-     * (sans pubs ni cookies), sinon ouvre la même page dans le navigateur courant.
      */
     fun liveCamUrl(spotName: String, camera: SurfWebcamOption): String {
         // Le lecteur Viewsurf a une adresse stable : on y va tout droit, sans passer par le relais (réservé à GoSurf).
-        if (camera.isViewsurfPlayer) {
-            return if (SkyGraphSettings.camBrave) {
-                "intent://" + camera.pageUrl.removePrefix("https://") + "#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=" + percentEncode(camera.pageUrl) + ";end"
-            } else camera.pageUrl
-        }
+        if (camera.isViewsurfPlayer) return camera.pageUrl
         val multiple = (catalog[spotName]?.cameras?.size ?: 0) > 1
         val search = listOfNotNull("webcam", "gosurf", spotName, if (multiple) camera.camName.substringBefore(" (") else null).joinToString(" ")
         val relay = "https://surflog.fr/api/cam?u=" + percentEncode(camera.pageUrl) + "&q=" + percentEncode(search)
-        return if (SkyGraphSettings.camBrave) {
-            "intent://" + relay.removePrefix("https://") + "#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=" + percentEncode(relay) + ";end"
-        } else relay
+        return relay
     }
 
     internal fun percentEncode(text: String): String = buildString {

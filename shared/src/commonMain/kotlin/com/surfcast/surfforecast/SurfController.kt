@@ -231,7 +231,6 @@ class SurfController(
         SkyGraphSettings.loadTide(prefs.getInt("graph_tide_dp", SkyGraphSettings.DEFAULT_TIDE))
         SkyGraphSettings.loadNowOpen(prefs.getInt("now_card_open", 1))
         SkyGraphSettings.loadTideOpen(prefs.getInt("tide_card_open", 1))
-        SkyGraphSettings.loadCamBrave(prefs.getInt("cam_brave", 0))
         SkyGraphSettings.loadSimpleCamSize(prefs.getInt("simple_cam_size", 2))
         SkyGraphSettings.loadSimpleWeekSize(prefs.getInt("simple_week_size", 2))
         SkyGraphSettings.loadSimpleBg(prefs.getInt("simple_bg3", 4))

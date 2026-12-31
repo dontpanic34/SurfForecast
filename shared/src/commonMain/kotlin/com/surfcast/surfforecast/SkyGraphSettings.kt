@@ -72,9 +72,6 @@ object SkyGraphSettings {
     fun chooseSimpleView(v: Boolean) { simpleView = v; persist("simple_view", if (v) 1 else 0) }
     /** Onglet de l'affichage Simple : « day » (Journée, le graphique) ou « week » (Semaine). Pas gardé d'une ouverture à l'autre. */
     var simpleTab by mutableStateOf("day")
-    /** Ouvrir les webcams dans Brave (Android) quand il est installé. */
-    var camBrave by mutableStateOf(false)
-    fun loadCamBrave(v: Int) { camBrave = v != 0 }
     /** Affichage Simple : taille de la webcam sous le graphique (0 masquée, 1 petite, 2 moyenne, 3 grande). */
     // Simple : le fond de l'encart de la journée. "A" Scène (la vague et le plan d'eau de l'heure choisie derrière le haut),
     // "C" Graphique (la vague de l'heure choisie dans la mer du graphique), "D" Météo seule (le ciel derrière tout).
@@ -93,7 +90,6 @@ object SkyGraphSettings {
     fun loadSimpleCamSize(v: Int) { simpleCamSize = v.coerceIn(0, 3) }
     fun chooseSimpleCamSize(v: Int) { simpleCamSize = v; persist("simple_cam_size", v); Scene3D.camDp = 0f; Scene3D.saveSizes() }
 
-    fun chooseCamBrave(v: Boolean) { camBrave = v; persist("cam_brave", if (v) 1 else 0) }
     fun loadCurve(dp: Int) { curveDp = dp.coerceIn(14, 48) }
     fun setCurve(dp: Int) { curveDp = dp.coerceIn(14, 48); persist("graph_curve_dp", curveDp) }
     fun loadShowChop(v: Boolean) { showChop = v }

@@ -29,19 +29,6 @@ class SurfWebcamHelperTest {
     }
 
     @Test
-    fun braveOptionBuildsAnIntentWithTheRelayAsFallback() {
-        // Caméra GoSurf de Lacanau (le spot a aussi un lecteur Viewsurf depuis le 13 novembre, ouvert sans relais).
-        val cam = SurfWebcamHelper.getCamerasForSpot("Lacanau").cameras.first { "gosurf.fr" in it.pageUrl }
-        SkyGraphSettings.camBrave = true
-        try {
-            val url = SurfWebcamHelper.liveCamUrl("Lacanau", cam)
-            kotlin.test.assertTrue(url.startsWith("intent://surflog.fr/api/cam?"))
-            kotlin.test.assertTrue(url.contains("package=com.brave.browser"))
-            kotlin.test.assertTrue(url.contains("S.browser_fallback_url=https%3A%2F%2Fsurflog.fr%2Fapi%2Fcam"))
-        } finally { SkyGraphSettings.camBrave = false }
-    }
-
-    @Test
     fun accentsAreEncodedAsUtf8() {
         assertEquals(
             "https://duckduckgo.com/?q=%21ducky%20webcam%20gosurf%20Gu%C3%A9thary",

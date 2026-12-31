@@ -305,7 +305,6 @@ fun MainScreen(
                 showPreferencesDialog = false
                 viewModel.showHomeTourAgain()
             },
-            onOpenWhereToSurf = { showPreferencesDialog = false; showWhereToSurf = true },
             onDismiss = { showPreferencesDialog = false; preferencesStartPage = null },
             onPinWidget = onPinWidget,
             backup = backup,

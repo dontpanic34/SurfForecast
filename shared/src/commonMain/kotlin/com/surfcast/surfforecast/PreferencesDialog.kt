@@ -25,6 +25,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.BiasAlignment
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
+import com.surfcast.surfforecast.resources.bg_vague_grosse_off
 import com.surfcast.surfforecast.ui.theme.AppColors
 
 @Composable
@@ -77,8 +82,6 @@ fun SurfPreferencesDialog(
     onPinWidget: (() -> Unit)? = null,
     // Rouvre l'écran de bienvenue (unités, niveau, origine des prévisions).
     onShowTour: (() -> Unit)? = null,
-    // Ouvre « Où surfer ? » (compare les spots autour de soi) ; null = pas de ligne.
-    onOpenWhereToSurf: (() -> Unit)? = null,
     // Orientation du spot affiché (null = pas de spot chargé : la carte est masquée).
     spotName: String = "",
     beachFacing: Int? = null,
@@ -119,7 +122,7 @@ fun SurfPreferencesDialog(
     var showScoreInfo by remember { mutableStateOf(false) }
     // Modèle de prévision dont on affiche la fiche (petit « i » à côté de chaque modèle).
     var modelInfo by remember { mutableStateOf<String?>(null) }
-    // Page ouverte : null = menu des Paramètres, sinon "display", "forecast", "journal", "app" ou "help".
+    // Page ouverte : null = les Réglages, sinon "more", "language", "profile", "gear", "forecast" ou "app".
     var page by remember { mutableStateOf(if (startPage == "profileQuiz") "profile" else startPage) }
     // Vrai quand le questionnaire occupe la page de profil : le bloc Matériel est alors masqué.
     var profileFocus by remember { mutableStateOf(false) }
@@ -289,94 +292,125 @@ fun SurfPreferencesDialog(
             }
         )
     }
-    Dialog(onDismissRequest = onDismiss) {
-      // La fenêtre épouse son contenu (jusqu'à 90 % de l'écran), au lieu d'être toujours haute.
-      BoxWithConstraints {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = maxHeight * 0.9f)
-                .clip(RoundedCornerShape(14.dp)),
-            color = colors.background
-        ) {
+    // Les Réglages sont une page pleine (refonte, maquettes 01 et 02), plus une fenêtre par-dessus l'accueil.
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Refonte.fond(), contentColor = Refonte.texte()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                    .widthIn(max = 520.dp)
+                    .fillMaxSize()
+                    .padding(horizontal = 6.dp, vertical = 8.dp)
             ) {
-                SettingsTopBar(
-                    title = when (page) {
+                EnTetePage(
+                    titre = tr(when (page) {
                         null -> "Réglages"
+                        "more" -> "Plus de réglages"
+                        "language" -> "Langue"
                         "profile" -> "Profil"
                         "gear" -> "Matériel"
                         "forecast" -> "Sources et modèles"
-                        "app" -> "Application"
-                        else -> "Aide"
+                        "app" -> if (onPinWidget != null) "Widget" else "Application"
+                        else -> "Réglages"
+                    }),
+                    // Sur la page principale, « ‹ » ferme comme « ✕ » (maquette).
+                    onBack = {
+                        when (page) {
+                            null -> onDismiss()
+                            "gear" -> page = "profile"
+                            "forecast" -> page = "more"
+                            else -> page = null
+                        }
                     },
-                    onBack = if (page == null) null else ({ page = if (page == "gear") "profile" else null }),
                     onClose = onDismiss
                 )
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 // Colonne défilante simple (et non LazyColumn) : le contenu est court, et la hauteur de la
                 // carte APK (image chargée après coup) ne doit pas décaler le défilement.
                 val scrollState = rememberScrollState()
                 LaunchedEffect(page) { scrollState.scrollTo(0) }
+                // Le widget sur Android ; sur le site, l'installation et (jusqu'au carnet refait) le journal.
+                val pageAppli = onPinWidget != null || backup != null ||
+                    (install != null && (!install.isInstalled() || install.platform == "android"))
                 Column(
                     modifier = Modifier
-                        .weight(1f, fill = false)
+                        .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(scrollState),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(if (page == null || page == "more") 8.dp else 14.dp)
                 ) {
                     if (page == null) {
-                        SettingsSection("Mon surf") {
-                            SettingsRow("Profil", "Ton niveau et ce que tu surfes", SettingsIcons.User, value = levelQuiz?.result?.let { tr(it.name) }, accentValue = true, badge = if (profileReviewed) null else "Recommandé", top = false) { page = "profile" }
-                            SettingsRow("Matériel", "Planches et planche du jour", SettingsIcons.Board) { page = "gear" }
-                        }
-                        if (onOpenWhereToSurf != null) SettingsSection("Voyage") {
-                            SettingsRow("Où surfer ?", "Compare les spots autour de toi, jour par jour", SettingsIcons.Compass, top = false) { onOpenWhereToSurf() }
-                        }
-                        SettingsSection("Prévisions") {
-                            SettingsRow("Sources et modèles", "D'où viennent la houle, le vent et la météo", SettingsIcons.Layers, value = if (autoModels) "Auto" else "Manuel", top = false) { page = "forecast" }
-                            SettingsField("Taille du texte", DISPLAY_SIZE_CHOICES.firstOrNull { it.first == displaySize }?.second) {
-                                SettingsSegments(DISPLAY_SIZE_CHOICES, displaySize, onDisplaySizeChanged)
+                        BandeauProfil(
+                            niveau = levelQuiz?.result?.takeIf { it.levelKey == surferLevel }?.name ?: levelLabel(surferLevel),
+                            recommande = !profileReviewed
+                        ) { page = "profile" }
+
+                        CarteRefonte {
+                            Column(modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 12.dp)) {
+                                TitreChoix("Affichage")
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    PuceRefonte(tr("Nouveau"), SkyGraphSettings.simpleView, Modifier.weight(1f)) { SkyGraphSettings.chooseSimpleView(true) }
+                                    PuceRefonte(tr("Classique"), !SkyGraphSettings.simpleView, Modifier.weight(1f)) { SkyGraphSettings.chooseSimpleView(false) }
+                                }
+                                Spacer(modifier = Modifier.height(14.dp))
+                                TitreChoix("Taille du texte")
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    DISPLAY_SIZE_CHOICES.forEach { (cle, nom) ->
+                                        PuceRefonte(tr(nom), displaySize == cle, Modifier.weight(1f)) { onDisplaySizeChanged(cle) }
+                                    }
+                                }
                             }
-                            SettingsField("Affichage", if (SkyGraphSettings.simpleView) "Simple" else "Avancé", hint = "Simple : un seul graphique pour la journée, sans les encarts Houle, Vent et Météo.") {
-                                SettingsSegments(listOf("advanced" to "Avancé", "simple" to "Simple"), if (SkyGraphSettings.simpleView) "simple" else "advanced") { SkyGraphSettings.chooseSimpleView(it == "simple") }
-                            }
+                            SeparateurCarte()
+                            LigneRefonte(SettingsIcons.Globe, "Langue", valeur = appLanguage(language).name) { page = "language" }
                         }
-                        if (backup != null || (install != null && (!install.isInstalled() || install.platform == "android")) || onPinWidget != null) {
-                            SettingsSection("Application") {
-                                SettingsRow("Widget, installation et journal", "Installer l'appli, épingler le widget, sauvegarder le journal", SettingsIcons.Widget, top = false) { page = "app" }
-                            }
-                        }
-                        SettingsSection("Webcams") {
-                            SettingsSwitchRow(
-                                "Ouvrir dans Brave", "Android : la webcam s'ouvre dans Brave s'il est installé (sans pubs ni cookies), sinon dans ton navigateur.",
-                                checked = SkyGraphSettings.camBrave, top = false
-                            ) { SkyGraphSettings.chooseCamBrave(it) }
-                        }
-                        SettingsSection("Aide") {
-                            SettingsRow("Comprendre", "Les leçons pour lire les prévisions", SettingsIcons.Book, top = false) { onDismiss(); ComprendreState.open() }
-                            SettingsRow("Aide et langue", "Visite guidée et langue", SettingsIcons.Globe) { page = "help" }
-                            if (devUnlocked) {
-                                val devUri = LocalUriHandler.current
-                                SettingsRow("Développeur", "Statistiques des utilisateurs (clé demandée)", SettingsIcons.Layers) { devUri.openUri("https://surflog.fr/api/stats/") }
+                        CarteRefonte {
+                            LigneRefonte(SettingsIcons.Book, "Comprendre") { onDismiss(); ComprendreState.open() }
+                            if (onShowTour != null) {
+                                SeparateurCarte()
+                                LigneRefonte(SettingsIcons.Compass, "Visite guidée", onClick = onShowTour)
                             }
                         }
+                        CarteRefonte {
+                            if (pageAppli) {
+                                LigneRefonte(SettingsIcons.Widget, if (onPinWidget != null) "Widget" else "Application") { page = "app" }
+                                SeparateurCarte()
+                            }
+                            LigneRefonte(SettingsIcons.Tune, "Plus de réglages") { page = "more" }
+                        }
+                        DonationButton(modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
                         if (!appVersion.isNullOrEmpty()) {
                             var taps by remember { mutableIntStateOf(0) }
                             Text(
                                 text = "Surf Log v$appVersion",
-                                fontSize = 11.sp,
-                                color = colors.onSurfaceVariant.copy(alpha = 0.7f),
+                                fontSize = 12.sp,
+                                color = Refonte.grise(),
                                 modifier = Modifier.fillMaxWidth().clickable(indication = null, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }) {
                                     taps++
                                     if (taps >= 7 && !devUnlocked) onDevUnlock()
-                                }.padding(top = 4.dp),
+                                }.padding(top = 2.dp),
                                 textAlign = TextAlign.Center
                             )
+                        }
+                    }
+
+                    if (page == "more") {
+                        CarteRefonte {
+                            LigneRefonte(SettingsIcons.Layers, "Sources des prévisions", valeur = tr(if (autoModels) "Auto" else "Manuel")) { page = "forecast" }
+                            SeparateurCarte()
+                            LigneRefonte(SettingsIcons.Clock, "Historique des relevés", onClick = onViewLogs)
+                        }
+                        if (devUnlocked) {
+                            val devUri = LocalUriHandler.current
+                            CarteRefonte {
+                                LigneRefonte(SettingsIcons.Code, "Développeur") { devUri.openUri("https://surflog.fr/api/stats/") }
+                            }
+                        }
+                    }
+
+                    if (page == "language") CarteRefonte {
+                        Box(modifier = Modifier.fillMaxWidth().padding(14.dp), contentAlignment = Alignment.Center) {
+                            LanguageFlags(language = language, onChange = onLanguageChanged)
                         }
                     }
 
@@ -421,18 +455,6 @@ fun SurfPreferencesDialog(
                         longWind = longTermWind, onLongWind = { longTermWind = it },
                         preview = modelPreview, onNeedPreview = onNeedModelPreview
                     )
-                    if (page == "help") {
-                        SettingsSection("Langue") {
-                            SettingsField("Langue", top = false) { LanguageFlags(language = language, onChange = onLanguageChanged) }
-                        }
-                        SettingsSection("Historique") {
-                            SettingsRow("Historique des relevés", "Ce que l'appli a relevé en coulisse : les prévisions heure par heure", SettingsIcons.Layers, top = false) { onViewLogs() }
-                        }
-                        if (onShowTour != null) SettingsSection("Visite guidée") {
-                            SettingsRow("Revoir la visite guidée", "Les bulles qui expliquent l'écran principal", SettingsIcons.Compass, top = false, onClick = onShowTour)
-                        }
-                    }
-
                     if (page == "app" && backup != null) {
                         var importMessage by remember { mutableStateOf<String?>(null) }
                         SettingsSection("Journal de bord") {
@@ -527,10 +549,6 @@ fun SurfPreferencesDialog(
 
                 }
 
-                if (page == null) {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    DonationButton(modifier = Modifier.fillMaxWidth())
-                }
                 if (page == "forecast") {
                     Spacer(modifier = Modifier.height(10.dp))
 
@@ -555,9 +573,40 @@ fun SurfPreferencesDialog(
                 }
                 }
             }
+            }
         }
-      }
     }
+}
+
+/** Le bandeau Profil : la vague, et le niveau en grand. */
+@Composable
+private fun BandeauProfil(niveau: String, recommande: Boolean, onClick: () -> Unit) {
+    val ombre = LocalTextStyle.current.copy(shadow = Shadow(Color(0xCC000000), Offset(0f, 1f), 8f))
+    Box(modifier = Modifier.fillMaxWidth().heightIn(min = 150.dp).height(150.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF11222E)).clickable(onClick = onClick)) {
+        Image(
+            painter = painterResource(Res.drawable.bg_vague_grosse_off), contentDescription = null,
+            modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop, alignment = BiasAlignment(0f, 0.2f)
+        )
+        Row(modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Profil", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.White, style = ombre)
+            if (recommande) {
+                Text(
+                    "Recommandé", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White,
+                    modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(Color(0xCC0E6F82)).padding(horizontal = 8.dp, vertical = 2.dp)
+                )
+            }
+        }
+        Row(modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 16.dp, end = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(niveau, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, style = ombre, maxLines = 1, modifier = Modifier.weight(1f))
+            SettingsIcon(SettingsIcons.Chevron, Color.White, 26.dp)
+        }
+    }
+}
+
+/** Le petit titre grisé au-dessus d'une rangée de puces. */
+@Composable
+private fun TitreChoix(texte: String) {
+    Text(texte, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise(), modifier = Modifier.padding(start = 2.dp, bottom = 8.dp))
 }
 
 @Composable
@@ -683,7 +732,7 @@ internal fun forecastModelInfo(model: String): Pair<String, String> = when (mode
     else -> model to "Modèle de prévision."
 }
 
-/** Les drapeaux de langue, juste à côté de « Paramètres » : un geste, sans passer par l'onglet Affichage. */
+/** Les drapeaux de langue (page « Langue »). */
 @Composable
 private fun LanguageFlags(language: String, onChange: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme

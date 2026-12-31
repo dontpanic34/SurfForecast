@@ -1,6 +1,8 @@
 package com.surfcast.surfforecast
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,13 +57,15 @@ fun DonationButton(modifier: Modifier = Modifier) {
     val uri = LocalUriHandler.current
     val colors = MaterialTheme.colorScheme
     var open by remember { mutableStateOf(false) }
+    val forme = RoundedCornerShape(50)
     Row(
-        modifier = modifier.clip(RoundedCornerShape(12.dp)).background(colors.primaryContainer).clickable { open = true }.padding(horizontal = 16.dp, vertical = 13.dp),
+        modifier = modifier.clip(forme).border(1.5.dp, if (isDarkSurfaceTheme()) Color(0xFF5A6872) else colors.outline, forme)
+            .clickable { open = true }.defaultMinSize(minHeight = 50.dp).padding(horizontal = 16.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
     ) {
-        SettingsIcon(SettingsIcons.Heart, colors.onPrimaryContainer, 20.dp)
+        SettingsIcon(SettingsIcons.Heart, Refonte.texte(), 26.dp)
         Spacer(modifier = Modifier.width(8.dp))
-        Text("Soutenir Surf Log", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onPrimaryContainer)
+        Text("Soutenir Surf Log", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
     }
 
     if (open) {

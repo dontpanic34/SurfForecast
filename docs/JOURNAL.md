@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Refonte graphique, lot 2 : Réglages (31 décembre 2026)
+- Les Réglages sont une page pleine (maquettes 01 et 02) : bandeau Profil avec la vague ; Affichage (Nouveau / Classique), Taille du texte, Langue ; Comprendre, Visite guidée ; Widget (« Application » sur le site), Plus de réglages ; Soutenir Surf Log ; version.
+- « Plus de réglages » : Sources des prévisions, Historique des relevés, Développeur.
+- Retirés : tuiles « Où surfer » et « Matériel » (le matériel reste dans Profil jusqu'au lot 3) ; « Ouvrir dans Brave », supprimé complètement.
+- État : sur `claude/refonte`, codé, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis. Vu sur la version web avec des prévisions factices : page principale (sombre et clair), Plus de réglages, Sources, Langue, Application, Profil. Pas vu : page Widget et Développeur, autres langues, téléphone.
+
 ## Refonte graphique, lot 1 : bases communes (31 décembre 2026)
 - Police Barlow (400, 500, 700, 800) à la place d'Inter, dans toute l'appli ; licence embarquée (`composeResources/files/licences`).
 - Composants communs dans `RefonteKit.kt` : couleurs, carte et puces « eau profonde », en-tête de page, chevron au trait. Pas encore employés par les pages (lots 2 à 6).
