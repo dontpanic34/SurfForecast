@@ -18,7 +18,7 @@ class Scene3DTest {
         energyKj = 400, windSpeedKmh = 8, windDirectionStr = wind, weatherCode = 0, temperature = 12
     )
 
-    @AfterTest fun remise() { Scene3D.camDp = 0f; Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES }
+    @AfterTest fun remise() { Scene3D.camDp = 0f; Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES; Scene3D.soloRoomDp = 560f; Scene3D.soloCurvesDp = 0f }
 
     @Test fun la_periode_compte_dans_la_taille_au_deferlement() {
         assertEquals(1.6, breakingHeight(1.3, 14.0), 0.01)
@@ -43,6 +43,21 @@ class Scene3DTest {
         val bands = hours.map { when (it) { 3 -> ScoreBand.EXCELLENT; 9, 10 -> ScoreBand.GOOD; 11 -> ScoreBand.VERY_GOOD; else -> ScoreBand.POOR } }
         assertEquals(9 to 12, bestWindow(hours, bands, 8f, 18f))
         assertNull(bestWindow(hours, hours.map { ScoreBand.POOR }, 8f, 18f))
+    }
+
+    @Test fun sans_webcam_la_scene_est_plus_basse_et_rend_sa_place() {
+        // La maquette A2 : 398 dp de scène deviennent 275, les heures et la semaine se partagent le reste.
+        val s = soloSplit(398f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
+        assertEquals(275f, s.scene, 0.1f); assertEquals(173.35f, s.curves, 0.1f); assertEquals(161.65f, s.week, 0.1f)
+        // Petit écran : rien n'est pris à la scène.
+        assertEquals(240f, soloSplit(240f + Scene3D.DEFAULT_CURVES + WEEK_CURVE).scene, 0.1f)
+        Scene3D.soloRoomDp = 610f
+        Scene3D.dragSolo(-9999f)
+        assertEquals(Scene3D.MIN_SCENE, Scene3D.solo.scene, 0.1f)
+        Scene3D.dragSolo(9999f)
+        assertEquals(Scene3D.MIN_CURVES, Scene3D.solo.curves, 0.1f)
+        // La vue avec webcam n'a pas bougé.
+        assertEquals(300f, Scene3D.sceneDp); assertEquals(Scene3D.DEFAULT_CURVES, Scene3D.curvesDp)
     }
 
     @Test fun les_poignees_gardent_la_hauteur_totale_et_les_minimums() {

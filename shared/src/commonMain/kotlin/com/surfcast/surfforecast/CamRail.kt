@@ -24,13 +24,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** La colonne à droite de la webcam : Réglages, Où surfer, Carnet, Thème. */
+/** La colonne de boutons : à droite de la webcam, ou posée sur la scène quand il n'y a pas de webcam. */
 @Composable
 internal fun CamRail(
     dot: Boolean, coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>?,
-    onSettings: () -> Unit, onWhere: () -> Unit, onJournal: () -> Unit, onTheme: (Boolean) -> Unit
+    onSettings: () -> Unit, onWhere: () -> Unit, onJournal: () -> Unit, onTheme: () -> Unit
 ) {
-    val dark = isDarkSurfaceTheme()
     val ink = Color.White
     val shape = RoundedCornerShape(13.dp)
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -59,7 +58,7 @@ internal fun CamRail(
         button(tr("Carnet"), (if (coachTargets != null) Modifier.coachTarget("add", coachTargets) else Modifier).repere("visite_carnet"), onJournal) {
             SettingsIcon(SettingsIcons.Journal, ink, ICON)
         }
-        button(tr("Thème"), Modifier, { onTheme(dark) }) {
+        button(tr("Thème"), Modifier, onTheme) {
             SettingsIcon(SettingsIcons.Theme, ink, ICON)
         }
     }
@@ -69,6 +68,11 @@ private val ICON = 20.dp
 
 /** La hauteur la plus petite de la colonne : quatre touches avec leur icône et leur nom. */
 internal const val RAIL_MIN_DP = 150
+
+/** Posée sur la scène : sa largeur, sa hauteur (quatre touches de 40), et sa marge avec le bord. */
+internal const val SOLO_RAIL_W = 48
+internal const val SOLO_RAIL_H = 172
+internal const val SOLO_RAIL_PAD = 6
 
 private val KEY_TOP = Color(0xFF173343)
 private val KEY_BOTTOM = Color(0xFF0E1F2A)

@@ -717,7 +717,7 @@ fun MainScreen(
                                         evening = evening,
                                         windUnit = viewModel.windUnit,
                                         overlay = overlay,
-                                        rail = Scene3D.active && hasInlineCam(state.spotName),
+                                        rail = Scene3D.active,
                                         spotName = state.spotName,
                                         favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS),
                                         activeIndex = viewModel.activeFavoriteIndex,
@@ -942,6 +942,8 @@ fun MainScreen(
                                                 weeklyDensity = viewModel.weeklyDensity, onWeeklyDensity = { viewModel.changeWeeklyDensity(it) }
                                             )
                                         ) {
+                                        // Lu ici : dans la scène, toujours sombre, on ne saurait plus quel thème est en place.
+                                        val darkNow = isDarkSurfaceTheme()
                                         DynamicCardsSection(
                                             camRail = {
                                                 CamRail(
@@ -951,7 +953,7 @@ fun MainScreen(
                                                     onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
                                                     onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
                                                     onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
-                                                    onTheme = { dark -> viewModel.changeThemeMode(if (dark) "light" else "dark") }
+                                                    onTheme = { viewModel.changeThemeMode(if (darkNow) "light" else "dark") }
                                                 )
                                             },
                                             listState = mainListState,
@@ -1302,7 +1304,7 @@ fun DynamicCardsSection(
     onOpenModelSettings: () -> Unit = {},
     onOpenWhereToSurf: (() -> Unit)? = null,
     weekExtras: @Composable () -> Unit = {},
-    // La colonne de boutons à droite de la webcam (accueil en 3D).
+    // La colonne de boutons (accueil en 3D) : à droite de la webcam, sinon sur la scène.
     camRail: @Composable () -> Unit = {},
     hoursForSelectedDay: List<HourlyUiModel>,
     dailyTideInfo: DailyTideInfo?,
@@ -1537,6 +1539,7 @@ fun DynamicCardsSection(
                         "dailyTimeline" -> {
                             Spacer(modifier = Modifier.height(4.dp))
                             DailyTimelineCard(
+                                rail = if (Scene3D.active && !hasInlineCam(spotName)) camRail else null,
                                 onOpenModelSettings = onOpenModelSettings,
                                 selectedDate = selectedDate ?: availableDates.firstOrNull() ?: nowLocalDateTime().date,
                                 groupedByDate = groupedByDate,

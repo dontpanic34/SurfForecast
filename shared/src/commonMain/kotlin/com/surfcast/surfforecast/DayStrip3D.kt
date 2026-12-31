@@ -70,7 +70,9 @@ private const val FLICK_MS = 350L
 internal fun DayStrip3D(
     groupedByDate: Map<LocalDate, List<HourlyUiModel>>, dailySunInfo: Map<LocalDate, DailySunInfo>, selectedDate: LocalDate,
     selectedHour: HourlyUiModel, windUnit: String, beachFacing: Int?, surferLevel: String,
-    onSelectDate: (LocalDate) -> Unit, onHourSelected: (HourlyUiModel) -> Unit
+    onSelectDate: (LocalDate) -> Unit, onHourSelected: (HourlyUiModel) -> Unit,
+    // La hauteur de la courbe, et celle où les chiffres ont leur taille normale.
+    curvesDp: Float, baseCurves: Float
 ) {
     val today = nowLocalDateTime().date
     val days = remember(groupedByDate, dailySunInfo, beachFacing, surferLevel, ToleranceSettings.mode) {
@@ -146,7 +148,7 @@ internal fun DayStrip3D(
             wanted = next.date to next.hours[cell.representativeIndex()]
         }
     }) {
-        val curves = Scene3D.curvesDp.dp
+        val curves = curvesDp.dp
         val total = curves + 17.dp + 32.dp
         val width = maxWidth
         val cw = width / day.cells.size
@@ -159,7 +161,7 @@ internal fun DayStrip3D(
             val shownAt = day.hours.indexOfFirst { it.rawTime == selectedHour.rawTime }.takeIf { it in cell.first..cell.last } ?: cell.representativeIndex()
             val shown = day.hours[shownAt]
             val selX = xOf(k.toFloat())
-            val z = (Scene3D.curvesDp / Scene3D.DEFAULT_CURVES).pow(0.6f).coerceIn(0.85f, 1.5f)
+            val z = (curvesDp / baseCurves).pow(0.6f).coerceIn(0.85f, 1.5f)
             val dp = 1.dp.toPx() * z
             fun style(sp: Float, c: Color = Color.White, f: FontWeight = FontWeight.Bold) =
                 TextStyle(color = c, fontSize = (sp * z).sp, fontWeight = f, shadow = Shadow(Color(0xE60A1820), Offset(0f, 0f), 4f))

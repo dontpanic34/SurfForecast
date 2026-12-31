@@ -14,6 +14,9 @@
 ## Règles de produit déjà tranchées
 - **Spots nommés par leur pic** (2 décembre 2026) : la liste montre directement les pics (La Piste, Les Océanides, Santocha, Le Prévent, La Gravière…), comme Il y a du surf, sans passer par un nom de ville ni par un niveau « commune → pics ». Un pic n'entre dans la liste que s'il a sa **vraie** prévision (coefficients SWAN calculés avec la carte des fonds pour sa plage), jamais une copie de la prévision du voisin.
 - **Pluie** : on garde le dessin actuel, seulement plus visible, avec des fondus d'apparition et de disparition. Pas de gouttes ni de traînées.
+- **Pluie en 3D et 2D** (31 décembre 2026, remplace la ligne du dessus pour ces deux vues) : version « Fine » (gouttes rares, pâles, lentes, qui s'effacent vers la plage).
+- **Parapluie en 2D** (31 décembre 2026) : dès qu'il pleut, une des six poses au hasard ; personnages retirés au sort à chaque affichage.
+- **Spot sans webcam** (31 décembre 2026) : maquette A2, scène nettement plus basse, les quatre boutons (dont « Où surfer ») à droite sur la scène, jamais dans l'en-tête.
 - **Vent** : toujours heure par heure, aucune option de pas. Même flèche (pointe fine du déroulé, agrandie) dans le déroulé et la semaine. L'heure choisie descend un peu et est soulignée.
 - **Échelle de houle** : fixe (2 m à une hauteur fixe, resserrée au-delà), jamais ajustée à la houle du jour ; les graduations s'arrêtent à la houle atteinte.
 - **Marée** : une ligne sous la jauge avec le coefficient et les deux marées qui correspondent le mieux aux heures d'ensoleillement ; repères sur la ligne des heures.

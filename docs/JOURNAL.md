@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Spot sans webcam, vue Nouveau (31 décembre 2026)
+- Maquette A2 (`docs/refonte-suite/sans-webcam/maquette-2.png`, branche des documents) : les quatre boutons (Réglages, Où surfer, Carnet, Thème) sont posés à droite sur la scène, plus dans l'en-tête ; « Vue large », « 2D » et « © IGN » se décalent à leur gauche.
+- La scène est nettement plus basse (69 % de sa hauteur, 275 au lieu de 398 sur la maquette) ; la courbe des heures prend 45 % de la place gagnée, celle de la semaine 55 %. Les chiffres gardent leur taille.
+- La poignée au-dessus des heures marche toujours ; sa position est gardée à part de celle de la vue avec webcam, qui ne change pas. Vaut aussi quand la webcam est masquée dans les réglages.
+- Petit écran : la scène ne descend pas sous 275 tant que c'est possible, pour que les boutons ne touchent pas la marée.
+- Gardé comme avant, la maquette étant une illustration : l'échelle de la courbe de la semaine (elle part de zéro) et le contenu des encarts.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Parapluie en 2D et nouveau tirage à chaque affichage (31 décembre 2026)
 - Vue 2D : dès qu'il pleut (même si ça surfe), quelqu'un sous un parapluie, une des six poses au hasard, à la place de l'ancienne image. Seule la tempête (rafales de 90 km/h et plus) laisse la plage vide.
 - Les personnages, les nuages et la pose sont retirés au sort à chaque affichage : autre heure, autre spot, passage en 2D, retour dans l'appli.

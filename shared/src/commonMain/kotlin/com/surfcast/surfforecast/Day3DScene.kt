@@ -254,7 +254,9 @@ private val BOARD_GAP = 11.dp
 internal fun Day3DScene(
     dayJson: String, printJson: String, town: String, hourly: HourlyUiModel, best: Pair<Int, Int>?,
     windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float,
-    spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit, buoy: BuoyReading? = null
+    spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit, buoy: BuoyReading? = null,
+    // La hauteur de la scène ; [rail] : sans webcam, la colonne de boutons posée dessus, à droite.
+    sceneDp: Float, rail: (@Composable () -> Unit)? = null
 ) {
     // Quitter la page ou changer d'affichage referme le réglage en cours.
     DisposableEffect(Unit) { onDispose { Scene3D.editing = null; Scene3D.rect = null } }
@@ -263,8 +265,10 @@ internal fun Day3DScene(
     var detail by remember { mutableStateOf(false) }
     val printHost = Print2DHost.content?.takeIf { !Print2DHost.failed }
     val flat = printHost != null && Scene3D.flat
+    // Ce qui est dans l'angle se décale à gauche de la colonne.
+    val aside = if (rail != null) (SOLO_RAIL_W + SOLO_RAIL_PAD).dp else 0.dp
     BoxWithConstraints(
-        modifier = Modifier.fillMaxWidth().height(Scene3D.sceneDp.dp).repere("visite_scene").clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
+        modifier = Modifier.fillMaxWidth().height(sceneDp.dp).repere("visite_scene").clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
             .onGloballyPositioned { Scene3D.rect = it.boundsInRoot() }
             // Un bloc choisi : deux doigts n'importe où sur la scène changent sa taille.
             .pointerInput(Unit) {
@@ -288,7 +292,7 @@ internal fun Day3DScene(
     ) {
         val wPx = constraints.maxWidth.toFloat()
         val density = LocalDensity.current
-        val hPx = with(density) { Scene3D.sceneDp.dp.toPx() }
+        val hPx = with(density) { sceneDp.dp.toPx() }
         val u = wPx / CARD_UNITS
         fun d(v: Float): Dp = with(density) { (v * u).toDp() }
         val host = Sea3DHost.content
@@ -296,7 +300,7 @@ internal fun Day3DScene(
         val hh = hourly.rawTime.hour + 0.5f
         if (flat && printHost != null) printHost(printJson, Modifier.fillMaxSize())
         else if (host != null && threeD) host(dayJson, hourly.rawTime.hour, Modifier.fillMaxSize())
-        else SceneBackdrop(Scene3D.sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset, full = true)
+        else SceneBackdrop(sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset, full = true)
         LaunchedEffect(minZoom, threeD) { if (threeD) Sea3DHost.zoom(max(Scene3D.zoom, minZoom)) }
 
         // La bouée la plus proche, au loin : des chiffres secondaires, qu'on ne voit qu'en la touchant.
@@ -309,7 +313,7 @@ internal fun Day3DScene(
         SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, onDetail = { detail = !detail })
 
         // Le spot, l'heure choisie, le meilleur moment et l'accord des modèles.
-        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = if (printHost != null && threeD) 146.dp else 104.dp)) {
+        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = aside + (if (printHost != null && threeD) 146.dp else 104.dp))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(spotName, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
@@ -334,7 +338,7 @@ internal fun Day3DScene(
             }
         }
         // Dans l'angle, 2D ou 3D (là où mène le toucher) ; à sa gauche, en 3D, la vue du moment : un toucher passe à la suivante.
-        Row(modifier = Modifier.align(Alignment.TopEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(modifier = Modifier.align(Alignment.TopEnd).padding(end = aside).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (threeD) ScenePill(tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()])) {
                 val now = max(Scene3D.zoom, minZoom).roundToInt()
                 Scene3D.zoom = if (now >= 2) minZoom else now + 1f
@@ -346,8 +350,12 @@ internal fun Day3DScene(
         // Photo, relief et bâtiments de l'IGN (Licence Ouverte) : la source reste écrite sur la vue.
         if (threeD && town.isNotEmpty()) Text(
             SEA_TOWN_CREDIT, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, style = TextStyle(color = Color.White.copy(alpha = 0.9f), shadow = inkShadow),
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = 38.dp, end = 12.dp)
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 38.dp, end = 12.dp + aside)
         )
+        if (rail != null) Box(
+            modifier = Modifier.align(Alignment.TopEnd).padding(SOLO_RAIL_PAD.dp).width(SOLO_RAIL_W.dp)
+                .height((sceneDp - 106f).coerceIn(RAIL_MIN_DP.toFloat(), SOLO_RAIL_H.toFloat()).dp)
+        ) { rail() }
         // Un toucher sur la houle : hauteur, secondes et direction de chaque houle.
         if (detail) Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(start = d(230f), bottom = d(204f)).clip(RoundedCornerShape(10.dp))
@@ -738,22 +746,23 @@ private fun DrawScope.windArrow(c: Offset, s: Float, color: Color) {
 
 /**
  * La carte sous la scène : le vent, la houle colorée par la note, puis les changements de temps. Même ligne de temps que la barre des
- * heures (la nuit en blocs). Sa hauteur suit la poignée ([Scene3D.curvesDp]) et tout ce qu'elle contient grandit avec elle.
+ * heures (la nuit en blocs). Sa hauteur suit la poignée ([curvesDp]) et tout ce qu'elle contient grandit avec elle.
  */
 @Composable
 internal fun Day3DCurves(
     hours: List<HourlyUiModel>, cells: List<TimeCell>, ratings: List<SlotRating>, selectedIndex: Int,
-    sunrise: Float, sunset: Float, windUnit: String, beachFacing: Int?, surferLevel: String, onHourSelected: (HourlyUiModel) -> Unit
+    sunrise: Float, sunset: Float, windUnit: String, beachFacing: Int?, surferLevel: String, onHourSelected: (HourlyUiModel) -> Unit,
+    curvesDp: Float, baseCurves: Float
 ) {
     val measurer = rememberTextMeasurer()
     Column(modifier = Modifier.fillMaxWidth().hourSlide(hours, cells, tapPicks = true, onTap = { Scene3D.editing = null }, onHour = onHourSelected)) {
-        Canvas(modifier = Modifier.fillMaxWidth().height(Scene3D.curvesDp.dp)) {
+        Canvas(modifier = Modifier.fillMaxWidth().height(curvesDp.dp)) {
             if (cells.isEmpty() || hours.size < 2) return@Canvas
             val pad = SIDE_DP.dp.toPx()
             val inner = size.width - 2 * pad
             val cellW = inner / cells.size
             // Tirer la poignée agrandit aussi les flèches et les chiffres.
-            val z = (Scene3D.curvesDp / Scene3D.DEFAULT_CURVES).pow(0.6f).coerceIn(0.85f, 1.5f)
+            val z = (curvesDp / baseCurves).pow(0.6f).coerceIn(0.85f, 1.5f)
             val dp = 1.dp.toPx() * z
             fun xOf(h: Float) = pad + inner * timeFraction(cells, hours, h.toDouble())
             fun style(sp: Float, c: Color = Color.White, w: FontWeight = FontWeight.Bold) = TextStyle(color = c, fontSize = (sp * z).sp, fontWeight = w, shadow = Shadow(Color(0xE60A1820), Offset(0f, 0f), 4f))
