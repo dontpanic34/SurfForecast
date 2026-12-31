@@ -7,7 +7,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, les planches de l'encart motivation, le lever et le coucher dans la bande des heures.
 
 ## Refonte graphique (branche `claude/refonte`, pas d'APK)
-- Lots 1 à 6 codés et réunis sur `claude/refonte`.
+- Lots 1 à 6 codés, réunis et en APK (`unified`) ; le site (`web`) n'est pas publié.
 - Au prochain APK : vérifier sur téléphone le carnet, la saisie (glissement sur les chiffres, photo) et que les anciennes sessions sont toujours là (base en version 6).
 
 ## Réponses du propriétaire à la liste (30 décembre)
