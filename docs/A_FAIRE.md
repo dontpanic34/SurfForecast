@@ -12,7 +12,7 @@ Recherche faite : `docs/HOULE_AU_BORD_RECHERCHE.md`. À trancher : vérifier le 
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
 Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
-État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. Reste à coder dans l’appli (`mer3d.html` et `estampe/index.html`, branche `unified`), puis à vérifier sur téléphone ; rien de codé à ce jour. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. **Codée** dans `docs/refonte-suite/pluie/pluie.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index` ; s’applique avec celui de la bouée 3D). Rendu vérifié dans un navigateur, pas sur téléphone. Ni poussé sur `unified` ni en APK. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## Spot sans webcam, vue Nouveau (31 décembre)
 - Demandé par lui : les boutons à droite, pas dans l'en-tête.

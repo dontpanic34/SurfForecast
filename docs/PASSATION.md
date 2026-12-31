@@ -9,7 +9,7 @@ Tout est dans `docs/HOULE_AU_BORD_RECHERCHE.md`. Proposé : prendre le WW3 côti
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
 Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
-État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. Reste à coder dans l’appli (`mer3d.html` et `estampe/index.html`, branche `unified`), puis à vérifier sur téléphone ; rien de codé à ce jour. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. **Codée** dans `docs/refonte-suite/pluie/pluie.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index` ; s’applique avec celui de la bouée 3D). Rendu vérifié dans un navigateur, pas sur téléphone. Ni poussé sur `unified` ni en APK. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## Comparaison des 403 spots de France (provisoire)
 - `essais-previsions/comparer403.py` et `resultats-403.txt` : houle seule 403 → 208 (vent bloqué par le quota, à relancer après 0 h UTC, avec son accord dans cette conversation).
@@ -27,7 +27,7 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
 - Houle sur 99 jours (30 septembre au 6 janvier) : mêmes groupes que sur 7 jours (MFWAM). Proposé : un point par groupe sur la carte, tous les spots dans la liste ; en attente.
 
 ## Parapluie sans planche (vue 2D estampe)
-Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche reçue (`planche-parapluie.webp`), découpée (`persos/`) et placée (`maquette.png`, `maquette.py` fait la page à toucher). Sa règle : le parapluie **dès qu'il pleut** (pluie ou orage). **Validé par le propriétaire**, à coder plus tard : pose tirée de la graine de l'heure (`printSeed`), aléatoire mais cohérent (`DECISIONS.md`). Aucun code dans l'appli.
+Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche reçue (`planche-parapluie.webp`), découpée (`persos/`) et placée (`maquette.png`, `maquette.py` fait la page à toucher). Sa règle : le parapluie **dès qu'il pleut** (pluie ou orage). **Validé par le propriétaire**, à coder plus tard : nouveau tirage à chaque affichage (ne plus fixer la scène avec `printSeed` : spot, date, heure), aléatoire mais cohérent (`DECISIONS.md`). Aucun code dans l'appli.
 
 ## Bouée dans la vue du ciel (31 décembre)
 **Go donné sur la maquette** (`docs/refonte-suite/bouee-3d/`), avec « un peu plus loin et moins grosse » : fait. Elle doit bouger.

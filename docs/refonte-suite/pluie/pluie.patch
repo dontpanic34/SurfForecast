@@ -1,0 +1,36 @@
+diff --git a/app/src/main/assets/estampe/index.html b/app/src/main/assets/estampe/index.html
+index 57798261..5a2e43d2 100644
+--- a/app/src/main/assets/estampe/index.html
++++ b/app/src/main/assets/estampe/index.html
+@@ -106,3 +106,4 @@ const v=document.getElementById('v'),z=Math.min(1600,L0*devicePixelRatio)/1600,H
+ g.drawImage(K['#ciel'],0,o-haut);const pose1=q=>g.drawImage($(q),0,o,1600,1000);if(E.c==='orage')pose1('#e');pose1('#large');pose1('#sc');if(sol>0)g.drawImage(teint(A[2],t,0,800,A[2].height),0,o+998,1600,A[2].height*2);pose1('#mer');pose1('#qui');pose1('#kv');pose1('#f');
+-if(d.pluie)for(let y=0;y<H;y+=1000)g.drawImage(A[3],0,y,1600,1000);
++// pluie « Fine » : gouttes pales, qui s'effacent de l'horizon vers la plage
++if(d.pluie){const r=toile(1600,H),q=r.getContext('2d');for(let y=0;y<H;y+=1000)q.drawImage(A[3],0,y,1600,1000);q.globalCompositeOperation='destination-in';const e=q.createLinearGradient(0,o+150,0,o+650);e.addColorStop(0,'rgba(0,0,0,.45)');e.addColorStop(1,'rgba(0,0,0,.12)');q.fillStyle=e;q.fillRect(0,0,1600,H);g.drawImage(r,0,0);r.width=0}
+ v.width=f.width;v.height=f.height;v.getContext('2d').drawImage(f,0,0);for(const q in K){if(K[q])K[q].width=0;delete K[q]}f.width=0;Object.assign(S,{ciel:null,nuages:null,scene:null,eau:null,mer:[],plage:[],large:null,line:[]})}
+diff --git a/app/src/main/assets/mer3d.html b/app/src/main/assets/mer3d.html
+index 817b520c..29859a4a 100644
+--- a/app/src/main/assets/mer3d.html
++++ b/app/src/main/assets/mer3d.html
+@@ -77,3 +77,3 @@ gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,
+ const U=k=>gl.getUniformLocation(P,k),elev=h=>{const v=Math.sin(Math.PI*(h-RISE)/(SET-RISE));return h>RISE-3&&h<SET+3?Math.max(-.6,v):-.6};
+-// Une seule petite toile, de la taille de l'écran : les deux photos de pluie (averse et battante) réunies dans une image, lues quatre fois.
++// Une seule petite toile, de la taille de l'écran. Pluie « Fine » : la photo d'averse lue deux fois, gouttes rares, pâles et lentes, qui s'effacent vers la plage.
+ const pluieGL=(()=>{const c=$('rain'),g=c.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});let P=null,vu=false;if(!g)return{va(){}};
+@@ -82,6 +82,7 @@ const pluieGL=(()=>{const c=$('rain'),g=c.getContext('webgl',{antialias:false,pr
+   // p : le point de l'écran ; on remonte la perspective (vent de face ou de dos) puis l'inclinaison (vent de travers).
+-  g.attachShader(P,S(35632,`precision highp float;varying vec2 p;uniform vec2 inc;uniform vec4 op,ch;uniform sampler2D n;void main(){
+-  float y=1100.*p.y/(1100.*cos(inc.x)+p.y*sin(inc.x)), x=p.x*(1100.-y*sin(inc.x))/1100.-tan(inc.y)*y;vec2 q=vec2(x,y);
+-  float a=1.-(1.-op.x*texture2D(n,q/350.+vec2(.34,-ch.x)).r)*(1.-op.y*texture2D(n,q/600.-vec2(0.,ch.y)).r)*(1.-op.z*texture2D(n,q/350.+vec2(.34,-ch.z)).g)*(1.-op.w*texture2D(n,q/600.-vec2(0.,ch.w)).g);
+-  gl_FragColor=vec4(vec3(.892,.918,.941)*a,a);}`));
++  g.attachShader(P,S(35632,`precision highp float;varying vec2 p;uniform vec2 inc;uniform vec4 op,ch;uniform sampler2D n;uniform float hy;void main(){
++  float y=1100.*p.y/(1100.*cos(inc.x)+p.y*sin(inc.x)), x=p.x*(1100.-y*sin(inc.x))/1100.-tan(inc.y)*.55*y;vec2 q=vec2(x,y);float v=(p.y+hy)/(2.*hy);
++  float g=max(smoothstep(.04,.6,texture2D(n,q/520.+vec2(.34,-ch.x)).r),.7*smoothstep(.1,.7,texture2D(n,q/800.-vec2(0.,ch.y)).r));
++  float a=g*op.y*.5*mix(1.,.3,smoothstep(.25,.65,v))+.07*op.y*exp(-pow((v-.29)/.06,2.));
++  gl_FragColor=vec4(vec3(.80,.85,.91)*a,a);}`));
+   g.linkProgram(P);g.useProgram(P);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,5126,false,0,0);};
+@@ -99,3 +100,3 @@ function pluie(t){const r=at(rain,shown),dt=Math.min(.1,Math.max(0,t-tP));tP=t;i
+  ec=(dir[i]-FA)*Math.PI/180,v=Math.max(-34,Math.min(34,Math.atan(Math.sin(ec)*f/34)*57.3)),w=Math.max(-28,Math.min(34,-Math.cos(ec)*f*.8)),e=1-Math.exp(-dt*3);if(incl===null){incl=v;face=w;}face+=(w-face)*e;incl+=(v-incl)*e;
+- const vit=1+Math.min(.5,f/160);chute=chute.map((c,k)=>(c+dt*vit/(k%2?.52:.46))%1);pluieGL.va(true,face/57.3,incl/57.3,[av*.8,av,fo*.65,fo*.95],chute);}
++ const vit=(1+Math.min(.5,f/160))*.38;chute=chute.map((c,k)=>(c+dt*vit/(k%2?.52:.46))%1);pluieGL.va(true,face/57.3,incl/57.3,[av*.8,av,fo*.65,fo*.95],chute);}
+ function draw(t){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform1f(U('t'),t);gl.uniform2f(U('off'),off[0],off[1]);gl.uniform1f(U('cov'),at(cover,shown)/100);const r=at(rain,shown);gl.uniform1f(U('ra'),Math.min(1,r*1.6));

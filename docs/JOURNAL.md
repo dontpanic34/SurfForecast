@@ -7,7 +7,7 @@
 - Capbreton vérifié (mesure et photo) : 290° retenu, pas encore dans l'appli. Houle comparée sur 99 jours : mêmes groupes. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : comparaison de la houle reprise sur tous les spots placés (108), vent en attente. Aucun spot retiré. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : images du découpage avec les noms connus du dépôt (la liste exacte de la maquette manque), Capbreton remesuré (290° proposé), vent non comparé (quota). Maquette et essais seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
-- Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Maquette validée : six poses au hasard, dès qu'il pleut. Règle : les ajouts sont aléatoires mais cohérents. Pas encore codé. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Maquette validée : six poses au hasard, dès qu'il pleut. Règle : les ajouts sont aléatoires mais cohérents, et une même heure peut montrer plusieurs scènes. Pas encore codé. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette (gen53) : notre vague avec lèvre, gerbe d'écume et déroulé ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen54) : un pic qui s'ouvre des deux côtés, mousse haute au centre, voile d'embruns ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen55) : chiffres sur le sable dans l'ordre vent, houle, kJ (demande du propriétaire) ; artefact mis à jour.
@@ -63,7 +63,7 @@
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
 Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
-État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. Reste à coder dans l’appli (`mer3d.html` et `estampe/index.html`, branche `unified`), puis à vérifier sur téléphone ; rien de codé à ce jour. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), **validée en 2D** aussi. **Codée** dans `docs/refonte-suite/pluie/pluie.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index` ; s’applique avec celui de la bouée 3D). Rendu vérifié dans un navigateur, pas sur téléphone. Ni poussé sur `unified` ni en APK. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## 31 décembre 2026 : todo regroupée et contre-audit (documents seulement)
 - `TODO.md` (liste courante) et `CONTRE_AUDIT_1029.md` ajoutés.
