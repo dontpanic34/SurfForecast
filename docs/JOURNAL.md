@@ -4,7 +4,7 @@
 - Maquette A2 (`docs/refonte-suite/sans-webcam/maquette-2.png`, branche des documents) : les quatre boutons (Réglages, Où surfer, Carnet, Thème) sont posés à droite sur la scène, plus dans l'en-tête ; « Vue large », « 2D » et « © IGN » se décalent à leur gauche.
 - La scène est nettement plus basse (69 % de sa hauteur, 275 au lieu de 398 sur la maquette) ; la courbe des heures prend 45 % de la place gagnée, celle de la semaine 55 %. Les chiffres gardent leur taille.
 - La poignée au-dessus des heures marche toujours ; sa position est gardée à part de celle de la vue avec webcam, qui ne change pas. Vaut aussi quand la webcam est masquée dans les réglages.
-- Petit écran : la scène ne descend pas sous 275 tant que c'est possible, pour que les boutons ne touchent pas la marée.
+- Petit écran : la scène prend un peu de place aux deux courbes, et la poignée s'arrête avant que les boutons couvrent la marée.
 - Gardé comme avant, la maquette étant une illustration : l'échelle de la courbe de la semaine (elle part de zéro) et le contenu des encarts.
 - État : sur `claude/refonte`, pas en APK, pas en ligne.
 

@@ -121,7 +121,7 @@ object Scene3D {
     /** La même poignée, sans webcam. */
     fun dragSolo(dy: Float) {
         val s = solo
-        soloCurvesDp = s.curves - dy.coerceIn(min(0f, MIN_SCENE - s.scene), max(0f, s.curves - MIN_CURVES))
+        soloCurvesDp = s.curves - dy.coerceIn(min(0f, SOLO_SAFE - s.scene), max(0f, s.curves - MIN_CURVES))
     }
 
     /** Sans webcam : la place libre ([gap], en dp) revient aux trois parties. */
@@ -147,22 +147,30 @@ object Scene3D {
 }
 
 /** Sans webcam (maquette A2) : les hauteurs de la scène, de la courbe des heures et de celle de la semaine, en dp. */
-internal class SoloSizes(val scene: Float, val curves: Float, val week: Float, /** La courbe des heures avant tout réglage. */ val baseCurves: Float)
+internal class SoloSizes(val scene: Float, val curves: Float, val week: Float, /** La hauteur de courbe où les chiffres ont leur taille normale. */ val baseCurves: Float)
 
 internal const val WEEK_CURVE = 94f
+/** La plus petite scène où les boutons restent au-dessus de la marée. */
+internal const val SOLO_SAFE = 256f
+private const val SMALL_CURVES = 38f
+private const val SMALL_WEEK = 30f
 private const val MIN_ROOM = Scene3D.MIN_SCENE + Scene3D.DEFAULT_CURVES + WEEK_CURVE
 private const val MAX_ROOM = 1600f
 
 /** La scène garde 69 % de la hauteur qu'elle aurait seule (275 sur 398) ; les heures prennent 45 % du reste, la semaine 55 %. */
 internal fun soloSplit(room: Float, chosenCurves: Float = 0f): SoloSizes {
     val tall = room - Scene3D.DEFAULT_CURVES - WEEK_CURVE
-    // Jamais plus basse que ce qu'il faut pour que les boutons ne touchent pas la marée, si l'écran le permet.
-    val low = max(tall * 275f / 398f, min(tall, 275f))
-    val base = Scene3D.DEFAULT_CURVES + (tall - low) * 0.45f
-    val week = WEEK_CURVE + (tall - low) * 0.55f
-    if (chosenCurves <= 0f) return SoloSizes(low, base, week, base)
-    val curves = chosenCurves.coerceIn(Scene3D.MIN_CURVES, max(Scene3D.MIN_CURVES, room - week - Scene3D.MIN_SCENE))
-    return SoloSizes(room - week - curves, curves, week, base)
+    // Petit écran : la scène prend un peu aux courbes, pour que les boutons ne couvrent pas la marée.
+    val lack = (SOLO_SAFE - tall).coerceIn(0f, SMALL_CURVES + SMALL_WEEK) / (SMALL_CURVES + SMALL_WEEK)
+    val gain = tall - max(tall * 275f / 398f, min(tall, 275f))
+    val base = Scene3D.DEFAULT_CURVES + gain * 0.45f - SMALL_CURVES * lack
+    val week = WEEK_CURVE + gain * 0.55f - SMALL_WEEK * lack
+    val low = room - base - week
+    // Les chiffres ne rapetissent que sur petit écran ou quand on tire la poignée.
+    val full = max(base, Scene3D.DEFAULT_CURVES)
+    if (chosenCurves <= 0f) return SoloSizes(low, base, week, full)
+    val curves = chosenCurves.coerceIn(Scene3D.MIN_CURVES, max(Scene3D.MIN_CURVES, room - week - min(low, SOLO_SAFE)))
+    return SoloSizes(room - week - curves, curves, week, full)
 }
 
 /** Hauteur de la vague au moment de casser : la loi de Komar et Gaughan, calée comme « Au bord » sur Montalivet (1,3 m à 14 s donne 1,6 m). */

@@ -49,11 +49,15 @@ class Scene3DTest {
         // La maquette A2 : 398 dp de scène deviennent 275, les heures et la semaine se partagent le reste.
         val s = soloSplit(398f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
         assertEquals(275f, s.scene, 0.1f); assertEquals(173.35f, s.curves, 0.1f); assertEquals(161.65f, s.week, 0.1f)
-        // Petit écran : rien n'est pris à la scène.
-        assertEquals(240f, soloSplit(240f + Scene3D.DEFAULT_CURVES + WEEK_CURVE).scene, 0.1f)
+        // Petit écran : la scène prend un peu aux courbes, la hauteur totale ne change pas.
+        val small = soloSplit(240f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
+        assertEquals(SOLO_SAFE, small.scene, 0.1f)
+        assertEquals(240f + Scene3D.DEFAULT_CURVES + WEEK_CURVE, small.scene + small.curves + small.week, 0.1f)
+        val tiny = soloSplit(170f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
+        assertEquals(Scene3D.MIN_CURVES, tiny.curves, 0.1f); assertEquals(64f, tiny.week, 0.1f)
         Scene3D.soloRoomDp = 610f
         Scene3D.dragSolo(-9999f)
-        assertEquals(Scene3D.MIN_SCENE, Scene3D.solo.scene, 0.1f)
+        assertEquals(SOLO_SAFE, Scene3D.solo.scene, 0.1f)
         Scene3D.dragSolo(9999f)
         assertEquals(Scene3D.MIN_CURVES, Scene3D.solo.curves, 0.1f)
         // La vue avec webcam n'a pas bougé.
