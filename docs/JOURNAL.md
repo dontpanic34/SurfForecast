@@ -52,6 +52,9 @@
 - Maquette (gen46) : eau et écume faites avec les images générées par le propriétaire (eau_gemini.webp, ecume_gemini.webp) ; vue Dune sans ville ni photo aérienne floue devant, du vrai sable et des oyats dessinés. Pas encore dans l'appli ; pas essayé sur téléphone.
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
 - Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
+## 31 décembre 2026 : liste d'audits à part (documents seulement)
+- Créé `docs/AUDITS.md` : ce qui est intéressant chez d'autres (d'abord duckrew.com), comparé à ce qu'on a. Rien de validé ni de codé.
+
 ## Nuit du 30 décembre : maquettes et correctifs (rien sur le site, aucune nouvelle APK)
 - **Houle secondaire** : étudiée. Présente 42 % du temps sur 5 spots, elle ajoute +5 cm au bord en médiane, +66 cm au plus (calculs, jamais comparés à des vagues vues). Les fonds et la direction pèsent bien plus. Rapport et page d'essai : `docs/maquettes/nuit/houle-rapport.md`, `houle.html`. À décider.
 - **Glisser entre les jours** : maquette `docs/maquettes/nuit/jours.html`. À juger au doigt.

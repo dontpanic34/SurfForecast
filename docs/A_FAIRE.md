@@ -2,6 +2,8 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
+
 
 ## Encart 3D : l'heure et le bouton 2D / 3D (30 décembre, image montrée, attend son accord)
 - Sa demande : l'heure ne doit plus ressembler à un bouton (« Montalivet à 16 h ») ; bouton 2D / 3D dans l'angle, la vue (Dune, Large, Bord) à sa gauche ; en 2D, des photos vues de la dune.
