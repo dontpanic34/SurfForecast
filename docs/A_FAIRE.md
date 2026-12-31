@@ -1,5 +1,8 @@
 # À faire
 
+## Carte compacte : à valider
+- Maquette `docs/maquettes/carte-compacte.html` : attend le « go ».
+
 ## Spots ajoutés le 31 décembre (`docs/SPOTS_AJOUTES.md`)
 - Alléger la liste (doublons probables : Tarnos, Boucau et La Digue ; Biscarrosse et ses deux plages).
 - Recaler sur photo les positions approchées, vérifier les orientations lues sur la photo, placer les 33 spots restants.

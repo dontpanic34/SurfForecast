@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Maquette : carte de région compacte (31 décembre 2026)
+- `docs/maquettes/carte-compacte.html` (image `carte-compacte.png`), sur les Landes : pastilles « hauteur (couleur de la note) + nom » des deux côtés de la côte, pics serrés groupés en une pastille qui zoome, vent écrit une fois en haut, appui long pour le favori. Chiffres inventés.
+- État : maquette en attente du « go », rien dans l'appli.
+
 ## Tous les spots français disponibles (31 décembre 2026)
 - 86 spots ajoutés (France : 41 → 127) : les 70 de la liste qui avaient une position, plus 16 des 49 situés sur un objet IGN. 33 restent sans position. Aucun spot retiré, renommé ni déplacé ; « Capbreton » inchangé ; favoris, sessions et réglages gardés (retrouvés par le nom). Détail, positions approchées et orientations à vérifier : `docs/SPOTS_AJOUTES.md`.
 - Orientations : limite terre-mer de l'IGN (1,2 km et 2,5 km), contrôlées sur la photo aérienne ; 18 lues sur la photo.
