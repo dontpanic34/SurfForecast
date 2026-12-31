@@ -2,11 +2,15 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Comparaison des 403 spots de France (provisoire)
+- `essais-previsions/comparer403.py` et `resultats-403.txt` : houle seule 403 → 208 (vent bloqué par le quota, à relancer après 0 h UTC, avec son accord dans cette conversation).
+- **Calcul des fonds (SWAN) : ne pas aller plus loin** (relayé par la conversation principale : recherche de méthode d'abord, autre session). Ne proposer aucun retrait sur ces seuls essais.
+
 ## Découpage des secteurs (31 décembre, soir, priorité du propriétaire : « je veux voir le découpage »)
 - Images avec les noms : `docs/refonte-suite/secteurs/decoupage/` (envoyées, **pas validées**). Noms = spots de l'appli et `docs/spots-liste.json`, regroupés sur la houle seule.
 - **La liste exacte de la maquette (86 spots) n'est pas dans le dépôt** : ne rien inventer. La retrouver dans la conversation « secteurs de la carte des spots » (fichier `spots.json`), à montrer dans la conversation, pas dans le dépôt.
 - Hors secteur, à trancher : Tarnos, Boucau, La Digue, La Garonne, Le Pélican Mort, Belharra.
-- **Avec le calcul des fonds** (`essais-previsions/fonds.py`, sa demande) : Landes 30 → 14, Pays basque 19 → 11 ; Hossegor · Capbreton 12 → 7. Ne rien retirer. À demander : maquette des Landes avec ces groupes ?
+- **Avec le calcul des fonds** (`essais-previsions/fonds.py`, sa demande) : Landes 30 → 14, Pays basque 19 → 11 ; Hossegor · Capbreton 12 → 7. Ne rien retirer ; en pause (voir ci-dessus).
 - Secteurs à un seul spot (essai complet, houle seule) : Lacanau, Hossegor · Capbreton, Labenne · Ondres, Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye.
 - Vent **toujours pas comparé** : quota du jour Open-Meteo dépassé (429) ; relancer après 0 h UTC, `essais-previsions/essai.py`.
 - Comparaison reprise sur les 108 spots placés (`essais-previsions/comparer.py`, houle seule : Landes 30 → 12, Pays basque 16 → 7). Sa demande : « on met tous les spots, on allégera en suivant » (ajout fait par une autre session, sur `claude/refonte`) ; ne rien retirer. Le même script prend le vent dès que le service répond.

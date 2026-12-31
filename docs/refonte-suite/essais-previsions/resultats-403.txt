@@ -1,0 +1,165 @@
+PROVISOIRE, HOULE SEULE (vent non obtenu) : 403 spots, 380 positions
+
+Gironde | Nord Médoc : 8 spots -> 4
+  pareils : Le Verdon, La Chambrette
+  pareils : Soulac, L'Amélie
+  pareils : Le Gurp, Vensac, Montalivet
+
+Gironde | Hourtin · Carcans : 2 spots -> 2
+
+Gironde | Lacanau : 4 spots -> 1
+  pareils : Lacanau Nord, Lacanau, Lacanau Sud, Super Sud (Lacanau)
+
+Gironde | Le Porge · Cap Ferret : 8 spots -> 4
+  pareils : Le Porge, La Jenny, Le Grand Crohot
+  pareils : La Garonne, L'Horizon, Le Cap Ferret
+
+Gironde | La Salie : 3 spots -> 2
+  pareils : La Salie, Le Wharf
+
+Landes | Biscarrosse · Mimizan : 7 spots -> 3
+  pareils : Biscarrosse Plage Nord, Biscarrosse, Biscarrosse Plage Sud
+  pareils : Remember, Mimizan, Lespecier
+
+Landes | Contis · Saint-Girons : 5 spots -> 3
+  pareils : Vielle-Saint-Girons, Arnaoutchot (Arna), La Lette Blanche
+
+Landes | Moliets · Vieux-Boucau : 5 spots -> 2
+  pareils : Moliets, Messanges
+  pareils : Les Sablères, Vieux-Boucau, Soustons Plage
+
+Landes | Seignosse : 5 spots -> 2
+  pareils : Les Casernes, Le Penon, Les Bourdaines, Seignosse
+
+Landes | Hossegor · Capbreton : 13 spots -> 1
+  pareils : Les Culs Nus, La Gravière, Hossegor, La Centrale, La Sud, Notre Dame, L'Estacade, Le Prévent, Santosha, Capbreton, La Piste (VVF), Les Océanides, La Pointe
+
+Landes | Labenne · Ondres : 4 spots -> 2
+  pareils : Labenne Océan, Ondres Plage, Le Métro
+
+Pays Basque | Tarnos · Boucau : 2 spots -> 1
+  pareils : Tarnos, Boucau
+
+Pays Basque | Anglet : 11 spots -> 2
+  pareils : La Barre, Les Cavaliers, Les Dunes (Anglet), L'Océan, La Madrague (Anglet), Les Corsaires, Marinella, Anglet, Les Sables d'Or, Le Club
+
+Pays Basque | Biarritz : 6 spots -> 1
+  pareils : Miramar, La Grande Plage, Biarritz, La Côte des Basques, Marbella, Milady
+
+Pays Basque | Bidart : 3 spots -> 1
+  pareils : Ilbarritz, Erretegia, Bidart
+
+Pays Basque | Guéthary : 6 spots -> 1
+  pareils : L'Uhabia, Parlementia, Les Alcyons, Guéthary, Cenitz, Mayarco
+
+Pays Basque | Saint-Jean-de-Luz : 5 spots -> 1
+  pareils : Lafitenia, Erromardie, Saint-Jean-de-Luz, Belharra, Sainte-Barbe (Saint-Jean-de-Luz)
+
+Pays Basque | Hendaye : 2 spots -> 1
+  pareils : Les Deux Jumeaux, Hendaye
+
+Charente-Maritime : 27 spots -> 14
+  pareils : Le Lizay, Petit Bec, La Conche des Baleines
+  pareils : La Pergola, Le Pas des Bœufs, Gros Jonc
+  pareils : Les Gouillauds, Les Grenettes
+  pareils : Chassiron, Les Huttes, Les Sables Vignier
+  pareils : Les Boulassiers, Plaisance
+  pareils : Les Allassins, Vert Bois, Grand-Village, Saint-Trojan
+  pareils : Pointe Espagnole, La Côte Sauvage
+  pareils : Nauzan, Pontaillac
+
+Vendée : 28 spots -> 11
+  pareils : Saint-Jean-de-Monts, Les Demoiselles
+  pareils : Les Salins, Les Mouettes, La Pège, Parée Préneau, Riez, Sion
+  pareils : Saint-Gilles-Croix-de-Vie, Les Dunes, La Sauzaie
+  pareils : La Parée, La Normandelière, Sauveterre
+  pareils : Les Sables-d'Olonne, Le Veillon
+  pareils : La Mine, Jard-sur-Mer
+  pareils : Le Rocher, Les Conches, Longeville, La Terrière, Le Phare
+  pareils : L'Embarcadère, La Tranche-sur-Mer
+
+Loire-Atlantique : 10 spots -> 3
+  pareils : Valentin, La Govelle, La Baule
+  pareils : Pornichet, Bonne Source
+  pareils : La Courance, Préfailles, Saint-Brevin-l'Océan, Gohaud, L'Ermitage
+
+Morbihan : 23 spots -> 13
+  pareils : La Falaise, Le Loch, Pen er Malo, Les Moules (Fort-Bloqué), Les Kaolins
+  pareils : La Barre d'Étel, Kerhillio
+  pareils : Quiberon, Port Blanc (Quiberon), Port Bara
+  pareils : La Guérite, Mané Guen, Sainte-Barbe, Penthièvre (l'isthme)
+
+Finistère Sud : 36 spots -> 14
+  pareils : Pen Hat, Porz Naye, Véryac'h, Kerloc'h, Lostmarc'h, Kersiguénou, Goulien
+  pareils : Cabestan, Saint-Tugen, Lervily
+  pareils : La Palue, Morgat
+  pareils : Kersiny, Gwendrez, Pors Poulhan
+  pareils : Plovan, Kermabec, Pors Carn, La Torche, Tronoën
+  pareils : Le Ris, Pentrez, Pors ar Vag, Sainte-Anne-la-Palud
+  pareils : Le Goudoul, Lesconil
+  pareils : Kersidan, Dourveil
+  pareils : Le Kérou, Bellangenêt, Les Grands Sables
+
+Finistère Nord : 22 spots -> 11
+  pareils : Le Gouérou, Porspoder
+  pareils : Le Trez-Hir, Porsmilin, Trégana, Déolen
+  pareils : Le Minou, Sainte-Anne-du-Portzic
+  pareils : La Grève Blanche, Le Vougot, Boutrouilles
+  pareils : Moguériec, Le Dossen
+  pareils : Poul Rodou, Le Moulin de la Rive, Les Sables Blancs, Porz ar Villiec
+
+Côtes-d'Armor : 18 spots -> 11
+  pareils : Tresmeur, Beg Léguer, Goas Lagorn
+  pareils : Trestel, Port-Blanc (Penvénan)
+  pareils : Le Palus, Port Goret
+  pareils : Caroual, Sables-d'Or-les-Pins
+  pareils : Les Grèves d'en Bas, La Fosse, Cap Fréhel
+
+Ille-et-Vilaine : 7 spots -> 4
+  pareils : Longchamp, L'Écluse
+  pareils : Le Sillon, La Hoguette, Rochebonne
+
+Manche : 17 spots -> 10
+  pareils : Biville, Siouville, Diélette
+  pareils : Sciotot, Le Rozel, Surtainville
+  pareils : Baubigny, Hattainville, Carteret
+  pareils : Kairon, Carolles
+
+Normandie : 23 spots -> 19
+  pareils : Arromanches, Asnelles
+  pareils : Deauville, Trouville
+  pareils : Sainte-Adresse, Le Havre
+  pareils : Yport, Fécamp
+
+Hauts-de-France : 13 spots -> 9
+  pareils : Leffrinckoucke, Malo-les-Bains
+  pareils : Wimereux, Le Portel
+  pareils : Équihen-Plage, Hardelot
+  pareils : Ault, Mers-les-Bains
+
+Languedoc-Roussillon : 13 spots -> 8
+  pareils : Canet-Plage, Le Racou
+  pareils : Leucate-Plage, Port-la-Nouvelle
+  pareils : Le Môle (Cap d'Agde), La Roquille
+  pareils : La Fontaine, Le Lazaret
+  pareils : La Grande-Motte, Le Boucanet
+
+Provence : 11 spots -> 6
+  pareils : Les Arnettes, Carro, Le Verdon (Martigues), La Couronne
+  pareils : La Pointe Rouge, Le Prado, Bonneveine
+
+Côte d'Azur : 26 spots -> 17
+  pareils : Les Lecques, La Madrague (Saint-Cyr-sur-Mer)
+  pareils : La Coudoulière, Bonnegrâce, Brutal Beach
+  pareils : Les Sablettes, Le Mourillon
+  pareils : L'Almanarre, L'Ayguade
+  pareils : La Nartelle, Fréjus-Plage
+  pareils : Palm Beach, Gazagnaire
+  pareils : La Salis, Villeneuve-Loubet, Le Cros-de-Cagnes
+
+Corse : 30 spots -> 24
+  pareils : Farinole, La Roya
+  pareils : Algajola, Calvi
+  pareils : Cupabia, Arena Bianca, Capu Laurosu, Portigliolo, Campomoro
+
+Total : 403 -> 208 ; sans houle : 0
