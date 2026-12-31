@@ -1,7 +1,7 @@
 """python3 5b_quatre.py <dossier travail> : le tri à quatre critères (houle, exposition, forme de la côte, abri). Un spot n'est un doublon que si les
 quatre sont pareils. Les 41 spots d'origine ne sont jamais proposés comme doublons. Écrit tri4.json. À lancer après 4b, 4c et 7_aquitaine.py."""
 import sys, json, importlib, numpy as np
-m = importlib.import_module("5_tri"); ecart = m.ecart; ici = __file__.rsplit("/", 1)[0]
+m = importlib.import_module("5_tri"); sure = importlib.import_module("4d_expositions").sure; ecart = m.ecart; ici = __file__.rsplit("/", 1)[0]
 Q = json.load(open(ici + "/seuils4.json")); s0 = np.array(m.SEUILS["moyen"][:3])
 FINS = lambda s: s["region"] in ("Landes", "Pays Basque") and s["lat"] <= 43.682      # Hossegor à Hendaye : une autre étude, à fonds fins, est en cours
 
@@ -61,6 +61,7 @@ if __name__ == "__main__":
         for s in (S[i], S[r]):
             t = s["t"]
             if t["trait"] > 400: D.append(f"{s['nom']} : position à {t['trait']} m du rivage")
+            if t["trait"] <= 400 and not sure(dict(t, trait=0)): D.append(f"{s['nom']} : exposition mesurée peu sûre")
             if ecart(t["expo"], s["face"]) > 15: D.append(f"{s['nom']} : exposition mesurée loin de celle de l'appli")
         e = SW.get(f"{k[0]}-{k[1]}")
         if e and e > s0[0]: D.append(f"SWAN voit {e*100:.0f} % d'écart de hauteur")

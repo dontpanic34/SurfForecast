@@ -1,97 +1,277 @@
-# Tri des 403 spots de France : proposition chiffrée
+# Tri des 403 spots de France, à quatre critères
 
-31 décembre 2026. **Analyse seulement : aucun spot retiré, aucun code dans l'appli. En attente de la décision du propriétaire.**
+31 décembre 2026. **Analyse seulement : aucun spot retiré, aucun code dans l'appli. En attente de la décision du propriétaire.** Remplace le premier tri (115 regroupés sur la houle et l'orientation), qui regroupait Le Gurp avec Montalivet à tort.
 
-Question posée : combien de spots ont une prévision vraiment différente de celle du voisin ? « À regrouper » veut dire « même prévision », pas « même vague » : un récif et une plage voisine peuvent recevoir la même houle et n'avoir rien à voir (Belharra, Parlementia, Lafitenia, Cenitz).
+Un spot n'est un doublon que si **les quatre** sont pareils que chez un voisin à 10 km au plus : la houle, l'exposition, la forme de la côte, l'abri. Le vent prévu n'est pas comparé.
 
 ## Résultat
 
-Avec le seuil retenu : **403 spots, 288 à garder** (houle, orientation, et abri d'une digue), donc 115 spots à regrouper. Sur la houle seule : 250.
+**403 spots : 26 doublons.** 12 nets, 7 douteux, 7 qui attendent l'essai à fonds fins (Hossegor à Hendaye). Sur la houle seule il y en aurait 144 : les trois nouveaux critères en sauvent 118.
 
-| Région | Spots aujourd'hui | dont avant le 31 décembre | Houle différente | **À garder (houle, orientation ou digue)** | Seuil serré | Seuil large |
-|---|---|---|---|---|---|---|
-| Gironde | 25 | 14 | 11 | **12** | 22 | 10 |
-| Landes | 39 | 9 | 19 | **24** | 34 | 16 |
-| Pays Basque | 35 | 8 | 5 | **10** | 17 | 7 |
-| Charente-Maritime | 27 | 0 | 17 | **19** | 23 | 12 |
-| Vendée | 28 | 5 | 14 | **17** | 25 | 9 |
-| Loire-Atlantique | 10 | 0 | 7 | **8** | 10 | 7 |
-| Morbihan | 23 | 2 | 13 | **15** | 21 | 11 |
-| Finistère Sud | 36 | 2 | 23 | **27** | 35 | 21 |
-| Finistère Nord | 22 | 1 | 19 | **20** | 22 | 16 |
-| Côtes-d'Armor | 18 | 0 | 14 | **16** | 18 | 12 |
-| Ille-et-Vilaine | 7 | 0 | 2 | **4** | 7 | 1 |
-| Manche | 17 | 0 | 10 | **12** | 17 | 10 |
-| Normandie | 23 | 0 | 16 | **20** | 22 | 18 |
-| Hauts-de-France | 13 | 0 | 9 | **9** | 13 | 7 |
-| Languedoc-Roussillon | 13 | 0 | 9 | **11** | 13 | 10 |
-| Provence | 11 | 0 | 8 | **10** | 11 | 7 |
-| Côte d'Azur | 26 | 0 | 25 | **25** | 26 | 25 |
-| Corse | 30 | 0 | 29 | **29** | 30 | 28 |
-| **Total** | 403 | 41 | 250 | **288** | 366 | 227 |
+- Les 41 spots d'origine ne sont jamais proposés comme doublons. Un seul aurait été concerné, Le Grand Crohot (mêmes valeurs que La Jenny et Le Truc Vert) ; il reste.
+- **Contrôle, Le Gurp et Montalivet : différents sur trois critères.** Exposition 286° / 268° ; anse de 91 m / pointe de 60 m ; crête de 18 m avec forêt / 11 m avec ville. Même houle. Les seuils étaient fixés et publiés avant.
+- **Le total bouge peu avec les seuils de terrain** : 22 doublons à 8° d'exposition, 27 à 15° ; 21 à 35 m de creux, 29 à 75 m ; 26 à 3,5 m de dune, 28 à 7,5 m. Avec la houle au seuil serré : 16 ; au large : 33.
 
-- **Le total dépend beaucoup du seuil : de 227 à 366.** Il faut le lire comme un ordre de grandeur. Il bouge peu avec le reste : 283 sur la moitié la plus calme des heures, 288 sur la plus agitée ; 300 si on ne regroupe qu'à 5 km au lieu de 10.
-- 30 spots gardés sont sous le seuil avec un voisin gardé : soit une digue interdit de juger, soit la houle change petit à petit le long de la côte et il faut bien couper quelque part (exemple : Seignosse et Les Estagnots).
-- 27 spots sont gardés seulement parce qu'aucun voisin n'est à moins de 10 km. 4 autres n'ont pas pu être jugés (Barbâtre, Préfailles, Gohaud, L'Ermitage).
-- 12 regroupements sur 115 sont « limites » : Vensac, Arnaoutchot (Arna), Soustons Plage, Les Demoiselles, Parée Préneau, La Guérite, Kermabec, Tronoën, Les Sables Blancs, Sausset, Brutal Beach, Bodri.
+## Les 26 doublons
 
-## Méthode
+Chaque case : le doublon / le spot dont il est le double. « Houle, écart » : hauteur · période · direction. Forme : creux sur 2 km de côte, « + » vers la terre, « − » vers la mer. Dune : la crête à moins de 300 m derrière la plage.
 
-1. **Houle** : modèle WW3 côtier de Météo-France et du Shom (Licence Ouverte 2.0), 59 calculs du 17 au 31 décembre 2026, 6 heures d'analyse de chacun : 354 heures à la suite, sans trou.
-2. **Même fond pour tous** : la houle est lue droit devant la plage, là où il y a 12 m d'eau aux plus basses mers, interpolée entre les points du modèle. 31 spots : 12 m trouvés de biais. 22 : 8 m. 9 : 4 m. 3 : rien (deux spots se comparent toujours au même fond). Fonds lus sur la carte publique du Shom (HOMONIM, 100 m), contrôlés à quelques mètres près aux bouées.
-3. **Écart entre deux spots** : écart type sur toutes les heures, pour la hauteur (en %), la période moyenne et la direction. Différents si l'un des trois dépasse le seuil. Mers de moins de 0,5 m ignorées (0,3 m en Méditerranée).
-4. **Regroupement** : même région, 10 km au plus, sans sauter par-dessus un spot gardé dont la houle est différente. On garde d'abord les spots d'avant le 31 décembre, puis les plus connus. **La liste des « plus connus » est notre jugement** (`CONNUS` dans `5_tri.py`), à corriger.
-5. **Spots à côté d'une digue** : jamais regroupés sur la houle calculée (voir plus bas).
-6. Le vent prévu n'est pas comparé, à sa demande.
+### Nets : 12
 
-### Seuils, fixés avant de comparer les spots
+| Doublon | De | Distance | Houle, écart | Exposition | Forme | Dune et arrière | Doute |
+|---|---|---|---|---|---|---|---|
+| **Lacanau Sud** (Gironde) | Lacanau | 0,4 km | 3 % · 0,1 s · 2° | 274° / 273° | droite (−44 m) / pointe, 61 m | 18 m, ville / 17 m, ville |  |
+| **La Garonne** (Gironde) | Le Truc Vert | 2,0 km | 9 % · 0,2 s · 4° | 277° / 278° | droite (+17 m) / droite (−18 m) | 22 m, ouvert / 22 m, ouvert |  |
+| **L'Horizon** (Gironde) | Le Truc Vert | 6,7 km | 7 % · 0,3 s · 3° | 275° / 278° | droite (−16 m) / droite (−18 m) | 24 m, ouvert / 22 m, ouvert |  |
+| **Biscarrosse Plage Nord** (Landes) | Biscarrosse | 0,2 km | 2 % · 0,1 s · 1° | 278° / 277° | droite (+18 m) / droite (+19 m) | 18 m, ville / 17 m, ville |  |
+| **Biscarrosse Plage Sud** (Landes) | Biscarrosse | 0,7 km | 4 % · 0,2 s · 2° | 277° / 277° | droite (+21 m) / droite (+19 m) | 15 m, ville / 17 m, ville |  |
+| **Cap de l'Homy** (Landes) | Vielle-Saint-Girons | 9,7 km | 11 % · 0,4 s · 6° | 282° / 284° | droite (−43 m) / pointe, 53 m | 20 m, ouvert / 18 m, forêt |  |
+| **La Lette Blanche** (Landes) | Arnaoutchot (Arna) | 1,0 km | 2 % · 0,1 s · 1° | 283° / 280° | droite (+19 m) / droite (+21 m) | 22 m, ouvert / 22 m, forêt |  |
+| **Soustons Plage** (Landes) | Les Sablères | 1,9 km | 4 % · 0,4 s · 1° | 283° / 282° | droite (−38 m) / pointe, 73 m | 23 m, ouvert / 20 m, ouvert |  |
+| **Les Bourdaines** (Landes) | Seignosse | 0,2 km | 1 % · 0,1 s · 1° | 278° / 278° | droite (−46 m) / droite (−46 m) | 19 m, ville / 19 m, ville |  |
+| **Les Estagnots** (Landes) | Seignosse | 1,3 km | 5 % · 0,3 s · 3° | 272° / 278° | pointe, 53 m / droite (−46 m) | 18 m, ville / 19 m, ville |  |
+| **Les Allassins** (Charente-Maritime) | Vert Bois | 0,4 km | 2 % · 0,1 s · 2° | 248° / 250° | anse, 54 m / droite (+44 m) | 10 m, forêt / 10 m, forêt |  |
+| **Les Conches** (Vendée) | Longeville | 0,6 km | 2 % · 0,1 s · 2° | 241° / 242° | droite (+34 m) / anse, 55 m | 14 m, forêt / 15 m, forêt |  |
+
+### Douteux : 7
+
+| Doublon | De | Distance | Houle, écart | Exposition | Forme | Dune et arrière | Doute |
+|---|---|---|---|---|---|---|---|
+| **Grand-Village** (Charente-Maritime) | Saint-Trojan | 1,5 km | 3 % · 0,1 s · 3° | 258° / 262° | anse, 51 m / droite (+11 m) | 7 m, ouvert / 9 m, ouvert | forme proche du seuil |
+| **Parée Préneau** (Vendée) | Les Salins | 5,1 km | 9 % · 0,5 s · 8° | 228° / 226° | droite (+16 m) / droite (−23 m) | 10 m, ouvert / 11 m, ouvert | Parée Préneau : position à 922 m du rivage |
+| **Valentin** (Loire-Atlantique) | La Govelle | 3,7 km | 7 % · 0,4 s · 3° | 218° / 227° | pointe, 213 m / pointe, 190 m | 8 m, ouvert / 11 m, ville | exposition proche du seuil ; exposition différente si on la mesure sur 600 m ou 2,4 km ; Valentin : exposition mesurée peu sûre ; La Govelle : exposition mesurée peu sûre |
+| **Lostmarc'h** (Finistère Sud) | La Palue | 0,9 km | 2 % · 0,2 s · 4° | 257° / 265° | anse, 238 m / anse, 196 m | 28 m, ouvert / 30 m, ouvert | exposition proche du seuil ; forme proche du seuil ; La Palue : position à 626 m du rivage |
+| **Kermabec** (Finistère Sud) | Tronoën | 3,2 km | 6 % · 0,5 s · 7° | 253° / 259° | droite (+20 m) / droite (+32 m) | 9 m, ouvert / 11 m, ouvert | Tronoën : position à 1521 m du rivage |
+| **La Hoguette** (Ille-et-Vilaine) | Le Sillon | 1,1 km | 3 % · 0,1 s · 1° | 324° / 334° | anse, 189 m / anse, 181 m | 11 m, ville / 9 m, ville | exposition proche du seuil ; exposition différente si on la mesure sur 600 m ou 2,4 km |
+| **Biville** (Manche) | Vauville | 2,8 km | 9 % · 0,4 s · 8° | 263° / 253° | droite (+29 m) / droite (+26 m) | 15 m, ouvert / 17 m, ouvert | exposition proche du seuil ; exposition différente si on la mesure sur 600 m ou 2,4 km |
+
+### Attend l'essai fonds fins : 7
+
+| Doublon | De | Distance | Houle, écart | Exposition | Forme | Dune et arrière | Doute |
+|---|---|---|---|---|---|---|---|
+| **Le Métro** (Landes) | Ondres Plage | 2,5 km | 5 % · 0,3 s · 2° | 297° / 297° | droite (+21 m) / droite (−11 m) | 12 m, ouvert / 14 m, ouvert |  |
+| **L'Océan** (Pays Basque) | Les Dunes (Anglet) | 0,5 km | 2 % · 0,1 s · 0° | 303° / 299° | droite (+44 m) / anse, 76 m | 13 m, ouvert / 14 m, ville |  |
+| **La Madrague (Anglet)** (Pays Basque) | Anglet | 0,9 km | 2 % · 0,2 s · 2° | 303° / 296° | pointe, 119 m / pointe, 144 m | 14 m, ville / 12 m, ville |  |
+| **Les Corsaires** (Pays Basque) | Anglet | 0,4 km | 1 % · 0,0 s · 1° | 298° / 296° | pointe, 141 m / pointe, 144 m | 13 m, ville / 12 m, ville |  |
+| **Marinella** (Pays Basque) | Anglet | 0,2 km | 1 % · 0,0 s · 0° | 298° / 296° | pointe, 144 m / pointe, 144 m | 12 m, ville / 12 m, ville |  |
+| **Les Sables d'Or** (Pays Basque) | Anglet | 0,4 km | 2 % · 0,1 s · 1° | 297° / 296° | pointe, 135 m / pointe, 144 m | 13 m, ville / 12 m, ville |  |
+| **Erromardie** (Pays Basque) | Saint-Jean-de-Luz | 0,3 km | 2 % · 0,0 s · 1° | 315° / 311° | anse, 310 m / anse, 293 m | 21 m, ville / 22 m, ville | Erromardie : exposition mesurée peu sûre ; Saint-Jean-de-Luz : exposition mesurée peu sûre |
+
+## Par région
+
+
+| Région | Spots | Doublons | dont en attente | Sauvés par un des trois nouveaux critères |
+|---|---|---|---|---|
+| Gironde | 25 | 3 | 0 | 6 |
+| Landes | 39 | 8 | 1 | 12 |
+| Pays Basque | 35 | 6 | 6 | 20 |
+| Charente-Maritime | 27 | 2 | 0 | 8 |
+| Vendée | 28 | 2 | 0 | 12 |
+| Loire-Atlantique | 10 | 1 | 0 | 2 |
+| Morbihan | 23 | 0 | 0 | 10 |
+| Finistère Sud | 36 | 2 | 0 | 11 |
+| Finistère Nord | 22 | 0 | 0 | 3 |
+| Côtes-d'Armor | 18 | 0 | 0 | 4 |
+| Ille-et-Vilaine | 7 | 1 | 0 | 4 |
+| Manche | 17 | 1 | 0 | 6 |
+| Normandie | 23 | 0 | 0 | 7 |
+| Hauts-de-France | 13 | 0 | 0 | 4 |
+| Languedoc-Roussillon | 13 | 0 | 0 | 4 |
+| Provence | 11 | 0 | 0 | 3 |
+| Côte d'Azur | 26 | 0 | 0 | 1 |
+| Corse | 30 | 0 | 0 | 1 |
+| **Total** | 403 | 26 | 7 | 118 |
+
+## Spots sauvés par les nouveaux critères : 118
+
+Même houle calculée que le spot de comparaison, mais au moins un autre critère diffère.
+
+- **Exposition** : 75 spots, dont 4 par ce seul critère : Saint-Trojan, La Terrière, Le Phare, La Baule.
+- **Forme** : 92 spots, dont 12 par ce seul critère : Le Wharf, Arnaoutchot (Arna), Les Dunes (Anglet), La Grande Plage, Le Lizay, Le Pas des Bœufs, Les Gouillauds, Les Mouettes, Les Kaolins, Port Bara, Goas Lagorn, La Roquille.
+- **Abri** : 83 spots, dont 14 par ce seul critère : Vensac, Le Pin Sec, Lacanau Nord, Lespecier, Vieux-Boucau, Santosha, La Piste (VVF), Ondres Plage, Ilbarritz, Les Alcyons, Les Salins, Surtainville, Quiberville, Leffrinckoucke.
+- **Sauvés de justesse** (un seul critère, à peine au-dessus du seuil) : aucun.
+
+| Spot | Même houle que | Distance | Ce qui les sépare |
+|---|---|---|---|
+| Vensac (Gironde) | Montalivet | 2,9 km | derrière : 13 m, ouvert / 11 m, ville |
+| Le Pin Sec (Gironde) | Hourtin | 9,3 km | derrière : 25 m, ouvert / 19 m, forêt |
+| Lacanau Nord (Gironde) | Lacanau | 1,3 km | derrière : 18 m, ouvert / 17 m, ville |
+| Super Sud (Lacanau) (Gironde) | Lacanau | 2,0 km | forme : droite (+17 m) / pointe, 61 m ; derrière : 20 m, forêt / 17 m, ville |
+| La Lagune (Gironde) | La Salie | 3,0 km | exposition 292° / 255° ; forme : droite (−29 m) / pointe, 82 m ; derrière : 11 m, forêt / 16 m, ouvert |
+| Le Wharf (Gironde) | La Salie | 0,6 km | forme : anse, 65 m / pointe, 82 m |
+| Le Vivier (Landes) | Biscarrosse | 1,2 km | forme : pointe, 52 m / droite (+19 m) ; derrière : 18 m, ouvert / 17 m, ville |
+| Remember (Landes) | Mimizan | 1,5 km | forme : droite (−27 m) / anse, 52 m ; digue à Mimizan |
+| Lespecier (Landes) | Mimizan | 4,9 km | digue à Mimizan ; derrière : 21 m, forêt / 15 m, ville |
+| Arnaoutchot (Arna) (Landes) | Vielle-Saint-Girons | 4,7 km | forme : droite (+21 m) / pointe, 53 m |
+| Les Sablères (Landes) | Messanges | 2,6 km | forme : pointe, 73 m / droite (+30 m) ; derrière : 20 m, ouvert / 21 m, forêt |
+| Vieux-Boucau (Landes) | Messanges | 3,2 km | digue à Vieux-Boucau |
+| La Sud (Landes) | La Centrale | 0,4 km | exposition 276° / 287° ; forme : pointe, 881 m / pointe, 818 m ; digue à La Sud |
+| Notre Dame (Landes) | L'Estacade | 0,3 km | exposition 268° / 324° ; forme : pointe, 875 m / pointe, 694 m ; digue à Notre Dame et L'Estacade |
+| Santosha (Landes) | Le Prévent | 0,2 km | digue à Santosha et Le Prévent |
+| La Piste (VVF) (Landes) | Capbreton | 0,2 km | digue à Capbreton |
+| Ondres Plage (Landes) | Labenne Océan | 2,7 km | derrière : 14 m, ouvert / 17 m, ville |
+| La Digue (Tarnos) (Landes) | Labenne Océan | 8,6 km | exposition 250° / 296° ; forme : pointe, 778 m / droite (+14 m) ; digue à La Digue (Tarnos) ; derrière : 8 m, ouvert / 17 m, ville |
+| La Barre (Pays Basque) | Boucau | 0,6 km | exposition 358° / 278° ; forme : pointe, 584 m / pointe, 1031 m ; digue à La Barre et Boucau |
+| Les Cavaliers (Pays Basque) | Boucau | 1,4 km | exposition 294° / 278° ; forme : pointe, 356 m / pointe, 1031 m ; digue à Boucau |
+| Les Dunes (Anglet) (Pays Basque) | Anglet | 1,6 km | forme : anse, 76 m / pointe, 144 m |
+| Le Club (Pays Basque) | Anglet | 0,8 km | forme : anse, 254 m / pointe, 144 m ; derrière : 37 m, ville / 12 m, ville |
+| La Petite Chambre d'Amour (Pays Basque) | Anglet | 1,2 km | forme : anse, 157 m / pointe, 144 m ; derrière : 46 m, ville / 12 m, ville |
+| Miramar (Pays Basque) | Biarritz | 0,7 km | exposition 305° / 334° ; forme : anse, 290 m / pointe, 471 m |
+| La Grande Plage (Pays Basque) | Biarritz | 0,2 km | forme : pointe, 398 m / pointe, 471 m |
+| La Côte des Basques (Pays Basque) | Biarritz | 1,0 km | exposition 289° / 334° ; forme : pointe, 299 m / pointe, 471 m ; derrière : 52 m, ville / 30 m, ville |
+| Marbella (Pays Basque) | Biarritz | 2,0 km | exposition 298° / 334° ; forme : droite (−47 m) / pointe, 471 m |
+| Milady (Pays Basque) | Biarritz | 2,5 km | exposition 298° / 334° ; forme : pointe, 53 m / pointe, 471 m ; derrière : 21 m, ville / 30 m, ville |
+| Ilbarritz (Pays Basque) | Bidart | 2,0 km | derrière : 33 m, ouvert / 40 m, ville |
+| Erretegia (Pays Basque) | Bidart | 1,0 km | forme : pointe, 84 m / anse, 81 m ; derrière : 75 m, ville / 40 m, ville |
+| L'Uhabia (Pays Basque) | Bidart | 0,8 km | exposition 310° / 298° ; forme : anse, 206 m / anse, 81 m ; derrière : 13 m, ville / 40 m, ville |
+| Parlementia (Pays Basque) | Guéthary | 0,5 km | forme : anse, 227 m / anse, 148 m ; digue à Parlementia et Guéthary |
+| Les Alcyons (Pays Basque) | Guéthary | 0,5 km | digue à Guéthary |
+| Cenitz (Pays Basque) | Guéthary | 0,8 km | exposition 317° / 334° ; forme : pointe, 244 m / anse, 148 m ; digue à Guéthary ; derrière : 33 m, ville / 38 m, ville |
+| Mayarco (Pays Basque) | Guéthary | 1,3 km | exposition 314° / 334° ; forme : anse, 249 m / anse, 148 m ; digue à Guéthary |
+| Lafitenia (Pays Basque) | Saint-Jean-de-Luz | 1,1 km | forme : pointe, 192 m / anse, 293 m ; derrière : 44 m, ville / 22 m, ville |
+| Belharra (Pays Basque) | Saint-Jean-de-Luz | 4,5 km | exposition 352° / 311° ; forme : pointe, 601 m / anse, 293 m ; derrière : 26 m, ouvert / 22 m, ville |
+| Sainte-Barbe (Saint-Jean-de-Luz) (Pays Basque) | Saint-Jean-de-Luz | 2,5 km | exposition 265° / 311° ; forme : pointe, 646 m / anse, 293 m ; derrière : 37 m, ville / 22 m, ville |
+| Le Lizay (Charente-Maritime) | Petit Bec | 0,4 km | forme : pointe, 376 m / pointe, 269 m |
+| La Conche des Baleines (Charente-Maritime) | Petit Bec | 1,8 km | exposition 338° / 315° ; forme : anse, 274 m / pointe, 269 m ; derrière : 10 m, ouvert / 14 m, forêt |
+| Le Pas des Bœufs (Charente-Maritime) | Gros Jonc | 0,7 km | forme : anse, 101 m / droite (−44 m) |
+| Les Gouillauds (Charente-Maritime) | Gros Jonc | 1,1 km | forme : anse, 115 m / droite (−44 m) |
+| Les Grenettes (Charente-Maritime) | Gros Jonc | 2,1 km | forme : pointe, 127 m / droite (−44 m) ; derrière : 10 m, ville / 12 m, forêt |
+| La Cotinière (Charente-Maritime) | La Rémigeasse | 4,0 km | exposition 211° / 232° ; forme : pointe, 121 m / anse, 375 m ; digue à La Cotinière |
+| Saint-Trojan (Charente-Maritime) | Vert Bois | 2,8 km | exposition 262° / 250° |
+| Pointe Espagnole (Charente-Maritime) | La Côte Sauvage | 5,3 km | exposition 286° / 269° ; forme : pointe, 318 m / droite (−20 m) |
+| Les Demoiselles (Vendée) | Saint-Jean-de-Monts | 2,9 km | exposition 227° / 211° ; forme : droite (−16 m) / pointe, 185 m ; digue à Saint-Jean-de-Monts |
+| Les Salins (Vendée) | La Pège | 3,6 km | derrière : 11 m, ouvert / 10 m, ville |
+| Les Mouettes (Vendée) | La Pège | 1,5 km | forme : anse, 66 m / droite (−24 m) |
+| Riez (Vendée) | La Pège | 2,8 km | forme : anse, 313 m / droite (−24 m) ; derrière : 10 m, forêt / 10 m, ville |
+| Les Dunes (Vendée) | La Sauzaie | 1,5 km | exposition 254° / 230° ; derrière : 15 m, ouvert / 14 m, ville |
+| La Parée (Vendée) | La Sauzaie | 2,3 km | exposition 252° / 230° ; forme : anse, 293 m / pointe, 177 m |
+| La Normandelière (Vendée) | Sauveterre | 7,1 km | exposition 224° / 253° ; forme : anse, 212 m / pointe, 64 m ; derrière : 13 m, ouvert / 14 m, forêt |
+| La Mine (Vendée) | Le Veillon | 3,1 km | exposition 218° / 198° ; forme : pointe, 181 m / pointe, 537 m |
+| Le Rocher (Vendée) | Longeville | 2,1 km | exposition 220° / 242° ; forme : anse, 177 m / anse, 55 m |
+| La Terrière (Vendée) | Longeville | 2,7 km | exposition 257° / 242° |
+| L'Embarcadère (Vendée) | La Tranche-sur-Mer | 0,8 km | exposition 148° / 162° ; forme : anse, 341 m / pointe, 349 m |
+| Le Phare (Vendée) | La Tranche-sur-Mer | 1,9 km | exposition 190° / 162° |
+| La Baule (Loire-Atlantique) | Pornichet | 4,0 km | exposition 171° / 227° |
+| Bonne Source (Loire-Atlantique) | Pornichet | 2,5 km | exposition 213° / 227° ; forme : pointe, 66 m / anse, 135 m |
+| La Falaise (Morbihan) | Le Loch | 1,3 km | exposition 241° / 227° ; forme : pointe, 315 m / pointe, 189 m |
+| Pen er Malo (Morbihan) | Le Loch | 1,2 km | exposition 241° / 227° ; forme : anse, 105 m / pointe, 189 m |
+| Les Moules (Fort-Bloqué) (Morbihan) | Le Loch | 2,3 km | exposition 253° / 227° ; forme : pointe, 268 m / pointe, 189 m ; derrière : 8 m, ville / 12 m, ouvert |
+| Les Kaolins (Morbihan) | Le Loch | 3,9 km | forme : pointe, 112 m / pointe, 189 m |
+| La Barre d'Étel (Morbihan) | Kerhillio | 1,9 km | exposition 272° / 239° ; forme : anse, 300 m / anse, 167 m ; derrière : 10 m, ville / 9 m, ouvert |
+| Port Blanc (Quiberon) (Morbihan) | Quiberon | 0,3 km | exposition 249° / 259° ; forme : pointe, 708 m / anse, 286 m |
+| Port Bara (Morbihan) | Quiberon | 0,5 km | forme : anse, 190 m / anse, 286 m |
+| La Guérite (Morbihan) | Sainte-Barbe | 1,9 km | exposition 248° / 302° ; forme non mesurée ; derrière : 9 m, ouvert / 4 m, ouvert |
+| Mané Guen (Morbihan) | Sainte-Barbe | 3,5 km | exposition 262° / 302° ; forme non mesurée ; derrière : 9 m, ouvert / 4 m, ouvert |
+| Penvins (Morbihan) | Suscinio | 3,0 km | exposition 209° / 172° ; forme : pointe, 471 m / anse, 267 m ; derrière : 7 m, forêt / 5 m, ouvert |
+| Saint-Tugen (Finistère Sud) | Cabestan | 1,3 km | exposition 203° / 220° ; forme : anse, 456 m / anse, 352 m |
+| Lervily (Finistère Sud) | Cabestan | 2,7 km | exposition 176° / 220° ; forme : pointe, 630 m / anse, 352 m |
+| Kerloc'h (Finistère Sud) | Goulien | 1,7 km | exposition 182° / 278° ; derrière : 8 m, ouvert / 18 m, ouvert |
+| Kersiguénou (Finistère Sud) | Goulien | 1,1 km | exposition 221° / 278° ; derrière : 41 m, ouvert / 18 m, ouvert |
+| Gwendrez (Finistère Sud) | Pors Poulhan | 1,6 km | exposition 232° / 195° ; derrière : 55 m, ouvert / 25 m, ville |
+| Plovan (Finistère Sud) | Penhors | 4,1 km | exposition 247° / 226° ; forme : droite (+13 m) / pointe, 236 m ; derrière : 6 m, ouvert / 13 m, ville |
+| Pors Carn (Finistère Sud) | La Torche | 1,3 km | exposition 305° / 269° ; forme : anse, 429 m / anse, 168 m |
+| Tronoën (Finistère Sud) | La Torche | 2,2 km | exposition 259° / 269° ; forme : droite (+32 m) / anse, 168 m |
+| Pors ar Vag (Finistère Sud) | Pentrez | 2,3 km | exposition 304° / 246° ; forme : pointe, 373 m / anse, 272 m ; derrière : 26 m, ville / 16 m, ouvert |
+| Dourveil (Finistère Sud) | Kersidan | 0,8 km | exposition 216° / 188° ; forme : anse, 190 m / anse, 302 m |
+| Bellangenêt (Finistère Sud) | Le Kérou | 0,5 km | forme : pointe, 292 m / anse, 262 m ; derrière : 16 m, ville / 28 m, ville |
+| Poul Rodou (Finistère Nord) | Le Moulin de la Rive | 1,8 km | exposition 22° / 340° ; forme : anse, 430 m / anse, 560 m ; derrière : 53 m, ouvert / 39 m, ville |
+| Les Sables Blancs (Finistère Nord) | Le Moulin de la Rive | 1,1 km | exposition 324° / 340° ; forme : pointe, 448 m / anse, 560 m ; derrière : 45 m, ville / 39 m, ville |
+| Porz ar Villiec (Finistère Nord) | Le Moulin de la Rive | 2,2 km | exposition 36° / 340° ; forme : pointe, 1041 m / anse, 560 m ; derrière : 27 m, ville / 39 m, ville |
+| Goas Lagorn (Côtes-d'Armor) | Beg Léguer | 1,0 km | forme : anse, 373 m / pointe, 923 m |
+| Port Goret (Côtes-d'Armor) | Le Palus | 1,4 km | exposition 357° / 49° ; forme : pointe, 643 m / anse, 469 m ; derrière : 45 m, ville / 51 m, forêt |
+| La Fosse (Côtes-d'Armor) | Les Grèves d'en Bas | 0,8 km | forme : pointe, 181 m / anse, 138 m ; derrière : 44 m, ouvert / 27 m, ouvert |
+| Cap Fréhel (Côtes-d'Armor) | Les Grèves d'en Bas | 3,9 km | exposition 296° / 316° ; forme non mesurée ; derrière : 62 m, ouvert / 27 m, ouvert |
+| La Garde Guérin (Ille-et-Vilaine) | Longchamp | 1,0 km | forme : pointe, 326 m / pointe, 612 m ; derrière : 22 m, ouvert / 11 m, ville |
+| L'Écluse (Ille-et-Vilaine) | Le Sillon | 3,7 km | exposition 56° / 334° ; forme : pointe, 954 m / anse, 181 m ; derrière : 26 m, ville / 9 m, ville |
+| Rochebonne (Ille-et-Vilaine) | Le Sillon | 1,8 km | exposition 302° / 334° ; derrière : 22 m, ville / 9 m, ville |
+| Du Guesclin (Ille-et-Vilaine) | Le Sillon | 9,3 km | forme : anse, 400 m / anse, 181 m ; derrière : 25 m, ouvert / 9 m, ville |
+| La Baie d'Écalgrain (Manche) | Vauville | 9,0 km | exposition 265° / 253° ; forme : anse, 460 m / droite (+26 m) ; derrière : 81 m, ouvert / 17 m, ouvert |
+| Diélette (Manche) | Siouville | 3,1 km | exposition 331° / 317° ; forme : anse, 321 m / pointe, 201 m ; digue à Diélette ; derrière : 50 m, ville / 21 m, ouvert |
+| Le Rozel (Manche) | Sciotot | 2,3 km | exposition 271° / 256° ; forme : pointe, 124 m / anse, 92 m ; derrière : 14 m, ouvert / 31 m, ouvert |
+| Surtainville (Manche) | Sciotot | 4,6 km | derrière : 15 m, ville / 31 m, ouvert |
+| Baubigny (Manche) | Hattainville | 2,5 km | forme : droite (+30 m) / pointe, 129 m ; derrière : 11 m, ouvert / 16 m, ouvert |
+| Carteret (Manche) | Hattainville | 3,6 km | exposition 234° / 260° ; forme : anse, 594 m / pointe, 129 m ; derrière : 9 m, ouvert / 16 m, ouvert |
+| Asnelles (Normandie) | Arromanches | 2,7 km | exposition 350° / 5° ; forme : pointe, 53 m / anse, 101 m ; derrière : 5 m, ville / 26 m, ville |
+| Deauville (Normandie) | Trouville | 1,6 km | forme : pointe, 104 m / anse, 274 m ; digue à Deauville et Trouville ; derrière : 6 m, ville / 12 m, ville |
+| Sainte-Adresse (Normandie) | Le Havre | 1,9 km | exposition 223° / 252° ; forme : pointe, 437 m / anse, 285 m ; digue à Le Havre ; derrière : 97 m, ville / 11 m, ville |
+| Vaucottes (Normandie) | Yport | 1,3 km | exposition 342° / 6° ; forme : pointe, 147 m / anse, 148 m |
+| Fécamp (Normandie) | Yport | 4,7 km | exposition 310° / 6° ; forme : pointe, 312 m / anse, 148 m ; digue à Fécamp ; derrière : 9 m, ville / 73 m, ville |
+| Quiberville (Normandie) | Saint-Aubin-sur-Mer | 3,9 km | derrière : 22 m, ville / 16 m, ouvert |
+| Dieppe (Normandie) | Pourville | 4,9 km | exposition 10° / 341° ; forme : pointe, 586 m / anse, 130 m ; digue à Dieppe ; derrière : 44 m, ville / 14 m, ville |
+| Leffrinckoucke (Hauts-de-France) | Bray-Dunes | 4,9 km | derrière : 14 m, forêt / 8 m, ville |
+| Le Portel (Hauts-de-France) | Wimereux | 6,7 km | exposition 284° / 274° ; forme : anse, 408 m / anse, 172 m ; derrière : 33 m, ville / 9 m, ville |
+| Équihen-Plage (Hauts-de-France) | Hardelot | 3,4 km | exposition 258° / 272° ; forme : anse, 54 m / anse, 172 m ; derrière : 62 m, ouvert / 15 m, ville |
+| Mers-les-Bains (Hauts-de-France) | Ault | 6,2 km | exposition 296° / 306° ; forme : anse, 1019 m / anse, 136 m ; derrière : 9 m, ville / 59 m, ville |
+| La Roquille (Languedoc-Roussillon) | Le Môle (Cap d'Agde) | 0,6 km | forme : anse, 145 m / pointe, 212 m |
+| Le Lazaret (Languedoc-Roussillon) | La Fontaine | 1,0 km | exposition 193° / 110° ; forme : pointe, 400 m / pointe, 657 m ; digue à Le Lazaret et La Fontaine ; derrière : 17 m, ville / 3 m, ville |
+| Carnon (Languedoc-Roussillon) | Palavas | 3,0 km | exposition 153° / 166° ; forme non mesurée |
+| Le Boucanet (Languedoc-Roussillon) | La Grande-Motte | 3,7 km | exposition 216° / 187° ; digue à La Grande-Motte |
+| Sausset (Provence) | La Couronne | 4,7 km | exposition 184° / 146° ; forme : pointe, 243 m / anse, 517 m ; derrière : 12 m, ville / 21 m, forêt |
+| La Pointe Rouge (Provence) | Le Prado | 2,0 km | exposition 318° / 249° ; digue à Le Prado ; derrière : 13 m, ville / 4 m, ville |
+| Bonneveine (Provence) | Le Prado | 1,0 km | exposition 280° / 249° ; digue à Le Prado |
+| Brutal Beach (Côte d'Azur) | Bonnegrâce | 0,3 km | exposition 264° / 241° ; forme : anse, 591 m / anse, 456 m |
+| Bodri (Corse) | Algajola | 3,5 km | exposition 315° / 284° ; forme : anse, 411 m / anse, 296 m ; derrière : 22 m, forêt / 15 m, forêt |
+
+## Expositions à 10° ou plus de l'appli : 83 spots
+
+**Mesure sûre : 16.** Wimereux 310° → 274° ; La Roya 0° → 36° ; Pors Théolen 0° → 328° ; Sagone 225° → 199° ; L'Uhabia 335° → 310° ; Cap Gris-Nez 305° → 327° ; Collignon 15° → 355° ; Le Prado 230° → 249° ; L'Ostriconi 300° → 284° ; Le Liamone 270° → 255° ; Gâvres 180° → 166° ; Capbreton 300° → 287° ; Porspoder 300° → 312° ; Trouville 305° → 316° ; Le Verdon 285° → 275° ; Men-Dû 160° → 170°.
+
+**Mesure à vérifier sur photo (côte courbe, jetée, embouchure ou position fausse) : 67.** L'Aubraie 260° → 350° ; Le Verdon (Martigues) 215° → 136° ; Morgat 125° → 51° ; Sainte-Barbe 235° → 302° ; Cap Fréhel 0° → 296° ; La Barre 295° → 358° ; Le Cap Ferret 275° → 212° ; Saint-Gilles-Croix-de-Vie 230° → 288° ; Sainte-Barbe (Saint-Jean-de-Luz) 320° → 265° ; Chassiron 330° → 24° ; La Digue (Tarnos) 300° → 250° ; Kersiguénou 270° → 221° ; La Barre d'Étel 225° → 272° ; Porz Naye 0° → 317° ; Renécros 235° → 194° ; L'Écluse 15° → 56° ; Porz ar Villiec 355° → 36° ; L'Estacade 285° → 324° ; Belharra 315° → 352° ; Siouville 285° → 317° ; Cavalaire 115° → 84° ; Lesconil 160° → 130° ; La Coudoulière 230° → 256° ; Trestrignel 355° → 20° ; Le Ris 320° → 296° ; Mers-les-Bains 320° → 296° ; La Couronne 170° → 146° ; Saint-Laurent-du-Var 170° → 193° ; Gazagnaire 120° → 143° ; La Napoule 110° → 133° ; Boucau 300° → 278° ; Le Veillon 220° → 198° ; L'Anse du Brick 315° → 336° ; Moguériec 340° → 1° ; La Grande Plage (Quiberon) 185° → 164° ; Biarritz 315° → 334° ; L'Almanarre 235° → 217° ; Les Sablettes 185° → 203° ; Aérospatiale 150° → 133° ; Algajola 300° → 284° ; Blancs Sablons 290° → 306° ; Palavas 150° → 166° ; Dieppe 355° → 10° ; Tizzano 240° → 255° ; Bonneveine 265° → 280° ; La Madrague (Saint-Cyr-sur-Mer) 275° → 290° ; Erromardie 330° → 315° ; Saint-Jean-de-Luz 325° → 311° ; Carteret 220° → 234° ; La Cotinière 225° → 211° ; Royan Grande Plage 215° → 229° ; Port-la-Nouvelle 125° → 111° ; Les Arnettes 200° → 186° ; Santosha 285° → 272° ; La Mine 205° → 218° ; Le Lavandou 120° → 133° ; Véryac'h 165° → 178° ; Palm Beach 135° → 122° ; Galéria 15° → 28° ; Trestel 335° → 347° ; Capo di Feno 250° → 238° ; Carro 165° → 176° ; Diélette 320° → 331° ; Le Dossen 275° → 286° ; Yport 355° → 6° ; Villefranche-sur-Mer 225° → 235° ; Nauzan 205° → 215°.
+
+## Positions à plus de 400 m du rivage
+
+Siouville (Manche, 2405 m), Tronoën (Finistère Sud, 1521 m), Sainte-Barbe (Morbihan, 1236 m), Belharra (Pays Basque, 971 m), Saint-Tugen (Finistère Sud, 953 m), Parée Préneau (Vendée, 922 m), Les Dunes (Vendée, 916 m), Le Cap Ferret (Gironde, 722 m), La Palue (Finistère Sud, 626 m), La Couronne (Provence, 608 m), La Pointe du Cap Ferret (Gironde, 495 m), La Sauzaie (Vendée, 453 m), Chassiron (Charente-Maritime, 440 m), L'Aubraie (Vendée, 428 m), Marinella (Ajaccio) (Corse, 404 m).
+
+**À recalculer si ces positions ou d'autres sont corrigées.** La branche `claude/refonte` n'avait pas encore de positions corrigées à la fin de ce tri. Seule La Sud a été déplacée ici (43,65847, −1,44353, confirmée par le propriétaire). Trois doublons douteux dépendent d'une position à revoir : Parée Préneau, Lostmarc'h (à cause de La Palue) et Kermabec (à cause de Tronoën).
+
+## Méthode et seuils
+
+### 1. Houle
 L'erreur du modèle à 18 bouées, biais retiré (médiane) : 13 % en hauteur, 0,57 s en période, 7° en direction (12 à 14° aux deux bouées du large suivies deux semaines). En dessous, l'écart entre deux spots est plus petit que l'erreur du modèle.
 
-| Seuil | Hauteur | Période | Direction | Orientation de la plage |
-|---|---|---|---|---|
-| Serré (la moitié) | 6 % | 0,3 s | 5° | 15° |
-| **Retenu** | **12 %** | **0,6 s** | **10°** | **25°** |
-| Large (le double) | 24 % | 1,2 s | 20° | 45° |
+| Seuil | Hauteur | Période | Direction |
+|---|---|---|---|
+| Serré (la moitié) | 6 % | 0,3 s | 5° |
+| **Retenu** | **12 %** | **0,6 s** | **10°** |
+| Large (le double) | 24 % | 1,2 s | 20° |
 
-- Orientation : nos mesures sont justes à 20° près dans 102 cas sur 111 (`SPOTS_AJOUTES.md`), d'où 25°.
-- Limite : 15 bouées sur 18 n'ont que deux jours de mesures. Et deux points voisins partagent en partie la même erreur : un écart plus petit que le seuil peut donc être vrai.
+- Modèle WW3 côtier de Météo-France et du Shom (Licence Ouverte 2.0), 354 heures à la suite, du 17 au 31 décembre 2026. La houle est lue droit devant la plage, à 12 m de fond (8 ou 4 m quand 12 m est trop loin), toujours au même fond pour les deux spots.
+- Écart type sur toutes les heures ; différents si l'un des trois dépasse le seuil retenu.
+- Limite : 15 bouées sur 18 n'ont que deux jours de mesures.
 
 ### Contrôle du choix du point
 - Première version (point du modèle choisi près de 12 m de fond, sans interpoler) : **rejetée**. Devant une même plage, un autre point dépassait déjà le seuil de hauteur dans environ 40 % des cas, parce qu'il n'était pas au même fond (Montalivet : 2,48 m à 10 m de fond, 2,85 m à 14 m). Les seuils n'ont pas été retouchés.
 - Version retenue : on déplace le point de 300 m de chaque côté, au même fond. Fausse différence dans **12 % des spots** : 3 % dans les Landes et au Pays basque, 8 % en Gironde, mais 27 % dans le Finistère Nord, 31 % sur la Côte d'Azur, 45 % en Provence, 53 % en Corse. Là, 300 m suffisent à changer la houle : le tri y est peu sûr.
 - Chaque paire est jugée sur la médiane de 11 combinaisons de points. « Limite » : 30 à 70 % des combinaisons dépassent le seuil.
 
-## Orientation : quand elle change, la houle change-t-elle ?
+### 2. Exposition : 10°
+Trait de côte « plus hautes eaux » de l'IGN (BD TOPO), pas la ligne de basse mer. Perpendiculaire à la côte sur 1,2 km, sans arrondi ; aussi sur 600 m et 2,4 km. Les embouchures, ports et petites jetées sont coupés, pas toujours complètement. **Mesure sûre** (à 300 m du rivage au plus, trois longueurs d'accord à moins de 10°) pour 227 spots ; les 176 autres portent un « ? » et demandent un coup d'œil sur photo. Tout est dans `scripts/houle/tri_spots/expositions.csv`.
 
-Oui nettement quand l'orientation change beaucoup, peu quand elle change peu. Voisins à 5 km au plus, France :
+### 3. Forme : 50 m de creux
+Écart maximal entre la côte et la corde tendue sur 2 km. Au-delà de 50 m vers la terre : anse ; vers la mer : pointe ; sinon droite. Un arc de 50 m sur 2 km tourne d'environ 11°, la même exigence que l'exposition. Deux spots diffèrent si leurs creux diffèrent de 50 m ou plus, d'où quelques doublons nommés « droite » et « pointe » (−44 et −61 m) alors qu'ils se ressemblent.
 
-| Écart d'orientation | Paires | Écart de hauteur | Écart de période | Écart de direction | Houle différente |
-|---|---|---|---|---|---|
-| 0 à 5° | 237 | 6 % | 0,3 s | 3° | 31 % |
-| 10 à 20° | 235 | 7 % | 0,4 s | 6° | 36 % |
-| 25 à 40° | 73 | 8 % | 0,4 s | 7° | 37 % |
-| 45 à 85° | 41 | 14 % | 0,5 s | 9° | 61 % |
-| 90° et plus | 13 | 59 % | 1,3 s | 64° | 92 % |
-
-La direction suit l'orientation à chaque palier ; la hauteur ne change vraiment qu'à partir de 45°. Même à orientation égale, 3 voisins sur 10 ont une houle différente : les fonds jouent aussi (Capbreton).
+### 4. Abri : 5 m de crête, un tiers du terrain, ou une digue
+- **Crête** de la dune ou de la falaise : la plus haute altitude à moins de 300 m derrière la plage (IGN, médiane de 9 profils). 5 m de plus abritent environ 50 m de plus.
+- **Derrière**, sur 500 m : forêt, ville ou ouvert. Différent si le type change et que sa part change d'un tiers.
+- **Digue ou jetée** : 150 m d'ouvrage à moins de 600 m, avançant de 100 m ou plus (51 spots). Ces spots ne sont jamais des doublons, parce que les calculs de houle ne voient pas les digues.
 
 ## Hossegor · Capbreton, du nord au sud
 
 Taille de la houle, La Gravière = 1. Médiane des 354 heures. WW3 : 12 m de fond. SWAN : nos coefficients (`PeakCoefficientsData.kt`), 6 m de fond, avec la houle du large de WW3.
 
-| Spot | WW3 | en déplaçant le point de 300 m | SWAN | Heures où La Gravière est plus grosse (WW3 / SWAN) | Proposition |
-|---|---|---|---|---|---|
-| Les Casernes | 1,23 | 1,22 à 1,24 | 1,00 | 4 % / 49 % | à garder |
-| Les Estagnots | 1,22 | 1,19 à 1,23 | 0,98 | 0 % / 57 % | à garder |
-| **La Gravière** | **1,00** | 0,94 à 1,05 | **1,00** | - | à garder |
-| La Centrale | 0,82 | 0,81 à 0,90 | 0,40 | 99 % / 100 % | à garder |
-| La Sud | 0,82 | 0,76 à 0,84 | 0,40 | 99 % / 100 % | abrité, à garder à part |
-| L'Estacade | 0,71 | 0,70 à 0,76 | 0,41 | 100 % / 100 % | abrité, à garder à part |
-| Le Prévent | 0,71 | 0,69 à 0,77 | 0,54 | 100 % / 100 % | abrité, à garder à part |
-| Santosha | 0,74 | 0,70 à 0,82 | 0,54 | 100 % / 100 % | abrité, à garder à part |
-| La Piste | 0,84 | 0,82 à 0,89 | 0,72 | 93 % / 100 % | à regrouper avec Capbreton |
-| Les Océanides | 0,92 | 0,87 à 0,95 | 0,76 | 75 % / 100 % | à garder |
-| Labenne | 1,10 | 1,10 à 1,11 | 0,94 | 13 % / 81 % | à garder |
+| Spot | WW3 | en déplaçant le point de 300 m | SWAN | Heures où La Gravière est plus grosse (WW3 / SWAN) |
+|---|---|---|---|---|
+| Les Casernes | 1,23 | 1,22 à 1,24 | 1,00 | 4 % / 49 % |
+| Les Estagnots | 1,22 | 1,19 à 1,23 | 0,98 | 0 % / 57 % |
+| **La Gravière** | **1,00** | 0,94 à 1,05 | **1,00** | - |
+| La Centrale | 0,82 | 0,81 à 0,90 | 0,40 | 99 % / 100 % |
+| La Sud (nouvelle position) | 0,78 | 0,74 à 0,82 | 0,40 | 100 % / 100 % |
+| L'Estacade | 0,71 | 0,70 à 0,76 | 0,41 | 100 % / 100 % |
+| Le Prévent | 0,71 | 0,69 à 0,77 | 0,54 | 100 % / 100 % |
+| Santosha | 0,74 | 0,70 à 0,82 | 0,54 | 100 % / 100 % |
+| La Piste | 0,84 | 0,82 à 0,89 | 0,72 | 93 % / 100 % |
+| Les Océanides | 0,92 | 0,87 à 0,95 | 0,76 | 75 % / 100 % |
+| Labenne | 1,10 | 1,10 à 1,11 | 0,94 | 13 % / 81 % |
 
 Sur les 137 heures à moins de 3 m au large, et à 10 ou 15 m de fond au lieu de 12, le classement est le même.
 
@@ -99,91 +279,19 @@ Sur les 137 heures à moins de 3 m au large, et à 10 ou 15 m de fond au lieu de
 - **Concorde** : La Gravière est plus grosse que La Piste (93 % des heures chez WW3, 100 % chez SWAN) et que tout Capbreton. Les deux calculs sont d'accord.
 - **Ne concorde pas : « et le reste »**. WW3 met Les Estagnots et Les Casernes environ 20 % **plus gros** que La Gravière ; SWAN les met à égalité. Aucun des deux ne met La Gravière devant. WW3 met aussi Labenne 10 % au-dessus ; SWAN, un peu en dessous.
 - **Concorde en partie : « près du gouffre, plus gros que vraiment au sud »**. Vrai juste au nord du gouffre (La Gravière) contre Capbreton. Faux juste au sud : L'Estacade, Le Prévent et Santosha, les plus proches, sont **les plus petits**, et la houle remonte ensuite vers La Piste, Les Océanides et Labenne, dans les deux calculs.
-- **Ce que ces chiffres ne voient pas** : c'est la houle à 12 m (ou 6 m) de fond, pas la vague qui casse. La Gravière casse près du bord, sur un fond raide ; une vague qui y paraît plus grosse et plus creuse n'est pas contredite par ces chiffres. Autour du gouffre, la maille de WW3 (environ 650 m) est grossière ; à La Centrale et La Sud, le fond tombe d'un coup et la lecture se fait vers 25 m.
+- **Ce que ces chiffres ne voient pas** : c'est la houle à 12 m (ou 6 m) de fond, pas la vague qui casse. La Gravière casse près du bord, sur un fond raide ; une vague qui y paraît plus grosse et plus creuse n'est pas contredite par ces chiffres. Autour du gouffre, la maille de WW3 (environ 650 m) est grossière ; à La Centrale et La Sud, le fond tombe d'un coup et la lecture se fait entre 20 et 25 m.
 
-## Spots abrités par une digue ou un port : à garder à part
+## Digues : ce que les calculs ne voient pas
 
-Observation du propriétaire : « La Sud est carrément freinée par le port », elle est « vraiment à l'entrée du port ». **Les calculs ne voient pas cet abri.**
-
-- **WW3** : un triangle de sa maille passe au travers des jetées de Capbreton.
-- **Carte des fonds à 100 m (celle de nos coefficients SWAN)** : des jetées de Capbreton, il ne reste qu'une case à sec, isolée. La grande digue de l'Adour (environ 700 m) n'y est pas du tout. Nous n'avons pas retrouvé dans le dépôt les réglages du calcul SWAN pour vérifier qu'une digue n'y avait pas été ajoutée à la main.
-- **La taille donnée pour La Sud (0,82 chez WW3, 0,40 chez SWAN) ne tient donc pas compte du port.** Elle est basse sans doute à cause du gouffre ; l'abri du port viendrait en plus. Même réserve pour Notre Dame, L'Estacade, Le Prévent, Boucau, La Digue (Tarnos) et La Barre.
-- **Position de La Sud** : notre point (43,66032, repère « Plage Sud » de l'IGN) est à environ 480 m au nord de l'entrée du port, et la houle y est lue 550 m au large. **Il ne correspond pas à l'endroit décrit.** Le plus proche de l'entrée, côté Hossegor, est Notre Dame (environ 200 m). À corriger avec lui ; rien n'a été déplacé.
-
-Règle appliquée à toute la France (BD TOPO de l'IGN) : au moins 150 m de digue, jetée ou brise-lames à moins de 600 m, avançant d'au moins 100 m vers le large. **51 spots**, marqués dans le détail. Ceux que la houle seule aurait regroupés : Vieux-Boucau, La Sud, Notre Dame, Le Prévent, La Digue (Tarnos), Boucau, La Barre, Parlementia, Deauville, Dieppe. La règle dit qu'un ouvrage est là, pas qu'il abrite vraiment : à Santosha et au Prévent, ce sont surtout des épis. La Barre et les autres spots de Capbreton et de l'Adour ont été regardés sur photo, pas le reste de la France.
+Observation du propriétaire : « La Sud est carrément freinée par le port ». WW3 passe au travers des jetées de Capbreton ; il n'en reste qu'une case sur la carte des fonds à 100 m, et la grande digue de l'Adour n'y est pas du tout. La taille donnée pour La Sud ne compte donc pas l'abri du port, même à sa nouvelle position. Même réserve pour Notre Dame, L'Estacade, Le Prévent, Boucau, La Digue (Tarnos) et La Barre.
 
 ## Aquitaine : WW3 en face de nos coefficients SWAN
 
-Hauteur seulement, 623 paires de voisins, même seuil de 12 % : d'accord dans 73 % des cas ; SWAN seul voit une différence dans 24 %, WW3 seul dans 3 %. SWAN est lu plus près du bord (6 m contre 12 m) : une partie de l'écart peut venir de là. On ne dit pas lequel a raison.
-
-Regroupés d'après WW3, mais SWAN voit une hauteur différente :
-
-| Spot | Avec | Écart SWAN | Écart WW3 | Plus gros chez SWAN |
-|---|---|---|---|---|
-| L'Amélie | Soulac | 35 % | 7 % | L'Amélie |
-| Le Gurp | Montalivet | 13 % | 7 % | Montalivet |
-| Marbella | Biarritz | 16 % | 8 % | Marbella |
-| Milady | Biarritz | 14 % | 7 % | Milady |
-| L'Uhabia | Guéthary | 13 % | 6 % | L'Uhabia |
-| Cenitz | Guéthary | 37 % | 6 % | Cenitz |
-| Mayarco | Guéthary | 22 % | 5 % | Mayarco |
-| Lafitenia | Saint-Jean-de-Luz | 35 % | 7 % | Saint-Jean-de-Luz |
-
-## Les spots d'avant le 31 décembre qui seraient regroupés
-
-**Attention : 6 des 41 spots d'origine n'auraient plus leur prévision à part.** Rien n'oblige à les retirer. Au seuil serré, il n'en reste que 2 (Le Grand Crohot, Tarnos).
-
-| Spot | Avec | Distance | Écart de houle | Orientations | Résultat |
-|---|---|---|---|---|---|
-| L'Amélie | Soulac (lui aussi ancien) | 2,4 km | 7 % · 0,2 s · 2° | 295° / 305° | net |
-| Le Gurp | Montalivet (lui aussi ancien) | 6,3 km | 7 % · 0,3 s · 4° | 280° / 270° | net |
-| Carcans | Lacanau (lui aussi ancien) | 9,4 km | 6 % · 0,3 s · 5° | 275° / 275° | net |
-| Le Grand Crohot | La Jenny (lui aussi ancien) | 4,5 km | 4 % · 0,3 s · 4° | 280° / 280° | net |
-| Le Truc Vert | Le Cap Ferret (lui aussi ancien) | 9,6 km | 6 % · 0,4 s · 6° | 275° / 275° | net |
-| Tarnos | Anglet (lui aussi ancien) | 3,8 km | 6 % · 0,3 s · 1° | 300° / 300° | net |
-
-## Même houle, mais l'orientation change l'effet du vent
-
-Tous proposés « à garder ». Dans l'appli, le vent est onshore à 45° ou moins de l'axe de la plage, side-off au-delà de 102°, offshore à partir de 135° : 25° d'écart peuvent faire passer un même vent d'une case à l'autre. Un écart de 25° tout juste est à peine au-dessus de l'erreur de mesure.
-
-| Spot | Même houle que | Distance | Orientations | Écart | Remarque |
-|---|---|---|---|---|---|
-| La Lagune (Gironde) | La Salie | 3,0 km | 290° / 260° | 30° |  |
-| Bidart (Pays Basque) | Parlementia | 1,5 km | 300° / 325° | 25° |  |
-| Guéthary (Pays Basque) | Bidart | 2,0 km | 325° / 300° | 25° |  |
-| Petit Bec (Charente-Maritime) | La Conche des Baleines | 1,8 km | 315° / 340° | 25° |  |
-| Les Sables Vignier (Charente-Maritime) | La Cotinière | 6,6 km | 265° / 225° | 40° |  |
-| Vert Bois (Charente-Maritime) | Pointe Espagnole | 9,7 km | 250° / 290° | 40° |  |
-| Pointe Espagnole (Charente-Maritime) | La Côte Sauvage | 5,3 km | 290° / 265° | 25° |  |
-| Les Mouettes (Vendée) | Sion | 5,1 km | 225° / 265° | 40° |  |
-| Le Rocher (Vendée) | Longeville | 2,1 km | 220° / 245° | 25° |  |
-| Le Phare (Vendée) | La Tranche-sur-Mer | 1,9 km | 200° / 170° | 30° |  |
-| La Govelle (Loire-Atlantique) | La Baule | 4,3 km | 220° / 175° | 45° |  |
-| La Baule (Loire-Atlantique) | Pornichet | 4,0 km | 175° / 230° | 55° |  |
-| Mané Guen (Morbihan) | Sainte-Barbe | 3,5 km | 260° / 235° | 25° |  |
-| Suscinio (Morbihan) | Penvins | 3,0 km | 170° / 210° | 40° |  |
-| Pen Hat (Finistère Sud) | Kerloc'h | 4,8 km | 230° / 185° | 45° |  |
-| Cabestan (Finistère Sud) | Lervily | 2,7 km | 225° / 170° | 55° |  |
-| Kerloc'h (Finistère Sud) | Goulien | 1,7 km | 185° / 280° | 95° |  |
-| Pors Carn (Finistère Sud) | La Torche | 1,3 km | 305° / 260° | 45° |  |
-| Pentrez (Finistère Sud) | Pors ar Vag | 2,3 km | 240° / 295° | 55° |  |
-| Kersidan (Finistère Sud) | Dourveil | 0,8 km | 180° / 215° | 35° |  |
-| Poul Rodou (Finistère Nord) | Le Moulin de la Rive | 1,8 km | 20° / 345° | 35° |  |
-| Le Palus (Côtes-d'Armor) | Port Goret | 1,4 km | 50° / 350° | 60° |  |
-| Les Grèves d'en Bas (Côtes-d'Armor) | Cap Fréhel | 3,9 km | 315° / 0° | 45° |  |
-| L'Écluse (Ille-et-Vilaine) | Le Sillon | 3,7 km | 15° / 335° | 40° |  |
-| La Hoguette (Ille-et-Vilaine) | L'Écluse | 4,9 km | 320° / 15° | 55° |  |
-| Siouville (Manche) | Diélette | 3,1 km | 285° / 320° | 35° |  |
-| Sainte-Adresse (Normandie) | Le Havre | 1,9 km | 225° / 250° | 25° |  |
-| Yport (Normandie) | Fécamp | 4,7 km | 355° / 305° | 50° | orientation douteuse : Fécamp |
-| Wimereux (Hauts-de-France) | Le Portel | 6,7 km | 310° / 280° | 30° |  |
-| La Fontaine (Languedoc-Roussillon) | Le Lazaret | 1,0 km | 120° / 195° | 75° |  |
-| La Grande-Motte (Languedoc-Roussillon) | Le Boucanet | 3,7 km | 195° / 220° | 25° |  |
-| La Pointe Rouge (Provence) | Bonneveine | 1,0 km | 310° / 265° | 45° | orientation douteuse : Bonneveine |
-| Le Prado (Provence) | Bonneveine | 1,0 km | 230° / 265° | 35° | orientation douteuse : Bonneveine |
+Hauteur seulement, 623 paires de voisins, même seuil de 12 % : d'accord dans 73 % des cas ; SWAN seul voit une différence dans 24 %, WW3 seul dans 3 %. SWAN est lu plus près du bord (6 m contre 12 m) : une partie de l'écart peut venir de là. On ne dit pas lequel a raison. Aucun des 17 doublons d'Aquitaine ci-dessus ne dépasse 12 % chez SWAN.
 
 ## Limites
 
+- **Le critère de forme est fragile sur les côtes rocheuses** : les creux y font des centaines de mètres et changent vite d'un point à l'autre. Il sauve seul 12 spots, dont Le Lizay, Port Bara et La Grande Plage de Biarritz.
 - **Deux semaines d'hiver.** Au large des Landes : 2,2 à 9,3 m (médiane 3,4 m), direction 287 à 312°, donc ouest-nord-ouest seulement. Aucune petite houle d'été, aucune houle de sud-ouest ni de nord. Deux spots pareils ici peuvent se séparer par une autre houle, surtout en Bretagne et dans les baies.
 - **Méditerranée** : mers petites (médiane 0,3 à 0,7 m) et courtes. Le tri y dit peu de chose.
 - **Bancs de sable invisibles**, comme les récifs et la forme de la vague qui casse.
@@ -192,537 +300,501 @@ Tous proposés « à garder ». Dans l'appli, le vent est onshore à 45° ou moi
 
 ## Refaire le calcul
 
-Scripts et mode d'emploi : `scripts/houle/tri_spots/`. Les fichiers du modèle (environ 25 Go) ne sont pas gardés, et le serveur les efface après deux semaines.
+Scripts et mode d'emploi : `scripts/houle/tri_spots/`. Les positions sont lues sur `claude/refonte` : relancer après les corrections suffit, tant que les fichiers du modèle (environ 25 Go, effacés par le serveur après deux semaines) sont encore là.
 
-## Détail par région
+## Les 403 mesures
 
-« Face à » : le spot de regroupement ou, pour un spot gardé, le spot gardé qui lui ressemble le plus. « Limite » : le résultat change selon le point choisi.
+« Expo » : mesurée, puis celle de l'appli.
 
-### Gironde : 25 spots, 12 à garder
+### Gironde
 
-Seuil serré : 22. Seuil large : 10. Houle seule, sans l'orientation : 11.
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Le Verdon | 275° / 285° | anse, 161 m | 20 m, forêt | à garder, spot d'origine |
+| La Chambrette | 31° / 30° | anse, 278 m | 8 m, ville | à garder |
+| Soulac | 299° / 305° | pointe, 179 m | 15 m, ville | à garder, spot d'origine |
+| L'Amélie | 295° / 295° | anse, 88 m | 12 m, forêt | à garder, spot d'origine |
+| Le Gurp | 286° / 280° | anse, 91 m | 18 m, forêt | à garder, spot d'origine |
+| Vensac | 270° / 270° | pointe, 55 m | 13 m, ouvert | à garder, sauvé par : abri |
+| Montalivet | 268° / 270° | pointe, 60 m | 11 m, ville | à garder, spot d'origine |
+| Le Pin Sec | 277° / 280° | droite (−15 m) | 25 m, ouvert | à garder, sauvé par : abri |
+| Hourtin | 276° / 275° | droite (−16 m) | 19 m, forêt | à garder, spot d'origine |
+| Carcans | 275° / 275° | droite (+15 m) | 22 m, forêt | à garder, spot d'origine |
+| Lacanau Nord | 275° / 275° | droite (−48 m) | 18 m, ouvert | à garder, sauvé par : abri |
+| Lacanau | 273° / 275° | pointe, 61 m | 17 m, ville | à garder, spot d'origine |
+| Lacanau Sud | 274° / 275° | droite (−44 m) | 18 m, ville | doublon de Lacanau |
+| Super Sud (Lacanau) | 276° / 275° | droite (+17 m) | 20 m, forêt | à garder, sauvé par : forme, abri |
+| Le Porge | 276° / 275° | droite (−19 m) | 22 m, ouvert | à garder, spot d'origine |
+| La Jenny | 279° / 280° | droite (−14 m) | 21 m, forêt | à garder, spot d'origine |
+| Le Grand Crohot | 277° ? / 280° | droite (+8 m) | 22 m, ouvert | à garder, spot d'origine |
+| Le Truc Vert | 278° ? / 275° | droite (−18 m) | 22 m, ouvert | à garder, spot d'origine |
+| La Garonne | 277° / 275° | droite (+17 m) | 22 m, ouvert | doublon de Le Truc Vert |
+| L'Horizon | 275° / 275° | droite (−16 m) | 24 m, ouvert | doublon de Le Truc Vert |
+| Le Cap Ferret | 212° ? / 275° | pointe, 821 m | 11 m, ouvert | à garder, spot d'origine |
+| La Pointe du Cap Ferret | 199° ? / 205° | pointe, 807 m | 11 m, ouvert | à garder |
+| La Lagune | 292° / 290° | droite (−29 m) | 11 m, forêt | à garder, sauvé par : exposition, forme, abri |
+| La Salie | 255° ? / 260° | pointe, 82 m | 16 m, ouvert | à garder, spot d'origine |
+| Le Wharf | 259° / 260° | anse, 65 m | 17 m, ouvert | à garder, sauvé par : forme |
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Le Verdon | à garder | Soulac | 4,6 km | 24 % · 0,4 s · 7° | 285° / 305° | net | **déjà dans l'appli avant le 31 décembre**, point à 8 m de fond |
-| La Chambrette | à garder | Le Verdon | 3,2 km | 129 % · 1,5 s · 107° | 30° / 285° | net |  |
-| Soulac | à garder | Le Verdon | 4,6 km | 24 % · 0,4 s · 7° | 305° / 285° | net | **déjà dans l'appli avant le 31 décembre**, point à 8 m de fond |
-| L'Amélie | à regrouper avec **Soulac** | Soulac | 2,4 km | 7 % · 0,2 s · 2° | 295° / 305° | net | **déjà dans l'appli avant le 31 décembre**, point à 8 m de fond, désaccord : SWAN voit 35 % d'écart de hauteur |
-| Le Gurp | à regrouper avec **Montalivet** | Montalivet | 6,3 km | 7 % · 0,3 s · 4° | 280° / 270° | net | **déjà dans l'appli avant le 31 décembre**, désaccord : SWAN voit 13 % d'écart de hauteur |
-| Vensac | à regrouper avec **Montalivet** | Montalivet | 2,9 km | 8 % · 0,5 s · 5° | 270° / 270° | limite |  |
-| Montalivet | à garder | - | - | - | 270° | - | **déjà dans l'appli avant le 31 décembre** |
-| Le Pin Sec | à regrouper avec **Hourtin** | Hourtin | 9,3 km | 7 % · 0,3 s · 4° | 280° / 275° | net |  |
-| Hourtin | à garder | - | - | - | 275° | - | **déjà dans l'appli avant le 31 décembre** |
-| Carcans | à regrouper avec **Lacanau** | Lacanau | 9,4 km | 6 % · 0,3 s · 5° | 275° / 275° | net | **déjà dans l'appli avant le 31 décembre** |
-| Lacanau Nord | à regrouper avec **Lacanau** | Lacanau | 1,3 km | 6 % · 0,3 s · 4° | 275° / 275° | net |  |
-| Lacanau | à garder | - | - | - | 275° | - | **déjà dans l'appli avant le 31 décembre** |
-| Lacanau Sud | à regrouper avec **Lacanau** | Lacanau | 0,4 km | 3 % · 0,1 s · 2° | 275° / 275° | net |  |
-| Super Sud (Lacanau) | à regrouper avec **Lacanau** | Lacanau | 2,0 km | 8 % · 0,4 s · 4° | 275° / 275° | net |  |
-| Le Porge | à garder | La Jenny | 5,8 km | 11 % · 0,9 s · 2° | 275° / 280° | net | **déjà dans l'appli avant le 31 décembre** |
-| La Jenny | à garder | Le Porge | 5,8 km | 11 % · 0,9 s · 2° | 280° / 275° | net | **déjà dans l'appli avant le 31 décembre** |
-| Le Grand Crohot | à regrouper avec **La Jenny** | La Jenny | 4,5 km | 4 % · 0,3 s · 4° | 280° / 280° | net | **déjà dans l'appli avant le 31 décembre** |
-| Le Truc Vert | à regrouper avec **Le Cap Ferret** | Le Cap Ferret | 9,6 km | 6 % · 0,4 s · 6° | 275° / 275° | net | **déjà dans l'appli avant le 31 décembre** |
-| La Garonne | à regrouper avec **Le Cap Ferret** | Le Cap Ferret | 7,7 km | 6 % · 0,5 s · 3° | 275° / 275° | net |  |
-| L'Horizon | à regrouper avec **Le Cap Ferret** | Le Cap Ferret | 3,1 km | 5 % · 0,5 s · 4° | 275° / 275° | net |  |
-| Le Cap Ferret | à garder | La Lagune | 9,0 km | 7 % · 0,4 s · 7° | 275° / 290° | net | **déjà dans l'appli avant le 31 décembre**, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Pointe du Cap Ferret | à garder | Le Cap Ferret | 1,2 km | 101 % · 1,2 s · 45° | 205° / 275° | net | point pris de biais, orientation douteuse |
-| La Lagune | à garder (même houle, vent différent) | La Salie | 3,0 km | 9 % · 0,5 s · 7° | 290° / 260° | net |  |
-| La Salie | à garder (même houle, vent différent) | La Lagune | 3,0 km | 9 % · 0,5 s · 7° | 260° / 290° | net | **déjà dans l'appli avant le 31 décembre** |
-| Le Wharf | à regrouper avec **La Salie** | La Salie | 0,6 km | 3 % · 0,2 s · 2° | 260° / 260° | net | orientation douteuse |
+### Landes
 
-### Landes : 39 spots, 24 à garder
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Le Vivier | 276° / 280° | pointe, 52 m | 18 m, ouvert | à garder, sauvé par : forme, abri |
+| Biscarrosse Plage Nord | 278° / 275° | droite (+18 m) | 18 m, ville | doublon de Biscarrosse |
+| Biscarrosse | 277° / 275° | droite (+19 m) | 17 m, ville | à garder, spot d'origine |
+| Biscarrosse Plage Sud | 277° / 275° | droite (+21 m) | 15 m, ville | doublon de Biscarrosse |
+| Remember | 278° / 275° | droite (−27 m) | 20 m, ouvert | à garder, sauvé par : forme, abri |
+| Mimizan | 278° / 280° | anse, 52 m | 15 m, ville | à garder, spot d'origine, digue |
+| Lespecier | 277° / 280° | droite (+47 m) | 21 m, forêt | à garder, sauvé par : abri |
+| Contis | 279° / 280° | anse, 96 m | 18 m, ville | à garder, spot d'origine, digue |
+| Cap de l'Homy | 282° / 280° | droite (−43 m) | 20 m, ouvert | doublon de Vielle-Saint-Girons |
+| Vielle-Saint-Girons | 284° / 280° | pointe, 53 m | 18 m, forêt | à garder, spot d'origine |
+| Arnaoutchot (Arna) | 280° / 280° | droite (+21 m) | 22 m, forêt | à garder, sauvé par : forme |
+| La Lette Blanche | 283° / 285° | droite (+19 m) | 22 m, ouvert | doublon de Arnaoutchot (Arna) |
+| Moliets | 298° ? / 290° | pointe, 119 m | 18 m, ouvert | à garder, spot d'origine |
+| Messanges | 282° / 280° | droite (+30 m) | 21 m, forêt | à garder, spot d'origine |
+| Les Sablères | 282° / 280° | pointe, 73 m | 20 m, ouvert | à garder, sauvé par : forme, abri |
+| Vieux-Boucau | 280° / 270° | droite (+41 m) | 17 m, ville | à garder, sauvé par : abri, digue |
+| Soustons Plage | 283° / 280° | droite (−38 m) | 23 m, ouvert | doublon de Les Sablères |
+| Les Casernes | 281° / 280° | droite (+41 m) | 20 m, forêt | à garder |
+| Le Penon | 280° / 280° | droite (−31 m) | 19 m, ville | à garder |
+| Les Bourdaines | 278° / 275° | droite (−46 m) | 19 m, ville | doublon de Seignosse |
+| Seignosse | 278° ? / 270° | droite (−46 m) | 19 m, ville | à garder, spot d'origine |
+| Les Estagnots | 272° / 275° | pointe, 53 m | 18 m, ville | doublon de Seignosse |
+| Les Culs Nus | 271° / 275° | droite (+36 m) | 17 m, ville | à garder |
+| La Gravière | 276° / 270° | anse, 66 m | 16 m, ville | à garder |
+| Hossegor | 282° / 280° | anse, 108 m | 12 m, ville | à garder, spot d'origine |
+| La Centrale | 287° ? / 290° | pointe, 818 m | 13 m, ville | à garder |
+| La Sud | 276° ? / 285° | pointe, 881 m | 12 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| Notre Dame | 268° ? / 270° | pointe, 875 m | 12 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| L'Estacade | 324° ? / 285° | pointe, 694 m | 8 m, ville | à garder, digue |
+| Le Prévent | 277° ? / 285° | pointe, 466 m | 10 m, ville | à garder, digue |
+| Santosha | 272° ? / 285° | pointe, 439 m | 12 m, ville | à garder, sauvé par : abri, digue |
+| Capbreton | 287° / 300° | anse, 201 m | 15 m, ville | à garder, spot d'origine, digue |
+| La Piste (VVF) | 287° / 290° | anse, 156 m | 14 m, ville | à garder, sauvé par : abri |
+| Les Océanides | 289° / 290° | droite (+49 m) | 15 m, ouvert | à garder |
+| La Pointe | 294° / 295° | droite (+24 m) | 17 m, ouvert | à garder |
+| Labenne Océan | 296° / 295° | droite (+14 m) | 17 m, ville | à garder |
+| Ondres Plage | 297° / 295° | droite (−11 m) | 14 m, ouvert | à garder, sauvé par : abri |
+| Le Métro | 297° / 295° | droite (+21 m) | 12 m, ouvert | doublon de Ondres Plage (attend l'essai fonds fins) |
+| La Digue (Tarnos) | 250° ? / 300° | pointe, 778 m | 8 m, ouvert | à garder, sauvé par : exposition, forme, abri, digue |
 
-Seuil serré : 34. Seuil large : 16. Houle seule, sans l'orientation : 19.
+### Pays Basque
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Le Vivier | à regrouper avec **Biscarrosse** | Biscarrosse | 1,2 km | 7 % · 0,2 s · 4° | 280° / 275° | net |  |
-| Biscarrosse Plage Nord | à regrouper avec **Biscarrosse** | Biscarrosse | 0,2 km | 2 % · 0,1 s · 1° | 275° / 275° | net |  |
-| Biscarrosse | à garder | - | - | - | 275° | - | **déjà dans l'appli avant le 31 décembre** |
-| Biscarrosse Plage Sud | à regrouper avec **Biscarrosse** | Biscarrosse | 0,7 km | 4 % · 0,2 s · 2° | 275° / 275° | net |  |
-| Remember | à regrouper avec **Mimizan** | Mimizan | 1,5 km | 7 % · 0,2 s · 2° | 275° / 280° | net |  |
-| Mimizan | abrité, à garder à part | - | - | - | 280° | - | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 350 m : la houle calculée n'en tient sans doute pas compte |
-| Lespecier | à regrouper avec **Mimizan** | Mimizan | 4,9 km | 8 % · 0,4 s · 2° | 280° / 280° | net |  |
-| Contis | abrité, à garder à part | - | - | - | 280° | - | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 358 m : la houle calculée n'en tient sans doute pas compte |
-| Cap de l'Homy | à regrouper avec **Contis** | Contis | 6,1 km | 11 % · 0,5 s · 4° | 280° / 280° | net |  |
-| Vielle-Saint-Girons | à garder | - | - | - | 280° | - | **déjà dans l'appli avant le 31 décembre** |
-| Arnaoutchot (Arna) | à regrouper avec **Vielle-Saint-Girons** | Vielle-Saint-Girons | 4,7 km | 11 % · 0,5 s · 3° | 280° / 280° | limite |  |
-| La Lette Blanche | à regrouper avec **Moliets** | Moliets | 5,5 km | 6 % · 0,2 s · 6° | 285° / 290° | net |  |
-| Moliets | à garder | Messanges | 4,3 km | 7 % · 0,5 s · 5° | 290° / 280° | net | **déjà dans l'appli avant le 31 décembre**, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Messanges | à garder | Vieux-Boucau | 3,2 km | 8 % · 0,5 s · 3° | 280° / 270° | net | **déjà dans l'appli avant le 31 décembre**, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Les Sablères | à regrouper avec **Messanges** | Messanges | 2,6 km | 7 % · 0,5 s · 2° | 280° / 280° | net |  |
-| Vieux-Boucau | abrité, à garder à part | Messanges | 3,2 km | 8 % · 0,5 s · 3° | 270° / 280° | net | digue ou jetée à 303 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Soustons Plage | à regrouper avec **Messanges** | Messanges | 4,5 km | 10 % · 0,6 s · 3° | 280° / 280° | limite |  |
-| Les Casernes | à garder | Le Penon | 1,6 km | 5 % · 0,6 s · 5° | 280° / 280° | limite |  |
-| Le Penon | à garder | Vieux-Boucau | 9,0 km | 9 % · 0,6 s · 3° | 280° / 270° | limite | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Les Bourdaines | à regrouper avec **Seignosse** | Seignosse | 0,2 km | 1 % · 0,1 s · 1° | 275° / 270° | net |  |
-| Seignosse | à garder | Les Estagnots | 1,3 km | 5 % · 0,3 s · 3° | 270° / 275° | net | **déjà dans l'appli avant le 31 décembre**, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Les Estagnots | à garder | Seignosse | 1,3 km | 5 % · 0,3 s · 3° | 275° / 270° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Les Culs Nus | à regrouper avec **Les Estagnots** | Les Estagnots | 0,8 km | 8 % · 0,5 s · 1° | 275° / 275° | net |  |
-| La Gravière | à garder | Hossegor | 0,7 km | 13 % · 0,4 s · 5° | 270° / 280° | limite |  |
-| Hossegor | à garder | La Gravière | 0,7 km | 13 % · 0,4 s · 5° | 280° / 270° | limite | **déjà dans l'appli avant le 31 décembre** |
-| La Centrale | à garder | La Sud | 0,2 km | 4 % · 0,2 s · 2° | 290° / 285° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Sud | abrité, à garder à part | La Centrale | 0,2 km | 4 % · 0,2 s · 2° | 285° / 290° | net | digue ou jetée à 596 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Notre Dame | abrité, à garder à part | L'Estacade | 0,3 km | 6 % · 0,3 s · 2° | 270° / 285° | limite | digue ou jetée à 281 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| L'Estacade | abrité, à garder à part | Notre Dame | 0,3 km | 6 % · 0,3 s · 2° | 285° / 270° | limite | digue ou jetée à 35 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Le Prévent | abrité, à garder à part | Santosha | 0,2 km | 8 % · 0,1 s · 2° | 285° / 285° | net | digue ou jetée à 101 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Santosha | abrité, à garder à part | Le Prévent | 0,2 km | 8 % · 0,1 s · 2° | 285° / 285° | net | digue ou jetée à 8 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Capbreton | abrité, à garder à part | Santosha | 0,6 km | 11 % · 0,2 s · 2° | 300° / 285° | limite | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 557 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Piste (VVF) | à regrouper avec **Capbreton** | Capbreton | 0,2 km | 7 % · 0,2 s · 3° | 290° / 300° | net |  |
-| Les Océanides | à garder | Capbreton | 0,7 km | 14 % · 0,3 s · 5° | 290° / 300° | net |  |
-| La Pointe | à garder | Labenne Océan | 3,2 km | 9 % · 0,6 s · 3° | 295° / 295° | limite |  |
-| Labenne Océan | à garder | La Digue (Tarnos) | 8,6 km | 10 % · 0,5 s · 3° | 295° / 300° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Ondres Plage | à regrouper avec **Labenne Océan** | Labenne Océan | 2,7 km | 5 % · 0,2 s · 3° | 295° / 295° | net |  |
-| Le Métro | à regrouper avec **Labenne Océan** | Labenne Océan | 5,2 km | 7 % · 0,4 s · 1° | 295° / 295° | net |  |
-| La Digue (Tarnos) | abrité, à garder à part | Labenne Océan | 8,6 km | 10 % · 0,5 s · 3° | 300° / 295° | net | digue ou jetée à 68 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Tarnos | 298° ? / 300° | pointe, 1051 m | 9 m, ouvert | à garder, spot d'origine |
+| Boucau | 278° ? / 300° | pointe, 1031 m | 9 m, ouvert | à garder, spot d'origine, digue |
+| La Barre | 358° ? / 295° | pointe, 584 m | 8 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| Les Cavaliers | 294° ? / 290° | pointe, 356 m | 12 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Les Dunes (Anglet) | 299° / 295° | anse, 76 m | 14 m, ville | à garder, sauvé par : forme |
+| L'Océan | 303° / 300° | droite (+44 m) | 13 m, ouvert | doublon de Les Dunes (Anglet) (attend l'essai fonds fins) |
+| La Madrague (Anglet) | 303° / 300° | pointe, 119 m | 14 m, ville | doublon de Anglet (attend l'essai fonds fins) |
+| Les Corsaires | 298° / 295° | pointe, 141 m | 13 m, ville | doublon de Anglet (attend l'essai fonds fins) |
+| Marinella | 298° / 300° | pointe, 144 m | 12 m, ville | doublon de Anglet (attend l'essai fonds fins) |
+| Anglet | 296° / 300° | pointe, 144 m | 12 m, ville | à garder, spot d'origine |
+| Les Sables d'Or | 297° / 300° | pointe, 135 m | 13 m, ville | doublon de Anglet (attend l'essai fonds fins) |
+| Le Club | 294° ? / 300° | anse, 254 m | 37 m, ville | à garder, sauvé par : forme, abri |
+| La Petite Chambre d'Amour | 302° / 310° | anse, 157 m | 46 m, ville | à garder, sauvé par : forme, abri |
+| Miramar | 305° ? / 305° | anse, 290 m | 26 m, ville | à garder, sauvé par : exposition, forme |
+| La Grande Plage | 325° ? / 320° | pointe, 398 m | 26 m, ville | à garder, sauvé par : forme |
+| Biarritz | 334° ? / 315° | pointe, 471 m | 30 m, ville | à garder, spot d'origine |
+| La Côte des Basques | 289° / 290° | pointe, 299 m | 52 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Marbella | 298° / 300° | droite (−47 m) | 26 m, ville | à garder, sauvé par : exposition, forme |
+| Milady | 298° / 300° | pointe, 53 m | 21 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Ilbarritz | 297° / 300° | anse, 92 m | 33 m, ouvert | à garder, sauvé par : abri |
+| Erretegia | 303° / 305° | pointe, 84 m | 75 m, ville | à garder, sauvé par : forme, abri |
+| Bidart | 298° / 300° | anse, 81 m | 40 m, ville | à garder, spot d'origine |
+| L'Uhabia | 310° / 335° | anse, 206 m | 13 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Parlementia | 326° / 325° | anse, 227 m | 35 m, ville | à garder, sauvé par : forme, abri, digue |
+| Les Alcyons | 336° ? / 330° | anse, 163 m | 39 m, ville | à garder, sauvé par : abri |
+| Guéthary | 334° ? / 325° | anse, 148 m | 38 m, ville | à garder, spot d'origine, digue |
+| Cenitz | 317° ? / 325° | pointe, 244 m | 33 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Mayarco | 314° / 315° | anse, 249 m | 34 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Lafitenia | 312° ? / 310° | pointe, 192 m | 44 m, ville | à garder, sauvé par : forme, abri |
+| Erromardie | 315° ? / 330° | anse, 310 m | 21 m, ville | doublon de Saint-Jean-de-Luz (attend l'essai fonds fins) |
+| Saint-Jean-de-Luz | 311° ? / 325° | anse, 293 m | 22 m, ville | à garder, spot d'origine |
+| Belharra | 352° ? / 315° | pointe, 601 m | 26 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Sainte-Barbe (Saint-Jean-de-Luz) | 265° ? / 320° | pointe, 646 m | 37 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Les Deux Jumeaux | 316° ? / 320° | pointe, 563 m | 34 m, ville | à garder |
+| Hendaye | 350° / 340° | anse, 171 m | 6 m, ville | à garder, spot d'origine |
 
-### Pays Basque : 35 spots, 10 à garder
+### Charente-Maritime
 
-Seuil serré : 17. Seuil large : 7. Houle seule, sans l'orientation : 5.
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Le Lizay | 323° ? / 325° | pointe, 376 m | 14 m, forêt | à garder, sauvé par : forme |
+| Petit Bec | 315° ? / 315° | pointe, 269 m | 14 m, forêt | à garder |
+| La Conche des Baleines | 338° / 340° | anse, 274 m | 10 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Grignon | 198° ? / 205° | pointe, 468 m | 7 m, ville | à garder |
+| La Pergola | 207° / 205° | pointe, 119 m | 9 m, ville | à garder |
+| Le Pas des Bœufs | 213° / 210° | anse, 101 m | 12 m, ville | à garder, sauvé par : forme |
+| Gros Jonc | 217° / 215° | droite (−44 m) | 12 m, forêt | à garder |
+| Les Gouillauds | 220° / 220° | anse, 115 m | 13 m, forêt | à garder, sauvé par : forme |
+| Les Grenettes | 224° / 225° | pointe, 127 m | 10 m, ville | à garder, sauvé par : forme, abri |
+| Chef de Baie | 189° ? / 195° | pointe, 318 m | 12 m, ouvert | à garder |
+| Chassiron | 24° ? / 330° | pointe, 1046 m | 12 m, ville | à garder, digue |
+| Les Boulassiers | 48° / 45° | pointe, 301 m | 8 m, ville | à garder |
+| Les Huttes | 246° / 245° | anse, 108 m | 9 m, ville | à garder |
+| Plaisance | 56° ? / 50° | anse, 207 m | 8 m, ouvert | à garder |
+| Les Sables Vignier | 272° ? / 265° | anse, 160 m | 20 m, forêt | à garder |
+| La Cotinière | 211° ? / 225° | pointe, 121 m | 8 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| La Rémigeasse | 232° / 230° | anse, 375 m | 10 m, ville | à garder |
+| Les Allassins | 248° / 245° | anse, 54 m | 10 m, forêt | doublon de Vert Bois |
+| Vert Bois | 250° / 250° | droite (+44 m) | 10 m, forêt | à garder |
+| Grand-Village | 258° ? / 255° | anse, 51 m | 7 m, ouvert | doublon de Saint-Trojan |
+| Saint-Trojan | 262° ? / 260° | droite (+11 m) | 9 m, ouvert | à garder, sauvé par : exposition |
+| Pointe Espagnole | 286° / 290° | pointe, 318 m | 14 m, ouvert | à garder, sauvé par : exposition, forme |
+| La Côte Sauvage | 269° / 265° | droite (−20 m) | 13 m, forêt | à garder |
+| La Grande Côte | 225° ? / 220° | pointe, 84 m | 18 m, forêt | à garder |
+| Nauzan | 215° ? / 205° | anse, 280 m | 14 m, ville | à garder |
+| Pontaillac | 226° ? / 235° | anse, 351 m | 14 m, ville | à garder |
+| Royan Grande Plage | 229° ? / 215° | anse, 327 m | 11 m, ville | à garder |
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Tarnos | à regrouper avec **Anglet** | Anglet | 3,8 km | 6 % · 0,3 s · 1° | 300° / 300° | net | **déjà dans l'appli avant le 31 décembre** |
-| Boucau | abrité, à garder à part | La Barre | 0,6 km | 4 % · 0,1 s · 1° | 300° / 295° | net | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 274 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Barre | abrité, à garder à part | Boucau | 0,6 km | 4 % · 0,1 s · 1° | 295° / 300° | net | digue ou jetée à 453 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Les Cavaliers | à regrouper avec **Anglet** | Anglet | 2,0 km | 4 % · 0,2 s · 2° | 290° / 300° | net |  |
-| Les Dunes (Anglet) | à regrouper avec **Anglet** | Anglet | 1,6 km | 3 % · 0,2 s · 2° | 295° / 300° | net |  |
-| L'Océan | à regrouper avec **Anglet** | Anglet | 1,2 km | 2 % · 0,2 s · 3° | 300° / 300° | net |  |
-| La Madrague (Anglet) | à regrouper avec **Anglet** | Anglet | 0,9 km | 2 % · 0,2 s · 2° | 300° / 300° | net |  |
-| Les Corsaires | à regrouper avec **Anglet** | Anglet | 0,4 km | 1 % · 0,0 s · 1° | 295° / 300° | net |  |
-| Marinella | à regrouper avec **Anglet** | Anglet | 0,2 km | 1 % · 0,0 s · 0° | 300° / 300° | net |  |
-| Anglet | à garder | La Barre | 2,9 km | 3 % · 0,2 s · 1° | 300° / 295° | net | **déjà dans l'appli avant le 31 décembre**, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Les Sables d'Or | à regrouper avec **Anglet** | Anglet | 0,4 km | 2 % · 0,1 s · 1° | 300° / 300° | net |  |
-| Le Club | à regrouper avec **Biarritz** | Biarritz | 2,2 km | 3 % · 0,2 s · 6° | 300° / 315° | net |  |
-| La Petite Chambre d'Amour | à regrouper avec **Biarritz** | Biarritz | 1,8 km | 3 % · 0,2 s · 6° | 310° / 315° | net |  |
-| Miramar | à regrouper avec **Biarritz** | Biarritz | 0,7 km | 2 % · 0,1 s · 2° | 305° / 315° | net |  |
-| La Grande Plage | à regrouper avec **Biarritz** | Biarritz | 0,2 km | 2 % · 0,1 s · 1° | 320° / 315° | net |  |
-| Biarritz | à garder | Anglet | 3,0 km | 4 % · 0,2 s · 6° | 315° / 300° | net | **déjà dans l'appli avant le 31 décembre**, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Côte des Basques | à regrouper avec **Bidart** | Bidart | 4,7 km | 8 % · 0,4 s · 3° | 290° / 300° | net |  |
-| Marbella | à regrouper avec **Biarritz** | Biarritz | 2,0 km | 8 % · 0,4 s · 3° | 300° / 315° | net | désaccord : SWAN voit 16 % d'écart de hauteur |
-| Milady | à regrouper avec **Biarritz** | Biarritz | 2,5 km | 7 % · 0,4 s · 4° | 300° / 315° | net | orientation douteuse, désaccord : SWAN voit 14 % d'écart de hauteur |
-| Ilbarritz | à regrouper avec **Bidart** | Bidart | 2,0 km | 6 % · 0,2 s · 2° | 300° / 300° | net |  |
-| Erretegia | à regrouper avec **Bidart** | Bidart | 1,0 km | 3 % · 0,3 s · 2° | 305° / 300° | net |  |
-| Bidart | à garder (même houle, vent différent) | Parlementia | 1,5 km | 4 % · 0,3 s · 6° | 300° / 325° | net | **déjà dans l'appli avant le 31 décembre** |
-| L'Uhabia | à regrouper avec **Guéthary** | Guéthary | 1,2 km | 6 % · 0,4 s · 7° | 335° / 325° | net | désaccord : SWAN voit 13 % d'écart de hauteur |
-| Parlementia | abrité, à garder à part | Bidart | 1,5 km | 4 % · 0,3 s · 6° | 325° / 300° | net | digue ou jetée à 312 m : la houle calculée n'en tient sans doute pas compte |
-| Les Alcyons | à regrouper avec **Guéthary** | Guéthary | 0,5 km | 3 % · 0,1 s · 1° | 330° / 325° | net |  |
-| Guéthary | abrité, à garder à part | Bidart | 2,0 km | 6 % · 0,4 s · 7° | 325° / 300° | net | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 220 m : la houle calculée n'en tient sans doute pas compte |
-| Cenitz | à regrouper avec **Guéthary** | Guéthary | 0,8 km | 6 % · 0,3 s · 3° | 325° / 325° | net | désaccord : SWAN voit 37 % d'écart de hauteur |
-| Mayarco | à regrouper avec **Guéthary** | Guéthary | 1,3 km | 5 % · 0,4 s · 3° | 315° / 325° | net | désaccord : SWAN voit 22 % d'écart de hauteur |
-| Lafitenia | à regrouper avec **Saint-Jean-de-Luz** | Saint-Jean-de-Luz | 1,1 km | 7 % · 0,3 s · 2° | 310° / 325° | net | désaccord : SWAN voit 35 % d'écart de hauteur |
-| Erromardie | à regrouper avec **Saint-Jean-de-Luz** | Saint-Jean-de-Luz | 0,3 km | 2 % · 0,0 s · 1° | 330° / 325° | net |  |
-| Saint-Jean-de-Luz | à garder | Guéthary | 2,8 km | 8 % · 0,7 s · 3° | 325° / 325° | limite | **déjà dans l'appli avant le 31 décembre** |
-| Belharra | à regrouper avec **Saint-Jean-de-Luz** | Saint-Jean-de-Luz | 4,5 km | 11 % · 0,3 s · 3° | 315° / 325° | net | orientation douteuse |
-| Sainte-Barbe (Saint-Jean-de-Luz) | à regrouper avec **Saint-Jean-de-Luz** | Saint-Jean-de-Luz | 2,5 km | 9 % · 0,2 s · 3° | 320° / 325° | net | orientation douteuse |
-| Les Deux Jumeaux | à garder | Hendaye | 1,4 km | 38 % · 0,8 s · 15° | 320° / 340° | net |  |
-| Hendaye | à garder | Les Deux Jumeaux | 1,4 km | 38 % · 0,8 s · 15° | 340° / 320° | net | **déjà dans l'appli avant le 31 décembre** |
+### Vendée
 
-### Charente-Maritime : 27 spots, 19 à garder
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Barbâtre | 233° / 235° | droite (+49 m) | 14 m, ville | à garder |
+| Saint-Jean-de-Monts | 211° / 210° | pointe, 185 m | 8 m, ville | à garder, digue |
+| Les Demoiselles | 227° / 225° | droite (−16 m) | 9 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Les Salins | 226° / 225° | droite (−23 m) | 11 m, ouvert | à garder, sauvé par : abri |
+| Les Mouettes | 226° / 225° | anse, 66 m | 12 m, ville | à garder, sauvé par : forme |
+| La Pège | 227° / 225° | droite (−24 m) | 10 m, ville | à garder |
+| Parée Préneau | 228° ? / 225° | droite (+16 m) | 10 m, ouvert | doublon de Les Salins |
+| Riez | 234° ? / 240° | anse, 313 m | 10 m, forêt | à garder, sauvé par : forme, abri |
+| Sion | 272° ? / 265° | anse, 258 m | 12 m, ville | à garder |
+| Les Vieilles | 161° / 170° | anse, 526 m | 13 m, ville | à garder |
+| Saint-Gilles-Croix-de-Vie | 288° ? / 230° | pointe, 501 m | 9 m, ville | à garder, spot d'origine |
+| Les Dunes | 254° ? / 250° | pointe, 150 m | 15 m, ouvert | à garder, sauvé par : exposition, abri |
+| La Sauzaie | 230° ? / 230° | pointe, 177 m | 14 m, ville | à garder |
+| La Parée | 252° ? / 245° | anse, 293 m | 11 m, ville | à garder, sauvé par : exposition, forme |
+| La Normandelière | 224° / 225° | anse, 212 m | 13 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Sauveterre | 253° / 250° | pointe, 64 m | 14 m, forêt | à garder |
+| L'Aubraie | 350° ? / 260° | ? | 3 m, ouvert | à garder |
+| Les Sables-d'Olonne | 240° ? / 245° | pointe, 213 m | 17 m, ville | à garder, spot d'origine |
+| Le Veillon | 198° ? / 220° | pointe, 537 m | 14 m, forêt | à garder |
+| La Mine | 218° ? / 205° | pointe, 181 m | 12 m, forêt | à garder, sauvé par : exposition, forme |
+| Jard-sur-Mer | 183° ? / 190° | anse, 119 m | 12 m, ville | à garder, spot d'origine, digue |
+| Le Rocher | 220° / 220° | anse, 177 m | 12 m, forêt | à garder, sauvé par : exposition, forme |
+| Les Conches | 241° / 240° | droite (+34 m) | 14 m, forêt | doublon de Longeville |
+| Longeville | 242° / 245° | anse, 55 m | 15 m, forêt | à garder, spot d'origine |
+| La Terrière | 257° / 255° | anse, 61 m | 15 m, forêt | à garder, sauvé par : exposition |
+| L'Embarcadère | 148° ? / 150° | anse, 341 m | 6 m, ville | à garder, sauvé par : exposition, forme |
+| Le Phare | 190° ? / 200° | pointe, 385 m | 12 m, ville | à garder, sauvé par : exposition |
+| La Tranche-sur-Mer | 162° / 170° | pointe, 349 m | 9 m, ville | à garder, spot d'origine |
 
-Seuil serré : 23. Seuil large : 12. Houle seule, sans l'orientation : 17.
+### Loire-Atlantique
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Le Lizay | à regrouper avec **Petit Bec** | Petit Bec | 0,4 km | 9 % · 0,5 s · 3° | 325° / 315° | net |  |
-| Petit Bec | à garder (même houle, vent différent) | La Conche des Baleines | 1,8 km | 3 % · 0,2 s · 1° | 315° / 340° | net |  |
-| La Conche des Baleines | à garder (même houle, vent différent) | Petit Bec | 1,8 km | 3 % · 0,2 s · 1° | 340° / 315° | net |  |
-| Grignon | à garder | La Pergola | 7,6 km | 24 % · 0,5 s · 17° | 205° / 205° | net |  |
-| La Pergola | à garder | Gros Jonc | 4,5 km | 11 % · 0,7 s · 5° | 205° / 215° | net | point pris de biais |
-| Le Pas des Bœufs | à regrouper avec **Gros Jonc** | Gros Jonc | 0,7 km | 2 % · 0,2 s · 1° | 210° / 215° | net |  |
-| Gros Jonc | à garder | La Pergola | 4,5 km | 11 % · 0,7 s · 5° | 215° / 205° | net |  |
-| Les Gouillauds | à regrouper avec **Gros Jonc** | Gros Jonc | 1,1 km | 3 % · 0,3 s · 3° | 220° / 215° | net |  |
-| Les Grenettes | à regrouper avec **Gros Jonc** | Gros Jonc | 2,1 km | 4 % · 0,3 s · 4° | 225° / 215° | net |  |
-| Chef de Baie | à garder | - | - | - | 195° | - | point pris de biais, aucun voisin à moins de 10 km |
-| Chassiron | abrité, à garder à part | Les Sables Vignier | 8,9 km | 9 % · 0,9 s · 10° | 330° / 265° | net | digue ou jetée à 451 m : la houle calculée n'en tient sans doute pas compte |
-| Les Boulassiers | à garder | Plaisance | 1,9 km | 23 % · 0,4 s · 6° | 45° / 50° | net | point à 8 m de fond |
-| Les Huttes | à garder | Les Sables Vignier | 5,2 km | 7 % · 0,4 s · 10° | 245° / 265° | net |  |
-| Plaisance | à garder | Les Boulassiers | 1,9 km | 23 % · 0,4 s · 6° | 50° / 45° | net | point à 8 m de fond |
-| Les Sables Vignier | à garder (même houle, vent différent) | La Cotinière | 6,6 km | 6 % · 0,5 s · 9° | 265° / 225° | net |  |
-| La Cotinière | abrité, à garder à part | Les Sables Vignier | 6,6 km | 6 % · 0,5 s · 9° | 225° / 265° | net | digue ou jetée à 214 m : la houle calculée n'en tient sans doute pas compte |
-| La Rémigeasse | à regrouper avec **La Cotinière** | La Cotinière | 4,0 km | 3 % · 0,3 s · 4° | 230° / 225° | net |  |
-| Les Allassins | à regrouper avec **Vert Bois** | Vert Bois | 0,4 km | 2 % · 0,1 s · 2° | 245° / 250° | net | point à 8 m de fond |
-| Vert Bois | à garder (même houle, vent différent) | Pointe Espagnole | 9,7 km | 11 % · 0,4 s · 4° | 250° / 290° | net | point à 8 m de fond |
-| Grand-Village | à regrouper avec **Vert Bois** | Vert Bois | 1,5 km | 8 % · 0,4 s · 3° | 255° / 250° | net | point à 8 m de fond |
-| Saint-Trojan | à regrouper avec **Vert Bois** | Vert Bois | 2,8 km | 10 % · 0,3 s · 5° | 260° / 250° | net | point à 8 m de fond |
-| Pointe Espagnole | à garder (même houle, vent différent) | La Côte Sauvage | 5,3 km | 7 % · 0,3 s · 8° | 290° / 265° | net | point à 8 m de fond |
-| La Côte Sauvage | à garder (même houle, vent différent) | Pointe Espagnole | 5,3 km | 7 % · 0,3 s · 8° | 265° / 290° | net | point à 8 m de fond |
-| La Grande Côte | à garder | Pontaillac | 6,4 km | 27 % · 0,8 s · 12° | 220° / 235° | net |  |
-| Nauzan | à garder | Pontaillac | 2,4 km | 16 % · 0,6 s · 10° | 205° / 235° | net |  |
-| Pontaillac | à garder | Nauzan | 2,4 km | 16 % · 0,6 s · 10° | 235° / 205° | net | orientation douteuse |
-| Royan Grande Plage | à garder | Pontaillac | 2,9 km | 18 % · 1,0 s · 9° | 215° / 235° | net |  |
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Valentin | 218° ? / 215° | pointe, 213 m | 8 m, ouvert | doublon de La Govelle |
+| La Govelle | 227° ? / 220° | pointe, 190 m | 11 m, ville | à garder |
+| La Baule | 171° / 175° | anse, 152 m | 7 m, ville | à garder, sauvé par : exposition |
+| Pornichet | 227° / 230° | anse, 135 m | 12 m, ville | à garder |
+| Bonne Source | 213° / 215° | pointe, 66 m | 10 m, ville | à garder, sauvé par : exposition, forme |
+| La Courance | 164° ? / 160° | pointe, 432 m | 22 m, ville | à garder |
+| Préfailles | 224° ? / 215° | pointe, 256 m | 20 m, ville | à garder |
+| Saint-Brevin-l'Océan | 241° ? / 240° | pointe, 552 m | 14 m, ville | à garder |
+| Gohaud | 278° ? / 280° | anse, 146 m | 24 m, ouvert | à garder |
+| L'Ermitage | 267° / 265° | anse, 304 m | 10 m, ouvert | à garder |
 
-### Vendée : 28 spots, 17 à garder
+### Morbihan
 
-Seuil serré : 25. Seuil large : 9. Houle seule, sans l'orientation : 14.
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| La Falaise | 241° ? / 240° | pointe, 315 m | 12 m, ouvert | à garder, sauvé par : exposition, forme |
+| Le Loch | 227° / 230° | pointe, 189 m | 12 m, ouvert | à garder |
+| Pen er Malo | 241° / 245° | anse, 105 m | 14 m, ouvert | à garder, sauvé par : exposition, forme |
+| Les Moules (Fort-Bloqué) | 253° / 250° | pointe, 268 m | 8 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Les Kaolins | 227° ? / 235° | pointe, 112 m | 11 m, ouvert | à garder, sauvé par : forme |
+| Toulhars | 130° ? / 130° | pointe, 170 m | 12 m, ville | à garder, digue |
+| Gâvres | 166° / 180° | anse, 449 m | 5 m, ouvert | à garder, spot d'origine |
+| Le Magouëro | 224° ? / 220° | pointe, 132 m | 10 m, ouvert | à garder |
+| Donnant (Belle-Île) | 250° / 255° | anse, 774 m | 32 m, ouvert | à garder |
+| La Barre d'Étel | 272° ? / 225° | anse, 300 m | 10 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Kerhillio | 239° / 245° | anse, 167 m | 9 m, ouvert | à garder |
+| Quiberon | 259° / 260° | anse, 286 m | 24 m, ouvert | à garder, spot d'origine |
+| Port Blanc (Quiberon) | 249° ? / 245° | pointe, 708 m | 24 m, ouvert | à garder, sauvé par : exposition, forme |
+| Port Bara | 263° / 260° | anse, 190 m | 22 m, ouvert | à garder, sauvé par : forme |
+| La Guérite | 248° / 245° | anse, 70 m | 9 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Mané Guen | 262° / 260° | anse, 136 m | 9 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Sainte-Barbe | 302° ? / 235° | ? | 4 m, ouvert | à garder |
+| Penthièvre (l'isthme) | 258° / 265° | droite (−45 m) | 8 m, ville | à garder |
+| La Grande Plage (Quiberon) | 164° ? / 185° | anse, 574 m | 11 m, ville | à garder, digue |
+| Men-Dû | 170° / 160° | anse, 670 m | 7 m, forêt | à garder |
+| Suscinio | 172° / 170° | anse, 267 m | 5 m, ouvert | à garder |
+| Penvins | 209° ? / 210° | pointe, 471 m | 7 m, forêt | à garder, sauvé par : exposition, forme, abri |
+| La Mine d'Or | 258° ? / 260° | anse, 492 m | 18 m, ville | à garder |
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Barbâtre | à garder (non jugé) | - | - | - | 235° | - | aucun point utilisable |
-| Saint-Jean-de-Monts | abrité, à garder à part | Les Mouettes | 6,3 km | 14 % · 0,6 s · 9° | 210° / 225° | net | point à 4 m de fond, digue ou jetée à 13 m : la houle calculée n'en tient sans doute pas compte |
-| Les Demoiselles | à regrouper avec **Saint-Jean-de-Monts** | Saint-Jean-de-Monts | 2,9 km | 7 % · 0,4 s · 9° | 225° / 210° | limite | point à 4 m de fond |
-| Les Salins | à regrouper avec **Saint-Jean-de-Monts** | Saint-Jean-de-Monts | 4,2 km | 9 % · 0,4 s · 5° | 225° / 210° | net | point à 8 m de fond |
-| Les Mouettes | à garder (même houle, vent différent) | Sion | 5,1 km | 9 % · 0,6 s · 6° | 225° / 265° | net | point à 8 m de fond |
-| La Pège | à regrouper avec **Les Mouettes** | Les Mouettes | 1,5 km | 2 % · 0,2 s · 2° | 225° / 225° | net | point pris de biais |
-| Parée Préneau | à regrouper avec **Les Mouettes** | Les Mouettes | 3,0 km | 6 % · 0,5 s · 5° | 225° / 225° | limite | point pris de biais |
-| Riez | à regrouper avec **Les Mouettes** | Les Mouettes | 4,3 km | 9 % · 0,5 s · 6° | 240° / 225° | net |  |
-| Sion | à garder (même houle, vent différent) | Les Mouettes | 5,1 km | 9 % · 0,6 s · 6° | 265° / 225° | net | point pris de biais |
-| Les Vieilles | à garder | - | - | - | 170° | - | orientation douteuse, aucun voisin à moins de 10 km |
-| Saint-Gilles-Croix-de-Vie | à garder | La Parée | 8,7 km | 13 % · 0,6 s · 11° | 230° / 245° | net | **déjà dans l'appli avant le 31 décembre** |
-| Les Dunes | à regrouper avec **La Sauzaie** | La Sauzaie | 1,5 km | 7 % · 0,3 s · 6° | 250° / 230° | net |  |
-| La Sauzaie | à garder | La Parée | 2,3 km | 3 % · 0,4 s · 4° | 230° / 245° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Parée | à garder | La Sauzaie | 2,3 km | 3 % · 0,4 s · 4° | 245° / 230° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| La Normandelière | à regrouper avec **La Parée** | La Parée | 1,6 km | 8 % · 0,5 s · 6° | 225° / 245° | net |  |
-| Sauveterre | à garder | La Parée | 8,6 km | 11 % · 0,5 s · 6° | 250° / 245° | limite | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| L'Aubraie | à garder | Sauveterre | 4,4 km | 9 % · 0,9 s · 7° | 260° / 250° | net |  |
-| Les Sables-d'Olonne | à garder | Le Veillon | 9,4 km | 13 % · 0,4 s · 9° | 245° / 220° | limite | **déjà dans l'appli avant le 31 décembre** |
-| Le Veillon | à garder | Les Sables-d'Olonne | 9,4 km | 13 % · 0,4 s · 9° | 220° / 245° | limite |  |
-| La Mine | à regrouper avec **Le Veillon** | Le Veillon | 3,1 km | 9 % · 0,4 s · 5° | 205° / 220° | net |  |
-| Jard-sur-Mer | abrité, à garder à part | Le Veillon | 6,7 km | 13 % · 0,4 s · 7° | 190° / 220° | net | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 55 m : la houle calculée n'en tient sans doute pas compte |
-| Le Rocher | à garder (même houle, vent différent) | Longeville | 2,1 km | 9 % · 0,3 s · 6° | 220° / 245° | net | point pris de biais |
-| Les Conches | à regrouper avec **Longeville** | Longeville | 0,6 km | 2 % · 0,1 s · 2° | 240° / 245° | net | point pris de biais |
-| Longeville | à garder (même houle, vent différent) | Le Rocher | 2,1 km | 9 % · 0,3 s · 6° | 245° / 220° | net | **déjà dans l'appli avant le 31 décembre**, point pris de biais |
-| La Terrière | à regrouper avec **Longeville** | Longeville | 2,7 km | 3 % · 0,2 s · 3° | 255° / 245° | net |  |
-| L'Embarcadère | à regrouper avec **La Tranche-sur-Mer** | La Tranche-sur-Mer | 0,8 km | 7 % · 0,2 s · 2° | 150° / 170° | net | point pris de biais |
-| Le Phare | à garder (même houle, vent différent) | La Tranche-sur-Mer | 1,9 km | 12 % · 0,4 s · 7° | 200° / 170° | limite |  |
-| La Tranche-sur-Mer | à garder (même houle, vent différent) | Le Phare | 1,9 km | 12 % · 0,4 s · 7° | 170° / 200° | limite | **déjà dans l'appli avant le 31 décembre**, point pris de biais |
+### Finistère Sud
 
-### Loire-Atlantique : 10 spots, 8 à garder
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| La Baie des Trépassés | 287° / 285° | anse, 701 m | 22 m, ouvert | à garder |
+| Pors Théolen | 328° / 0° | anse, 622 m | 54 m, ouvert | à garder |
+| Pen Hat | 231° ? / 230° | pointe, 936 m | 33 m, ouvert | à garder |
+| Porz Naye | 317° ? / 0° | pointe, 826 m | 58 m, ouvert | à garder |
+| Véryac'h | 178° ? / 165° | anse, 606 m | 40 m, ouvert | à garder |
+| Cabestan | 220° / 225° | anse, 352 m | 17 m, ouvert | à garder |
+| Saint-Tugen | 203° ? / 210° | anse, 456 m | 17 m, ouvert | à garder, sauvé par : exposition, forme |
+| Lervily | 176° / 170° | pointe, 630 m | 19 m, ouvert | à garder, sauvé par : exposition, forme |
+| Kerloc'h | 182° / 185° | anse, 602 m | 8 m, ouvert | à garder, sauvé par : exposition, abri |
+| Lostmarc'h | 257° / 250° | anse, 238 m | 28 m, ouvert | doublon de La Palue |
+| Kersiguénou | 221° ? / 270° | anse, 628 m | 41 m, ouvert | à garder, sauvé par : exposition, abri |
+| Goulien | 278° ? / 280° | anse, 641 m | 18 m, ouvert | à garder |
+| La Palue | 265° ? / 270° | anse, 196 m | 30 m, ouvert | à garder |
+| Kersiny | 190° / 190° | anse, 152 m | 23 m, ville | à garder |
+| Morgat | 51° ? / 125° | pointe, 596 m | 32 m, ville | à garder, spot d'origine, digue |
+| Gwendrez | 232° / 235° | anse, 147 m | 55 m, ouvert | à garder, sauvé par : exposition, abri |
+| Pors Poulhan | 195° / 195° | anse, 158 m | 25 m, ville | à garder |
+| Penhors | 226° ? / 225° | pointe, 236 m | 13 m, ville | à garder |
+| Plovan | 247° / 245° | droite (+13 m) | 6 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Trez-Bellec | 236° / 240° | anse, 401 m | 29 m, ouvert | à garder |
+| Kermabec | 253° / 255° | droite (+20 m) | 9 m, ouvert | doublon de Tronoën |
+| Pors Carn | 305° / 305° | anse, 429 m | 11 m, ouvert | à garder, sauvé par : exposition, forme |
+| La Torche | 269° / 260° | anse, 168 m | 12 m, ouvert | à garder, spot d'origine |
+| Tronoën | 259° ? / 260° | droite (+32 m) | 11 m, ouvert | à garder, sauvé par : exposition, forme |
+| Le Ris | 296° ? / 320° | anse, 485 m | 33 m, ouvert | à garder |
+| Pentrez | 246° / 240° | anse, 272 m | 16 m, ouvert | à garder |
+| Pors ar Vag | 304° ? / 295° | pointe, 373 m | 26 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Sainte-Anne-la-Palud | 263° ? / 260° | anse, 378 m | 17 m, ouvert | à garder |
+| Le Goudoul | 178° / 175° | pointe, 160 m | 10 m, ouvert | à garder |
+| Lesconil | 130° ? / 160° | anse, 309 m | 6 m, ville | à garder, digue |
+| Kersidan | 188° / 180° | anse, 302 m | 17 m, ville | à garder |
+| Dourveil | 216° / 215° | anse, 190 m | 20 m, ville | à garder, sauvé par : exposition, forme |
+| Trénez | 216° / 215° | anse, 103 m | 28 m, ouvert | à garder |
+| Le Kérou | 201° / 205° | anse, 262 m | 28 m, ville | à garder |
+| Bellangenêt | 201° / 210° | pointe, 292 m | 16 m, ville | à garder, sauvé par : forme, abri |
+| Les Grands Sables | 180° / 180° | pointe, 435 m | 20 m, ville | à garder |
 
-Seuil serré : 10. Seuil large : 7. Houle seule, sans l'orientation : 7.
+### Finistère Nord
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Valentin | à regrouper avec **La Govelle** | La Govelle | 3,7 km | 7 % · 0,4 s · 3° | 215° / 220° | net |  |
-| La Govelle | à garder (même houle, vent différent) | La Baule | 4,3 km | 4 % · 0,3 s · 7° | 220° / 175° | net |  |
-| La Baule | à garder (même houle, vent différent) | Pornichet | 4,0 km | 9 % · 0,6 s · 4° | 175° / 230° | net | point pris de biais |
-| Pornichet | à garder (même houle, vent différent) | La Baule | 4,0 km | 9 % · 0,6 s · 4° | 230° / 175° | net | point à 8 m de fond |
-| Bonne Source | à regrouper avec **Pornichet** | Pornichet | 2,5 km | 6 % · 0,3 s · 5° | 215° / 230° | net | point à 8 m de fond |
-| La Courance | à garder | Pornichet | 6,7 km | 43 % · 0,7 s · 7° | 160° / 230° | net | point pris de biais |
-| Préfailles | à garder (non jugé) | - | - | - | 215° | - |  |
-| Saint-Brevin-l'Océan | à garder | La Courance | 7,2 km | 50 % · 1,3 s · 18° | 240° / 160° | net | point pris de biais |
-| Gohaud | à garder (non jugé) | - | - | - | 280° | - | aucun point utilisable |
-| L'Ermitage | à garder (non jugé) | - | - | - | 265° | - | aucun point utilisable |
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Porsmoguer | 249° ? / 240° | anse, 588 m | 43 m, ouvert | à garder |
+| Le Gouérou | 294° / 295° | pointe, 212 m | 27 m, ville | à garder |
+| Blancs Sablons | 306° ? / 290° | anse, 407 m | 30 m, ouvert | à garder |
+| Porspoder | 312° / 300° | anse, 640 m | 16 m, ouvert | à garder, spot d'origine |
+| Le Trez-Hir | 132° ? / 125° | anse, 579 m | 21 m, ville | à garder |
+| Porsmilin | 174° / 180° | anse, 307 m | 26 m, ville | à garder |
+| Tréompan | 319° ? / 320° | anse, 580 m | 13 m, ouvert | à garder |
+| Trégana | 202° / 205° | anse, 154 m | 44 m, ville | à garder |
+| Déolen | 192° ? / 185° | anse, 257 m | 42 m, ouvert | à garder |
+| Le Minou | 180° ? / 185° | pointe, 296 m | 52 m, ouvert | à garder |
+| Sainte-Anne-du-Portzic | 151° ? / 150° | anse, 534 m | 48 m, ville | à garder |
+| La Grève Blanche | 355° / 350° | anse, 615 m | 13 m, ville | à garder |
+| Le Vougot | 310° / 315° | anse, 235 m | 12 m, ouvert | à garder |
+| Boutrouilles | 360° ? / 0° | pointe, 133 m | 10 m, ville | à garder |
+| Keremma | 350° ? / 345° | pointe, 504 m | 11 m, ouvert | à garder |
+| Moguériec | 1° ? / 340° | pointe, 426 m | 18 m, ouvert | à garder |
+| Le Dossen | 286° ? / 275° | pointe, 668 m | 8 m, ville | à garder |
+| Primel-Trégastel | 31° ? / 25° | pointe, 1018 m | 26 m, ville | à garder |
+| Poul Rodou | 22° / 20° | anse, 430 m | 53 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Le Moulin de la Rive | 340° ? / 345° | anse, 560 m | 39 m, ville | à garder |
+| Les Sables Blancs | 324° ? / 325° | pointe, 448 m | 45 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Porz ar Villiec | 36° ? / 355° | pointe, 1041 m | 27 m, ville | à garder, sauvé par : exposition, forme, abri |
 
-### Morbihan : 23 spots, 15 à garder
+### Côtes-d'Armor
 
-Seuil serré : 21. Seuil large : 11. Houle seule, sans l'orientation : 13.
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Saint-Efflam | 4° ? / 10° | anse, 486 m | 64 m, ouvert | à garder |
+| Tresmeur | 241° / 245° | pointe, 531 m | 61 m, ville | à garder |
+| Beg Léguer | 254° ? / 260° | pointe, 923 m | 56 m, ouvert | à garder |
+| Goas Lagorn | 263° / 255° | anse, 373 m | 58 m, ouvert | à garder, sauvé par : forme |
+| Trestraou | 17° ? / 15° | anse, 578 m | 40 m, ville | à garder |
+| Trestrignel | 20° ? / 355° | pointe, 1221 m | 60 m, ville | à garder |
+| Trestel | 347° ? / 335° | anse, 298 m | 17 m, ville | à garder |
+| Port-Blanc (Penvénan) | 5° ? / 5° | pointe, 340 m | 23 m, ville | à garder |
+| Le Palus | 49° / 50° | anse, 469 m | 51 m, forêt | à garder |
+| Port Goret | 357° ? / 350° | pointe, 643 m | 45 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Les Rosaires | 22° / 20° | anse, 79 m | 42 m, ville | à garder |
+| Le Val-André | 308° / 305° | anse, 475 m | 45 m, ville | à garder |
+| Caroual | 315° / 315° | anse, 341 m | 31 m, ville | à garder |
+| Sables-d'Or-les-Pins | 338° ? / 345° | pointe, 673 m | 15 m, ville | à garder |
+| Les Grèves d'en Bas | 316° / 315° | anse, 138 m | 27 m, ouvert | à garder |
+| La Fosse | 318° / 320° | pointe, 181 m | 44 m, ouvert | à garder, sauvé par : forme, abri |
+| Cap Fréhel | 296° ? / 0° | ? | 62 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Saint-Cast | 67° ? / 70° | anse, 585 m | 13 m, ville | à garder |
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| La Falaise | à regrouper avec **Le Loch** | Le Loch | 1,3 km | 9 % · 0,3 s · 6° | 240° / 230° | net |  |
-| Le Loch | à garder | - | - | - | 230° | - |  |
-| Pen er Malo | à regrouper avec **Le Loch** | Le Loch | 1,2 km | 4 % · 0,3 s · 3° | 245° / 230° | net |  |
-| Les Moules (Fort-Bloqué) | à regrouper avec **Le Loch** | Le Loch | 2,3 km | 6 % · 0,4 s · 7° | 250° / 230° | net |  |
-| Les Kaolins | à regrouper avec **Le Loch** | Le Loch | 3,9 km | 6 % · 0,4 s · 4° | 235° / 230° | net |  |
-| Toulhars | abrité, à garder à part | Gâvres | 2,8 km | 12 % · 0,6 s · 5° | 130° / 180° | limite | point pris de biais, digue ou jetée à 246 m : la houle calculée n'en tient sans doute pas compte |
-| Gâvres | à garder | Toulhars | 2,8 km | 12 % · 0,6 s · 5° | 180° / 130° | limite | **déjà dans l'appli avant le 31 décembre** |
-| Le Magouëro | à garder | Kerhillio | 5,2 km | 13 % · 0,3 s · 10° | 220° / 245° | net |  |
-| Donnant (Belle-Île) | à garder | - | - | - | 255° | - | aucun voisin à moins de 10 km |
-| La Barre d'Étel | à regrouper avec **Kerhillio** | Kerhillio | 1,9 km | 8 % · 0,3 s · 3° | 225° / 245° | net | point pris de biais, orientation douteuse |
-| Kerhillio | à garder | Le Magouëro | 5,2 km | 13 % · 0,3 s · 10° | 245° / 220° | net |  |
-| Quiberon | à garder | Penthièvre (l'isthme) | 4,4 km | 13 % · 0,8 s · 4° | 260° / 265° | net | **déjà dans l'appli avant le 31 décembre** |
-| Port Blanc (Quiberon) | à regrouper avec **Quiberon** | Quiberon | 0,3 km | 3 % · 0,1 s · 2° | 245° / 260° | net |  |
-| Port Bara | à regrouper avec **Quiberon** | Quiberon | 0,5 km | 5 % · 0,2 s · 3° | 260° / 260° | net |  |
-| La Guérite | à regrouper avec **Sainte-Barbe** | Sainte-Barbe | 1,9 km | 4 % · 0,3 s · 7° | 245° / 235° | limite |  |
-| Mané Guen | à garder (même houle, vent différent) | Sainte-Barbe | 3,5 km | 7 % · 0,4 s · 9° | 260° / 235° | limite |  |
-| Sainte-Barbe | à garder (même houle, vent différent) | Mané Guen | 3,5 km | 7 % · 0,4 s · 9° | 235° / 260° | limite | point pris de biais |
-| Penthièvre (l'isthme) | à garder | Quiberon | 4,4 km | 13 % · 0,8 s · 4° | 265° / 260° | net |  |
-| La Grande Plage (Quiberon) | abrité, à garder à part | Penthièvre (l'isthme) | 8,4 km | 16 % · 0,5 s · 7° | 185° / 265° | net | digue ou jetée à 323 m : la houle calculée n'en tient sans doute pas compte |
-| Men-Dû | à garder | Mané Guen | 6,9 km | 96 % · 1,7 s · 75° | 160° / 260° | net | point à 8 m de fond |
-| Suscinio | à garder (même houle, vent différent) | Penvins | 3,0 km | 5 % · 0,2 s · 2° | 170° / 210° | net | point pris de biais |
-| Penvins | à garder (même houle, vent différent) | Suscinio | 3,0 km | 5 % · 0,2 s · 2° | 210° / 170° | net | point pris de biais |
-| La Mine d'Or | à garder | - | - | - | 260° | - | point à 4 m de fond, aucun voisin à moins de 10 km |
+### Ille-et-Vilaine
 
-### Finistère Sud : 36 spots, 27 à garder
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| La Garde Guérin | 329° ? / 325° | pointe, 326 m | 22 m, ouvert | à garder, sauvé par : forme, abri |
+| Longchamp | 335° ? / 340° | pointe, 612 m | 11 m, ville | à garder |
+| L'Écluse | 56° ? / 15° | pointe, 954 m | 26 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Le Sillon | 334° ? / 335° | anse, 181 m | 9 m, ville | à garder |
+| La Hoguette | 324° / 320° | anse, 189 m | 11 m, ville | doublon de Le Sillon |
+| Rochebonne | 302° ? / 305° | anse, 212 m | 22 m, ville | à garder, sauvé par : exposition, abri |
+| Du Guesclin | 331° / 330° | anse, 400 m | 25 m, ouvert | à garder, sauvé par : forme, abri |
 
-Seuil serré : 35. Seuil large : 21. Houle seule, sans l'orientation : 23.
+### Manche
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| La Baie des Trépassés | à garder | Pors Théolen | 3,1 km | 12 % · 0,4 s · 7° | 285° / 0° | limite |  |
-| Pors Théolen | à garder | La Baie des Trépassés | 3,1 km | 12 % · 0,4 s · 7° | 0° / 285° | limite | orientation douteuse |
-| Pen Hat | à garder (même houle, vent différent) | Kerloc'h | 4,8 km | 10 % · 0,4 s · 10° | 230° / 185° | limite |  |
-| Porz Naye | à garder | Kerloc'h | 4,9 km | 45 % · 1,1 s · 20° | 0° / 185° | net | orientation douteuse |
-| Véryac'h | à garder | Morgat | 9,2 km | 36 % · 2,0 s · 32° | 165° / 125° | net |  |
-| Cabestan | à garder (même houle, vent différent) | Lervily | 2,7 km | 7 % · 0,3 s · 6° | 225° / 170° | net |  |
-| Saint-Tugen | à regrouper avec **Cabestan** | Cabestan | 1,3 km | 1 % · 0,1 s · 1° | 210° / 225° | net |  |
-| Lervily | à garder (même houle, vent différent) | Cabestan | 2,7 km | 7 % · 0,3 s · 6° | 170° / 225° | net |  |
-| Kerloc'h | à garder (même houle, vent différent) | Goulien | 1,7 km | 3 % · 0,2 s · 3° | 185° / 280° | net | point pris de biais |
-| Lostmarc'h | à regrouper avec **La Palue** | La Palue | 0,9 km | 2 % · 0,2 s · 4° | 250° / 270° | net |  |
-| Kersiguénou | à regrouper avec **Goulien** | Goulien | 1,1 km | 2 % · 0,1 s · 2° | 270° / 280° | net | point pris de biais, orientation douteuse |
-| Goulien | à garder (même houle, vent différent) | Kerloc'h | 1,7 km | 3 % · 0,2 s · 3° | 280° / 185° | net | point pris de biais |
-| La Palue | à garder | Pen Hat | 9,5 km | 20 % · 0,6 s · 5° | 270° / 230° | net |  |
-| Kersiny | à regrouper avec **Lervily** | Lervily | 3,9 km | 7 % · 0,4 s · 5° | 190° / 170° | net |  |
-| Morgat | abrité, à garder à part | Véryac'h | 9,2 km | 36 % · 2,0 s · 32° | 125° / 165° | net | **déjà dans l'appli avant le 31 décembre**, digue ou jetée à 569 m : la houle calculée n'en tient sans doute pas compte |
-| Gwendrez | à regrouper avec **Cabestan** | Cabestan | 8,9 km | 9 % · 0,4 s · 3° | 235° / 225° | net |  |
-| Pors Poulhan | à garder | Penhors | 6,4 km | 14 % · 0,5 s · 10° | 195° / 225° | net |  |
-| Penhors | à garder | Pors Poulhan | 6,4 km | 14 % · 0,5 s · 10° | 225° / 195° | net |  |
-| Plovan | à regrouper avec **Penhors** | Penhors | 4,1 km | 4 % · 0,5 s · 7° | 245° / 225° | net |  |
-| Trez-Bellec | à garder | Pentrez | 6,1 km | 10 % · 0,8 s · 17° | 240° / 240° | net |  |
-| Kermabec | à regrouper avec **La Torche** | La Torche | 3,9 km | 7 % · 0,6 s · 10° | 255° / 260° | limite |  |
-| Pors Carn | à garder (même houle, vent différent) | La Torche | 1,3 km | 4 % · 0,2 s · 4° | 305° / 260° | net |  |
-| La Torche | à garder (même houle, vent différent) | Pors Carn | 1,3 km | 4 % · 0,2 s · 4° | 260° / 305° | net | **déjà dans l'appli avant le 31 décembre** |
-| Tronoën | à regrouper avec **La Torche** | La Torche | 2,2 km | 6 % · 0,5 s · 10° | 260° / 260° | limite |  |
-| Le Ris | à garder | Sainte-Anne-la-Palud | 5,3 km | 19 % · 0,7 s · 25° | 320° / 260° | net |  |
-| Pentrez | à garder (même houle, vent différent) | Pors ar Vag | 2,3 km | 4 % · 0,2 s · 3° | 240° / 295° | net |  |
-| Pors ar Vag | à garder (même houle, vent différent) | Pentrez | 2,3 km | 4 % · 0,2 s · 3° | 295° / 240° | net |  |
-| Sainte-Anne-la-Palud | à garder | Pors ar Vag | 3,6 km | 8 % · 0,6 s · 18° | 260° / 295° | net |  |
-| Le Goudoul | à garder | Lesconil | 1,4 km | 18 % · 0,4 s · 6° | 175° / 160° | net |  |
-| Lesconil | abrité, à garder à part | Le Goudoul | 1,4 km | 18 % · 0,4 s · 6° | 160° / 175° | net | orientation douteuse, digue ou jetée à 330 m : la houle calculée n'en tient sans doute pas compte |
-| Kersidan | à garder (même houle, vent différent) | Dourveil | 0,8 km | 2 % · 0,1 s · 3° | 180° / 215° | net |  |
-| Dourveil | à garder (même houle, vent différent) | Kersidan | 0,8 km | 2 % · 0,1 s · 3° | 215° / 180° | net |  |
-| Trénez | à garder | Kersidan | 8,9 km | 9 % · 0,7 s · 4° | 215° / 180° | net |  |
-| Le Kérou | à garder | Les Grands Sables | 1,2 km | 9 % · 0,4 s · 12° | 205° / 180° | net |  |
-| Bellangenêt | à regrouper avec **Le Kérou** | Le Kérou | 0,5 km | 5 % · 0,2 s · 6° | 210° / 205° | net |  |
-| Les Grands Sables | à garder | Le Kérou | 1,2 km | 9 % · 0,4 s · 12° | 180° / 205° | net |  |
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| La Baie d'Écalgrain | 265° / 265° | anse, 460 m | 81 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Urville-Nacqueville | 360° / 0° | anse, 198 m | 6 m, ville | à garder |
+| L'Anse du Brick | 336° ? / 315° | anse, 540 m | 46 m, ville | à garder |
+| Collignon | 355° / 15° | pointe, 413 m | 9 m, ouvert | à garder, digue |
+| Vauville | 253° / 255° | droite (+26 m) | 17 m, ouvert | à garder |
+| Biville | 263° / 265° | droite (+29 m) | 15 m, ouvert | doublon de Vauville |
+| Siouville | 317° ? / 285° | pointe, 201 m | 21 m, ouvert | à garder |
+| Diélette | 331° ? / 320° | anse, 321 m | 50 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| Sciotot | 256° / 255° | anse, 92 m | 31 m, ouvert | à garder |
+| Le Rozel | 271° / 270° | pointe, 124 m | 14 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Surtainville | 248° / 245° | anse, 81 m | 15 m, ville | à garder, sauvé par : abri |
+| Baubigny | 268° / 270° | droite (+30 m) | 11 m, ouvert | à garder, sauvé par : forme, abri |
+| Hattainville | 260° / 260° | pointe, 129 m | 16 m, ouvert | à garder |
+| Carteret | 234° ? / 220° | anse, 594 m | 9 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Bréville-sur-Mer | 279° / 280° | droite (+19 m) | 15 m, ouvert | à garder |
+| Kairon | 275° / 270° | anse, 126 m | 13 m, ville | à garder |
+| Carolles | 278° / 275° | pointe, 178 m | 67 m, ville | à garder |
 
-### Finistère Nord : 22 spots, 20 à garder
+### Normandie
 
-Seuil serré : 22. Seuil large : 16. Houle seule, sans l'orientation : 19.
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Omaha Beach | 24° / 25° | droite (+25 m) | 44 m, ouvert | à garder |
+| Arromanches | 5° / 5° | anse, 101 m | 26 m, ville | à garder |
+| Asnelles | 350° / 350° | pointe, 53 m | 5 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Courseulles-sur-Mer | 10° / 5° | anse, 93 m | 6 m, ville | à garder, digue |
+| Luc-sur-Mer | 31° / 30° | droite (−38 m) | 11 m, ville | à garder, digue |
+| Houlgate | 327° / 330° | pointe, 272 m | 12 m, ville | à garder |
+| Blonville-sur-Mer | 319° / 320° | pointe, 80 m | 10 m, ville | à garder |
+| Deauville | 315° / 310° | pointe, 104 m | 6 m, ville | à garder, sauvé par : forme, abri, digue |
+| Sainte-Adresse | 223° / 225° | pointe, 437 m | 97 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Trouville | 316° / 305° | anse, 274 m | 12 m, ville | à garder, digue |
+| Le Havre | 252° ? / 250° | anse, 285 m | 11 m, ville | à garder, digue |
+| Antifer | 270° / 265° | anse, 213 m | 104 m, ouvert | à garder, digue |
+| Étretat | 307° ? / 315° | pointe, 308 m | 30 m, ville | à garder |
+| Vaucottes | 342° / 340° | pointe, 147 m | 74 m, ouvert | à garder, sauvé par : exposition, forme |
+| Yport | 6° ? / 355° | anse, 148 m | 73 m, ville | à garder |
+| Fécamp | 310° ? / 305° | pointe, 312 m | 9 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| Les Petites Dalles | 315° / 315° | anse, 107 m | 66 m, ouvert | à garder |
+| Saint-Aubin-sur-Mer | 348° / 345° | droite (+45 m) | 16 m, ouvert | à garder |
+| Quiberville | 340° / 340° | anse, 89 m | 22 m, ville | à garder, sauvé par : abri |
+| Pourville | 341° / 345° | anse, 130 m | 14 m, ville | à garder |
+| Dieppe | 10° ? / 355° | pointe, 586 m | 44 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| Berneval | 336° / 335° | anse, 208 m | 67 m, ville | à garder |
+| Le Tréport | 322° ? / 330° | pointe, 242 m | 75 m, ville | à garder, digue |
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Porsmoguer | à garder | Blancs Sablons | 4,2 km | 40 % · 1,8 s · 47° | 240° / 290° | net | orientation douteuse |
-| Le Gouérou | à garder | Porspoder | 8,6 km | 20 % · 0,8 s · 4° | 295° / 300° | net |  |
-| Blancs Sablons | à garder | Porsmoguer | 4,2 km | 40 % · 1,8 s · 47° | 290° / 240° | net |  |
-| Porspoder | à garder | Le Gouérou | 8,6 km | 20 % · 0,8 s · 4° | 300° / 295° | net | **déjà dans l'appli avant le 31 décembre** |
-| Le Trez-Hir | à garder | Porsmilin | 1,6 km | 53 % · 0,9 s · 15° | 125° / 180° | net |  |
-| Porsmilin | à garder | Trégana | 1,1 km | 26 % · 0,4 s · 9° | 180° / 205° | net |  |
-| Tréompan | à garder | Porspoder | 7,1 km | 19 % · 0,4 s · 20° | 320° / 300° | net |  |
-| Trégana | à garder | Porsmilin | 1,1 km | 26 % · 0,4 s · 9° | 205° / 180° | net |  |
-| Déolen | à garder | Le Minou | 1,9 km | 36 % · 1,8 s · 9° | 185° / 185° | net | orientation douteuse |
-| Le Minou | à garder | Trégana | 4,0 km | 21 % · 1,4 s · 19° | 185° / 205° | net | orientation douteuse |
-| Sainte-Anne-du-Portzic | à garder | Porsmilin | 9,4 km | 67 % · 3,3 s · 24° | 150° / 180° | net | orientation douteuse |
-| La Grève Blanche | à garder | Boutrouilles | 9,3 km | 15 % · 0,5 s · 9° | 350° / 0° | net |  |
-| Le Vougot | à garder | Boutrouilles | 4,5 km | 19 % · 0,5 s · 10° | 315° / 0° | net |  |
-| Boutrouilles | à garder | La Grève Blanche | 9,3 km | 15 % · 0,5 s · 9° | 0° / 350° | net | orientation douteuse |
-| Keremma | à garder | - | - | - | 345° | - | aucun voisin à moins de 10 km |
-| Moguériec | à garder | Le Dossen | 2,5 km | 15 % · 0,4 s · 17° | 340° / 275° | net |  |
-| Le Dossen | à garder | Moguériec | 2,5 km | 15 % · 0,4 s · 17° | 275° / 340° | net |  |
-| Primel-Trégastel | à garder | Poul Rodou | 8,5 km | 8 % · 0,9 s · 13° | 25° / 20° | net |  |
-| Poul Rodou | à garder (même houle, vent différent) | Le Moulin de la Rive | 1,8 km | 4 % · 0,3 s · 4° | 20° / 345° | net |  |
-| Le Moulin de la Rive | à garder (même houle, vent différent) | Poul Rodou | 1,8 km | 4 % · 0,3 s · 4° | 345° / 20° | net |  |
-| Les Sables Blancs | à regrouper avec **Le Moulin de la Rive** | Le Moulin de la Rive | 1,1 km | 4 % · 0,3 s · 8° | 325° / 345° | limite |  |
-| Porz ar Villiec | à regrouper avec **Le Moulin de la Rive** | Le Moulin de la Rive | 2,2 km | 8 % · 0,3 s · 5° | 355° / 345° | net |  |
+### Hauts-de-France
 
-### Côtes-d'Armor : 18 spots, 16 à garder
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Bray-Dunes | 334° / 335° | droite (−24 m) | 8 m, ville | à garder |
+| Leffrinckoucke | 340° / 340° | droite (−29 m) | 14 m, forêt | à garder, sauvé par : abri |
+| Malo-les-Bains | 347° / 350° | droite (+34 m) | 8 m, ville | à garder |
+| Petit-Fort-Philippe | 321° ? / 320° | anse, 306 m | 10 m, ville | à garder |
+| Wissant | 318° / 315° | anse, 86 m | 17 m, ville | à garder |
+| Cap Gris-Nez | 327° / 305° | pointe, 638 m | 46 m, ouvert | à garder |
+| Wimereux | 274° / 310° | anse, 172 m | 9 m, ville | à garder |
+| Le Portel | 284° / 280° | anse, 408 m | 33 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Équihen-Plage | 258° / 260° | anse, 54 m | 62 m, ouvert | à garder, sauvé par : exposition, forme, abri |
+| Hardelot | 272° / 270° | anse, 172 m | 15 m, ville | à garder |
+| Berck | 285° / 280° | pointe, 234 m | 12 m, ville | à garder |
+| Ault | 306° / 305° | anse, 136 m | 59 m, ville | à garder |
+| Mers-les-Bains | 296° ? / 320° | anse, 1019 m | 9 m, ville | à garder, sauvé par : exposition, forme, abri |
 
-Seuil serré : 18. Seuil large : 12. Houle seule, sans l'orientation : 14.
+### Languedoc-Roussillon
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Saint-Efflam | à garder | Beg Léguer | 8,3 km | 20 % · 0,5 s · 31° | 10° / 260° | net | point pris de biais |
-| Tresmeur | à garder | Beg Léguer | 3,9 km | 27 % · 0,7 s · 7° | 245° / 260° | net |  |
-| Beg Léguer | à garder | Tresmeur | 3,9 km | 27 % · 0,7 s · 7° | 260° / 245° | net |  |
-| Goas Lagorn | à regrouper avec **Beg Léguer** | Beg Léguer | 1,0 km | 5 % · 0,3 s · 6° | 255° / 260° | net |  |
-| Trestraou | à garder | Trestel | 7,4 km | 21 % · 0,9 s · 8° | 15° / 335° | net |  |
-| Trestrignel | à garder | Trestel | 5,7 km | 10 % · 0,6 s · 19° | 355° / 335° | net |  |
-| Trestel | à garder | Trestraou | 7,4 km | 21 % · 0,9 s · 8° | 335° / 15° | net |  |
-| Port-Blanc (Penvénan) | à garder | Trestel | 3,7 km | 25 % · 0,6 s · 6° | 5° / 335° | net |  |
-| Le Palus | à garder (même houle, vent différent) | Port Goret | 1,4 km | 4 % · 0,3 s · 4° | 50° / 350° | net |  |
-| Port Goret | à garder (même houle, vent différent) | Le Palus | 1,4 km | 4 % · 0,3 s · 4° | 350° / 50° | net |  |
-| Les Rosaires | à garder | - | - | - | 20° | - | point à 8 m de fond, aucun voisin à moins de 10 km |
-| Le Val-André | à garder | Caroual | 6,4 km | 12 % · 0,4 s · 17° | 305° / 315° | net | point à 8 m de fond |
-| Caroual | à garder | Le Val-André | 6,4 km | 12 % · 0,4 s · 17° | 315° / 305° | net |  |
-| Sables-d'Or-les-Pins | à garder | Les Grèves d'en Bas | 4,4 km | 8 % · 0,5 s · 10° | 345° / 315° | net |  |
-| Les Grèves d'en Bas | à garder (même houle, vent différent) | Cap Fréhel | 3,9 km | 9 % · 0,5 s · 5° | 315° / 0° | net |  |
-| La Fosse | à regrouper avec **Les Grèves d'en Bas** | Les Grèves d'en Bas | 0,8 km | 8 % · 0,3 s · 4° | 320° / 315° | net |  |
-| Cap Fréhel | à garder (même houle, vent différent) | Les Grèves d'en Bas | 3,9 km | 9 % · 0,5 s · 5° | 0° / 315° | net |  |
-| Saint-Cast | à garder | Les Grèves d'en Bas | 8,1 km | 20 % · 0,8 s · 15° | 70° / 315° | net |  |
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Canet-Plage | 93° / 95° | anse, 112 m | 3 m, ville | à garder |
+| Leucate-Plage | 103° / 100° | droite (+22 m) | 3 m, ouvert | à garder |
+| Le Racou | 44° / 40° | anse, 481 m | 23 m, forêt | à garder, digue |
+| Port-la-Nouvelle | 111° ? / 125° | pointe, 581 m | 2 m, ville | à garder, digue |
+| Les Chalets | 121° / 115° | ? | 2 m, ville | à garder |
+| Le Môle (Cap d'Agde) | 122° / 125° | pointe, 212 m | 7 m, ville | à garder |
+| La Roquille | 114° / 115° | anse, 145 m | 6 m, ville | à garder, sauvé par : forme |
+| La Fontaine | 110° ? / 120° | pointe, 657 m | 3 m, ville | à garder, digue |
+| Le Lazaret | 193° ? / 195° | pointe, 400 m | 17 m, ville | à garder, sauvé par : exposition, forme, abri, digue |
+| Palavas | 166° ? / 150° | ? | 2 m, ville | à garder |
+| Carnon | 153° ? / 160° | ? | 3 m, ville | à garder, sauvé par : exposition, forme |
+| La Grande-Motte | 187° / 195° | pointe, 82 m | 4 m, ville | à garder, digue |
+| Le Boucanet | 216° / 220° | pointe, 108 m | 3 m, ville | à garder, sauvé par : exposition, abri |
 
-### Ille-et-Vilaine : 7 spots, 4 à garder
+### Provence
 
-Seuil serré : 7. Seuil large : 1. Houle seule, sans l'orientation : 2.
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Les Saintes-Maries-de-la-Mer | 155° / 150° | anse, 162 m | 2 m, ouvert | à garder, digue |
+| Les Arnettes | 186° ? / 200° | anse, 645 m | 8 m, ville | à garder |
+| Carro | 176° ? / 165° | anse, 643 m | 11 m, ville | à garder |
+| Le Verdon (Martigues) | 136° ? / 215° | pointe, 680 m | 16 m, ville | à garder |
+| La Couronne | 146° ? / 170° | anse, 517 m | 21 m, forêt | à garder |
+| Sausset | 184° / 190° | pointe, 243 m | 12 m, ville | à garder, sauvé par : exposition, forme, abri |
+| Le Rouet | 177° / 170° | anse, 530 m | 40 m, ville | à garder |
+| La Pointe Rouge | 318° ? / 310° | anse, 404 m | 13 m, ville | à garder, sauvé par : exposition, abri |
+| Le Prado | 249° / 230° | anse, 383 m | 4 m, ville | à garder, digue |
+| Bonneveine | 280° ? / 265° | anse, 383 m | 5 m, ville | à garder, sauvé par : exposition, abri |
+| Le Liouquet | 199° / 200° | pointe, 252 m | 22 m, ville | à garder |
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| La Garde Guérin | à regrouper avec **Longchamp** | Longchamp | 1,0 km | 7 % · 0,5 s · 5° | 325° / 340° | net |  |
-| Longchamp | à garder | Le Sillon | 8,3 km | 15 % · 0,7 s · 10° | 340° / 335° | net |  |
-| L'Écluse | à garder (même houle, vent différent) | Le Sillon | 3,7 km | 8 % · 0,4 s · 4° | 15° / 335° | net | point pris de biais |
-| Le Sillon | à garder (même houle, vent différent) | L'Écluse | 3,7 km | 8 % · 0,4 s · 4° | 335° / 15° | net |  |
-| La Hoguette | à garder (même houle, vent différent) | L'Écluse | 4,9 km | 7 % · 0,4 s · 4° | 320° / 15° | net |  |
-| Rochebonne | à regrouper avec **La Hoguette** | La Hoguette | 0,7 km | 3 % · 0,1 s · 1° | 305° / 320° | net |  |
-| Du Guesclin | à regrouper avec **Le Sillon** | Le Sillon | 9,3 km | 11 % · 0,3 s · 7° | 330° / 335° | net |  |
+### Côte d'Azur
 
-### Manche : 17 spots, 12 à garder
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Le Cap Saint-Louis | 191° / 195° | pointe, 303 m | 21 m, ville | à garder |
+| Les Lecques | 227° / 230° | anse, 479 m | 4 m, ville | à garder, digue |
+| La Madrague (Saint-Cyr-sur-Mer) | 290° ? / 275° | anse, 593 m | 34 m, ville | à garder |
+| Renécros | 194° ? / 235° | pointe, 567 m | 20 m, ville | à garder, digue |
+| La Coudoulière | 256° ? / 230° | pointe, 307 m | 16 m, ville | à garder, digue |
+| Bonnegrâce | 241° / 245° | anse, 456 m | 12 m, ville | à garder |
+| Brutal Beach | 264° ? / 255° | anse, 591 m | 17 m, ville | à garder, sauvé par : exposition, forme |
+| Les Sablettes | 203° ? / 185° | anse, 519 m | 3 m, ville | à garder |
+| Le Mourillon | 184° ? / 185° | anse, 258 m | 33 m, ville | à garder, digue |
+| L'Almanarre | 217° ? / 235° | anse, 369 m | 11 m, ville | à garder |
+| L'Ayguade | 134° / 135° | anse, 126 m | 2 m, ville | à garder |
+| Le Lavandou | 133° ? / 120° | anse, 591 m | 4 m, ville | à garder, digue |
+| Cavalière | 185° / 185° | anse, 542 m | 27 m, forêt | à garder |
+| Cavalaire | 84° ? / 115° | anse, 384 m | 14 m, ville | à garder |
+| La Nartelle | 87° ? / 85° | anse, 339 m | 8 m, ville | à garder |
+| Pampelonne | 93° / 90° | anse, 50 m | 7 m, ville | à garder |
+| Fréjus-Plage | 171° ? / 165° | anse, 462 m | 3 m, ville | à garder, digue |
+| La Napoule | 133° ? / 110° | pointe, 488 m | 16 m, ville | à garder, digue |
+| Aérospatiale | 133° ? / 150° | anse, 147 m | 4 m, ouvert | à garder, digue |
+| Palm Beach | 122° ? / 135° | ? | 2 m, ouvert | à garder |
+| Gazagnaire | 143° ? / 120° | pointe, 967 m | 5 m, ville | à garder, digue |
+| La Salis | 36° ? / 35° | anse, 463 m | 10 m, ville | à garder |
+| Villeneuve-Loubet | 119° / 115° | pointe, 153 m | 5 m, ville | à garder, digue |
+| Le Cros-de-Cagnes | 185° ? / 180° | anse, 346 m | 6 m, ville | à garder |
+| Saint-Laurent-du-Var | 193° ? / 170° | anse, 449 m | 5 m, ville | à garder, digue |
+| Villefranche-sur-Mer | 235° ? / 225° | anse, 1063 m | 73 m, ville | à garder |
 
-Seuil serré : 17. Seuil large : 10. Houle seule, sans l'orientation : 10.
+### Corse
 
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| La Baie d'Écalgrain | à regrouper avec **Vauville** | Vauville | 9,0 km | 6 % · 0,3 s · 9° | 265° / 255° | net |  |
-| Urville-Nacqueville | à garder | Vauville | 9,8 km | 75 % · 1,7 s · 62° | 0° / 255° | net |  |
-| L'Anse du Brick | à garder | Collignon | 6,0 km | 11 % · 0,6 s · 12° | 315° / 15° | net |  |
-| Collignon | abrité, à garder à part | L'Anse du Brick | 6,0 km | 11 % · 0,6 s · 12° | 15° / 315° | net | digue ou jetée à 35 m : la houle calculée n'en tient sans doute pas compte |
-| Vauville | à garder | Siouville | 9,5 km | 13 % · 0,6 s · 15° | 255° / 285° | net |  |
-| Biville | à regrouper avec **Vauville** | Vauville | 2,8 km | 9 % · 0,4 s · 8° | 265° / 255° | net |  |
-| Siouville | à garder (même houle, vent différent) | Diélette | 3,1 km | 3 % · 0,2 s · 3° | 285° / 320° | net | point pris de biais |
-| Diélette | abrité, à garder à part | Siouville | 3,1 km | 3 % · 0,2 s · 3° | 320° / 285° | net | digue ou jetée à 197 m : la houle calculée n'en tient sans doute pas compte |
-| Sciotot | à garder | Baubigny | 8,9 km | 7 % · 0,4 s · 7° | 255° / 270° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Le Rozel | à regrouper avec **Sciotot** | Sciotot | 2,3 km | 5 % · 0,3 s · 7° | 270° / 255° | net |  |
-| Surtainville | à regrouper avec **Sciotot** | Sciotot | 4,6 km | 7 % · 0,4 s · 8° | 245° / 255° | net |  |
-| Baubigny | à garder | Sciotot | 8,9 km | 7 % · 0,4 s · 7° | 270° / 255° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Hattainville | à regrouper avec **Baubigny** | Baubigny | 2,5 km | 4 % · 0,3 s · 7° | 260° / 270° | net |  |
-| Carteret | à garder | Baubigny | 5,6 km | 7 % · 0,4 s · 10° | 220° / 270° | limite | point à 8 m de fond, orientation douteuse |
-| Bréville-sur-Mer | à garder | Kairon | 8,9 km | 21 % · 1,4 s · 16° | 280° / 270° | net | point à 4 m de fond |
-| Kairon | à garder | Carolles | 4,2 km | 12 % · 0,6 s · 8° | 270° / 275° | net | point à 4 m de fond |
-| Carolles | à garder | Kairon | 4,2 km | 12 % · 0,6 s · 8° | 275° / 270° | net | point à 4 m de fond |
-
-### Normandie : 23 spots, 20 à garder
-
-Seuil serré : 22. Seuil large : 18. Houle seule, sans l'orientation : 16.
-
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Omaha Beach | à garder | - | - | - | 25° | - | aucun voisin à moins de 10 km |
-| Arromanches | à garder | - | - | - | 5° | - |  |
-| Asnelles | à regrouper avec **Arromanches** | Arromanches | 2,7 km | 4 % · 0,1 s · 3° | 350° / 5° | net | point pris de biais |
-| Courseulles-sur-Mer | abrité, à garder à part | Luc-sur-Mer | 7,2 km | 13 % · 0,3 s · 13° | 5° / 30° | net | digue ou jetée à 415 m : la houle calculée n'en tient sans doute pas compte |
-| Luc-sur-Mer | abrité, à garder à part | Courseulles-sur-Mer | 7,2 km | 13 % · 0,3 s · 13° | 30° / 5° | net | digue ou jetée à 545 m : la houle calculée n'en tient sans doute pas compte |
-| Houlgate | à garder | Blonville-sur-Mer | 8,6 km | 14 % · 0,2 s · 17° | 330° / 320° | net | point à 8 m de fond |
-| Blonville-sur-Mer | à garder | Deauville | 3,5 km | 12 % · 0,2 s · 7° | 320° / 310° | limite | point à 4 m de fond |
-| Deauville | abrité, à garder à part | Trouville | 1,6 km | 8 % · 0,2 s · 4° | 310° / 305° | net | point à 4 m de fond, digue ou jetée à 516 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Sainte-Adresse | à garder (même houle, vent différent) | Le Havre | 1,9 km | 9 % · 0,2 s · 6° | 225° / 250° | net |  |
-| Trouville | abrité, à garder à part | Deauville | 1,6 km | 8 % · 0,2 s · 4° | 305° / 310° | net | point à 4 m de fond, digue ou jetée à 470 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Le Havre | abrité, à garder à part | Sainte-Adresse | 1,9 km | 9 % · 0,2 s · 6° | 250° / 225° | net | digue ou jetée à 449 m : la houle calculée n'en tient sans doute pas compte |
-| Antifer | abrité, à garder à part | Étretat | 7,8 km | 21 % · 1,2 s · 18° | 265° / 315° | net | digue ou jetée à 341 m : la houle calculée n'en tient sans doute pas compte |
-| Étretat | à garder | Yport | 8,3 km | 12 % · 0,5 s · 11° | 315° / 355° | net |  |
-| Vaucottes | à regrouper avec **Yport** | Yport | 1,3 km | 4 % · 0,2 s · 4° | 340° / 355° | net |  |
-| Yport | à garder (même houle, vent différent) | Fécamp | 4,7 km | 10 % · 0,4 s · 9° | 355° / 305° | net |  |
-| Fécamp | abrité, à garder à part | Yport | 4,7 km | 10 % · 0,4 s · 9° | 305° / 355° | net | orientation douteuse, digue ou jetée à 519 m : la houle calculée n'en tient sans doute pas compte |
-| Les Petites Dalles | à garder | - | - | - | 315° | - | aucun voisin à moins de 10 km |
-| Saint-Aubin-sur-Mer | à garder | - | - | - | 345° | - |  |
-| Quiberville | à regrouper avec **Saint-Aubin-sur-Mer** | Saint-Aubin-sur-Mer | 3,9 km | 4 % · 0,2 s · 4° | 340° / 345° | net |  |
-| Pourville | à garder | Dieppe | 4,9 km | 5 % · 0,2 s · 5° | 345° / 355° | net | point pris de biais, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Dieppe | abrité, à garder à part | Pourville | 4,9 km | 5 % · 0,2 s · 5° | 355° / 345° | net | point pris de biais, orientation douteuse, digue ou jetée à 242 m : la houle calculée n'en tient sans doute pas compte, écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Berneval | à garder | Dieppe | 8,1 km | 5 % · 0,5 s · 8° | 335° / 355° | net | écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare |
-| Le Tréport | abrité, à garder à part | - | - | - | 330° | - | digue ou jetée à 294 m : la houle calculée n'en tient sans doute pas compte |
-
-### Hauts-de-France : 13 spots, 9 à garder
-
-Seuil serré : 13. Seuil large : 7. Houle seule, sans l'orientation : 9.
-
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Bray-Dunes | à garder | Malo-les-Bains | 8,6 km | 21 % · 0,3 s · 16° | 335° / 350° | net | point pris de biais |
-| Leffrinckoucke | à regrouper avec **Bray-Dunes** | Bray-Dunes | 4,9 km | 9 % · 0,1 s · 7° | 340° / 335° | net |  |
-| Malo-les-Bains | à garder | Bray-Dunes | 8,6 km | 21 % · 0,3 s · 16° | 350° / 335° | net |  |
-| Petit-Fort-Philippe | à garder | - | - | - | 320° | - | aucun voisin à moins de 10 km |
-| Wissant | à garder | Cap Gris-Nez | 5,7 km | 11 % · 0,4 s · 14° | 315° / 305° | net |  |
-| Cap Gris-Nez | à garder | Wissant | 5,7 km | 11 % · 0,4 s · 14° | 305° / 315° | net |  |
-| Wimereux | à garder (même houle, vent différent) | Le Portel | 6,7 km | 4 % · 0,2 s · 4° | 310° / 280° | net |  |
-| Le Portel | à garder (même houle, vent différent) | Wimereux | 6,7 km | 4 % · 0,2 s · 4° | 280° / 310° | net |  |
-| Équihen-Plage | à regrouper avec **Le Portel** | Le Portel | 4,9 km | 5 % · 0,2 s · 6° | 260° / 280° | net |  |
-| Hardelot | à regrouper avec **Le Portel** | Le Portel | 8,3 km | 6 % · 0,3 s · 7° | 270° / 280° | net |  |
-| Berck | à garder | - | - | - | 280° | - | point à 8 m de fond, aucun voisin à moins de 10 km |
-| Ault | à garder | - | - | - | 305° | - | point à 8 m de fond |
-| Mers-les-Bains | à regrouper avec **Ault** | Ault | 6,2 km | 7 % · 0,2 s · 4° | 320° / 305° | net | point pris de biais |
-
-### Languedoc-Roussillon : 13 spots, 11 à garder
-
-Seuil serré : 13. Seuil large : 10. Houle seule, sans l'orientation : 9.
-
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Canet-Plage | à garder | - | - | - | 95° | - | aucun voisin à moins de 10 km |
-| Leucate-Plage | à garder | - | - | - | 100° | - | aucun voisin à moins de 10 km |
-| Le Racou | abrité, à garder à part | - | - | - | 40° | - | digue ou jetée à 334 m : la houle calculée n'en tient sans doute pas compte |
-| Port-la-Nouvelle | abrité, à garder à part | - | - | - | 125° | - | digue ou jetée à 521 m : la houle calculée n'en tient sans doute pas compte |
-| Les Chalets | à garder | - | - | - | 115° | - | aucun voisin à moins de 10 km |
-| Le Môle (Cap d'Agde) | à garder | - | - | - | 125° | - |  |
-| La Roquille | à regrouper avec **Le Môle (Cap d'Agde)** | Le Môle (Cap d'Agde) | 0,6 km | 7 % · 0,1 s · 5° | 115° / 125° | net |  |
-| La Fontaine | abrité, à garder à part | Le Lazaret | 1,0 km | 6 % · 0,1 s · 5° | 120° / 195° | net | digue ou jetée à 70 m : la houle calculée n'en tient sans doute pas compte |
-| Le Lazaret | abrité, à garder à part | La Fontaine | 1,0 km | 6 % · 0,1 s · 5° | 195° / 120° | net | digue ou jetée à 56 m : la houle calculée n'en tient sans doute pas compte |
-| Palavas | à garder | - | - | - | 150° | - | orientation douteuse |
-| Carnon | à regrouper avec **Palavas** | Palavas | 3,0 km | 7 % · 0,1 s · 4° | 160° / 150° | net |  |
-| La Grande-Motte | abrité, à garder à part | Le Boucanet | 3,7 km | 6 % · 0,1 s · 4° | 195° / 220° | net | digue ou jetée à 445 m : la houle calculée n'en tient sans doute pas compte |
-| Le Boucanet | à garder (même houle, vent différent) | La Grande-Motte | 3,7 km | 6 % · 0,1 s · 4° | 220° / 195° | net | point pris de biais |
-
-### Provence : 11 spots, 10 à garder
-
-Seuil serré : 11. Seuil large : 7. Houle seule, sans l'orientation : 8.
-
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Les Saintes-Maries-de-la-Mer | abrité, à garder à part | - | - | - | 150° | - | digue ou jetée à 59 m : la houle calculée n'en tient sans doute pas compte |
-| Les Arnettes | à garder | Le Verdon (Martigues) | 0,9 km | 12 % · 0,4 s · 13° | 200° / 215° | limite |  |
-| Carro | à garder | Le Verdon (Martigues) | 0,7 km | 17 % · 0,5 s · 9° | 165° / 215° | net |  |
-| Le Verdon (Martigues) | à garder | Les Arnettes | 0,9 km | 12 % · 0,4 s · 13° | 215° / 200° | limite |  |
-| La Couronne | à garder | Le Verdon (Martigues) | 0,7 km | 15 % · 0,2 s · 7° | 170° / 215° | limite |  |
-| Sausset | à regrouper avec **La Couronne** | La Couronne | 4,7 km | 11 % · 0,2 s · 8° | 190° / 170° | limite |  |
-| Le Rouet | à garder | La Couronne | 9,5 km | 27 % · 0,6 s · 7° | 170° / 170° | net |  |
-| La Pointe Rouge | à garder (même houle, vent différent) | Bonneveine | 1,0 km | 5 % · 0,1 s · 5° | 310° / 265° | net |  |
-| Le Prado | abrité, à garder à part | Bonneveine | 1,0 km | 7 % · 0,1 s · 7° | 230° / 265° | net | digue ou jetée à 240 m : la houle calculée n'en tient sans doute pas compte |
-| Bonneveine | à garder (même houle, vent différent) | La Pointe Rouge | 1,0 km | 5 % · 0,1 s · 5° | 265° / 310° | net | orientation douteuse |
-| Le Liouquet | à garder | - | - | - | 200° | - | aucun voisin à moins de 10 km |
-
-### Côte d'Azur : 26 spots, 25 à garder
-
-Seuil serré : 26. Seuil large : 25. Houle seule, sans l'orientation : 25.
-
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Le Cap Saint-Louis | à garder | Les Lecques | 1,2 km | 18 % · 0,2 s · 18° | 195° / 230° | net |  |
-| Les Lecques | abrité, à garder à part | La Madrague (Saint-Cyr-sur-Mer) | 1,0 km | 14 % · 0,1 s · 12° | 230° / 275° | net | digue ou jetée à 529 m : la houle calculée n'en tient sans doute pas compte |
-| La Madrague (Saint-Cyr-sur-Mer) | à garder | Les Lecques | 1,0 km | 14 % · 0,1 s · 12° | 275° / 230° | net |  |
-| Renécros | abrité, à garder à part | Les Lecques | 6,7 km | 30 % · 0,3 s · 10° | 235° / 230° | net | orientation douteuse, digue ou jetée à 96 m : la houle calculée n'en tient sans doute pas compte |
-| La Coudoulière | abrité, à garder à part | Bonnegrâce | 1,4 km | 18 % · 0,3 s · 26° | 230° / 245° | net | digue ou jetée à 131 m : la houle calculée n'en tient sans doute pas compte |
-| Bonnegrâce | à garder | La Coudoulière | 1,4 km | 18 % · 0,3 s · 26° | 245° / 230° | net |  |
-| Brutal Beach | à regrouper avec **Bonnegrâce** | Bonnegrâce | 0,3 km | 4 % · 0,1 s · 7° | 255° / 245° | limite |  |
-| Les Sablettes | à garder | Le Mourillon | 5,1 km | 79 % · 0,8 s · 32° | 185° / 185° | net |  |
-| Le Mourillon | abrité, à garder à part | Les Sablettes | 5,1 km | 79 % · 0,8 s · 32° | 185° / 185° | net | digue ou jetée à 523 m : la houle calculée n'en tient sans doute pas compte |
-| L'Almanarre | à garder | L'Ayguade | 5,0 km | 115 % · 1,7 s · 104° | 235° / 135° | net |  |
-| L'Ayguade | à garder | L'Almanarre | 5,0 km | 115 % · 1,7 s · 104° | 135° / 235° | net |  |
-| Le Lavandou | abrité, à garder à part | Cavalière | 5,4 km | 52 % · 0,6 s · 48° | 120° / 185° | net | digue ou jetée à 452 m : la houle calculée n'en tient sans doute pas compte |
-| Cavalière | à garder | Cavalaire | 8,9 km | 38 % · 0,7 s · 39° | 185° / 115° | net |  |
-| Cavalaire | à garder | Cavalière | 8,9 km | 38 % · 0,7 s · 39° | 115° / 185° | net |  |
-| La Nartelle | à garder | - | - | - | 85° | - | aucun voisin à moins de 10 km |
-| Pampelonne | à garder | - | - | - | 90° | - | aucun voisin à moins de 10 km |
-| Fréjus-Plage | abrité, à garder à part | - | - | - | 165° | - | digue ou jetée à 104 m : la houle calculée n'en tient sans doute pas compte |
-| La Napoule | abrité, à garder à part | Aérospatiale | 1,9 km | 18 % · 0,2 s · 8° | 110° / 150° | net | digue ou jetée à 233 m : la houle calculée n'en tient sans doute pas compte |
-| Aérospatiale | abrité, à garder à part | La Napoule | 1,9 km | 18 % · 0,2 s · 8° | 150° / 110° | net | digue ou jetée à 293 m : la houle calculée n'en tient sans doute pas compte |
-| Palm Beach | à garder | Gazagnaire | 0,5 km | 13 % · 0,3 s · 35° | 135° / 120° | net |  |
-| Gazagnaire | abrité, à garder à part | La Napoule | 7,9 km | 27 % · 0,9 s · 27° | 120° / 110° | net | digue ou jetée à 12 m : la houle calculée n'en tient sans doute pas compte |
-| La Salis | à garder | Villeneuve-Loubet | 6,5 km | 35 % · 0,5 s · 37° | 35° / 115° | net |  |
-| Villeneuve-Loubet | abrité, à garder à part | Le Cros-de-Cagnes | 4,4 km | 44 % · 0,6 s · 33° | 115° / 180° | net | digue ou jetée à 369 m : la houle calculée n'en tient sans doute pas compte |
-| Le Cros-de-Cagnes | à garder | Saint-Laurent-du-Var | 2,0 km | 19 % · 0,7 s · 14° | 180° / 170° | net |  |
-| Saint-Laurent-du-Var | abrité, à garder à part | Le Cros-de-Cagnes | 2,0 km | 19 % · 0,7 s · 14° | 170° / 180° | net | digue ou jetée à 122 m : la houle calculée n'en tient sans doute pas compte |
-| Villefranche-sur-Mer | à garder | - | - | - | 225° | - | orientation douteuse, aucun voisin à moins de 10 km |
-
-### Corse : 30 spots, 29 à garder
-
-Seuil serré : 30. Seuil large : 28. Houle seule, sans l'orientation : 29.
-
-| Spot | Proposition | Face à | Distance | Écart de houle (hauteur · période · direction) | Orientations | Résultat | Remarques |
-|---|---|---|---|---|---|---|---|
-| Farinole | à garder | La Roya | 8,1 km | 120 % · 1,5 s · 52° | 285° / 0° | net |  |
-| Grisgione | à garder | L'Arinella | 7,0 km | 26 % · 0,3 s · 20° | 95° / 85° | net |  |
-| La Roya | à garder | Farinole | 8,1 km | 120 % · 1,5 s · 52° | 0° / 285° | net |  |
-| L'Arinella | à garder | Grisgione | 7,0 km | 26 % · 0,3 s · 20° | 85° / 95° | net |  |
-| L'Ostriconi | à garder | Lozari | 4,2 km | 38 % · 0,5 s · 21° | 300° / 335° | net |  |
-| Lozari | à garder | L'Ostriconi | 4,2 km | 38 % · 0,5 s · 21° | 335° / 300° | net |  |
-| Bodri | à regrouper avec **Algajola** | Algajola | 3,5 km | 7 % · 0,2 s · 9° | 320° / 300° | limite |  |
-| Algajola | à garder | - | - | - | 300° | - |  |
-| Calvi | à garder | - | - | - | 0° | - | aucun voisin à moins de 10 km |
-| Galéria | à garder | - | - | - | 15° | - | aucun voisin à moins de 10 km |
-| Arone | à garder | Peru | 6,8 km | 31 % · 0,6 s · 16° | 210° / 245° | net |  |
-| Peru | à garder | Arone | 6,8 km | 31 % · 0,6 s · 16° | 245° / 210° | net |  |
-| Sagone | à garder | Peru | 9,3 km | 52 % · 0,3 s · 32° | 225° / 245° | net |  |
-| Le Liamone | à garder | Lava | 9,8 km | 28 % · 0,4 s · 9° | 270° / 225° | net |  |
-| Lava | à garder | Le Liamone | 9,8 km | 28 % · 0,4 s · 9° | 225° / 270° | net |  |
-| Capo di Feno | à garder | Lava | 7,1 km | 48 % · 0,6 s · 15° | 250° / 225° | net |  |
-| Le Ricanto | à garder | Marinella (Ajaccio) | 8,5 km | 12 % · 0,6 s · 15° | 220° / 160° | net |  |
-| Marinella (Ajaccio) | à garder | Le Ricanto | 8,5 km | 12 % · 0,6 s · 15° | 160° / 220° | net |  |
-| Travo | à garder | - | - | - | 115° | - | aucun voisin à moins de 10 km |
-| Ruppione | à garder | Le Ricanto | 9,9 km | 62 % · 1,2 s · 38° | 245° / 220° | net |  |
-| Tarco | à garder | Pinarello | 8,5 km | 77 % · 0,4 s · 19° | 90° / 65° | net |  |
-| Cupabia | à garder | - | - | - | 235° | - | aucun voisin à moins de 10 km |
-| Pinarello | à garder | Tarco | 8,5 km | 77 % · 0,4 s · 19° | 65° / 90° | net |  |
-| Arena Bianca | à garder | Portigliolo | 2,7 km | 25 % · 0,3 s · 7° | 325° / 290° | net |  |
-| Capu Laurosu | à garder | Portigliolo | 1,5 km | 19 % · 0,3 s · 9° | 285° / 290° | net |  |
-| Portigliolo | à garder | Capu Laurosu | 1,5 km | 19 % · 0,3 s · 9° | 290° / 285° | net |  |
-| Campomoro | à garder | Arena Bianca | 8,0 km | 146 % · 0,7 s · 71° | 20° / 325° | net |  |
-| Tizzano | à garder | Roccapina | 8,1 km | 71 % · 1,3 s · 51° | 240° / 180° | net | orientation douteuse |
-| Roccapina | à garder | Tizzano | 8,1 km | 71 % · 1,3 s · 51° | 180° / 240° | net |  |
-| La Tonnara | à garder | - | - | - | 280° | - | aucun voisin à moins de 10 km |
+| Spot | Expo | Forme | Dune et arrière | Tri |
+|---|---|---|---|---|
+| Farinole | 285° / 285° | anse, 294 m | 36 m, forêt | à garder |
+| Grisgione | 97° / 95° | pointe, 123 m | 80 m, forêt | à garder |
+| La Roya | 36° / 0° | anse, 534 m | 4 m, ouvert | à garder |
+| L'Arinella | 83° / 85° | anse, 134 m | 23 m, ville | à garder |
+| L'Ostriconi | 284° / 300° | anse, 638 m | 4 m, forêt | à garder |
+| Lozari | 328° ? / 335° | anse, 499 m | 11 m, ville | à garder |
+| Bodri | 315° / 320° | anse, 411 m | 22 m, forêt | à garder, sauvé par : exposition, forme, abri |
+| Algajola | 284° ? / 300° | anse, 296 m | 15 m, forêt | à garder |
+| Calvi | 354° / 0° | anse, 218 m | 4 m, forêt | à garder |
+| Galéria | 28° ? / 15° | anse, 489 m | 20 m, ville | à garder |
+| Arone | 208° ? / 210° | pointe, 743 m | 20 m, forêt | à garder |
+| Peru | 245° / 245° | anse, 649 m | 11 m, ville | à garder |
+| Sagone | 199° / 225° | anse, 788 m | 5 m, ville | à garder |
+| Le Liamone | 255° / 270° | anse, 118 m | 5 m, ouvert | à garder |
+| Lava | 222° ? / 225° | anse, 522 m | 21 m, ville | à garder |
+| Capo di Feno | 238° ? / 250° | anse, 694 m | 17 m, ouvert | à garder |
+| Le Ricanto | 224° / 220° | anse, 197 m | 4 m, ouvert | à garder |
+| Marinella (Ajaccio) | 158° ? / 160° | pointe, 261 m | 40 m, ville | à garder |
+| Travo | 117° / 115° | pointe, 88 m | 3 m, ouvert | à garder |
+| Ruppione | 250° ? / 245° | anse, 839 m | 24 m, ville | à garder |
+| Tarco | 86° ? / 90° | anse, 208 m | 16 m, ville | à garder |
+| Cupabia | 240° / 235° | anse, 538 m | 17 m, forêt | à garder |
+| Pinarello | 71° ? / 65° | anse, 689 m | 4 m, forêt | à garder |
+| Arena Bianca | 323° ? / 325° | pointe, 224 m | 35 m, ouvert | à garder |
+| Capu Laurosu | 280° ? / 285° | pointe, 550 m | 31 m, ouvert | à garder |
+| Portigliolo | 288° ? / 290° | anse, 288 m | 6 m, ouvert | à garder |
+| Campomoro | 13° / 20° | anse, 762 m | 34 m, ville | à garder |
+| Tizzano | 255° ? / 240° | anse, 762 m | 40 m, ville | à garder |
+| Roccapina | 190° / 180° | anse, 695 m | 14 m, forêt | à garder |
+| La Tonnara | 276° ? / 280° | pointe, 451 m | 17 m, ouvert | à garder |

@@ -2,9 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
-## Tri des 403 spots (31 décembre, analyse faite, décision attendue)
+## Tri des 403 spots (31 décembre, refait à quatre critères, décision attendue)
 
-Expositions mesurées sur l'IGN : `scripts/houle/tri_spots/expositions.csv` (« sûre » ou « à vérifier »), faites par `4c_terrain.py` et `4d_expositions.py`. `docs/TRI_SPOTS.md`, scripts dans `scripts/houle/tri_spots/` (mode d'emploi dans `LISEZMOI.md`). Houle WW3 côtière lue à 12 m de fond devant chaque plage, 354 heures (17 au 31 décembre) : 403 spots → 288 à garder au seuil retenu (366 au serré, 227 au large) ; 6 des 41 spots d'origine seraient regroupés. Spots à côté d'une digue (`abrites.json`, 51 spots) : jamais regroupés, car ni WW3 ni la carte à 100 m ne voient les digues. La Sud : le propriétaire la situe à l'entrée du port, notre point est 480 m plus au nord ; position à voir avec lui, pas déplacée. **Ne retirer aucun spot, ne rien coder** : il doit choisir. Remplace l'essai provisoire `comparer403.py` (208). Pièges : ne jamais comparer deux points à des fonds différents ; les fichiers WW3 s'effacent après deux semaines ; ne pas comparer le vent.
+`docs/TRI_SPOTS.md`, scripts dans `scripts/houle/tri_spots/` (mode d'emploi dans `LISEZMOI.md`). Un spot est un doublon si houle, exposition (10°), forme de la côte (50 m de creux) et abri (5 m de crête, terrain derrière, digue) sont pareils que chez un voisin à 10 km au plus : 26 doublons, dont 12 nets, 7 douteux, 7 de Hossegor à Hendaye qui attendent l'essai à fonds fins. Les 41 spots d'origine ne sont pas proposés au retrait. Expositions mesurées sur l'IGN : `expositions.csv` (« sûre » ou « à vérifier »). Rien dans l'appli. À refaire quand les positions seront corrigées dans `SurfSpotsData.kt` (Siouville, Tronoën, La Palue, Parée Préneau et d'autres sont loin du rivage) ; les fichiers du modèle (25 Go) sont effacés du serveur après deux semaines.
 
 ## Houle au bord (31 décembre, recherche faite, décision attendue)
 
