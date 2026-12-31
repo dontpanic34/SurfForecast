@@ -6,7 +6,8 @@ La liste courante. Détails dans `PASSATION.md`, `A_FAIRE.md`, `AUDITS.md`, `AUD
 - APK 1030 : barre des spots + quatre boutons webcam en touches avec globe (codés, 312 tests, jamais vus à l'écran).
 
 ## 2. Attend sa réponse ou son essai
-- **Taille au bord** (`TAILLE_AU_BORD.md`, maquettes dans `refonte-suite/taille-au-bord/`) : A ou B ; la part partout ou WW3 en direct deux jours ; retirer le multiplicateur par type de spot ; ajouter le relevé WW3 à la collecte sur `main` (chaque jour sans relevé est perdu).
+- **Taille au bord** (maquette A choisie, multiplicateur par type abandonné) : la part partout ou WW3 en direct deux jours, puis « go » pour coder.
+- **Modèles** (`MODELES.md`) : accord pour retirer DWD-GWAM et DWD-EWAM et changer les poids ? Ou attendre le reclassement de fin janvier.
 - Retour sur l'APK 1029 : vue 2D, bouton 2D / 3D, vue du ciel nette, fluidité, webcam de jour (glisser, chevrons, heure).
 - Capbreton : 300° aujourd'hui, mesure environ 290°.
 - Marée selon le spot (`MAREE.md`) : coder ou non ; « trop d'eau » à grosse marée haute à Montalivet.

@@ -1,12 +1,10 @@
 # À faire
 
-## Taille au bord (31 décembre) : préparé, attend sa décision
-Voir `TAILLE_AU_BORD.md` (les quatre questions sont en section 9). Ensuite : relevé WW3 sur `main`, recalcul des parts chaque mois (`scripts/houle/taille_bord/ajuster.py`), 20 à 30 observations pour vérifier.
+## Taille au bord (31 décembre) : A choisie, reste un point et son « go »
+A choisie ; multiplicateur par type abandonné ; relevé WW3 ajouté sur `main`. Reste : la part partout ou WW3 en direct deux jours (réexpliqué), puis le « go » pour coder. Ensuite : recalcul des parts chaque mois (`scripts/houle/taille_bord/ajuster.py`), 20 à 30 observations pour vérifier.
 
-Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
-
-Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
-
+## Modèles (31 décembre) : reclasser fin janvier
+Premier classement dans `MODELES.md` (GWAM inutile, EWAM sans apport). Attend son accord avant de retirer ou de changer des poids. `classement.py` ne lit encore que 3 bouées et 3 mois : lui faire lire les nouveaux relevés (21 bouées, WW3, IBI).
 
 ## Tri des spots : sa décision attendue (31 décembre)
 

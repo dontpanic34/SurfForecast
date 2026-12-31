@@ -129,7 +129,9 @@ Envoyer à la session todo list (`session_01Rm26fysCQKfYwT7fDaH7du`) ce qu'il de
 
 ## Où on en est
 
-- **Taille au bord** (31 décembre) : calcul, relevé WW3 et deux maquettes prêts (`TAILLE_AU_BORD.md`, `scripts/houle/taille_bord/`, `scripts/collect/ww3.py`). Rien dans l'appli ni sur `main`. **Attend sa décision.**
+- 31 décembre : maquette A choisie (taille au bord), sans multiplicateur par type ; pas encore de « go ». Sur `main`, la collecte relève aussi WW3 côtier (`scripts/collect/ww3.py`), 21 bouées, les 5 modèles aux bouées et IBI. Classement des modèles : `docs/MODELES.md`.
+
+- **Taille au bord** (31 décembre) : calcul, relevé WW3 et deux maquettes prêts (`TAILLE_AU_BORD.md`, `scripts/houle/taille_bord/`, `scripts/collect/ww3.py`). Rien dans l’appli. Relevé sur `main` depuis. Reste : part partout ou WW3 en direct, puis son « go ».
 - **Dernier APK : 1029** (vue 2D, vue du ciel nette, note prévue relue, nouvelles phrases, spots déplacés, orientations). **Rien de vérifié sur téléphone**, sauf les captures de l'audit. Il devait dire ce que ça donne.
 - **Codé, pas encore en APK** (prochain : 1030) : barre des spots (`SpotHeader.kt`), boutons webcam en touches avec globe (`CamRail.kt`). 312 tests, 0 échec. Jamais vus à l'écran. Dernière question posée : « Je lance un APK avec la barre et les boutons ? », pas de réponse.
 - **Audit et refonte** : `AUDIT_REFONTE_1029.md`.
