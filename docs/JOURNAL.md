@@ -62,7 +62,7 @@
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
 Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
-État : en attente de son avis. La vue 2D n’est pas tranchée. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), en attente de son avis. Rien de codé dans l’appli. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## 31 décembre 2026 : todo regroupée et contre-audit (documents seulement)
 - `TODO.md` (liste courante) et `CONTRE_AUDIT_1029.md` ajoutés.

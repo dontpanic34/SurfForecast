@@ -15,6 +15,7 @@
 ## Règles de produit déjà tranchées
 - **Spots nommés par leur pic** (2 décembre 2026) : la liste montre directement les pics (La Piste, Les Océanides, Santocha, Le Prévent, La Gravière…), comme Il y a du surf, sans passer par un nom de ville ni par un niveau « commune → pics ». Un pic n'entre dans la liste que s'il a sa **vraie** prévision (coefficients SWAN calculés avec la carte des fonds pour sa plage), jamais une copie de la prévision du voisin.
 - **Pluie** : on garde le dessin actuel, seulement plus visible, avec des fondus d'apparition et de disparition. Pas de gouttes ni de traînées.
+- **Pluie en 3D et 2D** (31 décembre 2026) : version « Fine » (gouttes rares, pâles, lentes, qui s’effacent vers la plage). Maquette `docs/refonte-suite/pluie/`, rendu 2D à valider.
 - **Vent** : toujours heure par heure, aucune option de pas. Même flèche (pointe fine du déroulé, agrandie) dans le déroulé et la semaine. L'heure choisie descend un peu et est soulignée.
 - **Vent en affichage Simple** (29 décembre 2026, remplace « toutes les 2 heures ») : la rangée de la vue avancée (une flèche par case), dans la pastille du haut, sur le même axe des heures que la courbe et la barre des heures ; la nuit regroupée comme en avancé.
 - **Réglages de la personne** (29 décembre 2026) : sur l'appli comme sur le site, tout ce qu'elle a configuré est toujours gardé d'une ouverture à l'autre.

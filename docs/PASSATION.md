@@ -6,7 +6,7 @@
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
 Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
-État : en attente de son avis. La vue 2D n’est pas tranchée. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), en attente de son avis. Rien de codé dans l’appli. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## Comparaison des 403 spots de France (provisoire)
 - `essais-previsions/comparer403.py` et `resultats-403.txt` : houle seule 403 → 208 (vent bloqué par le quota, à relancer après 0 h UTC, avec son accord dans cette conversation).

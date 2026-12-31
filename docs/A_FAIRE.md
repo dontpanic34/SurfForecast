@@ -9,7 +9,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
 Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`sh video.sh`) : A « Au large » (rideaux sous les nuages, aucune goutte), B « Fine » (gouttes rares, pâles, lentes).
-État : en attente de son avis. La vue 2D n’est pas tranchée. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
+État : **B « Fine » retenue pour la 3D**, et il demande la même chose en 2D : maquette `pluie-2d.jpg` (`node maquette2d.js`), en attente de son avis. Rien de codé dans l’appli. Les rideaux de A sont calculés : à valider, il avait écrit « pas de pluie dessinée en code ».
 
 ## Spot sans webcam, vue Nouveau (31 décembre)
 - Demandé par lui : les boutons à droite, pas dans l'en-tête.
