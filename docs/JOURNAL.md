@@ -950,3 +950,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Bouée : rapprochée un peu à sa demande (maquette et correctif). Pas en APK.
 - Spot sans webcam : maquette A2 validée. Pas codée.
 - Bouée validée par le propriétaire. APK plus tard, quand il aura tout fini.
+- Bouée : code mis dans l'appli sur `claude/refonte`, sans APK.

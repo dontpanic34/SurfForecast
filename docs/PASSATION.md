@@ -31,7 +31,7 @@ Prompt et image de référence dans `docs/refonte-suite/parapluie/`. Planche re�
 
 ## Bouée dans la vue du ciel (31 décembre)
 **Go donné sur la maquette** (`docs/refonte-suite/bouee-3d/`), avec « un peu plus loin et moins grosse » : fait. Elle doit bouger.
-Code prêt dans `docs/refonte-suite/bouee-3d/bouee-3d.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index`). Compilation Android et web et tests verts. **Bouée validée par lui.** Ni sur `unified` ni en APK : il fera l’APK plus tard, quand il aura tout fini. Appliquer le correctif à ce moment-là. Le site n'a pas la 3D. Bulle et toucher non essayés sur un téléphone.
+Code prêt dans `docs/refonte-suite/bouee-3d/bouee-3d.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index`). Compilation Android et web et tests verts. **Bouée validée par lui.** Codée sur `claude/refonte` (commit `3dfcd1a5`, le correctif y est appliqué). Pas sur `unified` ni en APK : il fera l’APK plus tard, quand il aura tout fini. Le site n'a pas la 3D. Bulle et toucher non essayés sur un téléphone.
 
 ## Spot sans webcam (vue Nouveau)
 Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **A validée par lui**, avec « Où surfer » parmi les boutons comme avec webcam. Il trouve la scène trop haute sans webcam : **Il a choisi A2** (`maquette-2.png`, colonne de droite : scène d'environ 275 dp au lieu de 398, heures et semaine remontées et agrandies). Rien codé, pas d'APK : attendre son « go » pour coder. `maquette.js` fabrique `maquette-2.png` ; la version qui fabrique `maquette.png` est au commit 1e3783d.
