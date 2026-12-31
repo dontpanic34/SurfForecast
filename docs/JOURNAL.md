@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Refonte graphique : lots 4, 5 et 6 réunis (31 décembre 2026)
+- En-tête : les 3 favoris avec les conditions de ce soir (lot 5) et un « + » par place libre (lot 4). Seuls les 3 premiers favoris sont lus : les 4e et 5e gardés en mémoire n'y remontent pas.
+- La vérification lancée à la main (`build-kmp.yml`) ne fabrique plus d'APK signée : elle ne le fait que sur `web` et `unified`.
+- État : sur `claude/refonte`, codé, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Vu sur la version web avec des prévisions et des sessions factices : vue Nouveau (sombre et clair) avec les planches, favoris vide et un, page Spots, carte de la Gironde (photo IGN), réordonner, « Remplacer lequel ? », visite guidée. Pas vu : webcam, colonne de boutons et bulle « La webcam » (absentes sur le site), marée, bouton 2D / 3D, « Ajouter mon pic », recherche, téléphone.
+
 ## Refonte graphique, lot 4 : choix du spot et favoris (31 décembre 2026)
 - Page « Spots » pleine (maquette 04) : recherche, favoris avec la hauteur du moment, onglets pays, tuiles de région (vent, deux vagues ou une seule à la moyenne si l'écart est inférieur à 0,5 m), « + Ajouter mon pic ».
 - Carte d'une région (maquette 07) : photo IGN, une ligne par spot (étoile, nom, vent, vague, hauteur), favoris en jaune. Aucune vue liste.
