@@ -87,6 +87,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 
 **La liste complète des tâches** : section 5 ci-dessous (ordre de priorité) et `docs/A_FAIRE.md` (détail, tableau appli / maquette). En cas de désaccord, ce fichier est le plus récent.
 
+## 31 décembre : vue 2D codée, pas d'APK
+
+`claude/loving-archimedes-odjqrg` = `beed2e43` : bouton 2D / 3D et image fixe en estampe (`PrintScene.kt`, `Print2DView.kt`, `app/src/main/assets/estampe`). 305 tests passés, pas vu sur téléphone. `unified` et `web` inchangés ; prochain APK (1029) seulement sur son ordre. Les images se refabriquent avec `docs/maquettes/estampe/outils/appli.py`. Manque le parapluie sans planche.
+
 ## Nuit du 30 décembre : maquettes et correctifs (rien sur le site, aucune nouvelle APK)
 - **Houle secondaire** : étudiée. Présente 42 % du temps sur 5 spots, elle ajoute +5 cm au bord en médiane, +66 cm au plus (calculs, jamais comparés à des vagues vues). Les fonds et la direction pèsent bien plus. Rapport et page d'essai : `docs/maquettes/nuit/houle-rapport.md`, `houle.html`. À décider.
 - **Glisser entre les jours** : maquette `docs/maquettes/nuit/jours.html`. À juger au doigt.
