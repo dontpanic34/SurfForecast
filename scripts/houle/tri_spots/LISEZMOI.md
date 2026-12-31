@@ -8,6 +8,7 @@ mkdir -p /tmp/tri
 python3 2_extraire.py /tmp/ww3 /tmp/tri   # points proches des spots
 python3 3_fonds.py /tmp/tri               # profondeur (carte publique du Shom)
 python3 4_bouees.py /tmp/tri              # erreur aux bouées, d'où viennent les seuils de seuils.json
+python3 4b_digues.py                      # spots à côté d'une digue (IGN)
 python3 5_tri.py /tmp/tri                 # le tri
 python3 7_aquitaine.py /tmp/tri           # nos coefficients SWAN en face, et Capbreton
 python3 6_controles.py /tmp/tri           # contrôle du choix du point, orientation, sensibilité

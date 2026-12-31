@@ -7,7 +7,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 ## Tri des spots : sa décision attendue (31 décembre)
 
-Proposition chiffrée dans `docs/TRI_SPOTS.md`. À trancher : le seuil (serré 361, retenu 278, large 207 prévisions), que faire des spots regroupés (retirés, ou gardés dans la liste avec la prévision du représentant), et le sort des 7 spots d'origine concernés. À corriger par lui : la liste des spots « les plus connus ». À refaire avec d'autres houles (été, sud-ouest) avant de retirer quoi que ce soit pour de bon.
+Proposition chiffrée dans `docs/TRI_SPOTS.md`. À trancher : le seuil (serré 366, retenu 288, large 227 spots gardés), que faire des spots regroupés (retirés, ou gardés dans la liste avec la prévision du représentant), et le sort des 6 spots d'origine concernés, et la position de La Sud (il la situe à l'entrée du port, notre point est 480 m au nord). À corriger par lui : la liste des spots « les plus connus ». À refaire avec d'autres houles (été, sud-ouest) avant de retirer quoi que ce soit pour de bon.
 
 ## Houle au bord : sa décision attendue (31 décembre)
 

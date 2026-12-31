@@ -16,6 +16,8 @@ for r, I in reg.items():
         if s["avant"]: n.append("**déjà dans l'appli avant le 31 décembre**")
         if s["qual"]: n.append(X[s["qual"]])
         if s["nom"] in m.DOUTE: n.append("orientation douteuse")
+        b = m.ABRITES.get(s["nom"])
+        if b: n.append(f"digue ou jetée à {b['m']} m : la houle calculée n'en tient sans doute pas compte")
         if j is None:
             V = [(max(np.array(p["med"]) / s0), o) for o in I if o != i and S[o]["avec"] is None and (p := g(i, o))]
             W = [(p["km"], o) for o in I if o != i and S[o]["avec"] is None and (p := g(i, o)) and not (np.array(p["med"]) > s0).any() and m.ecart(s["face"], S[o]["face"]) >= m.SEUILS["moyen"][3]]
@@ -25,7 +27,8 @@ for r, I in reg.items():
                 j = min(V)[1]
                 if not (np.array(g(i, j)["med"]) > s0).any(): n.append("écart sous le seuil, mais gardé : il représente des voisins qui, eux, diffèrent, ou un spot différent les sépare")
             elif s["qual"] == 4 or any(g(i, o) is None for o in I if o != i and float(m.km(s["lat"], s["lon"], S[o]["lat"], S[o]["lon"])) <= m.KM_MAX): t = "à garder (non jugé)"
-            else: n.append("aucun voisin à moins de 10 km" if not any(g(i, o) for o in I if o != i) else "")
+            elif not b: n.append("aucun voisin à moins de 10 km" if not any(g(i, o) for o in I if o != i) else "")
+            if b: t = "abrité, à garder à part"
         else:
             t = f"à regrouper avec **{nom(j)}**"
             if s["avant"]: vieux.append((i, j))

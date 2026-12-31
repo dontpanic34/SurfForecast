@@ -6,6 +6,7 @@ from commun import spots, km, cap, ecart, fichier, AVANT
 
 # hauteur (écart relatif), période (s), direction (°), orientation de plage (°, « au moins »)
 SEUILS = json.load(open(__file__.rsplit("/", 1)[0] + "/seuils.json"))
+ABRITES = json.load(open(__file__.rsplit("/", 1)[0] + "/abrites.json"))   # à côté d'une digue (4b_digues.py) : jamais regroupés sur la houle calculée
 KM_MAX = 10          # on ne regroupe pas au-delà : le propriétaire accepte « même vent » à 5 ou 10 km, pas plus
 # Tous les spots sont lus au même fond, 12 m sous les plus basses mers, droit devant la plage ; 8 m ou 4 m quand 12 m est trop loin, et une paire se compare toujours au même fond
 MARGE = dict(WARP=2.5, MARP=.3)  # hauteur d'eau moyenne au-dessus des plus basses mers (ordre de grandeur)
@@ -113,6 +114,7 @@ def trier(P, S, C, niv="moyen", orient=True):
             if i in G and all(va(i, o) for o in G + [r] if o != i):
                 for o in G + [r]: avec[o] = i
                 avec[i] = None; break
+    if orient: avec = [None if s["nom"] in ABRITES else r for s, r in zip(S, avec)]
     return avec
 
 class Swan:
