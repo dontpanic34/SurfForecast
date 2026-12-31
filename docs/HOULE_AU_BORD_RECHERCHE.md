@@ -130,6 +130,10 @@ Bouée par bouée (erreur quadratique, WW3 côtier puis mélange de l'appli) : C
 - **[déduit]** Les deux voient l'ombre de la fosse de Capbreton : notre calcul n'est pas absurde. Mais WW3 utilise la même famille de cartes des fonds : leur accord n'est pas une preuve de terrain.
 - Là où les fonds sont compliqués, ils se contredisent (La Gravière, Hendaye) et **on ne sait pas lequel a raison**. Près de la fosse, SWAN lit des fonds à 100 m, WW3 a une maille de 650 m et un seul point pour Santosha, Le Prévent et La Piste. Les points comparés ne sont pas au même endroit (environ 1 km à La Gravière) ni à la même profondeur.
 
+### Indice : Duckrew, 1er janvier à 10 h (capture du propriétaire)
+Duckrew affiche 3,3 m des Casernes à La Gravière, 1,8 m à La Sud, 2,2 m au Prévent, 2,9 m à La Piste. Notre SWAN met les plages dans le même ordre, avec des écarts plus forts (La Sud × 0,41, Le Prévent × 0,59, La Piste × 0,78 ; houle supposée 295°, 13 s, 3 m).
+WW3 (calcul du 31 décembre, 12 h UTC) donne aussi moins au sud de la fosse : 2,4 à 2,8 m aux deux points les plus proches du Prévent, contre 3,8 à 4,1 m à La Gravière. Mais il prévoit près de 6 m juste au large : ses points côtiers sont en partie dans la zone où ça casse, et ses chiffres changent beaucoup d'un point au voisin (à La Sud, 2,4 à 3,8 m selon le point). **Rien à en conclure sur qui a raison** : ce sont trois calculs, un seul moment, aucune mesure.
+
 ## 8. Comment font les autres (seulement ce qu'ils publient)
 
 - **Prévihoule** : WW3 Météo-France et Ifremer MARC, montrés tels quels. Avertit que ce n'est pas la taille de la vague qui casse, et que les bancs de sable sont inconnus **[lu]**.
