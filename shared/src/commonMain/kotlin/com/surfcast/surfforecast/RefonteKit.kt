@@ -1,6 +1,17 @@
 package com.surfcast.surfforecast
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.draw.alpha
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -147,9 +158,15 @@ internal fun PuceRefonte(texte: String, choisie: Boolean, modifier: Modifier = M
     }
 }
 
-/** En-tête d'une page pleine : retour (si [onBack]), titre centré souligné, fermer. */
+/**
+ * En-tête d'une page pleine : retour (si [onBack]), titre centré souligné, fermer. Avec [onTitre], le titre se touche
+ * et porte un chevron (ouvert ou fermé selon [titreOuvert]).
+ */
 @Composable
-internal fun EnTetePage(titre: String, onBack: (() -> Unit)?, onClose: () -> Unit, modifier: Modifier = Modifier) {
+internal fun EnTetePage(
+    titre: String, onBack: (() -> Unit)?, onClose: () -> Unit, modifier: Modifier = Modifier,
+    onTitre: (() -> Unit)? = null, titreOuvert: Boolean = false
+) {
     val texte = Refonte.texte()
     val trait = Refonte.Souligne
     Row(modifier = modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -157,16 +174,77 @@ internal fun EnTetePage(titre: String, onBack: (() -> Unit)?, onClose: () -> Uni
             if (onBack != null) SettingsIcon(SettingsIcons.Back, texte, 28.dp)
         }
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            Text(
-                titre, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = texte, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.drawBehind {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = (if (onTitre != null) Modifier.clickable(onClick = onTitre) else Modifier).drawBehind {
                     drawRect(trait, topLeft = Offset(0f, size.height - 3.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width, 3.dp.toPx()))
                 }.padding(bottom = 8.dp)
-            )
+            ) {
+                Text(titre, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = texte, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                if (onTitre != null) ChevronTrait(if (titreOuvert) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, Refonte.accent(), 20.dp, Modifier.padding(start = 6.dp))
+            }
         }
         Box(modifier = Modifier.size(44.dp).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
             SettingsIcon(SettingsIcons.Close, texte, 24.dp)
         }
+    }
+}
+
+/** Une page pleine : l'en-tête, le contenu qui défile, et les boutons de [bas] fixés en bas. */
+@Composable
+internal fun PageRefonte(
+    onDismissRequest: () -> Unit,
+    entete: @Composable () -> Unit,
+    bas: (@Composable ColumnScope.() -> Unit)? = null,
+    defilement: ScrollState = rememberScrollState(),
+    contenu: @Composable ColumnScope.() -> Unit
+) {
+    Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Refonte.fond(), contentColor = Refonte.texte()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                Column(modifier = Modifier.widthIn(max = 520.dp).fillMaxSize().padding(horizontal = 8.dp, vertical = 8.dp)) {
+                    entete()
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Column(
+                        modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(defilement),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        content = contenu
+                    )
+                    if (bas != null) Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp), content = bas)
+                }
+            }
+        }
+    }
+}
+
+/** Un bouton arrondi : éclairé (action principale) ou au contour, avec une icône facultative. */
+@Composable
+internal fun BoutonRefonte(
+    texte: String, modifier: Modifier = Modifier.fillMaxWidth(), principal: Boolean = false, actif: Boolean = true,
+    icone: ImageVector? = null, hauteur: Dp = 48.dp, onClick: () -> Unit
+) {
+    val couleur = if (isDarkSurfaceTheme()) Color.White else if (principal) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+    val forme = RoundedCornerShape(50)
+    val fond = if (principal) Modifier.fondChoix(true, 26.dp)
+    else Modifier.clip(forme).border(BorderStroke(1.dp, if (isDarkSurfaceTheme()) Color(0xFF2A5566) else MaterialTheme.colorScheme.outlineVariant), forme)
+    Row(
+        modifier = modifier.alpha(if (actif) 1f else 0.45f).then(fond).clickable(enabled = actif, onClick = onClick)
+            .defaultMinSize(minHeight = hauteur).padding(horizontal = 16.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icone != null) SettingsIcon(icone, couleur, 20.dp, Modifier.padding(end = 8.dp))
+        Text(texte, fontSize = if (principal) 17.sp else 15.sp, fontWeight = FontWeight.Bold, color = couleur, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** Une petite icône à toucher (crayon, corbeille, étoile). */
+@Composable
+internal fun IconeAction(icone: ImageVector, description: String, couleur: Color, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(50)).clickable(onClickLabel = description, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(imageVector = icone, contentDescription = description, tint = couleur, modifier = Modifier.size(21.dp))
     }
 }
 

@@ -46,7 +46,10 @@ data class ConditionSnapshot(
     // Phase de marée pendant la session : "rising" / "falling" / "high" / "low" (null = inconnue).
     val tidePhase: String? = null,
     // Note prévue par l'appli pour ce créneau (0-100, -1 = « trop gros »), null = session ancienne.
-    val forecastScore: Int? = null
+    val forecastScore: Int? = null,
+    // Prochaine marée après le milieu de la session : haute ou basse, et dans combien de minutes (null = session ancienne).
+    val tideNextHigh: Boolean? = null,
+    val tideNextMin: Int? = null
 )
 
 /** Vrai si les conditions ont été relevées ; une session saisie à la main pour un jour sans prévision gardée n'en a pas (tout à zéro). */

@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## Refonte graphique, lot 3 : Carnet (31 décembre 2026)
+- Carnet, saisie d'une session, liste et Mon matériel en pages pleines (maquettes 10 à 13).
+- Carnet : mois, « Ce mois-ci / Sessions / Cette semaine » avec le temps « motivation » (3 barres), jours surfés avec leur couleur (plus de calendrier), répartition, « Tes meilleures sessions » (marée par moment : basse, mi-marée, haute), « Les N sessions », « Mon matériel » et « + Ajouter une session ».
+- Saisie : spot en titre, Avant-hier / Hier / Aujourd'hui / Plus tôt, début et durée en heures et minutes, conditions en trois colonnes, planches et « + », ressenti avec « Prévu … », note, photo, Enregistrer. Retirés : « Fin », « de … à … », barre de durée, « Vécu », « (facultatif) ».
+- Liste : filtres, carte par session (houle, vent, marée avec « 2 h avant haute · coef »), crayon et corbeille ; Sauvegarder / Restaurer en bas (web).
+- La prochaine marée est maintenant enregistrée avec la session (base en version 6, migration sans perte ; les anciennes sessions affichent la phase et le coef).
+- Mon matériel : volume, poids, âge, planches avec étoile « principale » (par planche). Retirés : « Je la sors », « Planche du jour », la phrase sur les données (rien n'est effacé).
+- Réglages : la sauvegarde du journal et le matériel en sont partis ; « Application » n'apparaît que sur téléphone.
+- État : sur `claude/refonte`, codé, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis. Vu sur la version web avec des sessions factices : carnet et saisie (sombre et clair), liste, filtre d'un jour, Plus tôt, matériel, détail du volume, formulaire de planche, enregistrement d'une session. Pas vu : photo jointe, plusieurs pics, modifier et supprimer, sauvegarde et restauration réelles, autres langues, migration sur un vrai téléphone, téléphone.
+
 ## Refonte graphique, lot 2 : Réglages (31 décembre 2026)
 - Les Réglages sont une page pleine (maquettes 01 et 02) : bandeau Profil avec la vague ; Affichage (Nouveau / Classique), Taille du texte, Langue ; Comprendre, Visite guidée ; Widget (« Application » sur le site), Plus de réglages ; Soutenir Surf Log ; version.
 - « Plus de réglages » : Sources des prévisions, Historique des relevés, Développeur.

@@ -8,7 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -23,11 +22,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import kotlin.math.roundToInt
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.surfcast.surfforecast.ui.theme.AppColors
 
 // Familles de planches fixes : (id stocke en base, libelle affiche).
@@ -70,57 +70,17 @@ fun QuiverIcon(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FamilySelector(
-    selectedFamily: String?,
-    onSelect: (String) -> Unit,
-    onSurfaceColor: Color,
-    primaryColor: Color
-) {
-    val pillShape = RoundedCornerShape(50)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        BOARD_FAMILIES.forEach { (id, label) ->
-            val isSelected = id == selectedFamily
-            Box(
-                modifier = Modifier
-                    .padding(end = 6.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (isSelected) primaryColor.copy(alpha = 0.18f) else Color.Transparent)
-                    .border(androidx.compose.foundation.BorderStroke(1.dp, if (isSelected) primaryColor else onSurfaceColor.copy(alpha = 0.25f)), RoundedCornerShape(10.dp))
-                    .clickable { onSelect(id) }
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
-            ) {
-                Text(text = label, fontSize = 12.sp, color = if (isSelected) primaryColor else onSurfaceColor, maxLines = 1)
-            }
-        }
-    }
-}
-
-/** Bouton « Mon matériel » : l'icône de planche accompagnée de son libellé (jamais l'icône seule). */
-@Composable
-fun MyGearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(50))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        QuiverIcon(color = colors.onBackground, modifier = Modifier.size(18.dp))
-        Spacer(modifier = Modifier.width(6.dp))
-        Text("Mon matériel", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onBackground, maxLines = 1)
+private fun FamilySelector(selectedFamily: String?, onSelect: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BOARD_FAMILIES.forEach { (id, label) -> PuceRefonte(label, id == selectedFamily) { onSelect(id) } }
     }
 }
 
 @Composable
 private fun GearLabel(text: String) {
-    Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+    Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise())
 }
 
 /** Pastilles à choix unique, sur plusieurs lignes si besoin : tout reste visible, rien ne se cache hors de l'écran. */
@@ -194,13 +154,12 @@ private fun DimensionSlider(
 /** Barre de la fourchette recommandée sur une échelle de 15 à 90 litres. */
 @Composable
 private fun VolumeGauge(range: ClosedFloatingPointRange<Double>) {
-    val colors = MaterialTheme.colorScheme
     fun frac(v: Double) = ((v - 15.0) / 75.0).coerceIn(0.0, 1.0).toFloat()
     val start = frac(range.start)
     val end = frac(range.endInclusive).coerceAtLeast(start + 0.02f)
-    Row(modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)).background(colors.onSurface.copy(alpha = 0.10f))) {
+    Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp).height(8.dp).clip(RoundedCornerShape(4.dp)).background(Refonte.texte().copy(alpha = 0.12f))) {
         if (start > 0f) Spacer(modifier = Modifier.weight(start))
-        Box(modifier = Modifier.weight(end - start).fillMaxHeight().clip(RoundedCornerShape(5.dp)).background(colors.primaryContainer))
+        Box(modifier = Modifier.weight(end - start).fillMaxHeight().clip(RoundedCornerShape(4.dp)).background(Refonte.Souligne))
         if (end < 1f) Spacer(modifier = Modifier.weight(1f - end))
     }
 }
@@ -212,34 +171,37 @@ private fun volumeVerdict(volumeL: Double, range: ClosedFloatingPointRange<Doubl
 }
 
 /**
- * Mon matériel : mes planches (volume et verdict), un seul chiffre de volume en gros, puis mon poids et mon âge
- * (facultatif). Le détail (autres types de planche, calcul, pilotes pros de mon gabarit) est derrière « Aller plus loin ».
- * Le niveau vient du profil ; le volume ne définit jamais le niveau. Même contenu dans les Paramètres et dans le journal.
+ * Mon matériel (maquette 13) : un seul chiffre de volume en gros, puis mon poids et mon âge (facultatif), puis mes planches.
+ * Le détail (autres types de planche, calcul, pilotes pros de mon gabarit) est derrière « Aller plus loin ».
+ * Le niveau vient du profil ; le volume ne définit jamais le niveau.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun GearContent(
+fun QuiverScreen(
     quiverBoards: List<QuiverBoard>,
     surferLevel: String,
     body: BodyState,
     onBodyChanged: (BodyState) -> Unit,
     onAddBoard: (model: String, family: String, lengthLitrage: String, finSetup: String, volumeL: Double?, volumeEstimated: Boolean) -> Unit,
     onDeleteBoard: (QuiverBoard) -> Unit,
-    onUpdateBoard: (QuiverBoard) -> Unit = {}
+    onUpdateBoard: (QuiverBoard) -> Unit = {},
+    onDismiss: () -> Unit,
+    // « ✕ » : ferme aussi le carnet quand la page en vient ; « ‹ » ([onDismiss]) y revient.
+    onClose: () -> Unit = onDismiss
 ) {
     val colors = MaterialTheme.colorScheme
-    val numeric = KeyboardOptions(keyboardType = KeyboardType.Number)
-    val myLevelIdx = volumeLevelIndex(surferLevel)
-    // Comparaison : un autre niveau que le sien, au même poids et au même âge (null = mon niveau calculé par l'appli).
-    val levelIdx = myLevelIdx
-    // Le volume en gros : celui de la famille de la première planche du quiver (shortboard à défaut).
-    // La famille choisie (touche une ligne du détail, ou « Principale » sur une planche) ; à défaut, celle de la première planche.
-    val firstFamily = GearPrefs.mainFamily.ifBlank { quiverBoards.firstOrNull()?.family }
-    val mainFamily = when (firstFamily) {
-        null, "mousse" -> "shortboard"
+    val levelIdx = volumeLevelIndex(surferLevel)
+    fun rangeFamily(f: String?): String = when (f) {
+        null, "mousse", "autre" -> "shortboard"
         "twin", "groveler" -> "fish"
-        else -> firstFamily
+        else -> f
     }
+    // La famille du gros chiffre : celle choisie (ligne du détail, ou étoile d'une planche) ; à défaut, celle de la première planche.
+    val mainFamily = rangeFamily(GearPrefs.mainFamily.ifBlank { quiverBoards.firstOrNull()?.family })
     val mainRange = recommendedVolumeRange(body, levelIdx, mainFamily)
+    // L'étoile : la planche choisie ; à défaut, la première du type affiché.
+    val mainBoard = quiverBoards.firstOrNull { it.id == GearPrefs.mainBoardId }
+        ?: quiverBoards.firstOrNull { it.family != "mousse" && rangeFamily(it.family) == mainFamily }
     var showInfo by remember { mutableStateOf(false) }
     var showMore by remember { mutableStateOf(false) }
 
@@ -253,6 +215,8 @@ fun GearContent(
     var finSetup by remember { mutableStateOf("") }
     var boardPendingDelete by remember { mutableStateOf<QuiverBoard?>(null) }
     var editingBoard by remember { mutableStateOf<QuiverBoard?>(null) }
+    // Poids ou âge en cours de saisie : « weight », « age » ou null.
+    var editingBody by remember { mutableStateOf<String?>(null) }
 
     fun resetForm() {
         model = ""; family = "shortboard"; lengthIn = 68; widthEighths = 163; thicknessSixteenths = 40; exactText = ""; finSetup = ""
@@ -273,172 +237,23 @@ fun GearContent(
         editingBoard = b; showAddForm = true
     }
 
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // --- Mon volume : un seul chiffre en gros ---
-        Spacer(modifier = Modifier.height(4.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SettingsLabel("Mon volume")
-            IconButton(onClick = { showInfo = !showInfo }, modifier = Modifier.size(24.dp)) {
-                Icon(SurfIcons.Info, contentDescription = "Comment ce volume est calculé", tint = colors.primary, modifier = Modifier.size(15.dp))
-            }
-        }
-        if (showInfo) {
-            Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface).border(androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant), RoundedCornerShape(10.dp)).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text("Comment on l'a calculé", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                Text("Volume = poids × ratio de ton niveau × petites corrections.", fontSize = 12.sp, color = colors.onSurface)
-                Text(
-                    "• Ratio de ton niveau (litres par kilo, shortboard) : débutant 0,66 · intermédiaire 0,48 · confirmé 0,41 · avancé 0,37 · expert 0,35.\n" +
-                        "• Poids : les surfeurs légers ont besoin de plus de litres par kilo, jusqu'à +20 % à 55 kg, rien à partir de 85 kg.\n" +
-                        "• Âge : aucune majoration jusqu'à 35 ans, puis un peu plus avec les années. Facultatif.\n" +
-                        "• Forme : déduite de ton entraînement hors surf (profil).\n" +
-                        "• Fish, twin, groveler : le shortboard + 1 à 2 L. Mid-length : 0,55 à 0,80 L par kilo. Longboard : 55 à 80 L et plus.",
-                    fontSize = 12.sp, color = colors.onSurface
-                )
-                Text(
-                    "Vérifié sur les planches de pilotes pros de JS Industries (0,34 à 0,42 L/kg selon le poids). Une recommandation, pas une vérité : " +
-                        "seul ton shaper connaît le bon volume pour toi. Le volume ne définit jamais ton niveau.",
-                    fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.65f)
-                )
-            }
-        }
-        Column(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface).border(androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant), RoundedCornerShape(10.dp)).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            if (mainRange != null) {
-                Text(
-                    RECOMMENDATION_FAMILIES.firstOrNull { it.first == mainFamily }?.second.orEmpty() + " · ${body.weightKg} kg" +
-                        (if (body.ageYears > 0) " · ${body.ageYears} ans" else ""),
-                    fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.65f)
-                )
-                Text(volumeRangeLabel(mainRange, mainFamily), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                VolumeGauge(mainRange)
-                if (body.ageYears <= 0) Text("Ajoute ton âge pour affiner.", fontSize = 12.sp, color = colors.primary)
-            } else {
-                Text("Ajoute ton poids", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                Text("Il suffit du poids pour voir ton volume conseillé.", fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.65f))
-            }
-            if (mainRange != null) Text(
-                if (showMore) "Masquer le détail" else "Aller plus loin",
-                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary,
-                modifier = Modifier.padding(top = 6.dp).clip(RoundedCornerShape(50)).clickable { showMore = !showMore }.padding(vertical = 4.dp)
-            )
-            if (showMore && mainRange != null) {
-                if (body.weightKg > 0) {
-                    Text("Touche une ligne pour l'afficher en haut.", fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.55f))
-                    RECOMMENDATION_FAMILIES.filter { it.first != "mousse" }.forEach { (fam, label) ->
-                        recommendedVolumeRange(body, levelIdx, fam)?.let { r ->
-                            val chosen = fam == mainFamily
-                            Row(
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                                    .background(if (chosen) colors.primaryContainer.copy(alpha = 0.6f) else androidx.compose.ui.graphics.Color.Transparent)
-                                    .clickable { GearPrefs.chooseMainFamily(fam) }.padding(horizontal = 6.dp, vertical = 5.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text((if (chosen) "● " else "") + label, fontSize = 13.sp, fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal, color = colors.onSurface.copy(alpha = if (chosen) 1f else 0.7f))
-                                Text(volumeRangeLabel(r, fam), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                            }
-                        }
-                    }
-                    val pros = nearestPros(mainFamily, body.weightKg)
-                    if (pros.isNotEmpty()) {
-                        Text("Des pros de ton gabarit (fiches JS Industries)", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface, modifier = Modifier.padding(top = 8.dp))
-                        pros.forEach { p ->
-                            Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("${p.name} · ${p.weightKg} kg", fontSize = 12.5.sp, color = colors.onSurface.copy(alpha = 0.7f))
-                                Text(formatFr(p.volumeL) + " L", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                            }
-                        }
-                    }
-                } else {
-                    Text("Ajoute ton poids pour voir le détail.", fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.65f))
-                }
-            }
-        }
+    // Le formulaire a son propre défilement : il s'ouvre en haut, et la page retrouve sa place ensuite.
+    val pageScroll = rememberScrollState()
+    val formScroll = rememberScrollState()
+    LaunchedEffect(showAddForm) { if (showAddForm) formScroll.scrollTo(0) }
+    val back = { if (showAddForm) resetForm() else onDismiss() }
 
-        run {
-        // --- Mes mensurations : poids, âge (facultatif) ---
-        SettingsLabel("Mes mensurations")
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            var weightText by remember { mutableStateOf(if (body.weightKg > 0) body.weightKg.toString() else "") }
-            var ageText by remember { mutableStateOf(if (body.ageYears > 0) body.ageYears.toString() else "") }
-            fun push() = onBodyChanged(body.copy(ageYears = ageText.toIntOrNull() ?: 0, weightKg = weightText.toIntOrNull() ?: 0))
-            OutlinedTextField(
-                value = weightText, onValueChange = { v -> weightText = v.filter { it.isDigit() }.take(3); push() },
-                label = { Text("Poids") }, suffix = { Text("Kg") }, singleLine = true, keyboardOptions = numeric, modifier = Modifier.weight(1f)
-            )
-            OutlinedTextField(
-                value = ageText, onValueChange = { v -> ageText = v.filter { it.isDigit() }.take(3); push() },
-                label = { Text("Âge (facultatif)") }, suffix = { Text("Ans") }, singleLine = true, keyboardOptions = numeric, modifier = Modifier.weight(1f)
-            )
-        }
-        Text(
-            "Ces données restent sur ton appareil et servent à calculer ton volume conseillé.",
-            fontSize = 11.5.sp, color = colors.onBackground.copy(alpha = 0.6f)
-        )
-        }
-        run {
-        // --- Mes planches ---
-        SettingsLabel("Mes planches")
-        if (quiverBoards.isEmpty()) {
-            Text(
-                text = "Aucune planche pour l'instant. Ajoute ta première planche ci-dessous.",
-                fontSize = 12.sp, color = colors.onBackground.copy(alpha = 0.6f)
-            )
-        }
-        quiverBoards.forEach { board ->
-            val boardRange = recommendedVolumeRange(body, levelIdx, board.family)
-            Surface(modifier = Modifier.fillMaxWidth(), color = colors.surface, shape = RoundedCornerShape(10.dp), border = androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(board.model, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
-                        Text(
-                            text = boardFamilyLabel(board.family) +
-                                (if (board.lengthLitrage.isNotBlank()) " · ${board.lengthLitrage}" else "") +
-                                (if (board.finSetup.isNotBlank()) " · ${board.finSetup}" else ""),
-                            fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.65f)
-                        )
-                        boardVolumeSummary(board, body.weightKg)?.let { summary ->
-                            val verdict = if (board.volumeL != null && boardRange != null) " · " + volumeVerdict(board.volumeL, boardRange) else ""
-                            Text(summary + verdict, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                        }
-                        BoardConditionChips(board.id)
-                    }
-                    Column(horizontalAlignment = Alignment.End) {
-                        val boardMain = when (board.family) { "twin", "groveler" -> "fish"; else -> board.family }
-                        val isMain = boardMain == mainFamily && board.family != "mousse"
-                        if (board.family != "mousse") Text(
-                            text = if (isMain) "★ Principale" else "Principale", fontSize = 12.sp, fontWeight = if (isMain) FontWeight.Bold else FontWeight.Normal,
-                            color = colors.primary,
-                            modifier = Modifier.clip(CircleShape).clickable { GearPrefs.chooseMainFamily(boardMain) }.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
-                        Text(
-                            text = "Modifier", fontSize = 12.sp, color = colors.primary,
-                            modifier = Modifier.clip(CircleShape).clickable { startEdit(board) }.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
-                        Text(
-                            text = "Supprimer", fontSize = 12.sp, color = AppColors.WindHigh,
-                            modifier = Modifier.clip(CircleShape).clickable { boardPendingDelete = board }.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
-                    }
-                }
-            }
-        }
-
-        if (!showAddForm) {
-            SettingsButton("+ Ajouter une planche", primary = false) { showAddForm = true }
-        } else {
-            Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surface).border(androidx.compose.foundation.BorderStroke(1.dp, colors.outlineVariant), RoundedCornerShape(10.dp)).padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+    PageRefonte(
+        onDismissRequest = back,
+        entete = { EnTetePage(tr("Mon matériel"), back, onClose) },
+        defilement = if (showAddForm) formScroll else pageScroll,
+        bas = if (showAddForm) null else ({
+            BoutonRefonte("+ " + tr("Ajouter une planche"), principal = true, hauteur = 52.dp) { showAddForm = true }
+        })
+    ) {
+        if (showAddForm) {
+            CarteRefonte {
+                Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Nom vide : l'utilisateur écrit le nom de sa planche.
                 OutlinedTextField(
                     value = model, onValueChange = { model = it },
@@ -446,7 +261,7 @@ fun GearContent(
                     singleLine = true, modifier = Modifier.fillMaxWidth()
                 )
                 GearLabel("Type de planche")
-                FamilySelector(selectedFamily = family, onSelect = { family = it }, onSurfaceColor = colors.onBackground, primaryColor = colors.primary)
+                FamilySelector(selectedFamily = family, onSelect = { family = it })
 
                 val widthIn = widthEighths / 8.0
                 val thicknessIn = thicknessSixteenths / 16.0
@@ -500,25 +315,167 @@ fun GearContent(
                     singleLine = true, modifier = Modifier.fillMaxWidth()
                 )
 
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    SettingsButton("Annuler", primary = false, modifier = Modifier.weight(1f)) { resetForm() }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    SettingsButton(if (editingBoard != null) "Enregistrer" else "Ajouter", enabled = model.isNotBlank(), modifier = Modifier.weight(1f)) {
-                        val dims = formatSliderDimensions(lengthIn, widthEighths, thicknessSixteenths)
-                        val editing = editingBoard
-                        if (editing != null) {
-                            onUpdateBoard(editing.copy(model = model.trim(), family = family, lengthLitrage = dims, finSetup = finSetup.trim(), volumeL = volumeL, volumeEstimated = isEstimated && volumeL != null))
-                        } else {
-                            onAddBoard(model.trim(), family, dims, finSetup.trim(), volumeL, isEstimated && volumeL != null)
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        BoutonRefonte("Annuler", Modifier.weight(1f)) { resetForm() }
+                        BoutonRefonte(if (editingBoard != null) "Enregistrer" else "Ajouter", Modifier.weight(1f), principal = true, actif = model.isNotBlank()) {
+                            val dims = formatSliderDimensions(lengthIn, widthEighths, thicknessSixteenths)
+                            val editing = editingBoard
+                            if (editing != null) {
+                                onUpdateBoard(editing.copy(model = model.trim(), family = family, lengthLitrage = dims, finSetup = finSetup.trim(), volumeL = volumeL, volumeEstimated = isEstimated && volumeL != null))
+                            } else {
+                                onAddBoard(model.trim(), family, dims, finSetup.trim(), volumeL, isEstimated && volumeL != null)
+                            }
+                            resetForm()
                         }
-                        resetForm()
+                    }
+                }
+            }
+        } else {
+            // --- Mon volume : un seul chiffre en gros ---
+            CarteRefonte {
+                Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(tr("Ton volume"), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise())
+                        IconButton(onClick = { showInfo = !showInfo }, modifier = Modifier.size(32.dp)) {
+                            Icon(SurfIcons.Info, contentDescription = "Comment ce volume est calculé", tint = Refonte.accent(), modifier = Modifier.size(18.dp))
+                        }
+                    }
+                    if (mainRange != null) {
+                        Text(
+                            buildAnnotatedString {
+                                append("${mainRange.start.roundToInt()} " + tr("à") + " ${mainRange.endInclusive.roundToInt()}")
+                                withStyle(SpanStyle(fontSize = 24.sp)) { append(" L" + if (mainFamily == "longboard") " " + tr("et plus") else "") }
+                            },
+                            fontSize = 48.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte()
+                        )
+                        VolumeGauge(mainRange)
+                        Text(RECOMMENDATION_FAMILIES.firstOrNull { it.first == mainFamily }?.second.orEmpty(), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+                        if (body.ageYears <= 0) Text("Ajoute ton âge pour affiner.", fontSize = 12.sp, color = Refonte.accent())
+                        Row(
+                            modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(50)).clickable { showMore = !showMore }.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(tr(if (showMore) "Masquer le détail" else "Aller plus loin"), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.accent())
+                            ChevronTrait(if (showMore) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, Refonte.accent(), 18.dp, Modifier.padding(start = 3.dp))
+                        }
+                    } else {
+                        Text("Ajoute ton poids", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), modifier = Modifier.padding(top = 4.dp))
+                        Text("Il suffit du poids pour voir ton volume conseillé.", fontSize = 13.sp, color = Refonte.grise())
+                    }
+                }
+                if (showInfo) {
+                    SeparateurCarte()
+                    Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Comment on l'a calculé", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+                Text("Volume = poids × ratio de ton niveau × petites corrections.", fontSize = 12.sp, color = Refonte.texte())
+                Text(
+                    "• Ratio de ton niveau (litres par kilo, shortboard) : débutant 0,66 · intermédiaire 0,48 · confirmé 0,41 · avancé 0,37 · expert 0,35.\n" +
+                        "• Poids : les surfeurs légers ont besoin de plus de litres par kilo, jusqu'à +20 % à 55 kg, rien à partir de 85 kg.\n" +
+                        "• Âge : aucune majoration jusqu'à 35 ans, puis un peu plus avec les années. Facultatif.\n" +
+                        "• Forme : déduite de ton entraînement hors surf (profil).\n" +
+                        "• Fish, twin, groveler : le shortboard + 1 à 2 L. Mid-length : 0,55 à 0,80 L par kilo. Longboard : 55 à 80 L et plus.",
+                    fontSize = 12.sp, color = Refonte.texte()
+                )
+                Text(
+                    "Vérifié sur les planches de pilotes pros de JS Industries (0,34 à 0,42 L/kg selon le poids). Une recommandation, pas une vérité : " +
+                        "seul ton shaper connaît le bon volume pour toi. Le volume ne définit jamais ton niveau.",
+                    fontSize = 11.5.sp, color = Refonte.grise()
+                )
+                    }
+                }
+                if (showMore && mainRange != null) {
+                    SeparateurCarte()
+                    Column(modifier = Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Touche une ligne pour l'afficher en haut.", fontSize = 12.sp, color = Refonte.grise(), modifier = Modifier.padding(horizontal = 6.dp))
+                        RECOMMENDATION_FAMILIES.filter { it.first != "mousse" }.forEach { (fam, label) ->
+                            recommendedVolumeRange(body, levelIdx, fam)?.let { r ->
+                                val chosen = fam == mainFamily
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                                        .background(if (chosen) Refonte.Souligne.copy(alpha = 0.18f) else Color.Transparent)
+                                        .clickable { GearPrefs.chooseMainFamily(fam) }.padding(horizontal = 6.dp, vertical = 6.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(label, fontSize = 13.sp, fontWeight = if (chosen) FontWeight.Bold else FontWeight.Medium, color = if (chosen) Refonte.texte() else Refonte.grise())
+                                    Text(volumeRangeLabel(r, fam), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+                                }
+                            }
+                        }
+                        val pros = nearestPros(mainFamily, body.weightKg)
+                        if (pros.isNotEmpty()) {
+                            Text("Des pros de ton gabarit (fiches JS Industries)", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), modifier = Modifier.padding(start = 6.dp, top = 8.dp))
+                            pros.forEach { pro ->
+                                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text("${pro.name} · ${pro.weightKg} kg", fontSize = 12.5.sp, color = Refonte.grise())
+                                    Text(formatFr(pro.volumeL) + " L", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --- Poids et âge (facultatif) : une valeur inconnue n'est pas affichée ---
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BodyTile(tr("Poids"), body.weightKg, "kg", Modifier.weight(1f)) { editingBody = "weight" }
+                BodyTile(tr("Âge"), body.ageYears, tr("ans"), Modifier.weight(1f)) { editingBody = "age" }
+            }
+
+            // --- Mes planches ---
+            Text(tr("Mes planches"), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise(), modifier = Modifier.padding(start = 2.dp))
+            if (quiverBoards.isEmpty()) {
+                Text("Aucune planche pour l'instant. Ajoute ta première planche ci-dessous.", fontSize = 13.sp, color = Refonte.grise())
+            }
+            quiverBoards.forEach { board ->
+                CarteRefonte {
+                    Column(modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            // La mousse n'est jamais la planche principale.
+                            if (board.family != "mousse") {
+                                val main = board.id == mainBoard?.id
+                                IconeAction(if (main) SettingsIcons.StarFull else SettingsIcons.Star, "Principale", if (main) Refonte.Favori else Refonte.grise()) {
+                                    GearPrefs.chooseMainBoard(board.id)
+                                    GearPrefs.chooseMainFamily(rangeFamily(board.family))
+                                }
+                            } else Spacer(Modifier.width(10.dp))
+                            Text(board.model, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), modifier = Modifier.weight(1f))
+                            board.volumeL?.let { v ->
+                                Text((if (board.volumeEstimated) "≈ " else "") + formatFr(v).removeSuffix(",0") + " L", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), modifier = Modifier.padding(end = 6.dp))
+                            }
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(boardFamilyLabel(board.family), fontSize = 12.5.sp, fontWeight = FontWeight.Medium, color = Refonte.grise(), modifier = Modifier.weight(1f).padding(start = 10.dp))
+                            IconeAction(SettingsIcons.Pen, "Modifier", Refonte.grise()) { startEdit(board) }
+                            IconeAction(SettingsIcons.Bin, "Supprimer", Refonte.grise()) { boardPendingDelete = board }
+                        }
                     }
                 }
             }
         }
+    }
 
-            if (quiverBoards.size >= 2) BoardDayModeChooser()
-        }
+    editingBody?.let { which ->
+        val weight = which == "weight"
+        var text by remember(which) { mutableStateOf((if (weight) body.weightKg else body.ageYears).let { if (it > 0) it.toString() else "" }) }
+        AlertDialog(
+            onDismissRequest = { editingBody = null },
+            title = { Text(if (weight) "Poids" else "Âge (facultatif)", fontSize = 18.sp) },
+            text = {
+                OutlinedTextField(
+                    value = text, onValueChange = { v -> text = v.filter { it.isDigit() }.take(3) },
+                    suffix = { Text(if (weight) "kg" else "ans") }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val n = text.toIntOrNull() ?: 0
+                    onBodyChanged(if (weight) body.copy(weightKg = n) else body.copy(ageYears = n))
+                    editingBody = null
+                }) { Text("Enregistrer") }
+            },
+            dismissButton = { TextButton(onClick = { editingBody = null }) { Text("Annuler") } }
+        )
     }
 
     boardPendingDelete?.let { board ->
@@ -534,42 +491,19 @@ fun GearContent(
     }
 }
 
-/** Mon matériel en fenêtre : ouverte depuis le journal de bord (même contenu que dans les Paramètres). */
 @Composable
-fun QuiverScreen(
-    quiverBoards: List<QuiverBoard>,
-    surferLevel: String,
-    body: BodyState,
-    onBodyChanged: (BodyState) -> Unit,
-    onAddBoard: (model: String, family: String, lengthLitrage: String, finSetup: String, volumeL: Double?, volumeEstimated: Boolean) -> Unit,
-    onDeleteBoard: (QuiverBoard) -> Unit,
-    onUpdateBoard: (QuiverBoard) -> Unit = {},
-    onDismiss: () -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.88f).clip(RoundedCornerShape(16.dp)),
-            color = colors.background
-        ) {
-            Column(modifier = Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState())) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        QuiverIcon(color = colors.onBackground, modifier = Modifier.size(20.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Mon matériel", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                    }
-                    TextButton(onClick = onDismiss) { Text("Fermer") }
-                }
-                Spacer(modifier = Modifier.height(12.dp))
-                GearContent(quiverBoards, surferLevel, body, onBodyChanged, onAddBoard, onDeleteBoard, onUpdateBoard)
-                Spacer(modifier = Modifier.height(16.dp))
-            }
+private fun BodyTile(label: String, value: Int, unit: String, modifier: Modifier, onClick: () -> Unit) {
+    CarteRefonte(modifier) {
+        Row(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise(), modifier = Modifier.weight(1f))
+            if (value > 0) Text(
+                buildAnnotatedString {
+                    append(value.toString())
+                    withStyle(SpanStyle(fontSize = 12.sp, color = Refonte.grise())) { append(" $unit") }
+                },
+                fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), maxLines = 1
+            )
+            SettingsIcon(SettingsIcons.Pen, Refonte.grise(), 19.dp, Modifier.padding(start = 10.dp))
         }
     }
 }
-

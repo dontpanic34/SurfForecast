@@ -144,8 +144,8 @@ fun JournalTipsCard(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Comment ça marche", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
             val tip = TextStyle12
-            Text("1. Touche la barre du jour pour choisir l'heure de début, puis règle la durée.", style = tip)
-            Text("2. Choisis ta planche (« + Planche » pour en ajouter une).", style = tip)
+            Text("1. Règle l'heure de début et la durée avec les chevrons (ou en glissant sur le chiffre).", style = tip)
+            Text("2. Choisis ta planche (« + » pour en ajouter une).", style = tip)
             Text("3. L'appli te dit ce qui était prévu sur ton créneau : touche la couleur de ce que tu as vécu.", style = tip)
             Text("4. Avec tes sessions Très bon ou Parfait, l'appli te signale les prévisions qui leur ressemblent.", style = tip)
             TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text("Compris") }

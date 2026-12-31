@@ -275,6 +275,7 @@ class SurfController(
             prefs.getString("gear_season", "") ?: "", prefs.getString("gear_board_day", "both") ?: "both"
         )
         GearPrefs.loadMainFamily(prefs.getString("gear_main_family", "") ?: "")
+        GearPrefs.loadMainBoard(prefs.getString("gear_main_board", "") ?: "")
         GearPrefs.persist = { k, v -> prefs.putString(k, v) }
     }
     var weeklyDensity by mutableIntStateOf(prefs.getInt("weekly_density", 3).coerceIn(1, 3))
@@ -1043,7 +1044,9 @@ class SurfController(
                 tideCoeff = tideInfo?.coefficient,
                 isNearHighTide = isNearHighTide(hourlyModel, tideInfo),
                 tidePhase = tidePhaseAt(hourlyModel.rawTime.time, tideInfo),
-                forecastScore = forecastScore
+                forecastScore = forecastScore,
+                tideNextHigh = nextTideAfter(tideInfo, (startMinutes + endMinutes) / 2)?.first,
+                tideNextMin = nextTideAfter(tideInfo, (startMinutes + endMinutes) / 2)?.second
             )
             dao.logSession(
                 startTime = LocalDateTime(date, LocalTime(startMinutes.coerceIn(0, 1439) / 60, startMinutes.coerceIn(0, 1439) % 60)).toEpochMillis(),

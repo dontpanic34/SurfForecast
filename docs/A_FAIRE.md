@@ -3,6 +3,10 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 
+## Refonte graphique (branche `claude/refonte`, pas d'APK)
+- Lots 1 à 3 codés (bases, Réglages, Carnet). Restent : lot 4 (spots et favoris), lot 5 (vue Nouveau), lot 6 (visite guidée).
+- Au prochain APK : vérifier sur téléphone le carnet, la saisie (glissement sur les chiffres, photo) et que les anciennes sessions sont toujours là (base en version 6).
+
 ## Réponses du propriétaire à la liste (30 décembre)
 
 - Webcam : juger sur téléphone le bouton ↻, les pubs GoSurf et la netteté.

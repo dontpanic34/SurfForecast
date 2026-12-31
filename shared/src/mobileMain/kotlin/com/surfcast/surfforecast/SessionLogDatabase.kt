@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers
  */
 @Database(
     entities = [QuiverBoardEntity::class, MicroSpotEntity::class, ConditionSnapshotEntity::class, SurfSessionEntity::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 @ConstructedBy(SessionLogDatabaseConstructor::class)
@@ -60,6 +60,14 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
     }
 }
 
+/** v5 → v6 : la prochaine marée de la session (« 2 h avant haute »). Les anciennes sessions restent sans. */
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE condition_snapshots ADD COLUMN tideNextHigh INTEGER")
+        connection.execSQL("ALTER TABLE condition_snapshots ADD COLUMN tideNextMin INTEGER")
+    }
+}
+
 const val SESSION_LOG_DB_NAME = "session_log.db"
 
 /** Fin de configuration commune : le builder vient de la plateforme (chemin du fichier). */
@@ -68,6 +76,6 @@ fun RoomDatabase.Builder<SessionLogDatabase>.buildSessionLogDatabase(): SessionL
         .setQueryCoroutineContext(Dispatchers.Default)
         // Fonctionnalité en cours de développement, pas de migrations écrites :
         // un changement de schéma recrée la base plutôt que de planter.
-        .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+        .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
         .fallbackToDestructiveMigration(true)
         .build()

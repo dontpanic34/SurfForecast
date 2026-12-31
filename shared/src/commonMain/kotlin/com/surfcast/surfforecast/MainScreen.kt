@@ -307,14 +307,7 @@ fun MainScreen(
             },
             onDismiss = { showPreferencesDialog = false; preferencesStartPage = null },
             onPinWidget = onPinWidget,
-            backup = backup,
             install = install,
-            quiverBoards = viewModel.quiverBoards.collectAsState().value,
-            body = viewModel.body,
-            onBodyChanged = { viewModel.changeBody(it); viewModel.markProfileReviewed() },
-            onAddBoard = { model, family, dims, fins, vol, est -> viewModel.addQuiverBoard(model, family, dims, fins, vol, est); viewModel.markProfileReviewed() },
-            onDeleteBoard = { viewModel.deleteQuiverBoard(it) },
-            onUpdateBoard = { viewModel.updateQuiverBoard(it) },
             startPage = preferencesStartPage,
             profileReviewed = viewModel.profileReviewed
         )
@@ -766,7 +759,8 @@ fun MainScreen(
                                             onDismiss = { showSessionLogDialog = false },
                                             quiverBoards = viewModel.quiverBoards.collectAsState().value,
                                             onUpdateSession = { viewModel.updateSession(it) },
-                                            onDeleteSession = { viewModel.deleteSession(it) }
+                                            onDeleteSession = { viewModel.deleteSession(it) },
+                                            backup = backup
                                         )
                                     }
 
@@ -799,11 +793,12 @@ fun MainScreen(
                                             quiverBoards = quiverBoards,
                                             surferLevel = viewModel.surferLevel,
                                             body = viewModel.body,
-                                            onBodyChanged = { viewModel.changeBody(it) },
-                                            onAddBoard = { model, family, dims, fins, vol, est -> viewModel.addQuiverBoard(model, family, dims, fins, vol, est) },
+                                            onBodyChanged = { viewModel.changeBody(it); viewModel.markProfileReviewed() },
+                                            onAddBoard = { model, family, dims, fins, vol, est -> viewModel.addQuiverBoard(model, family, dims, fins, vol, est); viewModel.markProfileReviewed() },
                                             onDeleteBoard = { board -> viewModel.deleteQuiverBoard(board) },
                                             onUpdateBoard = { board -> viewModel.updateQuiverBoard(board) },
-                                            onDismiss = { showQuiverDialog = false }
+                                            onDismiss = { showQuiverDialog = false },
+                                            onClose = { showQuiverDialog = false; showSessionLogDialog = false }
                                         )
                                     }
 
@@ -896,7 +891,8 @@ fun MainScreen(
                                                     )
                                                 }
                                             },
-                                            onDismiss = { showSessionLogEntry = false }
+                                            onDismiss = { showSessionLogEntry = false },
+                                            onClose = { showSessionLogEntry = false; showSessionLogDialog = false }
                                         )
                                     }
 

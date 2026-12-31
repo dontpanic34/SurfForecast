@@ -74,4 +74,4 @@ internal val FRAGMENT_TRANSLATIONS: Map<String, List<String>> = mapOf(
     "📋 Fiche :" to listOf("📋 Sheet:", "📋 Datenblatt:", "📋 Fiche:", "📋 Ficha:")
 )
 
-internal val GENERATED_TRANSLATIONS: List<Map<String, List<String>>> = listOf(TR_PART_0, TR_PART_1, TR_PART_2, TR_PART_3, TR_PART_4, TR_PART_5, TR_PART_6, TR_PART_7, TR_PART_8, TR_PART_9, TR_PART_10, TR_PART_11, TR_PART_12, TR_PART_13, TR_PART_14, TR_PART_15)
+internal val GENERATED_TRANSLATIONS: List<Map<String, List<String>>> = listOf(TR_PART_0, TR_PART_1, TR_PART_2, TR_PART_3, TR_PART_4, TR_PART_5, TR_PART_6, TR_PART_7, TR_PART_8, TR_PART_9, TR_PART_10, TR_PART_11, TR_PART_12, TR_PART_13, TR_PART_14, TR_PART_15, TR_PART_16)

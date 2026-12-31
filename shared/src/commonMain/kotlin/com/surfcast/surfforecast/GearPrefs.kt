@@ -1,24 +1,13 @@
 package com.surfcast.surfforecast
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** Les six conditions de la grille « Quand tu les sors » : (clé, libellé). */
 val GEAR_CONDITIONS = listOf("petit" to "Petit", "gros" to "Gros", "mou" to "Mou", "creux" to "Creux", "puissant" to "Puissant", "longues" to "Longues vagues")
 
 /**
  * Ce que le surfeur dit de sa pratique et de son quiver : quelle planche pour quelles conditions (grille), depuis quand et
- * à quelle fréquence il surfe, et où afficher la planche du jour. Enregistré par le contrôleur ([persist]).
+ * à quelle fréquence il surfe. La grille et le choix d'affichage ne se règlent plus dans Mon matériel, mais restent lus. Enregistré par le contrôleur ([persist]).
  */
 object GearPrefs {
     // Le profil du surfeur, posé par l'écran principal : le poids, la forme et le niveau servent à juger si une planche a trop de volume.
@@ -41,6 +30,12 @@ object GearPrefs {
     /** La famille de planche dont le volume s'affiche en gros dans Matériel (« shortboard », « fish », « mid-length », « longboard ») ; vide = celle de la première planche. */
     var mainFamily by mutableStateOf("")
         private set
+
+    /** La planche marquée « principale » (l'étoile de Mon matériel) ; null = aucune choisie. */
+    var mainBoardId by mutableStateOf<Long?>(null)
+        private set
+    fun loadMainBoard(v: String) { mainBoardId = v.toLongOrNull() }
+    fun chooseMainBoard(id: Long) { mainBoardId = id; persist("gear_main_board", id.toString()) }
 
     var persist: (String, String) -> Unit = { _, _ -> }
 
@@ -144,52 +139,3 @@ fun boardOfTheDay(
     }
     return boards.maxByOrNull { score(it) }
 }
-
-@Composable
-internal fun PillChoices(choices: List<String>, selected: String, onSelect: (String) -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    @OptIn(ExperimentalLayoutApi::class)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        choices.forEach { c ->
-            val on = c == selected
-            Text(
-                c, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (on) colors.onPrimaryContainer else colors.onSurfaceVariant,
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) colors.primaryContainer else colors.surface)
-                    .clickable { onSelect(if (on) "" else c) }.padding(horizontal = 12.dp, vertical = 6.dp)
-            )
-        }
-    }
-}
-
-
-/** Les conditions où l'on sort cette planche, sur sa carte (Petit, Gros, Mou, Creux, Puissant, Longues vagues). */
-@Composable
-fun BoardConditionChips(boardId: Long) {
-    val colors = MaterialTheme.colorScheme
-    val set = GearPrefs.conditionsOf(boardId)
-    @OptIn(ExperimentalLayoutApi::class)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.padding(top = 4.dp)) {
-        Text("Je la sors :", fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(top = 4.dp))
-        GEAR_CONDITIONS.forEach { (key, label) ->
-            val on = key in set
-            Text(
-                label, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = if (on) colors.onPrimaryContainer else colors.onSurfaceVariant,
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(if (on) colors.primaryContainer else colors.surfaceVariant)
-                    .clickable { GearPrefs.toggle(boardId, key) }.padding(horizontal = 9.dp, vertical = 4.dp)
-            )
-        }
-    }
-}
-
-/** Où afficher la planche conseillée du jour : dans « Mes planches ». */
-@Composable
-fun BoardDayModeChooser() {
-    val colors = MaterialTheme.colorScheme
-    val modes = listOf("header" to "En-tête", "now" to "Ligne Actuellement", "both" to "Les deux", "none" to "Aucune")
-    Text("Planche du jour", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-    Text("Où afficher la planche conseillée d'après tes conditions", fontSize = 12.sp, color = colors.onBackground.copy(alpha = 0.7f))
-    PillChoices(modes.map { it.second }, modes.first { it.first == GearPrefs.boardDayMode }.second) { label ->
-        GearPrefs.chooseBoardDayMode(modes.firstOrNull { it.second == label }?.first ?: GearPrefs.boardDayMode)
-    }
-}
-

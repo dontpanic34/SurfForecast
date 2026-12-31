@@ -87,17 +87,8 @@ fun SurfPreferencesDialog(
     beachFacing: Int? = null,
     defaultBeachFacing: Int? = null,
     onBeachFacingChanged: ((Int?) -> Unit)? = null,
-    // Sauvegarde / restauration du journal (version web seulement).
-    backup: SessionLogBackup? = null,
     // Installation du site comme appli (version web seulement).
     install: AppInstall? = null,
-    // Mon matériel : quiver partagé avec le journal de bord, et âge / taille / poids (0 = non renseigné).
-    quiverBoards: List<QuiverBoard> = emptyList(),
-    body: BodyState = BodyState(),
-    onBodyChanged: (BodyState) -> Unit = {},
-    onAddBoard: (model: String, family: String, lengthLitrage: String, finSetup: String, volumeL: Double?, volumeEstimated: Boolean) -> Unit = { _, _, _, _, _, _ -> },
-    onDeleteBoard: (QuiverBoard) -> Unit = {},
-    onUpdateBoard: (QuiverBoard) -> Unit = {},
     // Page à ouvrir directement (« profile » depuis la visite guidée) et état du badge « Recommandé ».
     startPage: String? = null,
     profileReviewed: Boolean = true,
@@ -122,10 +113,8 @@ fun SurfPreferencesDialog(
     var showScoreInfo by remember { mutableStateOf(false) }
     // Modèle de prévision dont on affiche la fiche (petit « i » à côté de chaque modèle).
     var modelInfo by remember { mutableStateOf<String?>(null) }
-    // Page ouverte : null = les Réglages, sinon "more", "language", "profile", "gear", "forecast" ou "app".
+    // Page ouverte : null = les Réglages, sinon "more", "language", "profile", "forecast" ou "app".
     var page by remember { mutableStateOf(if (startPage == "profileQuiz") "profile" else startPage) }
-    // Vrai quand le questionnaire occupe la page de profil : le bloc Matériel est alors masqué.
-    var profileFocus by remember { mutableStateOf(false) }
 
     modelInfo?.let { name ->
         val info = forecastModelInfo(name)
@@ -308,7 +297,6 @@ fun SurfPreferencesDialog(
                         "more" -> "Plus de réglages"
                         "language" -> "Langue"
                         "profile" -> "Profil"
-                        "gear" -> "Matériel"
                         "forecast" -> "Sources et modèles"
                         "app" -> if (onPinWidget != null) "Widget" else "Application"
                         else -> "Réglages"
@@ -317,7 +305,6 @@ fun SurfPreferencesDialog(
                     onBack = {
                         when (page) {
                             null -> onDismiss()
-                            "gear" -> page = "profile"
                             "forecast" -> page = "more"
                             else -> page = null
                         }
@@ -330,9 +317,9 @@ fun SurfPreferencesDialog(
                 // carte APK (image chargée après coup) ne doit pas décaler le défilement.
                 val scrollState = rememberScrollState()
                 LaunchedEffect(page) { scrollState.scrollTo(0) }
-                // Le widget sur Android ; sur le site, l'installation et (jusqu'au carnet refait) le journal.
-                val pageAppli = onPinWidget != null || backup != null ||
-                    (install != null && (!install.isInstalled() || install.platform == "android"))
+                // Le widget sur Android ; sur le site, l'installation sur téléphone (rien à installer ailleurs).
+                val installable = install != null && (install.platform == "android" || (install.platform == "ios" && !install.isInstalled()))
+                val pageAppli = onPinWidget != null || installable
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -420,23 +407,6 @@ fun SurfPreferencesDialog(
                             onInfo = { showScoreInfo = true },
                             levelQuiz = levelQuiz,
                             startQuiz = startPage == "profileQuiz",
-                            onFocusMode = { profileFocus = it }
-                        )
-                    }
-
-                    if (page == "profile" && !profileFocus) SettingsSection("Matériel") {
-                        SettingsRow("Mon matériel", "Planches, planche du jour, volume conseillé", SettingsIcons.Board, top = false) { page = "gear" }
-                    }
-
-                    if (page == "gear") Column(modifier = Modifier.fillMaxWidth()) {
-                        GearContent(
-                            quiverBoards = quiverBoards,
-                            surferLevel = surferLevel,
-                            body = body,
-                            onBodyChanged = onBodyChanged,
-                            onAddBoard = onAddBoard,
-                            onDeleteBoard = onDeleteBoard,
-                            onUpdateBoard = onUpdateBoard
                         )
                     }
 
@@ -455,18 +425,7 @@ fun SurfPreferencesDialog(
                         longWind = longTermWind, onLongWind = { longTermWind = it },
                         preview = modelPreview, onNeedPreview = onNeedModelPreview
                     )
-                    if (page == "app" && backup != null) {
-                        var importMessage by remember { mutableStateOf<String?>(null) }
-                        SettingsSection("Journal de bord") {
-                            SettingsRow("Sauvegarder le journal", "Enregistre un fichier avec tes sessions", SettingsIcons.Save, top = false) { backup.export() }
-                            SettingsRow("Restaurer un journal", "Reprend un fichier sauvegardé", SettingsIcons.Save, chevron = true) {
-                                backup.import { ok -> importMessage = if (ok) "Journal restauré." else "Fichier non reconnu." }
-                            }
-                        }
-                        importMessage?.let { SettingsNote(it) }
-                    }
-
-                    if (page == "app" && install != null && (!install.isInstalled() || install.platform == "android")) {
+                    if (page == "app" && installable && install != null) {
                     var showIosGuide by remember { mutableStateOf(false) }
                     var showAndroidInstall by remember { mutableStateOf(false) }
                     SettingsSection("Appli") {

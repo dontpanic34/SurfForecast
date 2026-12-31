@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.sp
  * Le style des réglages : listes groupées, séparateurs fins, icônes au trait de même épaisseur, valeur à droite et
  * aide courte sous le réglage (maquette `reglages-pro`). Tous les écrans de réglages et les ⚙ des encarts l'utilisent.
  */
+private const val STAR_PATH = "M12 3l2.700 5.700 6.300.900-4.500 4.400 1 6.200L12 17.300 6.500 20.200l1-6.200L3 9.600l6.300-.900Z"
+
 object SettingsIcons {
     private fun icon(name: String, vararg paths: String): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
@@ -168,6 +170,14 @@ object SettingsIcons {
         "code",
         "M8 7l-5 5 5 5M16 7l5 5-5 5"
     )
+    val Pen = icon("pen", "M4 20h4L19 9l-4-4L4 16Z")
+    val Bin = icon("bin", "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13")
+    val Camera = icon("camera", "M3 8h4l2-3h6l2 3h4v11H3Z", "M8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0")
+    val Upload = icon("upload", "M12 16V5M7 9l5-5 5 5M5 20h14")
+    val Star = icon("star", STAR_PATH)
+    val StarFull: ImageVector = ImageVector.Builder("starfull", 24.dp, 24.dp, 24f, 24f)
+        .addPath(pathData = addPathNodes(STAR_PATH), fill = SolidColor(Color.Black)).build()
+    val ArrowRight = icon("arrowright", "M4 12h15M14 7l5 5-5 5")
     val Chevron = icon("chevron", "m9 6 6 6-6 6")
     val Back = icon("back", "m15 6-6 6 6 6")
     val Close = icon("close", "M6 6l12 12M18 6 6 18")
