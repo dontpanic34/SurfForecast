@@ -20,22 +20,20 @@ const DIST = km(45.38, -1.159, 44.6525, -1.4467);
 const s = v => Array(24).fill(v);
 const jour = { cle: 'Montalivet', heure: 15, h: s(1.4), p: s(11), wind: s(9), raf: s(13), dir: s(90), cover: s(15), rain: s(0), lever: 8.6, coucher: 17.4, face: 270, ville: 'montalivet', maree: [[5, 0], [11.2, 1], [17.4, 0], [23.6, 1]], coef: 70, zoom: 0 };
 
-function poser([dist, f]) {
+function poser([dist, f, image]) {
   const css = document.createElement('style');
   css.textContent = `@font-face{font-family:B;font-weight:400;src:url(${f.r})}@font-face{font-family:B;font-weight:500;src:url(${f.m})}@font-face{font-family:B;font-weight:700;src:url(${f.b})}@font-face{font-family:B;font-weight:800;src:url(${f.x})}
   .o{position:fixed;font-family:B;color:#eef6fa;z-index:99}`;
   document.head.append(css);
-  // La bouée : un point de la mer, loin vers l'horizon. Dessin provisoire, en attendant l'image générée.
+  // La bouée : un point de la mer, loin vers l'horizon. Image générée par le propriétaire (bouee.png).
   const M = window.__MV, p = [-190, 1, 850, 1], q = [0, 1, 2, 3].map(r => p.reduce((t, v, c) => t + M[c * 4 + r] * v, 0));
   const box = document.getElementById('sky').parentElement.querySelector('canvas:not(#sky)')?.getBoundingClientRect() || { left: 0, top: 0, width: innerWidth, height: innerHeight };
   const cv = document.getElementById('mer').getBoundingClientRect();
   const x = cv.left + (q[0] / q[3] + 1) / 2 * cv.width, y = cv.top + (1 - q[1] / q[3]) / 2 * cv.height;
   const b = document.createElement('div'); b.className = 'o'; b.id = 'bouee';
-  b.style.cssText = `left:${x - 6}px;top:${y - 13}px;width:12px;height:16px;opacity:.9`;
-  b.innerHTML = `<svg width="12" height="16" viewBox="0 0 12 16">
-    <ellipse cx="6" cy="13.4" rx="5.5" ry="1.4" fill="#eaf6fa" fill-opacity=".45"/>
-    <path d="M6 8V2" stroke="#24333d" stroke-width="1"/><circle cx="6" cy="2" r="1" fill="#f2f6f8"/>
-    <path d="M2.5 11.5a3.500 4 0 0 1 7 0c0 1.200-1.500 2-3.500 2s-3.500-.8-3.500-2z" fill="#e8ad1c"/></svg>`;
+  b.style.cssText = `left:${x - 7}px;top:${y - 15}px;width:14px;height:18px`;
+  b.innerHTML = `<div style="position:absolute;left:-2px;top:15px;width:18px;height:4px;border-radius:50%;background:rgba(234,246,250,.5);filter:blur(.6px)"></div>
+    <img src="${image}" style="position:absolute;left:0;bottom:2px;width:14px;filter:saturate(.85)">`;
   document.body.append(b);
   console.log('bouee', Math.round(x), Math.round(y));
   const c = document.createElement('div'); c.className = 'o';
@@ -60,7 +58,7 @@ function fiche(dist) {
   await p.waitForFunction(() => window.__MV && window.__zc < 0.01, null, { timeout: 90000 });
   await p.waitForTimeout(6000);
   p.on('console', m => console.log(m.text()));
-  await p.evaluate(poser, [DIST, { r: police('regular'), m: police('medium'), b: police('bold'), x: police('extrabold') }]);
+  await p.evaluate(poser, [DIST, { r: police('regular'), m: police('medium'), b: police('bold'), x: police('extrabold') }, 'data:image/png;base64,' + fs.readFileSync(path.join(ici, 'bouee.png')).toString('base64')]);
   await p.screenshot({ path: path.join(ici, 'scene.png') });
   await p.evaluate(fiche, DIST);
   await p.screenshot({ path: path.join(ici, 'toucher.png') });

@@ -934,3 +934,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Maquette « spot sans webcam » de la vue Nouveau (`docs/refonte-suite/sans-webcam/`) : actuel et deux propositions. Image seulement, pas validée, rien codé.
 - Maquette de la bouée dans la vue du ciel (`docs/refonte-suite/bouee-3d/`) : bouée seule, puis fiche au toucher. Pas validée, rien codé.
 - Maquette de la bouée refaite à sa demande : minuscule, au loin, petite bulle au toucher ; prompt pour générer son image (`prompt.txt`). Pas validée, rien codé.
+- Maquette de la bouée : son image détourée (`bouee.png`) remplace le dessin provisoire. Pas validée, rien codé.
