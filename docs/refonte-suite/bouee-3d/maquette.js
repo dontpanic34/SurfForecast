@@ -26,7 +26,7 @@ function poser([dist, f, image]) {
   .o{position:fixed;font-family:B;color:#eef6fa;z-index:99}`;
   document.head.append(css);
   // La bouée : un point de la mer, loin vers l'horizon. Image générée par le propriétaire (bouee.png).
-  const M = window.__MV, p = [-240, 1, 1150, 1], q = [0, 1, 2, 3].map(r => p.reduce((t, v, c) => t + M[c * 4 + r] * v, 0));
+  const M = window.__MV, p = [-200, 1, 950, 1], q = [0, 1, 2, 3].map(r => p.reduce((t, v, c) => t + M[c * 4 + r] * v, 0));
   const box = document.getElementById('sky').parentElement.querySelector('canvas:not(#sky)')?.getBoundingClientRect() || { left: 0, top: 0, width: innerWidth, height: innerHeight };
   const cv = document.getElementById('mer').getBoundingClientRect();
   const x = cv.left + (q[0] / q[3] + 1) / 2 * cv.width, y = cv.top + (1 - q[1] / q[3]) / 2 * cv.height;
