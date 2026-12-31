@@ -71,4 +71,16 @@ class SessionLogRoomStoreTest {
         assertEquals(first, store.insertMicroSpot(MicroSpot(parentSpotName = "Montalivet", name = "montalivet")))
         assertEquals(1, dao.pics.size)
     }
+
+    /** Une colonne oubliée dans la lecture jointe revient vide sans aucune erreur (c'était le cas de la note prévue). */
+    @Test
+    fun everySavedColumnIsReadBack() {
+        fun missing(prefix: String, entity: Class<*>) = entity.declaredFields
+            .filterNot { it.isSynthetic || java.lang.reflect.Modifier.isStatic(it.modifiers) }
+            .map { " AS $prefix${it.name}" }
+            .filterNot { Regex(Regex.escape(it) + "\\b").containsMatchIn(SESSION_WITH_RELATIONS_SELECT) }
+        assertEquals(emptyList(), missing("spot_", MicroSpotEntity::class.java))
+        assertEquals(emptyList(), missing("quiver_", QuiverBoardEntity::class.java))
+        assertEquals(emptyList(), missing("cond_", ConditionSnapshotEntity::class.java))
+    }
 }
