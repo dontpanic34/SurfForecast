@@ -5,6 +5,12 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## Secteurs et spots français (31 décembre)
+- Demandé par lui : **essais réels** ; dans un même secteur, les spots qui ont les mêmes prévisions sont regroupés en un seul (partout, Bretagne comprise).
+- Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
+- Fait : premier essai sur la houle (MFWAM, 7 jours) : 96 spots essayés, 42 prévisions différentes. Reste : comparer le vent (service injoignable ce jour-là), le modèle long terme, puis proposer les spots gardés. Deux spots aux prévisions identiques peuvent casser différemment : le lui dire.
+- Maquette des secteurs refaite sans traits, envoyée : **pas encore validée**.
+
 ## À faire à la fin : infos privées (demandé le 31 décembre)
 
 - Vérifier toutes les informations privées présentes dans le dépôt public (fichiers, images et historique), puis s’en occuper à la fin.

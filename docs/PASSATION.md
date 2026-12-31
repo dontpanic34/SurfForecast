@@ -2,6 +2,12 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Secteurs et spots français (31 décembre)
+- Demandé par lui : **essais réels** ; dans un même secteur, les spots qui ont les mêmes prévisions sont regroupés en un seul (partout, Bretagne comprise).
+- Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
+- Fait : premier essai sur la houle (MFWAM, 7 jours) : 96 spots essayés, 42 prévisions différentes. Reste : comparer le vent (service injoignable ce jour-là), le modèle long terme, puis proposer les spots gardés. Deux spots aux prévisions identiques peuvent casser différemment : le lui dire.
+- Maquette des secteurs refaite sans traits, envoyée : **pas encore validée**.
+
 ## Ton rôle
 Continuer avec lui les **maquettes** (pas le code). Commence par un message très court : où on en est et « par quoi on continue ? ». Ne lance rien sans son accord.
 
