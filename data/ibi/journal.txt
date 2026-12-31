@@ -1,8 +1,28 @@
 identifiants présents : True True
-jeu utilisé : cmems_mod_ibi_wav_anfc_0.027deg_PT1H-i variables : [np.str_('VHM0'), np.str_('VTPK'), np.str_('VTM10'), np.str_('VMDR'), np.str_('VHM0_SW1'), np.str_('VTM01_SW1'), np.str_('VMDR_SW1'), np.str_('VHM0_WW')]
 Capbreton La Piste : case 43.6394 -1.4439 à 0.3 km
 Capbreton Santocha : case 43.6394 -1.4439 à 0.93 km
 Hossegor La Gravière : case 43.6672 -1.4439 à 0.54 km
 Hossegor La Centrale : case 43.6672 -1.4439 à 0.56 km
 Seignosse Les Bourdaines : case 43.695 -1.4439 à 0.66 km
+bouee 03302 : case 44.6395 -1.4439 à 1.47 km
+bouee 06403 : case 43.4172 -1.6939 à 1.4 km
+bouee 02911 : case 48.2785 -4.9718 à 1.34 km
+bouee 02922 : case 48.7229 -4.0829 à 1.02 km
+bouee 05602 : case 47.2784 -3.2773 à 0.93 km
+bouee 04403 : case 47.2507 -2.7773 à 1.23 km
+bouee 08505 : case 46.9173 -2.4717 à 0.78 km
+bouee 08504 : case 46.834 -2.305 à 0.77 km
+bouee 01705 : case 45.6117 -1.055 à 1.82 km
+bouee 08002 : case 50.2507 1.334 à 0.13 km
+bouee 05008 : case 49.6952 -1.6106 à 0.79 km
+bouee 07609 : case 49.4729 0.0839 à 0.23 km
+bouee 03001 : case 43.4172 4.1674 à 0.8 km
+bouee 03404 : case 43.3616 3.7785 à 1.08 km
+bouee 01305 : pas de donnée ValueError('min() iterable argument is empty')
+bouee 01102 : case 43.0283 3.084 à 2.08 km
+bouee 08302 : pas de donnée ValueError('min() iterable argument is empty')
+bouee 01101 : case 42.9172 3.1118 à 1.08 km
+bouee 06601 : case 42.5005 3.1673 à 1.23 km
+bouee 02B05 : pas de donnée ValueError('min() iterable argument is empty')
+bouee 02A01 : pas de donnée ValueError('min() iterable argument is empty')
 ok
