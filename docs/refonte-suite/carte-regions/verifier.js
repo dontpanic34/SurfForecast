@@ -1,5 +1,5 @@
 // Vérifie la page dans Chromium, format téléphone tactile.
-// Usage : node verifier.js page.html dossier_captures [vues|vuesB|lent|gestes]  (les parties peuvent tourner en même temps)
+// Usage : node verifier.js page.html dossier_captures [vues|vuesB|vuesC|lent|gestes]  (les parties peuvent tourner en même temps)
 const {chromium,devices}=require('playwright'); const [,,page,out,partie]=process.argv;
 (async()=>{
  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true});
@@ -11,6 +11,13 @@ const {chromium,devices}=require('playwright'); const [,,page,out,partie]=proces
  const photo=async n=>{await calme();const r=await controle();console.log(n,await p.textContent('#etat'),r.length?r:'ok');await p.screenshot({path:`${out}/${n}.png`})};
  const Z=['Nord-Medoc','Sud-Medoc','Bassin','Nord-Landes','Sud-Landes','BAB','Sud-PB'];
  if(partie=='vuesB'){await p.tap('[data-d=B]');for(let z=0;z<7;z++)for(const d of [0,1.3]){await p.evaluate(([z,d])=>{const v=maquette.vueZone(z),l=maquette.S.filter(s=>s.zone==z),q=l[l.length>>1],k=2**-d;maquette.aller({x:q.x+(v.x-q.x)*k,y:q.y+(v.y-q.y)*k,z:v.z+d},200)},[z,d]);await p.waitForTimeout(350);await photo('B-'+Z[z]+'-'+d)}}
+ if(partie=='vuesC'){await p.tap('[data-d=C]');
+   // croisements de traits et pastilles posées sur un point de la plage
+   const traits=()=>p.evaluate(()=>{const l=[...maquette.P.values()].filter(q=>q.op>.5),V=maquette.V,e=256*2**V.z;let x=0,pt=0;const seg=l.map(q=>{const bx=q.cote<0?q.px+q.w:q.px;return [q.ax,q.ay,bx,q.py]});
+     const o=(a,b,c,d,x,y)=>Math.sign((c-a)*(y-b)-(d-b)*(x-a));for(let i=0;i<seg.length;i++)for(let j=i+1;j<seg.length;j++){const [a,b,c,d]=seg[i],[f,g,h,k]=seg[j];if(o(a,b,c,d,f,g)*o(a,b,c,d,h,k)<0&&o(f,g,h,k,a,b)*o(f,g,h,k,c,d)<0)x++}
+     for(const q of l)for(const s of maquette.S){const sx=(s.x-V.x)*e+innerWidth/2,sy=(s.y-V.y)*e+(92+innerHeight-106)/2;if(sx>q.px+1&&sx<q.px+q.w-1&&sy>q.py-12&&sy<q.py+12)pt++}return {croisements:x,pointsCouverts:pt,groupes:l.filter(q=>q.n.m.length>1).map(q=>q.n.m.length).join('+')||'aucun',pastilles:l.length}});
+   for(let z=0;z<7;z++)for(const d of [0,1]){await p.evaluate(([z,d])=>{const v=maquette.vueZone(z),l=maquette.S.filter(s=>s.zone==z),q=l[l.length>>1],k=2**-d;maquette.aller({x:q.x+(v.x-q.x)*k,y:q.y+(v.y-q.y)*k,z:v.z+d},200)},[z,d]);await p.waitForTimeout(350);await photo('C-'+Z[z]+'-'+d);console.log('   calcul',await p.evaluate(()=>{const t=performance.now();maquette.calculerC();return Math.round(performance.now()-t)}),'ms');console.log('  ',JSON.stringify(await traits()))}
+   for(const [w,h] of [[360,640],[430,880]]){await p.setViewportSize({width:w,height:h});for(const z of [0,4,5,6]){await p.evaluate(z=>maquette.ouvrir(z,200),z);await p.waitForTimeout(350);await photo('C'+w+'-'+z);console.log('  ',JSON.stringify(await traits()))}}}
  if(!partie||partie=='vues'){
  for(let z=0;z<7;z++)for(const d of [0,1.3]){await p.evaluate(([z,d])=>{const v=maquette.vueZone(z);maquette.aller({...v,z:v.z+d},200)},[z,d]);await p.waitForTimeout(350);await photo('A-'+Z[z]+'-'+d)}
  // Zoom continu aller-retour : aucun chevauchement à aucune image, VIP toujours là, fluidité

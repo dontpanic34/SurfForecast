@@ -3,7 +3,7 @@
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
 ## Carte de région : maquette interactive (31 décembre)
-Envoyée au propriétaire, **en attente de son avis** (dont son zoom préféré). Source et mode d'emploi : `docs/refonte-suite/carte-regions/`. Rien dans l'appli, pas d'APK. Demandé : regrouper les pastilles qui se toucheraient (règle générale), favoris et meilleur spot toujours visibles avec leur nom. Deuxième version envoyée : sept zones (noms et limites dans `DECISIONS.md`) et interrupteur entre le dessin A (pastilles) et B (trait avec la vague de l'appli) ; il hésite entre les deux.
+Envoyée au propriétaire, **en attente de son avis** (dont son zoom préféré). Source et mode d'emploi : `docs/refonte-suite/carte-regions/`. Rien dans l'appli, pas d'APK. Demandé : regrouper les pastilles qui se toucheraient (règle générale), favoris et meilleur spot toujours visibles avec leur nom. Deuxième version envoyée : sept zones (noms et limites dans `DECISIONS.md`) et interrupteur entre le dessin A (pastilles) et B (trait avec la vague de l'appli) ; il hésite. Troisième version : choix C, des deux côtés de la côte, regroupé seulement quand la place manque.
 
 ## Tri des 403 spots (31 décembre, refait à quatre critères, décision attendue)
 

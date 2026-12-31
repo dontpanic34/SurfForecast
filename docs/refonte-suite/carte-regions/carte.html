@@ -37,7 +37,7 @@ nav button{height:54px;min-width:48px;display:flex;align-items:center;justify-co
 #ign{position:absolute;right:8px;bottom:112px;font-size:11px;text-shadow:0 0 3px #000,0 1px 4px #000;pointer-events:none}
 /* Outils de la maquette : volontairement différents du style de l'appli */
 #outils{position:absolute;left:0;right:0;bottom:0;height:106px;flex-wrap:wrap;align-content:center;row-gap:8px;background:#e9e6df;color:#1c1b19;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px}
-#outils>div{flex:1}#outils>#dessin{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#dessin button{flex:1;height:34px;border-radius:8px;font-weight:700;font-size:14px}#dessin [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
+#outils>div{flex:1}#outils>#dessin{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#dessin button{flex:1;height:34px;border-radius:8px;font-weight:700;font-size:13.5px;white-space:nowrap}#dessin [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
 #etat{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gris{height:44px;padding:0 14px;border-radius:8px;background:#1c1b19;color:#fff;font-weight:700;white-space:nowrap}
 .clair{background:#cfcac0;color:#1c1b19}
@@ -67,7 +67,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}dt{color:#9
 <div id="carte" role="application" aria-label="Carte des spots" tabindex="0"><canvas id="fond"></canvas><canvas id="traits"></canvas><div id="pastilles"></div></div>
 <header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent">Vendredi 10 h · vent <b>12</b> km/h E, offshore</div></header>
 <div id="ign">© IGN</div>
-<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Trait et vague</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
+<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Trait et vague</button><button data-d="C" aria-pressed="false">C. Deux côtés</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
 <section class="tiroir" id="fiche" aria-label="Fiche du spot"><h2></h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="h"><b></b><span></span></div><dl></dl>
 <button id="bfav"><svg class="t" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span></span></button>
@@ -151,6 +151,7 @@ function unir(a,b,z){
   return {m,a,b,z,pid,cle,x:moy(m,'x'),y:moy(m,'y'),ouvert:false};
 }
 function grouper(){
+  plan=null;gabarit.clear();
   let u=S.map(s=>({m:[s],pid:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:garde(s)}));
   for(let z=ZMAX;z>7;z-=.02){const e=ech(z);
     for(;;){
@@ -163,6 +164,72 @@ function grouper(){
     }}
   racines=u;
 }
+/* ---------- Dessin C : une pastille par spot, en escalier de part et d'autre de la côte ----------
+   Chaque pastille prend, côté mer de préférence, la place libre la plus proche de la hauteur de son point, sans toucher
+   une autre pastille, un point de la plage ni un trait. Seul ce qui n'entre nulle part est regroupé. On ne recalcule
+   qu'à l'arrêt ou après un changement de zoom net : pendant le geste, les pastilles suivent la carte. */
+let plan=null; const gabarit=new Map();
+function largeurC(n){
+  const k=n.pid+(favoris.includes(n.m[0].n)?'f':''); let w=gabarit.get(k);
+  if(!w){const p={el:document.createElement('button')};p.el.style.visibility='hidden';boite.append(p.el);habiller(p,n);w=p.w;p.el.remove();gabarit.set(k,w)}
+  return w;
+}
+const coupe=(a,b)=>{const o=(x1,y1,x2,y2,x,y)=>Math.sign((x2-x1)*(y-y1)-(y2-y1)*(x-x1));
+  return o(a[0],a[1],a[2],a[3],b[0],b[1])*o(a[0],a[1],a[2],a[3],b[2],b[3])<0&&o(b[0],b[1],b[2],b[3],a[0],a[1])*o(b[0],b[1],b[2],b[3],a[2],a[3])<0};
+function traverse(g,q){ // le trait g passe-t-il dans le rectangle q
+  const {x,y,w}=q; return [[x,y-13,x+w,y-13],[x,y+13,x+w,y+13],[x,y-13,x,y+13],[x+w,y-13,x+w,y+13]].some(c=>coupe(g,c));
+}
+function essayer(u,pts,ordre){
+  const e=ech(V.z), ecran=(x,y)=>[(x-V.x)*e+W/2,(y-V.y)*e+milieu()], poses=[];
+  for(const n of [...u].sort((a,b)=>(b.g-a.g)||ordre(a,b,u))){
+    const [sx,sy]=ecran(n.x,n.y), w=largeurC(n); let mieux=null;
+    for(const c of [-1,1])for(let k=0;k<=32;k++){
+      const yy=sy+(k%2?(k+1)/2:-k/2)*13.5, cout=Math.abs(yy-sy)+(c>0?12:0); if(mieux&&cout>=mieux.cout)continue;
+      if(yy-13<HAUT+3||yy+13>H-BAS-3)continue;
+      const ym=V.y+(yy-milieu())/e, b=bord(ym-15/e,ym+15/e,c), bx=b==null?sx:(b-V.x)*e+W/2;
+      const x=c<0?Math.min(bx,sx)-13-w:Math.max(bx,sx)+13; if(x<6||x+w>W-6)continue;
+      const g=[sx,sy,c<0?x+w:x,yy], q={x,y:yy,w};
+      if(poses.some(p=>x<p.q.x+p.q.w+3&&p.q.x<x+w+3&&Math.abs(yy-p.q.y)<27.5))continue;
+      if(pts.some(([px,py])=>px>x-4&&px<x+w+4&&Math.abs(py-yy)<16))continue;
+      if(poses.some(p=>coupe(g,p.g)||traverse(g,p.q)||traverse(p.g,q)))continue;
+      mieux={cout,c,q,g};
+    }
+    if(!mieux)return n;
+    n.cote=mieux.c; n.dx=mieux.q.x-sx; n.dy=mieux.q.y-sy; poses.push(mieux);
+  }
+  return null;
+}
+function unite(m){const s=m[m.length>>1];return {m,pid:m.length>1?'c'+m[0].i+'-'+m.at(-1).i:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:m.some(garde),z:V.z}}
+// Trois ordres de pose : du nord au sud, du sud au nord, les plus serrés d'abord.
+const ORDRES=[(a,b)=>a.cle-b.cle,(a,b)=>b.cle-a.cle,(a,b,u)=>{const p=n=>Math.min(...u.filter(m=>m!==n).map(m=>Math.hypot(m.x-n.x,m.y-n.y)));return p(a)-p(b)}];
+function calculerC(){
+  const e=ech(V.z), pts=[], zone=vol?.c??zoneCourante(); let u=[];
+  for(const s of S){const x=(s.x-V.x)*e+W/2,y=(s.y-V.y)*e+milieu(); if(x<4||x>W-4||y<HAUT+14||y>H-BAS-14)continue; pts.push([x,y]);if(s.zone==zone)u.push(unite([s]))}
+  for(let tour=0;tour<90;tour++){
+    let rate=null;for(const o of ORDRES){rate=essayer(u,pts,o);if(!rate)break} if(!rate)break;
+    // Le spot qui n'entre pas rejoint son plus proche voisin ; un favori ou le meilleur spot reste seul.
+    const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), libres=u.filter(n=>!n.g);
+    const q=rate.g?libres.sort((a,b)=>d(a,rate)-d(b,rate))[0]:rate; if(!q){u=u.filter(n=>n!==rate);continue}
+    const v=libres.filter(n=>n!==q).sort((a,b)=>d(a,q)-d(b,q))[0];
+    if(!v){u=u.filter(n=>n!==q);continue}
+    u=u.filter(n=>n!==q&&n!==v); u.push(unite([...q.m,...v.m].sort((a,b)=>a.i-b.i))); u.sort((a,b)=>a.cle-b.cle);
+  }
+  return u.filter(n=>n.cote);
+}
+function visiblesC(){
+  const repos=!doigts.size&&!vol&&!elan;
+  if(!plan||Math.abs(V.z-plan.z)>.25||(repos&&(plan.x!=V.x||plan.y!=V.y||plan.z!=V.z||plan.w!=W||plan.h!=H))){
+    const u=calculerC(); plan={x:V.x,y:V.y,z:V.z,w:W,h:H,u};
+  }
+  return plan.u;
+}
+// Bord de la plage (mercator) sur la hauteur d'une pastille : sens -1, le point le plus à l'ouest ; 1, le plus à l'est.
+function bord(y0,y1,sens){
+  let m=null; const voir=x=>{if(m==null||(x-m)*sens>0)m=x};
+  for(let i=0;i<COTE.length-1;i++){const a=COTE[i],b=COTE[i+1];if(b.y<y0||a.y>y1)continue;
+    for(const y of [Math.max(a.y,y0),Math.min(b.y,y1)])voir(a.x+(b.x-a.x)*(b.y==a.y?0:(y-a.y)/(b.y-a.y)))}
+  return m;
+}
 function visibles(z){const l=[];const f=n=>{if(n.a){if(z>n.z+TENUE)n.ouvert=true;else if(z<n.z-TENUE)n.ouvert=false; if(n.ouvert){f(n.a);f(n.b);return}} l.push(n)};racines.forEach(f);return l}
 
 /* ---------- Pastilles ---------- */
@@ -173,7 +240,7 @@ function habiller(p,n){
   if(n.m.length>1){const hs=n.m.map(s=>s.h),a=Math.min(...hs),b=Math.max(...hs);p.el.className='p grp';
     p.el.innerHTML=`<b>${a==b?fr(a):fr(a)+' à '+fr(b)} m</b><span>${n.m.length} spots</span>${SVG('M9 5l7 7-7 7')}`}
   else{const c=NOTES[s.note],f=favoris.includes(s.n),t=s.n==MEILLEUR; p.el.className='p'+(f?' fav':t?' top':'');
-    p.el.innerHTML=`<b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b>${t?SVG(COUPE,14):''}<span>${court(s.n)}</span>`;
+    p.el.innerHTML=`<b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b>${t?SVG(COUPE,14):''}<span>${DESSIN=='C'&&s.n.length>18?s.n.replace(/ \(.*\)/,''):court(s.n)}</span>`;
     p.el.setAttribute('aria-label',`${s.n}, ${fr(s.h)} m, ${c[2]}${f?', favori':''}${t?', meilleur spot du moment':''}`)}
   p.w=p.el.offsetWidth;
 }
@@ -191,28 +258,33 @@ function habillerB(p,n){
   p.el.setAttribute('aria-label',`${s.n}, ${fr(s.h)} m, vent ${s.v} km/h${f?', favori':''}${t?', meilleur spot du moment':''}`);
 }
 function poser(dt){
-  let bouge=false; const e=ech(V.z), cx=W/2, cy=milieu(), vus=visibles(V.z), pas=calme?1:dt/DUREE;
+  let bouge=false; const e=ech(V.z), cx=W/2, cy=milieu(), vus=DESSIN=='C'?visiblesC():visibles(V.z), pas=calme?1:dt/DUREE;
   for(const p of P.values())p.but=0;
   for(const n of vus){let p=P.get(n.pid);
     if(!p){p={el:document.createElement('button'),h:0,x:n.x,y:n.y,o:0,cote:n.cle%2<1?-1:1,cle:n.cle};p.pref=p.cote;boite.append(p.el);P.set(n.pid,p);p.neuf=true}
-    if(p.n!==n)habiller(p,n); p.but=1}
+    if(p.n!==n){if(DESSIN=='C'){p.cle=n.cle}habiller(p,n)}
+    if(DESSIN=='C'){p.cote=n.cote;if(p.dy==null||p.h<.05){p.dx=n.dx;p.dy=n.dy;p.neuf=false}p.x=n.x;p.y=n.y} p.but=1}
   const demi=DESSIN=='A'?13:15, l=[...P.values()].sort((a,b)=>a.cle-b.cle);
   const k=calme?1:1-Math.exp(-dt/70);
   for(const p of l){
     if(p.h!=p.but){p.h=p.but?Math.min(1,p.h+pas):Math.max(0,p.h-pas);bouge=true}
     if(p.but){const dx=p.n.x-p.x,dy=p.n.y-p.y;if(Math.hypot(dx,dy)*e>.3){p.x+=dx*k;p.y+=dy*k;bouge=true}else{p.x=p.n.x;p.y=p.n.y}}
   }
-  const hs=l.map(p=>doux(p.h)),{y}=ranger(l.map(p=>(p.y-V.y)*e+cy),hs.map(h=>h*PAS));
+  const hs=l.map(p=>doux(p.h)), y=DESSIN=='C'?l.map(p=>{const n=p.n,dx=n.dx-p.dx,dy=n.dy-p.dy;if(Math.hypot(dx,dy)>.4){p.dx+=dx*k;p.dy+=dy*k;bouge=true}else{p.dx=n.dx;p.dy=n.dy}return (p.y-V.y)*e+cy+p.dy}):ranger(l.map(p=>(p.y-V.y)*e+cy),hs.map(h=>h*PAS)).y;
   l.forEach((p,i)=>{
     const s=hs[i], ax=(p.x-V.x)*e+cx, ay=(p.y-V.y)*e+cy; p.ax=ax;p.ay=ay;p.py=y[i];
     if(p.h==0&&!p.but){p.el.remove();P.delete(p.n.pid);return}
     const place=c=>c<0?ax-12-p.w-MARGE:W-MARGE-p.w-12-ax;             // place restante de ce côté
-    if(DESSIN=='B')p.cote=-1; else if(place(p.cote)<0&&place(-p.cote)>place(p.cote))p.cote=-p.cote; else if(p.cote!=p.pref&&place(p.pref)>ECART)p.cote=p.pref;
+    if(DESSIN=='B')p.cote=-1; else if(DESSIN=='C'){} else if(place(p.cote)<0&&place(-p.cote)>place(p.cote))p.cote=-p.cote; else if(p.cote!=p.pref&&place(p.pref)>ECART)p.cote=p.pref;
+    let x;
+    if(DESSIN=='C')x=ax+p.dx;
+    else{
     const vx=borne(DESSIN=='B'?ax-7-p.w:p.cote<0?ax-ECART-p.w:ax+ECART,MARGE,W-MARGE-p.w)-ax;
     if(p.neuf||p.dx==null||p.h<.05){p.dx=vx;p.neuf=false}else if(Math.abs(vx-p.dx)>.4){p.dx+=(vx-p.dx)*k;bouge=true}else p.dx=vx;
-    const x=borne(ax+p.dx,MARGE,W-MARGE-p.w);
+    x=borne(ax+p.dx,MARGE,W-MARGE-p.w);
+    }
     // Jamais de pastille coupée : elle s'efface avant de toucher l'en-tête, les outils ou le bord.
-    const lib=Math.min(y[i]-demi-HAUT-2,H-BAS-2-demi-y[i],ax-2,W-2-ax), but=lib>(p.vu?3:7)?1:0; p.vu=!!but;
+    const lib=Math.min(y[i]-demi-HAUT-2,H-BAS-2-demi-y[i],ax-2,W-2-ax,DESSIN=='C'?Math.min(x-2,W-2-x-p.w):99), but=lib>(p.vu?3:7)?1:0; p.vu=!!but;
     if(p.o!=but){p.o=calme?but:borne(p.o+(but?dt:-dt)/130,0,1);bouge=true}
     const o=Math.min(p.o,borne(lib/6,0,1)); p.op=o*Math.min(1,p.h*1.600);
     const sx=p.cote<0?x+p.w*(1-s):x; p.px=sx;p.s=s;
@@ -343,7 +415,7 @@ $('#bfav').onclick=()=>basculer(ouverte);
 /* ---------- Outil de la maquette : mémoriser un réglage ---------- */
 let gardes=lire('carte-reglages-v2',[]);
 const latlon=v=>[Math.atan(Math.sinh(Math.PI*(1-2*v.y)))*180/Math.PI,v.x*360-180];
-const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
+const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':g.d=='C'?'C (deux côtés de la côte)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
 function listeReglages(){
   $('#liste').innerHTML=gardes.map((g,i)=>`<li><div>${texte(g)}</div><span class="a"><button class="gris" data-f="copier" data-i="${i}">Copier</button><button class="gris clair" data-f="revoir" data-i="${i}">Revoir</button><button class="gris clair" data-f="oter" data-i="${i}">Supprimer</button></span></li>`).join('')||'<li>Aucun réglage mémorisé.</li>';
 }
@@ -359,6 +431,8 @@ $('#liste').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;
 // Chaque zone s'ouvre au zoom qui la fait tenir. En B, la côte est à droite et les lignes à gauche, comme dans l'appli.
 function vueZone(i){
   const l=S.filter(s=>s.zone==i&&s.n!='Belharra'); if(DESSIN=='A')return cadre(l,56,30);
+  if(DESSIN=='C'){const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),lw=Math.min(W,700);
+    const z=Math.min(ZMAX,Math.log2(Math.min(lw*.4/(b-a||1e-9),(H-HAUT-BAS-80)/(d-c||1e-9))/256));return {z,x:(a+b)/2-lw*.05/ech(z),y:(c+d)/2}}
   const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
   const z=Math.min(ZMAX,Math.log2(Math.min(70/(b-a||1e-9),(H-HAUT-BAS-60)/(d-c||1e-9))/256));
   return {z,x:b-(Math.min(W,700)/2-14+Math.max(0,W-700)/2)/ech(z),y:(c+d)/2};
@@ -370,7 +444,7 @@ $('#zones ul').innerHTML=ZONES.map((z,i)=>`<li><button data-z="${i}"><span>${z[0
 $('#zone').onclick=()=>{fermer();document.querySelectorAll('#zones [data-z]').forEach(b=>b.setAttribute('aria-current',b.dataset.z==compte.c));$('#zones').classList.add('o')};
 $('#zones ul').onclick=ev=>{const b=ev.target.closest('button');if(b)ouvrir(+b.dataset.z)};
 function dessiner(d){
-  if(d==DESSIN)return; DESSIN=d; PAS=d=='A'?29:31; ecrire('carte-dessin',d);
+  if(d==DESSIN)return; DESSIN=d; PAS=d=='B'?31:29; plan=null; ecrire('carte-dessin',d);
   document.querySelectorAll('#dessin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d));
   for(const p of P.values())p.el.remove(); P.clear(); grouper(); reveiller();
 }
@@ -382,6 +456,6 @@ function taille(){
 new ResizeObserver(taille).observe(carte);
 Promise.all(['700 13px Barlow','800 13px Barlow'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{
   grouper(); listeReglages(); taille(); V=tenir(vueZone(4)); for(const p of P.values())p.el.remove(); P.clear(); reveiller(); document.body.dataset.pret=1});
-window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,S,get actif(){return actif},get compte(){return compte}}; // pour les vérifications
+window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get compte(){return compte}}; // pour les vérifications
 }
 </script></body></html>
