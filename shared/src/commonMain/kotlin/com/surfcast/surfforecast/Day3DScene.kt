@@ -1,5 +1,7 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
@@ -177,7 +179,7 @@ private const val LN2 = 0.6931472f
 
 /** La carte au-dessus de la 3D : Motivation, la météo de l'heure ; la phrase dans la couleur de la note ; la houle et le vent en mots, le soleil. */
 @Composable
-internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, sun: DailySunInfo?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit) {
+internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, boards: List<CloseBoard>, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit) {
     val phrase = remember(hourly, band, why, beachFacing) { scenePhrase(hourly, band, why, beachFacing, hourly.rawTime.date.toEpochDays().toInt()) }
     Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD).padding(start = 10.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -199,21 +201,48 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
             Spacer(modifier = Modifier.width(9.dp))
             Text("UV ${hourly.uvIndex.roundToInt()}", style = st, maxLines = 1, softWrap = false)
         }
-        Text(tr(phrase.feel), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = band.textColor(), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold))
+        PhraseAndBoards(tr(phrase.feel), tr(phrase.detail), band, boards)
+    }
+}
+
+/**
+ * La phrase et son détail, avec à droite jusqu'à 3 planches : la plus proche en bleu, les autres grisées, chacune sur une jauge
+ * de la largeur de son nom (la ressemblance). La phrase passe avant : on n'affiche que les planches qui tiennent à côté.
+ */
+@Composable
+private fun PhraseAndBoards(feel: String, detail: String, band: ScoreBand, boards: List<CloseBoard>) {
+    val base = androidx.compose.material3.LocalTextStyle.current
+    val feelStyle = base.merge(TextStyle(color = band.textColor(), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold))
+    val detailStyle = base.merge(TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium))
+    val boardStyle = base.merge(TextStyle(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        fun width(t: String, st: TextStyle): Dp = with(density) { measurer.measure(t, st, maxLines = 1, softWrap = false).size.width.toDp() }
+        var room = maxWidth - maxOf(width(feel, feelStyle), width(detail, detailStyle))
+        val shown = boards.takeWhile { b ->
+            room -= width(b.name, boardStyle) + BOARD_GAP
+            room >= 0.dp
+        }
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Row(modifier = Modifier.weight(1f)) {
-                val st = TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium)
-                Text(tr(phrase.detail), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), style = st)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(feel, maxLines = 1, overflow = TextOverflow.Ellipsis, style = feelStyle)
+                Text(detail, maxLines = 1, overflow = TextOverflow.Ellipsis, style = detailStyle)
             }
-            if (sun != null) {
-                fun hm(t: kotlinx.datetime.LocalTime) = "${t.hour} h ${t.minute.toString().padStart(2, '0')}"
-                Spacer(modifier = Modifier.width(6.dp))
-                WeatherIcon("☀️", 11.dp); Spacer(modifier = Modifier.width(2.dp))
-                Text(hm(sun.sunrise) + " – " + hm(sun.sunset), maxLines = 1, softWrap = false, style = TextStyle(color = Color(0xFFDBE7EE), fontSize = 9.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold))
+            shown.forEachIndexed { i, board ->
+                val tint = if (i == 0) Refonte.Accent else Refonte.GriseSombre
+                Column(modifier = Modifier.padding(start = BOARD_GAP).width(IntrinsicSize.Max)) {
+                    Text(board.name, maxLines = 1, softWrap = false, color = tint, style = boardStyle)
+                    Box(modifier = Modifier.padding(top = 1.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color(0x2AFFFFFF))) {
+                        Box(modifier = Modifier.fillMaxWidth((board.score / 100.0).toFloat().coerceIn(0f, 1f)).fillMaxHeight().background(tint))
+                    }
+                }
             }
         }
     }
 }
+
+private val BOARD_GAP = 11.dp
 
 /** La scène 3D de l'heure choisie, avec le nom du spot, l'heure, la vue, et sur le sable la ligne vent, houle, marée que la personne place où elle veut. */
 @Composable

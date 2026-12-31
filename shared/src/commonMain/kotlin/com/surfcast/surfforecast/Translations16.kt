@@ -57,5 +57,7 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Âge" to t("Age", "Alter", "Leeftijd", "Edad"),
     "ans" to t("yrs", "J.", "jr", "años"),
     "Mes planches" to t("My boards", "Meine Boards", "Mijn boards", "Mis tablas"),
-    "Ajouter une planche" to t("Add a board", "Board hinzufügen", "Board toevoegen", "Añadir una tabla")
+    "Ajouter une planche" to t("Add a board", "Board hinzufügen", "Board toevoegen", "Añadir una tabla"),
+    "Actualiser" to t("Reload", "Neu laden", "Vernieuwen", "Recargar"),
+    "Plein écran" to t("Full screen", "Vollbild", "Volledig scherm", "Pantalla completa")
 )

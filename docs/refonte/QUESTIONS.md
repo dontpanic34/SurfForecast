@@ -32,3 +32,12 @@
 - Carte : pas d'étiquette à droite d'un point. Quand la côte va d'est en ouest (Bretagne, Vendée, Pays Basque, Espagne du nord), les étiquettes sont en colonne, reliées par des traits, et la photo est vue de plus loin. Les noms très longs sont coupés.
 - Vue Simple sans 3D (barre en capsule) : pas de « + » ajoutés.
 - L'en-tête a été modifié pour les « + » : à réunir avec le lot 5, qui le redessine (`SpotHeader.kt`).
+
+## Lot 5
+- « Ce soir » : 20 h aujourd'hui (comme la maquette), ou l'heure qu'il est après 20 h.
+- Le spot ouvert qui n'est pas un des 3 favoris montrés s'ajoute en 4e nom, comme avant.
+- « Conditions proches » pour les planches : sessions notées 4 ou 5, ressemblance d'au moins 50 sur 100 et énergie dans un rapport de 1 à 2.
+- La colonne de droite garde ses quatre touches séparées (décision du 31 décembre), la maquette montrant un seul bloc ; seules les icônes changent.
+- « Où surfer » : la maquette et les consignes redonnent l'icône vague et repère, à la place de la mappemonde acceptée le 31 décembre. À confirmer.
+- La planche du jour est retirée aussi de la vue Classique (« Actuellement », en-tête de la semaine, graphique).
+- « Direct » garde son chevron seulement sur la webcam qui tourne (la seule où il se touche).

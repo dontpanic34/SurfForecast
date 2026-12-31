@@ -252,11 +252,9 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                 onChange = { waves = it }, onSave = { prefs.putString(camWavesKey(cam.pageUrl), waves.save()) }, onClose = { panelOpen = false })
             return@Box
         }
-        Text("⛶", fontSize = 17.sp, color = Color.White,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp).clickable { onFullscreen() }.padding(6.dp))
+        CamButton(SettingsIcons.FullScreen, tr("Plein écran"), Modifier.align(Alignment.BottomEnd).padding(6.dp)) { onFullscreen() }
         // Image figée : recharge la caméra affichée, sans toucher au zoom.
-        Text("↻", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color.White,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 42.dp, bottom = 4.dp).clickable { webView.loadUrl(cam.pageUrl) }.padding(6.dp))
+        CamButton(SettingsIcons.Refresh, tr("Actualiser"), Modifier.align(Alignment.BottomEnd).padding(end = 44.dp, bottom = 6.dp)) { webView.loadUrl(cam.pageUrl) }
         if (cams.size > 1) {
             Row(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 13.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (i in cams.indices) Box(modifier = Modifier.size(width = if (i == index) 17.dp else 7.dp, height = 7.dp).clip(RoundedCornerShape(50))
@@ -265,6 +263,17 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
                 modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
         }
+    }
+}
+
+/** Un bouton rond et sombre posé sur la webcam, avec une icône au trait. */
+@Composable
+private fun CamButton(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier = modifier.size(34.dp).clip(RoundedCornerShape(50)).background(Color(0xB80A0D12)).clickable(onClickLabel = description, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        androidx.compose.material3.Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(20.dp))
     }
 }
 

@@ -3,6 +3,9 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 
+## Refonte, lot 5 (vue Nouveau) : à vérifier
+- Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, les planches de l'encart motivation, le lever et le coucher dans la bande des heures.
+
 ## Refonte graphique (branche `claude/refonte`, pas d'APK)
 - Lots 1 à 3 codés sur `claude/refonte` (bases, Réglages, Carnet). Lot 4 (spots et favoris) codé sur `claude/refonte-lot4`, à fusionner ; lots 5 (vue Nouveau) et 6 (visite guidée) sur leurs branches.
 - Lot 4, avant tout APK : compiler avec Gradle (`:app:compileReleaseKotlin :shared:testAndroidHostTest :shared:compileKotlinWasmJs`), non fait ; voir la carte IGN et les cartes de région sur un écran.

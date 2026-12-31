@@ -3,6 +3,11 @@ package com.surfcast.surfforecast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -78,10 +83,16 @@ fun SpotHeader(
     overlay: Boolean = false,
     // Les boutons sont dans la colonne à droite de la webcam : la barre ne garde que les spots.
     rail: Boolean = false,
+    // Vue Nouveau : les conditions de ce soir de chaque favori, sous son nom.
+    evening: Map<String, EveningConditions> = emptyMap(),
+    windUnit: String = "kmh",
     themeToggle: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    val filled = favorites.mapIndexedNotNull { i, n -> if (n != null) i else null }
+    val saved = favorites.mapIndexedNotNull { i, n -> if (n != null) i else null }
+    // Vue Nouveau : les 3 premiers favoris ; les autres restent en mémoire.
+    val tabs = SkyGraphSettings.simpleView && Scene3D.active
+    val filled = if (tabs) saved.take(HEADER_FAVORITES) else saved
     val isFavorite = favorites.any { it == spotName }
     fun step(delta: Int) {
         if (filled.size < 2) return
@@ -111,7 +122,7 @@ fun SpotHeader(
     ) {
         // Loupe à gauche, les favoris en pastilles au centre (l'actif est plein), le thème à droite. Plus de titre ni de chevrons :
         // le nom du spot actif est dans sa pastille ; la loupe ouvre le choix du spot.
-        if (SkyGraphSettings.simpleView && Scene3D.active) SpotTabs(spotName, filled.map { favorites[it]!! to it }, whereToSurfDot, onOpenSpots, onSelectIndex,
+        if (tabs) SpotTabs(spotName, filled.map { favorites[it]!! to it }, evening, windUnit, whereToSurfDot, onOpenSpots, onSelectIndex,
             Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, if (rail) null else themeToggle)
         else if (SkyGraphSettings.simpleView) SimpleBar(spotName, filled.map { favorites[it]!! to it }, activeIndex, overlay, whereToSurfDot, onOpenSpots, onSelectIndex,
             Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, themeToggle)
@@ -222,64 +233,63 @@ private fun SimpleBar(
     }
 }
 
-/** Accueil en 3D : la loupe puis les spots en simple texte, l'actif en bleu clair, souligné, sur une fine ligne. */
+/**
+ * Vue Nouveau : la loupe puis les favoris, séparés par de fins filets dégradés ; sous chaque nom, les conditions de ce soir
+ * (hauteur dans la couleur de la note, flèche et direction du vent, vitesse sans unité). L'actif est souligné.
+ */
 @Composable
 private fun SpotTabs(
-    spotName: String, spots: List<Pair<String, Int>>, dot: Boolean, onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit,
-    modifier: Modifier, actions: (@Composable () -> Unit)?
+    spotName: String, spots: List<Pair<String, Int>>, evening: Map<String, EveningConditions>, windUnit: String, dot: Boolean,
+    onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit, modifier: Modifier, actions: (@Composable () -> Unit)?
 ) {
     val dark = isDarkSurfaceTheme()
     val ink = if (dark) Color.White else MaterialTheme.colorScheme.onBackground
     var menuOpen by remember { mutableStateOf(false) }
-    val accent = if (dark) Color(0xFF80D2F3) else Color(0xFF0E6A8A)
-    val idle = if (dark) Color(0xFF93ADBB) else ink.copy(alpha = 0.6f)
-    val rule = if (dark) Color(0xFF93ADBB).copy(alpha = 0.22f) else ink.copy(alpha = 0.15f)
-    // Une place libre : les favoris et les « + » se partagent la largeur (maquettes 05 et 06).
+    val idle = if (dark) Refonte.Grise else ink.copy(alpha = 0.6f)
+    val detail = if (dark) Color(0xFFC5D5DD) else ink.copy(alpha = 0.8f)
+    val rule = if (dark) Color(0x558FD8FF) else ink.copy(alpha = 0.22f)
+    // Une place libre : on ne montre que les favoris et les « + » (maquette 05). Les places prises, le spot ouvert qui n'est pas
+    // un favori est ajouté, actif, pour toujours voir où on est.
     val free = (FAVORITE_SLOTS - spots.size).coerceAtLeast(0)
     val names: List<Pair<String, Int?>> = if (free > 0 || spots.any { it.first == spotName }) spots else spots + (spotName to null)
-    Row(
-        modifier = modifier.fillMaxWidth().height(34.dp).drawBehind {
-            val h = 1.dp.toPx()
-            drawRect(rule, topLeft = Offset(4.dp.toPx(), size.height - h), size = Size(size.width - 8.dp.toPx(), h))
-        },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
-            Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = ink, modifier = Modifier.size(21.dp))
+    val measurer = rememberTextMeasurer()
+    val nameStyle = androidx.compose.material3.LocalTextStyle.current.merge(TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold))
+    val density = LocalDensity.current
+    Row(modifier = modifier.fillMaxWidth().height(EVENING_HEADER_DP.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
+            SettingsIcon(SettingsIcons.Search, ink, 24.dp)
             // Avec la colonne de boutons, le point « Où surfer » est sur son bouton.
-            if (dot && actions != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
+            if (dot && actions != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
         }
-        val tabs = Modifier.weight(1f).fillMaxHeight()
-        Row(modifier = if (free > 0) tabs else tabs.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
-            names.forEach { (name, idx) ->
-                val on = name == spotName
-                Box(modifier = (if (free > 0) Modifier.weight(1f) else Modifier).fillMaxHeight().padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
-                    Box {
-                        Column(
-                            modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max).fillMaxHeight()
-                                // Le trait de l'actif : sur la ligne du bas, plus large que le nom.
-                                .drawBehind {
-                                    if (on) {
-                                        val more = 14.dp.toPx()
-                                        val h = 2.5.dp.toPx()
-                                        drawRect(accent, topLeft = Offset(-more, size.height - h), size = Size(size.width + 2 * more, h))
-                                    }
+        names.forEachIndexed { i, (name, idx) ->
+            val on = name == spotName
+            if (i > 0) Box(modifier = Modifier.width(1.dp).height(28.dp).background(Brush.verticalGradient(listOf(Color.Transparent, rule, Color.Transparent))))
+            BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxHeight().clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }) {
+                val room = with(density) { (maxWidth - 8.dp).toPx() }
+                val label = remember(name, room) { shortSpotLabel(name) { t -> measurer.measure(t, nameStyle, maxLines = 1, softWrap = false).size.width <= room } }
+                Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            label, style = nameStyle, maxLines = 1, softWrap = false, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                            color = if (on) ink else idle,
+                            modifier = Modifier.drawBehind {
+                                if (on) {
+                                    val h = 2.5.dp.toPx()
+                                    drawRect(Refonte.Souligne, topLeft = Offset(0f, size.height + 1.dp.toPx()), size = Size(size.width, h))
                                 }
-                                .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) },
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = if (on) accent else idle)
-                            // La place de l'ancien trait : le nom reste à la même hauteur.
-                            Spacer(modifier = Modifier.height(5.5.dp))
-                        }
-                        if (MyPeaks.find(name) != null) Box(modifier = Modifier.align(Alignment.CenterEnd).offset(y = (-10).dp).size(5.dp).clip(CircleShape).background(Color(0xFF1E9E8A)))
+                            }
+                        )
+                        // Un pic à soi : un petit point vert.
+                        if (MyPeaks.find(name) != null) Box(modifier = Modifier.padding(start = 3.dp).size(5.dp).clip(CircleShape).background(Color(0xFF1E9E8A)))
                     }
-                    if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
+                    Spacer(modifier = Modifier.height(5.dp))
+                    // Colonne étroite (boutons dans l'en-tête, ou 4 noms) : la ligne rapetisse pour tenir.
+                    EveningLine(evening[name], windUnit, detail, (this@BoxWithConstraints.maxWidth / 100.dp).coerceIn(0.7f, 1f))
                 }
+                if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
             }
-            repeat(free) { PlaceLibre(onOpenSpots, Modifier.weight(1f)) }
         }
+        repeat(free) { PlaceLibre(onOpenSpots, Modifier.weight(1f)) }
         actions?.invoke()
     }
 }
@@ -301,6 +311,35 @@ private fun PlaceLibre(onClick: () -> Unit, modifier: Modifier) {
         contentAlignment = Alignment.Center
     ) {
         Text("+", fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = if (dark) Color(0xFF8FD8FF) else MaterialTheme.colorScheme.primary)
+    }
+}
+
+/** La hauteur de l'en-tête de la vue Nouveau, et ce qu'il prend de plus qu'avant (retiré à la webcam). */
+internal const val EVENING_HEADER_DP = 48
+internal const val EVENING_HEADER_EXTRA_DP = 14
+
+/** « 5,0 m ▲ ONO 45 » sur une ligne ; vide (même hauteur) tant que la prévision n'est pas là. */
+@Composable
+private fun EveningLine(now: EveningConditions?, windUnit: String, color: Color, k: Float) {
+    Row(modifier = Modifier.height(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (now == null) return@Row
+        val hour = now.hour
+        Text(
+            formatDecimal(hour.waveHeight, 1, ',') + " m", fontSize = (12.5f * k).sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold,
+            maxLines = 1, softWrap = false, color = conditionBand(now.rating).textColor()
+        )
+        val tint = windFeelColor(hour, now.facing, now.level)
+        val angle = (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(hour.windDirectionStr)) + 180f) % 360f
+        Canvas(modifier = Modifier.padding(horizontal = 3.dp * k).size(9.dp * k)) {
+            val u = size.width / 24f
+            rotate(angle) {
+                drawPath(Path().apply { moveTo(12f * u, 1f * u); lineTo(21f * u, 22f * u); lineTo(12f * u, 17f * u); lineTo(3f * u, 22f * u); close() }, tint)
+            }
+        }
+        Text(
+            SurfUnitsHelper.formatCardinalFr(hour.windDirectionStr) + " " + SurfUnitsHelper.formatWindValue(windFeelKmh(hour), windUnit),
+            fontSize = (11f * k).sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false, color = color
+        )
     }
 }
 
