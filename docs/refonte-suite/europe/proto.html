@@ -13,10 +13,17 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #bar{display:flex;justify-content:space-between;align-items:center;padding:0 8px;height:40px}
 #bar button{width:36px;height:36px;font-size:24px;font-weight:700}
 #title{font-size:20px;font-weight:700;border-bottom:3px solid #27c5e8;padding-bottom:3px}
-#days{display:flex;gap:4px;margin-top:8px}
-#days button{flex:1;height:36px;border-radius:12px;border:1px solid #2a5566;background:#102a3ae6;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:0}
+#days{display:flex;gap:3px;touch-action:none}
+#days button{flex:1;min-width:0;height:46px;padding:0;position:relative;overflow:hidden;border-radius:10px;border:1px solid #2a5566;background:#102a3ae6;font-size:11.5px;font-weight:700;white-space:nowrap}
 #days button.far{color:#8c9ea9}
-#days button.on{background:linear-gradient(#0e6f82cc,#062235);border-color:#4fb8cc;color:#fff}
+#days button.on{flex:3.6;border-color:#8FD8FF;color:#fff;font-size:13px;font-weight:800}
+#days button *{position:absolute;pointer-events:none;font-style:normal}
+#days button span{left:0;right:0;top:15px;text-align:center}
+#days button.on span{top:5px}
+#days button u,#days button s,#days button b{display:none;text-decoration:none}
+#days button.on u{display:block;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(#0e6f82,#0a4256)}
+#days button.on s{display:block;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#27c5e8}
+#days button.on b{display:block;bottom:4px;transform:translateX(-50%);font-size:10px;font-weight:500;color:#9fb0bb}
 .panel{background:#0a1c2af0;border:1px solid #2a5566;border-radius:14px}
 #bottom{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 #bottom>*{pointer-events:auto}
@@ -33,21 +40,20 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #modes{position:absolute;bottom:50px;left:0;right:0;display:none;flex-direction:column;overflow:hidden}
 #modes button{height:40px;font-size:14px;font-weight:700}
 #modes button.on{background:linear-gradient(#0e6f82cc,#062235)}
-#zoom{position:absolute;left:0;right:0;top:102px;height:46px;display:flex;justify-content:center;align-items:center;gap:7px;pointer-events:none}
+#zoom{position:absolute;left:0;right:0;top:56px;height:46px;display:flex;justify-content:center;align-items:center;gap:7px;pointer-events:none}
 #zoom button{pointer-events:auto;width:36px;height:36px;border-radius:50%;background:#0a1c2acc;border:1px solid #2a5566;color:#8c9ea9;font-size:12px;font-weight:700}
 #zoom button.on{width:46px;height:46px;font-size:15px;font-weight:800;color:#fff;background:#0e6f82;border:2px solid #8FD8FF}
 #row{position:relative}
 #row.eu #tools{position:absolute;right:0;bottom:50px}
 #row.eu #mode{margin-left:auto}
-#speed{font-size:14px;font-weight:800;width:30px;height:40px;flex:none;margin:0 -4px}
+#speed{font-size:14px;font-weight:800;width:30px;height:34px;flex:none;margin:0 -4px}
 #worth{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;text-align:left;width:100%}
 #worth small{display:block;font-size:13px;font-weight:700;color:#2BD47A}
 #worth strong{font-size:19px}
-#time{display:flex;align-items:center;gap:12px;padding:8px 14px}
-#play{width:40px;height:40px;border-radius:20px;border:1px solid #4fb8cc!important;flex:none}
-#when{font-size:14px;font-weight:800;color:#8FD8FF;text-align:center}
-input[type=range]{width:100%;accent-color:#27c5e8;height:24px}
-#hours{display:flex;justify-content:space-between;font-size:11px;font-weight:500;color:#9fb0bb}
+#time{display:flex;flex-direction:column;gap:8px;padding:8px}
+#head{display:flex;align-items:center;gap:10px}
+#play{width:34px;height:34px;border-radius:17px;border:1px solid #4fb8cc!important;flex:none}
+#when{flex:1;font-size:15px;font-weight:800;color:#8FD8FF;text-align:center;padding-right:66px}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:#0a1c2a;border-top:1px solid #4fb8cc;border-radius:18px 18px 0 0;padding:8px 12px 16px;display:none}
 #sheet header{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:6px 2px}
 .r{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid #ffffff14;width:100%;text-align:left}
@@ -56,13 +62,13 @@ input[type=range]{width:100%;accent-color:#27c5e8;height:24px}
 .r>b{font-size:18px}
 </style></head><body><div id="app">
 <canvas id="c"></canvas>
-<div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><button id="close" aria-label="Revenir à l'Europe">✕</button></div><div id="days"></div></div>
+<div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><button id="close" aria-label="Revenir à l'Europe">✕</button></div></div>
 <div id="zoom" role="group" aria-label="Zoom"></div>
 <button id="legbtn" class="panel">Légende</button><div id="legend"></div>
 <div id="bottom">
 <div id="row"><div id="tools"></div><div id="mode"><div id="modes" class="panel"></div><button id="modebtn" class="panel" aria-haspopup="true"></button></div></div>
 <button id="worth" class="panel"></button>
-<div id="time" class="panel"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div style="flex:1"><div id="when"></div><input id="range" type="range" min="0" max="23" step="0.1" value="10" aria-label="Heure"><div id="hours"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div></div>
+<div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div id="when"></div></div><div id="days"></div></div>
 </div>
 <div id="sheet"></div>
 </div>
@@ -113,12 +119,12 @@ const q=G=>{const r=[];for(let m=-1;m<3;m++){const J=Math.max(0,Math.min(NY-1,j+
 const heading=(lat,lon,t)=>Math.atan2(-sample(VG,lat,lon,t),sample(UG,lat,lon,t));
 // chiffres au large, à une place fixe : nom, lat, lon
 const ZONES=[["Irlande",52.5,-15],["Gascogne",45.6,-5.8],["Large Galice",45,-13],["Large Portugal",39,-15],["Large Maroc",33,-15],["Méditerranée",37.6,1.2]];
-function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<158||y>H-110||(x<45&&legOuverte)||(x>W-60&&y>H-300))continue;text(MODES[mode].fmt(MODES[mode].val(lat,lon,t)),x,y+5,15,800,"#fff","center")}}
+function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<112||y>H-112||(x<45&&legOuverte)||(x>W-60&&y>H-300))continue;text(MODES[mode].fmt(MODES[mode].val(lat,lon,t)),x,y+5,15,800,"#fff","center")}}
 // spots repères de la vue Europe : nom, lat, lon, décalage (x, y), alignement, spot dont on lit les prévisions si différent
 const REPERES=[
 ["La Torche",47.84,-4.35,8,0,"left"],["Lacanau",45.0,-1.2,8,0,"left"],["Zarautz",43.29,-2.17,0,14,"center"],
 ["Pantín",43.53,-8.09,0,14,"center"],["Peniche",39.34,-9.36,8,0,"left"],["Sagres",37.01,-8.94,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
-function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));for(const[n,lat,lon,dx,dy,al,src]of REPERES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<158||y>H-110)continue;g.fillStyle="#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.stroke();
+function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));for(const[n,lat,lon,dx,dy,al,src]of REPERES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<112||y>H-112)continue;g.fillStyle="#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.stroke();
 const d=DATA.s[src||n],v=MODES[mode].fmt(mode=="houle"?d[0][i]:mode=="vent"?d[1][i]:sample(PG,lat,lon,t));
 if(al=="center"){text(n,x+dx,y+dy+4,12,700,"#fff",al);text(v,x+dx,y+dy+18,14,800,"#fff",al)}else{const w=text(n,x+dx,y+dy+4,12,700);g.font="800 14px X";if(x+dx+w+4+g.measureText(v).width>W-4)text(v,x+dx,y+dy+18,14,800);else text(v,x+dx+w+4,y+dy+4,14,800)}}}
 const MODES={
@@ -177,7 +183,7 @@ const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos
 g.globalAlpha=alpha;g.drawImage(sw,0,0);g.globalAlpha=1}
 function text(t,x,y,size,weight,color,align){g.font=`${weight} ${size}px X`;g.textAlign=align||"left";g.lineWidth=3.5;g.strokeStyle="#06202ccc";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=color||"#fff";g.fillText(t,x,y);return g.measureText(t).width}
 const WAVE=new Path2D("M0 0 C14 0 20 -18 34 -19 C42 -20 48 -14 45 -9 C43 -13 36 -13 36 -8 C36 -3 41 0 48 0");
-function drawSpots(t,lv){const list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>({s,p:toScreen(s[1],s[2])})).filter(o=>o.p[0]>-20&&o.p[0]<W+90&&o.p[1]>165&&o.p[1]<H).sort((a,b)=>lv==2?a.p[1]-b.p[1]:(b.s[7]|0)-(a.s[7]|0)||a.s[4]-b.s[4]||a.p[1]-b.p[1]);
+function drawSpots(t,lv){const list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>({s,p:toScreen(s[1],s[2])})).filter(o=>o.p[0]>-20&&o.p[0]<W+90&&o.p[1]>120&&o.p[1]<H-115).sort((a,b)=>lv==2?a.p[1]-b.p[1]:(b.s[7]|0)-(a.s[7]|0)||a.s[4]-b.s[4]||a.p[1]-b.p[1]);
 let prev=-99;const posés=[];for(const{s,p}of list){const[x,y]=p,fav=s[7];let ly=y;if(lv==2){if(y-prev<29)ly=prev+29;prev=ly}else{if(posés.some(q=>Math.abs(q[0]-x)<135&&Math.abs(q[1]-y)<31))continue;posés.push([x,y])}const c=cond(s,t),k=c.h<1.5?.55:c.h<2.8?.75:.95,x1=x-79;
 if(ly-y>5){g.strokeStyle="#fff9";g.lineWidth=1;g.beginPath();g.moveTo(x-8,ly);g.lineTo(x,y);g.stroke()}
 g.save();g.translate(x-11-48*k,ly);g.scale(k,k);g.globalAlpha=.35;g.fillStyle=c.col;g.fill(WAVE);g.globalAlpha=1;g.strokeStyle=c.col;g.lineWidth=2/k;g.lineCap="round";g.stroke(WAVE);g.restore();
@@ -211,7 +217,8 @@ l.map((o,i)=>`<button class="r" data-n="${o.s[0]}"><em>${i+1}</em><div><b>${o.s[
 `<div style="border-top:1px solid #ffffff14;padding-top:12px"><b>Le conseil du coin</b><p class="grey" style="margin-top:4px">Vent ${b.c.kind} à ${b.s[0]} : ${b.c.w} km/h, ${fr(b.c.h)} m.</p></div>`;
 $("x").onclick=()=>el.style.display="none";el.querySelectorAll(".r").forEach(r=>r.onclick=()=>{el.style.display="none";goRegion(SPOTS.find(s=>s[0]==r.dataset.n))})}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-if(playing){hour+=dt*2*speed;if(hour>=24){hour-=24;day=(day+1)%7}$("range").value=hour}
+if(playing){hour+=dt*2*speed;if(hour>=24){hour-=24;day=(day+1)%7}}
+$("days").children[day].style.setProperty("--p",hour/24*100+"%");
 if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.to;view.z=a.z+(b.z-a.z)*e;
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.6)drawTiles(3);if(view.z>=4.2)drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
@@ -232,8 +239,13 @@ for(const k in MODES){const b=document.createElement("button");b.textContent=MOD
 $("modebtn").onclick=()=>{const m=$("modes");m.style.display=m.style.display=="flex"?"none":"flex"};
 legend();
 $("legbtn").onclick=()=>voirLegende(true);
-$("range").oninput=e=>{hour=+e.target.value;playing=false};
-DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d;if(i>4)b.className="far";b.onclick=()=>{day=i};$("days").appendChild(b)});
+DAYS.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML=`<u></u><s></s><span>${d}</span><b style="left:25%">6 h</b><b style="left:50%">12 h</b><b style="left:75%">18 h</b>`;if(i>4)b.className="far";$("days").appendChild(b)});
+// toucher un jour le choisit (meme heure) ; glisser dans le jour choisi regle l'heure
+let prise=null;
+const heureDe=e=>{const r=$("days").children[day].getBoundingClientRect();hour=Math.max(0,Math.min(23.9,(e.clientX-r.left)/r.width*24))};
+$("days").onpointerdown=e=>{const i=[...$("days").children].indexOf(e.target.closest("button"));if(i<0)return;playing=false;if(i!=day){day=i;return}prise=e.pointerId;$("days").setPointerCapture(prise);heureDe(e)};
+$("days").onpointermove=e=>{if(e.pointerId===prise)heureDe(e)};
+$("days").onpointerup=$("days").onpointercancel=()=>{prise=null};
 const icon=(p,c)=>`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="${c||"#fff"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 $("tools").innerHTML=`<button aria-label="Rechercher">${icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>')}</button><button aria-label="Favoris">${icon('<path d="M12 3l2.7 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.3 9.4l6-.8z"/>',"#FFD21F")}</button><button aria-label="Ajouter mon pic">${icon('<path d="M12 5v14M5 12h14"/>')}</button>`;
 ["x0,5","x1","x2","x3","x4"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>zoomTo(i);$("zoom").appendChild(b)});

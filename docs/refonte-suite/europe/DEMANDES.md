@@ -33,3 +33,4 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - Vue x1 plus à l’ouest (voir l’Atlantique et les dépressions, côtes au bord droit) ; légende cachable, à gauche, loin des côtes, comme Surfline (fait dans la maquette, à valider). Question ouverte : une vue de tout l’Atlantique pour voir les dépressions se former.
 - Vue de tout l’Atlantique et légende qui ne montre que les couleurs visibles à l’écran : demandées et faites dans la maquette (31 décembre), à valider. Le vent n’y est pas encore.
 - Les 5 niveaux de zoom visibles sous les jours, celui en cours plus gros et coloré, les autres grisés, accès direct (fait dans la maquette, à valider). Vue Atlantique validée sur le principe.
+- Jours et barre horaire fusionnés en une seule barre en bas (fait dans la maquette, à valider). Loupe, favoris et « + » : le propriétaire n’en voit pas l’intérêt, réponse attendue avant de retirer. Le tutoyer.

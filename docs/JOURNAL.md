@@ -926,3 +926,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 31 décembre : maquette carte Europe : vue x1 recentrée sur l'Atlantique, légende en tiroir à gauche (fermée au départ), outils à droite sur la vue Europe. Rien en ligne.
 - 31 décembre : maquette carte Europe : vue Atlantique (atl.py, atl.json) et légende limitée aux couleurs visibles. Rien en ligne.
 - 31 décembre : maquette carte Europe : rangée des 5 niveaux de zoom à accès direct. Rien en ligne.
+- 31 décembre : maquette carte Europe : jours et heure dans une seule barre. Rien en ligne.
