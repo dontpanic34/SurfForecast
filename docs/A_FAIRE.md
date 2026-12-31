@@ -5,6 +5,10 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## Demandé le 31 décembre : spots et refonte
+- **Spots relevés sur Duckrew** (France, Portugal, Espagne) : un agent les compare aux nôtres, puis on voit avec lui lesquels ajouter. Le fichier reste hors du dépôt. Avant tout ajout : la liste ne se recopie pas sans accord écrit de Duckrew.
+- **Refonte graphique de toute l'appli** autour de la vue simple (webcam, vue 3D ou 2D, houle et semaine sur une page sans défiler), pas des retouches mineures. Maquette d'abord. Retours : statistiques du carnet, il aime la version ChatGPT, avec seulement les jours surfés en couleur à la place du calendrier (visuel montré, attend son avis) ; comparaison des niveaux, il préfère la version ChatGPT, avec les niveaux voisins du sien en plus.
+
 ## Demandé le 31 décembre (rien de validé pour le code)
 - **Tester Litto3D (Shom/IGN) pour la marée et les spots rocheux** (Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye) : il couvre de la limite de la Charente-Maritime à l'Espagne (relevés 2020-2022) ; les bancs de sable ont bougé depuis ; accès à `diffusion.shom.fr` à autoriser.
 - **Bouée dans la vue 3D** : une bouée posée dans l'océan, correspondant à la bouée la plus proche du spot (`BuoyCatalog`, déjà dans l'appli). Un appui dessus affiche les infos de cette bouée. Visible seulement en vue du ciel. But : redonner une place aux infos de bouée. Maquette d'abord, puis son go.
