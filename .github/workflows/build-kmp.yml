@@ -78,7 +78,7 @@ jobs:
       # APK Android téléchargeable depuis le site (surflog.fr/surflog.apk). Branche web : construit depuis la
       # branche de l'appli ; branche unified : l'appli est dans ce même dépôt (module partagé).
       - name: Checkout Android app branch
-        if: github.ref_name != 'unified'
+        if: github.ref_name == 'web'
         uses: actions/checkout@v4
         with:
           ref: unified
@@ -91,6 +91,7 @@ jobs:
           if [ -n "$SDKMANAGER" ]; then yes | "$SDKMANAGER" --licenses > /dev/null || true; fi
 
       - name: Fixed signing key (if secrets are set)
+        if: github.ref_name == 'web' || github.ref_name == 'unified'
         env:
           KS_B64: ${{ secrets.SURFLOG_KEYSTORE_B64 }}
         run: |
@@ -104,6 +105,8 @@ jobs:
 
       # Un échec de l'APK ne doit jamais bloquer la publication du site.
       - name: Build APK and add it to the site
+        # Lancement à la main sur une branche de travail : on compile et teste, sans APK signée.
+        if: github.ref_name == 'web' || github.ref_name == 'unified'
         continue-on-error: true
         env:
           APK_DIR: ${{ github.ref_name == 'unified' && '.' || 'apk-src' }}

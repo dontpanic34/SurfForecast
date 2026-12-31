@@ -203,6 +203,19 @@ class SurfController(
         showHomeTour = true
     }
 
+    // La visite de la vue Nouveau a son propre repère : elle s'ouvre à la première venue sur cette vue.
+    var showNewTour by mutableStateOf(!prefs.getBoolean("coach_new_v1_done", false))
+        private set
+
+    fun dismissNewTour() {
+        showNewTour = false
+        prefs.putBoolean("coach_new_v1_done", true)
+    }
+
+    fun showNewTourAgain() {
+        showNewTour = true
+    }
+
     var showJournalTips by mutableStateOf(!prefs.getBoolean("coach_journal_v1_done", false))
         private set
 

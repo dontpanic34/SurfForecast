@@ -7,8 +7,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, les planches de l'encart motivation, le lever et le coucher dans la bande des heures.
 
 ## Refonte graphique (branche `claude/refonte`, pas d'APK)
-- Lots 1 à 3 codés sur `claude/refonte` (bases, Réglages, Carnet). Lot 4 (spots et favoris) codé sur `claude/refonte-lot4`, à fusionner ; lots 5 (vue Nouveau) et 6 (visite guidée) sur leurs branches.
-- Lot 4, avant tout APK : compiler avec Gradle (`:app:compileReleaseKotlin :shared:testAndroidHostTest :shared:compileKotlinWasmJs`), non fait ; voir la carte IGN et les cartes de région sur un écran.
+- Lots 1 à 6 codés et réunis sur `claude/refonte`.
 - Au prochain APK : vérifier sur téléphone le carnet, la saisie (glissement sur les chiffres, photo) et que les anciennes sessions sont toujours là (base en version 6).
 
 ## Réponses du propriétaire à la liste (30 décembre)

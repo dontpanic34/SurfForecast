@@ -31,7 +31,7 @@
 - Vent d'une tuile : celui du spot du milieu de la région. Couleurs des vagues et des flèches : celles de l'appli.
 - Carte : pas d'étiquette à droite d'un point. Quand la côte va d'est en ouest (Bretagne, Vendée, Pays Basque, Espagne du nord), les étiquettes sont en colonne, reliées par des traits, et la photo est vue de plus loin. Les noms très longs sont coupés.
 - Vue Simple sans 3D (barre en capsule) : pas de « + » ajoutés.
-- L'en-tête a été modifié pour les « + » : à réunir avec le lot 5, qui le redessine (`SpotHeader.kt`).
+- En-tête réuni avec le lot 5 : avec une place libre, seuls les favoris et les « + » (maquette 05), même si le spot ouvert n'est pas un favori (son nom reste sur la scène) ; les 3 places prises, il s'ajoute en 4e nom.
 
 ## Lot 5
 - « Ce soir » : 20 h aujourd'hui (comme la maquette), ou l'heure qu'il est après 20 h.
@@ -41,3 +41,8 @@
 - « Où surfer » : la maquette et les consignes redonnent l'icône vague et repère, à la place de la mappemonde acceptée le 31 décembre. À confirmer.
 - La planche du jour est retirée aussi de la vue Classique (« Actuellement », en-tête de la semaine, graphique).
 - « Direct » garde son chevron seulement sur la webcam qui tourne (la seule où il se touche).
+
+## Lot 6
+- La vue Classique garde l'ancienne visite (3 bulles) : la maquette ne dessine que la vue Nouveau.
+- La vue par défaut reste Classique : la nouvelle visite ne s'ouvre seule qu'au passage en Nouveau, y compris pour qui a déjà vu l'ancienne.
+- Sur le site, pas de webcam intégrée ni de bouton 2D / 3D : 4 bulles au lieu de 5, et « La scène » parle quand même du bouton.

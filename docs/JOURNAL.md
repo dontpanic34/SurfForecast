@@ -15,6 +15,12 @@
 - Bande des heures : lever et coucher du soleil en doré à leur place ; l'heure choisie passe toujours devant.
 - État : sur `claude/refonte-lot5`, codé, pas en APK, pas en ligne. **Compilation Android et web pas faite** (dépôt de Google bloqué dans la session). Code commun et 312 tests compilés et passés sur ordinateur avec une version plus ancienne de Compose ; `InlineSpotCam.kt` (Android) pas compilé. Rien vu à l'écran.
 
+## Refonte graphique, lot 6 : visite guidée (31 décembre 2026)
+- Vue Nouveau : nouvelle visite en 5 bulles (maquette 03) : « Tes spots », « La webcam », « La scène », « La semaine », « Le carnet » ; « Passer », points, « Suivant », « C'est parti ». Une bulle sans élément à l'écran (pas de webcam) est sautée.
+- Elle s'ouvre à la première venue sur la vue Nouveau et depuis Réglages > Visite guidée (retour sur la page Jour, en haut).
+- La vue Classique garde l'ancienne visite.
+- État : sur `claude/refonte-lot6`, codé, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Pas vu à l'écran, ni sur le site ni sur téléphone.
+
 ## Refonte graphique, lot 3 : Carnet (31 décembre 2026)
 - Carnet, saisie d'une session, liste et Mon matériel en pages pleines (maquettes 10 à 13).
 - Carnet : mois, « Ce mois-ci / Sessions / Cette semaine » avec le temps « motivation » (3 barres), jours surfés avec leur couleur (plus de calendrier), répartition, « Tes meilleures sessions » (marée par moment : basse, mi-marée, haute), « Les N sessions », « Mon matériel » et « + Ajouter une session ».
