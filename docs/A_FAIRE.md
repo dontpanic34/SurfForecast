@@ -5,6 +5,10 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## À faire à la fin : infos privées (demandé le 31 décembre)
+
+- Vérifier toutes les informations privées présentes dans le dépôt public (fichiers, images et historique), puis s’en occuper à la fin.
+
 ## Demandé le 31 décembre : spots et refonte
 - **Spots relevés sur Duckrew** (France, Portugal, Espagne) : un agent les compare aux nôtres, puis on voit avec lui lesquels ajouter. Le fichier reste hors du dépôt. Sa décision : on peut ajouter des spots (nom et position) ; leurs textes ne sont pas repris.
 - **Refonte graphique de toute l'appli** autour de la vue simple (webcam, vue 3D ou 2D, houle et semaine sur une page sans défiler), pas des retouches mineures. Maquette d'abord. Retours : statistiques du carnet, il aime la version ChatGPT, avec seulement les jours surfés en couleur à la place du calendrier (visuel montré, attend son avis) ; comparaison des niveaux, il préfère la version ChatGPT, avec les niveaux voisins du sien en plus.
