@@ -17,7 +17,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
   - « Comprendre » et « Visite guidée » restent sur la page principale des réglages.
   - Réglages validés en trois blocs : affichage et langue ; Comprendre et Visite guidée ; Widget et Plus de réglages.
   - Refaire la visite guidée pour la nouvelle vue (l’actuelle a été écrite pour la vue classique). Maquette en 5 bulles validée.
-  - Choix du spot : favoris et régions en vignettes, puis carte de la région avec la hauteur sur chaque spot (maquette à valider).
+  - Choix du spot : favoris et régions en vignettes, puis carte de la région avec une barre de houle par spot, colorée selon le niveau et le vent. Tuiles de région : nom et houle moyenne seulement, sans traits.
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)
