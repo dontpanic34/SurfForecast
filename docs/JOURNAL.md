@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Houle au bord : recherche internet et premiers essais, `docs/HOULE_AU_BORD_RECHERCHE.md`. Un modèle public avec les fonds existe pour toute la France (WW3 Météo-France / Shom, gratuit, 3 jours). Rien dans l'appli. **En attente de sa décision.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : houle comparée sur les 403 spots de France (208 différentes, provisoire), vent en attente. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Secteurs : comparaison refaite avec le calcul des fonds (Landes 30 → 14, Pays basque 19 → 11). Essai seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Capbreton vérifié (mesure et photo) : 290° retenu, pas encore dans l'appli. Houle comparée sur 99 jours : mêmes groupes. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)

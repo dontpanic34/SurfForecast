@@ -2,6 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Houle au bord (31 décembre, recherche faite, décision attendue)
+Tout est dans `docs/HOULE_AU_BORD_RECHERCHE.md`. Proposé : prendre le WW3 côtier de Météo-France / Shom pour la France, geler notre SWAN (ni jeté ni étendu), vérifier 6 semaines aux bouées puis à Montalivet et Capbreton **avant** tout code dans l'appli. Ne rien lancer sans son accord. À savoir : les fichiers ne restent qu'environ deux semaines sur le serveur ; le point de calcul le plus proche d'un spot n'est pas toujours le bon (Lacanau).
+
 ## Refaire la pluie (31 décembre 2026)
 
 Maquette seulement (vue 3D), aucun code dans l’appli, pas d’APK. Reproche du propriétaire : quand il pleut c’est illisible, trop rapide, envahissant, fatigant et pas crédible.
