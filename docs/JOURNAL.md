@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Secteurs : images du découpage avec les noms connus du dépôt (la liste exacte de la maquette manque), Capbreton remesuré (290° proposé), vent non comparé (quota). Maquette et essais seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Attend ses images. Aucun code. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette (gen53) : notre vague avec lèvre, gerbe d'écume et déroulé ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen54) : un pic qui s'ouvre des deux côtés, mousse haute au centre, voile d'embruns ; artefact mis à jour. Vérifié en navigateur seulement.

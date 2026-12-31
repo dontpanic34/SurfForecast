@@ -2,6 +2,14 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Découpage des secteurs (31 décembre, soir, priorité du propriétaire : « je veux voir le découpage »)
+- Images avec les noms : `docs/refonte-suite/secteurs/decoupage/` (envoyées, **pas validées**). Noms = spots de l'appli et `docs/spots-liste.json`, regroupés sur la houle seule.
+- **La liste exacte de la maquette (86 spots) n'est pas dans le dépôt** : ne rien inventer. La retrouver dans la conversation « secteurs de la carte des spots » (fichier `spots.json`), à montrer dans la conversation, pas dans le dépôt.
+- Hors secteur, à trancher : Tarnos, Boucau, La Digue, La Garonne, Le Pélican Mort, Belharra.
+- Secteurs à un seul spot (essai complet, houle seule) : Lacanau, Hossegor · Capbreton, Labenne · Ondres, Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye.
+- Vent **toujours pas comparé** : quota du jour Open-Meteo dépassé (429) ; relancer après 0 h UTC, `essais-previsions/essai.py`.
+- Capbreton : 288° mesurés à 1,2 km, 305° à 2,5 km (jetées) ; **290° proposé, en attente** (rien changé dans l'appli). Script : `essais-previsions/capbreton.py`.
+
 ## Parapluie sans planche (vue 2D estampe)
 Prompt et image de référence dans `docs/refonte-suite/parapluie/`. On attend les images du propriétaire. Maquette seulement, aucun code.
 
