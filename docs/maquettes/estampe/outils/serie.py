@@ -18,12 +18,13 @@ PLEIN={'gros':((0,150,300,420,500,560,800,840,900,1050,1248),(326,304,284,274,26
  'offfort':((0,110,300,420,480,545,740,790,830,960,1248),(436,440,410,396,394,408,406,392,392,400,408))}
 # Horizon remonte de 227 a HB : il reste toujours de l'eau visible derriere la vague, on y lit le vent (miroir, rides, moutons).
 HB=140
+AVANT=True
 def etend(a):
     r=a.copy();n=256-HB;t=np.roll(a[226:226+n,::-1],137,1);y=np.arange(HB,256);m=doux(y.astype(float),230,255)[:,None,None];r[HB:256]=t*(1-m)+a[HB:256]*m;return r
 # hauteur dessinee (pixels) : de plus en plus serree, pour que la crete ne depasse jamais l'horizon
 HAUT={.5:52,1:105,1.5:142,2:152,2.5:172,3:191,3.5:210}
 # La signature de chaque vent, dessinee sur l'eau libre : traits plus grands vers le bord. dx, dy : sens du trait ; blanc : part de traits clairs ; mout : moutons.
-STYLE={'offleger':(130,20,0,.3,0),'offfort':(1000,13,0,.1,0),'travers':(620,24,-13,.5,0),'traversfort':(700,28,-15,.5,30),'on':(120,12,2,.3,26),'onfort':(260,13,4,.3,85)}
+STYLE={'offleger':(130,20,0,.3,0),'offfort':(1000,13,0,.1,0),'traversfort':(0,1,0,0,30),'on':(120,12,2,.3,26),'onfort':(260,13,4,.3,85)}
 def texture(eau,cle):
     if cle not in STYLE:return eau
     n,l,dy,bl,mt=STYLE[cle];k=2;c=Image.new('RGBA',(W*k,540*k),(0,0,0,0));d=ImageDraw.Draw(c);g=np.random.default_rng(len(cle)*7+n)
@@ -72,6 +73,20 @@ def refait(nom,m,voile=1,eau=None,teinte=None,cle='',serie=None):
     bas=doux(Y,P+34,P+40)[...,None];r=r*(1-bas)+a*bas
     if teinte is not None:
         t=(.42*(1-doux(Y,470,560)))[...,None]*doux(Y,HB,HB+1)[...,None];r=r*(1-t)+(r*.45+np.array(teinte)*.6)*t
+    if AVANT:   # la vague du bord seule : tout ce qui est au-dessus de sa crete est transparent, les vagues du large passent derriere
+        if nom not in PLEIN:   # au-dessus de la crete il reste l'eau du dessin d'origine : on l'enleve de proche en proche, on garde gouttes et ecume
+            ci=c.max(0) if c.ndim>1 else c;xx=np.arange(W);cs=np.interp(cx+(xx-cx)/k[300],xs,ys);yc=np.clip(P-(P-cs)*f,HB+2,P-6).astype(int)
+            ref=np.stack([av[(yc+5).clip(0,H-1)+d,xx] for d in (0,2,4)]).mean(0);g=np.ones(31)/31;ref=np.stack([np.convolve(np.pad(ref[:,q],15,'edge'),g,'valid') for q in range(3)],1)
+            cand=(np.abs(av-ref[None]).max(2)<24)&(Y<P-8)&(Y<yc[None]+4+20*min(f,1.1)**2);vu=Y<yc[None]+3
+            for _ in range(110):
+                n=vu.copy();n[1:]|=vu[:-1];n[:,1:]|=vu[:,:-1];n[:,:-1]|=vu[:,1:];n&=cand|(Y<yc[None]+3)
+                if (n==vu).all():break
+                vu=n
+            al=al*np.array(Image.fromarray(((~vu)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8)),float)/255
+        cc=np.where((b>p)[...,None],np.array([246.,240,226]),av) if nom in PLEIN else av.copy();cc=cc*(1-bas)+a*bas
+        if teinte is not None:
+            t=(.42*(1-doux(Y,470,560)))[...,None];cc=cc*(1-t)+(cc*.45+np.array(teinte)*.6)*t
+        return Image.fromarray(np.dstack([cc,np.maximum(al*(Y>8),bas[...,0])*255]).round().clip(0,255).astype('uint8'),'RGBA')
     # ciel transparent : la meteo se place derriere, les cretes et les embruns passent devant
     A=np.where(Y<HB,al*(Y>8),1.);c=np.where((Y<HB)[...,None],av if nom not in PLEIN else np.where((al>0)[...,None],np.where((bord*0+1)[...,None]*(np.interp(x,*PLEIN[nom])[...,None]-3>y[...,None]),np.array([246.,240,226]),av),av),r)
     return Image.fromarray(np.dstack([c,A*255]).round().clip(0,255).astype('uint8'),'RGBA')
