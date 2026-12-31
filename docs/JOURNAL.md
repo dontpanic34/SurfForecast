@@ -16,6 +16,15 @@
 - La note prévue était bien enregistrée avec chaque session, mais la requête qui relit les sessions oubliait cette colonne : « Prévu … · Vécu … » n'apparaissait jamais dans l'historique Android. La colonne est ajoutée à la lecture (`SessionLogDao.kt`).
 - La base ne change pas : rien à convertir, rien n'est effacé. Les sessions notées depuis que la note prévue est enregistrée la retrouvent ; les plus anciennes n'en ont pas et restent sans.
 - Un test vérifie que chaque colonne enregistrée est relue.
+## 31 décembre : huit spots replacés sur leur plage
+
+État : codé, pas publié (ni APK, ni site). Compilation et tests passent. Pas vu sur téléphone. Emplacements validés par le propriétaire.
+
+- Longeville (plage du Rocher) → Bud Bud, 220° → 245°. La Torche (rochers) → plage au nord de la pointe, 260° inchangé. Porspoder (rochers, sans plage) → Penfoul à Landunvez, à 3 km, 280° → 300° (angle incertain : l'axe de la baie donne 330°, les guides plutôt 290 à 300°). Boucau (Barre d'Anglet) → plage de la Digue, rive nord, 270° → 300°. Les Sables-d'Olonne (dans l'eau) → Tanchet, 200° → 245°. Saint-Gilles-Croix-de-Vie (en ville) → Grande Plage, 250° → 230°.
+- Gâvres (dans l'eau) et Jard-sur-Mer (dans le bourg) : seul le point revient sur la plage, l'angle ne change pas.
+- Les noms ne changent pas : favoris, sessions et orientation réglée à la main (retrouvés par le nom) sont gardés. Un favori suit le nouvel emplacement ; une orientation réglée à la main reste prioritaire.
+- Pas refait : les photos de la vue du ciel en 3D (`assets/villes`), cadrées sur l'ancien endroit. Porspoder montre donc encore Porspoder, La Torche Porzh Karn, Longeville le Rocher, Boucau la Barre.
+- Les orientations mesurées des autres plages (Hossegor, Tarnos, Morgat, Mimizan, Contis, Bidart, Gâvres, Jard) attendent son accord.
 
 ## 30 décembre : webcam, glisser sur l'image et heure de tournage (APK)
 
