@@ -57,9 +57,40 @@ def cote(s):
             else: break
         fini.append(c)
     if not fini: return None, None
-    c = min(fini, key=lambda c: np.hypot(*dense(c).T).min()); ferme = fermee(c); c = dense(c); i = int(np.hypot(*c.T).argmin())
+    D = [dense(c) for c in fini]; r = np.radians(s["face"]); m = np.array([np.sin(r), np.cos(r)]); K = []
+    for k, c in enumerate(D):                                          # points du trait tous les 100 m, à moins de 1,5 km
+        for i in range(0, len(c), 10):
+            if np.hypot(*c[i]) < 1500: K.append((float(np.hypot(*c[i])), k, i))
+    K = sorted(K)[:300]
+    if not K: return None, None
+    P = np.array([D[k][i] for _, k, i in K]); z = alti(s, np.r_[P, P + 80 * m, P - 60 * m]).reshape(3, -1); choix = K[0]
+    for x, z0, mer, terre in zip(K, *z):                               # le bon rivage : plus bas devant la plage, plus haut derrière
+        if mer < z0 - .3 and terre > z0 - .5: choix = x; break
+    _, k, i = choix; ferme = fermee(fini[k]); c = D[k]; j = np.arange(max(0, i - 15), min(len(c), i + 16)); i = int(j[np.hypot(*c[j].T).argmin()])
     if ferme: c = np.roll(c, len(c) // 2 - i, 0); i = len(c) // 2
-    return c, i
+    return raccourcir(c, i, m)
+
+def alti(s, p):
+    kx, ky = 111320 * np.cos(np.radians(s["lat"])), 110574
+    z = lire("https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json", json.dumps(dict(resource="ign_rge_alti_wld", delimiter="|", zonly="true",
+        lon="|".join(f"{s['lon'] + q[0] / kx:.6f}" for q in p), lat="|".join(f"{s['lat'] + q[1] / ky:.6f}" for q in p))).encode())["elevations"]
+    return np.array(z, float)
+
+def raccourcir(c, i, m):
+    """Coupe les embouchures, les ports et les jetées : le trait part et revient à moins de 200 m après plus de 600 m de détour.
+    Une boucle autour de terre n'est coupée que si elle est petite (jetée), pour ne pas sauter un isthme."""
+    a = max(0, i - 3); b = min(len(c) - 1, i + 3); t = c[b] - c[a]; gauche = (t[0] * m[1] - t[1] * m[0]) < 0    # la mer est à droite, donc la terre à gauche
+    def cote_(d):
+        q = [d[0]]; k = 0
+        while k < len(d) - 1:
+            j = np.where(np.hypot(*(d[k + 60:k + 6000] - d[k]).T) < 200)[0]; saut = 0
+            for x in j[::-1][:40]:
+                l = d[k:k + 60 + x + 1]; aire = .5 * np.sum(l[:, 0] * np.roll(l[:, 1], -1) - np.roll(l[:, 0], -1) * l[:, 1])
+                if (aire > 0) != g or abs(aire) < 150000: saut = 60 + x; break
+            k += saut or 1; q.append(d[k])
+        return np.array(q)
+    g = gauche; av = cote_(c[i:i + 1500]); g = not gauche; ar = cote_(c[max(0, i - 1500):i + 1][::-1])
+    q = np.r_[ar[::-1][:-1], av]; return dense(q), int(np.hypot(*(dense(q) - c[i]).T).argmin())
 
 def morceau(c, i, r):
     """La côte d'un seul tenant autour du spot, à moins de r mètres à vol d'oiseau."""
@@ -87,11 +118,10 @@ def mesure(s):
     E = {r: expo(c, i, r, s["face"]) for r in (300, 600, 1200)}; n = E[600][0]
     if n is None: return None
     R = dict(trait=round(float(np.hypot(*c[i]))), expo=n, expo600=E[300][0], expo2400=E[1200][0], irreg=E[600][1], creux=creux(c, i, 1000, n), creux1=creux(c, i, 500, n), creux4=creux(c, i, 2000, n))
-    m = np.array([np.sin(np.radians(n)), np.cos(np.radians(n))]); a, b = morceau(c, i, 420); p = c[a:b + 1]; t = np.array([-m[1], m[0]]); x = (p - c[i]) @ t; kx, ky = 111320 * np.cos(np.radians(s["lat"])), 110574
+    m = np.array([np.sin(np.radians(n)), np.cos(np.radians(n))]); a, b = morceau(c, i, 420); p = c[a:b + 1]; t = np.array([-m[1], m[0]]); x = (p - c[i]) @ t
     dep = [p[np.abs(x - k).argmin()] for k in range(-400, 401, 100) if np.abs(x - k).min() < 30]
     pts = np.array([d - m * r for d in dep for r in range(0, 301, 12)])
-    z = np.array(lire("https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json", json.dumps(dict(resource="ign_rge_alti_wld", delimiter="|", zonly="true",
-        lon="|".join(f"{s['lon'] + q[0] / kx:.6f}" for q in pts), lat="|".join(f"{s['lat'] + q[1] / ky:.6f}" for q in pts))).encode())["elevations"], float).reshape(len(dep), -1)
+    z = alti(s, pts).reshape(len(dep), -1)
     z[z < -100] = np.nan; h = np.nanmax(z, 1); R.update(dune=round(float(np.nanmedian(h)), 1), dune_min=round(float(np.nanmin(h)), 1), dune_max=round(float(np.nanmax(h)), 1), profils=len(dep))
     g = np.array([d - m * r for d in dep for r in range(50, 501, 50)]); foret = np.zeros(len(g), bool); ville = np.zeros(len(g), bool)
     for pr, q in wfs("zone_de_vegetation", s["lat"], s["lon"], .012):
