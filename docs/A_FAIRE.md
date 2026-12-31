@@ -4,7 +4,8 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 
 ## Refonte graphique (branche `claude/refonte`, pas d'APK)
-- Lots 1 à 3 codés (bases, Réglages, Carnet). Restent : lot 4 (spots et favoris), lot 5 (vue Nouveau), lot 6 (visite guidée).
+- Lots 1 à 3 codés (bases, Réglages, Carnet). Restent : lot 4 (spots et favoris), lot 5 (vue Nouveau). Lot 6 (visite guidée) codé sur `claude/refonte-lot6`, à réunir avec les autres.
+- Visite guidée : après la réunion avec les lots 4 et 5, vérifier à l'écran que les bulles encadrent bien les spots et le carnet.
 - Au prochain APK : vérifier sur téléphone le carnet, la saisie (glissement sur les chiffres, photo) et que les anciennes sessions sont toujours là (base en version 6).
 
 ## Réponses du propriétaire à la liste (30 décembre)

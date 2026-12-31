@@ -230,7 +230,7 @@ internal fun Day3DScene(
     val printHost = Print2DHost.content?.takeIf { !Print2DHost.failed }
     val flat = printHost != null && Scene3D.flat
     BoxWithConstraints(
-        modifier = Modifier.fillMaxWidth().height(Scene3D.sceneDp.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
+        modifier = Modifier.fillMaxWidth().height(Scene3D.sceneDp.dp).repere("visite_scene").clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
             .onGloballyPositioned { Scene3D.rect = it.boundsInRoot() }
             // Un bloc choisi : deux doigts n'importe où sur la scène changent sa taille.
             .pointerInput(Unit) {

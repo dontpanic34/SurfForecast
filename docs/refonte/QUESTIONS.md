@@ -22,3 +22,8 @@
 - L'astuce du premier journal est gardée, ses deux premières lignes sont adaptées aux nouveaux boutons.
 - Dans la liste, toucher un jour du carnet montre ce jour seul (puce à fermer).
 - Vu en passant, non corrigé : la police Barlow n'a sans doute pas certains signes (→ ● ✕ ★ ☆ ▲) employés ailleurs (« Où surfer », modèles, choix du spot, questionnaire) ; sur le site ils peuvent s'afficher en carré. « → » et « ● » vus en carré pendant ce lot (corrigés dans le carnet et le matériel).
+
+## Lot 6
+- La vue Classique garde l'ancienne visite (3 bulles) : la maquette ne dessine que la vue Nouveau.
+- La vue par défaut reste Classique : la nouvelle visite ne s'ouvre seule qu'au passage en Nouveau, y compris pour qui a déjà vu l'ancienne.
+- Sur le site, pas de webcam intégrée ni de bouton 2D / 3D : 4 bulles au lieu de 5, et « La scène » parle quand même du bouton.

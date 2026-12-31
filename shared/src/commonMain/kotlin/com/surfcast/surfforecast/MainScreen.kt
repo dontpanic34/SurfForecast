@@ -303,7 +303,12 @@ fun MainScreen(
             onBeachFacingChanged = (uiState as? SurfUiState.Success)?.spotName?.let { name -> { deg: Int? -> viewModel.setFacing(name, deg) } },
             onShowTour = {
                 showPreferencesDialog = false
-                viewModel.showHomeTourAgain()
+                if (SkyGraphSettings.simpleView) {
+                    // La visite de Nouveau montre la page Jour, depuis le haut.
+                    SkyGraphSettings.simpleTab = "day"
+                    navScope.launch { mainListState.scrollToItem(0) }
+                    viewModel.showNewTourAgain()
+                } else viewModel.showHomeTourAgain()
             },
             onDismiss = { showPreferencesDialog = false; preferencesStartPage = null },
             onPinWidget = onPinWidget,
@@ -692,7 +697,7 @@ fun MainScreen(
                                     // L'icône montre le thème vers lequel on bascule : un soleil en thème sombre, une lune en thème clair.
                                     val darkTop = isDarkSurfaceTheme()
                                     val topInk = if (overlay) Color.White else onSurfaceColor
-                                    SpotHeader(
+                                    Box(modifier = Modifier.repere("visite_spots")) { SpotHeader(
                                         overlay = overlay,
                                         rail = Scene3D.active && hasInlineCam(state.spotName),
                                         spotName = state.spotName,
@@ -716,7 +721,7 @@ fun MainScreen(
                                           Row(verticalAlignment = Alignment.CenterVertically) {
                                             // Simple : plus de menu en bas, le journal est ici.
                                             if (SkyGraphSettings.simpleView) Box(
-                                                modifier = Modifier.coachTarget("add", coachTargets).clip(RoundedCornerShape(10.dp))
+                                                modifier = Modifier.coachTarget("add", coachTargets).repere("visite_carnet").clip(RoundedCornerShape(10.dp))
                                                     .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 7.dp, vertical = 5.dp)
                                             ) { JournalIcon(color = topInk, modifier = Modifier.size(17.dp)) }
                                             Column(
@@ -734,7 +739,7 @@ fun MainScreen(
                                             }
                                           }
                                         }
-                                    )
+                                    ) }
                             }
                             LazyColumn(
                                 state = mainListState,
@@ -1120,7 +1125,11 @@ fun MainScreen(
             )
         }
         // Visite guidée de la première utilisation (une fois l'écran de bienvenue fermé).
-        if (viewModel.showHomeTour && !viewModel.showOnboarding) {
+        if (SkyGraphSettings.simpleView) {
+            if (viewModel.showNewTour && viewModel.spotChosen && !viewModel.showOnboarding) {
+                VisiteNouveau(onFinish = { viewModel.dismissNewTour() })
+            }
+        } else if (viewModel.showHomeTour && !viewModel.showOnboarding) {
             CoachMarkOverlay(
                 steps = listOf(
                     CoachStep(
@@ -1131,7 +1140,7 @@ fun MainScreen(
                         "cardHeader", "Régler, plier, déplacer",
                         "Le ⚙ d'un encart ouvre ses réglages et ses explications. Le chevron le plie ou le déplie. Garde le doigt appuyé sur son titre pour le déplacer."
                     ),
-                    CoachStep("add", "Noter une session", if (SkyGraphSettings.simpleView) "Touche le carnet, en haut, pour noter une session en dix secondes : l'appli garde les conditions. Tu les retrouves au même endroit." else "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
+                    CoachStep("add", "Noter une session", "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
                 ),
                 targets = coachTargets,
                 onFinish = { viewModel.dismissHomeTour() }
@@ -1440,7 +1449,7 @@ fun DynamicCardsSection(
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
                 Row(modifier = Modifier.padding(top = 4.dp).padding(horizontal = if (Scene3D.active) 0.dp else 4.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    BoxWithConstraints(modifier = Modifier.weight(1f)) {
+                    BoxWithConstraints(modifier = Modifier.weight(1f).repere("visite_webcam")) {
                         // Fond 3D : webcam réduite, avec les boutons à sa droite, tant que la personne n'a pas tiré la poignée.
                         val natural = if (!Scene3D.active) maxWidth / ratio else maxWidth * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f }
                         val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural

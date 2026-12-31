@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Refonte graphique, lot 6 : visite guidée (31 décembre 2026)
+- Vue Nouveau : nouvelle visite en 5 bulles (maquette 03) : « Tes spots », « La webcam », « La scène », « La semaine », « Le carnet » ; « Passer », points, « Suivant », « C'est parti ». Une bulle sans élément à l'écran (pas de webcam) est sautée.
+- Elle s'ouvre à la première venue sur la vue Nouveau et depuis Réglages > Visite guidée (retour sur la page Jour, en haut).
+- La vue Classique garde l'ancienne visite.
+- État : sur `claude/refonte-lot6`, codé, pas en APK, pas en ligne. Pas encore compilé ; pas vu à l'écran.
+
 ## Refonte graphique, lot 3 : Carnet (31 décembre 2026)
 - Carnet, saisie d'une session, liste et Mon matériel en pages pleines (maquettes 10 à 13).
 - Carnet : mois, « Ce mois-ci / Sessions / Cette semaine » avec le temps « motivation » (3 barres), jours surfés avec leur couleur (plus de calendrier), répartition, « Tes meilleures sessions » (marée par moment : basse, mi-marée, haute), « Les N sessions », « Mon matériel » et « + Ajouter une session ».
