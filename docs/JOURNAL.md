@@ -6,7 +6,8 @@
 - La poignée au-dessus des heures marche toujours ; sa position est gardée à part de celle de la vue avec webcam, qui ne change pas. Vaut aussi quand la webcam est masquée dans les réglages.
 - Petit écran : la scène prend un peu de place aux deux courbes, et la poignée s'arrête avant que les boutons couvrent la marée.
 - Gardé comme avant, la maquette étant une illustration : l'échelle de la courbe de la semaine (elle part de zéro) et le contenu des encarts.
-- État : sur `claude/refonte`, pas en APK, pas en ligne.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue), pour les trois points du jour. Vu sur la version web avec des prévisions factices : sombre, clair, poignée tirée, petit écran, bouton Thème ; la vue avec webcam et les boutons « Vue » et « 2D » sur des fonds simulés. Pas vu : téléphone, vraie 3D et vraie webcam dans l'appli.
+- Vu au passage, pas touché (existait avant) : quand le curseur est sur l'heure en cours et que la houle est haute, « Now » et la hauteur s'écrivent l'un sur l'autre.
 
 ## Parapluie en 2D et nouveau tirage à chaque affichage (31 décembre 2026)
 - Vue 2D : dès qu'il pleut (même si ça surfe), quelqu'un sous un parapluie, une des six poses au hasard, à la place de l'ancienne image. Seule la tempête (rafales de 90 km/h et plus) laisse la plage vide.

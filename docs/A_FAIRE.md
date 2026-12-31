@@ -1,5 +1,9 @@
 # À faire
 
+## Pluie, parapluie, spot sans webcam (31 décembre)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (quand le propriétaire la demande).
+- « Now » et la hauteur se chevauchent sur la courbe des heures quand la houle est haute : à corriger si le propriétaire le veut.
+
 ## Carte compacte : à valider
 - Maquette `docs/maquettes/carte-compacte.html` : attend le « go ».
 
