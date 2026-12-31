@@ -5,6 +5,10 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## Spot sans webcam, vue Nouveau (31 décembre)
+- Demandé par lui : les boutons à droite, pas dans l'en-tête.
+- Maquette A / B envoyée (`docs/refonte-suite/sans-webcam/`) : **pas validée**. Question : ajouter « Où surfer » comme avec webcam ?
+
 ## Secteurs et spots français (31 décembre)
 - Demandé par lui : **essais réels** ; dans un même secteur, les spots qui ont les mêmes prévisions sont regroupés en un seul (partout, Bretagne comprise).
 - Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
