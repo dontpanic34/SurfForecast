@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Barre des spots de l'accueil : style de l'audit (31 décembre 2026)
+- Spot actif en bleu clair (#80D2F3), autres en gris bleuté (#93ADBB), trait plus large sous l'actif, posé sur une fine ligne. Thème clair : actif bleu foncé (#0E6A8A), autres et ligne inchangés de teinte (noir atténué).
+- Inchangés : loupe, places, hauteur (34 dp), fond de la page, appui et menu du spot.
+- État : sur `claude/loving-archimedes-odjqrg`, pas d'APK ; compilé et testé, pas vu sur téléphone.
+
 ## 31 décembre : boutons à côté de la webcam
 
 État : codé, pas d'APK, pas en ligne, pas vu sur téléphone.

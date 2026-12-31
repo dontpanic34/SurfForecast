@@ -34,6 +34,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -211,7 +214,7 @@ private fun SimpleBar(
     }
 }
 
-/** Accueil en 3D : la loupe puis les spots en simple texte, l'actif souligné. */
+/** Accueil en 3D : la loupe puis les spots en simple texte, l'actif en bleu clair, souligné, sur une fine ligne. */
 @Composable
 private fun SpotTabs(
     spotName: String, spots: List<Pair<String, Int>>, dot: Boolean, onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit,
@@ -220,27 +223,47 @@ private fun SpotTabs(
     val dark = isDarkSurfaceTheme()
     val ink = if (dark) Color.White else MaterialTheme.colorScheme.onBackground
     var menuOpen by remember { mutableStateOf(false) }
+    val accent = if (dark) Color(0xFF80D2F3) else Color(0xFF0E6A8A)
+    val idle = if (dark) Color(0xFF93ADBB) else ink.copy(alpha = 0.6f)
+    val rule = if (dark) Color(0xFF93ADBB).copy(alpha = 0.22f) else ink.copy(alpha = 0.15f)
     val names: List<Pair<String, Int?>> = if (spots.any { it.first == spotName }) spots else spots + (spotName to null)
-    Row(modifier = modifier.fillMaxWidth().height(34.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier = modifier.fillMaxWidth().height(34.dp).drawBehind {
+            val h = 1.dp.toPx()
+            drawRect(rule, topLeft = Offset(4.dp.toPx(), size.height - h), size = Size(size.width - 8.dp.toPx(), h))
+        },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(horizontal = 9.dp), contentAlignment = Alignment.Center) {
             Icon(SurfIcons.Search, contentDescription = tr("Choisir un spot"), tint = ink, modifier = Modifier.size(21.dp))
             // Avec la colonne de boutons, le point « Où surfer » est sur son bouton.
             if (dot && actions != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
         }
-        Row(modifier = Modifier.weight(1f).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.weight(1f).fillMaxHeight().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
             names.forEach { (name, idx) ->
                 val on = name == spotName
-                Box(modifier = Modifier.padding(horizontal = 7.dp)) {
-                    Column(
-                        modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)
-                            .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) }.padding(vertical = 3.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false, color = if (on) ink else ink.copy(alpha = 0.6f))
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Box(modifier = Modifier.fillMaxWidth().height(2.5.dp).background(if (on) Color(0xFF22D3EE) else Color.Transparent))
+                Box(modifier = Modifier.fillMaxHeight().padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
+                    Box {
+                        Column(
+                            modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max).fillMaxHeight()
+                                // Le trait de l'actif : sur la ligne du bas, plus large que le nom.
+                                .drawBehind {
+                                    if (on) {
+                                        val more = 14.dp.toPx()
+                                        val h = 2.5.dp.toPx()
+                                        drawRect(accent, topLeft = Offset(-more, size.height - h), size = Size(size.width + 2 * more, h))
+                                    }
+                                }
+                                .clickable { if (on) menuOpen = true else if (idx == null) onOpenSpots() else onSelectIndex(idx) },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(name, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false, color = if (on) accent else idle)
+                            // La place de l'ancien trait : le nom reste à la même hauteur.
+                            Spacer(modifier = Modifier.height(5.5.dp))
+                        }
+                        if (MyPeaks.find(name) != null) Box(modifier = Modifier.align(Alignment.CenterEnd).offset(y = (-10).dp).size(5.dp).clip(CircleShape).background(Color(0xFF1E9E8A)))
                     }
-                    if (MyPeaks.find(name) != null) Box(modifier = Modifier.align(Alignment.TopEnd).size(5.dp).clip(CircleShape).background(Color(0xFF1E9E8A)))
                     if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
                 }
             }
