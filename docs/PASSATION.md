@@ -87,6 +87,10 @@ python3 -I planche.py out planche.jpg lacanau somo
 
 **La liste complète des tâches** : section 5 ci-dessous (ordre de priorité) et `docs/A_FAIRE.md` (détail, tableau appli / maquette). En cas de désaccord, ce fichier est le plus récent.
 
+## 31 décembre : APK 1029
+`unified` = `claude/loving-archimedes-odjqrg` = `f6a36dfb`, APK `surflog-apk-1029` (run n° 29, https://github.com/dontpanic34/SurfForecast/actions/runs/52883111492), demandé par lui. Contenu : vue 2D en estampe et bouton 2D / 3D ; note prévue relue dans les sessions ; nouvelles phrases ; huit spots replacés et huit orientations corrigées ; vue du ciel nette (photo IGN du spot ouvert, gardée sur le téléphone) ; vues de ville refaites et tournées au bon angle (Porspoder montre toujours le bourg). 312 tests, 0 échec. Rien vu sur téléphone. `web` inchangé.
+Todo ajoutées (non validées) : Litto3D, bouée dans la vue 3D, troisième vue en carte : voir `A_FAIRE.md` ; audits : `AUDITS.md`.
+
 ## 31 décembre : vue 2D codée, pas d'APK
 
 `claude/loving-archimedes-odjqrg` = `beed2e43` : bouton 2D / 3D et image fixe en estampe (`PrintScene.kt`, `Print2DView.kt`, `app/src/main/assets/estampe`). 305 tests passés, pas vu sur téléphone. `unified` et `web` inchangés ; prochain APK (1029) seulement sur son ordre. Les images se refabriquent avec `docs/maquettes/estampe/outils/appli.py`. Manque le parapluie sans planche.
@@ -97,7 +101,7 @@ python3 -I planche.py out planche.jpg lacanau somo
 - **Pics en double** : corrigé sur `claude/loving-archimedes-odjqrg`, testé ; pas sur le site ni dans l'APK. La capture du 30 reste inexpliquée.
 - **Lisibilité sur le sable et photo de secours** : faites sur la même branche, vérifiées en images, pas sur téléphone.
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; choix entre « D Fondu » et « E Aéré ».
-- Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
+- Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session (corrigé le 31 décembre) ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
 ## 30 décembre : APK 1028
 

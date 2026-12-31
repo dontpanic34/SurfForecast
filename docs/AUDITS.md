@@ -6,7 +6,7 @@ Première source : duckrew.com (mentions légales, version du 31 octobre 2026). 
 
 | Sujet | Ce qu'on a | Ce qu'ils citent | Audit à faire | État |
 |---|---|---|---|---|
-| Fonds marins près du bord | carte EMODnet ~115 m pour l'étude de marée | Litto3D (Shom/IGN, Licence Ouverte 2.0), EMODnet | Litto3D couvre-t-il les 9 spots sans réponse ? Hôte réseau à autoriser ? | à faire |
+| Fonds marins près du bord | carte EMODnet ~115 m pour l'étude de marée | Litto3D (Shom/IGN, Licence Ouverte 2.0), EMODnet | Litto3D (limite de la Charente-Maritime à l'Espagne, 2020-2022, bancs déplacés depuis) aide-t-il pour Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye ? Hôte réseau à autoriser ? | à faire |
 | Marée | api-maree.fr ; étude de la taille selon la marée (non vérifiée) | TICON-4 (CC BY 4.0), références altimétriques du Shom | comparer les heures et les hauteurs ; intérêt d'un calcul sans service extérieur | à faire |
 | Houle et vent | Open-Meteo (MFWAM, AROME) | Open-Meteo, ECMWF, archives Copernicus | les archives permettraient-elles de vérifier nos prévisions passées ? | à faire |
 | Bouées | bouées Candhis déjà dans l'appli (voir BOUEES_CANDHIS.md) | Candhis | comparer prévision et mesure sur plusieurs semaines | à faire |

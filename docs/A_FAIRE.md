@@ -5,6 +5,11 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 
+## Demandé le 31 décembre (rien de validé pour le code)
+- **Tester Litto3D (Shom/IGN) pour la marée et les spots rocheux** (Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye) : il couvre de la limite de la Charente-Maritime à l'Espagne (relevés 2020-2022) ; les bancs de sable ont bougé depuis ; accès à `diffusion.shom.fr` à autoriser.
+- **Bouée dans la vue 3D** : une bouée posée dans l'océan, correspondant à la bouée la plus proche du spot (`BuoyCatalog`, déjà dans l'appli). Un appui dessus affiche les infos de cette bouée. Visible seulement en vue du ciel. But : redonner une place aux infos de bouée. Maquette d'abord, puis son go.
+- **Troisième vue après 2D et 3D : une carte**, comme une carte météo, pour voir la houle arriver, avec des codes couleurs selon la taille. Maquette d'abord, puis son go. À étudier : source et volume des données (une grille de points), place du bouton (2D / 3D / Carte).
+
 ## Encart 3D : l'heure et le bouton 2D / 3D (30 décembre, image montrée, attend son accord)
 - Sa demande : l'heure ne doit plus ressembler à un bouton (« Montalivet à 16 h ») ; bouton 2D / 3D dans l'angle, la vue (Dune, Large, Bord) à sa gauche ; en 2D, des photos vues de la dune.
 - Aucune photo vue de la dune dans l'appli : seulement des vagues détourées vues de près et des plans d'eau (`bg_*.webp`).
@@ -42,7 +47,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 - **Pics en double** : corrigé sur `claude/loving-archimedes-odjqrg`, testé ; pas sur le site ni dans l'APK. La capture du 30 reste inexpliquée.
 - **Lisibilité sur le sable et photo de secours** : faites sur la même branche, vérifiées en images, pas sur téléphone.
 - **Webcam et haut de l'écran** (en cours avec lui) : colonne à droite, webcam réduite ; il a envoyé son propre rendu, maquette faite dessus (`docs/maquettes/nuit/gen100-haut-ecran.py`), bouton « Vue Dune », « 1/3 » remis. Vue semaine reprise à l'identique de sa capture. Fond unique essayé puis refusé : encarts gardés, tous à la même largeur, coins ronds ; semaine plus haute ; voile sur l'heure choisie dans le graphique. Pointillés des jours raccourcis. Il attend aussi : changement de jour au glissement, relié à la vue 3D (dans la maquette complète d'abord). Fait dans la maquette complète (`frise.js`), à essayer au doigt ; attend sa confirmation avant le code de l'appli. Maquette : remplissage sous la courbe du même bleu que la semaine, pas de colonne voilée, houle seule centrée, avec direction et degrés sous les kJ. Sa consigne : maquette complète d'abord ; il confirme ; puis code dans l'appli ; APK seulement sur son ordre. Frise qui glisse : ligne à minuit (jusqu'à 24 h), sans voile sur la courbe (il n'en veut pas), à juger au doigt. En attente de son go pour l'appli.
-- Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
+- Vu au passage, non corrigé : Android ne relit pas la note prévue d'une session (corrigé le 31 décembre, à vérifier sur téléphone) ; un vieil onglet du site peut réécrire le journal ; la période de la houle secondaire n'est pas convertie en période de pic.
 
 ## Priorité : houle secondaire et taille au bord (demande du 30 décembre)
 - Se renseigner (sources sérieuses) : la houle secondaire change-t-elle vraiment la taille des vagues surfées au bord ? Comment la combiner avec la primaire ?
