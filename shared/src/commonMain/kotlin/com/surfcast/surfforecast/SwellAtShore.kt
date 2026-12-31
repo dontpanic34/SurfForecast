@@ -66,7 +66,11 @@ object SwellAtShoreCalc {
 
     /** Type de spot par défaut : plage douce, sauf les fonds connus pour être plus raides. Modifiable dans la feuille. */
     fun defaultType(spotName: String): ShoreType = when (spotName) {
-        "Hossegor", "Seignosse", "Capbreton", "Anglet", "Tarnos", "Boucau" -> ShoreType.BARS
+        "Hossegor", "Seignosse", "Capbreton", "Anglet", "Tarnos", "Boucau",
+        // Les pics de ces plages reprennent leur type.
+        "Les Casernes", "Le Penon", "Les Bourdaines", "Les Estagnots", "Les Culs Nus", "La Gravière", "La Centrale", "Notre Dame",
+        "La Sud", "L'Estacade", "Le Prévent", "Santosha", "La Piste (VVF)", "Les Océanides", "La Digue (Tarnos)",
+        "Les Cavaliers", "La Barre", "Marinella", "Les Sables d'Or", "Le Club" -> ShoreType.BARS
         "Guéthary", "Mundaka", "Rodiles" -> ShoreType.REEF
         else -> ShoreType.GENTLE
     }

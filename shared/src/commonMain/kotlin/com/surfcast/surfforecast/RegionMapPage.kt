@@ -4,6 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -85,9 +87,10 @@ internal fun RegionMapPage(
 ) {
     BoxWithConstraints(modifier = Modifier.widthIn(max = 520.dp).fillMaxSize().background(MAP_BACK).clipToBounds()) {
         val w = maxWidth.value
-        val h = maxHeight.value
         val density = LocalDensity.current
         val spots = region.spots.sortedByDescending { it.latitude }
+        // Trop de spots pour l'écran (Landes) : la carte s'allonge et on la fait glisser, les noms ne se chevauchent pas.
+        val h = maxOf(maxHeight.value, 96f + 34f + (spots.size - 1) * 31f)
         val xs = spots.map { mercatorX(it.longitude) }
         val ys = spots.map { mercatorY(it.latitude) }
         val spanX = xs.max() - xs.min()
@@ -144,65 +147,69 @@ internal fun RegionMapPage(
         val labelY = spreadLabels(dots.map { it.y }, 31f, top, bottom)
         // Le bout droit du trait de chaque étiquette (au point, ou à la colonne).
         val ends = dots.map { if (column) dots.minOf { d -> d.x } else it.x }
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val u = 1.dp.toPx()
-            keys.forEach { key ->
-                val image = tiles[key] ?: return@forEach
-                val side = (world / n).toFloat() * u
-                val l = ((key.second / n - x0) * world).toFloat() * u
-                val t = ((key.third / n - y0) * world).toFloat() * u
-                drawImage(image, dstOffset = IntOffset(floor(l).toInt(), floor(t).toInt()), dstSize = IntSize(ceil(side).toInt() + 1, ceil(side).toInt() + 1))
-            }
-            drawRect(Brush.horizontalGradient(0f to Color(0x99062235), 0.6f to Color(0x33062235), 1f to Color.Transparent))
-            spots.forEachIndexed { i, spot ->
-                val dot = Offset(dots[i].x * u, dots[i].y * u)
-                val ly = labelY[i] * u
-                val end = ends[i] * u
-                if (abs(labelY[i] - dots[i].y) > 6f || dot.x - end > 6 * u) drawLine(Color(0x99FFFFFF), Offset(end - 8 * u, ly), dot, u)
-                val now = spotNow(spot.name)
-                if (now != null) {
-                    val wave = 48 * floatArrayOf(0.55f, 0.75f, 0.95f)[waveSizeStep(now.heightM)] * u
-                    drawLine(now.color, Offset(end - 111 * u, ly), Offset(end - 9 * u, ly), 2 * u, StrokeCap.Round)
-                    drawWave(end - 11 * u - wave, ly, wave, now.color, 1.8f * u)
+        Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+          Box(modifier = Modifier.fillMaxWidth().height(h.dp)) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val u = 1.dp.toPx()
+                keys.forEach { key ->
+                    val image = tiles[key] ?: return@forEach
+                    val side = (world / n).toFloat() * u
+                    val l = ((key.second / n - x0) * world).toFloat() * u
+                    val t = ((key.third / n - y0) * world).toFloat() * u
+                    drawImage(image, dstOffset = IntOffset(floor(l).toInt(), floor(t).toInt()), dstSize = IntSize(ceil(side).toInt() + 1, ceil(side).toInt() + 1))
                 }
-                val favorite = spot.name in favorites
-                val radius = (if (favorite) 6f else 4.5f) * u
-                drawCircle(if (favorite) Refonte.Favori else Color.White, radius, dot)
-                drawCircle(MAP_INK, radius, dot, style = Stroke(1.5f * u))
+                drawRect(Brush.horizontalGradient(0f to Color(0x99062235), 0.6f to Color(0x33062235), 1f to Color.Transparent))
+                spots.forEachIndexed { i, spot ->
+                    val dot = Offset(dots[i].x * u, dots[i].y * u)
+                    val ly = labelY[i] * u
+                    val end = ends[i] * u
+                    if (abs(labelY[i] - dots[i].y) > 6f || dot.x - end > 6 * u) drawLine(Color(0x99FFFFFF), Offset(end - 8 * u, ly), dot, u)
+                    val now = spotNow(spot.name)
+                    if (now != null) {
+                        val wave = 48 * floatArrayOf(0.55f, 0.75f, 0.95f)[waveSizeStep(now.heightM)] * u
+                        drawLine(now.color, Offset(end - 111 * u, ly), Offset(end - 9 * u, ly), 2 * u, StrokeCap.Round)
+                        drawWave(end - 11 * u - wave, ly, wave, now.color, 1.8f * u)
+                    }
+                    val favorite = spot.name in favorites
+                    val radius = (if (favorite) 6f else 4.5f) * u
+                    drawCircle(if (favorite) Refonte.Favori else Color.White, radius, dot)
+                    drawCircle(MAP_INK, radius, dot, style = Stroke(1.5f * u))
+                }
             }
-        }
 
-        val shadow = Shadow(Color.Black, Offset(0f, 2f), 10f)
-        val ink = base.merge(TextStyle(color = Color.White, shadow = shadow))
-        spots.forEachIndexed { i, spot ->
-            val favorite = spot.name in favorites
-            val now = spotNow(spot.name)
-            // Le nom et le vent, au bout du trait.
-            Row(
-                modifier = Modifier.anchor(ends[i] - 116f, labelY[i]).height(30.dp).clickable { onSpot(spot.name) },
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (stars) SpotStar(favorite, { onStar(spot.name) }, size = 15.dp, outline = Color.White)
-                Text(
-                    spot.name, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = nameMax.dp),
-                    style = ink.merge(TextStyle(fontSize = 13.sp, fontWeight = if (favorite) FontWeight.ExtraBold else FontWeight.Medium, color = if (favorite) Refonte.Favori else Color.White))
-                )
-                if (now != null) {
-                    Text(SurfUnitsHelper.formatWindValue(now.windKmh, windUnit), style = ink.merge(TextStyle(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)), modifier = Modifier.padding(start = 6.dp))
-                    Text(" " + SurfUnitsHelper.getWindUnitSymbol(windUnit), style = ink.merge(TextStyle(fontSize = 10.sp)))
-                    Box(modifier = Modifier.padding(horizontal = 3.dp)) { WindArrow(now.windFrom, now.windColor, 9.dp) }
-                    Text(SurfUnitsHelper.formatCardinalFr(compassOf(now.windFrom)), style = ink.merge(TextStyle(fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)))
+            val shadow = Shadow(Color.Black, Offset(0f, 2f), 10f)
+            val ink = base.merge(TextStyle(color = Color.White, shadow = shadow))
+            spots.forEachIndexed { i, spot ->
+                val favorite = spot.name in favorites
+                val now = spotNow(spot.name)
+                // Le nom et le vent, au bout du trait.
+                Row(
+                    modifier = Modifier.anchor(ends[i] - 116f, labelY[i]).height(30.dp).clickable { onSpot(spot.name) },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (stars) SpotStar(favorite, { onStar(spot.name) }, size = 15.dp, outline = Color.White)
+                    Text(
+                        spot.name, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = nameMax.dp),
+                        style = ink.merge(TextStyle(fontSize = 13.sp, fontWeight = if (favorite) FontWeight.ExtraBold else FontWeight.Medium, color = if (favorite) Refonte.Favori else Color.White))
+                    )
+                    if (now != null) {
+                        Text(SurfUnitsHelper.formatWindValue(now.windKmh, windUnit), style = ink.merge(TextStyle(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)), modifier = Modifier.padding(start = 6.dp))
+                        Text(" " + SurfUnitsHelper.getWindUnitSymbol(windUnit), style = ink.merge(TextStyle(fontSize = 10.sp)))
+                        Box(modifier = Modifier.padding(horizontal = 3.dp)) { WindArrow(now.windFrom, now.windColor, 9.dp) }
+                        Text(SurfUnitsHelper.formatCardinalFr(compassOf(now.windFrom)), style = ink.merge(TextStyle(fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)))
+                    }
+                }
+                // La hauteur au-dessus du trait ; toute la longueur du trait ouvre le spot.
+                Box(
+                    modifier = Modifier.anchor(ends[i] - 7f, labelY[i]).size(104.dp, 30.dp).clickable { onSpot(spot.name) }
+                ) {
+                    if (now != null) Text(
+                        heightText(now.heightM) + " m", style = ink.merge(TextStyle(fontSize = 13.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold)),
+                        modifier = Modifier.align(Alignment.TopStart).offset(y = (-2).dp)
+                    )
                 }
             }
-            // La hauteur au-dessus du trait ; toute la longueur du trait ouvre le spot.
-            Box(
-                modifier = Modifier.anchor(ends[i] - 7f, labelY[i]).size(104.dp, 30.dp).clickable { onSpot(spot.name) }
-            ) {
-                if (now != null) Text(
-                    heightText(now.heightM) + " m", style = ink.merge(TextStyle(fontSize = 13.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold)),
-                    modifier = Modifier.align(Alignment.TopStart).offset(y = (-2).dp)
-                )
-            }
+          }
         }
 
         Box(modifier = Modifier.fillMaxWidth().background(Refonte.fond().copy(alpha = 0.9f)).padding(horizontal = 6.dp, vertical = 8.dp)) {

@@ -59,5 +59,13 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Mes planches" to t("My boards", "Meine Boards", "Mijn boards", "Mis tablas"),
     "Ajouter une planche" to t("Add a board", "Board hinzufügen", "Board toevoegen", "Añadir una tabla"),
     "Actualiser" to t("Reload", "Neu laden", "Vernieuwen", "Recargar"),
-    "Plein écran" to t("Full screen", "Vollbild", "Volledig scherm", "Pantalla completa")
+    "Plein écran" to t("Full screen", "Vollbild", "Volledig scherm", "Pantalla completa"),
+    "Charente-Maritime" to t("Charente-Maritime", "Charente-Maritime", "Charente-Maritime", "Charente-Maritime"),
+    "Loire-Atlantique" to t("Loire-Atlantique", "Loire-Atlantique", "Loire-Atlantique", "Loire-Atlantique"),
+    "Morbihan" to t("Morbihan", "Morbihan", "Morbihan", "Morbihan"),
+    "Finistère" to t("Finistère", "Finistère", "Finistère", "Finistère"),
+    "Côtes-d'Armor" to t("Côtes-d'Armor", "Côtes-d'Armor", "Côtes-d'Armor", "Côtes-d'Armor"),
+    "Manche" to t("Manche", "Manche", "Manche", "Manche"),
+    "Normandie & Nord" to t("Normandy & North", "Normandie & Norden", "Normandië & Noorden", "Normandía y Norte"),
+    "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo")
 )

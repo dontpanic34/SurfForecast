@@ -44,15 +44,18 @@ class WeatherMarksTest {
             listOf("Montalivet", "Soulac", "Le Verdon", " LACANAU ", "Guéthary", "Mon pic").map { seaTown(it) })
     }
 
-    @Test fun les_41_spots_francais_ont_chacun_leur_vue_du_ciel_et_les_autres_pays_aucune() {
+    @Test fun quarante_et_un_spots_francais_ont_chacun_leur_vue_du_ciel_et_les_autres_pays_aucune() {
         val (france, others) = SurfDatabase.countries.partition { it.name == "France" }
         fun names(l: List<SurfCountryItem>) = l.flatMap { c -> c.regions.flatMap { r -> r.subRegions.flatMap { it.spots } } }
-        val towns = names(france).map { it.name to seaTown(it.name) }
+        // Les spots ajoutés le 31 décembre n'ont pas de photo.
+        val towns = names(france).map { seaTown(it.name) }.filter { it.isNotEmpty() }
+        assertEquals(127, names(france).size)
         assertEquals(41, towns.size)
-        assertEquals(emptyList(), towns.filter { it.second.isEmpty() })
-        assertEquals(41, towns.map { it.second }.toSet().size)
-        assertTrue(towns.all { (_, t) -> t.all { it in 'a'..'z' || it == '_' } })
+        assertEquals(41, towns.toSet().size)
+        assertTrue(towns.all { t -> t.all { it in 'a'..'z' || it == '_' } })
         assertEquals(emptyList(), names(others).filter { seaTown(it.name).isNotEmpty() }.map { it.name })
+        val all = SurfDatabase.getAllSpots().map { it.name.lowercase() }
+        assertEquals(all.size, all.toSet().size)
     }
 
     @Test fun les_directions_sont_en_abrege_sur_seize_points() {

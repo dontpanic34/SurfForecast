@@ -43,7 +43,8 @@ jobs:
         run: ./gradlew :shared:testAndroidHostTest
 
       - name: Build existing Android app (regression check)
-        run: ./gradlew :app:assembleDebug
+        # Hors web et unified (lancement à la main), on compile seulement : aucune APK n'est fabriquée.
+        run: ./gradlew ${{ (github.ref_name == 'web' || github.ref_name == 'unified') && ':app:assembleDebug' || ':app:compileDebugKotlin' }}
 
   # Site web : statique, installable depuis le navigateur (Safari « Sur l'écran d'accueil »).
   web:

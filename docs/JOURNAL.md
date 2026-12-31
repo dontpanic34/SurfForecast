@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Tous les spots français disponibles (31 décembre 2026)
+- 86 spots ajoutés (France : 41 → 127) : les 70 de la liste qui avaient une position, plus 16 des 49 situés sur un objet IGN. 33 restent sans position. Aucun spot retiré, renommé ni déplacé ; « Capbreton » inchangé ; favoris, sessions et réglages gardés (retrouvés par le nom). Détail, positions approchées et orientations à vérifier : `docs/SPOTS_AJOUTES.md`.
+- Orientations : limite terre-mer de l'IGN (1,2 km et 2,5 km), contrôlées sur la photo aérienne ; 18 lues sur la photo.
+- Tuiles : la « Bretagne » devient Morbihan et Finistère ; nouvelles : Charente-Maritime, Loire-Atlantique, Côtes-d'Armor, Manche, Normandie & Nord, Méditerranée.
+- Pour tenir avec ce nombre : carte d'une région qui s'allonge et glisse quand les noms ne tiennent pas ; page « Spots » chargée par lots de 25 ; « Où surfer ? » ne garde que des spots à 4 km au moins les uns des autres ; les pics de Hossegor, Seignosse, Anglet, Capbreton et Tarnos ont le type « bancs marqués » comme leur ville.
+- Sans rien pour les nouveaux spots : webcam, vue du ciel en 3D (pas de photo).
+- La vérification lancée à la main compile l'appli Android sans fabriquer d'APK.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Refonte graphique : lots 4, 5 et 6 réunis (31 décembre 2026)
 - En-tête : les 3 favoris avec les conditions de ce soir (lot 5) et un « + » par place libre (lot 4). Seuls les 3 premiers favoris sont lus : les 4e et 5e gardés en mémoire n'y remontent pas.
 - La vérification lancée à la main (`build-kmp.yml`) ne fabrique plus d'APK signée : elle ne le fait que sur `web` et `unified`.

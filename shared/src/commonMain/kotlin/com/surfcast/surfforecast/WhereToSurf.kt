@@ -69,6 +69,9 @@ object WhereToSurf {
     /** Spots gardés par zone : assez pour couvrir plusieurs orientations de plage sans tout interroger. */
     private const val PER_ZONE = 3
 
+    /** Deux pics voisins ont la même prévision : on ne garde qu'un spot par tranche de [MIN_GAP_KM] dans une zone. */
+    private const val MIN_GAP_KM = 4.0
+
     /** Heures de jour retenues pour noter une journée (le lever et le coucher exacts ne comptent pas ici). */
     private val DAY_HOURS = 7..19
 
@@ -83,8 +86,8 @@ object WhereToSurf {
     fun needsWhereToSurf(stars: List<Float?>): Boolean = stars.count { it != null && it < LOW_STARS } >= NEEDED_DAYS
 
     /**
-     * Les spots du catalogue à moins de [radiusKm] du point de départ, au plus [PER_ZONE] par zone (les plus proches d'abord), sans le spot
-     * de départ lui-même (l'appli le connaît déjà). Au plus [MAX_POINTS] au total.
+     * Les spots du catalogue à moins de [radiusKm] du point de départ, au plus [PER_ZONE] par zone (les plus proches d'abord, à
+     * [MIN_GAP_KM] au moins les uns des autres), sans le spot de départ lui-même (l'appli le connaît déjà). Au plus [MAX_POINTS] au total.
      */
     fun spotsAround(lat: Double, lon: Double, radiusKm: Int, excludeName: String?): List<ScanSpot> {
         val found = ArrayList<ScanSpot>()
@@ -94,7 +97,9 @@ object WhereToSurf {
                 .map { ScanSpot(it.name, sub.name, country.name, it.latitude, it.longitude, it.idealSwellDirection, distanceKm(lat, lon, it.latitude, it.longitude).roundToInt()) }
                 .filter { it.distanceKm <= radiusKm }
                 .sortedBy { it.distanceKm }
-                .take(PER_ZONE)
+                .fold(emptyList<ScanSpot>()) { kept, spot ->
+                    if (kept.size < PER_ZONE && kept.all { distanceKm(it.lat, it.lon, spot.lat, spot.lon) >= MIN_GAP_KM }) kept + spot else kept
+                }
                 .forEach { found.add(it) }
         }
         return found.sortedBy { it.distanceKm }.take(MAX_POINTS)
