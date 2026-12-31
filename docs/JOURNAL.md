@@ -1,6 +1,12 @@
 # Journal des modifications
 
 
+- Secteurs : houle comparée sur les 403 spots de France (208 différentes, provisoire), vent en attente. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Secteurs : comparaison refaite avec le calcul des fonds (Landes 30 → 14, Pays basque 19 → 11). Essai seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Capbreton vérifié (mesure et photo) : 290° retenu, pas encore dans l'appli. Houle comparée sur 99 jours : mêmes groupes. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Secteurs : comparaison de la houle reprise sur tous les spots placés (108), vent en attente. Aucun spot retiré. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Secteurs : images du découpage avec les noms connus du dépôt (la liste exacte de la maquette manque), Capbreton remesuré (290° proposé), vent non comparé (quota). Maquette et essais seulement. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+- Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Attend ses images. Aucun code. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette (gen53) : notre vague avec lèvre, gerbe d'écume et déroulé ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen54) : un pic qui s'ouvre des deux côtés, mousse haute au centre, voile d'embruns ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen55) : chiffres sur le sable dans l'ordre vent, houle, kJ (demande du propriétaire) ; artefact mis à jour.
@@ -930,3 +936,7 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 31 décembre : maquette carte Europe : « + » et étoile retirés, loupe gardée. Rien en ligne.
 - Maquette « spot sans webcam » de la vue Nouveau (`docs/refonte-suite/sans-webcam/`) : actuel et deux propositions. Image seulement, pas validée, rien codé.
 - Spot sans webcam : A validée avec « Où surfer » ; deuxième maquette (scène plus basse, A1 / A2), pas validée, rien codé.
+- Maquette de la bouée dans la vue du ciel (`docs/refonte-suite/bouee-3d/`) : bouée seule, puis fiche au toucher. Pas validée, rien codé.
+- Maquette de la bouée refaite à sa demande : minuscule, au loin, petite bulle au toucher ; prompt pour générer son image (`prompt.txt`). Pas validée, rien codé.
+- Maquette de la bouée : son image détourée (`bouee.png`) remplace le dessin provisoire. Pas validée, rien codé.
+- Bouée dans la vue du ciel : go sur la maquette ; codée (`bouee-3d.patch`), compilée et testée. Pas sur `unified`, pas en APK.

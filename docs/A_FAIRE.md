@@ -15,6 +15,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 - Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
 - Fait : premier essai sur la houle (MFWAM, 7 jours) : 96 spots essayés, 42 prévisions différentes. Reste : comparer le vent (service injoignable ce jour-là), le modèle long terme, puis proposer les spots gardés. Deux spots aux prévisions identiques peuvent casser différemment : le lui dire.
 - Maquette des secteurs refaite sans traits, envoyée : **pas encore validée**.
+- Découpage avec les noms envoyé (`secteurs/decoupage/`) : manque la liste exacte de la maquette. Vent à comparer. Capbreton : 290° retenu, à changer dans l'appli (encore 300°).
 
 ## À faire à la fin : infos privées (demandé le 31 décembre)
 
@@ -48,7 +49,7 @@ Liste à part des sujets à étudier (audits, non validés) : `docs/AUDITS.md`.
 
 ## Demandé le 31 décembre (rien de validé pour le code)
 - **Tester Litto3D (Shom/IGN) pour la marée et les spots rocheux** (Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye) : il couvre de la limite de la Charente-Maritime à l'Espagne (relevés 2020-2022) ; les bancs de sable ont bougé depuis ; accès à `diffusion.shom.fr` à autoriser.
-- **Bouée dans la vue 3D** : une bouée posée dans l'océan, correspondant à la bouée la plus proche du spot (`BuoyCatalog`, déjà dans l'appli). Un appui dessus affiche les infos de cette bouée. Visible seulement en vue du ciel. But : redonner une place aux infos de bouée. Maquette d'abord, puis son go.
+- **Bouée dans la vue 3D** : une bouée posée dans l'océan, correspondant à la bouée la plus proche du spot (`BuoyCatalog`, déjà dans l'appli). Un appui dessus affiche les infos de cette bouée. Visible seulement en vue du ciel. But : redonner une place aux infos de bouée. Go donné le 31 décembre ; code prêt (`docs/refonte-suite/bouee-3d/bouee-3d.patch`), pas en APK : attend son accord.
 - **Troisième vue après 2D et 3D : une carte**, comme une carte météo, pour voir la houle arriver, avec des codes couleurs selon la taille. Maquette d'abord, puis son go. À étudier : source et volume des données (une grille de points), place du bouton (2D / 3D / Carte).
 
 ## Encart 3D : l'heure et le bouton 2D / 3D (30 décembre, image montrée, attend son accord)
