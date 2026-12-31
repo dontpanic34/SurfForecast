@@ -38,6 +38,7 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 - Bouée dans la vue 3D (vue du ciel), infos au toucher.
 - Troisième vue « Carte » : la houle arriver, couleurs selon la taille.
 - Parapluie sans planche dans le dessin 2D (planche d'image à fournir).
+- Refaire la pluie.
 
 ## 6. À étudier (`AUDITS.md`)
 - Litto3D (marée, spots rocheux), précision des prévisions contre les bouées, marées, vent mesuré, mentions des sources, vues Espagne et Portugal.
