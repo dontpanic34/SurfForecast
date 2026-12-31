@@ -49,13 +49,23 @@ class WeatherMarksTest {
         fun names(l: List<SurfCountryItem>) = l.flatMap { c -> c.regions.flatMap { r -> r.subRegions.flatMap { it.spots } } }
         // Les spots ajoutés les 31 décembre n'ont pas de photo.
         val towns = names(france).map { seaTown(it.name) }.filter { it.isNotEmpty() }
-        assertEquals(403, names(france).size)
+        assertEquals(393, names(france).size)
         assertEquals(41, towns.size)
         assertEquals(41, towns.toSet().size)
         assertTrue(towns.all { t -> t.all { it in 'a'..'z' || it == '_' } })
         assertEquals(emptyList(), names(others).filter { seaTown(it.name).isNotEmpty() }.map { it.name })
         val all = SurfDatabase.getAllSpots().map { it.name.lowercase() }
         assertEquals(all.size, all.toSet().size)
+    }
+
+    @Test fun un_doublon_retire_ne_se_retrouve_plus_et_son_voisin_reste() {
+        // Un favori resté sur un de ces noms : la recherche répond « rien » (jamais une erreur) et l'appli montre un autre spot.
+        val retires = listOf("Lacanau Sud", "La Garonne", "L'Horizon", "Biscarrosse Plage Nord", "Biscarrosse Plage Sud",
+            "Cap de l'Homy", "La Lette Blanche", "Soustons Plage", "Les Allassins", "Les Conches")
+        assertTrue(retires.all { SurfDatabase.findSpotByName(it) == null && seaTown(it).isEmpty() })
+        val gardes = listOf("Lacanau", "Le Truc Vert", "Biscarrosse", "Vielle-Saint-Girons", "Arnaoutchot (Arna)", "Les Sablères",
+            "Vert Bois", "Longeville", "Les Bourdaines", "Les Estagnots")
+        assertTrue(gardes.all { SurfDatabase.findSpotByName(it) != null })
     }
 
     @Test fun les_directions_sont_en_abrege_sur_seize_points() {

@@ -13,7 +13,7 @@
 - Vérifier la fluidité sur téléphone des cartes chargées (Landes, Finistère Sud, Pays basque).
 
 ## Spots ajoutés le 31 décembre (`docs/SPOTS_AJOUTES.md`)
-- Alléger la liste (doublons probables : Tarnos, Boucau et La Digue ; Biscarrosse et ses deux plages).
+- Alléger la liste, suite (10 doublons retirés le 31 décembre) : doublons douteux et ceux du Pays basque, voir `docs/TRI_SPOTS.md` (branche `claude/elegant-franklin-gjwm1y`).
 - Placer les 33 spots restants du premier ajout s'ils ne sont pas venus avec la liste complète.
 - Voir dans l'appli les 17 vues 3D refaites (positions et orientations corrigées le 31 décembre).
 - Vérifier sur téléphone la carte des Landes et la marée en Méditerranée (estimée).

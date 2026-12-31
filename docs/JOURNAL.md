@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Dix doublons retirés (31 décembre 2026)
+- France : 403 → 393 spots. Retirés, avec l'accord du propriétaire : Lacanau Sud, La Garonne, L'Horizon, Biscarrosse Plage Nord, Biscarrosse Plage Sud, Cap de l'Homy, La Lette Blanche, Soustons Plage, Les Allassins, Les Conches. Voisin gardé pour chacun : `docs/SPOTS_AJOUTES.md`.
+- Tous dataient du jour même, jamais publiés. Un favori sur un de ces noms n'est plus trouvé : l'appli montre alors le premier spot de la liste (code relu, test ajouté pour la recherche du nom).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation et tests : intégration continue lancée, résultat à noter.
+
 ## Positions et orientations des spots de France corrigées (31 décembre 2026)
 - Demande du propriétaire. Les 403 spots mesurés sur le trait de côte de l'IGN et regardés sur la photo aérienne : 98 déplacés, 109 orientations changées. Angles recoupés avec les mesures de la session du tri (`expositions.csv`). Tableaux, méthode et cas incertains : `docs/SPOTS_AJOUTES.md` ; mesure à relancer avec `scripts/spots/mesure.py`.
 - La Sud : 288 m plus au sud-ouest, sur la plage face à la Fédération française de surf, au nord de la digue ; 285° → 290°. Notre Dame : entre La Sud et la digue, 270° → 290°. Capbreton : sur le sable (203 m), 300° → 285° (mesuré 287°).

@@ -4,6 +4,23 @@
 
 Les tables ci-dessous donnent les valeurs après la correction du 31 décembre. « vérifiée » = position approchée à l'origine, gardée car sur la bonne plage ; « déplacée » = voir la section suivante ; « (photo) » = orientation lue sur la photo, le trait de côte étant faussé par une jetée ou une embouchure.
 
+## Doublons retirés (31 décembre 2026) : 403 → 393 spots en France
+
+Accord du propriétaire, d'après le tri à quatre critères (`docs/TRI_SPOTS.md`, branche `claude/elegant-franklin-gjwm1y`). Ces 10 spots, ajoutés le jour même, n'ont jamais été dans une version publiée ; ils restent cités dans les tables plus bas, qui gardent l'historique. Total par région aujourd'hui : Gironde 22, Landes 34, Charente-Maritime 26, Vendée 27, les autres sans changement.
+
+| Retiré | Voisin gardé |
+|---|---|
+| Lacanau Sud | Lacanau |
+| La Garonne | Le Truc Vert |
+| L'Horizon | Le Truc Vert |
+| Biscarrosse Plage Nord | Biscarrosse |
+| Biscarrosse Plage Sud | Biscarrosse |
+| Cap de l'Homy | Vielle-Saint-Girons |
+| La Lette Blanche | Arnaoutchot (Arna) |
+| Soustons Plage | Les Sablères |
+| Les Allassins | Vert Bois |
+| Les Conches | Longeville |
+
 ## Correction des positions et des orientations (31 décembre 2026)
 
 Les 403 spots de France ont été mesurés sur le trait de côte de l'IGN (`limite_terre_mer`, haut de plage) sur 300 m, 600 m, 1,2 km et 2,4 km, puis regardés un par un sur la photo aérienne. 98 spots déplacés, 109 orientations changées (scripts : `scripts/spots/`).
