@@ -31,6 +31,7 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #modes{position:absolute;bottom:50px;left:0;right:0;display:none;flex-direction:column;overflow:hidden}
 #modes button{height:40px;font-size:14px;font-weight:700}
 #modes button.on{background:linear-gradient(#0e6f82cc,#062235)}
+#zoom{position:absolute;right:8px;top:104px;width:42px;height:42px;border-radius:21px;background:#0a1c2ae6;border:1px solid #2a5566;font-size:14px;font-weight:800}
 #speed{font-size:14px;font-weight:800;width:30px;height:40px;flex:none;margin:0 -4px}
 #worth{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;text-align:left;width:100%}
 #worth small{display:block;font-size:13px;font-weight:700;color:#2BD47A}
@@ -49,6 +50,7 @@ input[type=range]{width:100%;accent-color:#27c5e8;height:24px}
 </style></head><body><div id="app">
 <canvas id="c"></canvas>
 <div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><button id="close" aria-label="Revenir à l'Europe">✕</button></div><div id="days"></div></div>
+<button id="zoom" aria-label="Zoom">x1</button>
 <div id="bottom">
 <div id="row"><div id="tools"></div><div id="mode"><div id="modes" class="panel"></div><button id="modebtn" class="panel" aria-haspopup="true"></button></div><div id="legend" class="panel"></div></div>
 <button id="worth" class="panel"></button>
@@ -96,7 +98,7 @@ function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);if(x
 // spots repères de la vue Europe : nom, lat, lon, décalage (x, y), alignement, spot dont on lit les prévisions si différent
 const REPERES=[
 ["La Torche",47.84,-4.35,8,0,"left"],["Lacanau",45.0,-1.2,8,0,"left"],["Zarautz",43.29,-2.17,0,14,"center"],
-["Pantín",43.64,-8.11,0,14,"center"],["Peniche",39.34,-9.36,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
+["Pantín",43.53,-8.09,0,14,"center"],["Peniche",39.34,-9.36,8,0,"left"],["Sagres",37.01,-8.94,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
 function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));for(const[n,lat,lon,dx,dy,al,src]of REPERES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<125||y>H-110)continue;g.fillStyle="#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.stroke();
 const d=DATA.s[src||n],v=MODES[mode].fmt(mode=="houle"?d[0][i]:mode=="vent"?d[1][i]:sample(PG,lat,lon,t));
 if(al=="center"){text(n,x+dx,y+dy+4,12,700,"#fff",al);text(v,x+dx,y+dy+18,14,800,"#fff",al)}else{const w=text(n,x+dx,y+dy+4,12,700);g.font="800 14px X";if(x+dx+w+4+g.measureText(v).width>W-44)text(v,x+dx,y+dy+18,14,800);else text(v,x+dx+w+4,y+dy+4,14,800)}}}
@@ -130,7 +132,7 @@ const imgs={};for(const z in TILES){imgs[z]=TILES[z].map(([x,y,src])=>{const i=n
 const Z0=5,xs=TILES[Z0].map(t=>t[0]),ys=TILES[Z0].map(t=>t[1]),x0=Math.min(...xs),y0=Math.min(...ys),mw=(Math.max(...xs)-x0+1)*256,mh=(Math.max(...ys)-y0+1)*256;
 const mask=document.createElement("canvas");mask.width=mw;mask.height=mh;
 async function buildMask(){const m=mask.getContext("2d",{willReadFrequently:true});for(const t of imgs[Z0]){await t.i.decode();m.drawImage(t.i,(t.x-x0)*256,(t.y-y0)*256)}
-const d=m.getImageData(0,0,mw,mh),a=d.data,sea=new Uint8Array(mw*mh);for(let i=0;i<sea.length;i++){const k=i*4;sea[i]=a[k+2]>a[k]+10&&a[k]<115?1:0}
+const d=m.getImageData(0,0,mw,mh),a=d.data,sea=new Uint8Array(mw*mh);for(let i=0;i<sea.length;i++){const k=i*4;sea[i]=a[k+2]>a[k]+10&&a[k+2]>a[k+1]-4&&a[k]<115?1:0}
 const seen=new Uint8Array(sea.length),st=new Int32Array(sea.length);for(let i=0;i<sea.length;i++){if(seen[i])continue;const v=sea[i];let n=0,p=0;st[n++]=i;seen[i]=1;while(p<n){const q=st[p++],x=q%mw;for(const r of[x>0?q-1:-1,x<mw-1?q+1:-1,q-mw,q+mw])if(r>=0&&r<sea.length&&!seen[r]&&sea[r]==v){seen[r]=1;st[n++]=r}}if(n<260)for(let j=0;j<n;j++)sea[st[j]]=1-v}
 for(let i=0;i<sea.length;i++){a[i*4+3]=sea[i]?255:0}m.putImageData(d,0,0);seaData=d.data}
 const sw=document.createElement("canvas"),small=document.createElement("canvas");
@@ -152,8 +154,8 @@ const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos
 g.globalAlpha=alpha;g.drawImage(sw,0,0);g.globalAlpha=1}
 function text(t,x,y,size,weight,color,align){g.font=`${weight} ${size}px X`;g.textAlign=align||"left";g.lineWidth=3.5;g.strokeStyle="#06202ccc";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=color||"#fff";g.fillText(t,x,y);return g.measureText(t).width}
 const WAVE=new Path2D("M0 0 C14 0 20 -18 34 -19 C42 -20 48 -14 45 -9 C43 -13 36 -13 36 -8 C36 -3 41 0 48 0");
-function drawSpots(t,lv){const list=SPOTS.filter(s=>lv==2||s[4]==1).map(s=>({s,p:toScreen(s[1],s[2])})).filter(o=>o.p[0]>-20&&o.p[0]<W+90&&o.p[1]>110&&o.p[1]<H).sort((a,b)=>a.p[1]-b.p[1]);
-let prev=-99;for(const{s,p}of list){const[x,y]=p,fav=s[7];let ly=y;if(y-prev<29){if(lv==1)continue;ly=prev+29}prev=ly;const c=cond(s,t),k=c.h<1.5?.55:c.h<2.8?.75:.95,x1=x-79;
+function drawSpots(t,lv){const list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>({s,p:toScreen(s[1],s[2])})).filter(o=>o.p[0]>-20&&o.p[0]<W+90&&o.p[1]>110&&o.p[1]<H).sort((a,b)=>lv==2?a.p[1]-b.p[1]:(b.s[7]|0)-(a.s[7]|0)||a.s[4]-b.s[4]||a.p[1]-b.p[1]);
+let prev=-99;const posés=[];for(const{s,p}of list){const[x,y]=p,fav=s[7];let ly=y;if(lv==2){if(y-prev<29)ly=prev+29;prev=ly}else{if(posés.some(q=>Math.abs(q[0]-x)<135&&Math.abs(q[1]-y)<31))continue;posés.push([x,y])}const c=cond(s,t),k=c.h<1.5?.55:c.h<2.8?.75:.95,x1=x-79;
 if(ly-y>5){g.strokeStyle="#fff9";g.lineWidth=1;g.beginPath();g.moveTo(x-8,ly);g.lineTo(x,y);g.stroke()}
 g.save();g.translate(x-11-48*k,ly);g.scale(k,k);g.globalAlpha=.35;g.fillStyle=c.col;g.fill(WAVE);g.globalAlpha=1;g.strokeStyle=c.col;g.lineWidth=2/k;g.lineCap="round";g.stroke(WAVE);g.restore();
 g.strokeStyle=c.col;g.lineWidth=2;g.beginPath();g.moveTo(x1,ly);g.lineTo(x-9,ly);g.stroke();text(fr(c.h)+" m",x1+1,ly-6,14,800);
@@ -164,7 +166,10 @@ const ranking=t=>SPOTS.map(s=>({s,c:cond(s,t)})).filter(o=>o.s[5]==country()).so
 function nearest(){let best,bd=1e9;for(const s of SPOTS){const d=(wx(s[2])-view.x)**2+(wy(s[1])-view.y)**2;if(d<bd){bd=d;best=s}}return best}
 const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in CENTERS){const c=CENTERS[n],d=(wx(c[1])-view.x)**2+(wy(c[0])-view.y)**2;if(d<bd){bd=d;k=n}}return k};
 let last=performance.now(),uiKey="";
-function ui(){const lv=level(),t=day*24+hour,title=lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
+const step=()=>view.z<5.6?1:view.z<7.3?2:view.z<8.6?3:4;
+function zoomStep(){$("sheet").style.display="none";const n=step();if(n==4)return HOME();if(n==1){const c=CENTERS[country()];return fly(wx(c[1]),wy(c[0]),c[2])}// vise le favori le plus proche du centre s'il est à l'écran, sinon le spot le plus proche
+const s=SPOTS.filter(o=>{if(!o[7])return false;const[x,y]=toScreen(o[1],o[2]);return x>0&&x<W&&y>0&&y<H}).sort((a,b)=>Math.hypot(wx(a[2])-view.x,wy(a[1])-view.y)-Math.hypot(wx(b[2])-view.x,wy(b[1])-view.y))[0]||nearest();if(n==3)return goRegion(s);fly(wx(s[2])-60/(256*2**7.8),wy(s[1]),7.8)}
+function ui(){$("zoom").textContent="x"+step();const lv=level(),t=day*24+hour,title=lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
 const key=[lv,title,day,hr,playing].join();if(key==uiKey)return;uiKey=key;
 $("title").textContent=title;$("back").style.visibility=lv?"visible":"hidden";$("legend").style.visibility=$("mode").style.visibility=lv?"hidden":"visible";if(lv)$("modes").style.display="none";
 [...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
@@ -200,10 +205,11 @@ $("range").oninput=e=>{hour=+e.target.value;playing=false};
 DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d;if(i>4)b.className="far";b.onclick=()=>{day=i};$("days").appendChild(b)});
 const icon=(p,c)=>`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="${c||"#fff"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 $("tools").innerHTML=`<button aria-label="Rechercher">${icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>')}</button><button aria-label="Favoris">${icon('<path d="M12 3l2.7 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.3 9.4l6-.8z"/>',"#FFD21F")}</button><button aria-label="Ajouter mon pic">${icon('<path d="M12 5v14M5 12h14"/>')}</button>`;
+$("zoom").onclick=zoomStep;
 // glisser, pincer, toucher, molette
 const pts=new Map;let moved=0,pinch=null;
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-function zoomAt(px,py,z){z=Math.max(4.1,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
+function zoomAt(px,py,z){z=Math.max(4.6,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
 function clamp(){view.x=Math.max(wx(-20),Math.min(wx(6),view.x));view.y=Math.max(wy(56),Math.min(wy(28),view.y))}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display="none"};
 cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const old=pts.get(e.pointerId),p=rel(e);pts.set(e.pointerId,p);
