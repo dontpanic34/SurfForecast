@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Parapluie sans planche (dessin 2D) : prompt de la planche d'images et image de référence dans `docs/refonte-suite/parapluie/`. Attend ses images. Aucun code. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette (gen53) : notre vague avec lèvre, gerbe d'écume et déroulé ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen54) : un pic qui s'ouvre des deux côtés, mousse haute au centre, voile d'embruns ; artefact mis à jour. Vérifié en navigateur seulement.
 - Maquette (gen55) : chiffres sur le sable dans l'ordre vent, houle, kJ (demande du propriétaire) ; artefact mis à jour.

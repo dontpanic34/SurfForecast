@@ -2,6 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Parapluie sans planche (vue 2D estampe)
+Prompt et image de référence dans `docs/refonte-suite/parapluie/`. On attend les images du propriétaire. Maquette seulement, aucun code.
+
 ## Spot sans webcam (vue Nouveau)
 Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **Pas validée**, rien codé. À demander : A ou B, et faut-il « Où surfer » dans ces boutons.
 
