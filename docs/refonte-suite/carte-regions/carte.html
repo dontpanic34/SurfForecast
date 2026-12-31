@@ -164,64 +164,32 @@ function grouper(){
     }}
   racines=u;
 }
-/* ---------- Dessin C : une pastille par spot, en escalier de part et d'autre de la côte ----------
-   Chaque pastille prend, côté mer de préférence, la place libre la plus proche de la hauteur de son point, sans toucher
-   une autre pastille, un point de la plage ni un trait. Seul ce qui n'entre nulle part est regroupé. On ne recalcule
-   qu'à l'arrêt ou après un changement de zoom net : pendant le geste, les pastilles suivent la carte. */
+/* ---------- Dessin C : une pastille par spot, n'importe où il y a de la place (mer comme terre) ----------
+   Trait de longueur et d'angle libres jusqu'au point. Aucune pastille n'en touche une autre ni ne cache un point, aucun trait
+   n'en croise un autre ni ne traverse une pastille. Un groupe seulement si aucune place n'existe. Au recalcul, chaque
+   pastille préfère rester où elle était ; entre deux recalculs, elle suit la carte. */
 let plan=null; const gabarit=new Map();
 function largeurC(n){
   const k=n.pid+(favoris.includes(n.m[0].n)?'f':''); let w=gabarit.get(k);
   if(!w){const p={el:document.createElement('button')};p.el.style.visibility='hidden';boite.append(p.el);habiller(p,n);w=p.w;p.el.remove();gabarit.set(k,w)}
   return w;
 }
-const coupe=(a,b)=>{const o=(x1,y1,x2,y2,x,y)=>Math.sign((x2-x1)*(y-y1)-(y2-y1)*(x-x1));
-  return o(a[0],a[1],a[2],a[3],b[0],b[1])*o(a[0],a[1],a[2],a[3],b[2],b[3])<0&&o(b[0],b[1],b[2],b[3],a[0],a[1])*o(b[0],b[1],b[2],b[3],a[2],a[3])<0};
-function traverse(g,q){ // le trait g passe-t-il dans le rectangle q
-  const {x,y,w}=q; return [[x,y-13,x+w,y-13],[x,y+13,x+w,y+13],[x,y-13,x,y+13],[x+w,y-13,x+w,y+13]].some(c=>coupe(g,c));
+// Bout du trait sur la pastille (centre x..x+w, y) la plus proche du point (ax, ay).
+function attache(ax,ay,x,y,w){
+  if(ax<x)return [x,y]; if(ax>x+w)return [x+w,y];
+  return [borne(ax,x+13,x+w-13),ay<y?y-13:y+13];
 }
-function essayer(u,pts,ordre){
-  const e=ech(V.z), ecran=(x,y)=>[(x-V.x)*e+W/2,(y-V.y)*e+milieu()], poses=[];
-  for(const n of [...u].sort((a,b)=>(b.g-a.g)||ordre(a,b,u))){
-    const [sx,sy]=ecran(n.x,n.y), w=largeurC(n); let mieux=null;
-    for(const c of [-1,1])for(let k=0;k<=32;k++){
-      const yy=sy+(k%2?(k+1)/2:-k/2)*13.5, cout=Math.abs(yy-sy)+(c>0?12:0); if(mieux&&cout>=mieux.cout)continue;
-      if(yy-13<HAUT+3||yy+13>H-BAS-3)continue;
-      const ym=V.y+(yy-milieu())/e, b=bord(ym-15/e,ym+15/e,c), bx=b==null?sx:(b-V.x)*e+W/2;
-      const x=c<0?Math.min(bx,sx)-13-w:Math.max(bx,sx)+13; if(x<6||x+w>W-6)continue;
-      const g=[sx,sy,c<0?x+w:x,yy], q={x,y:yy,w};
-      if(poses.some(p=>x<p.q.x+p.q.w+3&&p.q.x<x+w+3&&Math.abs(yy-p.q.y)<27.5))continue;
-      if(pts.some(([px,py])=>px>x-4&&px<x+w+4&&Math.abs(py-yy)<16))continue;
-      if(poses.some(p=>coupe(g,p.g)||traverse(g,p.q)||traverse(p.g,q)))continue;
-      mieux={cout,c,q,g};
-    }
-    if(!mieux)return n;
-    n.cote=mieux.c; n.dx=mieux.q.x-sx; n.dy=mieux.q.y-sy; poses.push(mieux);
-  }
-  return null;
+// Sans rien allouer : ces deux tests sont appelés des millions de fois.
+function coupe(a,b,c,d,e,f,g,h){
+  const x=c-a,y=d-b,X=g-e,Y=h-f;
+  return (x*(f-b)-y*(e-a))*(x*(h-b)-y*(g-a))<0&&(X*(b-f)-Y*(a-e))*(X*(d-f)-Y*(c-e))<0;
 }
-function unite(m){const s=m[m.length>>1];return {m,pid:m.length>1?'c'+m[0].i+'-'+m.at(-1).i:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:m.some(garde),z:V.z}}
-// Trois ordres de pose : du nord au sud, du sud au nord, les plus serrés d'abord.
-const ORDRES=[(a,b)=>a.cle-b.cle,(a,b)=>b.cle-a.cle,(a,b,u)=>{const p=n=>Math.min(...u.filter(m=>m!==n).map(m=>Math.hypot(m.x-n.x,m.y-n.y)));return p(a)-p(b)}];
-function calculerC(){
-  const e=ech(V.z), pts=[], zone=vol?.c??zoneCourante(); let u=[];
-  for(const s of S){const x=(s.x-V.x)*e+W/2,y=(s.y-V.y)*e+milieu(); if(x<4||x>W-4||y<HAUT+14||y>H-BAS-14)continue; pts.push([x,y]);if(s.zone==zone)u.push(unite([s]))}
-  for(let tour=0;tour<90;tour++){
-    let rate=null;for(const o of ORDRES){rate=essayer(u,pts,o);if(!rate)break} if(!rate)break;
-    // Le spot qui n'entre pas rejoint son plus proche voisin ; un favori ou le meilleur spot reste seul.
-    const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), libres=u.filter(n=>!n.g);
-    const q=rate.g?libres.sort((a,b)=>d(a,rate)-d(b,rate))[0]:rate; if(!q){u=u.filter(n=>n!==rate);continue}
-    const v=libres.filter(n=>n!==q).sort((a,b)=>d(a,q)-d(b,q))[0];
-    if(!v){u=u.filter(n=>n!==q);continue}
-    u=u.filter(n=>n!==q&&n!==v); u.push(unite([...q.m,...v.m].sort((a,b)=>a.i-b.i))); u.sort((a,b)=>a.cle-b.cle);
-  }
-  return u.filter(n=>n.cote);
-}
-function visiblesC(){
-  const repos=!doigts.size&&!vol&&!elan;
-  if(!plan||Math.abs(V.z-plan.z)>.25||(repos&&(plan.x!=V.x||plan.y!=V.y||plan.z!=V.z||plan.w!=W||plan.h!=H))){
-    const u=calculerC(); plan={x:V.x,y:V.y,z:V.z,w:W,h:H,u};
-  }
-  return plan.u;
+function traverse(g,q){ // le trait g passe-t-il dans la pastille q
+  const x0=q.x-1,x1=q.x+q.w+1,y0=q.y-14,y1=q.y+14,ax=g[0],ay=g[1],dx=g[2]-ax,dy=g[3]-ay;
+  if((ax<x0&&g[2]<x0)||(ax>x1&&g[2]>x1)||(ay<y0&&g[3]<y0)||(ay>y1&&g[3]>y1))return false;
+  // Les quatre coins du même côté de la droite : le trait passe à côté.
+  const a=dx*(y0-ay)-dy*(x0-ax),b=dx*(y0-ay)-dy*(x1-ax),c=dx*(y1-ay)-dy*(x0-ax),d=dx*(y1-ay)-dy*(x1-ax);
+  return !((a>0&&b>0&&c>0&&d>0)||(a<0&&b<0&&c<0&&d<0));
 }
 // Bord de la plage (mercator) sur la hauteur d'une pastille : sens -1, le point le plus à l'ouest ; 1, le plus à l'est.
 function bord(y0,y1,sens){
@@ -229,6 +197,87 @@ function bord(y0,y1,sens){
   for(let i=0;i<COTE.length-1;i++){const a=COTE[i],b=COTE[i+1];if(b.y<y0||a.y>y1)continue;
     for(const y of [Math.max(a.y,y0),Math.min(b.y,y1)])voir(a.x+(b.x-a.x)*(b.y==a.y?0:(y-a.y)/(b.y-a.y)))}
   return m;
+}
+// À une hauteur donnée, à gauche (mer) ou à droite (terre), la pastille se met au plus près de la côte ou plus loin ; à défaut de place, contre le bord de l'écran, sans jamais cacher un point. Sans côte à cette hauteur,
+// elle est libre et se place près de son point.
+const tient=(n,x,y,ctx)=>x>=6&&x<=W-6-n.w&&y>=HAUT+16&&y<=H-BAS-16&&!(x+n.w>W-62&&y>H-BAS-32)&&!ctx.pts.some(([px,py])=>px>x-4&&px<x+n.w+4&&Math.abs(py-y)<15.5);
+function poserX(n,y,c,ctx){
+  const w=n.w,xm=W-6-w,libre=x=>tient(n,x,y,ctx);
+  const ym=V.y+(y-milieu())/ech(V.z),dy=15/ech(V.z),b=bord(ym-dy,ym+dy,c),bx=b==null?null:(b-V.x)*ech(V.z)+W/2;
+  const vise=bx==null?n.ecran[0]+(c<0?-22-w:22):c<0?bx-14-w:bx+14, xs=[];
+  // près de la côte d'abord, puis de plus en plus loin jusqu'au bord de l'écran
+  for(const x of [vise,vise+c*36,vise+c*80,vise+c*135,c<0?n.ecran[0]-14-w:n.ecran[0]+14,c<0?6:xm]){const k=borne(x,6,xm);if(libre(k)&&!xs.some(o=>Math.abs(o-k)<12))xs.push(k)}
+  return xs;
+}
+// Toutes les places possibles d'une pastille : une hauteur tous les 7 px, à gauche (mer) et à droite (terre).
+function places(n,ctx){
+  const [ax,ay]=n.ecran, l=[];
+  const ajouter=(x,y)=>{const [bx,by]=attache(ax,ay,x,y,n.w),d=Math.hypot(bx-ax,by-ay); if(d<10)return;
+    l.push({q:{x,y,w:n.w},g:[ax,ay,bx,by],base:d+d*d/400+((x+n.w/2<ax?-1:1)!=n.prefere?25:0)+(n.avant?1.5*Math.hypot(x-n.avant[0],y-n.avant[1]):0),
+      bb:[Math.min(x,bx,ax)-3,Math.max(x+n.w,bx,ax)+3,Math.min(y-14,ay,by),Math.max(y+14,ay,by)]});};
+  for(let y=HAUT+16;y<=H-BAS-16;y+=7)for(const c of [-1,1])for(const x of poserX(n,y,c,ctx))ajouter(x,y);
+  if(n.avant){const [x,y]=n.avant;if(tient(n,x,y,ctx))ajouter(x,y)}           // rester exactement où elle était
+  return l.sort((a,b)=>a.base-b.base);
+}
+// Gêne entre deux pastilles : recouvrement, traits croisés, trait sur une pastille.
+const gene=(a,b)=>a.bb[0]>b.bb[1]||b.bb[0]>a.bb[1]||a.bb[2]>b.bb[3]||b.bb[2]>a.bb[3]?0:(a.q.x<b.q.x+b.q.w+3&&b.q.x<a.q.x+a.q.w+3&&Math.abs(a.q.y-b.q.y)<27?3:0)+(coupe(...a.g,...b.g)?1:0)+(traverse(a.g,b.q)?1:0)+(traverse(b.g,a.q)?1:0);
+// Recherche : chaque pastille gênée prend la place la moins gênée ; une gêne qui dure pèse de plus en plus lourd.
+// Renvoie la pastille qui ne tient pas, sinon null. Reproductible (pas de hasard libre).
+function disposer(u,ctx){
+  const N=u.length; if(!N)return null;
+  const P=u.map(n=>places(n,ctx)), sans=u.find((n,i)=>!P[i].length); if(sans)return sans;
+  const poids=u.map(()=>Array(N).fill(300)), pos=Array(N).fill(null);
+  let g=1; const alea=()=>(g=g*16807%2147483647)/2147483647, t0=performance.now();
+  const choisir=i=>{let best=null,bv=Infinity;
+    for(const k of P[i]){if(k.base>=bv)break; let v=k.base*(1+alea()*.15);
+      for(let o=0;o<N&&v<bv;o++)if(o!==i&&pos[o]){const t=gene(k,pos[o]);if(t)v+=t*poids[i][o]}
+      if(v<bv){bv=v;best=k}}
+    pos[i]=best};
+  const ordre=u.map((n,i)=>i).sort((a,b)=>u[a].ecran[1]-u[b].ecran[1]);
+  ordre.forEach(choisir);
+  let fautifs=[];
+  for(let tour=0;tour<ctx.tours&&(tour<6||performance.now()-t0<ctx.delai);tour++){
+    const f=new Set();
+    for(let i=0;i<N;i++)for(let o=i+1;o<N;o++)if(gene(pos[i],pos[o])){f.add(i);f.add(o);poids[i][o]=poids[o][i]=poids[i][o]+250}
+    fautifs=[...f]; if(!f.size)break;
+    for(const i of fautifs.sort(()=>alea()-.5))choisir(i);
+  }
+  if(!fautifs.length){
+    // Une fois sans gêne : raccourcir les traits sans rien gêner.
+    for(let tour=0;tour<2;tour++)for(const i of ordre){for(const k of P[i]){if(k.base>=pos[i].base)break;
+      let libre=true;for(let o=0;o<N&&libre;o++)if(o!==i&&gene(k,pos[o]))libre=false; if(libre){pos[i]=k;break}}}
+    u.forEach((n,i)=>{const [ax,ay]=n.ecran,q=pos[i].q;n.dx=q.x-ax;n.dy=q.y-ay;n.cote=q.x+q.w/2<ax?-1:1});return null;
+  }
+  return fautifs.map(i=>u[i]).sort((a,b)=>a.serre-b.serre)[0];
+}
+function unite(m){const s=m[m.length>>1];return {m,pid:m.length>1?'c'+m[0].i+'-'+m.at(-1).i:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:m.some(garde),z:V.z}}
+function calculerC(){
+  const e=ech(V.z), ecran=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()], pts=[], zone=vol?.c??zoneCourante(); let u=[];
+  for(const s of S){const [x,y]=ecran(s); if(x<-4||x>W+4||y<HAUT-4||y>H-BAS+4)continue; pts.push([x,y]);
+    if(s.zone==zone&&x>4&&x<W-4&&y>HAUT+14&&y<H-BAS-14)u.push(unite([s]))}
+  const ctx={pts,delai:doigts.size||vol||elan?25:700,tours:doigts.size||vol||elan?10:150};
+  const prets=n=>{n.ecran=ecran(n);n.w=largeurC(n);n.serre=Math.min(...pts.map(([x,y])=>Math.hypot(x-n.ecran[0],y-n.ecran[1])||1e9));
+    const a=plan?.places.get(n.pid);n.avant=a?[n.ecran[0]+a[0],n.ecran[1]+a[1]]:null;n.prefere??=1;return n};
+  u.forEach(prets); u.forEach((n,i)=>n.prefere=i%2?1:-1);
+  for(let tour=0;tour<40;tour++){
+    const rate=disposer(u,ctx); if(!rate)break;
+    // Vraiment pas de place : ce spot rejoint son plus proche voisin ; un favori ou le meilleur spot reste seul.
+    const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), libres=u.filter(n=>!n.g);
+    const q=rate.g?libres.sort((a,b)=>d(a,rate)-d(b,rate))[0]:rate; if(!q){u=u.filter(n=>n!==rate);continue}
+    const v=libres.filter(n=>n!==q).sort((a,b)=>d(a,q)-d(b,q))[0];
+    u=u.filter(n=>n!==q&&n!==v); if(v)u.push(prets(unite([...q.m,...v.m].sort((a,b)=>a.i-b.i))));
+  }
+  return u.filter(n=>n.dx!=null).sort((a,b)=>a.cle-b.cle);
+}
+let dernier=0;
+function visiblesC(){
+  const repos=!doigts.size&&!vol&&!elan, t=performance.now();
+  const bouge=plan&&(Math.abs(V.z-plan.z)>.12||Math.hypot(V.x-plan.x,V.y-plan.y)*ech(V.z)>60||plan.w!=W||plan.h!=H);
+  if(!plan||(bouge&&t-dernier>150)||(repos&&(plan.vite||plan.x!=V.x||plan.y!=V.y||plan.z!=V.z||plan.w!=W||plan.h!=H))){
+    if(plan?.enVol&&repos)plan=null;                   // après un raccourci, on repart d'une feuille blanche
+    const u=calculerC(); plan={enVol:!!vol,vite:!repos,x:V.x,y:V.y,z:V.z,w:W,h:H,u,places:new Map(u.map(n=>[n.pid,[n.dx,n.dy]]))}; dernier=performance.now();
+  }
+  return plan.u;
 }
 function visibles(z){const l=[];const f=n=>{if(n.a){if(z>n.z+TENUE)n.ouvert=true;else if(z<n.z-TENUE)n.ouvert=false; if(n.ouvert){f(n.a);f(n.b);return}} l.push(n)};racines.forEach(f);return l}
 
@@ -270,7 +319,7 @@ function poser(dt){
     if(p.h!=p.but){p.h=p.but?Math.min(1,p.h+pas):Math.max(0,p.h-pas);bouge=true}
     if(p.but){const dx=p.n.x-p.x,dy=p.n.y-p.y;if(Math.hypot(dx,dy)*e>.3){p.x+=dx*k;p.y+=dy*k;bouge=true}else{p.x=p.n.x;p.y=p.n.y}}
   }
-  const hs=l.map(p=>doux(p.h)), y=DESSIN=='C'?l.map(p=>{const n=p.n,dx=n.dx-p.dx,dy=n.dy-p.dy;if(Math.hypot(dx,dy)>.4){p.dx+=dx*k;p.dy+=dy*k;bouge=true}else{p.dx=n.dx;p.dy=n.dy}return (p.y-V.y)*e+cy+p.dy}):ranger(l.map(p=>(p.y-V.y)*e+cy),hs.map(h=>h*PAS)).y;
+  const hs=l.map(p=>doux(p.h)), y=DESSIN=='C'?l.map(p=>{const n=p.n;if(Math.hypot(n.dx-p.dx,n.dy-p.dy)>45){p.dx=n.dx;p.dy=n.dy;p.h=Math.min(p.h,.05);bouge=true}const dx=n.dx-p.dx,dy=n.dy-p.dy;if(Math.hypot(dx,dy)>.4){p.dx+=dx*k;p.dy+=dy*k;bouge=true}else{p.dx=n.dx;p.dy=n.dy}return (p.y-V.y)*e+cy+p.dy}):ranger(l.map(p=>(p.y-V.y)*e+cy),hs.map(h=>h*PAS)).y;
   l.forEach((p,i)=>{
     const s=hs[i], ax=(p.x-V.x)*e+cx, ay=(p.y-V.y)*e+cy; p.ax=ax;p.ay=ay;p.py=y[i];
     if(p.h==0&&!p.but){p.el.remove();P.delete(p.n.pid);return}
@@ -284,7 +333,7 @@ function poser(dt){
     x=borne(ax+p.dx,MARGE,W-MARGE-p.w);
     }
     // Jamais de pastille coupée : elle s'efface avant de toucher l'en-tête, les outils ou le bord.
-    const lib=Math.min(y[i]-demi-HAUT-2,H-BAS-2-demi-y[i],ax-2,W-2-ax,DESSIN=='C'?Math.min(x-2,W-2-x-p.w):99), but=lib>(p.vu?3:7)?1:0; p.vu=!!but;
+    const lib=DESSIN=='C'?Math.min(y[i]-demi-HAUT,H-BAS-demi-y[i],ax-2,W-2-ax,x,W-x-p.w)+8:Math.min(y[i]-demi-HAUT-2,H-BAS-2-demi-y[i],ax-2,W-2-ax,99), but=lib>(p.vu?3:7)?1:0; p.vu=!!but;
     if(p.o!=but){p.o=calme?but:borne(p.o+(but?dt:-dt)/130,0,1);bouge=true}
     const o=Math.min(p.o,borne(lib/6,0,1)); p.op=o*Math.min(1,p.h*1.600);
     const sx=p.cote<0?x+p.w*(1-s):x; p.px=sx;p.s=s;
@@ -327,7 +376,7 @@ function tracer(){
     if(p.n.m.length>1&&p.but){ct.globalAlpha=.42*p.h;ct.strokeStyle='#8FD8FF';ct.lineWidth=13;ct.beginPath();p.n.m.forEach((s,i)=>i?ct.lineTo(...pt(s)):ct.moveTo(...pt(s)));ct.stroke()}
   }
   for(const p of P.values()){ if(!p.op)continue; ct.globalAlpha=p.op; ct.strokeStyle='#ffffffb0';ct.lineWidth=1.200;ct.beginPath();
-    const x=p.px+p.w*p.s, bx=p.ax>x?x:p.ax<p.px?p.px:null; if(bx!=null){ct.moveTo(p.ax,p.ay);ct.lineTo(bx,p.py);ct.stroke()} }
+    const x=p.px+p.w*p.s, bx=p.ax>x?x:p.ax<p.px?p.px:null; if(DESSIN=='C'){ct.moveTo(p.ax,p.ay);ct.lineTo(...attache(p.ax,p.ay,p.px,p.py,p.w*p.s));ct.stroke()}else if(bx!=null){ct.moveTo(p.ax,p.ay);ct.lineTo(bx,p.py);ct.stroke()} }
   const r=DESSIN=='B'?4.5:borne(2.3+(V.z-8)*.45,2.3,3.6); let n=0; ct.globalAlpha=1; ct.strokeStyle='#06202c';ct.lineWidth=1.200;
   for(const g of [0,1])for(const s of S){ if(garde(s)!=!!g)continue; const [x,y]=pt(s); if(x<0||x>W||y<HAUT||y>H-BAS)continue; n++;
     ct.fillStyle=favoris.includes(s.n)?'#FFD21F':'#fff';ct.beginPath();ct.arc(x,y,g?r+1.3:r,0,7);ct.fill();ct.stroke()}
@@ -432,7 +481,7 @@ $('#liste').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;
 function vueZone(i){
   const l=S.filter(s=>s.zone==i&&s.n!='Belharra'); if(DESSIN=='A')return cadre(l,56,30);
   if(DESSIN=='C'){const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),lw=Math.min(W,700);
-    const z=Math.min(ZMAX,Math.log2(Math.min(lw*.4/(b-a||1e-9),(H-HAUT-BAS-80)/(d-c||1e-9))/256));return {z,x:(a+b)/2-lw*.05/ech(z),y:(c+d)/2}}
+    const z=Math.min(ZMAX,Math.log2(Math.min(lw*.55/(b-a||1e-9),(H-HAUT-BAS-44)/(d-c||1e-9))/256));return {z,x:(a+b)/2,y:(c+d)/2}}
   const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
   const z=Math.min(ZMAX,Math.log2(Math.min(70/(b-a||1e-9),(H-HAUT-BAS-60)/(d-c||1e-9))/256));
   return {z,x:b-(Math.min(W,700)/2-14+Math.max(0,W-700)/2)/ech(z),y:(c+d)/2};
