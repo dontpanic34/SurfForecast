@@ -118,8 +118,8 @@ internal fun SizeHandle(modifier: Modifier = Modifier, onDrag: (Float) -> Unit) 
     }
 }
 
-/** Un doigt longe la côte (et laisse filer), deux doigts montent ou descendent la caméra. L'heure, elle, se choisit sur les courbes. */
-private fun Modifier.seaGestures(minZoom: Float): Modifier = pointerInput(minZoom) {
+/** En 3D ([camera]) : un doigt longe la côte (et laisse filer), deux doigts montent ou descendent la caméra. L'heure, elle, se choisit sur les courbes. */
+private fun Modifier.seaGestures(minZoom: Float, camera: Boolean): Modifier = pointerInput(minZoom, camera) {
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false)
         var total = Offset.Zero
@@ -127,12 +127,12 @@ private fun Modifier.seaGestures(minZoom: Float): Modifier = pointerInput(minZoo
         var speed = 0f; var last = down.uptimeMillis
         // Deux doigts : pincer ou pivoter (vue du ciel), le premier des deux mouvements qui se voit.
         var turning: Boolean? = null; var angle = 0f; var spread = 1f
-        Sea3DHost.pan(0f)
+        if (camera) Sea3DHost.pan(0f)
         while (true) {
             val ev = awaitPointerEvent()
             if (ev.changes.none { it.pressed }) { if (!locked && !pinched && !gone && ev.changes.none { it.isConsumed }) Scene3D.editing = null; break }
-            // Un bloc en réglage : la caméra ne bouge pas ; un simple toucher à côté termine.
-            if (Scene3D.editing != null) {
+            // Un bloc en réglage, ou l'image fixe : rien ne bouge ; un simple toucher à côté termine le réglage.
+            if (Scene3D.editing != null || !camera) {
                 if (ev.changes.size > 1 || ev.changes.any { it.isConsumed }) gone = true
                 total += ev.changes.first().positionChange()
                 if (total.getDistance() > viewConfiguration.touchSlop) gone = true
@@ -218,7 +218,7 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
 /** La scène 3D de l'heure choisie, avec le nom du spot, l'heure, la vue, et sur le sable la ligne vent, houle, marée que la personne place où elle veut. */
 @Composable
 internal fun Day3DScene(
-    dayJson: String, town: String, hourly: HourlyUiModel, best: Pair<Int, Int>?,
+    dayJson: String, printJson: String, town: String, hourly: HourlyUiModel, best: Pair<Int, Int>?,
     windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float,
     spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit
 ) {
@@ -227,6 +227,8 @@ internal fun Day3DScene(
     val editing = Scene3D.editing
     val minZoom = if (town.isEmpty()) 1f else 0f
     var detail by remember { mutableStateOf(false) }
+    val printHost = Print2DHost.content?.takeIf { !Print2DHost.failed }
+    val flat = printHost != null && Scene3D.flat
     BoxWithConstraints(
         modifier = Modifier.fillMaxWidth().height(Scene3D.sceneDp.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
             .onGloballyPositioned { Scene3D.rect = it.boundsInRoot() }
@@ -248,7 +250,7 @@ internal fun Day3DScene(
                     if (raw >= 0f) Scene3D.editing?.let { Scene3D.save(it) }
                 }
             }
-            .seaGestures(minZoom)
+            .seaGestures(minZoom, camera = !flat)
     ) {
         val wPx = constraints.maxWidth.toFloat()
         val density = LocalDensity.current
@@ -256,16 +258,17 @@ internal fun Day3DScene(
         val u = wPx / CARD_UNITS
         fun d(v: Float): Dp = with(density) { (v * u).toDp() }
         val host = Sea3DHost.content
-        val threeD = host != null && !Sea3DHost.failed
+        val threeD = !flat && host != null && !Sea3DHost.failed
         val hh = hourly.rawTime.hour + 0.5f
-        if (host != null && threeD) host(dayJson, hourly.rawTime.hour, Modifier.fillMaxSize())
+        if (flat && printHost != null) printHost(printJson, Modifier.fillMaxSize())
+        else if (host != null && threeD) host(dayJson, hourly.rawTime.hour, Modifier.fillMaxSize())
         else SceneBackdrop(Scene3D.sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset, full = true)
         LaunchedEffect(minZoom, threeD) { if (threeD) Sea3DHost.zoom(max(Scene3D.zoom, minZoom)) }
 
         SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, onDetail = { detail = !detail })
 
         // Le spot, l'heure choisie, le meilleur moment et l'accord des modèles.
-        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = 104.dp)) {
+        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = if (printHost != null && threeD) 146.dp else 104.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(spotName, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
@@ -289,18 +292,16 @@ internal fun Day3DScene(
                 Text(tr("Modèles"), fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
             }
         }
-        // La vue du moment ; un toucher passe à la suivante.
-        if (threeD) Text(
-            tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()]), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
-            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
-                .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
-                .clickable {
-                    val now = max(Scene3D.zoom, minZoom).roundToInt()
-                    Scene3D.zoom = if (now >= 2) minZoom else now + 1f
-                    if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
-                    Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
-                }.padding(horizontal = 11.dp, vertical = 4.dp)
-        )
+        // Dans l'angle, 2D ou 3D (là où mène le toucher) ; à sa gauche, en 3D, la vue du moment : un toucher passe à la suivante.
+        Row(modifier = Modifier.align(Alignment.TopEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (threeD) ScenePill(tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()])) {
+                val now = max(Scene3D.zoom, minZoom).roundToInt()
+                Scene3D.zoom = if (now >= 2) minZoom else now + 1f
+                if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
+                Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
+            }
+            if (printHost != null) ScenePill(if (flat) "3D" else "2D") { Scene3D.chooseFlat(!flat) }
+        }
         // Photo, relief et bâtiments de l'IGN (Licence Ouverte) : la source reste écrite sur la vue.
         if (threeD && town.isNotEmpty()) Text(
             SEA_TOWN_CREDIT, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, style = TextStyle(color = Color.White.copy(alpha = 0.9f), shadow = inkShadow),
@@ -325,6 +326,14 @@ internal fun Day3DScene(
         )
     }
 }
+
+@Composable
+private fun ScenePill(text: String, onClick: () -> Unit) = Text(
+    text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, softWrap = false,
+    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
+        .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
+        .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 4.dp)
+)
 
 /** Marge autour d'un bloc (dp) : elle agrandit la zone à toucher. */
 private const val BLOCK_PAD = 5

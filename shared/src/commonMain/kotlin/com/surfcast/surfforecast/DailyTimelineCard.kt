@@ -180,6 +180,7 @@ fun DailyTimelineCard(
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName, coef) {
             seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, seaTownFacing(town) ?: idealSwellDirection, tideCurve, town, coef)
         }
+        val print = printSceneJson(shoreSpotName.orEmpty(), selectedDate, hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection)
         var showVoices by remember { mutableStateOf(false) }
         if (showVoices) ModelsExplorerDialog(
             groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
@@ -190,7 +191,7 @@ fun DailyTimelineCard(
             Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, sun, motivationLabel != null, onMotivationSelect)
                 Day3DScene(
-                    dayJson = json, town = town, hourly = hour,
+                    dayJson = json, printJson = print, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
                     spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,

@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
         val appVersion = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "?"
 
         Sea3DHost.content = { day, hour, mod -> Sea3D(day, hour, mod) }
+        Print2DHost.content = { scene, mod -> Print2D(scene, mod) }
         Sea3DHost.retry = { retrySea3D(applicationContext) }
 
         setContent {

@@ -54,6 +54,8 @@ object Scene3D {
 
     /** La hauteur de la caméra : 0 vue du ciel, 1 dune, 2 bord. */
     var zoom by mutableStateOf(1f)
+    /** La vue 2D (l'estampe) à la place de la 3D : le choix de la personne, gardé d'une ouverture à l'autre. */
+    var flat by mutableStateOf(false)
     /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
     var cap = 0f
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
@@ -77,6 +79,7 @@ object Scene3D {
             i.pct = get("s3d_${i.key}_pct", 100).coerceIn(MIN_PCT, MAX_PCT)
         }
         zoom = get("s3d_zoom", 100).coerceIn(0, 200) / 100f
+        flat = get("s3d_flat", 0) != 0
         camDp = get("s3d_cam_dp", 0).coerceIn(0, 600).toFloat()
         sceneDp = get("s3d_scene_dp", 300).coerceIn(MIN_SCENE.toInt(), 900).toFloat()
         curvesDp = get("s3d_curves2_dp", (get("s3d_curves_dp", 150) * DEFAULT_CURVES / 150f).roundToInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
@@ -107,6 +110,8 @@ object Scene3D {
         SkyGraphSettings.persist("s3d_curves2_dp", curvesDp.roundToInt())
         saveScene()
     }
+
+    fun chooseFlat(v: Boolean) { flat = v; SkyGraphSettings.persist("s3d_flat", if (v) 1 else 0) }
 
     fun saveZoom() = SkyGraphSettings.persist("s3d_zoom", (zoom * 100).roundToInt())
 
