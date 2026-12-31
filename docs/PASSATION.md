@@ -16,7 +16,8 @@
 Prompt et image de référence dans `docs/refonte-suite/parapluie/`. On attend les images du propriétaire. Maquette seulement, aucun code.
 
 ## Bouée dans la vue du ciel (31 décembre)
-Maquette seule dans `docs/refonte-suite/bouee-3d/` (bouée minuscule près de l’horizon, puis petite bulle au toucher ; mesures d’exemple). Il la veut bien plus discrète : stats secondaires. Son image générée (`prompt.txt`) est détourée (`bouee.png`) et placée dans les images. **Pas validée**, rien codé. Montalivet : la bouée de `BuoyCatalog` est Cap Ferret, à 84 km.
+**Go donné sur la maquette** (`docs/refonte-suite/bouee-3d/`), avec « un peu plus loin et moins grosse » : fait. Elle doit bouger.
+Code prêt dans `docs/refonte-suite/bouee-3d/bouee-3d.patch` (à appliquer sur `unified`, base `b3867d93` : `git apply --index`). Compilation Android et web et tests verts. **Ni poussé sur `unified` ni en APK** : attend son accord pour l'APK. Le site n'a pas la 3D. Bulle et toucher non essayés sur un téléphone.
 
 ## Spot sans webcam (vue Nouveau)
 Maquette seule dans `docs/refonte-suite/sans-webcam/` (actuel, A : boutons sur la scène, B : colonne à côté). **Pas validée**, rien codé. À demander : A ou B, et faut-il « Où surfer » dans ces boutons.
