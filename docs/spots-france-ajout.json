@@ -1,0 +1,2900 @@
+{
+"note": "Spots de France à ajouter : noms et positions seulement, relevés sur Duckrew à la demande du propriétaire (31 décembre). Aucun texte repris. approx = position approximative.",
+"spots": [
+{
+"nom": "L'Estacade",
+"commune": "Capbreton",
+"departement": "Landes",
+"lat": 43.6552,
+"lon": -1.4465,
+"approx": false,
+"liste": "L'Estacade"
+},
+{
+"nom": "La Piste",
+"commune": "Capbreton",
+"departement": null,
+"lat": 43.6405,
+"lon": -1.4504,
+"approx": false
+},
+{
+"nom": "La Pointe",
+"commune": "Capbreton",
+"departement": null,
+"lat": 43.62627,
+"lon": -1.45776,
+"approx": false,
+"liste": "La Pointe"
+},
+{
+"nom": "La Sud",
+"commune": "Soorts-Hossegor",
+"departement": null,
+"lat": 43.6601,
+"lon": -1.4448,
+"approx": false,
+"liste": "La Centrale"
+},
+{
+"nom": "Labenne-Océan",
+"commune": "Labenne",
+"departement": null,
+"lat": 43.6004,
+"lon": -1.474,
+"approx": false,
+"liste": "Labenne Océan"
+},
+{
+"nom": "Le Prévent",
+"commune": "Capbreton",
+"departement": null,
+"lat": 43.6498,
+"lon": -1.4476,
+"approx": false,
+"liste": "Le Prévent"
+},
+{
+"nom": "Aérospatiale",
+"commune": "Cannes",
+"departement": "Alpes-Maritimes",
+"lat": 43.5383,
+"lon": 6.9561,
+"approx": false
+},
+{
+"nom": "Gazagnaire",
+"commune": "Cannes",
+"departement": "Alpes-Maritimes",
+"lat": 43.5393,
+"lon": 7.0395,
+"approx": false
+},
+{
+"nom": "La Napoule",
+"commune": "Mandelieu-la-Napoule",
+"departement": "Alpes-Maritimes",
+"lat": 43.524,
+"lon": 6.9433,
+"approx": false
+},
+{
+"nom": "La Salis",
+"commune": "Antibes",
+"departement": "Alpes-Maritimes",
+"lat": 43.5705,
+"lon": 7.129,
+"approx": false
+},
+{
+"nom": "Le Cros-de-Cagnes",
+"commune": "Cagnes-sur-Mer",
+"departement": "Alpes-Maritimes",
+"lat": 43.6594,
+"lon": 7.1706,
+"approx": false
+},
+{
+"nom": "Palm Beach",
+"commune": "Cannes",
+"departement": "Alpes-Maritimes",
+"lat": 43.5348,
+"lon": 7.0379,
+"approx": false
+},
+{
+"nom": "Saint-Laurent-du-Var",
+"commune": "Saint-Laurent-du-Var",
+"departement": "Alpes-Maritimes",
+"lat": 43.6575,
+"lon": 7.195,
+"approx": false
+},
+{
+"nom": "Villefranche-sur-Mer",
+"commune": "Villefranche-sur-Mer",
+"departement": "Alpes-Maritimes",
+"lat": 43.7027,
+"lon": 7.3201,
+"approx": false
+},
+{
+"nom": "Villeneuve-Loubet",
+"commune": "Villeneuve-Loubet",
+"departement": "Alpes-Maritimes",
+"lat": 43.6292436,
+"lon": 7.1340564,
+"approx": false
+},
+{
+"nom": "Les Chalets",
+"commune": "Gruissan",
+"departement": "Aude",
+"lat": 43.1026,
+"lon": 3.1179,
+"approx": false
+},
+{
+"nom": "Leucate-Plage",
+"commune": "Leucate",
+"departement": "Aude",
+"lat": 42.8982,
+"lon": 3.0546,
+"approx": false
+},
+{
+"nom": "Port-la-Nouvelle",
+"commune": "Port-la-Nouvelle",
+"departement": "Aude",
+"lat": 43.0095,
+"lon": 3.0619,
+"approx": false
+},
+{
+"nom": "Bonneveine",
+"commune": "Marseille",
+"departement": "Bouches-du-Rhône",
+"lat": 43.2536,
+"lon": 5.3735,
+"approx": false
+},
+{
+"nom": "Carro",
+"commune": "Martigues",
+"departement": "Bouches-du-Rhône",
+"lat": 43.3306,
+"lon": 5.0417,
+"approx": false
+},
+{
+"nom": "La Pointe Rouge",
+"commune": "Marseille",
+"departement": "Bouches-du-Rhône",
+"lat": 43.2447,
+"lon": 5.371,
+"approx": false
+},
+{
+"nom": "Le Liouquet",
+"commune": "La Ciotat",
+"departement": "Bouches-du-Rhône",
+"lat": 43.182,
+"lon": 5.6672,
+"approx": false
+},
+{
+"nom": "Le Prado",
+"commune": "Marseille",
+"departement": "Bouches-du-Rhône",
+"lat": 43.2627,
+"lon": 5.3714,
+"approx": false
+},
+{
+"nom": "Le Rouet",
+"commune": "Carry-le-Rouet",
+"departement": "Bouches-du-Rhône",
+"lat": 43.3345,
+"lon": 5.1747,
+"approx": false
+},
+{
+"nom": "Le Verdon",
+"commune": "Martigues",
+"departement": "Bouches-du-Rhône",
+"lat": 43.3321,
+"lon": 5.0502,
+"approx": false
+},
+{
+"nom": "Les Arnettes",
+"commune": "Martigues",
+"departement": "Bouches-du-Rhône",
+"lat": 43.3284,
+"lon": 5.0404,
+"approx": false
+},
+{
+"nom": "Les Saintes-Maries-de-la-Mer",
+"commune": "Saintes-Maries-de-la-Mer",
+"departement": "Bouches-du-Rhône",
+"lat": 43.4566,
+"lon": 4.4449,
+"approx": false
+},
+{
+"nom": "Sausset",
+"commune": "Sausset-les-Pins",
+"departement": "Bouches-du-Rhône",
+"lat": 43.3287,
+"lon": 5.1146,
+"approx": false
+},
+{
+"nom": "Arromanches",
+"commune": "Arromanches-les-Bains",
+"departement": "Calvados",
+"lat": 49.3405,
+"lon": -0.6196,
+"approx": false
+},
+{
+"nom": "Asnelles",
+"commune": "Asnelles",
+"departement": "Calvados",
+"lat": 49.3423,
+"lon": -0.5826,
+"approx": false
+},
+{
+"nom": "Blonville-sur-Mer",
+"commune": "Blonville-sur-Mer",
+"departement": "Calvados",
+"lat": 49.3402,
+"lon": 0.028,
+"approx": false
+},
+{
+"nom": "Courseulles-sur-Mer",
+"commune": "Courseulles-sur-Mer",
+"departement": "Calvados",
+"lat": 49.336,
+"lon": -0.4514,
+"approx": false,
+"liste": "Courseulles-sur-Mer"
+},
+{
+"nom": "Deauville",
+"commune": "Deauville",
+"departement": "Calvados",
+"lat": 49.3606,
+"lon": 0.0643,
+"approx": false
+},
+{
+"nom": "Houlgate",
+"commune": "Houlgate",
+"departement": "Calvados",
+"lat": 49.3024,
+"lon": -0.0761,
+"approx": false
+},
+{
+"nom": "Luc-sur-Mer",
+"commune": "Luc-sur-Mer",
+"departement": "Calvados",
+"lat": 49.3205,
+"lon": -0.3547,
+"approx": false,
+"liste": "Luc-sur-Mer"
+},
+{
+"nom": "Omaha Beach",
+"commune": "Colleville-sur-Mer",
+"departement": "Calvados",
+"lat": 49.3684,
+"lon": -0.8719,
+"approx": false
+},
+{
+"nom": "Trouville",
+"commune": "Trouville-sur-Mer",
+"departement": "Calvados",
+"lat": 49.3701,
+"lon": 0.0801,
+"approx": false,
+"liste": "Trouville"
+},
+{
+"nom": "Chassiron",
+"commune": "Saint-Denis-d'Oléron",
+"departement": "Charente-Maritime",
+"lat": 46.0475,
+"lon": -1.4121,
+"approx": false,
+"liste": "Chassiron"
+},
+{
+"nom": "Grand-Village",
+"commune": "Le Grand-Village-Plage",
+"departement": "Charente-Maritime",
+"lat": 45.8542,
+"lon": -1.2475,
+"approx": false
+},
+{
+"nom": "Grignon",
+"commune": "Ars-en-Ré",
+"departement": "Charente-Maritime",
+"lat": 46.2015,
+"lon": -1.5295,
+"approx": false
+},
+{
+"nom": "Gros Jonc",
+"commune": "Le Bois-Plage-en-Ré",
+"departement": "Charente-Maritime",
+"lat": 46.1718,
+"lon": -1.3805,
+"approx": false
+},
+{
+"nom": "La Conche des Baleines",
+"commune": "Saint-Clément-des-Baleines",
+"departement": "Charente-Maritime",
+"lat": 46.2464,
+"lon": -1.5404,
+"approx": false
+},
+{
+"nom": "La Côte Sauvage",
+"commune": "La Tremblade",
+"departement": "Charente-Maritime",
+"lat": 45.7077,
+"lon": -1.2382,
+"approx": false,
+"liste": "La Côte Sauvage"
+},
+{
+"nom": "La Pergola",
+"commune": "La Couarde-sur-Mer",
+"departement": "Charente-Maritime",
+"lat": 46.1897,
+"lon": -1.4326,
+"approx": false
+},
+{
+"nom": "La Grande Côte",
+"commune": "Saint-Palais-sur-Mer",
+"departement": "Charente-Maritime",
+"lat": 45.6525,
+"lon": -1.1247,
+"approx": false
+},
+{
+"nom": "La Pointe Espagnole",
+"commune": "La Tremblade",
+"departement": "Charente-Maritime",
+"lat": 45.7803,
+"lon": -1.2395,
+"approx": false,
+"liste": "Pointe Espagnole"
+},
+{
+"nom": "La Rémigeasse",
+"commune": "Dolus-d'Oléron",
+"departement": "Charente-Maritime",
+"lat": 45.8955,
+"lon": -1.2887,
+"approx": false
+},
+{
+"nom": "Le Lizay",
+"commune": "Les Portes-en-Ré",
+"departement": null,
+"lat": 46.2563,
+"lon": -1.5174,
+"approx": false,
+"liste": "Le Lizay"
+},
+{
+"nom": "Le Pas des Bœufs",
+"commune": "Le Bois-Plage-en-Ré",
+"departement": "Charente-Maritime",
+"lat": 46.1748,
+"lon": -1.3887,
+"approx": false
+},
+{
+"nom": "Le Petit Bec",
+"commune": "Les Portes-en-Ré",
+"departement": "Charente-Maritime",
+"lat": 46.2524,
+"lon": -1.5233,
+"approx": false
+},
+{
+"nom": "Les Allassins",
+"commune": "Dolus-d'Oléron",
+"departement": "Charente-Maritime",
+"lat": 45.8698,
+"lon": -1.2587,
+"approx": false
+},
+{
+"nom": "Les Boulassiers",
+"commune": "La Brée-les-Bains",
+"departement": "Charente-Maritime",
+"lat": 46.01,
+"lon": -1.3319,
+"approx": false,
+"liste": "Les Boulassiers"
+},
+{
+"nom": "Les Gouillauds",
+"commune": "Le Bois-Plage-en-Ré",
+"departement": "Charente-Maritime",
+"lat": 46.16702,
+"lon": -1.3686881,
+"approx": false
+},
+{
+"nom": "Les Grenettes",
+"commune": "Sainte-Marie-de-Ré",
+"departement": "Charente-Maritime",
+"lat": 46.1616,
+"lon": -1.3635,
+"approx": false,
+"liste": "Les Grenettes"
+},
+{
+"nom": "Les Huttes",
+"commune": "Saint-Denis-d'Oléron",
+"departement": "Charente-Maritime",
+"lat": 46.007,
+"lon": -1.3921,
+"approx": false,
+"liste": "Les Huttes"
+},
+{
+"nom": "Les Sables Vignier",
+"commune": "Saint-Georges-d'Oléron",
+"departement": "Charente-Maritime",
+"lat": 45.9619,
+"lon": -1.3862,
+"approx": false
+},
+{
+"nom": "Nauzan",
+"commune": "Vaux-sur-Mer",
+"departement": "Charente-Maritime",
+"lat": 45.6379,
+"lon": -1.0773,
+"approx": false
+},
+{
+"nom": "Plaisance",
+"commune": "Saint-Georges-d'Oléron",
+"departement": "Charente-Maritime",
+"lat": 45.9971,
+"lon": -1.3183,
+"approx": false
+},
+{
+"nom": "Pontaillac",
+"commune": "Royan",
+"departement": null,
+"lat": 45.6255,
+"lon": -1.0521,
+"approx": false
+},
+{
+"nom": "Saint-Trojan",
+"commune": "Saint-Trojan-les-Bains",
+"departement": null,
+"lat": 45.8411,
+"lon": -1.2532,
+"approx": false,
+"liste": "Saint-Trojan"
+},
+{
+"nom": "Vert Bois",
+"commune": "Dolus-d'Oléron",
+"departement": null,
+"lat": 45.866,
+"lon": -1.2578,
+"approx": false
+},
+{
+"nom": "Algajola",
+"commune": "Algajola",
+"departement": "Corse",
+"lat": 42.6142,
+"lon": 8.8759,
+"approx": false
+},
+{
+"nom": "Arena Bianca",
+"commune": "Propriano",
+"departement": "Corse",
+"lat": 41.6737,
+"lon": 8.8928,
+"approx": false
+},
+{
+"nom": "Arone",
+"commune": "Piana",
+"departement": "Corse",
+"lat": 42.2072,
+"lon": 8.5793,
+"approx": false
+},
+{
+"nom": "Bodri",
+"commune": "Corbara",
+"departement": "Corse",
+"lat": 42.63,
+"lon": 8.9132,
+"approx": false
+},
+{
+"nom": "Calvi",
+"commune": "Calvi",
+"departement": "Corse",
+"lat": 42.5565,
+"lon": 8.776,
+"approx": false
+},
+{
+"nom": "Campomoro",
+"commune": "Belvédère-Campomoro",
+"departement": "Corse",
+"lat": 41.6305,
+"lon": 8.8158,
+"approx": false
+},
+{
+"nom": "Capo di Feno",
+"commune": "Ajaccio",
+"departement": "Corse",
+"lat": 41.9375,
+"lon": 8.6225,
+"approx": false
+},
+{
+"nom": "Capu Laurosu",
+"commune": "Propriano",
+"departement": "Corse",
+"lat": 41.666,
+"lon": 8.8807,
+"approx": false
+},
+{
+"nom": "Cupabia",
+"commune": "Serra-di-Ferro",
+"departement": "Corse",
+"lat": 41.7366,
+"lon": 8.7822,
+"approx": false
+},
+{
+"nom": "Farinole",
+"commune": "Farinole",
+"departement": "Corse",
+"lat": 42.7347,
+"lon": 9.3443,
+"approx": false
+},
+{
+"nom": "Galéria",
+"commune": "Galéria",
+"departement": "Corse",
+"lat": 42.4137986,
+"lon": 8.6448437,
+"approx": false
+},
+{
+"nom": "Grisgione",
+"commune": "San-Martino-di-Lota",
+"departement": "Corse",
+"lat": 42.7337,
+"lon": 9.4613,
+"approx": false
+},
+{
+"nom": "L'Arinella",
+"commune": "Bastia",
+"departement": "Corse",
+"lat": 42.6715,
+"lon": 9.4468,
+"approx": false
+},
+{
+"nom": "L'Ostriconi",
+"commune": "Palasca",
+"departement": "Corse",
+"lat": 42.6624,
+"lon": 9.0604,
+"approx": false
+},
+{
+"nom": "La Roya",
+"commune": "Saint-Florent",
+"departement": "Corse",
+"lat": 42.6756,
+"lon": 9.2865,
+"approx": false
+},
+{
+"nom": "La Tonnara",
+"commune": "Bonifacio",
+"departement": "Corse",
+"lat": 41.4262,
+"lon": 9.105,
+"approx": false
+},
+{
+"nom": "Lava",
+"commune": "Appietto",
+"departement": "Corse",
+"lat": 41.9923,
+"lon": 8.6678,
+"approx": false
+},
+{
+"nom": "Le Liamone",
+"commune": "Casaglione",
+"departement": "Corse",
+"lat": 42.0724,
+"lon": 8.7194,
+"approx": false
+},
+{
+"nom": "Le Ricanto",
+"commune": "Ajaccio",
+"departement": "Corse",
+"lat": 41.9217,
+"lon": 8.7808,
+"approx": false
+},
+{
+"nom": "Lozari",
+"commune": "Belgodère",
+"departement": "Corse",
+"lat": 42.6433,
+"lon": 9.0154,
+"approx": false
+},
+{
+"nom": "Marinella",
+"commune": "Ajaccio",
+"departement": "Corse",
+"lat": 41.910994,
+"lon": 8.6794574,
+"approx": false
+},
+{
+"nom": "Peru",
+"commune": "Cargèse",
+"departement": "Corse",
+"lat": 42.1461,
+"lon": 8.5919,
+"approx": false
+},
+{
+"nom": "Pinarello",
+"commune": "Zonza",
+"departement": "Corse",
+"lat": 41.6745,
+"lon": 9.3757,
+"approx": false
+},
+{
+"nom": "Portigliolo",
+"commune": "Propriano",
+"departement": "Corse",
+"lat": 41.6534,
+"lon": 8.875,
+"approx": false
+},
+{
+"nom": "Roccapina",
+"commune": "Sartène",
+"departement": "Corse",
+"lat": 41.4958,
+"lon": 8.9343,
+"approx": false
+},
+{
+"nom": "Ruppione",
+"commune": "Pietrosella",
+"departement": "Corse",
+"lat": 41.8322,
+"lon": 8.7841,
+"approx": false
+},
+{
+"nom": "Sagone",
+"commune": "Vico",
+"departement": "Corse",
+"lat": 42.1135,
+"lon": 8.6955,
+"approx": false
+},
+{
+"nom": "Tarco",
+"commune": "Conca",
+"departement": "Corse",
+"lat": 41.7489,
+"lon": 9.4036,
+"approx": false
+},
+{
+"nom": "Tizzano",
+"commune": "Sartène",
+"departement": "Corse",
+"lat": 41.5356,
+"lon": 8.8521,
+"approx": false
+},
+{
+"nom": "Travo",
+"commune": "Ventiseri",
+"departement": "Corse",
+"lat": 41.9067,
+"lon": 9.4084,
+"approx": false
+},
+{
+"nom": "Beg Léguer",
+"commune": "Lannion",
+"departement": "Côtes-d'Armor",
+"lat": 48.7368,
+"lon": -3.551,
+"approx": false
+},
+{
+"nom": "Caroual",
+"commune": "Erquy",
+"departement": "Côtes-d'Armor",
+"lat": 48.6202,
+"lon": -2.4804,
+"approx": false
+},
+{
+"nom": "Goas Lagorn",
+"commune": "Lannion",
+"departement": "Côtes-d'Armor",
+"lat": 48.7455,
+"lon": -3.5497,
+"approx": false
+},
+{
+"nom": "La Fosse",
+"commune": "Plévenon",
+"departement": "Côtes-d'Armor",
+"lat": 48.666,
+"lon": -2.3454,
+"approx": false
+},
+{
+"nom": "Les Grèves d'en Bas",
+"commune": "Plévenon",
+"departement": "Côtes-d'Armor",
+"lat": 48.6617,
+"lon": -2.3538,
+"approx": false
+},
+{
+"nom": "Le Palus",
+"commune": "Plouha",
+"departement": "Côtes-d'Armor",
+"lat": 48.6757,
+"lon": -2.8824,
+"approx": false
+},
+{
+"nom": "Le Val-André",
+"commune": "Pléneuf-Val-André",
+"departement": "Côtes-d'Armor",
+"lat": 48.589168,
+"lon": -2.5542422,
+"approx": false
+},
+{
+"nom": "Les Rosaires",
+"commune": "Plérin",
+"departement": "Côtes-d'Armor",
+"lat": 48.5642,
+"lon": -2.7519,
+"approx": false
+},
+{
+"nom": "Port-Blanc",
+"commune": "Penvénan",
+"departement": "Côtes-d'Armor",
+"lat": 48.8357644,
+"lon": -3.3105228,
+"approx": false,
+"liste": "Port Blanc"
+},
+{
+"nom": "Port Goret",
+"commune": "Tréveneuc",
+"departement": "Côtes-d'Armor",
+"lat": 48.6719,
+"lon": -2.8649,
+"approx": false
+},
+{
+"nom": "Sables-d'Or-les-Pins",
+"commune": "Fréhel",
+"departement": null,
+"lat": 48.6445,
+"lon": -2.4073,
+"approx": false
+},
+{
+"nom": "Saint-Cast",
+"commune": "Saint-Cast-le-Guildo",
+"departement": "Côtes-d'Armor",
+"lat": 48.6317,
+"lon": -2.2533,
+"approx": false
+},
+{
+"nom": "Saint-Efflam",
+"commune": "Plestin-les-Grèves",
+"departement": "Côtes-d'Armor",
+"lat": 48.6698,
+"lon": -3.6032,
+"approx": false
+},
+{
+"nom": "Tresmeur",
+"commune": "Trébeurden",
+"departement": "Côtes-d'Armor",
+"lat": 48.7657,
+"lon": -3.5817,
+"approx": false
+},
+{
+"nom": "Trestel",
+"commune": "Trévou-Tréguignec",
+"departement": "Côtes-d'Armor",
+"lat": 48.822,
+"lon": -3.3546,
+"approx": false,
+"liste": "Trestel"
+},
+{
+"nom": "Trestraou",
+"commune": "Perros-Guirec",
+"departement": "Côtes-d'Armor",
+"lat": 48.8171,
+"lon": -3.4539,
+"approx": false,
+"liste": "Trestraou"
+},
+{
+"nom": "Trestrignel",
+"commune": "Perros-Guirec",
+"departement": "Côtes-d'Armor",
+"lat": 48.8201,
+"lon": -3.4323,
+"approx": false
+},
+{
+"nom": "Bellangenêt",
+"commune": "Clohars-Carnoët",
+"departement": "Finistère",
+"lat": 47.7655,
+"lon": -3.557,
+"approx": false
+},
+{
+"nom": "Boutrouilles",
+"commune": "Kerlouan",
+"departement": "Finistère",
+"lat": 48.6546,
+"lon": -4.409,
+"approx": false
+},
+{
+"nom": "Cabestan",
+"commune": "Audierne",
+"departement": null,
+"lat": 48.012,
+"lon": -4.5977,
+"approx": false
+},
+{
+"nom": "Déolen",
+"commune": "Locmaria-Plouzané",
+"departement": "Finistère",
+"lat": 48.345552,
+"lon": -4.6407015,
+"approx": false
+},
+{
+"nom": "Dourveil",
+"commune": "Névez",
+"departement": null,
+"lat": 47.7937,
+"lon": -3.812,
+"approx": false
+},
+{
+"nom": "Goulien",
+"commune": "Crozon",
+"departement": "Finistère",
+"lat": 48.245,
+"lon": -4.5457,
+"approx": false
+},
+{
+"nom": "Gwendrez",
+"commune": "Plouhinec",
+"departement": "Finistère",
+"lat": 47.9917,
+"lon": -4.4817,
+"approx": false
+},
+{
+"nom": "Keremma",
+"commune": "Tréflez",
+"departement": "Finistère",
+"lat": 48.6499,
+"lon": -4.2699,
+"approx": false
+},
+{
+"nom": "Kerloc'h",
+"commune": "Camaret-sur-Mer",
+"departement": "Finistère",
+"lat": 48.2578,
+"lon": -4.5585,
+"approx": false
+},
+{
+"nom": "Kermabec",
+"commune": "Tréguennec",
+"departement": "Finistère",
+"lat": 47.8762,
+"lon": -4.3604,
+"approx": false
+},
+{
+"nom": "Kersidan",
+"commune": "Trégunc",
+"departement": null,
+"lat": 47.7962,
+"lon": -3.822,
+"approx": false
+},
+{
+"nom": "Kersiguénou",
+"commune": "Crozon",
+"departement": "Finistère",
+"lat": 48.2541,
+"lon": -4.5529,
+"approx": false
+},
+{
+"nom": "Kersiny",
+"commune": "Plouhinec",
+"departement": "Finistère",
+"lat": 48.0055,
+"lon": -4.5136,
+"approx": false
+},
+{
+"nom": "La Baie des Trépassés",
+"commune": "Plogoff",
+"departement": "Finistère",
+"lat": 48.0464,
+"lon": -4.707,
+"approx": false
+},
+{
+"nom": "La Grève Blanche",
+"commune": "Plouguerneau",
+"departement": null,
+"lat": 48.6296,
+"lon": -4.5296,
+"approx": false
+},
+{
+"nom": "La Palue",
+"commune": "Crozon",
+"departement": null,
+"lat": 48.2051,
+"lon": -4.5532,
+"approx": false,
+"liste": "La Palue"
+},
+{
+"nom": "Le Dossen",
+"commune": "Santec",
+"departement": "Finistère",
+"lat": 48.6948,
+"lon": -4.0608,
+"approx": false,
+"liste": "Le Dossen"
+},
+{
+"nom": "Le Goudoul",
+"commune": "Plobannalec-Lesconil",
+"departement": "Finistère",
+"lat": 47.793,
+"lon": -4.2309,
+"approx": false
+},
+{
+"nom": "Le Gouérou",
+"commune": "Lampaul-Plouarzel",
+"departement": "Finistère",
+"lat": 48.4565,
+"lon": -4.7717,
+"approx": false
+},
+{
+"nom": "Le Kérou",
+"commune": "Clohars-Carnoët",
+"departement": "Finistère",
+"lat": 47.7678,
+"lon": -3.5635,
+"approx": false
+},
+{
+"nom": "Le Minou",
+"commune": "Plouzané",
+"departement": null,
+"lat": 48.3382,
+"lon": -4.6169,
+"approx": false
+},
+{
+"nom": "Le Moulin de la Rive",
+"commune": "Locquirec",
+"departement": null,
+"lat": 48.6874,
+"lon": -3.6767,
+"approx": false
+},
+{
+"nom": "Le Ris",
+"commune": "Douarnenez",
+"departement": "Finistère",
+"lat": 48.0947,
+"lon": -4.3029,
+"approx": false
+},
+{
+"nom": "Le Trez-Hir",
+"commune": "Plougonvelin",
+"departement": "Finistère",
+"lat": 48.3493,
+"lon": -4.6989,
+"approx": false
+},
+{
+"nom": "Le Vougot",
+"commune": "Guissény",
+"departement": "Finistère",
+"lat": 48.631,
+"lon": -4.4589,
+"approx": false
+},
+{
+"nom": "Lervily",
+"commune": "Audierne",
+"departement": "Finistère",
+"lat": 48.0001,
+"lon": -4.5659,
+"approx": false
+},
+{
+"nom": "Les Blancs Sablons",
+"commune": "Le Conquet",
+"departement": null,
+"lat": 48.3667,
+"lon": -4.7678,
+"approx": false
+},
+{
+"nom": "Les Grands Sables",
+"commune": "Clohars-Carnoët",
+"departement": "Finistère",
+"lat": 47.7658,
+"lon": -3.5478,
+"approx": false
+},
+{
+"nom": "Les Sables Blancs",
+"commune": "Locquirec",
+"departement": "Finistère",
+"lat": 48.6927,
+"lon": -3.6637,
+"approx": false,
+"liste": "Les Sables Blancs"
+},
+{
+"nom": "Lesconil",
+"commune": "Plobannalec-Lesconil",
+"departement": "Finistère",
+"lat": 47.7984846,
+"lon": -4.2140485,
+"approx": false
+},
+{
+"nom": "Lostmarc'h",
+"commune": "Crozon",
+"departement": "Finistère",
+"lat": 48.2097,
+"lon": -4.554,
+"approx": false
+},
+{
+"nom": "Moguériec",
+"commune": "Sibiril",
+"departement": null,
+"lat": 48.6935,
+"lon": -4.0874,
+"approx": false
+},
+{
+"nom": "Pen Hat",
+"commune": "Camaret-sur-Mer",
+"departement": null,
+"lat": 48.2755,
+"lon": -4.6181,
+"approx": false
+},
+{
+"nom": "Penhors",
+"commune": "Pouldreuzic",
+"departement": "Finistère",
+"lat": 47.9387,
+"lon": -4.4002,
+"approx": false,
+"liste": "Penhors"
+},
+{
+"nom": "Pentrez",
+"commune": "Saint-Nic",
+"departement": "Finistère",
+"lat": 48.1898,
+"lon": -4.3004,
+"approx": false
+},
+{
+"nom": "Plovan",
+"commune": "Plovan",
+"departement": "Finistère",
+"lat": 47.9091,
+"lon": -4.3796,
+"approx": false,
+"liste": "Plovan"
+},
+{
+"nom": "Pors ar Vag",
+"commune": "Plomodiern",
+"departement": "Finistère",
+"lat": 48.1698,
+"lon": -4.2931,
+"approx": false
+},
+{
+"nom": "Pors Carn",
+"commune": "Penmarc'h",
+"departement": "Finistère",
+"lat": 47.8315,
+"lon": -4.3549,
+"approx": false,
+"liste": "Pors Carn"
+},
+{
+"nom": "Pors Poulhan",
+"commune": "Plouhinec",
+"departement": "Finistère",
+"lat": 47.985,
+"lon": -4.4628,
+"approx": false
+},
+{
+"nom": "Pors Théolen",
+"commune": "Cléden-Cap-Sizun",
+"departement": "Finistère",
+"lat": 48.0613,
+"lon": -4.6725,
+"approx": false
+},
+{
+"nom": "Porsmilin",
+"commune": "Locmaria-Plouzané",
+"departement": "Finistère",
+"lat": 48.3557,
+"lon": -4.6799,
+"approx": false
+},
+{
+"nom": "Porsmoguer",
+"commune": "Plouarzel",
+"departement": "Finistère",
+"lat": 48.4038,
+"lon": -4.7782,
+"approx": false
+},
+{
+"nom": "Porz ar Villiec",
+"commune": "Locquirec",
+"departement": "Finistère",
+"lat": 48.6941,
+"lon": -3.6479,
+"approx": false
+},
+{
+"nom": "Porz Naye",
+"commune": "Camaret-sur-Mer",
+"departement": "Finistère",
+"lat": 48.2827,
+"lon": -4.6131,
+"approx": false
+},
+{
+"nom": "Poul Rodou",
+"commune": "Guimaëc",
+"departement": "Finistère",
+"lat": 48.691,
+"lon": -3.7003,
+"approx": false
+},
+{
+"nom": "Primel-Trégastel",
+"commune": "Plougasnou",
+"departement": "Finistère",
+"lat": 48.7129,
+"lon": -3.8108,
+"approx": false
+},
+{
+"nom": "Saint-Tugen",
+"commune": "Primelin",
+"departement": "Finistère",
+"lat": 48.0129,
+"lon": -4.5949,
+"approx": false,
+"liste": "Saint-Tugen"
+},
+{
+"nom": "Sainte-Anne-du-Portzic",
+"commune": "Brest",
+"departement": "Finistère",
+"lat": 48.3616,
+"lon": -4.5533,
+"approx": false
+},
+{
+"nom": "Sainte-Anne-la-Palud",
+"commune": "Plonévez-Porzay",
+"departement": "Finistère",
+"lat": 48.1395,
+"lon": -4.2767,
+"approx": false
+},
+{
+"nom": "Trégana",
+"commune": "Locmaria-Plouzané",
+"departement": "Finistère",
+"lat": 48.3526,
+"lon": -4.666,
+"approx": false
+},
+{
+"nom": "Trénez",
+"commune": "Moëlan-sur-Mer",
+"departement": "Finistère",
+"lat": 47.7886,
+"lon": -3.7029,
+"approx": false
+},
+{
+"nom": "Tréompan",
+"commune": "Ploudalmézeau",
+"departement": "Finistère",
+"lat": 48.5701,
+"lon": -4.675,
+"approx": false
+},
+{
+"nom": "Trez-Bellec",
+"commune": "Telgruc-sur-Mer",
+"departement": "Finistère",
+"lat": 48.2133,
+"lon": -4.3754,
+"approx": false
+},
+{
+"nom": "Tronoën",
+"commune": "Saint-Jean-Trolimon",
+"departement": null,
+"lat": 47.8554,
+"lon": -4.351,
+"approx": false,
+"liste": "Tronoën"
+},
+{
+"nom": "Véryac'h",
+"commune": "Camaret-sur-Mer",
+"departement": "Finistère",
+"lat": 48.262,
+"lon": -4.6126,
+"approx": false
+},
+{
+"nom": "Le Boucanet",
+"commune": "Le Grau-du-Roi",
+"departement": "Gard",
+"lat": 43.5457,
+"lon": 4.1179,
+"approx": false
+},
+{
+"nom": "Hourtin-Plage",
+"commune": "Hourtin",
+"departement": null,
+"lat": 45.2234,
+"lon": -1.175,
+"approx": false
+},
+{
+"nom": "L'Horizon",
+"commune": "Lège-Cap-Ferret",
+"departement": "Gironde",
+"lat": 44.6549,
+"lon": -1.2594,
+"approx": false
+},
+{
+"nom": "La Garonne",
+"commune": "Lège-Cap-Ferret",
+"departement": "Gironde",
+"lat": 44.698,
+"lon": -1.2536,
+"approx": false,
+"liste": "La Garonne"
+},
+{
+"nom": "La Lagune",
+"commune": "La Teste-de-Buch",
+"departement": null,
+"lat": 44.5469,
+"lon": -1.2499,
+"approx": false
+},
+{
+"nom": "La Pointe du Cap Ferret",
+"commune": "Lège-Cap-Ferret",
+"departement": "Gironde",
+"lat": 44.6179,
+"lon": -1.2543,
+"approx": false
+},
+{
+"nom": "Lacanau Nord",
+"commune": "Lacanau",
+"departement": "Gironde",
+"lat": 45.0095,
+"lon": -1.2022,
+"approx": false
+},
+{
+"nom": "Lacanau Sud",
+"commune": "Lacanau",
+"departement": "Gironde",
+"lat": 44.9944,
+"lon": -1.2032,
+"approx": false
+},
+{
+"nom": "Le Pin Sec",
+"commune": "Naujac-sur-Mer",
+"departement": null,
+"lat": 45.2688,
+"lon": -1.1661,
+"approx": false,
+"liste": "Le Pin Sec"
+},
+{
+"nom": "Le Verdon-sur-Mer",
+"commune": "Le Verdon-sur-Mer",
+"departement": "Gironde",
+"lat": 45.5698,
+"lon": -1.0767,
+"approx": false
+},
+{
+"nom": "Le Wharf",
+"commune": "La Teste-de-Buch",
+"departement": "Gironde",
+"lat": 44.5157,
+"lon": -1.2563,
+"approx": false
+},
+{
+"nom": "Super Sud",
+"commune": "Lacanau",
+"departement": "Gironde",
+"lat": 44.9776,
+"lon": -1.205,
+"approx": false
+},
+{
+"nom": "Vensac",
+"commune": "Vensac",
+"departement": "Gironde",
+"lat": 45.4064,
+"lon": -1.1608,
+"approx": false
+},
+{
+"nom": "Carnon",
+"commune": "Mauguio",
+"departement": "Hérault",
+"lat": 43.5405,
+"lon": 3.9679,
+"approx": false
+},
+{
+"nom": "La Fontaine",
+"commune": "Sète",
+"departement": "Hérault",
+"lat": 43.3923,
+"lon": 3.661,
+"approx": false
+},
+{
+"nom": "La Grande-Motte",
+"commune": "La Grande-Motte",
+"departement": "Hérault",
+"lat": 43.557,
+"lon": 4.0743,
+"approx": false
+},
+{
+"nom": "La Roquille",
+"commune": "Agde",
+"departement": "Hérault",
+"lat": 43.2883,
+"lon": 3.5263,
+"approx": false
+},
+{
+"nom": "Le Lazaret",
+"commune": "Sète",
+"departement": "Hérault",
+"lat": 43.392,
+"lon": 3.6731,
+"approx": false
+},
+{
+"nom": "Le Môle",
+"commune": "Agde",
+"departement": "Hérault",
+"lat": 43.2834,
+"lon": 3.5219,
+"approx": false
+},
+{
+"nom": "Palavas",
+"commune": "Palavas-les-Flots",
+"departement": "Hérault",
+"lat": 43.5277,
+"lon": 3.935,
+"approx": false
+},
+{
+"nom": "Du Guesclin",
+"commune": "Saint-Coulomb",
+"departement": "Ille-et-Vilaine",
+"lat": 48.6926,
+"lon": -1.8996,
+"approx": false
+},
+{
+"nom": "L'Écluse",
+"commune": "Dinard",
+"departement": "Ille-et-Vilaine",
+"lat": 48.6365,
+"lon": -2.0543,
+"approx": false
+},
+{
+"nom": "La Garde Guérin",
+"commune": "Saint-Briac-sur-Mer",
+"departement": "Ille-et-Vilaine",
+"lat": 48.6347,
+"lon": -2.136,
+"approx": false
+},
+{
+"nom": "La Hoguette",
+"commune": "Saint-Malo",
+"departement": "Ille-et-Vilaine",
+"lat": 48.6616,
+"lon": -2.0002,
+"approx": false
+},
+{
+"nom": "Le Sillon",
+"commune": "Saint-Malo",
+"departement": "Ille-et-Vilaine",
+"lat": 48.6566,
+"lon": -2.0133,
+"approx": false,
+"liste": "Le Sillon"
+},
+{
+"nom": "Longchamp",
+"commune": "Saint-Lunaire",
+"departement": "Ille-et-Vilaine",
+"lat": 48.6368,
+"lon": -2.1223,
+"approx": false,
+"liste": "Longchamp"
+},
+{
+"nom": "Rochebonne",
+"commune": "Saint-Malo",
+"departement": null,
+"lat": 48.6661,
+"lon": -1.9928,
+"approx": false
+},
+{
+"nom": "Biscarrosse Sud",
+"commune": "Biscarrosse",
+"departement": "Landes",
+"lat": 44.4423,
+"lon": -1.2568,
+"approx": false
+},
+{
+"nom": "Cap de l'Homy",
+"commune": "Lit-et-Mixe",
+"departement": null,
+"lat": 44.0392,
+"lon": -1.3427,
+"approx": false,
+"liste": "Cap de l'Homy"
+},
+{
+"nom": "La Digue",
+"commune": "Tarnos",
+"departement": null,
+"lat": 43.5318,
+"lon": -1.523,
+"approx": false,
+"liste": "La Digue (Tarnos)"
+},
+{
+"nom": "La Gravière",
+"commune": "Soorts-Hossegor",
+"departement": null,
+"lat": 43.6716,
+"lon": -1.4428,
+"approx": false,
+"liste": "La Gravière"
+},
+{
+"nom": "La Lette Blanche",
+"commune": "Vielle-Saint-Girons",
+"departement": null,
+"lat": 43.90307,
+"lon": -1.38106,
+"approx": false,
+"liste": "La Lette Blanche"
+},
+{
+"nom": "La Nord",
+"commune": "Biscarrosse",
+"departement": null,
+"lat": 44.449,
+"lon": -1.2569,
+"approx": false,
+"liste": "La Nord"
+},
+{
+"nom": "Le Métro",
+"commune": "Tarnos",
+"departement": null,
+"lat": 43.55798,
+"lon": -1.50393,
+"approx": false
+},
+{
+"nom": "Le Penon",
+"commune": "Seignosse",
+"departement": null,
+"lat": 43.7097,
+"lon": -1.4372,
+"approx": false,
+"liste": "Le Penon"
+},
+{
+"nom": "Le Santocha",
+"commune": "Capbreton",
+"departement": null,
+"lat": 43.6474,
+"lon": -1.4478,
+"approx": false,
+"liste": "Santosha"
+},
+{
+"nom": "Le Vivier",
+"commune": "Biscarrosse",
+"departement": "Landes",
+"lat": 44.4581,
+"lon": -1.2545,
+"approx": false,
+"liste": "Le Vivier"
+},
+{
+"nom": "Les Bourdaines",
+"commune": "Seignosse",
+"departement": null,
+"lat": 43.6979,
+"lon": -1.4392,
+"approx": false,
+"liste": "Les Bourdaines"
+},
+{
+"nom": "Les Casernes",
+"commune": "Seignosse",
+"departement": null,
+"lat": 43.7232,
+"lon": -1.433,
+"approx": false,
+"liste": "Les Casernes"
+},
+{
+"nom": "Les Culs Nus",
+"commune": "Soorts-Hossegor",
+"departement": "Landes",
+"lat": 43.6799,
+"lon": -1.4408,
+"approx": false,
+"liste": "Les Culs Nus"
+},
+{
+"nom": "Les Estagnots",
+"commune": "Seignosse",
+"departement": null,
+"lat": 43.6871,
+"lon": -1.4411,
+"approx": false,
+"liste": "Les Estagnots"
+},
+{
+"nom": "Les Océanides",
+"commune": "Capbreton",
+"departement": "Landes",
+"lat": 43.6371,
+"lon": -1.4498,
+"approx": false,
+"liste": "Les Océanides"
+},
+{
+"nom": "Les Sablères",
+"commune": "Vieux-Boucau-les-Bains",
+"departement": "Landes",
+"lat": 43.793,
+"lon": -1.4136,
+"approx": false
+},
+{
+"nom": "Lespecier",
+"commune": "Mimizan",
+"departement": null,
+"lat": 44.1647,
+"lon": -1.31118,
+"approx": false,
+"liste": "Lespecier"
+},
+{
+"nom": "Ondres Plage",
+"commune": "Ondres",
+"departement": null,
+"lat": 43.5782,
+"lon": -1.4903,
+"approx": false,
+"liste": "Ondres Plage"
+},
+{
+"nom": "Remember",
+"commune": "Mimizan",
+"departement": "Landes",
+"lat": 44.222,
+"lon": -1.2985,
+"approx": false
+},
+{
+"nom": "Soustons Plage",
+"commune": "Soustons",
+"departement": null,
+"lat": 43.77615,
+"lon": -1.42149,
+"approx": false,
+"liste": "Soustons Plage"
+},
+{
+"nom": "Vieux-Boucau",
+"commune": "Vieux-Boucau-les-Bains",
+"departement": null,
+"lat": 43.7878,
+"lon": -1.4146,
+"approx": false,
+"liste": "Vieux-Boucau"
+},
+{
+"nom": "Bonne Source",
+"commune": "Pornichet",
+"departement": "Loire-Atlantique",
+"lat": 47.2497,
+"lon": -2.3301,
+"approx": false
+},
+{
+"nom": "Gohaud",
+"commune": "Saint-Michel-Chef-Chef",
+"departement": "Loire-Atlantique",
+"lat": 47.1909,
+"lon": -2.1622,
+"approx": false
+},
+{
+"nom": "L'Ermitage",
+"commune": "Saint-Brevin-les-Pins",
+"departement": "Loire-Atlantique",
+"lat": 47.2062,
+"lon": -2.1613,
+"approx": false,
+"liste": "L'Ermitage"
+},
+{
+"nom": "La Baule",
+"commune": "La Baule-Escoublac",
+"departement": "Loire-Atlantique",
+"lat": 47.2815,
+"lon": -2.4002,
+"approx": false
+},
+{
+"nom": "La Govelle",
+"commune": "Batz-sur-Mer",
+"departement": null,
+"lat": 47.2647,
+"lon": -2.4545,
+"approx": false,
+"liste": "La Govelle"
+},
+{
+"nom": "Pornichet",
+"commune": "Pornichet",
+"departement": "Loire-Atlantique",
+"lat": 47.2676,
+"lon": -2.3513,
+"approx": false
+},
+{
+"nom": "Préfailles",
+"commune": "Préfailles",
+"departement": "Loire-Atlantique",
+"lat": 47.1277,
+"lon": -2.2223,
+"approx": false
+},
+{
+"nom": "Saint-Brevin-l'Océan",
+"commune": "Saint-Brevin-les-Pins",
+"departement": "Loire-Atlantique",
+"lat": 47.2272,
+"lon": -2.1786,
+"approx": false
+},
+{
+"nom": "Valentin",
+"commune": "Batz-sur-Mer",
+"departement": "Loire-Atlantique",
+"lat": 47.2782,
+"lon": -2.4987,
+"approx": false
+},
+{
+"nom": "Baubigny",
+"commune": "Baubigny",
+"departement": "Manche",
+"lat": 49.4222,
+"lon": -1.8257,
+"approx": false
+},
+{
+"nom": "Biville",
+"commune": "Biville",
+"departement": "Manche",
+"lat": 49.6096,
+"lon": -1.8433,
+"approx": false
+},
+{
+"nom": "Bréville-sur-Mer",
+"commune": "Bréville-sur-Mer",
+"departement": "Manche",
+"lat": 48.8753,
+"lon": -1.5744,
+"approx": false
+},
+{
+"nom": "Carolles",
+"commune": "Carolles",
+"departement": "Manche",
+"lat": 48.7567,
+"lon": -1.5735,
+"approx": false
+},
+{
+"nom": "Carteret",
+"commune": "Barneville-Carteret",
+"departement": "Manche",
+"lat": 49.3778728,
+"lon": -1.7869507,
+"approx": false,
+"liste": "Carteret"
+},
+{
+"nom": "Collignon",
+"commune": "Cherbourg-en-Cotentin",
+"departement": "Manche",
+"lat": 49.657,
+"lon": -1.5695,
+"approx": false
+},
+{
+"nom": "Hattainville",
+"commune": "Les Moitiers-d'Allonne",
+"departement": null,
+"lat": 49.3997,
+"lon": -1.8234,
+"approx": false
+},
+{
+"nom": "Kairon",
+"commune": "Saint-Pair-sur-Mer",
+"departement": "Manche",
+"lat": 48.7945,
+"lon": -1.5722,
+"approx": false
+},
+{
+"nom": "L'Anse du Brick",
+"commune": "Fermanville",
+"departement": "Manche",
+"lat": 49.6688,
+"lon": -1.4878,
+"approx": false
+},
+{
+"nom": "La Baie d'Écalgrain",
+"commune": "Auderville",
+"departement": "Manche",
+"lat": 49.6913,
+"lon": -1.9401,
+"approx": false
+},
+{
+"nom": "Le Rozel",
+"commune": "Le Rozel",
+"departement": null,
+"lat": 49.4801,
+"lon": -1.8463,
+"approx": false,
+"liste": "Le Rozel"
+},
+{
+"nom": "Sciotot",
+"commune": "Les Pieux",
+"departement": "Manche",
+"lat": 49.5012,
+"lon": -1.8462,
+"approx": false
+},
+{
+"nom": "Siouville",
+"commune": "Siouville-Hague",
+"departement": null,
+"lat": 49.5654,
+"lon": -1.8474,
+"approx": false,
+"liste": "Siouville"
+},
+{
+"nom": "Surtainville",
+"commune": "Surtainville",
+"departement": "Manche",
+"lat": 49.461,
+"lon": -1.8307,
+"approx": false
+},
+{
+"nom": "Urville-Nacqueville",
+"commune": "Urville-Nacqueville",
+"departement": "Manche",
+"lat": 49.6783,
+"lon": -1.7325,
+"approx": false
+},
+{
+"nom": "Vauville",
+"commune": "Vauville",
+"departement": "Manche",
+"lat": 49.6347,
+"lon": -1.8506,
+"approx": false
+},
+{
+"nom": "Donnant",
+"commune": "Sauzon",
+"departement": "Morbihan",
+"lat": 47.3246,
+"lon": -3.2362,
+"approx": false,
+"liste": "Donnant (Belle-Île)"
+},
+{
+"nom": "Fort-Bloqué",
+"commune": "Ploemeur",
+"departement": "Morbihan",
+"lat": 47.7373,
+"lon": -3.5023,
+"approx": false
+},
+{
+"nom": "Guidel, Le Loch",
+"commune": "Guidel",
+"departement": null,
+"lat": 47.7545,
+"lon": -3.5157,
+"approx": false
+},
+{
+"nom": "Kerhillio",
+"commune": "Erdeven",
+"departement": "Morbihan",
+"lat": 47.6108,
+"lon": -3.1675,
+"approx": false,
+"liste": "Kerhillio"
+},
+{
+"nom": "La Barre d'Étel",
+"commune": "Étel",
+"departement": "Morbihan",
+"lat": 47.6502021,
+"lon": -3.2016906,
+"approx": false
+},
+{
+"nom": "La Grande Plage",
+"commune": "Quiberon",
+"departement": null,
+"lat": 47.4793,
+"lon": -3.121,
+"approx": false
+},
+{
+"nom": "La Grande Plage de Gâvres",
+"commune": "Gâvres",
+"departement": "Morbihan",
+"lat": 47.6949,
+"lon": -3.34,
+"approx": false
+},
+{
+"nom": "La Guérite",
+"commune": "Plouharnel",
+"departement": "Morbihan",
+"lat": 47.5927,
+"lon": -3.1486,
+"approx": false
+},
+{
+"nom": "La Mine d'Or",
+"commune": "Pénestin",
+"departement": "Morbihan",
+"lat": 47.4736,
+"lon": -2.4905,
+"approx": false
+},
+{
+"nom": "Le Magouëro",
+"commune": "Plouhinec",
+"departement": "Morbihan",
+"lat": 47.6659,
+"lon": -3.251,
+"approx": false
+},
+{
+"nom": "Les Kaolins",
+"commune": "Ploemeur",
+"departement": "Morbihan",
+"lat": 47.7237,
+"lon": -3.4928,
+"approx": false
+},
+{
+"nom": "Mané Guen",
+"commune": "Plouharnel",
+"departement": "Morbihan",
+"lat": 47.5765,
+"lon": -3.1401,
+"approx": false
+},
+{
+"nom": "Men-Dû",
+"commune": "La Trinité-sur-Mer",
+"departement": "Morbihan",
+"lat": 47.5765,
+"lon": -3.0478,
+"approx": false
+},
+{
+"nom": "Pen er Malo",
+"commune": "Guidel",
+"departement": "Morbihan",
+"lat": 47.7458,
+"lon": -3.507,
+"approx": false
+},
+{
+"nom": "Penthièvre",
+"commune": "Saint-Pierre-Quiberon",
+"departement": "Morbihan",
+"lat": 47.5517,
+"lon": -3.1366,
+"approx": false
+},
+{
+"nom": "Penvins",
+"commune": "Sarzeau",
+"departement": "Morbihan",
+"lat": 47.4977,
+"lon": -2.6907,
+"approx": false
+},
+{
+"nom": "Port Bara",
+"commune": "Saint-Pierre-Quiberon",
+"departement": "Morbihan",
+"lat": 47.5142,
+"lon": -3.1517,
+"approx": false
+},
+{
+"nom": "Port Blanc",
+"commune": "Saint-Pierre-Quiberon",
+"departement": "Morbihan",
+"lat": 47.5206,
+"lon": -3.1545,
+"approx": false,
+"liste": "Port Blanc"
+},
+{
+"nom": "Sainte-Barbe",
+"commune": "Plouharnel",
+"departement": null,
+"lat": 47.5982,
+"lon": -3.1527,
+"approx": false,
+"liste": "Sainte-Barbe"
+},
+{
+"nom": "Suscinio",
+"commune": "Sarzeau",
+"departement": "Morbihan",
+"lat": 47.5047,
+"lon": -2.7288,
+"approx": false
+},
+{
+"nom": "Toulhars",
+"commune": "Larmor-Plage",
+"departement": "Morbihan",
+"lat": 47.708,
+"lon": -3.3786,
+"approx": false
+},
+{
+"nom": "Bray-Dunes",
+"commune": "Bray-Dunes",
+"departement": null,
+"lat": 51.0805,
+"lon": 2.5142,
+"approx": false
+},
+{
+"nom": "Leffrinckoucke",
+"commune": "Leffrinckoucke",
+"departement": "Nord",
+"lat": 51.0626,
+"lon": 2.4494,
+"approx": false
+},
+{
+"nom": "Malo-les-Bains",
+"commune": "Dunkerque",
+"departement": "Nord",
+"lat": 51.0535,
+"lon": 2.3993,
+"approx": false
+},
+{
+"nom": "Petit-Fort-Philippe",
+"commune": "Gravelines",
+"departement": "Nord",
+"lat": 51.0115,
+"lon": 2.1137,
+"approx": false
+},
+{
+"nom": "Berck",
+"commune": "Berck",
+"departement": "Pas-de-Calais",
+"lat": 50.4046,
+"lon": 1.559,
+"approx": false
+},
+{
+"nom": "Équihen-Plage",
+"commune": "Équihen-Plage",
+"departement": "Pas-de-Calais",
+"lat": 50.6673,
+"lon": 1.5687,
+"approx": false
+},
+{
+"nom": "Hardelot",
+"commune": "Neufchâtel-Hardelot",
+"departement": null,
+"lat": 50.6366,
+"lon": 1.5757,
+"approx": false
+},
+{
+"nom": "Le Portel",
+"commune": "Le Portel",
+"departement": "Pas-de-Calais",
+"lat": 50.7117,
+"lon": 1.5715,
+"approx": false
+},
+{
+"nom": "Wimereux",
+"commune": "Wimereux",
+"departement": "Pas-de-Calais",
+"lat": 50.7686,
+"lon": 1.605,
+"approx": false
+},
+{
+"nom": "Wissant",
+"commune": "Wissant",
+"departement": null,
+"lat": 50.8883,
+"lon": 1.6598,
+"approx": false,
+"liste": "Wissant"
+},
+{
+"nom": "Belharra",
+"commune": "Urrugne",
+"departement": "Nouvelle-Aquitaine",
+"lat": 43.4032,
+"lon": -1.6926,
+"approx": false,
+"liste": "Belharra"
+},
+{
+"nom": "Cenitz",
+"commune": "Guéthary",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4225,
+"lon": -1.6201,
+"approx": false
+},
+{
+"nom": "Erretegia",
+"commune": "Bidart",
+"departement": null,
+"lat": 43.44482,
+"lon": -1.59457,
+"approx": false,
+"liste": "Erretegia"
+},
+{
+"nom": "Erromardie",
+"commune": "Saint-Jean-de-Luz",
+"departement": null,
+"lat": 43.41106,
+"lon": -1.63903,
+"approx": false,
+"liste": "Erromardie"
+},
+{
+"nom": "Hendaye Plage",
+"commune": "Hendaye",
+"departement": null,
+"lat": 43.3773,
+"lon": -1.7635,
+"approx": false,
+"liste": "Hendaye Plage"
+},
+{
+"nom": "Ilbarritz",
+"commune": "Bidart",
+"departement": null,
+"lat": 43.45453,
+"lon": -1.58452,
+"approx": false
+},
+{
+"nom": "L'Océan",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.5144,
+"lon": -1.5319,
+"approx": false
+},
+{
+"nom": "L'Uhabia",
+"commune": "Bidart",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4316,
+"lon": -1.6001,
+"approx": false
+},
+{
+"nom": "La Barre",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.526,
+"lon": -1.5242,
+"approx": false,
+"liste": "La Barre"
+},
+{
+"nom": "La Côte des Basques",
+"commune": "Biarritz",
+"departement": null,
+"lat": 43.4791,
+"lon": -1.5672,
+"approx": false,
+"liste": "La Côte des Basques"
+},
+{
+"nom": "La Madrague",
+"commune": "Anglet",
+"departement": null,
+"lat": 43.51226,
+"lon": -1.53594,
+"approx": false
+},
+{
+"nom": "La Petite Chambre d'Amour",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4958,
+"lon": -1.5466,
+"approx": false
+},
+{
+"nom": "Lafitenia",
+"commune": "Saint-Jean-de-Luz",
+"departement": null,
+"lat": 43.4157,
+"lon": -1.6297,
+"approx": false,
+"liste": "Lafitenia"
+},
+{
+"nom": "Le Club",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4993,
+"lon": -1.544,
+"approx": false,
+"liste": "Le Club"
+},
+{
+"nom": "Les Alcyons",
+"commune": "Guéthary",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4269,
+"lon": -1.6155,
+"approx": false
+},
+{
+"nom": "Les Cavaliers",
+"commune": "Anglet",
+"departement": null,
+"lat": 43.5208,
+"lon": -1.5266,
+"approx": false,
+"liste": "Les Cavaliers"
+},
+{
+"nom": "Les Corsaires",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.5074,
+"lon": -1.5375,
+"approx": false
+},
+{
+"nom": "Les Deux Jumeaux",
+"commune": "Hendaye",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.3784,
+"lon": -1.7577,
+"approx": false
+},
+{
+"nom": "Les Dunes",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.5179,
+"lon": -1.529,
+"approx": false
+},
+{
+"nom": "Les Sables d'Or",
+"commune": "Anglet",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.5016,
+"lon": -1.5419,
+"approx": false,
+"liste": "Les Sables d'Or"
+},
+{
+"nom": "Marbella",
+"commune": "Biarritz",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4678,
+"lon": -1.5735,
+"approx": false
+},
+{
+"nom": "Marinella",
+"commune": "Anglet",
+"departement": null,
+"lat": 43.5044,
+"lon": -1.5393,
+"approx": false,
+"liste": "Marinella"
+},
+{
+"nom": "Mayarco",
+"commune": "Saint-Jean-de-Luz",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4187,
+"lon": -1.6255,
+"approx": false
+},
+{
+"nom": "Milady",
+"commune": "Biarritz",
+"departement": null,
+"lat": 43.46468,
+"lon": -1.57727,
+"approx": false
+},
+{
+"nom": "Miramar",
+"commune": "Biarritz",
+"departement": "Pyrénées-Atlantiques",
+"lat": 43.4883,
+"lon": -1.5555,
+"approx": false
+},
+{
+"nom": "Parlementia",
+"commune": "Guéthary",
+"departement": null,
+"lat": 43.4306,
+"lon": -1.6074,
+"approx": false,
+"liste": "Parlementia"
+},
+{
+"nom": "Sainte-Barbe",
+"commune": "Saint-Jean-de-Luz",
+"departement": null,
+"lat": 43.39907,
+"lon": -1.66618,
+"approx": false
+},
+{
+"nom": "Canet-Plage",
+"commune": "Canet-en-Roussillon",
+"departement": "Pyrénées-Orientales",
+"lat": 42.7008,
+"lon": 3.0384,
+"approx": false
+},
+{
+"nom": "Le Racou",
+"commune": "Argelès-sur-Mer",
+"departement": "Pyrénées-Orientales",
+"lat": 42.5382,
+"lon": 3.0563,
+"approx": false
+},
+{
+"nom": "Antifer",
+"commune": "Saint-Jouin-Bruneval",
+"departement": "Seine-Maritime",
+"lat": 49.647,
+"lon": 0.1531,
+"approx": false
+},
+{
+"nom": "Berneval",
+"commune": "Petit-Caux",
+"departement": "Seine-Maritime",
+"lat": 49.9659,
+"lon": 1.1947,
+"approx": false
+},
+{
+"nom": "Dieppe",
+"commune": "Dieppe",
+"departement": "Seine-Maritime",
+"lat": 49.9345,
+"lon": 1.0925,
+"approx": false
+},
+{
+"nom": "Étretat",
+"commune": "Étretat",
+"departement": "Seine-Maritime",
+"lat": 49.7104,
+"lon": 0.2019,
+"approx": false
+},
+{
+"nom": "Fécamp",
+"commune": "Fécamp",
+"departement": "Seine-Maritime",
+"lat": 49.7605,
+"lon": 0.3653,
+"approx": false
+},
+{
+"nom": "Le Havre",
+"commune": "Le Havre",
+"departement": "Seine-Maritime",
+"lat": 49.4957,
+"lon": 0.0897,
+"approx": false
+},
+{
+"nom": "Le Tréport",
+"commune": "Le Tréport",
+"departement": "Seine-Maritime",
+"lat": 50.0618,
+"lon": 1.3662,
+"approx": false
+},
+{
+"nom": "Les Petites Dalles",
+"commune": "Saint-Martin-aux-Buneaux",
+"departement": "Seine-Maritime",
+"lat": 49.8254,
+"lon": 0.5239,
+"approx": false
+},
+{
+"nom": "Pourville",
+"commune": "Hautot-sur-Mer",
+"departement": "Seine-Maritime",
+"lat": 49.9172,
+"lon": 1.0303,
+"approx": false,
+"liste": "Pourville"
+},
+{
+"nom": "Quiberville",
+"commune": "Quiberville-sur-Mer",
+"departement": "Seine-Maritime",
+"lat": 49.9074,
+"lon": 0.9224,
+"approx": false
+},
+{
+"nom": "Saint-Aubin-sur-Mer",
+"commune": "Saint-Aubin-sur-Mer",
+"departement": "Seine-Maritime",
+"lat": 49.895,
+"lon": 0.8711,
+"approx": false
+},
+{
+"nom": "Sainte-Adresse",
+"commune": "Sainte-Adresse",
+"departement": "Seine-Maritime",
+"lat": 49.5064,
+"lon": 0.0698,
+"approx": false
+},
+{
+"nom": "Vaucottes",
+"commune": "Vattetot-sur-Mer",
+"departement": "Seine-Maritime",
+"lat": 49.738,
+"lon": 0.2909,
+"approx": false
+},
+{
+"nom": "Yport",
+"commune": "Yport",
+"departement": "Seine-Maritime",
+"lat": 49.7401,
+"lon": 0.3084,
+"approx": false
+},
+{
+"nom": "Ault",
+"commune": "Ault",
+"departement": "Somme",
+"lat": 50.1039481,
+"lon": 1.4480011,
+"approx": false
+},
+{
+"nom": "Mers-les-Bains",
+"commune": "Mers-les-Bains",
+"departement": "Somme",
+"lat": 50.0673,
+"lon": 1.3822,
+"approx": false
+},
+{
+"nom": "Bonnegrâce",
+"commune": "Six-Fours-les-Plages",
+"departement": "Var",
+"lat": 43.1111,
+"lon": 5.811,
+"approx": false
+},
+{
+"nom": "Brutal Beach",
+"commune": "Six-Fours-les-Plages",
+"departement": "Var",
+"lat": 43.1084,
+"lon": 5.8124,
+"approx": false
+},
+{
+"nom": "Cavalaire",
+"commune": "Cavalaire-sur-Mer",
+"departement": "Var",
+"lat": 43.1757,
+"lon": 6.5348,
+"approx": false
+},
+{
+"nom": "Cavalière",
+"commune": "Le Lavandou",
+"departement": "Var",
+"lat": 43.1504,
+"lon": 6.4302,
+"approx": false
+},
+{
+"nom": "Fréjus-Plage",
+"commune": "Fréjus",
+"departement": "Var",
+"lat": 43.423,
+"lon": 6.7579,
+"approx": false
+},
+{
+"nom": "L'Ayguade",
+"commune": "Hyères",
+"departement": "Var",
+"lat": 43.1038,
+"lon": 6.1764,
+"approx": false
+},
+{
+"nom": "La Coudoulière",
+"commune": "Six-Fours-les-Plages",
+"departement": "Var",
+"lat": 43.0981,
+"lon": 5.8109,
+"approx": false
+},
+{
+"nom": "La Madrague",
+"commune": "Saint-Cyr-sur-Mer",
+"departement": "Var",
+"lat": 43.1679,
+"lon": 5.6949,
+"approx": false
+},
+{
+"nom": "La Nartelle",
+"commune": "Sainte-Maxime",
+"departement": "Var",
+"lat": 43.3216,
+"lon": 6.6654,
+"approx": false
+},
+{
+"nom": "Le Cap Saint-Louis",
+"commune": "Saint-Cyr-sur-Mer",
+"departement": "Var",
+"lat": 43.178,
+"lon": 5.6751,
+"approx": false
+},
+{
+"nom": "Le Lavandou",
+"commune": "Le Lavandou",
+"departement": "Var",
+"lat": 43.1345,
+"lon": 6.3671,
+"approx": false
+},
+{
+"nom": "Le Mourillon",
+"commune": "Toulon",
+"departement": "Var",
+"lat": 43.1069,
+"lon": 5.945,
+"approx": false
+},
+{
+"nom": "Les Lecques",
+"commune": "Saint-Cyr-sur-Mer",
+"departement": "Var",
+"lat": 43.1761,
+"lon": 5.6897,
+"approx": false
+},
+{
+"nom": "Les Sablettes",
+"commune": null,
+"departement": null,
+"lat": 43.0778,
+"lon": 5.8908,
+"approx": false,
+"liste": "Les Sablettes"
+},
+{
+"nom": "Pampelonne",
+"commune": "Ramatuelle",
+"departement": "Var",
+"lat": 43.2283,
+"lon": 6.6659,
+"approx": false
+},
+{
+"nom": "Renécros",
+"commune": "Bandol",
+"departement": "Var",
+"lat": 43.1342,
+"lon": 5.7494,
+"approx": false
+},
+{
+"nom": "Barbâtre",
+"commune": "Barbâtre",
+"departement": "Vendée",
+"lat": 46.9417,
+"lon": -2.1881,
+"approx": false
+},
+{
+"nom": "L'Aubraie",
+"commune": "Les Sables-d'Olonne",
+"departement": "Vendée",
+"lat": 46.5121,
+"lon": -1.8182,
+"approx": false,
+"liste": "L'Aubraie"
+},
+{
+"nom": "L'Embarcadère",
+"commune": "La Tranche-sur-Mer",
+"departement": "Vendée",
+"lat": 46.3427,
+"lon": -1.4279,
+"approx": false,
+"liste": "L'Embarcadère"
+},
+{
+"nom": "La Mine",
+"commune": "Jard-sur-Mer",
+"departement": null,
+"lat": 46.41467,
+"lon": -1.63043,
+"approx": false
+},
+{
+"nom": "La Normandelière",
+"commune": "Brétignolles-sur-Mer",
+"departement": "Vendée",
+"lat": 46.6136,
+"lon": -1.8617,
+"approx": false
+},
+{
+"nom": "La Parée",
+"commune": "Brétignolles-sur-Mer",
+"departement": "Vendée",
+"lat": 46.6245,
+"lon": -1.8761,
+"approx": false
+},
+{
+"nom": "La Pège",
+"commune": "Saint-Hilaire-de-Riez",
+"departement": "Vendée",
+"lat": 46.7391,
+"lon": -2.008,
+"approx": false
+},
+{
+"nom": "Le Phare",
+"commune": "La Tranche-sur-Mer",
+"departement": "Vendée",
+"lat": 46.3424,
+"lon": -1.4621,
+"approx": false
+},
+{
+"nom": "La Sauzaie",
+"commune": "Brétignolles-sur-Mer",
+"departement": null,
+"lat": 46.6455,
+"lon": -1.9013,
+"approx": false,
+"liste": "La Sauzaie"
+},
+{
+"nom": "La Terrière",
+"commune": "La Tranche-sur-Mer",
+"departement": null,
+"lat": 46.361,
+"lon": -1.4764,
+"approx": false
+},
+{
+"nom": "La Tranche",
+"commune": "La Tranche-sur-Mer",
+"departement": "Vendée",
+"lat": 46.3418,
+"lon": -1.4331,
+"approx": false
+},
+{
+"nom": "Le Rocher",
+"commune": "Longeville-sur-Mer",
+"departement": "Vendée",
+"lat": 46.3991,
+"lon": -1.5066,
+"approx": false
+},
+{
+"nom": "Le Veillon",
+"commune": "Talmont-Saint-Hilaire",
+"departement": "Vendée",
+"lat": 46.434,
+"lon": -1.6587,
+"approx": false,
+"liste": "Le Veillon"
+},
+{
+"nom": "Les Conches",
+"commune": "Longeville-sur-Mer",
+"departement": null,
+"lat": 46.3886,
+"lon": -1.4946,
+"approx": false,
+"liste": "Les Conches"
+},
+{
+"nom": "Les Demoiselles",
+"commune": "Saint-Hilaire-de-Riez",
+"departement": "Vendée",
+"lat": 46.7707,
+"lon": -2.0521,
+"approx": false
+},
+{
+"nom": "Les Dunes",
+"commune": "Brétignolles-sur-Mer",
+"departement": null,
+"lat": 46.6069,
+"lon": -1.8561,
+"approx": false
+},
+{
+"nom": "Les Mouettes",
+"commune": "Saint-Hilaire-de-Riez",
+"departement": "Vendée",
+"lat": 46.7489289,
+"lon": -2.0213301,
+"approx": false
+},
+{
+"nom": "Les Salins",
+"commune": "Saint-Hilaire-de-Riez",
+"departement": "Vendée",
+"lat": 46.7615913,
+"lon": -2.0420495,
+"approx": false
+},
+{
+"nom": "Les Vieilles",
+"commune": "L'Île-d'Yeu",
+"departement": "Vendée",
+"lat": 46.6949,
+"lon": -2.3122,
+"approx": false
+},
+{
+"nom": "Riez",
+"commune": "Saint-Hilaire-de-Riez",
+"departement": "Vendée",
+"lat": 46.7204,
+"lon": -1.9831,
+"approx": false
+},
+{
+"nom": "Saint-Gilles",
+"commune": "Saint-Gilles-Croix-de-Vie",
+"departement": "Vendée",
+"lat": 46.6839,
+"lon": -1.936,
+"approx": false
+},
+{
+"nom": "Saint-Jean-de-Monts",
+"commune": "Saint-Jean-de-Monts",
+"departement": "Vendée",
+"lat": 46.7859,
+"lon": -2.0838,
+"approx": false
+},
+{
+"nom": "Sauveterre",
+"commune": "Les Sables-d'Olonne",
+"departement": "Vendée",
+"lat": 46.5524,
+"lon": -1.8332,
+"approx": false,
+"liste": "Sauveterre"
+},
+{
+"nom": "Sion",
+"commune": "Saint-Hilaire-de-Riez",
+"departement": "Vendée",
+"lat": 46.7137,
+"lon": -1.9806,
+"approx": false,
+"liste": "Sion"
+}
+]
+}
