@@ -5,6 +5,52 @@
 **Position approchée** = village, cap, lieu-dit ou plage voisine : le point peut être à côté de l'eau (Siouville à 2,4 km, Tronoën 1,5 km, Sainte-Barbe 1,2 km, Saint-Tugen et Parée Préneau 1 km).
 **Orientation lue sur la photo** = les mesures sur le trait de côte se contredisaient ou visaient un autre rivage (jetée, embouchure, point dans les terres) : valeur à vérifier.
 
+## Deuxième ajout du 31 décembre : toute la liste (403 spots en France)
+
+Liste de départ : branche `claude/elegant-franklin-gjwm1y`, `docs/spots-france-ajout.json` (352 entrées, noms et positions seulement). 276 spots ajoutés, 76 entrées déjà dans l'appli.
+Positions : celles de la liste, sans retouche. Orientations : même méthode (limite terre-mer « plus hautes eaux » de l'IGN, sur 1,2 km et 2,5 km). Contrôle sur les 127 spots précédents : écart médian 5°, 102 sur 111 à 20° près. Toutes les nouvelles ont été regardées sur la photo aérienne.
+
+| Région | Ajoutés | Total |
+|---|---|---|
+| Gironde | 7 | 25 |
+| Landes | 5 | 39 |
+| Pays Basque | 16 | 35 |
+| Charente-Maritime | 17 | 27 |
+| Vendée | 15 | 28 |
+| Loire-Atlantique | 8 | 10 |
+| Morbihan | 14 | 23 |
+| Finistère Sud | 29 | 36 |
+| Finistère Nord | 18 | 22 |
+| Côtes-d'Armor | 15 | 18 |
+| Ille-et-Vilaine | 7 | 7 |
+| Manche | 15 | 17 |
+| Normandie | 22 | 23 |
+| Hauts-de-France | 12 | 13 |
+| Languedoc-Roussillon | 12 | 13 |
+| Provence | 10 | 11 |
+| Côte d'Azur | 24 | 26 |
+| Corse | 30 | 30 |
+| **Total** | **276** | **403** |
+
+### Orientations douteuses
+Plage en anse, port, embouchure, pointe ou récif : à vérifier sur place.
+
+La Pointe du Cap Ferret (205°), Le Wharf (260°), Belharra (315°), Milady (300°), Sainte-Barbe (Saint-Jean-de-Luz) (320°), Pontaillac (235°), Les Vieilles (170°), La Barre d'Étel (225°), Kersiguénou (270°), Lesconil (160°), Pors Théolen (0°), Porz Naye (0°), Boutrouilles (0°), Déolen (185°), Le Minou (185°), Porsmoguer (240°), Sainte-Anne-du-Portzic (150°), Carteret (220°), Dieppe (355°), Fécamp (305°), Palavas (150°), Bonneveine (265°), Villefranche-sur-Mer (225°), Renécros (235°), Tizzano (240°).
+
+Positions en retrait de la plage (environ 400 m) : Grand-Village, Marinella (Ajaccio). Belharra est à 1 km au large, c'est un récif.
+
+### Doublons douteux, non ajoutés
+Même nom qu'un spot de l'appli, mais à plus de 250 m. Le spot existant n'a pas été déplacé.
+
+- **La position de la liste est sans doute meilleure** (à déplacer sur accord) : Siouville (2,6 km), Saint-Tugen (1,2 km), Tronoën (1,7 km), Hourtin / Hourtin-Plage (4,3 km).
+- **Peut-être deux endroits différents** : Les Dunes à Brétignolles (6,2 km), Kerhillio (3,5 km), Le Verdon-sur-Mer / Le Verdon (2,9 km), La Côte Sauvage (2,6 km), Sainte-Barbe à Plouharnel (1,6 km), Hendaye Plage (1 km), L'Aubraie (960 m), Chassiron (940 m), La Sauzaie (870 m), Saint-Gilles (750 m), Le Dossen (740 m), La Palue (680 m).
+- **Très probablement le même** (270 à 550 m) : La Piste, La Lette Blanche, Lespecier, La Govelle, Les Boulassiers, Parlementia, Erretegia, Erromardie, Pors Carn, La Côte des Basques, Les Sablettes, La Barre, La Tranche, Penthièvre, La Grande Plage de Gâvres, Les Grenettes, Penhors, Blancs Sablons.
+
+### Ajoutés bien qu'à moins de 600 m d'un autre (noms différents)
+Le Lizay (Petit Bec), Port Blanc et Port Bara (Quiberon), Les Alcyons (Guéthary), Les Corsaires (Marinella), Les Dunes d'Anglet (Les Cavaliers), La Petite Chambre d'Amour (Le Club), Miramar (La Grande Plage), Les Sablères (Vieux-Boucau), Lacanau Sud (Lacanau), La Roquille (Le Môle).
+
+# Premier ajout (86 spots)
+
 ## Gironde
 
 | Spot | Orientation | Position | Repère IGN |

@@ -70,7 +70,8 @@ object SwellAtShoreCalc {
         // Les pics de ces plages reprennent leur type.
         "Les Casernes", "Le Penon", "Les Bourdaines", "Les Estagnots", "Les Culs Nus", "La Gravière", "La Centrale", "Notre Dame",
         "La Sud", "L'Estacade", "Le Prévent", "Santosha", "La Piste (VVF)", "Les Océanides", "La Digue (Tarnos)",
-        "Les Cavaliers", "La Barre", "Marinella", "Les Sables d'Or", "Le Club" -> ShoreType.BARS
+        "Les Cavaliers", "La Barre", "Marinella", "Les Sables d'Or", "Le Club",
+        "La Pointe", "Le Métro", "Les Dunes (Anglet)", "L'Océan", "La Madrague (Anglet)", "Les Corsaires", "La Petite Chambre d'Amour" -> ShoreType.BARS
         "Guéthary", "Mundaka", "Rodiles" -> ShoreType.REEF
         else -> ShoreType.GENTLE
     }

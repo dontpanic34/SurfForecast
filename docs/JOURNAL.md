@@ -4,6 +4,13 @@
 - `docs/maquettes/carte-compacte.html` (image `carte-compacte.png`), sur les Landes : pastilles « hauteur (couleur de la note) + nom » des deux côtés de la côte, pics serrés groupés en une pastille qui zoome, vent écrit une fois en haut, appui long pour le favori. Chiffres inventés.
 - État : maquette en attente du « go », rien dans l'appli.
 
+## Toute la liste des spots de France (31 décembre 2026)
+- 276 spots ajoutés (France : 127 → 403). Aucun spot retiré, renommé ni déplacé ; favoris, sessions et réglages gardés. Détail par région, orientations douteuses et doublons non ajoutés : `docs/SPOTS_AJOUTES.md`.
+- Tuiles : « Finistère » devient Sud et Nord ; « Normandie & Nord » devient Normandie et Hauts-de-France ; « Méditerranée » devient Languedoc-Roussillon, Provence, Côte d'Azur et Corse ; nouvelle : Ille-et-Vilaine.
+- Quota des prévisions : la page « Spots » ne demande plus tous les spots du pays. Une tuile lit 4 spots répartis (ses vagues mini et maxi et son vent viennent de ceux-là), la carte d'une région charge les siens à son ouverture, la recherche 40 au plus, et les spots à moins de 3 km partagent le même appel.
+- Ne suit pas : la carte d'une région chargée se lit comme une liste, pas comme une carte. L'échelle se cale sur le nom le plus long, les points tiennent dans environ 40 points de large et les traits se rejoignent (Landes 39, Finistère Sud 36, Pays basque 35, Corse 30). À redessiner sur maquette.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Rien vu dans l'appli : la mise en page des cartes a été contrôlée sur une simulation.
+
 ## Tous les spots français disponibles (31 décembre 2026)
 - 86 spots ajoutés (France : 41 → 127) : les 70 de la liste qui avaient une position, plus 16 des 49 situés sur un objet IGN. 33 restent sans position. Aucun spot retiré, renommé ni déplacé ; « Capbreton » inchangé ; favoris, sessions et réglages gardés (retrouvés par le nom). Détail, positions approchées et orientations à vérifier : `docs/SPOTS_AJOUTES.md`.
 - Orientations : limite terre-mer de l'IGN (1,2 km et 2,5 km), contrôlées sur la photo aérienne ; 18 lues sur la photo.
