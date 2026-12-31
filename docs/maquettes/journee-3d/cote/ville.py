@@ -168,6 +168,8 @@ def fabrique(spot,dossier,leger=True):
     d=f'{dossier}/{k}';os.makedirs(d,exist_ok=True)
     x=scene(la,lo,4000)
     E0,N0,face,coh,dist,ecart,_=rivage(x,la,lo,face0)
+    if 'centre' in pt:                                # même endroit qu'avant, seul le cap change (celui du spot)
+        E0=(pt['centre'][1]-lo)*111320*math.cos(math.radians(la));N0=(pt['centre'][0]-la)*111320;face=face0
     if 'cap' in pt: face=pt['cap']                    # cap repris de la pente du rivage (affiche `pente` d'info.json), relu à l'œil
     la1=la+N0/111320;lo1=lo+E0/(111320*math.cos(math.radians(la)))
     R=1250.;K=1.6;mla=111320;mlo=mla*math.cos(math.radians(la1))

@@ -7,7 +7,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 - Webcam : juger sur téléphone le bouton ↻, les pubs GoSurf et la netteté.
 - **DÉCISION (31 décembre)** : deuxième houle croisée : abandonnée, on ne change ni la note, ni l'affichage, ni les sessions.
-- Orientations des 14 plages incertaines : mesurées, huit emplacements et huit angles corrigés le 31 décembre (pas d'APK, pas en ligne). Les phrases : choisies le 31 décembre à sa demande (voir le journal).
+- Orientations des 14 plages incertaines : mesurées, huit emplacements et huit angles corrigés le 31 décembre (dans l'APK de ce jour, pas sur le site). Les phrases : choisies le 31 décembre à sa demande (voir le journal).
 - Vues à corriger (Longeville, La Torche, Porspoder) : il s'en occupe et donnera les bons endroits.
 - Pas de réglage de taille pour la webcam et la semaine. Le soleil de la 3D reste comme il est.
 - Taille au bord selon la marée, à partir des relevés de fonds : proposition à faire d'abord.
@@ -32,8 +32,8 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - La direction du vent sous la flèche se lit mal sur le sable. Contour sombre ajouté dans le code (pas encore dans une APK, pas encore vu en image). À vérifier sur tous les fonds : sable, eau, ciel, nuit, pluie, toutes les couleurs de vent.
 
 ## À vérifier sur le téléphone (APK du 30 décembre)
-- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours faux (la vue de Penfoul sort mal : crique et rochers), à choisir avec le propriétaire.
-- Vue du ciel nette (31 décembre, pas d’APK) : à vérifier sur téléphone (netteté, temps d’arrivée de la photo, mémoire, fluidité).
+- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours le bourg (tourné à 300° ; les vues de Penfoul sortent mal : crique et rochers), à choisir avec le propriétaire.
+- Vue du ciel nette (31 décembre, dans l’APK demandé ce jour, avec 22 vues tournées au bon angle) : à vérifier sur téléphone (netteté, temps d’arrivée de la photo, mémoire, fluidité).
 
 
 ## À trancher / valider par le propriétaire

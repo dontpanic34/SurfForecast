@@ -2,18 +2,32 @@
  "Le Cap Ferret": {
   "lat": 44.65526,
   "lon": -1.25929,
-  "source": "IGN BD TOPO, plage « Plage de l'Horizon »"
+  "source": "IGN BD TOPO, plage « Plage de l'Horizon »",
+  "centre": [
+   44.6553,
+   -1.259837
+  ],
+  "cap": 275
  },
  "Biarritz": {
   "lat": 43.48481,
   "lon": -1.55892,
   "source": "IGN BD TOPO, plage « Grande Plage »",
-  "cap": 320
+  "cap": 315,
+  "centre": [
+   43.48539,
+   -1.55972
+  ]
  },
  "L'Amélie": {
   "lat": 45.48497,
   "lon": -1.15135,
-  "source": "IGN, baignade surveillée « l'Amélie »"
+  "source": "IGN, baignade surveillée « l'Amélie »",
+  "centre": [
+   45.48519,
+   -1.15154
+  ],
+  "cap": 295
  },
  "Longeville": {
   "cap": 245
@@ -22,6 +36,10 @@
   "cap": 260
  },
  "Porspoder": {
+  "centre": [
+   48.51002,
+   -4.76866
+  ],
   "cap": 300
  },
  "Boucau": {
@@ -56,5 +74,131 @@
  },
  "Morgat": {
   "cap": 125
+ },
+ "Le Gurp": {
+  "centre": [
+   45.43669,
+   -1.15276
+  ],
+  "cap": 280
+ },
+ "Hourtin": {
+  "centre": [
+   45.18496,
+   -1.178924
+  ],
+  "cap": 275
+ },
+ "Le Porge": {
+  "centre": [
+   44.88704,
+   -1.219276
+  ],
+  "cap": 275
+ },
+ "La Jenny": {
+  "centre": [
+   44.83478,
+   -1.22818
+  ],
+  "cap": 280
+ },
+ "Le Grand Crohot": {
+  "centre": [
+   44.79522,
+   -1.235529
+  ],
+  "cap": 280
+ },
+ "Le Truc Vert": {
+  "centre": [
+   44.71496,
+   -1.251389
+  ],
+  "cap": 275
+ },
+ "La Salie": {
+  "centre": [
+   44.52112,
+   -1.25572
+  ],
+  "cap": 260
+ },
+ "Vielle-Saint-Girons": {
+  "centre": [
+   43.95304,
+   -1.36614
+  ],
+  "cap": 280
+ },
+ "Moliets": {
+  "centre": [
+   43.85458,
+   -1.39603
+  ],
+  "cap": 290
+ },
+ "Messanges": {
+  "centre": [
+   43.81676,
+   -1.406554
+  ],
+  "cap": 280
+ },
+ "Capbreton": {
+  "centre": [
+   43.64276,
+   -1.448178
+  ],
+  "cap": 300
+ },
+ "Seignosse": {
+  "centre": [
+   43.69813,
+   -1.440009
+  ],
+  "cap": 270
+ },
+ "Anglet": {
+  "centre": [
+   43.50512,
+   -1.5399
+  ],
+  "cap": 300
+ },
+ "Guéthary": {
+  "centre": [
+   43.42647,
+   -1.6097
+  ],
+  "cap": 325
+ },
+ "Saint-Jean-de-Luz": {
+  "centre": [
+   43.40839,
+   -1.63953
+  ],
+  "cap": 325
+ },
+ "Hendaye": {
+  "centre": [
+   43.37439,
+   -1.773582
+  ],
+  "cap": 340
+ },
+ "La Tranche-sur-Mer": {
+  "centre": [
+   46.339906,
+   -1.4382
+  ],
+  "cap": 170
+ },
+ "Quiberon": {
+  "centre": [
+   47.51804,
+   -3.153367
+  ],
+  "cap": 260
  }
 }

@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 31 décembre : vues décalées corrigées, puis APK
+État : poussé sur `claude/loving-archimedes-odjqrg` ; APK demandé par le propriétaire (« Corrige puis lance tout l'apk »). Rien vu sur téléphone.
+- 22 vues refaites pour que la photo suive l'orientation du spot, sans changer d'endroit ni d'orientation : L'Amélie, Le Gurp, Hourtin, Le Porge, La Jenny, Le Grand Crohot, Le Truc Vert, Le Cap Ferret, La Salie, Vielle-Saint-Girons, Moliets, Messanges, Capbreton, Seignosse, Anglet, Biarritz, Guéthary, Saint-Jean-de-Luz, Hendaye, La Tranche-sur-Mer, Quiberon, Porspoder. Capbreton reste à 300°.
+- Porspoder : trois cadrages de Penfoul essayés, tous mauvais (crique en biais) ; même vue du bourg qu'avant, tournée à 300°.
+- Biscarrosse : écart de 0,1°, non refaite.
+
 ## 31 décembre : vue du ciel plus nette, vues des spots déplacés refaites
 
 État : codé, compilation et 312 tests passent, pont et recadrage vérifiés, rendus Chromium. Pas d'APK, pas en ligne, pas vu sur téléphone.
@@ -10,7 +16,7 @@
 - Les 41 fichiers de villes portent le repère de leur photo (`cadre`). Recalage vérifié avec le code de l'appli sur six spots : moins de 10 cm ; Porspoder, environ 1 m.
 - Vues refaites (13) : Longeville (Bud Bud), La Torche (plage nord), Boucau (digue), Les Sables (Tanchet), Saint-Gilles (Grande Plage), Gâvres, Jard, Hossegor, Tarnos, Mimizan, Contis, Bidart, Morgat.
 - Porspoder : la vue de Penfoul sort mal (crique en biais, rochers), l'ancienne est gardée (elle montre toujours le bourg).
-- La 3D prend désormais l'orientation du spot (`SurfSpotsData.kt`, ou celle réglée à la main) : les angles propres de `SEA_TOWNS` sont retirés. Sur les vues non refaites, la photo peut être tournée de quelques degrés par rapport à cet angle (au plus : Capbreton 15°, Hendaye 14°, Porspoder 19°, La Salie et Guéthary 10°, L'Amélie et Moliets 9°).
+- La 3D prend désormais l'orientation du spot (`SurfSpotsData.kt`, ou celle réglée à la main) : les angles propres de `SEA_TOWNS` sont retirés. Les vues restées décalées ont été refaites ensuite (voir ci-dessus).
 - Poids des vues : 41,5 Mo (avant : 42,4 Mo), non compressées.
 
 ## 31 décembre : orientation de huit plages corrigée
