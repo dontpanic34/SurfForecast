@@ -6,6 +6,8 @@ AVANT = "18d2d43^"   # dernier état de l'appli avant les ajouts du 31 décembre
 def fichier(nom, rev="origin/claude/refonte"):
     return subprocess.check_output(["git", "show", f"{rev}:{KT}{nom}"]).decode()
 
+DEPLACES = {"La Sud": (43.65847, -1.44353)}   # position confirmée par le propriétaire (à côté de la digue), en attendant qu'elle soit corrigée dans l'appli
+
 def spots(rev="origin/claude/refonte"):
     db = fichier("SurfSpotsData.kt", rev)
     db = db[db.index('name = "France"'):]
@@ -16,6 +18,8 @@ def spots(rev="origin/claude/refonte"):
         r = bloc.split('"')[0]
         for n, a, o, d in re.findall(r'SurfSpotItem\("((?:[^"\\]|\\.)+)", *(-?[\d.]+), *(-?[\d.]+)(?:, *(\d+))?', bloc):
             out.append(dict(region=r, nom=n, lat=float(a), lon=float(o), face=int(d) if d else None))
+    for s in out:
+        if s["nom"] in DEPLACES: s["lat"], s["lon"] = DEPLACES[s["nom"]]
     return out
 
 def km(la, lo, la2, lo2):

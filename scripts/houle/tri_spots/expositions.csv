@@ -1,0 +1,404 @@
+région;spot;latitude;longitude;exposition appli;mesurée sur 600 m de côte;mesurée sur 1,2 km (retenue);mesurée sur 2,4 km;écart avec l'appli;distance au rivage (m);fiabilité
+Gironde;Le Verdon;45.548;-1.096;285;273.5;274.8;283.4;10.2;166;sûre
+Gironde;La Chambrette;45.54747;-1.0545;30;29.4;31.3;36.2;1.3;27;sûre
+Gironde;Soulac;45.514;-1.13;305;298.3;299.3;302.4;5.7;73;sûre
+Gironde;L'Amélie;45.495;-1.144;295;297.2;295.2;297.9;0.2;108;sûre
+Gironde;Le Gurp;45.437;-1.155;280;287.3;285.6;281.6;5.6;236;sûre
+Gironde;Vensac;45.4064;-1.1608;270;271.2;270.1;270.6;0.1;41;sûre
+Gironde;Montalivet;45.38;-1.159;270;269.0;268.3;268.4;1.7;47;sûre
+Gironde;Le Pin Sec;45.26835;-1.16559;280;274.5;276.6;276.3;3.4;41;sûre
+Gironde;Hourtin;45.185;-1.177;275;276.4;276.4;276.2;1.4;94;sûre
+Gironde;Carcans;45.083;-1.196;275;274.8;274.7;275.1;0.3;280;sûre
+Gironde;Lacanau Nord;45.0095;-1.2022;275;274.5;275.2;275.3;0.2;75;sûre
+Gironde;Lacanau;44.998;-1.205;275;272.4;272.9;274.5;2.1;185;sûre
+Gironde;Lacanau Sud;44.9944;-1.2032;275;273.8;274.4;274.2;0.6;21;sûre
+Gironde;Super Sud (Lacanau);44.9796;-1.20452;275;274.5;275.9;275.6;0.9;33;sûre
+Gironde;Le Porge;44.887;-1.218;275;276.6;276.2;276.1;1.2;102;sûre
+Gironde;La Jenny;44.835;-1.229;280;279.1;278.8;278.3;1.2;91;sûre
+Gironde;Le Grand Crohot;44.795;-1.24;280;276.7;276.7;277.0;3.3;370;à vérifier
+Gironde;Le Truc Vert;44.715;-1.247;275;278.3;278.1;277.7;3.1;310;à vérifier
+Gironde;La Garonne;44.6978;-1.25353;275;276.4;276.6;276.3;1.6;28;sûre
+Gironde;L'Horizon;44.6549;-1.2594;275;273.9;274.9;274.8;0.1;4;sûre
+Gironde;Le Cap Ferret;44.628;-1.248;275;213.2;212.3;195.7;62.7;722;à vérifier
+Gironde;La Pointe du Cap Ferret;44.6179;-1.2543;205;204.1;198.8;185.1;6.2;495;à vérifier
+Gironde;La Lagune;44.5469;-1.2499;290;292.7;291.8;292.6;1.8;11;sûre
+Gironde;La Salie;44.52;-1.251;260;254.8;255.2;257.9;4.8;319;à vérifier
+Gironde;Le Wharf;44.5157;-1.2563;260;261.1;259.3;257.4;0.7;189;sûre
+Landes;Le Vivier;44.45852;-1.25386;280;276.3;275.6;275.3;4.4;73;sûre
+Landes;Biscarrosse Plage Nord;44.44908;-1.2559;275;278.9;277.6;276.6;2.6;39;sûre
+Landes;Biscarrosse;44.448;-1.254;275;278.1;277.2;276.7;2.2;204;sûre
+Landes;Biscarrosse Plage Sud;44.44231;-1.25653;275;276.6;277.0;277.3;2.0;58;sûre
+Landes;Remember;44.222;-1.2985;275;278.2;277.8;277.1;2.8;51;sûre
+Landes;Mimizan;44.208;-1.298;280;280.0;277.7;278.1;2.3;143;sûre
+Landes;Lespecier;44.16436;-1.30733;280;275.9;276.6;277.9;3.4;55;sûre
+Landes;Contis;44.093;-1.325;280;284.1;278.8;279.7;1.2;116;sûre
+Landes;Cap de l'Homy;44.03874;-1.34096;280;283.7;282.1;281.9;2.1;54;sûre
+Landes;Vielle-Saint-Girons;43.953;-1.365;280;284.2;283.6;281.8;3.6;21;sûre
+Landes;Arnaoutchot (Arna);43.91131;-1.37487;280;281.0;280.0;281.0;0.0;97;sûre
+Landes;La Lette Blanche;43.90259;-1.37774;285;282.9;283.4;282.0;1.6;63;sûre
+Landes;Moliets;43.854;-1.393;290;305.9;297.7;290.0;7.7;8;à vérifier
+Landes;Messanges;43.816;-1.405;280;283.1;281.6;282.0;1.6;62;sûre
+Landes;Les Sablères;43.793;-1.4136;280;281.5;282.0;281.9;2.0;6;sûre
+Landes;Vieux-Boucau;43.7883;-1.41439;270;282.4;279.8;281.0;9.8;61;sûre
+Landes;Soustons Plage;43.77608;-1.41833;280;281.1;282.6;283.3;2.6;8;sûre
+Landes;Les Casernes;43.72331;-1.43287;280;280.6;281.3;281.3;1.3;47;sûre
+Landes;Le Penon;43.70895;-1.43649;280;281.5;280.1;280.3;0.1;76;sûre
+Landes;Les Bourdaines;43.69804;-1.4382;275;276.9;277.5;277.4;2.5;136;sûre
+Landes;Seignosse;43.698;-1.436;270;276.9;277.5;277.4;7.5;313;à vérifier
+Landes;Les Estagnots;43.68701;-1.4405;275;273.4;272.2;272.6;2.8;77;sûre
+Landes;Les Culs Nus;43.67999;-1.44057;275;270.4;271.1;272.3;3.9;51;sûre
+Landes;La Gravière;43.67168;-1.44145;270;276.3;275.7;276.4;5.7;58;sûre
+Landes;Hossegor;43.665;-1.442;280;283.8;281.8;278.0;1.8;95;sûre
+Landes;La Centrale;43.6622;-1.4442;290;287.2;287.3;268.9;2.7;18;à vérifier
+Landes;La Sud;43.65847;-1.44353;285;290.1;276.5;258.7;8.5;204;à vérifier
+Landes;Notre Dame;43.65769;-1.44581;270;285.5;268.0;253.9;2.0;67;à vérifier
+Landes;L'Estacade;43.65479;-1.44548;285;6.0;324.5;306.9;39.5;2;à vérifier
+Landes;Le Prévent;43.64989;-1.4459;285;264.7;277.0;292.4;8.0;26;à vérifier
+Landes;Santosha;43.64773;-1.44556;285;265.1;271.7;288.4;13.3;13;à vérifier
+Landes;Capbreton;43.642;-1.445;300;287.4;286.8;282.3;13.2;195;sûre
+Landes;La Piste (VVF);43.64103;-1.44694;290;288.4;287.4;284.0;2.6;81;sûre
+Landes;Les Océanides;43.63677;-1.449;290;288.5;289.0;289.5;1.0;61;sûre
+Landes;La Pointe;43.62627;-1.45776;295;291.8;293.5;293.7;1.5;148;sûre
+Landes;Labenne Océan;43.59973;-1.47329;295;294.9;295.9;296.1;0.9;26;sûre
+Landes;Ondres Plage;43.5782;-1.4903;295;296.4;296.8;297.0;1.8;137;sûre
+Landes;Le Métro;43.55798;-1.50393;295;297.3;296.8;297.2;1.8;116;sûre
+Landes;La Digue (Tarnos);43.53036;-1.52088;300;264.5;249.6;253.0;50.4;116;à vérifier
+Pays Basque;Tarnos;43.535;-1.517;300;296.6;297.7;278.3;2.3;139;à vérifier
+Pays Basque;Boucau;43.5326;-1.5199;300;296.8;277.6;268.3;22.4;58;à vérifier
+Pays Basque;La Barre;43.5269;-1.519;295;5.9;358.1;346.4;63.1;91;à vérifier
+Pays Basque;Les Cavaliers;43.52104;-1.5266;290;293.7;294.3;304.0;4.3;48;à vérifier
+Pays Basque;Les Dunes (Anglet);43.5179;-1.529;295;298.5;298.9;298.3;3.9;27;sûre
+Pays Basque;L'Océan;43.5144;-1.5319;300;304.4;302.9;300.3;2.9;35;sûre
+Pays Basque;La Madrague (Anglet);43.51226;-1.53594;300;302.9;302.7;300.3;2.7;103;sûre
+Pays Basque;Les Corsaires;43.5074;-1.5375;295;294.2;297.9;299.0;2.9;63;sûre
+Pays Basque;Marinella;43.50409;-1.53891;300;299.8;298.0;297.0;2.0;63;sûre
+Pays Basque;Anglet;43.504;-1.536;300;296.1;296.2;297.4;3.8;282;sûre
+Pays Basque;Les Sables d'Or;43.502;-1.54085;300;301.4;297.3;296.8;2.7;67;sûre
+Pays Basque;Le Club;43.49921;-1.54397;300;290.1;293.5;301.4;6.5;21;à vérifier
+Pays Basque;La Petite Chambre d'Amour;43.4958;-1.5466;310;298.6;302.4;304.9;7.6;70;sûre
+Pays Basque;Miramar;43.4883;-1.5555;305;310.4;305.1;318.5;0.1;10;à vérifier
+Pays Basque;La Grande Plage;43.48481;-1.55892;320;315.1;325.0;312.9;5.0;13;à vérifier
+Pays Basque;Biarritz;43.483;-1.56;315;335.6;334.3;310.3;19.3;112;à vérifier
+Pays Basque;La Côte des Basques;43.47544;-1.56777;290;289.4;288.9;293.9;1.1;11;sûre
+Pays Basque;Marbella;43.4678;-1.5735;300;302.5;298.5;298.0;1.5;16;sûre
+Pays Basque;Milady;43.46468;-1.57727;300;297.0;297.6;298.5;2.4;136;sûre
+Pays Basque;Ilbarritz;43.45453;-1.58452;300;295.4;296.7;299.0;3.3;119;sûre
+Pays Basque;Erretegia;43.4461;-1.59021;305;306.8;302.9;299.8;2.1;14;sûre
+Pays Basque;Bidart;43.438;-1.595;300;295.5;298.1;299.9;1.9;20;sûre
+Pays Basque;L'Uhabia;43.4316;-1.6001;335;306.3;309.9;311.1;25.1;63;sûre
+Pays Basque;Parlementia;43.42786;-1.607;325;317.7;326.3;324.2;1.3;6;sûre
+Pays Basque;Les Alcyons;43.4269;-1.6155;330;340.1;335.8;326.1;5.8;201;à vérifier
+Pays Basque;Guéthary;43.424;-1.611;325;341.7;334.0;325.9;9.0;228;à vérifier
+Pays Basque;Cenitz;43.4225;-1.6201;325;305.3;317.2;320.9;7.8;36;à vérifier
+Pays Basque;Mayarco;43.4187;-1.6255;315;315.2;314.0;315.2;1.0;49;sûre
+Pays Basque;Lafitenia;43.41403;-1.62812;310;293.9;311.6;315.3;1.6;11;à vérifier
+Pays Basque;Erromardie;43.40768;-1.64013;330;330.6;315.4;330.0;14.6;5;à vérifier
+Pays Basque;Saint-Jean-de-Luz;43.407;-1.637;325;322.3;310.7;327.3;14.3;71;à vérifier
+Pays Basque;Belharra;43.4032;-1.6926;315;347.7;351.9;4.3;36.9;971;à vérifier
+Pays Basque;Sainte-Barbe (Saint-Jean-de-Luz);43.39907;-1.66618;320;353.8;265.0;284.0;55.0;30;à vérifier
+Pays Basque;Les Deux Jumeaux;43.3784;-1.7577;320;317.7;315.7;331.3;4.3;15;à vérifier
+Pays Basque;Hendaye;43.373;-1.774;340;347.7;349.5;350.2;9.5;56;sûre
+Charente-Maritime;Le Lizay;46.2563;-1.5174;325;319.1;322.6;331.1;2.4;38;à vérifier
+Charente-Maritime;Petit Bec;46.25349;-1.51971;315;310.1;314.6;324.6;0.4;41;à vérifier
+Charente-Maritime;La Conche des Baleines;46.2464;-1.5404;340;334.4;338.2;341.6;1.8;298;sûre
+Charente-Maritime;Grignon;46.2015;-1.5295;205;195.1;197.6;210.5;7.4;68;à vérifier
+Charente-Maritime;La Pergola;46.1897;-1.4326;205;210.2;207.1;206.4;2.1;121;sûre
+Charente-Maritime;Le Pas des Bœufs;46.1748;-1.3887;210;213.7;213.3;212.0;3.3;108;sûre
+Charente-Maritime;Gros Jonc;46.1718;-1.3805;215;218.3;216.6;214.7;1.6;8;sûre
+Charente-Maritime;Les Gouillauds;46.16702;-1.36869;220;222.6;219.6;219.5;0.4;73;sûre
+Charente-Maritime;Les Grenettes;46.16135;-1.35753;225;221.1;223.5;221.5;1.5;232;sûre
+Charente-Maritime;Chef de Baie;46.14769;-1.20995;195;200.8;188.6;184.7;6.4;2;à vérifier
+Charente-Maritime;Chassiron;46.04175;-1.40322;330;26.0;24.0;6.5;54.0;440;à vérifier
+Charente-Maritime;Les Boulassiers;46.00875;-1.33555;45;49.0;47.5;42.2;2.5;191;sûre
+Charente-Maritime;Les Huttes;46.00855;-1.39272;245;249.1;246.0;244.1;1.0;22;sûre
+Charente-Maritime;Plaisance;45.9971;-1.3183;50;41.2;56.3;48.9;6.3;77;à vérifier
+Charente-Maritime;Les Sables Vignier;45.9619;-1.3862;265;273.4;272.2;261.2;7.2;5;à vérifier
+Charente-Maritime;La Cotinière;45.91637;-1.33043;225;193.7;210.8;208.2;14.2;111;à vérifier
+Charente-Maritime;La Rémigeasse;45.8955;-1.2887;230;228.7;231.7;223.3;1.7;12;sûre
+Charente-Maritime;Les Allassins;45.8698;-1.2587;245;247.9;247.5;247.1;2.5;64;sûre
+Charente-Maritime;Vert Bois;45.866;-1.2578;250;249.9;249.8;249.5;0.2;22;sûre
+Charente-Maritime;Grand-Village;45.8542;-1.2475;255;257.5;257.5;257.2;2.5;365;à vérifier
+Charente-Maritime;Saint-Trojan;45.8411;-1.2532;260;262.6;262.1;261.8;2.1;303;à vérifier
+Charente-Maritime;Pointe Espagnole;45.77902;-1.24155;290;284.6;286.0;291.4;4.0;151;sûre
+Charente-Maritime;La Côte Sauvage;45.73114;-1.23825;265;268.4;268.9;268.1;3.9;111;sûre
+Charente-Maritime;La Grande Côte;45.6525;-1.1247;220;231.3;224.9;220.9;4.9;30;à vérifier
+Charente-Maritime;Nauzan;45.6379;-1.0773;205;204.3;215.3;210.0;10.3;97;à vérifier
+Charente-Maritime;Pontaillac;45.6255;-1.0521;235;271.5;225.8;215.4;9.2;91;à vérifier
+Charente-Maritime;Royan Grande Plage;45.61797;-1.01581;215;227.6;229.2;217.6;14.2;12;à vérifier
+Vendée;Barbâtre;46.9417;-2.1881;235;232.9;233.1;233.5;1.9;111;sûre
+Vendée;Saint-Jean-de-Monts;46.7859;-2.0838;210;213.6;211.0;212.4;1.0;13;sûre
+Vendée;Les Demoiselles;46.7707;-2.0521;225;226.9;226.8;226.0;1.8;31;sûre
+Vendée;Les Salins;46.76159;-2.04205;225;226.0;225.8;225.2;0.8;132;sûre
+Vendée;Les Mouettes;46.74893;-2.02133;225;226.3;226.3;225.7;1.3;70;sûre
+Vendée;La Pège;46.7391;-2.008;225;226.8;226.6;227.1;1.6;41;sûre
+Vendée;Parée Préneau;46.73602;-1.98655;225;228.7;228.4;227.6;3.4;922;à vérifier
+Vendée;Riez;46.7204;-1.9831;240;231.6;234.3;242.7;5.7;28;à vérifier
+Vendée;Sion;46.71394;-1.97811;265;276.0;271.9;260.0;6.9;90;à vérifier
+Vendée;Les Vieilles;46.6949;-2.3122;170;165.6;160.9;170.1;9.1;113;sûre
+Vendée;Saint-Gilles-Croix-de-Vie;46.6901;-1.94;230;266.3;288.3;266.9;58.3;9;à vérifier
+Vendée;Les Dunes;46.65557;-1.8959;250;264.1;254.1;245.9;4.1;916;à vérifier
+Vendée;La Sauzaie;46.64237;-1.89087;230;220.0;229.9;230.5;0.1;453;à vérifier
+Vendée;La Parée;46.6245;-1.8761;245;255.3;251.6;238.2;6.6;128;à vérifier
+Vendée;La Normandelière;46.6136;-1.8617;225;232.1;223.9;227.2;1.1;22;sûre
+Vendée;Sauveterre;46.55258;-1.83322;250;255.5;253.3;250.7;3.3;12;sûre
+Vendée;L'Aubraie;46.5171;-1.80797;260;340.2;349.5;216.9;89.5;428;à vérifier
+Vendée;Les Sables-d'Olonne;46.4805;-1.7611;245;247.4;240.4;231.1;4.6;23;à vérifier
+Vendée;Le Veillon;46.43438;-1.6586;220;205.0;198.4;186.7;21.6;35;à vérifier
+Vendée;La Mine;46.41467;-1.63043;205;236.6;218.3;203.6;13.3;232;à vérifier
+Vendée;Jard-sur-Mer;46.4086;-1.5791;190;195.1;183.1;186.7;6.9;7;à vérifier
+Vendée;Le Rocher;46.3991;-1.5066;220;216.4;219.6;221.2;0.4;126;sûre
+Vendée;Les Conches;46.38871;-1.49373;240;241.7;241.3;240.3;1.3;14;sûre
+Vendée;Longeville;46.3837;-1.4899;245;241.1;241.7;243.1;3.3;22;sûre
+Vendée;La Terrière;46.361;-1.4764;255;257.3;256.7;254.0;1.7;40;sûre
+Vendée;L'Embarcadère;46.3427;-1.4279;150;124.5;148.4;159.5;1.6;8;à vérifier
+Vendée;Le Phare;46.3424;-1.4621;200;185.8;190.2;202.6;9.8;5;à vérifier
+Vendée;La Tranche-sur-Mer;46.34;-1.438;170;164.1;162.0;165.0;8.0;15;sûre
+Loire-Atlantique;Valentin;47.2782;-2.4987;215;219.3;217.9;208.5;2.9;213;à vérifier
+Loire-Atlantique;La Govelle;47.26742;-2.45288;220;234.1;226.9;211.8;6.9;144;à vérifier
+Loire-Atlantique;La Baule;47.2815;-2.4002;175;170.7;171.2;172.9;3.8;45;sûre
+Loire-Atlantique;Pornichet;47.2676;-2.3513;230;227.8;227.3;227.0;2.7;104;sûre
+Loire-Atlantique;Bonne Source;47.2497;-2.3301;215;211.9;213.2;217.5;1.8;13;sûre
+Loire-Atlantique;La Courance;47.23981;-2.27228;160;184.4;164.3;156.8;4.3;50;à vérifier
+Loire-Atlantique;Préfailles;47.1277;-2.2223;215;237.1;223.9;205.7;8.9;38;à vérifier
+Loire-Atlantique;Saint-Brevin-l'Océan;47.2272;-2.1786;240;240.7;241.3;253.2;1.3;104;à vérifier
+Loire-Atlantique;Gohaud;47.1909;-2.1622;280;267.1;277.5;276.8;2.5;74;à vérifier
+Loire-Atlantique;L'Ermitage;47.2062;-2.1613;265;261.2;266.6;257.1;1.6;23;sûre
+Morbihan;La Falaise;47.76386;-3.52603;240;219.2;241.0;245.1;1.0;11;à vérifier
+Morbihan;Le Loch;47.75539;-3.51492;230;223.1;226.7;231.9;3.3;40;sûre
+Morbihan;Pen er Malo;47.7458;-3.507;245;241.7;241.1;243.3;3.9;53;sûre
+Morbihan;Les Moules (Fort-Bloqué);47.73665;-3.50189;250;250.5;253.2;249.8;3.2;18;sûre
+Morbihan;Les Kaolins;47.7237;-3.4928;235;218.0;227.1;233.3;7.9;93;à vérifier
+Morbihan;Toulhars;47.708;-3.3786;130;155.1;129.7;132.0;0.3;60;à vérifier
+Morbihan;Gâvres;47.695;-3.346;180;167.9;166.4;158.2;13.6;11;sûre
+Morbihan;Le Magouëro;47.6659;-3.251;220;230.5;223.7;220.3;3.7;1;à vérifier
+Morbihan;Donnant (Belle-Île);47.32628;-3.236;255;251.3;249.5;249.6;5.5;19;sûre
+Morbihan;La Barre d'Étel;47.6502;-3.20169;225;265.7;272.2;276.2;47.2;194;à vérifier
+Morbihan;Kerhillio;47.6332;-3.20113;245;238.7;239.1;242.7;5.9;29;sûre
+Morbihan;Quiberon;47.518;-3.155;260;261.6;258.7;257.0;1.3;135;sûre
+Morbihan;Port Blanc (Quiberon);47.5206;-3.1545;245;256.7;248.6;265.0;3.6;104;à vérifier
+Morbihan;Port Bara;47.5142;-3.1517;260;266.8;263.3;261.4;3.3;56;sûre
+Morbihan;La Guérite;47.5927;-3.1486;245;248.3;248.5;246.6;3.5;63;sûre
+Morbihan;Mané Guen;47.5765;-3.1401;260;262.9;261.5;259.5;1.5;46;sûre
+Morbihan;Sainte-Barbe;47.60805;-3.13639;235;321.4;301.7;286.5;66.7;1236;à vérifier
+Morbihan;Penthièvre (l'isthme);47.55513;-3.13391;265;256.3;257.7;262.3;7.3;238;sûre
+Morbihan;La Grande Plage (Quiberon);47.4793;-3.121;185;171.1;164.5;186.7;20.5;17;à vérifier
+Morbihan;Men-Dû;47.5765;-3.0478;160;178.8;170.0;173.2;10.0;225;sûre
+Morbihan;Suscinio;47.5047;-2.7288;170;172.1;171.9;165.5;1.9;208;sûre
+Morbihan;Penvins;47.4977;-2.6907;210;209.6;209.2;191.7;0.8;80;à vérifier
+Morbihan;La Mine d'Or;47.4736;-2.4905;260;253.9;257.7;266.1;2.3;100;à vérifier
+Finistère Sud;La Baie des Trépassés;48.0464;-4.707;285;288.5;286.8;284.6;1.8;62;sûre
+Finistère Sud;Pors Théolen;48.0613;-4.6725;0;331.8;328.4;331.1;31.6;49;sûre
+Finistère Sud;Pen Hat;48.2755;-4.6181;230;235.3;231.4;275.7;1.4;88;à vérifier
+Finistère Sud;Porz Naye;48.2827;-4.6131;0;301.1;317.2;352.2;42.8;223;à vérifier
+Finistère Sud;Véryac'h;48.262;-4.6126;165;182.3;177.7;206.4;12.7;15;à vérifier
+Finistère Sud;Cabestan;48.012;-4.5977;225;223.6;220.3;217.7;4.7;218;sûre
+Finistère Sud;Saint-Tugen;48.02322;-4.59333;210;204.0;202.9;214.7;7.1;953;à vérifier
+Finistère Sud;Lervily;48.0001;-4.5659;170;168.3;176.1;171.7;6.1;40;sûre
+Finistère Sud;Kerloc'h;48.2578;-4.5585;185;190.4;182.0;181.9;3.0;136;sûre
+Finistère Sud;Lostmarc'h;48.2097;-4.554;250;261.7;257.0;253.3;7.0;111;sûre
+Finistère Sud;Kersiguénou;48.2541;-4.5529;270;210.0;220.6;208.9;49.4;188;à vérifier
+Finistère Sud;Goulien;48.245;-4.5457;280;270.0;277.5;284.8;2.5;134;à vérifier
+Finistère Sud;La Palue;48.20522;-4.54401;270;257.7;265.0;259.5;5.0;626;à vérifier
+Finistère Sud;Kersiny;48.0055;-4.5136;190;198.1;189.6;194.6;0.4;6;sûre
+Finistère Sud;Morgat;48.225;-4.502;125;53.2;50.8;90.9;74.2;74;à vérifier
+Finistère Sud;Gwendrez;47.9917;-4.4817;235;227.4;231.6;225.0;3.4;96;sûre
+Finistère Sud;Pors Poulhan;47.985;-4.4628;195;192.0;195.3;198.3;0.3;8;sûre
+Finistère Sud;Penhors;47.94323;-4.40275;225;222.3;226.3;232.0;1.3;318;à vérifier
+Finistère Sud;Plovan;47.9091;-4.3796;245;246.1;246.7;246.8;1.7;275;sûre
+Finistère Sud;Trez-Bellec;48.2133;-4.3754;240;236.5;235.8;233.2;4.2;221;sûre
+Finistère Sud;Kermabec;47.8762;-4.3604;255;252.0;252.6;253.4;2.4;179;sûre
+Finistère Sud;Pors Carn;47.83006;-4.35007;305;307.8;305.4;312.3;0.4;13;sûre
+Finistère Sud;La Torche;47.842;-4.3492;260;263.3;269.4;269.9;9.4;233;sûre
+Finistère Sud;Tronoën;47.8561;-4.32889;260;258.8;258.7;258.3;1.3;1521;à vérifier
+Finistère Sud;Le Ris;48.0947;-4.3029;320;276.9;295.8;321.1;24.2;281;à vérifier
+Finistère Sud;Pentrez;48.1898;-4.3004;240;246.3;245.8;238.4;5.8;29;sûre
+Finistère Sud;Pors ar Vag;48.1698;-4.2931;295;290.2;303.8;279.2;8.8;109;à vérifier
+Finistère Sud;Sainte-Anne-la-Palud;48.1395;-4.2767;260;262.9;262.6;275.4;2.6;346;à vérifier
+Finistère Sud;Le Goudoul;47.793;-4.2309;175;178.6;177.8;175.2;2.8;73;sûre
+Finistère Sud;Lesconil;47.79848;-4.21405;160;118.3;130.5;154.9;29.5;82;à vérifier
+Finistère Sud;Kersidan;47.7962;-3.822;180;188.3;188.5;191.5;8.5;92;sûre
+Finistère Sud;Dourveil;47.7937;-3.812;215;216.3;216.4;210.7;1.4;70;sûre
+Finistère Sud;Trénez;47.7886;-3.7029;215;220.0;216.4;218.0;1.4;19;sûre
+Finistère Sud;Le Kérou;47.7678;-3.5635;205;203.3;201.1;195.9;3.9;26;sûre
+Finistère Sud;Bellangenêt;47.7655;-3.557;210;204.8;200.9;196.4;9.1;35;sûre
+Finistère Sud;Les Grands Sables;47.7658;-3.5478;180;184.8;180.3;180.5;0.3;29;sûre
+Finistère Nord;Porsmoguer;48.4038;-4.7782;240;276.4;249.4;242.2;9.4;325;à vérifier
+Finistère Nord;Le Gouérou;48.4565;-4.7717;295;295.1;294.0;298.8;1.0;27;sûre
+Finistère Nord;Blancs Sablons;48.36744;-4.76051;290;306.5;305.9;303.7;15.9;313;à vérifier
+Finistère Nord;Porspoder;48.5329;-4.7528;300;307.5;311.6;303.1;11.6;118;sûre
+Finistère Nord;Le Trez-Hir;48.3493;-4.6989;125;135.5;131.9;125.3;6.9;163;à vérifier
+Finistère Nord;Porsmilin;48.3557;-4.6799;180;173.5;173.5;182.5;6.5;8;sûre
+Finistère Nord;Tréompan;48.5701;-4.675;320;319.2;319.3;349.7;0.7;110;à vérifier
+Finistère Nord;Trégana;48.3526;-4.666;205;195.4;201.7;205.0;3.3;3;sûre
+Finistère Nord;Déolen;48.34555;-4.6407;185;185.3;191.5;201.5;6.5;39;à vérifier
+Finistère Nord;Le Minou;48.3382;-4.6169;185;199.3;180.1;176.8;4.9;108;à vérifier
+Finistère Nord;Sainte-Anne-du-Portzic;48.3616;-4.5533;150;142.5;150.8;165.0;0.8;45;à vérifier
+Finistère Nord;La Grève Blanche;48.6296;-4.5296;350;358.6;355.4;357.2;5.4;29;sûre
+Finistère Nord;Le Vougot;48.631;-4.4589;315;308.7;309.6;318.5;5.4;105;sûre
+Finistère Nord;Boutrouilles;48.6546;-4.409;0;3.9;359.7;350.6;0.3;37;à vérifier
+Finistère Nord;Keremma;48.6499;-4.2699;345;355.1;349.5;339.3;4.5;53;à vérifier
+Finistère Nord;Moguériec;48.6935;-4.0874;340;15.4;0.7;14.9;20.7;183;à vérifier
+Finistère Nord;Le Dossen;48.70028;-4.05498;275;278.9;285.5;301.0;10.5;125;à vérifier
+Finistère Nord;Primel-Trégastel;48.7129;-3.8108;25;33.4;31.1;357.5;6.1;45;à vérifier
+Finistère Nord;Poul Rodou;48.691;-3.7003;20;16.1;21.7;20.1;1.7;110;sûre
+Finistère Nord;Le Moulin de la Rive;48.6874;-3.6767;345;314.0;340.2;356.3;4.8;39;à vérifier
+Finistère Nord;Les Sables Blancs;48.69226;-3.66308;325;321.7;324.5;337.2;0.5;58;à vérifier
+Finistère Nord;Porz ar Villiec;48.6941;-3.6479;355;359.5;35.6;32.2;40.6;43;à vérifier
+Côtes-d'Armor;Saint-Efflam;48.6698;-3.6032;10;1.9;3.8;12.1;6.2;50;à vérifier
+Côtes-d'Armor;Tresmeur;48.7657;-3.5817;245;237.3;241.3;241.5;3.7;152;sûre
+Côtes-d'Armor;Beg Léguer;48.7368;-3.551;260;277.2;253.6;241.7;6.4;71;à vérifier
+Côtes-d'Armor;Goas Lagorn;48.7455;-3.5497;255;265.8;263.3;257.5;8.3;19;sûre
+Côtes-d'Armor;Trestraou;48.81561;-3.45573;15;7.1;17.1;12.3;2.1;4;à vérifier
+Côtes-d'Armor;Trestrignel;48.8201;-3.4323;355;0.5;19.6;3.1;24.6;139;à vérifier
+Côtes-d'Armor;Trestel;48.81944;-3.35474;335;352.0;347.1;334.8;12.1;42;à vérifier
+Côtes-d'Armor;Port-Blanc (Penvénan);48.83576;-3.31052;5;351.3;5.3;8.4;0.3;119;à vérifier
+Côtes-d'Armor;Le Palus;48.6757;-2.8824;50;52.9;49.0;44.2;1.0;38;sûre
+Côtes-d'Armor;Port Goret;48.6719;-2.8649;350;341.8;356.6;17.3;6.6;21;à vérifier
+Côtes-d'Armor;Les Rosaires;48.5642;-2.7519;20;21.8;21.6;21.0;1.6;137;sûre
+Côtes-d'Armor;Le Val-André;48.58917;-2.55424;305;309.4;307.9;302.1;2.9;77;sûre
+Côtes-d'Armor;Caroual;48.6202;-2.4804;315;314.4;315.4;309.2;0.4;207;sûre
+Côtes-d'Armor;Sables-d'Or-les-Pins;48.6445;-2.4073;345;359.4;337.8;319.3;7.2;362;à vérifier
+Côtes-d'Armor;Les Grèves d'en Bas;48.6617;-2.3538;315;324.0;316.1;317.7;1.1;139;sûre
+Côtes-d'Armor;La Fosse;48.666;-2.3454;320;317.2;317.8;321.6;2.2;137;sûre
+Côtes-d'Armor;Cap Fréhel;48.68831;-2.31813;0;75.3;296.0;305.0;64.0;19;à vérifier
+Côtes-d'Armor;Saint-Cast;48.6317;-2.2533;70;65.4;66.6;76.5;3.4;71;à vérifier
+Ille-et-Vilaine;La Garde Guérin;48.6347;-2.136;325;325.1;329.1;344.2;4.1;15;à vérifier
+Ille-et-Vilaine;Longchamp;48.6368;-2.1223;340;332.3;334.7;344.7;5.3;96;à vérifier
+Ille-et-Vilaine;L'Écluse;48.6365;-2.0543;15;16.2;55.7;56.4;40.7;97;à vérifier
+Ille-et-Vilaine;Le Sillon;48.6566;-2.0133;335;332.6;334.2;336.0;0.8;361;à vérifier
+Ille-et-Vilaine;La Hoguette;48.6616;-2.0002;320;327.0;324.5;320.2;4.5;241;sûre
+Ille-et-Vilaine;Rochebonne;48.6661;-1.9928;305;291.9;302.3;306.2;2.7;225;à vérifier
+Ille-et-Vilaine;Du Guesclin;48.6926;-1.8996;330;329.3;331.3;333.8;1.3;118;sûre
+Manche;La Baie d'Écalgrain;49.6913;-1.9401;265;264.9;264.6;262.7;0.4;295;sûre
+Manche;Urville-Nacqueville;49.6783;-1.7325;0;359.6;359.9;355.9;0.1;102;sûre
+Manche;L'Anse du Brick;49.6688;-1.4878;315;336.3;336.4;312.8;21.4;63;à vérifier
+Manche;Collignon;49.657;-1.5695;15;353.5;355.0;355.4;20.0;10;sûre
+Manche;Vauville;49.6347;-1.8506;255;253.1;252.9;252.9;2.1;43;sûre
+Manche;Biville;49.6096;-1.8433;265;263.4;262.7;263.2;2.3;10;sûre
+Manche;Siouville;49.55077;-1.81987;285;332.2;317.2;301.1;32.2;2405;à vérifier
+Manche;Diélette;49.54883;-1.86259;320;343.3;330.6;320.1;10.6;184;à vérifier
+Manche;Sciotot;49.5012;-1.8462;255;256.1;256.4;255.6;1.4;58;sûre
+Manche;Le Rozel;49.4801;-1.8463;270;265.9;270.9;266.0;0.9;108;sûre
+Manche;Surtainville;49.461;-1.8307;245;249.2;247.9;247.5;2.9;41;sûre
+Manche;Baubigny;49.4222;-1.8257;270;266.5;267.8;268.8;2.2;284;sûre
+Manche;Hattainville;49.3997;-1.8234;260;258.0;260.2;262.3;0.2;65;sûre
+Manche;Carteret;49.37787;-1.78695;220;288.8;234.3;183.0;14.3;87;à vérifier
+Manche;Bréville-sur-Mer;48.8753;-1.5744;280;278.7;278.7;279.1;1.3;5;sûre
+Manche;Kairon;48.7945;-1.5722;270;267.6;274.9;274.0;4.9;161;sûre
+Manche;Carolles;48.7567;-1.5735;275;282.5;278.0;272.9;3.0;16;sûre
+Normandie;Omaha Beach;49.3684;-0.8719;25;24.6;24.5;25.0;0.5;6;sûre
+Normandie;Arromanches;49.3405;-0.6196;5;3.9;4.8;7.1;0.2;4;sûre
+Normandie;Asnelles;49.3423;-0.5826;350;353.4;350.4;348.9;0.4;31;sûre
+Normandie;Courseulles-sur-Mer;49.336;-0.4514;5;4.6;9.9;8.8;4.9;39;sûre
+Normandie;Luc-sur-Mer;49.3205;-0.3547;30;32.2;30.7;31.0;0.7;7;sûre
+Normandie;Houlgate;49.3024;-0.0761;330;331.4;327.4;327.6;2.6;265;sûre
+Normandie;Blonville-sur-Mer;49.3402;0.028;320;319.0;319.2;321.6;0.8;38;sûre
+Normandie;Deauville;49.3606;0.0643;310;311.2;314.6;317.4;4.6;55;sûre
+Normandie;Sainte-Adresse;49.5064;0.0698;225;221.3;222.9;227.2;2.1;9;sûre
+Normandie;Trouville;49.3701;0.0801;305;315.3;315.5;314.9;10.5;36;sûre
+Normandie;Le Havre;49.4957;0.0897;250;253.4;251.5;242.6;1.5;67;à vérifier
+Normandie;Antifer;49.647;0.1531;265;269.9;269.6;274.7;4.6;34;sûre
+Normandie;Étretat;49.7104;0.2019;315;301.6;307.0;322.7;8.0;117;à vérifier
+Normandie;Vaucottes;49.738;0.2909;340;344.4;342.2;340.4;2.2;5;sûre
+Normandie;Yport;49.7401;0.3084;355;16.3;5.5;354.0;10.5;31;à vérifier
+Normandie;Fécamp;49.7605;0.3653;305;342.8;309.7;310.4;4.7;103;à vérifier
+Normandie;Les Petites Dalles;49.8254;0.5239;315;313.0;315.1;315.3;0.1;4;sûre
+Normandie;Saint-Aubin-sur-Mer;49.895;0.8711;345;349.0;347.5;347.5;2.5;96;sûre
+Normandie;Quiberville;49.9074;0.9224;340;338.6;339.8;338.9;0.2;269;sûre
+Normandie;Pourville;49.91568;1.03101;345;339.2;340.6;343.4;4.4;211;sûre
+Normandie;Dieppe;49.9345;1.0925;355;24.1;10.4;352.9;15.4;84;à vérifier
+Normandie;Berneval;49.9659;1.1947;335;332.6;335.6;332.7;0.6;178;sûre
+Normandie;Le Tréport;50.0618;1.3662;330;308.6;321.9;330.5;8.1;20;à vérifier
+Hauts-de-France;Bray-Dunes;51.0805;2.5142;335;334.7;334.0;334.5;1.0;70;sûre
+Hauts-de-France;Leffrinckoucke;51.0626;2.4494;340;341.2;339.5;338.8;0.5;14;sûre
+Hauts-de-France;Malo-les-Bains;51.0535;2.3993;350;347.0;347.3;347.6;2.7;203;sûre
+Hauts-de-France;Petit-Fort-Philippe;51.0115;2.1137;320;325.3;321.1;320.5;1.1;305;à vérifier
+Hauts-de-France;Wissant;50.8883;1.6598;315;322.4;318.5;315.5;3.5;76;sûre
+Hauts-de-France;Cap Gris-Nez;50.8711;1.58341;305;327.9;326.9;324.1;21.9;69;sûre
+Hauts-de-France;Wimereux;50.7686;1.605;310;275.1;273.5;274.1;36.5;95;sûre
+Hauts-de-France;Le Portel;50.7117;1.5715;280;284.6;283.5;276.8;3.5;60;sûre
+Hauts-de-France;Équihen-Plage;50.6673;1.5687;260;255.8;258.4;259.0;1.6;112;sûre
+Hauts-de-France;Hardelot;50.6366;1.5757;270;266.8;271.6;267.5;1.6;36;sûre
+Hauts-de-France;Berck;50.4046;1.559;280;283.9;284.9;278.2;4.9;155;sûre
+Hauts-de-France;Ault;50.10395;1.448;305;305.7;306.2;307.1;1.2;55;sûre
+Hauts-de-France;Mers-les-Bains;50.0673;1.3822;320;309.9;296.2;310.7;23.8;39;à vérifier
+Languedoc-Roussillon;Canet-Plage;42.7008;3.0384;95;88.1;93.4;95.0;1.6;5;sûre
+Languedoc-Roussillon;Leucate-Plage;42.8982;3.0546;100;102.7;102.6;102.3;2.6;24;sûre
+Languedoc-Roussillon;Le Racou;42.5382;3.0563;40;50.0;44.0;40.3;4.0;29;sûre
+Languedoc-Roussillon;Port-la-Nouvelle;43.0095;3.0619;125;112.3;111.2;100.7;13.8;10;à vérifier
+Languedoc-Roussillon;Les Chalets;43.1026;3.1179;115;120.3;120.9;124.9;5.9;32;sûre
+Languedoc-Roussillon;Le Môle (Cap d'Agde);43.28398;3.52259;125;129.6;122.4;120.9;2.6;5;sûre
+Languedoc-Roussillon;La Roquille;43.2883;3.5263;115;117.5;114.1;120.2;0.9;39;sûre
+Languedoc-Roussillon;La Fontaine;43.3923;3.661;120;119.1;110.2;98.5;9.8;12;à vérifier
+Languedoc-Roussillon;Le Lazaret;43.392;3.6731;195;224.0;193.0;190.7;2.0;24;à vérifier
+Languedoc-Roussillon;Palavas;43.5277;3.935;150;147.6;165.8;176.4;15.8;12;à vérifier
+Languedoc-Roussillon;Carnon;43.5405;3.9679;160;157.4;152.8;145.3;7.2;69;à vérifier
+Languedoc-Roussillon;La Grande-Motte;43.557;4.0743;195;189.5;187.1;185.4;7.9;51;sûre
+Languedoc-Roussillon;Le Boucanet;43.5457;4.1179;220;209.8;215.5;213.9;4.5;142;sûre
+Provence;Les Saintes-Maries-de-la-Mer;43.4566;4.4449;150;153.1;155.0;158.1;5.0;8;sûre
+Provence;Les Arnettes;43.3284;5.0404;200;226.8;186.4;200.2;13.6;17;à vérifier
+Provence;Carro;43.3306;5.0417;165;103.7;176.3;202.0;11.3;18;à vérifier
+Provence;Le Verdon (Martigues);43.3321;5.0502;215;199.2;135.7;180.7;79.3;8;à vérifier
+Provence;La Couronne;43.33565;5.05733;170;141.3;146.3;172.1;23.7;608;à vérifier
+Provence;Sausset;43.3287;5.1146;190;188.2;183.8;181.1;6.2;19;sûre
+Provence;Le Rouet;43.3345;5.1747;170;168.3;177.4;167.7;7.4;8;sûre
+Provence;La Pointe Rouge;43.2447;5.371;310;334.4;317.6;307.9;7.6;8;à vérifier
+Provence;Le Prado;43.2627;5.3714;230;246.2;249.3;246.0;19.3;30;sûre
+Provence;Bonneveine;43.2536;5.3735;265;289.4;279.7;270.3;14.7;76;à vérifier
+Provence;Le Liouquet;43.182;5.6672;200;203.3;199.2;203.2;0.8;21;sûre
+Côte d'Azur;Le Cap Saint-Louis;43.178;5.6751;195;182.9;191.4;190.1;3.6;6;sûre
+Côte d'Azur;Les Lecques;43.1761;5.6897;230;232.0;227.4;223.5;2.6;110;sûre
+Côte d'Azur;La Madrague (Saint-Cyr-sur-Mer);43.1679;5.6949;275;298.8;289.7;286.8;14.7;44;à vérifier
+Côte d'Azur;Renécros;43.1342;5.7494;235;228.6;193.6;177.8;41.4;90;à vérifier
+Côte d'Azur;La Coudoulière;43.0981;5.8109;230;220.9;256.5;276.2;26.5;11;à vérifier
+Côte d'Azur;Bonnegrâce;43.1111;5.811;245;250.5;240.6;241.3;4.4;47;sûre
+Côte d'Azur;Brutal Beach;43.1084;5.8124;255;254.1;264.5;263.8;9.5;66;à vérifier
+Côte d'Azur;Les Sablettes;43.0786;5.89572;185;196.5;203.0;192.5;18.0;33;à vérifier
+Côte d'Azur;Le Mourillon;43.1069;5.945;185;183.9;184.5;173.6;0.5;66;à vérifier
+Côte d'Azur;L'Almanarre;43.07751;6.12636;235;205.4;216.7;222.3;18.3;377;à vérifier
+Côte d'Azur;L'Ayguade;43.1038;6.1764;135;129.2;133.5;136.8;1.5;23;sûre
+Côte d'Azur;Le Lavandou;43.1345;6.3671;120;118.9;133.2;130.0;13.2;45;à vérifier
+Côte d'Azur;Cavalière;43.1504;6.4302;185;189.9;185.0;183.5;0.0;135;sûre
+Côte d'Azur;Cavalaire;43.1757;6.5348;115;95.4;83.9;95.4;31.1;7;à vérifier
+Côte d'Azur;La Nartelle;43.3216;6.6654;85;86.0;87.4;96.5;2.4;16;à vérifier
+Côte d'Azur;Pampelonne;43.2283;6.6659;90;93.9;93.0;91.9;3.0;252;sûre
+Côte d'Azur;Fréjus-Plage;43.423;6.7579;165;159.8;170.6;177.8;5.6;50;à vérifier
+Côte d'Azur;La Napoule;43.524;6.9433;110;169.9;132.7;110.7;22.7;47;à vérifier
+Côte d'Azur;Aérospatiale;43.5383;6.9561;150;133.4;133.0;147.3;17.0;13;à vérifier
+Côte d'Azur;Palm Beach;43.5348;7.0379;135;211.9;122.3;151.3;12.7;30;à vérifier
+Côte d'Azur;Gazagnaire;43.5393;7.0395;120;118.1;143.1;167.7;23.1;8;à vérifier
+Côte d'Azur;La Salis;43.5705;7.129;35;40.0;35.5;52.5;0.5;14;à vérifier
+Côte d'Azur;Villeneuve-Loubet;43.62924;7.13406;115;111.6;119.0;115.4;4.0;73;sûre
+Côte d'Azur;Le Cros-de-Cagnes;43.6594;7.1706;180;196.4;185.0;179.0;5.0;232;à vérifier
+Côte d'Azur;Saint-Laurent-du-Var;43.6575;7.195;170;198.2;193.4;203.9;23.4;17;à vérifier
+Côte d'Azur;Villefranche-sur-Mer;43.7027;7.3201;225;257.8;235.4;224.3;10.4;7;à vérifier
+Corse;Farinole;42.7347;9.3443;285;291.7;284.8;289.9;0.2;6;sûre
+Corse;Grisgione;42.7337;9.4613;95;103.2;97.0;98.5;2.0;3;sûre
+Corse;La Roya;42.6756;9.2865;0;35.3;36.2;33.2;36.2;51;sûre
+Corse;L'Arinella;42.6715;9.4468;85;82.6;82.9;84.6;2.1;3;sûre
+Corse;L'Ostriconi;42.6624;9.0604;300;282.5;284.4;289.2;15.6;18;sûre
+Corse;Lozari;42.6433;9.0154;335;327.4;328.3;339.3;6.7;185;à vérifier
+Corse;Bodri;42.63;8.9132;320;313.1;315.0;322.1;5.0;22;sûre
+Corse;Algajola;42.6142;8.8759;300;275.0;283.8;305.0;16.2;6;à vérifier
+Corse;Calvi;42.5565;8.776;0;353.9;353.9;357.2;6.1;36;sûre
+Corse;Galéria;42.4138;8.64484;15;40.2;27.7;8.2;12.7;10;à vérifier
+Corse;Arone;42.2072;8.5793;210;204.6;208.1;244.7;1.9;11;à vérifier
+Corse;Peru;42.1461;8.5919;245;240.2;244.9;248.7;0.1;53;sûre
+Corse;Sagone;42.1135;8.6955;225;200.9;199.4;197.7;25.6;103;sûre
+Corse;Le Liamone;42.0724;8.7194;270;255.3;255.3;250.0;14.7;42;sûre
+Corse;Lava;41.9923;8.6678;225;235.7;221.7;231.4;3.3;49;à vérifier
+Corse;Capo di Feno;41.9375;8.6225;250;248.3;238.3;239.0;11.7;8;à vérifier
+Corse;Le Ricanto;41.9217;8.7808;220;225.3;224.3;220.4;4.3;223;sûre
+Corse;Marinella (Ajaccio);41.91099;8.67946;160;170.1;158.5;168.3;1.5;404;à vérifier
+Corse;Travo;41.9067;9.4084;115;110.9;116.6;114.8;1.6;22;sûre
+Corse;Ruppione;41.8322;8.7841;245;243.2;249.8;254.8;4.8;5;à vérifier
+Corse;Tarco;41.7489;9.4036;90;75.2;85.7;87.7;4.3;15;à vérifier
+Corse;Cupabia;41.7366;8.7822;235;237.7;239.9;240.8;4.9;77;sûre
+Corse;Pinarello;41.6745;9.3757;65;73.9;71.0;62.8;6.0;190;à vérifier
+Corse;Arena Bianca;41.6737;8.8928;325;306.9;322.6;335.6;2.4;48;à vérifier
+Corse;Capu Laurosu;41.666;8.8807;285;278.7;279.9;294.9;5.1;7;à vérifier
+Corse;Portigliolo;41.6534;8.875;290;284.8;288.1;300.8;1.9;216;à vérifier
+Corse;Campomoro;41.6305;8.8158;20;10.1;13.3;7.3;6.7;99;sûre
+Corse;Tizzano;41.5356;8.8521;240;223.4;254.9;251.3;14.9;233;à vérifier
+Corse;Roccapina;41.4958;8.9343;180;186.6;189.9;183.7;9.9;10;sûre
+Corse;La Tonnara;41.4262;9.105;280;281.1;276.5;286.7;3.5;10;à vérifier

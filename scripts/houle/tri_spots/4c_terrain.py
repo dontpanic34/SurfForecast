@@ -60,8 +60,8 @@ def cote(s):
     D = [dense(c) for c in fini]; r = np.radians(s["face"]); m = np.array([np.sin(r), np.cos(r)]); K = []
     for k, c in enumerate(D):                                          # points du trait tous les 100 m, à moins de 1,5 km
         for i in range(0, len(c), 10):
-            if np.hypot(*c[i]) < 1500: K.append((float(np.hypot(*c[i])), k, i))
-    K = sorted(K)[:300]
+            if np.hypot(*c[i]) < 3500: K.append((float(np.hypot(*c[i])), k, i))
+    K = [x for x in K if x[0] < 1500] or K; K = sorted(K)[:300]       # au-delà de 1,5 km : position fausse dans l'appli, on mesure quand même
     if not K: return None, None
     P = np.array([D[k][i] for _, k, i in K]); z = alti(s, np.r_[P, P + 80 * m, P - 60 * m]).reshape(3, -1); choix = K[0]
     for x, z0, mer, terre in zip(K, *z):                               # le bon rivage : plus bas devant la plage, plus haut derrière
