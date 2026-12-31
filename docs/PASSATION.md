@@ -2,6 +2,27 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## État au 31 décembre, 17 h 30 UTC : tout ce qui est lancé ou en attente
+Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien relancer sans son accord.
+
+**Secteurs et spots** (conversation « secteurs de la carte des spots »)
+- Maquette sans traits : `docs/refonte-suite/secteurs/`, **pas validée**. Pays basque pivoté (flèche N). Le zoom d'un secteur n'est pas dans le dépôt (il affiche la liste) ; la source le redessine.
+- Essais : `docs/refonte-suite/essais-previsions/`. En attente : comparer le vent, puis lui demander s'il regroupe. Si oui, certains secteurs tombent à un seul spot : l'écran du secteur n'y sert plus.
+
+**Refonte codée** (aucun APK, rien sur `unified` ni `web`)
+- Lots 1 à 3 : poussés sur `claude/refonte` (`096fb4c`) ; compilation et tests verts d'après leurs sessions, non revérifiés.
+- Lot 4 : arrêté avant compilation, **code non poussé**, seulement dans le conteneur de sa conversation (peut être perdu). Il attend « reprends » ou « pousse tel quel ». Consigne envoyée : ne pas créer le lot 5.
+- Lot 5 : pas lancé à ma connaissance.
+- Lot 6 : un commit est arrivé sur `claude/refonte-lot6` à 17 h 22 UTC, d'une conversation que je ne vois pas : **ni arrêtée ni vérifiée**. Notes dans son `docs/refonte/QUESTIONS.md`.
+- Points à lui montrer : `docs/refonte/QUESTIONS.md` (branche `claude/refonte`).
+
+**Autres conversations**
+- « maquettes (suite) » : maquette de la carte Europe et des spots avec vraies prévisions. Attend sa réponse : la mettre à jour (échelle de couleurs, lecture automatique à plusieurs vitesses, choix houle / période / vent, toucher en mer, terre en gris).
+- « Surflog » (principale) : lui a remis un zip de reprise et conseillé d'arrêter les autres conversations (quota).
+- « todo list » : à jour, rien en attente connu.
+
+**Tâches planifiées** : toutes désactivées, dont l'observation Montalivet de 12 h 41.
+
 ## Secteurs et spots français (31 décembre)
 - Demandé par lui : **essais réels** ; dans un même secteur, les spots qui ont les mêmes prévisions sont regroupés en un seul (partout, Bretagne comprise).
 - Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
@@ -18,9 +39,6 @@ Continuer avec lui les **maquettes** (pas le code). Commence par un message trè
 - Pas d'emoji, chevron au trait (jamais ▾), pas d'icône de planche dessinée « moche » dans l'encart, pas de planche justifiée par une phrase.
 - Aucun APK sans accord. Économiser le quota (celui de la semaine est en alerte ; remise à zéro vers le 4 janvier). Pas d'agents.
 
-## En cours ailleurs (ne pas y toucher)
-La refonte est codée par des sessions enchaînées, une par lot (6 lots), sur la branche `claude/refonte` ; lot 1 : session_01Rm26fzNhBnmEH4hKupQuag. Consignes : `docs/refonte/LISEZMOI.md` de cette branche. Enchaînement jamais éprouvé : s'il te demande, regarde avec `get_session` / `list_sessions`. Points notés pour lui : `docs/refonte/QUESTIONS.md`.
-
 ## Maquettes validées
 Sur `claude/refonte` : `git fetch origin claude/refonte` puis `docs/refonte/maquettes/` (13 images), `sources/*.js` (code HTML + Node Playwright, `require("playwright")`), `assets/` (police Barlow, icônes, planche d'icônes du propriétaire). Pour une nouvelle maquette, repartir de ces sources (police : `npm pack @expo-google-fonts/barlow`). Les captures d'origine citées par les sources ne sont pas dans le dépôt : partir des maquettes validées.
 
@@ -33,7 +51,7 @@ Envoyer à la session todo list (`session_01Rm26fysCQKfYwT7fDaH7du`) ce qu'il de
 
 ## En attente
 - Ajouter les 15 spots Gironde / Landes manquants ? (sans réponse)
-- Observation Montalivet du jour : tâche planifiée à 12 h 41, ne pas relancer.
+- Observation Montalivet du jour : tâche arrêtée à sa demande le 31 décembre.
 
 ---
 
@@ -68,7 +86,7 @@ Envoyer à la session todo list (`session_01Rm26fysCQKfYwT7fDaH7du`) ce qu'il de
 - **Codé, pas encore en APK** (prochain : 1030) : barre des spots (`SpotHeader.kt`), boutons webcam en touches avec globe (`CamRail.kt`). 312 tests, 0 échec. Jamais vus à l'écran. Dernière question posée : « Je lance un APK avec la barre et les boutons ? », pas de réponse.
 - **Audit et refonte** : `AUDIT_REFONTE_1029.md`.
 - **Marée** : calcul de la taille selon la marée pour 41 spots, non vérifié, non codé (`MAREE.md`, `maree-regles.json`). Il a répondu « plus ou moins » : à grosse marée haute il y a parfois trop d'eau, ce que le calcul ne voit pas.
-- **Observations Montalivet** : question tous les jours à 12 h 41 (tâche planifiée), réponses dans `OBSERVATIONS_MONTALIVET.md`.
+- **Observations Montalivet** : question de 12 h 41 arrêtée le 31 décembre, réponses dans `OBSERVATIONS_MONTALIVET.md`.
 - **Spots** : il peut faire lui-même un fichier « région ; nom ; position » à ajouter. Liste provisoire de 144 noms d'autres annuaires (`SPOTS_LISTE.md`, `spots-liste.json`). Sa décision (31 décembre) : ajouter des noms et positions relevés sur Duckrew est possible, sans leurs textes. Recherche dans OpenStreetMap proposée (hôte `overpass-api.de` à autoriser), pas de réponse.
 - **Todo et audits** : haut de `A_FAIRE.md` et `AUDITS.md` (Litto3D, bouée dans la 3D, troisième vue carte).
 - **Liste courante** : `TODO.md`, complétée le 31 décembre (refonte, comparaison des spots, « Ouvrir dans Brave »).
