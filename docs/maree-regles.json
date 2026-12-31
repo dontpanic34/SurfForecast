@@ -1,0 +1,3705 @@
+{
+ "avertissement": "Calcul maison, jamais comparé à une mesure ni à une observation. Rapports = taille au bord à ce niveau / taille à haute mer de vive-eau, dans l'ordre de niveaux_m. N'appliquer que les spots a_appliquer=true, après vérification.",
+ "spots": {
+  "Le Verdon": {
+   "effet": "net",
+   "confiance": "moyenne",
+   "a_appliquer": true,
+   "raison": "Les bancs de Cordouan et de l'embouchure (moins de 6 m d'eau jusqu'à 15 km) cassent la houle avant la plage.",
+   "niveaux_m": {
+    "basse_vive_eau": 1.1,
+    "basse_morte_eau": 2.1,
+    "mi_maree": 3.29,
+    "haute_morte_eau": 4.35,
+    "haute_vive_eau": 5.3
+   },
+   "port_de_reference_SHOM": [
+    "Pointe de Grave"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.63,
+      0.74,
+      0.85,
+      0.93,
+      1.0
+     ],
+     "mesure_1": [
+      0.65,
+      0.76,
+      0.85,
+      0.94,
+      1.0
+     ],
+     "mesure_2": [
+      0.62,
+      0.73,
+      0.84,
+      0.93,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.6,
+      0.73,
+      0.85,
+      0.93,
+      1.0
+     ],
+     "mesure_1": [
+      0.61,
+      0.74,
+      0.85,
+      0.94,
+      1.0
+     ],
+     "mesure_2": [
+      0.59,
+      0.72,
+      0.85,
+      0.93,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.54,
+      0.68,
+      0.82,
+      0.93,
+      1.0
+     ],
+     "mesure_1": [
+      0.54,
+      0.68,
+      0.83,
+      0.93,
+      1.0
+     ],
+     "mesure_2": [
+      0.53,
+      0.67,
+      0.82,
+      0.92,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.53,
+    0.66
+   ]
+  },
+  "Soulac": {
+   "effet": "net",
+   "confiance": "moyenne",
+   "a_appliquer": true,
+   "raison": "Hauts-fonds devant Soulac et bancs de Cordouan : à basse mer, la houle y casse avant d'arriver.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.9,
+    "basse_morte_eau": 1.85,
+    "mi_maree": 3.03,
+    "haute_morte_eau": 4.05,
+    "haute_vive_eau": 5.0
+   },
+   "port_de_reference_SHOM": [
+    "Cordouan"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.67,
+      0.78,
+      0.86,
+      0.94,
+      1.0
+     ],
+     "mesure_1": [
+      0.67,
+      0.77,
+      0.83,
+      0.92,
+      1.0
+     ],
+     "mesure_2": [
+      0.68,
+      0.79,
+      0.88,
+      0.95,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.63,
+      0.76,
+      0.87,
+      0.94,
+      1.0
+     ],
+     "mesure_1": [
+      0.63,
+      0.76,
+      0.85,
+      0.94,
+      1.0
+     ],
+     "mesure_2": [
+      0.62,
+      0.75,
+      0.88,
+      0.95,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.54,
+      0.68,
+      0.83,
+      0.93,
+      1.0
+     ],
+     "mesure_1": [
+      0.54,
+      0.68,
+      0.83,
+      0.93,
+      1.0
+     ],
+     "mesure_2": [
+      0.54,
+      0.68,
+      0.83,
+      0.93,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.53,
+    0.69
+   ]
+  },
+  "L'Amélie": {
+   "effet": "net",
+   "confiance": "moyenne",
+   "a_appliquer": true,
+   "raison": "Le plateau peu profond s'étend sur 3 à 6 km devant la plage ; plus la houle est grosse, plus il en enlève.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.9,
+    "basse_morte_eau": 1.85,
+    "mi_maree": 3.03,
+    "haute_morte_eau": 4.05,
+    "haute_vive_eau": 5.0
+   },
+   "port_de_reference_SHOM": [
+    "Cordouan"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.75,
+      0.87,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.77,
+      0.88,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.74,
+      0.85,
+      0.93,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.62,
+      0.79,
+      0.92,
+      0.96,
+      1.0
+     ],
+     "mesure_1": [
+      0.63,
+      0.8,
+      0.93,
+      0.95,
+      1.0
+     ],
+     "mesure_2": [
+      0.61,
+      0.78,
+      0.91,
+      0.97,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.5,
+      0.67,
+      0.84,
+      0.93,
+      1.0
+     ],
+     "mesure_1": [
+      0.51,
+      0.68,
+      0.86,
+      0.92,
+      1.0
+     ],
+     "mesure_2": [
+      0.49,
+      0.66,
+      0.83,
+      0.94,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.49,
+    0.78
+   ]
+  },
+  "Le Gurp": {
+   "effet": "faible",
+   "confiance": "moyenne",
+   "a_appliquer": false,
+   "raison": "Sud du plateau de Soulac : la houle passe encore sur des fonds de moins de 10 m pendant près de 3 km.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.9,
+    "basse_morte_eau": 1.85,
+    "mi_maree": 3.03,
+    "haute_morte_eau": 4.05,
+    "haute_vive_eau": 5.0
+   },
+   "port_de_reference_SHOM": [
+    "Cordouan"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.89,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.9,
+      0.93,
+      0.96,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.87,
+      0.91,
+      0.95,
+      0.98,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.89,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.9,
+      0.93,
+      0.96,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.88,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.89,
+      0.92,
+      0.96,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.9,
+      0.93,
+      0.96,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.88,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.86,
+    0.93
+   ]
+  },
+  "Montalivet": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Fonds qui descendent sans obstacle ; quelques % seulement.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.78,
+    "basse_morte_eau": 1.73,
+    "mi_maree": 2.86,
+    "haute_morte_eau": 3.9,
+    "haute_vive_eau": 4.83
+   },
+   "port_de_reference_SHOM": [
+    "Cordouan",
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.95,
+      0.97,
+      0.99,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.99,
+      1.0,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.94,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.93,
+    0.98
+   ]
+  },
+  "Hourtin": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.65,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.69,
+    "haute_morte_eau": 3.75,
+    "haute_vive_eau": 4.65
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.96,
+      0.98,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.98,
+      0.93,
+      0.96,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.97,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.98,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.97,
+      0.99,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.94,
+    0.98
+   ]
+  },
+  "Carcans": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.65,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.69,
+    "haute_morte_eau": 3.75,
+    "haute_vive_eau": 4.65
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.97,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    0.99
+   ]
+  },
+  "Lacanau": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.65,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.69,
+    "haute_morte_eau": 3.75,
+    "haute_vive_eau": 4.65
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    0.99
+   ]
+  },
+  "Le Porge": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.65,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.69,
+    "haute_morte_eau": 3.75,
+    "haute_vive_eau": 4.65
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    0.99
+   ]
+  },
+  "La Jenny": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.65,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.69,
+    "haute_morte_eau": 3.75,
+    "haute_vive_eau": 4.65
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    0.99
+   ]
+  },
+  "Le Grand Crohot": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.65,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.69,
+    "haute_morte_eau": 3.75,
+    "haute_vive_eau": 4.65
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      1.0,
+      1.0,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.95,
+    1.01
+   ]
+  },
+  "Le Truc Vert": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.58,
+    "mi_maree": 2.59,
+    "haute_morte_eau": 3.55,
+    "haute_vive_eau": 4.5
+   },
+   "port_de_reference_SHOM": [
+    "Lacanau",
+    "Biscarrosse"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    1.0
+   ]
+  },
+  "Le Cap Ferret": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Bancs de la passe d'Arcachon, qui bougent chaque année ; les deux mesures se contredisent.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.4,
+    "mi_maree": 2.37,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.2
+   },
+   "port_de_reference_SHOM": [
+    "Cap Ferret"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.91,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      0.99,
+      1.01,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      1.03,
+      1.04,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.92,
+      0.95,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.96,
+      1.0,
+      1.02,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.05,
+      1.06,
+      1.03,
+      1.0
+     ],
+     "mesure_2": [
+      0.92,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.9,
+    1.04
+   ]
+  },
+  "La Salie": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Bancs au sud de la passe d'Arcachon, qui bougent chaque année ; les deux mesures se contredisent.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.55,
+    "basse_morte_eau": 1.55,
+    "mi_maree": 2.49,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.35
+   },
+   "port_de_reference_SHOM": [
+    "Biscarrosse"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.99,
+      1.01,
+      1.01,
+      1.02,
+      1.0
+     ],
+     "mesure_1": [
+      1.05,
+      1.05,
+      1.05,
+      1.06,
+      1.0
+     ],
+     "mesure_2": [
+      0.93,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      1.0,
+      1.01,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      1.01,
+      1.03,
+      1.03,
+      1.03,
+      1.0
+     ],
+     "mesure_2": [
+      0.94,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      1.0,
+      1.0,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      1.01,
+      1.02,
+      1.03,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.91,
+    1.12
+   ]
+  },
+  "Biscarrosse": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.55,
+    "basse_morte_eau": 1.55,
+    "mi_maree": 2.49,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.35
+   },
+   "port_de_reference_SHOM": [
+    "Biscarrosse"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    1.01
+   ]
+  },
+  "Mimizan": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.7,
+    "basse_morte_eau": 1.7,
+    "mi_maree": 2.63,
+    "haute_morte_eau": 3.55,
+    "haute_vive_eau": 4.5
+   },
+   "port_de_reference_SHOM": [
+    "Mimizan"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.95,
+    1.0
+   ]
+  },
+  "Contis": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.7,
+    "basse_morte_eau": 1.7,
+    "mi_maree": 2.63,
+    "haute_morte_eau": 3.55,
+    "haute_vive_eau": 4.5
+   },
+   "port_de_reference_SHOM": [
+    "Mimizan"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      1.0,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      1.0,
+      1.01,
+      0.95,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    1.01
+   ]
+  },
+  "Vielle-Saint-Girons": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.55,
+    "mi_maree": 2.42,
+    "haute_morte_eau": 3.3,
+    "haute_vive_eau": 4.2
+   },
+   "port_de_reference_SHOM": [
+    "Vieux-Boucau",
+    "Mimizan"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.99,
+      1.0,
+      0.99,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      1.03,
+      1.0,
+      0.95,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.99,
+      1.0,
+      1.0,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      1.03,
+      1.01,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      1.0,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.01,
+      1.0,
+      1.01,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.96,
+    1.03
+   ]
+  },
+  "Moliets": {
+   "effet": "presque rien",
+   "confiance": "moyenne",
+   "a_appliquer": false,
+   "raison": "Rien au large ; chiffres de la seconde mesure seule, la première comptait des mares de haut de plage.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.5,
+    "basse_morte_eau": 1.4,
+    "mi_maree": 2.22,
+    "haute_morte_eau": 3.05,
+    "haute_vive_eau": 3.9
+   },
+   "port_de_reference_SHOM": [
+    "Vieux-Boucau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.97,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.12,
+      1.13,
+      0.95,
+      0.81,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.19,
+      1.2,
+      1.04,
+      0.88,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.11,
+      1.11,
+      1.0,
+      0.92,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.97,
+    1.31
+   ]
+  },
+  "Messanges": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.5,
+    "basse_morte_eau": 1.4,
+    "mi_maree": 2.22,
+    "haute_morte_eau": 3.05,
+    "haute_vive_eau": 3.9
+   },
+   "port_de_reference_SHOM": [
+    "Vieux-Boucau"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.99,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.97,
+    1.0
+   ]
+  },
+  "Hossegor": {
+   "effet": "faible",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "La fosse de Capbreton étale la houle ; le calcul donne une dizaine de % de moins à basse mer, à confirmer.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.5,
+    "mi_maree": 2.41,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.3
+   },
+   "port_de_reference_SHOM": [
+    "Capbreton"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.88,
+      0.91,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.89,
+      0.92,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.86,
+      0.9,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.88,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.88,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.87,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.88,
+      0.92,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.89,
+      0.92,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.88,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.83,
+    0.95
+   ]
+  },
+  "Capbreton": {
+   "effet": "presque rien",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "Au sud de la fosse, houle peu changée ; écart possible de 0 à 7 %, digues non représentées.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.5,
+    "mi_maree": 2.41,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.3
+   },
+   "port_de_reference_SHOM": [
+    "Capbreton"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.94,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.98,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.91,
+      0.94,
+      0.96,
+      0.98,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.95,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.97,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.93,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.94,
+      0.96,
+      0.97,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.88,
+    1.03
+   ]
+  },
+  "Seignosse": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.5,
+    "mi_maree": 2.41,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.3
+   },
+   "port_de_reference_SHOM": [
+    "Capbreton"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      1.01,
+      1.01,
+      1.02,
+      0.95,
+      1.0
+     ],
+     "mesure_1": [
+      1.03,
+      1.03,
+      1.04,
+      0.91,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      1.01,
+      1.02,
+      1.02,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      1.03,
+      1.04,
+      1.04,
+      1.01,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.98,
+    1.08
+   ]
+  },
+  "Tarnos": {
+   "effet": "presque rien",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "À côté de la digue de l'Adour, que la grille ne montre pas ; écart possible de 0 à 8 %.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.75,
+    "basse_morte_eau": 1.7,
+    "mi_maree": 2.53,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.25
+   },
+   "port_de_reference_SHOM": [
+    "Boucau-Bayonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.91,
+      0.94,
+      0.94,
+      0.96,
+      1.0
+     ],
+     "mesure_1": [
+      0.92,
+      0.94,
+      0.92,
+      0.94,
+      1.0
+     ],
+     "mesure_2": [
+      0.89,
+      0.93,
+      0.96,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.92,
+      0.93,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.93,
+      0.92,
+      0.93,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.92,
+      0.94,
+      0.96,
+      0.98,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.93,
+      0.94,
+      0.96,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.93,
+      0.93,
+      0.96,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.92,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.87,
+    0.95
+   ]
+  },
+  "Boucau": {
+   "effet": "presque rien",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "À côté de la digue de l'Adour, que la grille ne montre pas ; écart possible de 0 à 7 %.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.75,
+    "basse_morte_eau": 1.7,
+    "mi_maree": 2.53,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.25
+   },
+   "port_de_reference_SHOM": [
+    "Boucau-Bayonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.96,
+      0.94,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.01,
+      0.96,
+      1.02,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.9,
+      0.93,
+      0.96,
+      0.98,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.95,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      0.95,
+      1.01,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.93,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      0.97,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.03,
+      0.98,
+      1.02,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.94,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.88,
+    1.04
+   ]
+  },
+  "Anglet": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.75,
+    "basse_morte_eau": 1.7,
+    "mi_maree": 2.53,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.25
+   },
+   "port_de_reference_SHOM": [
+    "Boucau-Bayonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      1.0,
+      1.01,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      1.02,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.01,
+      1.01,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.98,
+    1.03
+   ]
+  },
+  "Biarritz": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Rochers et petites baies plus fins que la grille ; les deux mesures se contredisent.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.75,
+    "basse_morte_eau": 1.7,
+    "mi_maree": 2.53,
+    "haute_morte_eau": 3.35,
+    "haute_vive_eau": 4.25
+   },
+   "port_de_reference_SHOM": [
+    "Boucau-Bayonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.89,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.94,
+      0.93,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.84,
+      0.9,
+      0.93,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.97,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.03,
+      0.99,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.92,
+      0.94,
+      0.97,
+      0.98,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      1.0,
+      0.99,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.04,
+      1.02,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.8,
+    1.09
+   ]
+  },
+  "Bidart": {
+   "effet": "presque rien",
+   "confiance": "bonne",
+   "a_appliquer": false,
+   "raison": "Plage droite, fonds réguliers : rien ne freine la houle avant le bord.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.51,
+    "haute_morte_eau": 3.4,
+    "haute_vive_eau": 4.35
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Jean-de-Luz"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.01,
+      1.01,
+      1.01,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.95,
+    1.02
+   ]
+  },
+  "Guéthary": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Vagues sur récif au large, plus petites que la grille de 115 m ; de -9 à -22 % selon la largeur mesurée.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.51,
+    "haute_morte_eau": 3.4,
+    "haute_vive_eau": 4.35
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Jean-de-Luz"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.86,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.88,
+      0.92,
+      0.94,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.83,
+      0.9,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.87,
+      0.9,
+      0.93,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.89,
+      0.89,
+      0.92,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.86,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.9,
+      0.92,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.91,
+      0.93,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.88,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.8,
+    0.94
+   ]
+  },
+  "Saint-Jean-de-Luz": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Récifs et digues plus fins que la grille ; l'absence d'effet calculée ne prouve rien.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.6,
+    "basse_morte_eau": 1.6,
+    "mi_maree": 2.51,
+    "haute_morte_eau": 3.4,
+    "haute_vive_eau": 4.35
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Jean-de-Luz"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      1.01,
+      1.01,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.04,
+      1.04,
+      1.01,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      1.01,
+      1.01,
+      1.01,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      1.03,
+      1.03,
+      1.02,
+      1.01,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.99,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      1.01,
+      1.01,
+      1.01,
+      1.0
+     ],
+     "mesure_2": [
+      0.99,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.94,
+    1.09
+   ]
+  },
+  "Hendaye": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Baie abritée derrière un cap ; la houle tourne trop pour ce calcul (de 0 à -25 %).",
+   "niveaux_m": {
+    "basse_vive_eau": 0.5,
+    "basse_morte_eau": 1.65,
+    "mi_maree": 2.52,
+    "haute_morte_eau": 3.45,
+    "haute_vive_eau": 4.4
+   },
+   "port_de_reference_SHOM": [
+    "Hendaye"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.88,
+      0.92,
+      0.93,
+      0.96,
+      1.0
+     ],
+     "mesure_1": [
+      0.93,
+      0.96,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.84,
+      0.88,
+      0.91,
+      0.96,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.89,
+      0.92,
+      0.93,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.94,
+      0.96,
+      0.94,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.84,
+      0.88,
+      0.92,
+      0.96,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.89,
+      0.93,
+      0.93,
+      0.96,
+      1.0
+     ],
+     "mesure_1": [
+      0.94,
+      0.97,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.84,
+      0.88,
+      0.92,
+      0.96,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.75,
+    1.0
+   ]
+  },
+  "La Tranche-sur-Mer": {
+   "effet": "net",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "Plage tournée vers le sud, derrière la pointe et des petits fonds : la houle fait le tour. Sens crédible, valeur douteuse.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.9,
+    "basse_morte_eau": 2.3,
+    "mi_maree": 3.56,
+    "haute_morte_eau": 4.57,
+    "haute_vive_eau": 5.67
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Martin-de-Ré (Île de Ré)",
+    "Les Sables d'Olonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.76,
+      0.82,
+      0.85,
+      0.89,
+      1.0
+     ],
+     "mesure_1": [
+      0.79,
+      0.81,
+      0.81,
+      0.85,
+      1.0
+     ],
+     "mesure_2": [
+      0.73,
+      0.82,
+      0.89,
+      0.93,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.75,
+      0.82,
+      0.85,
+      0.9,
+      1.0
+     ],
+     "mesure_1": [
+      0.78,
+      0.81,
+      0.81,
+      0.85,
+      1.0
+     ],
+     "mesure_2": [
+      0.72,
+      0.83,
+      0.89,
+      0.94,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.72,
+      0.8,
+      0.83,
+      0.9,
+      1.0
+     ],
+     "mesure_1": [
+      0.75,
+      0.79,
+      0.76,
+      0.86,
+      1.0
+     ],
+     "mesure_2": [
+      0.7,
+      0.81,
+      0.89,
+      0.94,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.62,
+    0.85
+   ]
+  },
+  "Longeville": {
+   "effet": "faible",
+   "confiance": "moyenne",
+   "a_appliquer": false,
+   "raison": "Hauts-fonds à l'ouest et au sud-ouest, moins de 10 m d'eau sur 4 km ; très sensible au frottement choisi.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.9,
+    "basse_morte_eau": 2.3,
+    "mi_maree": 3.56,
+    "haute_morte_eau": 4.57,
+    "haute_vive_eau": 5.67
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Martin-de-Ré (Île de Ré)",
+    "Les Sables d'Olonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.85,
+      0.92,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.87,
+      0.93,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.83,
+      0.9,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.85,
+      0.91,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.86,
+      0.92,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.83,
+      0.9,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.83,
+      0.9,
+      0.94,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.83,
+      0.9,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.82,
+      0.89,
+      0.94,
+      0.97,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.8,
+    0.93
+   ]
+  },
+  "Jard-sur-Mer": {
+   "effet": "faible",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "Plateau rocheux peu profond devant la côte ; les deux mesures s'écartent trop pour donner un chiffre.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.85,
+    "basse_morte_eau": 2.15,
+    "mi_maree": 3.31,
+    "haute_morte_eau": 4.3,
+    "haute_vive_eau": 5.35
+   },
+   "port_de_reference_SHOM": [
+    "Les Sables d'Olonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.85,
+      0.94,
+      0.98,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      0.91,
+      0.93,
+      0.97,
+      1.02,
+      1.0
+     ],
+     "mesure_2": [
+      0.79,
+      0.94,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.79,
+      0.86,
+      0.94,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.85,
+      0.83,
+      0.92,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.73,
+      0.89,
+      0.96,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.77,
+      0.84,
+      0.91,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.82,
+      0.83,
+      0.9,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.71,
+      0.85,
+      0.93,
+      0.97,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.68,
+    1.01
+   ]
+  },
+  "Les Sables-d'Olonne": {
+   "effet": "presque rien",
+   "confiance": "moyenne",
+   "a_appliquer": false,
+   "raison": "10 m d'eau à 900 m, pas de haut-fond qui change la houle d'arrivée.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.85,
+    "basse_morte_eau": 2.15,
+    "mi_maree": 3.31,
+    "haute_morte_eau": 4.3,
+    "haute_vive_eau": 5.35
+   },
+   "port_de_reference_SHOM": [
+    "Les Sables d'Olonne"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      0.98,
+      0.98,
+      0.97,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.93,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      1.01,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      1.01,
+      1.01,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.92,
+    1.04
+   ]
+  },
+  "Saint-Gilles-Croix-de-Vie": {
+   "effet": "presque rien",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "Fonds peu profonds au nord-ouest ; écart possible de 0 à 10 %.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.85,
+    "basse_morte_eau": 2.1,
+    "mi_maree": 3.17,
+    "haute_morte_eau": 4.25,
+    "haute_vive_eau": 5.25
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Gilles-Croix-de-Vie"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.93,
+      0.95,
+      0.97,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      0.97,
+      0.96,
+      0.97,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.89,
+      0.94,
+      0.97,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.96,
+      0.95,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      0.95,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.91,
+      0.95,
+      0.97,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.97,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.02,
+      0.95,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.93,
+      0.96,
+      0.98,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.89,
+    1.04
+   ]
+  },
+  "La Torche": {
+   "effet": "presque rien",
+   "confiance": "faible",
+   "a_appliquer": false,
+   "raison": "Baie ouverte sans haut-fond ; mais 500 m plus au sud-ouest le calcul donne 20 % de plus à basse mer, donc résultat fragile.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.9,
+    "basse_morte_eau": 2.0,
+    "mi_maree": 3.01,
+    "haute_morte_eau": 4.05,
+    "haute_vive_eau": 5.2
+   },
+   "port_de_reference_SHOM": [
+    "Saint-Guénolé"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.98,
+      0.98,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.01,
+      0.99,
+      0.99,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.95,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      1.0,
+      1.01,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.03,
+      1.03,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      1.0,
+      1.01,
+      1.01,
+      1.01,
+      1.0
+     ],
+     "mesure_1": [
+      1.04,
+      1.04,
+      1.04,
+      1.02,
+      1.0
+     ],
+     "mesure_2": [
+      0.97,
+      0.98,
+      0.99,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.92,
+    1.07
+   ]
+  },
+  "Gâvres": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Bande de sable plus étroite que la grille, noyée à haute mer dans le calcul ; Groix devant.",
+   "niveaux_m": {
+    "basse_vive_eau": 1.0,
+    "basse_morte_eau": 2.1,
+    "mi_maree": 3.13,
+    "haute_morte_eau": 4.15,
+    "haute_vive_eau": 5.2
+   },
+   "port_de_reference_SHOM": [
+    "Port-Louis (Locmalo)"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": null,
+     "mesure_1": null,
+     "mesure_2": [
+      0.86,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": null,
+     "mesure_1": null,
+     "mesure_2": [
+      0.85,
+      0.9,
+      0.93,
+      0.97,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": null,
+     "mesure_1": null,
+     "mesure_2": [
+      0.87,
+      0.91,
+      0.94,
+      0.97,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.83,
+    0.9
+   ]
+  },
+  "Quiberon": {
+   "effet": "presque rien",
+   "confiance": "moyenne",
+   "a_appliquer": false,
+   "raison": "Côte raide, 20 m d'eau à 1 km : rien ne freine la houle. La forme de la vague sur les roches échappe au calcul.",
+   "niveaux_m": {
+    "basse_vive_eau": 0.95,
+    "basse_morte_eau": 2.1,
+    "mi_maree": 3.15,
+    "haute_morte_eau": 4.2,
+    "haute_vive_eau": 5.25
+   },
+   "port_de_reference_SHOM": [
+    "Portivy"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.97,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      0.99,
+      0.99,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.94,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      0.99,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.0,
+      1.01,
+      1.0,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.98,
+      0.99,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesure_1": [
+      0.99,
+      1.0,
+      1.01,
+      1.01,
+      1.0
+     ],
+     "mesure_2": [
+      0.96,
+      0.98,
+      0.99,
+      0.99,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.93,
+    1.03
+   ]
+  },
+  "Porspoder": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Roches et îlots plus fins que la grille ; les deux mesures donnent des sens opposés.",
+   "niveaux_m": {
+    "basse_vive_eau": 1.1,
+    "basse_morte_eau": 2.85,
+    "mi_maree": 4.45,
+    "haute_morte_eau": 6.05,
+    "haute_vive_eau": 7.7
+   },
+   "port_de_reference_SHOM": [
+    "Portsall"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.95,
+      0.99,
+      0.98,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.06,
+      1.06,
+      1.01,
+      1.0,
+      1.0
+     ],
+     "mesure_2": [
+      0.84,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.96,
+      1.0,
+      0.99,
+      0.98,
+      1.0
+     ],
+     "mesure_1": [
+      1.07,
+      1.09,
+      1.04,
+      0.99,
+      1.0
+     ],
+     "mesure_2": [
+      0.85,
+      0.91,
+      0.95,
+      0.98,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.97,
+      1.0,
+      1.01,
+      0.99,
+      1.0
+     ],
+     "mesure_1": [
+      1.09,
+      1.1,
+      1.08,
+      1.01,
+      1.0
+     ],
+     "mesure_2": [
+      0.85,
+      0.91,
+      0.95,
+      0.98,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.77,
+    1.14
+   ]
+  },
+  "Morgat": {
+   "effet": "on ne sait pas",
+   "confiance": "aucune",
+   "a_appliquer": false,
+   "raison": "Fond de baie derrière le cap de la Chèvre : la houle arrive en tournant, rapport de 0,4 à 1,2.",
+   "niveaux_m": {
+    "basse_vive_eau": 1.05,
+    "basse_morte_eau": 2.55,
+    "mi_maree": 3.88,
+    "haute_morte_eau": 5.2,
+    "haute_vive_eau": 6.65
+   },
+   "port_de_reference_SHOM": [
+    "Morgat"
+   ],
+   "rapport_a_haute_mer_vive_eau": {
+    "1 m": {
+     "moyenne": [
+      0.8,
+      0.88,
+      0.93,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.86,
+      0.93,
+      0.95,
+      0.97,
+      1.0
+     ],
+     "mesure_2": [
+      0.74,
+      0.84,
+      0.91,
+      0.97,
+      1.0
+     ]
+    },
+    "2 m": {
+     "moyenne": [
+      0.79,
+      0.88,
+      0.93,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.86,
+      0.93,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.73,
+      0.84,
+      0.91,
+      0.97,
+      1.0
+     ]
+    },
+    "3 m": {
+     "moyenne": [
+      0.79,
+      0.88,
+      0.93,
+      0.97,
+      1.0
+     ],
+     "mesure_1": [
+      0.85,
+      0.92,
+      0.95,
+      0.98,
+      1.0
+     ],
+     "mesure_2": [
+      0.72,
+      0.83,
+      0.91,
+      0.97,
+      1.0
+     ]
+    }
+   },
+   "plage_basse_sur_haute": [
+    0.42,
+    1.23
+   ]
+  }
+ }
+}

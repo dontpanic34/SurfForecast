@@ -52,6 +52,10 @@
 - Maquette (gen46) : eau et écume faites avec les images générées par le propriétaire (eau_gemini.webp, ecume_gemini.webp) ; vue Dune sans ville ni photo aérienne floue devant, du vrai sable et des oyats dessinés. Pas encore dans l'appli ; pas essayé sur téléphone.
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
 - Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
+## 31 décembre 2026 : passation vers une nouvelle session (documents seulement)
+- Nouvelle `PASSATION.md` (l'ancienne gardée), marée, liste de spots, texte de l'audit 1029 et fichier d'observations ajoutés.
+- Codé sur la branche de travail, pas en APK : barre des spots et boutons webcam en touches.
+
 ## 31 décembre : APK 1029
 - Sur `unified` (`f6a36dfb`), pas sur le site ; pas vu sur téléphone. Détail des changements : journal de `claude/loving-archimedes-odjqrg`.
 - Vue 2D, note prévue relue, nouvelles phrases, huit spots replacés, huit orientations, vue du ciel nette, vues de ville tournées au bon angle.

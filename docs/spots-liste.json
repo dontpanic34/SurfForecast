@@ -1,0 +1,2156 @@
+{
+ "note": "Proposition. Noms compilés depuis des annuaires publics ; la liste Duckrew n’est pas recopiée (accord écrit demandé par ses conditions). Positions IGN.",
+ "spots": [
+  {
+   "nom": "Le Verdon",
+   "region": "Gironde",
+   "commune": "Le Verdon-sur-Mer",
+   "sources": [
+    "R"
+   ],
+   "lat": 45.548,
+   "lon": -1.096,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Le Verdon",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Chambrette",
+   "region": "Gironde",
+   "commune": "Le Verdon-sur-Mer",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": 45.54747,
+   "lon": -1.0545,
+   "confiance": "bonne",
+   "repere": "Plage de la Chambrette [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Soulac",
+   "region": "Gironde",
+   "commune": "Soulac-sur-Mer",
+   "sources": [
+    "R",
+    "Y"
+   ],
+   "lat": 45.514,
+   "lon": -1.13,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Soulac",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "L'Amélie",
+   "region": "Gironde",
+   "commune": "Soulac-sur-Mer",
+   "sources": [
+    "R"
+   ],
+   "lat": 45.495,
+   "lon": -1.144,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "L'Amélie",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Gurp",
+   "region": "Gironde",
+   "commune": "Grayan-et-l'Hôpital",
+   "sources": [
+    "R"
+   ],
+   "lat": 45.437,
+   "lon": -1.155,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Le Gurp",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Montalivet",
+   "region": "Gironde",
+   "commune": "Vendays-Montalivet",
+   "sources": [
+    "R",
+    "W"
+   ],
+   "lat": 45.38,
+   "lon": -1.159,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Montalivet",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Pin Sec",
+   "region": "Gironde",
+   "commune": "Naujac-sur-Mer",
+   "sources": [
+    "W"
+   ],
+   "lat": 45.26835,
+   "lon": -1.16559,
+   "confiance": "bonne",
+   "repere": "Plage Surveillée du Pin Sec [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Hourtin",
+   "region": "Gironde",
+   "commune": "Hourtin",
+   "sources": [
+    "R",
+    "Y"
+   ],
+   "lat": 45.185,
+   "lon": -1.177,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Hourtin",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Carcans Plage",
+   "region": "Gironde",
+   "commune": "Carcans",
+   "sources": [
+    "R",
+    "W"
+   ],
+   "lat": 45.083,
+   "lon": -1.196,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Carcans",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Lacanau",
+   "region": "Gironde",
+   "commune": "Lacanau",
+   "sources": [
+    "R",
+    "W",
+    "Y"
+   ],
+   "lat": 44.998,
+   "lon": -1.205,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Lacanau",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Super Sud (Lacanau)",
+   "region": "Gironde",
+   "commune": "Lacanau",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Lacanau",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Porge",
+   "region": "Gironde",
+   "commune": "Le Porge",
+   "sources": [
+    "R",
+    "W"
+   ],
+   "lat": 44.887,
+   "lon": -1.218,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Le Porge",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Jenny",
+   "region": "Gironde",
+   "commune": "Le Porge",
+   "sources": [
+    "W"
+   ],
+   "lat": 44.835,
+   "lon": -1.229,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "La Jenny",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Grand Crohot",
+   "region": "Gironde",
+   "commune": "Lège-Cap-Ferret",
+   "sources": [
+    "R",
+    "W"
+   ],
+   "lat": 44.795,
+   "lon": -1.24,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Le Grand Crohot",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Truc Vert",
+   "region": "Gironde",
+   "commune": "Lège-Cap-Ferret",
+   "sources": [
+    "R"
+   ],
+   "lat": 44.715,
+   "lon": -1.247,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Le Truc Vert",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Cap Ferret",
+   "region": "Gironde",
+   "commune": "Lège-Cap-Ferret",
+   "sources": [
+    "R",
+    "Y"
+   ],
+   "lat": 44.628,
+   "lon": -1.248,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Le Cap Ferret",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Cap Ferret - le chenal",
+   "region": "Gironde",
+   "commune": "Lège-Cap-Ferret",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Le Cap Ferret",
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "La Salie",
+   "region": "Gironde",
+   "commune": "La Teste-de-Buch",
+   "sources": [
+    "R"
+   ],
+   "lat": 44.52,
+   "lon": -1.251,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "La Salie",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Garonne",
+   "region": "Gironde",
+   "commune": "?",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Pélican Mort",
+   "region": "Gironde",
+   "commune": "?",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Biscarrosse Plage Nord",
+   "region": "Landes",
+   "commune": "Biscarrosse",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Biscarrosse",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Biscarrosse Plage Sud",
+   "region": "Landes",
+   "commune": "Biscarrosse",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Biscarrosse",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Vivier",
+   "region": "Landes",
+   "commune": "Biscarrosse",
+   "sources": [
+    "S"
+   ],
+   "lat": 44.45852,
+   "lon": -1.25386,
+   "confiance": "bonne",
+   "repere": "Plage du Vivier [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Mimizan",
+   "region": "Landes",
+   "commune": "Mimizan",
+   "sources": [
+    "W",
+    "Y"
+   ],
+   "lat": 44.208,
+   "lon": -1.298,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Mimizan",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Lespecier",
+   "region": "Landes",
+   "commune": "Mimizan",
+   "sources": [
+    "W"
+   ],
+   "lat": 44.16436,
+   "lon": -1.30733,
+   "confiance": "bonne",
+   "repere": "Plage de Lespécier [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Contis",
+   "region": "Landes",
+   "commune": "Saint-Julien-en-Born",
+   "sources": [
+    "Y",
+    "R"
+   ],
+   "lat": 44.093,
+   "lon": -1.325,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Contis",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Cap de l'Homy",
+   "region": "Landes",
+   "commune": "Lit-et-Mixe",
+   "sources": [
+    "W"
+   ],
+   "lat": 44.03874,
+   "lon": -1.34096,
+   "confiance": "bonne",
+   "repere": "Plage du Cap de l'Homy [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Lette Blanche",
+   "region": "Landes",
+   "commune": "Vielle-Saint-Girons",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.90259,
+   "lon": -1.37774,
+   "confiance": "bonne",
+   "repere": "Plage de la Lette Blanche [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Arnaoutchot (Arna)",
+   "region": "Landes",
+   "commune": "Vielle-Saint-Girons",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.91131,
+   "lon": -1.37487,
+   "confiance": "bonne",
+   "repere": "Plage d'Arnaoutchot (Naturiste) [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Saint-Girons Plage",
+   "region": "Landes",
+   "commune": "Vielle-Saint-Girons",
+   "sources": [
+    "R"
+   ],
+   "lat": 43.953,
+   "lon": -1.365,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Vielle-Saint-Girons",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Moliets",
+   "region": "Landes",
+   "commune": "Moliets-et-Maa",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.854,
+   "lon": -1.393,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Moliets",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Messanges",
+   "region": "Landes",
+   "commune": "Messanges",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.816,
+   "lon": -1.405,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Messanges",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Vieux-Boucau",
+   "region": "Landes",
+   "commune": "Vieux-Boucau-les-Bains",
+   "sources": [
+    "R"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Soustons Plage",
+   "region": "Landes",
+   "commune": "Soustons",
+   "sources": [
+    "R"
+   ],
+   "lat": 43.77608,
+   "lon": -1.41833,
+   "confiance": "bonne",
+   "repere": "Plage de Soustons [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Casernes",
+   "region": "Landes",
+   "commune": "Seignosse",
+   "sources": [
+    "F"
+   ],
+   "lat": 43.72331,
+   "lon": -1.43287,
+   "confiance": "bonne",
+   "repere": "Plage des Casernes [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Penon",
+   "region": "Landes",
+   "commune": "Seignosse",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.70895,
+   "lon": -1.43649,
+   "confiance": "bonne",
+   "repere": "Plage du Penon [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Seignosse",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Bourdaines",
+   "region": "Landes",
+   "commune": "Seignosse",
+   "sources": [
+    "S",
+    "Y",
+    "F"
+   ],
+   "lat": 43.69804,
+   "lon": -1.4382,
+   "confiance": "bonne",
+   "repere": "Plage des Bourdaines [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Estagnots",
+   "region": "Landes",
+   "commune": "Seignosse",
+   "sources": [
+    "S",
+    "Y",
+    "F"
+   ],
+   "lat": 43.68701,
+   "lon": -1.4405,
+   "confiance": "bonne",
+   "repere": "Plage des Estagnots [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Culs Nus",
+   "region": "Landes",
+   "commune": "Soorts-Hossegor",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.67999,
+   "lon": -1.44057,
+   "confiance": "bonne",
+   "repere": "Plage des Culs Nus [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Gravière",
+   "region": "Landes",
+   "commune": "Soorts-Hossegor",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.67168,
+   "lon": -1.44145,
+   "confiance": "bonne",
+   "repere": "Plage de la Gravière [plage élément topographique ou forestier détail orographique]",
+   "app": "Hossegor",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Nord",
+   "region": "Landes",
+   "commune": "Soorts-Hossegor",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Hossegor",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Centrale",
+   "region": "Landes",
+   "commune": "Soorts-Hossegor",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.6622,
+   "lon": -1.4442,
+   "confiance": "bonne",
+   "repere": "Plage Centrale [plage élément topographique ou forestier détail orographique]",
+   "app": "Hossegor",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Notre Dame",
+   "region": "Landes",
+   "commune": "Soorts-Hossegor",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Hossegor",
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "La Sud",
+   "region": "Landes",
+   "commune": "Soorts-Hossegor",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.66032,
+   "lon": -1.44423,
+   "confiance": "bonne",
+   "repere": "Plage Sud [plage élément topographique ou forestier détail orographique]",
+   "app": "Hossegor",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "L'Estacade",
+   "region": "Landes",
+   "commune": "Capbreton",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.65479,
+   "lon": -1.44548,
+   "confiance": "bonne",
+   "repere": "Plage de l'Estacade [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Capbreton",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Prévent",
+   "region": "Landes",
+   "commune": "Capbreton",
+   "sources": [
+    "S",
+    "R"
+   ],
+   "lat": 43.64989,
+   "lon": -1.4459,
+   "confiance": "bonne",
+   "repere": "Plage du Prévent [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Capbreton",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Santosha",
+   "region": "Landes",
+   "commune": "Capbreton",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.64773,
+   "lon": -1.44556,
+   "confiance": "bonne",
+   "repere": "Plage Santocha (IGN)",
+   "app": "Capbreton",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "La Piste (VVF)",
+   "region": "Landes",
+   "commune": "Capbreton",
+   "sources": [
+    "S",
+    "R"
+   ],
+   "lat": 43.64103,
+   "lon": -1.44694,
+   "confiance": "bonne",
+   "repere": "Plage de la Piste [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Capbreton",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Océanides",
+   "region": "Landes",
+   "commune": "Capbreton",
+   "sources": [
+    "P"
+   ],
+   "lat": 43.63677,
+   "lon": -1.449,
+   "confiance": "bonne",
+   "repere": "Plage des Océanides [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Capbreton",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Pointe",
+   "region": "Landes",
+   "commune": "Capbreton",
+   "sources": [
+    "R",
+    "F"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Capbreton",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Labenne Océan",
+   "region": "Landes",
+   "commune": "Labenne",
+   "sources": [
+    "F",
+    "R"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Ondres Plage",
+   "region": "Landes",
+   "commune": "Ondres",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Digue (Tarnos)",
+   "region": "Landes",
+   "commune": "Tarnos",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.53036,
+   "lon": -1.52088,
+   "confiance": "bonne",
+   "repere": "Plage de la Digue [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Tarnos",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Cavaliers",
+   "region": "Pays basque",
+   "commune": "Anglet",
+   "sources": [
+    "S"
+   ],
+   "lat": 43.52104,
+   "lon": -1.5266,
+   "confiance": "bonne",
+   "repere": "les Cavaliers [plage élément topographique ou forestier détail orographique]",
+   "app": "Anglet",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Barre",
+   "region": "Pays basque",
+   "commune": "Anglet",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.5269,
+   "lon": -1.519,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Parking de la Barre [parking transport équipement de transport]",
+   "app": "Anglet",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Marinella",
+   "region": "Pays basque",
+   "commune": "Anglet",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.50409,
+   "lon": -1.53891,
+   "confiance": "bonne",
+   "repere": "Marinella [plage élément topographique ou forestier détail orographique]",
+   "app": "Anglet",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Sables d'Or",
+   "region": "Pays basque",
+   "commune": "Anglet",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.502,
+   "lon": -1.54085,
+   "confiance": "bonne",
+   "repere": "les Sables d'Or [plage élément topographique ou forestier détail orographique]",
+   "app": "Anglet",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le VVF (Anglet)",
+   "region": "Pays basque",
+   "commune": "Anglet",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Anglet",
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Le Club",
+   "region": "Pays basque",
+   "commune": "Anglet",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.49921,
+   "lon": -1.54397,
+   "confiance": "bonne",
+   "repere": "Plage du Club [plage élément topographique ou forestier détail orographique]",
+   "app": "Anglet",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Grande Plage",
+   "region": "Pays basque",
+   "commune": "Biarritz",
+   "sources": [
+    "F"
+   ],
+   "lat": 43.48481,
+   "lon": -1.55892,
+   "confiance": "bonne",
+   "repere": "Grande Plage [plage élément topographique ou forestier détail orographique]",
+   "app": "Biarritz",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Côte des Basques",
+   "region": "Pays basque",
+   "commune": "Biarritz",
+   "sources": [
+    "F",
+    "Y"
+   ],
+   "lat": 43.47544,
+   "lon": -1.56777,
+   "confiance": "bonne",
+   "repere": "Plage de la Côte des Basques [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Biarritz",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Erretegia",
+   "region": "Pays basque",
+   "commune": "Bidart",
+   "sources": [
+    "Y"
+   ],
+   "lat": 43.4461,
+   "lon": -1.59021,
+   "confiance": "bonne",
+   "repere": "Plage d'Erretegia [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Bidart",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Parlementia",
+   "region": "Pays basque",
+   "commune": "Guéthary",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "Guéthary",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Lafitenia",
+   "region": "Pays basque",
+   "commune": "Saint-Jean-de-Luz",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.41403,
+   "lon": -1.62812,
+   "confiance": "bonne",
+   "repere": "Plage de Lafiténia [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Erromardie",
+   "region": "Pays basque",
+   "commune": "Saint-Jean-de-Luz",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.40768,
+   "lon": -1.64013,
+   "confiance": "bonne",
+   "repere": "Plage d'Erromardie [baignade surveillée zone d'activité ou d'intérêt]",
+   "app": "Saint-Jean-de-Luz",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Belharra",
+   "region": "Pays basque",
+   "commune": "Urrugne",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Hendaye Plage",
+   "region": "Pays basque",
+   "commune": "Hendaye",
+   "sources": [
+    "F",
+    "S"
+   ],
+   "lat": 43.373,
+   "lon": -1.774,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Hendaye",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Lizay",
+   "region": "Charente-Maritime",
+   "commune": "Les Portes-en-Ré",
+   "sources": [
+    "S",
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Petit Bec",
+   "region": "Charente-Maritime",
+   "commune": "Les Portes-en-Ré",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.25349,
+   "lon": -1.51971,
+   "confiance": "bonne",
+   "repere": "Plage du Petit Bec [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Couarde",
+   "region": "Charente-Maritime",
+   "commune": "La Couarde-sur-Mer",
+   "sources": [
+    "W",
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Grenettes",
+   "region": "Charente-Maritime",
+   "commune": "Sainte-Marie-de-Ré",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Chef de Baie",
+   "region": "Charente-Maritime",
+   "commune": "La Rochelle",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.14769,
+   "lon": -1.20995,
+   "confiance": "bonne",
+   "repere": "Plage de Chef de Baie [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Chassiron",
+   "region": "Charente-Maritime",
+   "commune": "Saint-Denis-d'Oléron",
+   "sources": [
+    "R",
+    "S",
+    "Y"
+   ],
+   "lat": 46.04175,
+   "lon": -1.40322,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Chassiron [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Huttes",
+   "region": "Charente-Maritime",
+   "commune": "Saint-Denis-d'Oléron",
+   "sources": [
+    "R",
+    "F",
+    "S"
+   ],
+   "lat": 46.00855,
+   "lon": -1.39272,
+   "confiance": "bonne",
+   "repere": "Plage des Huttes [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Boulassiers",
+   "region": "Charente-Maritime",
+   "commune": "La Brée-les-Bains",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.00875,
+   "lon": -1.33555,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "les Boulassiers [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Cotinière",
+   "region": "Charente-Maritime",
+   "commune": "Saint-Pierre-d'Oléron",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Vert Bois / Les Allassins",
+   "region": "Charente-Maritime",
+   "commune": "Le Grand-Village-Plage",
+   "sources": [
+    "W",
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Saint-Trojan",
+   "region": "Charente-Maritime",
+   "commune": "Saint-Trojan-les-Bains",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Côte Sauvage",
+   "region": "Charente-Maritime",
+   "commune": "La Tremblade",
+   "sources": [
+    "W",
+    "S"
+   ],
+   "lat": 45.73114,
+   "lon": -1.23825,
+   "confiance": "bonne",
+   "repere": "Plage la Bouverie- la Côte Sauvage [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Pointe Espagnole",
+   "region": "Charente-Maritime",
+   "commune": "La Tremblade",
+   "sources": [
+    "W"
+   ],
+   "lat": 45.77902,
+   "lon": -1.24155,
+   "confiance": "bonne",
+   "repere": "Plage de la Pointe Espagnole [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Royan Grande Plage",
+   "region": "Charente-Maritime",
+   "commune": "Royan",
+   "sources": [
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "L'Aubraie",
+   "region": "Vendée",
+   "commune": "La Chaume Les Sables-d'Olonne",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.5171,
+   "lon": -1.80797,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "l'Aubraie [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "L'Embarcadère",
+   "region": "Vendée",
+   "commune": "La Tranche-sur-Mer",
+   "sources": [
+    "S",
+    "R"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "app": "La Tranche-sur-Mer",
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Conches",
+   "region": "Vendée",
+   "commune": "Longeville-sur-Mer",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": 46.38871,
+   "lon": -1.49373,
+   "confiance": "bonne",
+   "repere": "Plage des Conches [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Bud Bud",
+   "region": "Vendée",
+   "commune": "Longeville-sur-Mer",
+   "sources": [
+    "R",
+    "W"
+   ],
+   "lat": 46.3837,
+   "lon": -1.4899,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Longeville",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Tanchet",
+   "region": "Vendée",
+   "commune": "Les Sables-d'Olonne",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.4805,
+   "lon": -1.7611,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Les Sables-d'Olonne",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Sauveterre",
+   "region": "Vendée",
+   "commune": "Les Sables-d'Olonne",
+   "sources": [
+    "W",
+    "F",
+    "S"
+   ],
+   "lat": 46.55258,
+   "lon": -1.83322,
+   "confiance": "bonne",
+   "repere": "Plage de Sauveterre [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Dunes",
+   "region": "Vendée",
+   "commune": "Brétignolles-sur-Mer",
+   "sources": [
+    "W",
+    "S"
+   ],
+   "lat": 46.65557,
+   "lon": -1.8959,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Notre-Dame des Dunes [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Sauzaie",
+   "region": "Vendée",
+   "commune": "Brétignolles-sur-Mer",
+   "sources": [
+    "W",
+    "Y",
+    "R"
+   ],
+   "lat": 46.64237,
+   "lon": -1.89087,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "la Sauzaie [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Parée Préneau",
+   "region": "Vendée",
+   "commune": "Saint-Hilaire-de-Riez",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.73602,
+   "lon": -1.98655,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "la Parée Préneau [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Sion",
+   "region": "Vendée",
+   "commune": "Saint-Hilaire-de-Riez",
+   "sources": [
+    "W"
+   ],
+   "lat": 46.71394,
+   "lon": -1.97811,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Plage de Sion [parking transport équipement de transport]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Saint-Gilles-Croix-de-Vie",
+   "region": "Vendée",
+   "commune": "Saint-Gilles-Croix-de-Vie",
+   "sources": [
+    "R"
+   ],
+   "lat": 46.6901,
+   "lon": -1.94,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Saint-Gilles-Croix-de-Vie",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Veillon",
+   "region": "Vendée",
+   "commune": "Talmont-Saint-Hilaire",
+   "sources": [
+    "S"
+   ],
+   "lat": 46.43438,
+   "lon": -1.6586,
+   "confiance": "bonne",
+   "repere": "Plage du Veillon [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "L'Ermitage",
+   "region": "Vendée",
+   "commune": "?",
+   "sources": [
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "La Govelle",
+   "region": "Loire-Atlantique",
+   "commune": "Batz-sur-Mer",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": 47.26742,
+   "lon": -2.45288,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "la Govelle [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Courance",
+   "region": "Loire-Atlantique",
+   "commune": "Saint-Nazaire",
+   "sources": [
+    "W"
+   ],
+   "lat": 47.23981,
+   "lon": -2.27228,
+   "confiance": "bonne",
+   "repere": "Plage de la Courance [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Port Blanc",
+   "region": "Morbihan",
+   "commune": "Saint-Pierre-Quiberon",
+   "sources": [
+    "W",
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Penthièvre (l'isthme)",
+   "region": "Morbihan",
+   "commune": "Saint-Pierre-Quiberon",
+   "sources": [
+    "W"
+   ],
+   "lat": 47.55513,
+   "lon": -3.13391,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Penthièvre [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Sainte-Barbe",
+   "region": "Morbihan",
+   "commune": "Plouharnel",
+   "sources": [
+    "W"
+   ],
+   "lat": 47.60805,
+   "lon": -3.13639,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Sainte-Barbe [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Kerhillio",
+   "region": "Morbihan",
+   "commune": "Erdeven",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": 47.6332,
+   "lon": -3.20113,
+   "confiance": "bonne",
+   "repere": "Plage de Kerhillio [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Gâvres",
+   "region": "Morbihan",
+   "commune": "Gâvres",
+   "sources": [
+    "W"
+   ],
+   "lat": 47.695,
+   "lon": -3.346,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "Gâvres",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Moules (Fort-Bloqué)",
+   "region": "Morbihan",
+   "commune": "Ploemeur",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Le Loch",
+   "region": "Morbihan",
+   "commune": "Guidel",
+   "sources": [
+    "W",
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Falaise",
+   "region": "Morbihan",
+   "commune": "Guidel",
+   "sources": [
+    "W"
+   ],
+   "lat": 47.76386,
+   "lon": -3.52603,
+   "confiance": "bonne",
+   "repere": "Plage de la Falaise [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Donnant (Belle-Île)",
+   "region": "Morbihan",
+   "commune": "Sauzon",
+   "sources": [
+    "R"
+   ],
+   "lat": 47.32628,
+   "lon": -3.236,
+   "confiance": "bonne",
+   "repere": "Plage de Donnant [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Torche",
+   "region": "Finistère",
+   "commune": "Plomeur",
+   "sources": [
+    "W",
+    "F",
+    "S",
+    "Y"
+   ],
+   "lat": 47.842,
+   "lon": -4.3492,
+   "confiance": "déjà dans l’appli",
+   "repere": null,
+   "statut": "présent",
+   "app": "La Torche",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Pors Carn",
+   "region": "Finistère",
+   "commune": "Penmarch",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Tronoën",
+   "region": "Finistère",
+   "commune": "Saint-Jean-Trolimon",
+   "sources": [
+    "S"
+   ],
+   "lat": 47.8561,
+   "lon": -4.32889,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Tronoën [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Penhors",
+   "region": "Finistère",
+   "commune": "Pouldreuzic",
+   "sources": [
+    "S",
+    "Y"
+   ],
+   "lat": 47.94323,
+   "lon": -4.40275,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Penhors [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Plovan",
+   "region": "Finistère",
+   "commune": "Plovan",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Saint-Tugen",
+   "region": "Finistère",
+   "commune": "Primelin",
+   "sources": [
+    "W"
+   ],
+   "lat": 48.02322,
+   "lon": -4.59333,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Saint-Tugen [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Baie des Trépassés",
+   "region": "Finistère",
+   "commune": "Plogoff",
+   "sources": [
+    "W",
+    "R"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Palue",
+   "region": "Finistère",
+   "commune": "Crozon",
+   "sources": [
+    "S",
+    "F"
+   ],
+   "lat": 48.20522,
+   "lon": -4.54401,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "la Palue [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Blancs Sablons",
+   "region": "Finistère",
+   "commune": "Le Conquet",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": 48.36744,
+   "lon": -4.76051,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "les Blancs Sablons [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Dossen",
+   "region": "Finistère",
+   "commune": "Santec",
+   "sources": [
+    "F",
+    "R"
+   ],
+   "lat": 48.70028,
+   "lon": -4.05498,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Dossen [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Les Sables Blancs",
+   "region": "Finistère",
+   "commune": "Locquirec",
+   "sources": [
+    "W"
+   ],
+   "lat": 48.69226,
+   "lon": -3.66308,
+   "confiance": "bonne",
+   "repere": "Plage des Sables Blancs [baignade surveillée zone d'activité ou d'intérêt]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Trestel",
+   "region": "Côtes-d'Armor",
+   "commune": "Trévou-Tréguignec",
+   "sources": [
+    "W",
+    "R"
+   ],
+   "lat": 48.81944,
+   "lon": -3.35474,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Trestel [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Trestraou",
+   "region": "Côtes-d'Armor",
+   "commune": "Perros-Guirec",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Saint-Quay-Portrieux",
+   "region": "Côtes-d'Armor",
+   "commune": "Saint-Quay-Portrieux",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Binic",
+   "region": "Côtes-d'Armor",
+   "commune": "Binic",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Cap Fréhel",
+   "region": "Côtes-d'Armor",
+   "commune": "Plévenon",
+   "sources": [
+    "W"
+   ],
+   "lat": 48.68831,
+   "lon": -2.31813,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Cap Fréhel [cap élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Sillon",
+   "region": "Ille-et-Vilaine",
+   "commune": "Saint-Malo",
+   "sources": [
+    "W",
+    "F"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Longchamp",
+   "region": "Ille-et-Vilaine",
+   "commune": "Saint-Lunaire",
+   "sources": [
+    "W",
+    "R"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Siouville",
+   "region": "Manche",
+   "commune": "Siouville-Hague",
+   "sources": [
+    "W",
+    "R"
+   ],
+   "lat": 49.55077,
+   "lon": -1.81987,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "la Petite Siouville [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Rozel",
+   "region": "Manche",
+   "commune": "Le Rozel",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Anse de Vauville",
+   "region": "Manche",
+   "commune": "Vauville",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Carteret",
+   "region": "Manche",
+   "commune": "Barneville-Carteret",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Diélette",
+   "region": "Manche",
+   "commune": "Flamanville",
+   "sources": [
+    "W"
+   ],
+   "lat": 49.54883,
+   "lon": -1.86259,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Diélette [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Trouville",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Trouville-sur-Mer",
+   "sources": [
+    "R"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Luc-sur-Mer",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Luc-sur-Mer",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Courseulles-sur-Mer",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Courseulles-sur-Mer",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Pourville",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Hautot-sur-Mer",
+   "sources": [
+    "R"
+   ],
+   "lat": 49.91568,
+   "lon": 1.03101,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Pourville [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Veules-les-Roses",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Veules-les-Roses",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Wissant",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Wissant",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Cap Gris-Nez",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Audinghen",
+   "sources": [
+    "W"
+   ],
+   "lat": 50.8711,
+   "lon": 1.58341,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "Cap Gris Nez [cap élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Sangatte",
+   "region": "Calvados, Seine-Maritime, Nord",
+   "commune": "Sangatte",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Le Lido (Sanary)",
+   "region": "Méditerranée",
+   "commune": "Sanary-sur-Mer",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Les Sablettes",
+   "region": "Méditerranée",
+   "commune": "La Seyne-sur-Mer",
+   "sources": [
+    "S",
+    "F"
+   ],
+   "lat": 43.0786,
+   "lon": 5.89572,
+   "confiance": "bonne",
+   "repere": "Plage des Sablettes [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "L'Almanarre",
+   "region": "Méditerranée",
+   "commune": "Hyères",
+   "sources": [
+    "W"
+   ],
+   "lat": 43.07751,
+   "lon": 6.12636,
+   "confiance": "bonne",
+   "repere": "Plage de l'Almanarre [plage élément topographique ou forestier détail orographique]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Bandol",
+   "region": "Méditerranée",
+   "commune": "Bandol",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Ciotat",
+   "region": "Méditerranée",
+   "commune": "La Ciotat",
+   "sources": [
+    "W"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "La Couronne",
+   "region": "Méditerranée",
+   "commune": "Martigues",
+   "sources": [
+    "S",
+    "W"
+   ],
+   "lat": 43.33565,
+   "lon": 5.05733,
+   "confiance": "approchée (village, cap ou parking)",
+   "repere": "la Couronne [lieu-dit habité zone d'habitation]",
+   "statut": "à ajouter",
+   "aussi_chez_duckrew": false
+  },
+  {
+   "nom": "Palavas-les-Flots",
+   "region": "Méditerranée",
+   "commune": "Palavas-les-Flots",
+   "sources": [
+    "S",
+    "W",
+    "Y"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  },
+  {
+   "nom": "Le Môle (Cap d'Agde)",
+   "region": "Méditerranée",
+   "commune": "Agde",
+   "sources": [
+    "S"
+   ],
+   "lat": null,
+   "lon": null,
+   "confiance": null,
+   "repere": null,
+   "statut": "à placer",
+   "aussi_chez_duckrew": true
+  }
+ ],
+ "seulement_dans_appli": [
+  "Boucau",
+  "Jard-sur-Mer",
+  "Quiberon",
+  "Porspoder",
+  "Morgat"
+ ],
+ "comptes_duckrew": {
+  "Gironde": 23,
+  "Landes": 35,
+  "Pays basque": 29,
+  "Charente-Maritime": 24,
+  "Vendée": 27,
+  "Loire-Atlantique": 9,
+  "Morbihan": 22,
+  "Finistère": 58,
+  "Côtes-d'Armor": 17,
+  "Ille-et-Vilaine": 7,
+  "Manche": 16,
+  "Calvados, Seine-Maritime, Nord": 35,
+  "Méditerranée": 78
+ }
+}
