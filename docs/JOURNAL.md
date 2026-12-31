@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Parapluie en 2D et nouveau tirage à chaque affichage (31 décembre 2026)
+- Vue 2D : dès qu'il pleut (même si ça surfe), quelqu'un sous un parapluie, une des six poses au hasard, à la place de l'ancienne image. Seule la tempête (rafales de 90 km/h et plus) laisse la plage vide.
+- Les personnages, les nuages et la pose sont retirés au sort à chaque affichage : autre heure, autre spot, passage en 2D, retour dans l'appli.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Parapluie et pluie « Fine » vus ensemble dans un navigateur, pas sur téléphone.
+
 ## Pluie « Fine », en 3D et en 2D (31 décembre 2026)
 - Gouttes rares, pâles et lentes, qui s'effacent vers la plage, à la place des averses rapides et denses (maquettes validées par le propriétaire).
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Vu dans un navigateur, pas sur téléphone.

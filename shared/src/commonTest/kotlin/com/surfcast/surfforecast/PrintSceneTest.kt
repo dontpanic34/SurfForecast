@@ -1,6 +1,5 @@
 package com.surfcast.surfforecast
 
-import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.boolean
@@ -14,7 +13,6 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class PrintSceneTest {
-    private val day = LocalDate(2026, 8, 12)
     private fun hour(h: Int = 14, height: Double = 1.3, period: Double = 10.0, wind: Int = 8, dir: String = "E", code: Int = 0, cover: Int = 0, rain: Double = 0.0, gust: Int = wind, sea: Double? = null) =
         HourlyUiModel(
             timeFormatted = "$h:00", rawTime = LocalDateTime(2026, 8, 12, h, 0), waveHeight = height, wavePeriod = period, waveDirection = 290f,
@@ -63,7 +61,7 @@ class PrintSceneTest {
         val clear = PrintSky("degage"); val rain = PrintSky("pluie", rain = true)
         assertEquals("longboard", printPerson(ScoreBand.GOOD, 10, "offleger", clear, 10))
         assertEquals("court", printPerson(ScoreBand.EXCELLENT, 15, "offleger", clear, 10))
-        assertEquals("court", printPerson(ScoreBand.GOOD, 15, "sansvent", rain, 10))
+        assertEquals("parapluie", printPerson(ScoreBand.GOOD, 15, "sansvent", rain, 10))
         // La même vague, trop grosse pour quelqu'un d'autre.
         assertEquals("filme", printPerson(ScoreBand.TOO_BIG, 15, "offleger", clear, 10))
         assertEquals("cerf", printPerson(ScoreBand.TOO_WINDY, 10, "onfort", clear, 45))
@@ -85,17 +83,16 @@ class PrintSceneTest {
         assertFalse(printBathers(0, clear, "sansvent", 3, null))
     }
 
-    @Test fun la_meme_heure_donne_toujours_la_meme_image() {
-        fun scene(spot: String, h: Int) = printSceneJson(spot, day, hour(h = h, height = 0.2, wind = 3, sea = 21.0), ScoreBand.TOO_SMALL, 7f, 21f, 270)
-        assertEquals(scene("L'Amélie \"x\"", 14), scene("L'Amélie \"x\"", 14))
-        assertNotEquals(printSeed("Montalivet", day, 14), printSeed("Montalivet", day, 15))
-        assertNotEquals(printSeed("Montalivet", day, 14), printSeed("Lacanau", day, 14))
-        val o = Json.parseToJsonElement(scene("L'Amélie \"x\"", 14)).jsonObject
+    @Test fun la_scene_porte_le_tirage_demande() {
+        fun scene(draw: Int) = printSceneJson(hour(height = 0.2, wind = 3, sea = 21.0), ScoreBand.TOO_SMALL, 7f, 21f, 270, draw)
+        assertNotEquals(scene(1), scene(2))
+        val o = Json.parseToJsonElement(scene(42)).jsonObject
+        assertEquals("42", o["g"]!!.jsonPrimitive.content)
         assertEquals("00", o["t"]!!.jsonPrimitive.content)
         assertEquals("balle", o["k"]!!.jsonPrimitive.content)
         assertTrue(o["bain"]!!.jsonPrimitive.boolean)
         assertFalse(o["vide"]!!.jsonPrimitive.boolean)
-        assertTrue("\"vide\":true" in printSceneJson("x", day, hour(wind = 50, gust = 95), ScoreBand.TOO_WINDY, 7f, 21f, 270))
+        assertTrue("\"vide\":true" in printSceneJson(hour(wind = 50, gust = 95), ScoreBand.TOO_WINDY, 7f, 21f, 270, 1))
     }
 
     @Test fun la_3d_d_abord_puis_le_choix_est_garde() {

@@ -1,6 +1,7 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import kotlin.random.Random
 import kotlin.math.max
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
@@ -182,7 +183,11 @@ fun DailyTimelineCard(
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName, coef) {
             seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town, coef)
         }
-        val print = printSceneJson(shoreSpotName.orEmpty(), selectedDate, hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection)
+        // Un nouveau tirage à chaque affichage : autre heure, autre spot, passage en 2D ou retour dans l'appli.
+        var comeback by remember { mutableStateOf(0) }
+        LaunchedEffect(Unit) { AppForeground.events.collect { comeback++ } }
+        val draw = remember(shoreSpotName, selectedDate, hour.rawTime.hour, Scene3D.flat, comeback) { Random.nextInt(PRINT_DRAWS) }
+        val print = printSceneJson(hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection, draw)
         var showVoices by remember { mutableStateOf(false) }
         if (showVoices) ModelsExplorerDialog(
             groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,

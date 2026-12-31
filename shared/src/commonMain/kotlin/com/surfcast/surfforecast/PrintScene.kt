@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import kotlinx.datetime.LocalDate
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -70,10 +69,10 @@ internal fun printPerson(band: ScoreBand, size: Int, wind: String, sky: PrintSky
     val hard = wind == "onfort" || wind == "traversfort"
     return when {
         gustKmh >= STORM_GUST -> ""
-        sky.key == "orage" -> "parapluie"
-        sky.key == "nuit" -> if (sky.rain) "parapluie" else "etoiles"
-        size > 0 && band in setOf(ScoreBand.FAIR, ScoreBand.GOOD, ScoreBand.VERY_GOOD, ScoreBand.EXCELLENT, ScoreBand.CHALLENGING) -> if (size <= 10) "longboard" else "court"
+        // Dès qu'il pleut, même si ça surfe.
         sky.rain -> "parapluie"
+        sky.key == "nuit" -> "etoiles"
+        size > 0 && band in setOf(ScoreBand.FAIR, ScoreBand.GOOD, ScoreBand.VERY_GOOD, ScoreBand.EXCELLENT, ScoreBand.CHALLENGING) -> if (size <= 10) "longboard" else "court"
         band == ScoreBand.TOO_BIG -> "filme"
         band == ScoreBand.TOO_WINDY || (hard && size <= 15) -> "cerf"
         size == 0 -> "balle"
@@ -86,12 +85,11 @@ internal fun printBathers(size: Int, sky: PrintSky, wind: String, windKmh: Int, 
     size == 0 && sky.key in setOf("degage", "peu", "nuages", "soir") && windKmh < 20 && wind != "onfort" && wind != "traversfort" &&
         seaTemperature != null && seaTemperature >= PRINT_BATH_SEA
 
-/** Le tirage d'une heure : toujours la même image pour le même spot, le même jour et la même heure. */
-internal fun printSeed(spot: String, date: LocalDate, hour: Int): Int =
-    "$spot $date $hour".fold(7) { a, c -> (a * 31 + c.code) % 9973 }
+/** Le nombre de tirages possibles : la page en tire les surfeurs, les nuages et la pose sous le parapluie. */
+internal const val PRINT_DRAWS = 9973
 
 /** L'heure telle que la page de l'estampe la lit (assets/estampe/index.html). */
-internal fun printSceneJson(spot: String, date: LocalDate, h: HourlyUiModel, band: ScoreBand, sunrise: Float, sunset: Float, beachFacing: Int?): String {
+internal fun printSceneJson(h: HourlyUiModel, band: ScoreBand, sunrise: Float, sunset: Float, beachFacing: Int?, draw: Int): String {
     val size = printSize(h)
     val wind = printWind(h, beachFacing)
     val sky = printSky(h, sunrise, sunset, beachFacing)
@@ -99,5 +97,5 @@ internal fun printSceneJson(spot: String, date: LocalDate, h: HourlyUiModel, ban
     val bath = printBathers(size, sky, wind, windFeelKmh(h), h.seaTemperature)
     // « vide » : tempête, personne à l'eau.
     return "{\"t\":\"${size.toString().padStart(2, '0')}\",\"w\":\"$wind\",\"c\":\"${sky.key}\",\"couv\":${sky.overcast},\"pluie\":${sky.rain}," +
-        "\"k\":\"$person\",\"bain\":$bath,\"vide\":${h.windGustKmh >= STORM_GUST},\"g\":${printSeed(spot, date, h.rawTime.hour)}}"
+        "\"k\":\"$person\",\"bain\":$bath,\"vide\":${h.windGustKmh >= STORM_GUST},\"g\":$draw}"
 }
