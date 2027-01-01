@@ -440,7 +440,7 @@ class SurfRepository(
      * Consensus des trois modèles de vagues, heure par heure : la hauteur, la période et la direction viennent du même
      * calcul. Court terme (jusqu'à 36 h) : MF-WAM et ECMWF à parts égales, GFS Wave écarté (il surestimait la période
      * de près de 2 s sur la bouée de Cap Ferret). Long terme (dès 60 h) : GFS Wave pour un sixième, les deux autres à parts égales. Entre les deux,
-     * un fondu, pour ne pas voir un saut. Clapot et houle secondaire : du modèle le plus pesant qui les donne.
+     * un fondu, pour ne pas voir un saut. En Bretagne, MF-WAM seul jusqu'à J+3 (voir [waveConsensusWeights]). Clapot et houle secondaire : du modèle le plus pesant qui les donne.
      */
     private suspend fun buildConsensusMarine(lat: Double, lon: Double, today: LocalDate): RawMarineHourly = coroutineScope {
         // Les trois premiers font le consensus ; EWAM et GWAM (DWD) sont seulement montrés dans la fenêtre « Modèles ».
@@ -459,9 +459,12 @@ class SurfRepository(
         val periodMins = ArrayList<Double>(); val periodMaxs = ArrayList<Double>()
         val voices = ArrayList<List<ModelVoice>>()
         val voiceLabels = listOf("MF-WAM", "ECMWF", "GFS", "EWAM", "GWAM")
+        val brittany = isBrittanyCoast(lat, lon)
         for (t in times) {
             val leadHours = ((t.date.toEpochDays() - today.toEpochDays()) * 24L + t.hour).toDouble()
-            val weights = waveConsensusWeights(leadHours)
+            // La règle bretonne ne vaut que si MF-WAM a cette heure ; sinon, la moyenne ordinaire.
+            val mfwamHere = maps[0]?.get(t)?.let { (blocks[0]?.waveHeights?.getOrNull(it) ?: 0.0) > 0.0 } == true
+            val weights = waveConsensusWeights(leadHours, brittany && mfwamHere)
             var sw = 0.0; var hSum = 0.0; var pSum = 0.0; var pw = 0.0; var vx = 0.0; var vy = 0.0
             var hMin = Double.MAX_VALUE; var hMax = 0.0; var hCount = 0; var hMean = 0.0
             var pMin = Double.MAX_VALUE; var pMax = 0.0; var pCount = 0
@@ -502,7 +505,7 @@ class SurfRepository(
             periods += if (pw > 0.0) pSum / pw else 0.0
             dirs += ((atan2(vy, vx) * 180.0 / PI + 360.0) % 360.0).toFloat()
             // Clapot et houle secondaire : du modèle le plus pesant (à égalité, MF-WAM en court terme, ECMWF ensuite).
-            val order = (if (leadHours < 48) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
+            val order = (if (leadHours < 48 || weights[0] > weights[1]) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
             val src = order.firstOrNull { k -> (maps[k]!![t]!!).let { i -> (blocks[k]!!.secHeights.getOrNull(i) ?: 0.0) > 0.0 } } ?: order.firstOrNull() ?: best
             val bs = blocks[src]!!; val si = maps[src]!![t]!!
             val wsrc = blocks[order.firstOrNull() ?: best]!!; val wi = maps[order.firstOrNull() ?: best]!![t]!!

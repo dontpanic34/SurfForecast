@@ -504,6 +504,28 @@ class SurfScoringTest {
     }
 
     @Test
+    fun brittanyUsesMfwamAloneUpToDayThree() {
+        for (lead in listOf(6.0, 48.0, 95.0)) {
+            val w = waveConsensusWeights(lead, brittany = true)
+            assertEquals(1.0, w[0], 1e-9); assertEquals(0.0, w[1], 1e-9); assertEquals(0.0, w[2], 1e-9)
+        }
+        val mid = waveConsensusWeights(108.0, brittany = true)
+        assertEquals(1.0, mid.sum(), 1e-9)
+        assertTrue(mid[0] > waveConsensusWeights(108.0)[0] && mid[0] < 1.0)
+        assertTrue(waveConsensusWeights(130.0, brittany = true).contentEquals(waveConsensusWeights(130.0)))
+    }
+
+    @Test
+    fun brittanyCoastStopsBeforeVendeeAndNormandy() {
+        assertTrue(isBrittanyCoast(47.84, -4.35))    // La Torche
+        assertTrue(isBrittanyCoast(47.48, -3.13))    // Quiberon
+        assertTrue(isBrittanyCoast(48.65, -2.00))    // Saint-Malo
+        assertTrue(!isBrittanyCoast(46.48, -1.77))   // Les Sables-d'Olonne
+        assertTrue(!isBrittanyCoast(48.83, -1.60))   // Granville
+        assertTrue(!isBrittanyCoast(44.65, -1.25))   // Cap Ferret
+    }
+
+    @Test
     fun aSecondarySwellAddsEnergy() {
         val alone = calculateSlotRating(hour(10, height = 1.0, period = 10.0, waveDir = 275f, windKmh = 4, windDir = "E"), 275, "confirmed").score
         val withSecond = calculateSlotRating(hour(10, height = 1.0, period = 10.0, waveDir = 275f, windKmh = 4, windDir = "E").copy(secondaryHeight = 0.8, secondaryPeriod = 12.0, secondaryDirection = 275f), 275, "confirmed").score

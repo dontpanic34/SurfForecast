@@ -1,5 +1,7 @@
 # Journal des modifications
 
+- 1er janvier 2027 : en Bretagne, MF-WAM seul pour les vagues (mode Auto) jusqu'à J+3, puis retour à la moyenne sur un jour. Demandé par le propriétaire. Mesure (13 mois, 4 bouées) : erreur à J+1 de 23 cm contre 27 cm pour la moyenne. Rien ne change ailleurs ni pour le vent. (branche `claude/bretagne-mfwam`, **pas en ligne**)
+
 
 ## État au passage de relais (11 octobre 2026, fin de soirée)
 - **En ligne** (site `web` et appli `unified`, publiés le 11 octobre) : nuages en sprites corrigés, vent ressenti dans le déroulé et la semaine (35 % des rafales), phrases sans « pour toi », graduations de houle visibles, marées dans l'eau. Déploiements vérifiés verts (runs 269 et 270) : **en ligne** sur le site et l’appli.

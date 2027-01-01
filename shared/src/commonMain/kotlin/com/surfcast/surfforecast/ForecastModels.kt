@@ -165,13 +165,24 @@ data class WindSample(val speedKmh: Int, val gustKmh: Int, val direction: String
  * Poids des trois modèles de vagues (MF-WAM, ECMWF Wave, GFS Wave) dans le consensus, selon l'échéance en heures depuis
  * le début du jour : jusqu'à 36 h, MF-WAM et ECMWF à parts égales et GFS Wave à zéro ; dès 60 h, GFS Wave pour un sixième et les deux autres à parts égales ; fondu entre les deux.
  */
-internal fun waveConsensusWeights(leadHours: Double): DoubleArray {
+internal fun waveConsensusWeights(leadHours: Double, brittany: Boolean = false): DoubleArray {
+    // Bretagne : MF-WAM seul jusqu'à J+3 inclus, puis fondu d'un jour vers la moyenne ordinaire. Mesuré aux bouées de
+    // décembre 2025 à décembre 2026 (docs/COMPARER_MODELES.md sur la branche de travail, bilan sur la branche data).
+    if (brittany && leadHours < 120.0) {
+        val back = ((leadHours - 96.0) / 24.0).coerceIn(0.0, 1.0)
+        val usual = waveConsensusWeights(leadHours)
+        return DoubleArray(3) { (if (it == 0) 1.0 - back else 0.0) + back * usual[it] }
+    }
     val fade = ((leadHours - 36.0) / 24.0).coerceIn(0.0, 1.0)
     // GFS Wave compte pour un sixième au plus (un tiers avant le 14 novembre) : il sous-estime de 0,15 m face aux bouées.
     val gfs = fade / 6.0
     val fine = (1 - gfs) / 2.0
     return doubleArrayOf(fine, fine, gfs)
 }
+
+/** Côtes de Bretagne, de l'estuaire de la Loire à la baie du Mont-Saint-Michel (Vendée et Normandie exclues). */
+internal fun isBrittanyCoast(lat: Double, lon: Double): Boolean =
+    lat in 47.2..48.9 && lon in -5.5..-1.4 && !(lat > 48.65 && lon > -1.9)
 
 /** Ce qu'un modèle de vagues annonce pour un moment : hauteur (m) et période (s). */
 data class PreviewWave(val height: Double, val period: Double)
