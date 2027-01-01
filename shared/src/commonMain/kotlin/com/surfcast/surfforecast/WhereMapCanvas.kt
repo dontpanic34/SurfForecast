@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -277,7 +278,8 @@ private class MapTexts(private val measurer: TextMeasurer, private val base: Tex
 private fun DrawScope.write(t: MapText, x: Float, baseline: Float) {
     val at = Offset(x.dp.toPx(), baseline.dp.toPx() - t.fill.firstBaseline)
     drawText(t.edge, topLeft = at)
-    drawText(t.fill, topLeft = at)
+    // Fill en toutes lettres : sur Android les deux textes partagent le même pinceau, qui garderait sinon le trait du contour.
+    drawText(t.fill, topLeft = at, drawStyle = Fill)
 }
 
 /** Un spot posé : son point, et son étiquette si elle a trouvé sa place. */

@@ -1,5 +1,10 @@
 # Journal des modifications
 
+
+## 1er janvier 2027, soir : étiquettes de la carte « Où surfer ? » illisibles sur Android
+- Les hauteurs (« 3 m ») et la ligne sous chaque spot sortaient en pâtés blancs (capture du propriétaire, APK 1.0.1032) : le remplissage gardait le trait épais du contour. Corrigé dans `WhereMapCanvas.kt` (`drawStyle = Fill`), comme `SectorMap.kt` le faisait déjà.
+- À vérifier sur téléphone : le défaut n'existe que sur Android.
+
 ## Fusion d'`unified` dans la refonte (1er janvier 2027)
 - Les 8 commits de spots d'`unified` sont fusionnés dans `claude/refonte` ; leur contenu y était déjà (`SurfSpotsData.kt` identique), le code ne change pas.
 - État : sur `claude/refonte`. `unified` n'est pas mis à jour (l'APK attend l'accord direct du propriétaire), rien en ligne.
