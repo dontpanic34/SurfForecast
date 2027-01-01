@@ -191,31 +191,13 @@ class SurfController(
         prefs.putBoolean("onboarding_v2_done", true)
     }
 
-    // Visite guidée de la première utilisation (accueil) et astuces du journal : une seule fois,
-    // rouvrable depuis les Paramètres.
+    // Visite guidée de la vue Classique et astuces du journal : une seule fois.
     var showHomeTour by mutableStateOf(!prefs.getBoolean("coach_home_v2_done", false))
         private set
 
     fun dismissHomeTour() {
         showHomeTour = false
         prefs.putBoolean("coach_home_v2_done", true)
-    }
-
-    fun showHomeTourAgain() {
-        showHomeTour = true
-    }
-
-    // La visite de la vue Nouveau a son propre repère : elle s'ouvre à la première venue sur cette vue.
-    var showNewTour by mutableStateOf(!prefs.getBoolean("coach_new_v1_done", false))
-        private set
-
-    fun dismissNewTour() {
-        showNewTour = false
-        prefs.putBoolean("coach_new_v1_done", true)
-    }
-
-    fun showNewTourAgain() {
-        showNewTour = true
     }
 
     var showJournalTips by mutableStateOf(!prefs.getBoolean("coach_journal_v1_done", false))
@@ -289,6 +271,10 @@ class SurfController(
             "show_daily_timeline_card", "show_surf_card", "show_wind_card", "show_weather_card", "show_hourly_card", "show_wind_sea_card"
         ).forEach { prefs.remove(it) }
     }
+    // Les petites bulles (une par page) lisent et notent ici ce qui a déjà été montré.
+    @Suppress("unused")
+    private val hintsInit = PageHints.attach(prefs)
+
     // Grille « quand tu sors quelle planche », pratique et planche du jour (voir GearPrefs).
     @Suppress("unused")
     private val gearInit = run {

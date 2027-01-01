@@ -55,7 +55,7 @@ internal fun CamRail(
                 if (dot) Box(modifier = Modifier.align(Alignment.TopStart).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
             }
         }
-        button(tr("Carnet"), (if (coachTargets != null) Modifier.coachTarget("add", coachTargets) else Modifier).repere("visite_carnet"), onJournal) {
+        button(tr("Carnet"), if (coachTargets != null) Modifier.coachTarget("add", coachTargets) else Modifier, onJournal) {
             SettingsIcon(SettingsIcons.Journal, ink, ICON)
         }
         button(tr("Thème"), Modifier, onTheme) {

@@ -97,7 +97,7 @@ fun MainScreen(
     }
     val today = nowLocalDateTime().date
 
-    // Positions à l'écran des éléments éclairés par la visite guidée.
+    // Positions à l'écran des éléments éclairés par la visite guidée (vue Classique).
     val coachTargets = remember { mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
 
     val uiState by viewModel.uiState.collectAsState()
@@ -115,7 +115,7 @@ fun MainScreen(
     // Jour proposé à l'ouverture de la saisie : 1 quand on répond « Noter ma session » à « Tu as surfé ? » (hier).
     var entryInitialOffset by remember { mutableStateOf(0) }
     var showQuiverDialog by remember { mutableStateOf(false) }
-    // Page des Paramètres à ouvrir directement (« profile » depuis la visite guidée).
+    // Page des Paramètres à ouvrir directement (« profile » depuis la carte d'invitation).
     var preferencesStartPage by remember { mutableStateOf<String?>(null) }
     var showWeatherDetail by remember { mutableStateOf(false) }
     val mainListState = rememberLazyListState()
@@ -168,7 +168,7 @@ fun MainScreen(
             onChosen = { viewModel.chooseFirstSpot(it) }
         )
     } else if (viewModel.showOnboarding && uiState !is SurfUiState.Loading) {
-        // Après le choix du spot : directement le questionnaire de niveau, puis la visite guidée de l'accueil.
+        // Après le choix du spot : directement le questionnaire de niveau, puis la petite bulle de la page.
         androidx.compose.ui.window.Dialog(
             onDismissRequest = {},
             properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
@@ -317,15 +317,6 @@ fun MainScreen(
             beachFacing = (uiState as? SurfUiState.Success)?.spotName?.let { viewModel.facingFor(it) },
             defaultBeachFacing = (uiState as? SurfUiState.Success)?.spotName?.let { viewModel.defaultFacingFor(it) },
             onBeachFacingChanged = (uiState as? SurfUiState.Success)?.spotName?.let { name -> { deg: Int? -> viewModel.setFacing(name, deg) } },
-            onShowTour = {
-                showPreferencesDialog = false
-                if (SkyGraphSettings.simpleView) {
-                    // La visite de Nouveau montre la page Jour, depuis le haut.
-                    SkyGraphSettings.simpleTab = "day"
-                    navScope.launch { mainListState.scrollToItem(0) }
-                    viewModel.showNewTourAgain()
-                } else viewModel.showHomeTourAgain()
-            },
             onDismiss = { showPreferencesDialog = false; preferencesStartPage = null },
             onPinWidget = onPinWidget,
             install = install,
@@ -725,7 +716,7 @@ fun MainScreen(
                                             headerHours[name]?.let { headerConditions(it, facings[i], viewModel.surferLevel, clock) }?.let { name to it }
                                         }.toMap()
                                     }
-                                    Box(modifier = Modifier.repere("visite_spots")) { SpotHeader(
+                                    Box { SpotHeader(
                                         conditions = conditions,
                                         windUnit = viewModel.windUnit,
                                         overlay = overlay,
@@ -746,7 +737,7 @@ fun MainScreen(
                                           Row(verticalAlignment = Alignment.CenterVertically) {
                                             // Simple : plus de menu en bas, le journal est ici.
                                             if (SkyGraphSettings.simpleView) Box(
-                                                modifier = Modifier.coachTarget("add", coachTargets).repere("visite_carnet").clip(RoundedCornerShape(10.dp))
+                                                modifier = Modifier.coachTarget("add", coachTargets).clip(RoundedCornerShape(10.dp))
                                                     .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 7.dp, vertical = 5.dp)
                                             ) { SettingsIcon(SettingsIcons.Journal, topInk, 20.dp) }
                                             Column(
@@ -1145,11 +1136,14 @@ fun MainScreen(
                 )
             )
         }
-        // Visite guidée de la première utilisation (une fois l'écran de bienvenue fermé).
+        // Vue Nouveau : une seule petite bulle près de la semaine. Vue Classique : sa visite guidée, à la première venue.
         if (SkyGraphSettings.simpleView) {
-            if (viewModel.showNewTour && viewModel.spotChosen && !viewModel.showOnboarding) {
-                VisiteNouveau(onFinish = { viewModel.dismissNewTour() })
-            }
+            PageHint(
+                PageHints.NOUVEAU, "Les couleurs suivent ton niveau.",
+                ready = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding && SkyGraphSettings.simpleTab == "day" &&
+                    !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
+                    !showSatellite && !showLiveCam && !showModels
+            )
         } else if (viewModel.showHomeTour && !viewModel.showOnboarding) {
             CoachMarkOverlay(
                 steps = listOf(
@@ -1477,7 +1471,7 @@ fun DynamicCardsSection(
                         else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - CONDITIONS_HEADER_EXTRA_DP.dp
                     val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Box(modifier = Modifier.weight(1f).repere("visite_webcam")) {
+                        Box(modifier = Modifier.weight(1f)) {
                             SideEffect { InlineCamHost.topInset = 0f }
                             cam(spotName, { InlineCamHost.openFull(spotName) },
                                 Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))

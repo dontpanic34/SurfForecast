@@ -81,7 +81,6 @@ fun SurfPreferencesDialog(
     // Épinglage du widget d'accueil : Android seulement (null = bouton masqué).
     onPinWidget: (() -> Unit)? = null,
     // Rouvre l'écran de bienvenue (unités, niveau, origine des prévisions).
-    onShowTour: (() -> Unit)? = null,
     // Orientation du spot affiché (null = pas de spot chargé : la carte est masquée).
     spotName: String = "",
     beachFacing: Int? = null,
@@ -89,7 +88,7 @@ fun SurfPreferencesDialog(
     onBeachFacingChanged: ((Int?) -> Unit)? = null,
     // Installation du site comme appli (version web seulement).
     install: AppInstall? = null,
-    // Page à ouvrir directement (« profile » depuis la visite guidée) et état du badge « Recommandé ».
+    // Page à ouvrir directement (« profile » depuis la carte d'invitation) et état du badge « Recommandé ».
     startPage: String? = null,
     profileReviewed: Boolean = true,
     // Les annonces de chaque modèle (page des sources) et la demande de les charger.
@@ -353,10 +352,6 @@ fun SurfPreferencesDialog(
                         }
                         CarteRefonte {
                             LigneRefonte(SettingsIcons.Book, "Comprendre") { onDismiss(); ComprendreState.open() }
-                            if (onShowTour != null) {
-                                SeparateurCarte()
-                                LigneRefonte(SettingsIcons.Compass, "Visite guidée", onClick = onShowTour)
-                            }
                         }
                         CarteRefonte {
                             if (pageAppli) {

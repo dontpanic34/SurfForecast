@@ -302,7 +302,6 @@ private val CORE: Map<String, List<String>> = mapOf(
     "Langue" to t("Language", "Sprache", "Taal", "Idioma"),
     "Mon surf" to t("My surfing", "Mein Surfen", "Mijn surfen", "Mi surf"),
     "Taille du texte" to t("Text size", "Textgröße", "Tekstgrootte", "Tamaño del texto"),
-    "Visite guidée" to t("Guided tour", "Geführte Tour", "Rondleiding", "Visita guiada"),
     "Revoir la visite guidée" to t("Replay the guided tour", "Tour erneut ansehen", "Rondleiding opnieuw bekijken", "Repetir la visita guiada"),
     "Journal de bord" to t("Surf log", "Surf-Logbuch", "Surflogboek", "Diario de surf"),
     "Sauvegarder le journal" to t("Back up the log", "Logbuch sichern", "Logboek back-uppen", "Guardar el diario"),

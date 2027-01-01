@@ -268,7 +268,7 @@ internal fun Day3DScene(
     // Ce qui est dans l'angle se décale à gauche de la colonne.
     val aside = if (rail != null) (SOLO_RAIL_W + SOLO_RAIL_PAD).dp else 0.dp
     BoxWithConstraints(
-        modifier = Modifier.fillMaxWidth().height(sceneDp.dp).repere("visite_scene").clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
+        modifier = Modifier.fillMaxWidth().height(sceneDp.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
             .onGloballyPositioned { Scene3D.rect = it.boundsInRoot() }
             // Un bloc choisi : deux doigts n'importe où sur la scène changent sa taille.
             .pointerInput(Unit) {

@@ -836,7 +836,7 @@ private fun WeekStrip3D(
     val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.shownHeight } }
     val measurer = rememberTextMeasurer()
     val on = days.indexOf(selected)
-    Box(modifier = Modifier.fillMaxWidth().repere("visite_semaine").clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+    Box(modifier = Modifier.fillMaxWidth().hintAnchor(PageHints.NOUVEAU).clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
         // Le voile du jour choisi et les pointillés entre les jours, arrêtés avant le haut et le bas.
         Canvas(modifier = Modifier.matchParentSize()) {
             val w = size.width / days.size

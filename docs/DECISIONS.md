@@ -1,5 +1,11 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : une petite bulle par page au lieu des visites guidées
+- Décidé par le propriétaire (« vas y fait ca montre moi le résultat ») : plus de visite guidée à étapes ; une seule petite bulle par page, montrée une fois, fermée en touchant n'importe où, sans « Suivant », « Passer », points ni fond assombri.
+- Textes : vue Nouveau « Les couleurs suivent ton niveau. » ; carte d'un secteur « Losange : le meilleur. Étoile : ton favori. Les couleurs suivent ton niveau. » ; « Où surfer ? » « Touche la côte ou la mer : la zone s'allume avec ses infos. »
+- Choix de l'assistant, à confirmer : le toucher qui ferme la bulle agit aussi sur la page (toucher un jour le choisit) ; un toucher sur la bulle elle-même ne fait que la fermer. Les personnes qui avaient vu l'ancienne visite voient aussi la bulle, une fois.
+- La visite de la vue Classique (à part) reste, à la première venue sur cette vue. Sans le bouton « Visite guidée » des Réglages, elle ne se relance plus.
+
 ## 1er janvier 2027 : carte des secteurs (choix du spot)
 - Validé par le propriétaire : le dessin E (points et feuille) pour la Gironde, les Landes et le Pays basque, en sept secteurs ; les autres régions gardent leur carte.
 - Plus aucune parenthèse dans les noms affichés ; les noms enregistrés ne changent pas.
