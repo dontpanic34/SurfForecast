@@ -1,5 +1,10 @@
 # À faire
 
+## Carte des secteurs (1er janvier 2027)
+- Codée sur `claude/refonte` : à voir sur téléphone à la prochaine APK (gestes à deux doigts, liste qui fait suivre la carte, fluidité, fond IGN).
+- À confirmer : les choix notés dans `DECISIONS.md` (meilleur spot par secteur, croix de fermeture, deux touchers pour ouvrir un spot).
+- « Où surfer ? » l'ouvre par `openSector(id)` ; ses textes qui n'utilisent pas le `Text` de l'appli doivent passer les noms par `spotLabel`.
+
 ## Tempête, mer totale au large (1er janvier 2027)
 - Codé sur `claude/refonte` : à voir à l'écran un jour de tempête, et sur téléphone à la prochaine APK (quand le propriétaire la demande).
 

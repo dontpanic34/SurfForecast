@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## Carte des secteurs : le choix du spot, dessin E (1er janvier 2027)
+- Validée par le propriétaire (« je valide le où surfer ainsi que le choix du spot »). Référence : `docs/refonte-suite/carte-regions/` (branche `claude/elegant-franklin-gjwm1y`, commit 1a2b6cd).
+- Gironde, Landes, Pays basque : la tuile ouvre la carte d'un des sept secteurs (Nord-Médoc, Sud-Médoc, Le Bassin, Nord-Landes, Sud-Landes, Le BAB, Sud Pays basque). Les autres régions gardent leur carte.
+- Carte IGN en direct, mer unie (`scripts/carte/contours_mer.py` → `mer.bin`, 78 Ko), points à la couleur de la note, losange (meilleur du secteur), étoile (favori), anneau (choisi), groupes à moins de 25 dp en vue large, noms collés aux points dès le niveau 12, toucher un spot zoome à 13,3.
+- Feuille à trois hauteurs, « Dans le secteur … », Tous / Top / Favoris, une ligne par spot ; la carte suit la liste qu'on fait défiler. Chevron : fiche (taille, note, vent, « Voir les prévisions », favori).
+- Fichiers : `SurfSectors.kt` (secteurs, `openSector(id)`), `SpotNames.kt` (`spotLabel`), `SectorMap*.kt`, `SectorPage.kt`, `SectorSea.kt`, `SectorMapTest.kt`.
+- Plus de parenthèses dans les noms affichés (favoris et carnet compris) ; les noms enregistrés ne changent pas.
+- Ce qui disparaît pour ces trois régions : la longue carte à faire glisser avec, pour chaque spot, nom, vent, vague dessinée et hauteur ; l'étoile à toucher sur la carte (elle est dans la fiche) ; l'en-tête avec le nom de la région et le retour ; l'ouverture d'un spot en un seul toucher (toucher choisit et zoome, puis second toucher ou chevron, puis « Voir les prévisions »), premier lancement compris.
+- Appels Open-Meteo : seuls le secteur ouvert et les favoris (2 jours, gardés 30 min ; un secteur seulement traversé en glissant n'est pas demandé). Poids estimé, favoris en plus (environ 6 chacun au plus) : Nord-Médoc 42, Sud-Médoc 36, Le Bassin 53, Nord-Landes 69, Sud-Landes 103, Le BAB 82, Sud Pays basque 75. La page « Spots » garde son relevé de 4 spots par tuile.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests web réussis ; vu sur la version web à 412 et 360 px avec la houle réelle, **vent et ciel simulés** (quota Open-Meteo de la machine épuisé). Pas vu : téléphone, geste à deux doigts, glissement au doigt de la liste, thème clair, jour avec un meilleur spot (losange).
+
 ## Favoris en haut : les conditions de maintenant (1er janvier 2027)
 - Sous le nom de chaque favori, l'heure en cours remplace « ce soir » (20 h), à la demande du propriétaire.
 - État : sur `claude/refonte`, pas en APK, pas en ligne.
