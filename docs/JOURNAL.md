@@ -3,6 +3,8 @@
 ## Bugs de l'audit 1029 (nuit du 1er janvier 2027)
 - Deux fenêtres superposées (69) : en vue Classique, écran défilé, « Modèles » n'affichait rien puis surgissait sur les Réglages. Corrigé (`MainScreen.kt`), vu avant et après dans un navigateur.
 - Niveaux tronqués (05) : « Comparer les niveaux » coupait « Débutant », « Intermédiaire », « Confirmé » ; les cases prennent la largeur du nom et passent à la ligne en grand texte. Vu dans un navigateur.
+- « + » sur la ligne Sessions (16) et formulaire de planche hors écran (97) : déjà réglés par le lot 3 de la refonte, vérifiés dans un navigateur, code inchangé.
+- 335 tests, 0 échec ; Android et web compilent. Rien de vu sur un téléphone.
 - État : sur `claude/nuit-bugs`, pas en APK, pas en ligne.
 
 ## Dix doublons retirés (31 décembre 2026)
