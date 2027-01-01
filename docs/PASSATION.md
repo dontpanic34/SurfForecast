@@ -2,6 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## MF-WAM en Bretagne : codé, pas en ligne (1er janvier 2027)
+Sa demande : MF-WAM pour les vagues en Bretagne s'il est meilleur, la moyenne ailleurs. Branche `claude/bretagne-mfwam` (partie de `web`) : MF-WAM seul jusqu'à J+3, mode Auto seulement ; compilation et tests verts. **Attend son « go »** pour `web` puis, s'il le demande, `unified`. Après publication : `noter.py` (`appli`, sur `main`) et `scripts/carte/carte.py` (`poids`) doivent suivre la même règle. À trancher : en Vendée, EWAM ou GWAM battent la moyenne de J à J+2 (22 cm contre 30).
+
 ## Comparer les modèles de J à J+7 (1er janvier 2027) : tourne seul sur `main`
 « Alors, quel modèle ? » : lire `bilan-modeles.md` sur la branche `data` (dix lignes en tête). Protocole, pièges et quota : `docs/COMPARER_MODELES.md`. Code : `scripts/notes/` et `notes-modeles.yml` sur `main`. Rien dans l'appli ni dans les poids. Si la tâche est rouge : la panne est écrite en tête du bilan.
 
