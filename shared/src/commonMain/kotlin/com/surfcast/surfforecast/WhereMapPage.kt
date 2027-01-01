@@ -305,13 +305,13 @@ private fun BoxScope.MapBottom(s: WhereMapState, images: MapImages, spotsFailed:
     }
 }
 
-/** Au-dessus des barres : ce qui manque ou ce qui est un exemple, et d'où viennent les photos. */
+/** Au-dessus des barres : ce qui manque ou l'heure du dernier relevé, et d'où viennent les photos. */
 @Composable
 private fun MapNotes(s: WhereMapState, images: MapImages, spotsFailed: Boolean) {
     val note = when {
         s.gridFailed -> "Carte de houle indisponible pour le moment"
-        WhereMapSource.isExample && s.view.z < 7.5 -> "Exemple : houle du 31 décembre"
         spotsFailed -> "Chiffres des spots indisponibles pour le moment"
+        s.view.z < 7.5 -> s.grid?.let { updateNote(it.madeS, nowLocalDateTime()) }
         else -> null
     }
     val shadow = TextStyle(shadow = Shadow(Color.Black, Offset(0f, 1f), 6f))

@@ -135,7 +135,7 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
     suspend fun loadGrid(client: HttpClient, kind: String, model: String) {
         val k = key(kind, model)
         if (k in grids) return
-        val g = WhereMapSource.load(client, kind, model, midnightS, Clock.System.now().epochSeconds)
+        val g = WhereMapSource.load(client, kind, model, Clock.System.now().epochSeconds)
         if (g != null) { grids[k] = g; missing = missing - k } else missing = missing + k
     }
 

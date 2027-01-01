@@ -6,7 +6,6 @@
 - « Où surfer ? » l'ouvre par `openSector(id)` ; ses textes qui n'utilisent pas le `Text` de l'appli doivent passer les noms par `spotLabel`.
 
 ## « Où surfer ? », la carte de houle (1er janvier 2027)
-- **À activer, avec l'accord du propriétaire**, dans cet ordre : copier `.github/workflows/carte-houle.yml` et `scripts/carte/` (`carte.py`, `points.json`) sur `main` ; lancer la tâche « Carte de houle » une fois à la main et vérifier la branche `carte` ; mettre `https://raw.githubusercontent.com/dontpanic34/surfforecast/carte` dans `WhereMapSource.FILES_URL` ; supprimer l'exemple (`files/carte/exemple/`) ; publier l'appli. Sans cela, la carte montre toujours la houle du 31 décembre.
 - À vérifier au premier passage : le relevé du vent (jamais lancé en vrai, quota du jour épuisé) et la durée.
 - À voir sur téléphone à la prochaine APK : pincement, fluidité, lecture.
 - À confirmer : la licence des photos ESA WorldCover (CC BY 4.0 sur leur site, « autre » sur une fiche de catalogue).

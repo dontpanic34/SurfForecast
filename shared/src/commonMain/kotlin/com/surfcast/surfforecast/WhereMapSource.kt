@@ -1,26 +1,23 @@
 package com.surfcast.surfforecast
 
-import com.surfcast.surfforecast.resources.Res
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.http.isSuccess
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.Instant
 
 /**
- * Où l'appli lit la houle de la carte « Où surfer ».
- *
- * EXEMPLE EMBARQUÉ : tant que [FILES_URL] est vide, l'appli lit les prévisions figées de la maquette (semaine du 31 décembre 2026),
- * recalées sur la semaine en cours, et l'écran le dit. Quand la tâche `.github/workflows/carte-houle.yml` tournera sur `main`, mettre ici
- * `https://raw.githubusercontent.com/dontpanic34/surfforecast/carte` et supprimer `composeResources/files/carte/exemple`.
+ * Où l'appli lit la houle de la carte « Où surfer » : huit petits fichiers refaits quatre fois par jour par
+ * `.github/workflows/carte-houle.yml` (planifié sur `main`), rangés sur la branche `carte`.
  */
 internal object WhereMapSource {
-    const val FILES_URL = ""
-
-    val isExample: Boolean get() = FILES_URL.isEmpty()
+    private const val FILES_URL = "https://raw.githubusercontent.com/dontpanic34/SurfForecast/carte"
 
     /** Un fichier plus vieux que ça n'est plus montré. */
     private const val MAX_AGE_S = 36 * 3600L
@@ -31,13 +28,19 @@ internal object WhereMapSource {
     fun models(kind: String): List<String> =
         if (kind == "vent") listOf(AVERAGE, "ECMWF", "GFS", "ICON") else listOf(AVERAGE, "ECMWF", "MF-WAM", "GFS")
 
-    /** La grille d'un modèle ; null sans réseau, sans fichier ou si le fichier est trop vieux. [midnightS] : minuit aujourd'hui, ici. */
-    suspend fun load(client: HttpClient, kind: String, model: String, midnightS: Long, nowS: Long): SeaGrid? {
+    /** La grille d'un modèle ; null sans réseau, sans fichier ou si le fichier est trop vieux. */
+    suspend fun load(client: HttpClient, kind: String, model: String, nowS: Long): SeaGrid? {
         val name = "$kind-${model.lowercase()}.txt"
-        if (isExample) return runCatching { SeaGrid.parse(Res.readBytes("files/carte/exemple/$name").decodeToString()) }.getOrNull()?.startingAt(midnightS)
         val text = runCatching { client.get("$FILES_URL/$name").let { if (it.status.isSuccess()) it.body<String>() else null } }.getOrNull() ?: return null
         return SeaGrid.parse(text)?.takeIf { nowS - it.madeS < MAX_AGE_S }
     }
+}
+
+/** « Update : 9h47 », l'heure d'ici où la houle a été relevée ; « hier » devant si c'était la veille. */
+internal fun updateNote(madeS: Long, now: LocalDateTime, zone: TimeZone = TimeZone.currentSystemDefault()): String {
+    val made = Instant.fromEpochSeconds(madeS).toLocalDateTime(zone)
+    val day = if (made.date < now.date) tr("Hier").lowercase() + " " else ""
+    return "Update : $day${made.hour}h${made.minute.toString().padStart(2, '0')}"
 }
 
 /** Un spot à une heure, tel que la carte le montre : la même taille que partout ([shownHeight]) et les étoiles de la vue semaine. */

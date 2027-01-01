@@ -2,6 +2,8 @@ package com.surfcast.surfforecast
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -23,6 +25,13 @@ class WhereMapTest {
         }
         val grids = listOf("eu 24 -30 12 4 4 $mask", "atl -40 -90 30 4 4 $mask")
         return (listOf("surflog-carte 1 $kind moyenne 1000000 3 4 1000500") + grids + rows + rows).joinToString("\n") + "\n"
+    }
+
+    @Test
+    fun lHeureDuReleveEstCourte() {
+        val made = LocalDateTime(2027, 1, 1, 9, 47).toInstant(TimeZone.UTC).epochSeconds
+        assertEquals("Update : 9h47", updateNote(made, LocalDateTime(2027, 1, 1, 15, 0), TimeZone.UTC))
+        assertEquals("Update : hier 9h47", updateNote(made, LocalDateTime(2027, 1, 2, 1, 0), TimeZone.UTC))
     }
 
     @Test

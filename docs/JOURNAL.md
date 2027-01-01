@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## « Où surfer ? » : vraie houle et heure du relevé (1er janvier 2027)
+- La tâche « Carte de houle » tourne sur `main` (quatre fois par jour) ; l'appli lit la branche `carte`. L'exemple embarqué et son script sont retirés.
+- Au-dessus des boutons : « Update : 9h47 » (« hier » devant si le relevé date de la veille).
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Petites bulles à la place de la visite guidée (1er janvier 2027)
 - Composant commun `PageHint.kt` : `Modifier.hintAnchor(page)` sur l'élément expliqué, `PageHint(page, texte, ready)` en dernier dans le Box de la page. Une fois par page (`hint_<page>_v1`), 600 ms après le chargement, fermée au premier toucher, annoncée au lecteur d'écran, même habillage que les anciennes bulles.
 - Vue Nouveau : « Les couleurs suivent ton niveau. », près de la bande de la semaine.

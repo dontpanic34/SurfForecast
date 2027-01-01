@@ -24,9 +24,6 @@ internal class SeaGrid(
     /** Sud de la grille large : en dessous il n'y a pas de prévision. */
     val south: Double get() = wide.south
 
-    /** La même grille, recalée pour commencer à [start] (exemple embarqué). */
-    fun startingAt(start: Long) = SeaGrid(kind, model, start, stepHours, steps, start, near, wide)
-
     fun at(epochS: Double): SeaNow {
         val x = ((epochS - startS) / (stepHours * 3600.0)).coerceIn(0.0, steps - 1.001)
         val k = x.toInt()
