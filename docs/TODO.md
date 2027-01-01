@@ -37,6 +37,7 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 - Porspoder : la 3D montre encore le bourg.
 
 ## 5. Idées demandées (maquette d'abord)
+- Une option pour cacher des spots (demandé le 1er janvier). Rien de décidé sur la forme.
 - Bouée dans la vue 3D (vue du ciel), infos au toucher.
 - Troisième vue « Carte » : la houle arriver, couleurs selon la taille.
 - Parapluie sans planche dans le dessin 2D : **codé** (`docs/refonte-suite/parapluie/parapluie.patch`), à appliquer avec le prochain APK, sur son ordre (`docs/refonte-suite/parapluie/`).
