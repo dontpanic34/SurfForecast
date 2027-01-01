@@ -33,6 +33,7 @@
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px avec de fausses prévisions. Pas vu : téléphone, pincement au doigt.
 - `carte.py` essayé en entier le 1er janvier avec la vraie mer et un vent simulé (quota du jour épuisé) : huit fichiers de 93 à 139 Ko (41 à 55 Ko une fois compressés), relus par l'appli.
 - Petite bulle d'aide à la première ouverture (`PageHint`).
+- En-tête réduit à une ligne (modèle et ce qu'il est) à la place du nom du lieu : 28 points de hauteur rendus à la carte. Sur `claude/refonte`, pas en APK, pas en ligne ; vu sur la version web à 412 et 360 px.
 - Fluidité : calcul d'une heure de houle en 3 ms environ sur ordinateur. La lecture tourne à 17 images par seconde dans le navigateur d'essai, sans carte graphique : à juger sur téléphone.
 
 ## Favoris en haut : les conditions de maintenant (1er janvier 2027)

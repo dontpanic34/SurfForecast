@@ -161,7 +161,6 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
     val sector: MapSector by derivedStateOf {
         opened ?: nearestSector(view.x + 45 / view.scale, view.y - 30 / view.scale).first
     }
-    val title: String get() = when (view.level) { 0 -> "Atlantique"; 1 -> "Europe"; 2 -> country.name; else -> sector.name }
 
     private fun homeIn(c: MapCountry) = home?.takeIf { it.country == c.name }
 

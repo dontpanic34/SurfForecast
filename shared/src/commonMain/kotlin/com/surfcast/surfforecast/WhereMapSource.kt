@@ -28,6 +28,15 @@ internal object WhereMapSource {
     fun models(kind: String): List<String> =
         if (kind == "vent") listOf(AVERAGE, "ECMWF", "GFS", "ICON") else listOf(AVERAGE, "ECMWF", "MF-WAM", "GFS")
 
+    /** Ce qu'est un modèle, en deux mots, écrit à côté de son nom. */
+    fun about(model: String): String = when (model) {
+        "ECMWF" -> "modèle européen"
+        "MF-WAM" -> "Météo-France"
+        "GFS" -> "modèle américain"
+        "ICON" -> "modèle allemand"
+        else -> "nos modèles réunis"
+    }
+
     /** La grille d'un modèle ; null sans réseau, sans fichier ou si le fichier est trop vieux. */
     suspend fun load(client: HttpClient, kind: String, model: String, nowS: Long): SeaGrid? {
         val name = "$kind-${model.lowercase()}.txt"

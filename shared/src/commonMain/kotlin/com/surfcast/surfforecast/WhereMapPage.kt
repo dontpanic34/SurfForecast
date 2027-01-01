@@ -36,11 +36,13 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -114,7 +116,7 @@ fun WhereMapPage(
                 MapLoads(s, onLoadSpots)
                 Box(Modifier.fillMaxSize().mapGestures(s, images)) { WhereMapCanvas(s, images) }
                 // La partie tactile sous l'en-tête : la petite bulle s'y pose, sans cacher le titre ni le modèle.
-                Box(Modifier.fillMaxSize().padding(top = 72.dp).hintAnchor(PageHints.OU_SURFER))
+                Box(Modifier.fillMaxSize().padding(top = (MAP_TOP_H - 8).dp).hintAnchor(PageHints.OU_SURFER))
                 MapTop(s, onSearch, onClose)
                 MapLegend(s)
                 MapBottom(s, images, spotsFailed, onOpenSpot)
@@ -216,42 +218,45 @@ private fun RoundButton(icon: ImageVector, label: String, size: Dp, iconSize: Dp
     }
 }
 
+/** La hauteur prise par l'en-tête, fondu compris. */
+internal const val MAP_TOP_H = 54
+
+/** « ECMWF · modèle européen » : le nom en couleur, ce que c'est à côté. */
+private fun modelWords(model: String, nameColor: Color, wordsColor: Color): AnnotatedString = buildAnnotatedString {
+    withStyle(SpanStyle(color = nameColor, fontWeight = FontWeight.Bold)) { append(tr(model)) }
+    withStyle(SpanStyle(color = wordsColor, fontWeight = FontWeight.Medium)) { append(" · " + tr(WhereMapSource.about(model))) }
+}
+
+/** Une seule ligne : retour, le modèle et ce que c'est (le toucher en change), recherche, fermer. */
 @Composable
 private fun BoxScope.MapTop(s: WhereMapState, onSearch: () -> Unit, onClose: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to Color(0xF508141C), .7f to Color(0xF508141C), 1f to Color(0x0008141C)))
-            .padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 14.dp).height(58.dp),
-        verticalAlignment = Alignment.Top
+        Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to Color(0xF508141C), .75f to Color(0xE008141C), 1f to Color(0x0008141C)))
+            .height(MAP_TOP_H.dp).padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.width(84.dp)) {
-            if (!s.view.ocean) RoundButton(SettingsIcons.Back, tr("Retour"), 36.dp, 26.dp, Color.White) { s.back() }
-        }
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            val title = s.title
-            Text(
-                tr(title), fontSize = if (title.length > 16) 16.sp else 20.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1,
-                modifier = Modifier.drawBehind { drawRect(Refonte.Souligne, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx())) }.padding(bottom = 6.dp)
-            )
+        if (!s.view.ocean) RoundButton(SettingsIcons.Back, tr("Retour"), 36.dp, 26.dp, Color.White) { s.back() }
+        Box(Modifier.weight(1f)) {
             Row(
-                Modifier.height(28.dp).clickable(onClickLabel = tr("Modèle de prévision")) { s.modelsOpen = !s.modelsOpen; s.modesOpen = false }.padding(horizontal = 10.dp),
+                Modifier.height(36.dp).clip(RoundedCornerShape(10.dp))
+                    .clickable(onClickLabel = tr("Modèle de prévision")) { s.modelsOpen = !s.modelsOpen; s.modesOpen = false }.padding(horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(tr(s.model), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Refonte.Accent)
-                Icon(DownIcon, null, tint = Refonte.Accent, modifier = Modifier.padding(start = 3.dp).size(11.dp))
+                Text(modelWords(s.model, Refonte.Accent, Color.White), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Icon(DownIcon, null, tint = Refonte.Accent, modifier = Modifier.padding(start = 5.dp).size(12.dp))
             }
         }
-        Row(Modifier.width(84.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End)) {
-            RoundButton(SettingsIcons.Search, tr("Rechercher"), 36.dp, 20.dp, Color.White, Modifier.background(Color(0xE60A1C2A), CircleShape).border(1.dp, PANEL_EDGE, CircleShape), onSearch)
-            RoundButton(SettingsIcons.Close, tr("Fermer"), 36.dp, 24.dp, Color.White, onClick = onClose)
-        }
+        RoundButton(SettingsIcons.Search, tr("Rechercher"), 36.dp, 20.dp, Color.White, Modifier.background(Color(0xE60A1C2A), CircleShape).border(1.dp, PANEL_EDGE, CircleShape), onSearch)
+        Spacer(Modifier.width(6.dp))
+        RoundButton(SettingsIcons.Close, tr("Fermer"), 36.dp, 24.dp, Color.White, onClick = onClose)
     }
-    if (s.modelsOpen) Box(Modifier.align(Alignment.TopCenter).padding(top = 72.dp).mapPanel(s, "modeles").panelLook()) {
+    if (s.modelsOpen) Box(Modifier.padding(start = if (s.view.ocean) 10.dp else 46.dp, top = 46.dp).mapPanel(s, "modeles").panelLook()) {
         Forget(s, "modeles")
-        Column(Modifier.width(140.dp)) {
+        Column(Modifier.width(IntrinsicSize.Max)) {
             WhereMapSource.models(s.mode.kind).forEach { m ->
                 val on = m == s.model
-                Box(Modifier.fillMaxWidth().height(40.dp).background(if (on) CHOSEN else Color.Transparent).clickable { s.pickModel(m) }, contentAlignment = Alignment.Center) {
-                    Text(tr(m), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = if (on) Color.White else Refonte.Grise)
+                Box(Modifier.fillMaxWidth().height(40.dp).background(if (on) CHOSEN else Color.Transparent).clickable { s.pickModel(m) }.padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+                    Text(modelWords(m, Color.White, if (on) Color.White else Refonte.Grise), fontSize = 14.sp, maxLines = 1)
                 }
             }
         }
@@ -264,7 +269,7 @@ private fun MapLegend(s: WhereMapState) {
     if (s.view.z >= 7.2 || s.grid == null) return
     if (!s.legendOpen) {
         Box(
-            Modifier.padding(top = 86.dp).mapPanel(s, "legende").clip(RoundedCornerShape(topEnd = 10.dp, bottomEnd = 10.dp)).background(PANEL)
+            Modifier.padding(top = (MAP_TOP_H + 4).dp).mapPanel(s, "legende").clip(RoundedCornerShape(topEnd = 10.dp, bottomEnd = 10.dp)).background(PANEL)
                 .clickable(onClickLabel = tr("Légende")) { s.legendOpen = true }.size(24.dp, 76.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -280,7 +285,7 @@ private fun MapLegend(s: WhereMapState) {
     val shown = s.visibleStops.filter { it in m.stops.indices }.ifEmpty { m.stops.indices.toList() }
     val stops = (shown.min()..shown.max()).reversed().toList()
     val style = TextStyle(fontSize = 11.sp, lineHeight = 17.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, shadow = Shadow(Color.Black, Offset(0f, 1f), 6f))
-    Column(Modifier.padding(start = 8.dp, top = 86.dp).mapPanel(s, "legende"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(Modifier.padding(start = 8.dp, top = (MAP_TOP_H + 4).dp).mapPanel(s, "legende"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Forget(s, "legende")
         Box(Modifier.size(28.dp, 24.dp).panelLook(8.dp).clickable(onClickLabel = tr("Cacher la légende")) { s.legendOpen = false }, contentAlignment = Alignment.Center) {
             Icon(LeftIcon, tr("Cacher la légende"), tint = Color.White, modifier = Modifier.size(13.dp))
