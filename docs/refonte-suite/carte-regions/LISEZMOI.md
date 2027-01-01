@@ -38,6 +38,20 @@ un second toucher ouvre la fiche ; toucher un point fait défiler la liste.
 Flèche du vent comme dans l'appli (forme, sens vers lequel il souffle, couleurs de `windFeelColor`), calculée avec
 l'orientation de chaque spot lue dans `SurfSpotsData.kt` ; vents inventés, sans rafales. Aucune parenthèse dans les noms.
 
+## Mer unie (les raccords des photos IGN se voyaient au large)
+Méthode reprenable telle quelle par l'appli avec des tuiles chargées en direct :
+1. `mer.py` lit le trait de côte IGN (`BDTOPO_V3:limite_terre_mer`, WFS de data.geopf.fr) et calcule une fois pour toutes
+   des contours du large à 60, 70… 260 m de la côte (`mer.json`, environ 1 Mo). Au bord des digues, la bande de photo est
+   plus étroite ; une retouche locale de même principe au nord de la digue du Boucau.
+2. La carte peint ces contours par-dessus les tuiles, avec une seule couleur (`#0e5263`) et une opacité qui monte d'un
+   contour à l'autre (`peindreMer`). Moins de contours en vue large, tous en vue serrée.
+
+L'écume, les digues et la plage restent en photo. Il reste la différence de teinte entre deux photos sur le sable et dans
+l'écume (au nord du Boucau, à fort zoom). La côte espagnole, absente de la couche IGN, est fermée à la main.
+
+Noms : collés à leur point, à droite ou à gauche, sans trait ; s'il n'y a pas la place, le choisi, le meilleur et les
+favoris passent d'abord, les autres apparaissent en zoomant.
+
 ## Dessin E
 Essai d'une proposition de Gemini apportée par le propriétaire. Sur la carte, des points colorés selon la note, sans nom ni
 trait ; regroupés seulement à moins de 25 px (favoris et meilleur spot jamais). En bas, une feuille à trois hauteurs

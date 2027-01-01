@@ -107,6 +107,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}dt{color:#9
 <p>Outil de la maquette : copie ton préféré et colle-le dans la conversation.</p><ul id="liste"></ul></section>
 <div id="dit" role="status"></div>
 <script type="application/json" id="spots">/*SPOTS*/</script>
+<script type="application/json" id="mer">/*MER*/</script>
 <script type="application/json" id="images">/*IMAGES*/</script>
 <script>
 {
@@ -405,9 +406,19 @@ function image(k){
   if(cache.size>130)for(const [q,v] of cache){if(cache.size<=110)break;if(v.b&&!/^(8|10)_/.test(q)&&q!=k){v.b.close?.();cache.delete(q)}}
   return c;
 }
+// Mer unie par-dessus les photos : leurs raccords se voient au large. Contours IGN (mer.py) à 150, 200… 500 m de la côte,
+// peints l'un sur l'autre pour un fondu ; l'écume, les digues et la plage restent en photo.
+const MER='#0e5263', CONTOURS=JSON.parse($('#mer').textContent).map(niveau=>{const p=new Path2D;
+  for(const a of niveau){for(let i=0;i<a.length;i+=2)p[i?'lineTo':'moveTo']((a[i]-.49)*1e6,(a[i+1]-.36)*1e6);p.closePath()}return p});
+function peindreMer(e,cx,cy){
+  cf.save();cf.setTransform(e/1e6,0,0,e/1e6,(.49-V.x)*e+cx,(.36-V.y)*e+cy);cf.fillStyle=MER;
+  // Pas plus de contours que l'écran n'en montre : un tous les 4 pixels de fondu environ (quatre en vue large, tous en serré).
+  const n=CONTOURS.length, m=borne(Math.round(200/(29e6/(256*2**V.z))/4),4,n);
+  for(let k=0;k<m;k++){cf.globalAlpha=1/(m-k);cf.fill(CONTOURS[Math.round(k*(n-1)/(m-1))],'evenodd')}cf.restore();
+}
 const cf=$('#fond').getContext('2d'), ct=$('#traits').getContext('2d');
 function peindre(t,dt){
-  let bouge=false; const e=ech(V.z)*R, cx=W/2*R, cy=milieu()*R; cf.globalAlpha=1; cf.fillStyle='#0d4054'; cf.fillRect(0,0,W*R,H*R);
+  let bouge=false; const e=ech(V.z)*R, cx=W/2*R, cy=milieu()*R; cf.globalAlpha=1; cf.fillStyle=MER; cf.fillRect(0,0,W*R,H*R);
   const voulu=NIV.find(n=>n>=V.z+Math.log2(R)-.5)??NIV.at(-1);
   for(const n of NIV){
     const but=n<=voulu?1:0; force[n]??=but; if(force[n]!=but){force[n]=calme?but:borne(force[n]+(but?dt:-dt)/260,0,1);bouge=true} if(!force[n])continue;
@@ -417,6 +428,7 @@ function peindre(t,dt){
       const X=Math.round(x*c-V.x*e+cx),Y=Math.round(y*c-V.y*e+cy); cf.globalAlpha=a*force[n];
       cf.drawImage(i.b,X,Y,Math.round((x+1)*c-V.x*e+cx)-X,Math.round((y+1)*c-V.y*e+cy)-Y)}
   }
+  peindreMer(e,cx,cy);
   cf.globalAlpha=1; if(DESSIN=='B'){const g=cf.createLinearGradient(0,0,W*R,0);g.addColorStop(0,'rgba(6,34,53,.6)');g.addColorStop(.6,'rgba(6,34,53,.2)');g.addColorStop(1,'rgba(6,34,53,0)');cf.fillStyle=g}else cf.fillStyle='rgba(6,34,53,.2)'; cf.fillRect(0,0,W*R,H*R); return bouge;
 }
 function tracer(){
@@ -548,24 +560,28 @@ $('#se-h').addEventListener('pointerup',lacher);$('#se-h').addEventListener('poi
 // un point ; celui qui n'a pas de place attend qu'on zoome. Le spot choisi passe d'abord, sur fond clair.
 const NOMMER=12; let noms=[]; const placeNom=new Map();
 function nommer(l){
-  noms=[]; const bas=H-BAS-hautFeuille()-4, rects=[], pris=(x,y,w,h)=>rects.some(r=>x<r[0]+r[2]&&r[0]<x+w&&y<r[1]+r[3]&&r[1]<y+h);
+  noms=[]; const bas=H-BAS-hautFeuille()-4, rects=[];
   for(const q of l)rects.push([q.x-7,q.y-7,14,14]);
-  rects.push([W-60,HAUT,60,22]);
+  const fixes=rects.length; rects.push([W-60,HAUT,60,22]);
   const vues=new Set([...sel.querySelectorAll('.r')].filter(e=>e.offsetTop+e.offsetHeight>sel.offsetTop+sel.scrollTop&&e.offsetTop<sel.offsetTop+sel.scrollTop+sel.clientHeight).map(e=>+e.dataset.i));
   const rang=q=>q.s===choisi?0:garde(q.s)?1:vues.has(q.s.i)?2:q.s.zone==zoneE?3:4;
   ct.textAlign='left';ct.textBaseline='middle';ct.lineJoin='round';
   for(const q of [...l].sort((a,b)=>rang(a)-rang(b)||a.s.i-b.s.i)){
     const s=q.s, c=s===choisi, nom=s.n.length>20?s.n.replace(/ \(.*\)/,''):s.n;
     ct.font=`${c||garde(s)?800:700} ${c?15:13}px Barlow`; const w=ct.measureText(nom).width+(c?14:6), h=c?24:17;
-    const places=[]; for(const dy of [0,-17,17,-34,34])for(const dx of [1,-1])places.push([dx,dy]);
-    const avant=placeNom.get(s.i); const ordre=avant==null?places.map((_,i)=>i):[avant,...places.map((_,i)=>i).filter(i=>i!=avant)];
-    for(const i of ordre){const [cote,dy]=places[i], ecart=dy?16:10, x=cote>0?q.x+ecart:q.x-ecart-w, y=q.y+dy-h/2;
-      if(x<3||x+w>W-3||y<HAUT+2||y+h>bas||pris(x,y,w,h))continue;
-      rects.push([x,y,w,h]); placeNom.set(s.i,i); noms.push({s,x,y,w,h});
-      if(dy){ct.strokeStyle='#ffffffb0';ct.lineWidth=1.2;ct.beginPath();ct.moveTo(q.x,q.y);ct.lineTo(cote>0?x:x+w,q.y+dy);ct.stroke()}
+    // collé à son point, à droite (la terre) ou à gauche (la mer) ; le choisi, le meilleur et les favoris passent
+    // devant les points voisins s'il le faut, les autres attendent qu'on zoome.
+    const avant=placeNom.get(s.i)??1, ecart=c?12:9;
+    let x=null;
+    for(const dur of c||garde(s)?[rects,rects.slice(fixes)]:[rects]){
+      for(const cote of [avant,-avant]){const g=cote>0?q.x+ecart:q.x-ecart-w;
+        if(g<3||g+w>W-3||q.y-h/2<HAUT+2||q.y+h/2>bas||dur.some(r=>g<r[0]+r[2]&&r[0]<g+w&&q.y-h/2<r[1]+r[3]&&r[1]<q.y+h/2))continue;
+        x=g; placeNom.set(s.i,cote); break}
+      if(x!=null)break}
+    if(x!=null){const y=q.y-h/2; rects.push([x,y,w,h]); noms.push({s,x,y,w,h});
       if(c){ct.fillStyle='#8FD8FF';ct.beginPath();ct.roundRect?ct.roundRect(x,y,w,h,12):ct.rect(x,y,w,h);ct.fill();ct.fillStyle='#06202c';ct.fillText(nom,x+7,y+h/2+.5)}
       else{ct.strokeStyle='#04141cd9';ct.lineWidth=3.5;ct.strokeText(nom,x+3,y+h/2+.5);ct.fillStyle=favoris.includes(s.n)?'#FFD21F':'#fff';ct.fillText(nom,x+3,y+h/2+.5)}
-      break}
+    }
   }
 }
 // On ne réunit que les points à moins de 25 px (carte large) ; les favoris et le meilleur spot restent seuls.
