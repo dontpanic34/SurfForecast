@@ -2,6 +2,11 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Taille au bord et vent : codés sur claude/refonte (1er janvier 2027)
+- App : `ShoreSize.kt` + `ShoreSizeData.kt` (généré par `scripts/houle/taille_bord/vers_kotlin.py` depuis `parts.json`). Vent : `fetchRegionScan(allWindModels)`. Détail et écrans pas encore alignés : `docs/JOURNAL.md` de `claude/refonte`.
+- Ni APK ni site. En attente du propriétaire : aligner les autres écrans ? mettre les nouvelles positions dans `ww3_points.json` de `main` (le relevé utilise encore les anciennes) ?
+- Vérifier le web dans le conteneur : JDK 25 (apt), miroir Maven `maven-central.storage-download.googleapis.com`, `bash ./gradlew :shared:wasmJsBrowserDistribution -I miroir.gradle` ; relayer les appels réseau dans Playwright.
+
 ## Essai « fonds fins » (1er janvier 2027) : fini, décision attendue
 
 `docs/ESSAI_FONDS_FINS.md`, scripts `scripts/houle_fine/`, cartes `docs/maquettes/fonds/fins/`. Aucun code dans l'appli, pas d'APK. SWAN avec Litto3D et les digues, trois zones (Hossegor à Labenne, Anglet à Ilbarritz, Hendaye). **Contrôle principal raté** (La Gravière > La Piste dans 18 cas sur 54) ; La Sud freinée par le gouffre, pas par le port (chiffres refaits à la position confirmée, 43,65847 / -1,44353 ; rien de déplacé dans l'appli). Proposé : ne pas étendre aux autres ports. Attendre sa décision.

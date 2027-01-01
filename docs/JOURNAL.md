@@ -70,6 +70,11 @@
 - Maquette (gen46) : eau et écume faites avec les images générées par le propriétaire (eau_gemini.webp, ecume_gemini.webp) ; vue Dune sans ville ni photo aérienne floue devant, du vrai sable et des oyats dessinés. Pas encore dans l'appli ; pas essayé sur téléphone.
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
 - Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
+## Taille au bord et vent : codés sur claude/refonte (1er janvier 2027)
+- App : `ShoreSize.kt` + `ShoreSizeData.kt` (généré par `scripts/houle/taille_bord/vers_kotlin.py` depuis `parts.json`). Vent : `fetchRegionScan(allWindModels)`. Détail et écrans pas encore alignés : `docs/JOURNAL.md` de `claude/refonte`.
+- Ni APK ni site. En attente du propriétaire : aligner les autres écrans ? mettre les nouvelles positions dans `ww3_points.json` de `main` (le relevé utilise encore les anciennes) ?
+- Vérifier le web dans le conteneur : JDK 25 (apt), miroir Maven `maven-central.storage-download.googleapis.com`, `bash ./gradlew :shared:wasmJsBrowserDistribution -I miroir.gradle` ; relayer les appels réseau dans Playwright.
+
 ## 1er janvier 2027 : essai « fonds fins » (état : essai, rien dans l'appli)
 
 Houle calculée avec les vrais fonds (Litto3D) et les digues de Hossegor à Hendaye. La Sud (position confirmée, à côté de la digue) 35 % sous La Gravière à cause du gouffre ; les digues ne freinent que le chenal ; La Gravière sort plus petite que les plages de Seignosse, contraire au terrain : contrôle raté. Détail : `ESSAI_FONDS_FINS.md`.

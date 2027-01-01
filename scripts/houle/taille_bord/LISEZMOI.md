@@ -11,3 +11,5 @@ Résultat et explications : `docs/TAILLE_AU_BORD.md`. Rien n'est dans l'appli.
 Si la maille du modèle change, `ww3.py` s'arrête et le dit : refaire `ww3_points.json` avec `mesures/5_points_json.py`.
 Zone Hossegor à Hendaye : l'essai fonds fins pourra remplacer les lignes de ces spots dans `parts.json` (mêmes champs, `"source":"fin"`).
 Dépendances : numpy, h5py, netCDF4, scipy, matplotlib, pillow. Sources : Météo-France et Shom (Licence Ouverte 2.0), Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0).
+
+- `vers_kotlin.py <ShoreSizeData.kt>` : écrit les parts de l'appli à partir de `parts.json` (sans les parts incertaines).
