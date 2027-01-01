@@ -34,6 +34,7 @@
 - Choix de l'assistant, à confirmer : « Taille limite » pour l'orange (petit jour, gros jour, challengeant) ; en Classique le curseur vise le trait du jour sous les étoiles, avec « ★ : les mêmes pour tous » ; le toucher qui ferme la bulle agit aussi sur la page, sauf sur la bulle elle-même.
 
 ## 1er janvier 2027 : carte des secteurs (choix du spot)
+- Décision du propriétaire (rapportée par la session principale) : « Oui au 2e toucher ». Le second toucher sur un spot (liste ou carte) ouvre directement ses prévisions ; le chevron garde la fiche, seul accès à l'ajout et au retrait d'un favori sur cette page.
 - Validé par le propriétaire : le dessin E (points et feuille) pour la Gironde, les Landes et le Pays basque, en sept secteurs ; les autres régions gardent leur carte.
 - Plus aucune parenthèse dans les noms affichés ; les noms enregistrés ne changent pas.
 - Choix de l'assistant, à confirmer : « meilleur » = le meilleur du secteur ouvert (aucun quand tout est trop gros ou sans note) ; points gris pour les spots des secteurs non chargés ; une croix sous la flèche de droite pour fermer (absente de la maquette) ; en feuille plein écran, toucher une ligne redescend à la moitié pour voir le zoom ; la fiche ne dit pas « offshore / onshore ».
