@@ -120,6 +120,14 @@ internal class MapImages(private val s: WhereMapState, private val scope: Corout
         return null
     }
 
+    /** Mer ou terre en un point, sur le masque le plus fin qui le couvre ; faux tant qu'aucun n'est chargé. */
+    fun isSea(lat: Double, lon: Double): Boolean {
+        val x = mercatorX(lon)
+        val y = mercatorY(lat)
+        val m = listOf(EUROPE_PHOTO, OCEAN_PHOTO).firstNotNullOfOrNull { p -> mask(p)?.takeIf { x in it.x0..it.x1 && y in it.y0..it.y1 } }
+        return m?.isSea(x, y) ?: false
+    }
+
     /** Les photos de la terre à dessiner, de la plus large à la plus nette. */
     fun land(view: SeaMapView): List<MapPhoto> = buildList {
         if (view.z < 4.2) photo(OCEAN_PHOTO)?.let(::add)

@@ -79,6 +79,8 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo"),
     "Au bord" to t("At the beach", "Am Strand", "Aan het strand", "En la orilla"),
     "Large" to t("Offshore", "Draußen", "Op zee", "Mar adentro"),
+    "Chez toi" to t("Your spot", "Dein Spot", "Jouw spot", "Tu spot"),
+    "vers" to t("around", "gegen", "rond", "hacia el"),
     "nos modèles réunis" to t("our models combined", "unsere Modelle vereint", "onze modellen samen", "nuestros modelos juntos"),
     "modèle européen" to t("European model", "europäisches Modell", "Europees model", "modelo europeo"),
     "modèle américain" to t("American model", "amerikanisches Modell", "Amerikaans model", "modelo estadounidense"),

@@ -264,6 +264,19 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
         return CardText("${tr(mode.title)} " + (if (low == high) high else "$low ${tr("à")} $high") + " $unit", "", cells)
     }
 
+    /** Quand la houle touchée au large arrive au spot de référence : son nom et « vers dim. 15 h », à 3 h près ; null si elle n'y va pas. */
+    fun arrival(t: Touched.Sea, isSea: (Double, Double) -> Boolean): Pair<String, String>? {
+        val spot = home ?: return null
+        if (mode.kind == "vent") return null
+        val sea = gridOf("vagues")?.at((epochS / 900).roundToLong() * 900.0) ?: return null
+        val peak = sea.read(SeaVar.PERIOD, t.lat, t.lon) * if (waveModel == "GFS") 1.0 else SwellArrival.PEAK_RATIO
+        val travel = SwellArrival.hours(t.lat, t.lon, spot.spot.latitude, spot.spot.longitude, sea.heading(t.lat, t.lon) + 90.0, peak, isSea) ?: return null
+        val hour = (((epochS - midnightS) / 3600 + travel) / 3).roundToInt() * 3
+        val day = today.plus(hour / 24, DateTimeUnit.DAY)
+        val name = if (favorites.any { it.name == spot.name }) "${tr("Chez toi")} (${spot.label})" else spot.label
+        return name to "${tr("vers")} ${frenchShortDayName(day)} ${hour % 24} h"
+    }
+
     // --- Déplacements
 
     fun resize(width: Float, height: Float) {

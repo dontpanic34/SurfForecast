@@ -185,4 +185,20 @@ class WhereMapTest {
         assertNull(conditions.at("Lacanau", day, 10, "ECMWF", "Moyenne"))
         assertNull(conditions.at("Somo", day, 10, "Moyenne", "Moyenne"))
     }
+
+    @Test
+    fun laHouleDuLargeArriveAuSpotQuiEstSurSaRoute() {
+        // De 48 N 20 O à Lacanau : environ 1 460 km, vers l'est-sud-est ; 15 s de pic = 42 km/h.
+        fun go(toward: Double, peak: Double, isSea: (Double, Double) -> Boolean = { _, _ -> true }) = SwellArrival.hours(48.0, -20.0, 44.98, -1.2, toward, peak, isSea)
+        assertEquals(34.5, assertNotNull(go(100.0, 15.0)), 1.0)
+        assertEquals(assertNotNull(go(100.0, 15.0)), assertNotNull(go(460.0, 15.0)), 1e-6)
+        assertNull(go(150.0, 15.0), "elle va vers le sud")
+        assertNull(go(280.0, 15.0), "elle s'éloigne")
+        assertNull(go(100.0, 9.0), "trop courte")
+        assertNull(SwellArrival.hours(30.0, -60.0, 44.98, -1.2, 60.0, 15.0) { _, _ -> true }, "trop loin")
+        assertNull(SwellArrival.hours(44.9, -1.9, 44.98, -1.2, 80.0, 15.0) { _, _ -> true }, "déjà là")
+        assertNull(go(100.0, 15.0) { _, lon -> lon !in -11.0..-10.0 }, "une terre entre les deux")
+        assertNotNull(go(100.0, 15.0) { _, lon -> lon !in -11.0..-10.85 }, "une petite île")
+        assertNotNull(go(100.0, 15.0) { _, lon -> lon < -1.4 }, "la côte du spot")
+    }
 }

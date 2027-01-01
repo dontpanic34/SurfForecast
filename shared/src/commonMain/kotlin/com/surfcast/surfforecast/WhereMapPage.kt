@@ -393,6 +393,13 @@ private fun TouchedCard(s: WhereMapState, touched: Touched, images: MapImages, o
             }
             if (open != null) RoundButton(RightIcon, tr("Ouvrir"), 34.dp, 18.dp, Refonte.Accent, onClick = open)
         }
+        val arrival by remember(touched) { derivedStateOf { (touched as? Touched.Sea)?.let { s.arrival(it, images::isSea) } } }
+        arrival?.let { (who, whenIt) ->
+            Text(buildAnnotatedString {
+                withStyle(SpanStyle(color = Refonte.Grise, fontWeight = FontWeight.Medium)) { append("$who ") }
+                withStyle(SpanStyle(color = Refonte.Accent, fontWeight = FontWeight.Bold)) { append(whenIt) }
+            }, fontSize = 13.5.sp, maxLines = 1, modifier = Modifier.padding(top = 5.dp))
+        }
     }
 }
 
