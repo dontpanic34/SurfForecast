@@ -170,3 +170,4 @@ Le SDK Android n'est pas fourni : il faut le réinstaller, puis
 - **1er janvier 2027, la même taille partout** : « go » du propriétaire. Codé sur `claude/refonte`, pas en APK, pas en ligne. La taille au bord est montrée partout ; « Large » seulement sur la page de la vue ; les spots sans part gardent le large avec le mot « large ». Détails dans `DECISIONS.md`, `JOURNAL.md` et `A_FAIRE.md` de `claude/refonte`.
 - 1er janvier : « Où surfer » et le choix du spot (mode E) validés ; deux sessions codent sur claude/refonte.
 - 1er janvier : favoris en haut, conditions de maintenant au lieu de ce soir (codé sur claude/refonte).
+- 1er janvier : visites guidées remplacées par une bulle par page, en cours de code sur claude/refonte.
