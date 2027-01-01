@@ -531,7 +531,7 @@ sel.onclick=ev=>{const l=ev.target.closest('.r');if(!l)return;const s=S[l.datase
   approcher(s);
 };
 // Le spot choisi vient au milieu de la carte visible, assez près pour lire les noms autour de lui.
-function approcher(s){suivi=false;const z=Math.max(V.z,12.6);aller({z,x:s.x,y:s.y+(milieu()-centreE())/ech(z)},450)}
+function approcher(s){suivi=false;const z=Math.max(V.z,13.3);aller({z,x:s.x,y:s.y+(milieu()-centreE())/ech(z)},450)}
 // Quand le doigt fait défiler la liste, la carte va en douceur sur les spots affichés.
 let suivi=false, glisse=null;
 for(const t of ['touchstart','pointerdown','wheel'])sel.addEventListener(t,()=>{suivi=true;fermer()},{passive:true});
@@ -540,11 +540,11 @@ function vueListe(){
   const haut=sel.offsetTop+sel.scrollTop, l=[...sel.querySelectorAll('.r')];
   let i=l.findIndex(e=>e.offsetTop+e.offsetHeight/2>haut); if(i<0)return null;
   let n=l.filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>haut&&m<haut+sel.clientHeight}).length;
-  n=Math.max(n,5); i=Math.max(0,Math.min(i,l.length-n));      // au moins cinq spots, pour ne pas plonger sur un seul
+  n=5; i=Math.max(0,Math.min(i,l.length-n));      // les cinq premiers de la liste affichée : assez près pour que les noms tiennent
   const q=l.slice(i,i+n).map(e=>S[e.dataset.i]).filter((s,k,t)=>s.n!='Belharra'||t.length==1);
   if(!q.length)return null;
   const xs=q.map(s=>s.x),ys=q.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
-  const h=H-HAUT-BAS-hautFeuille(), z=Math.max(ZMIN,Math.min(13.6,Math.log2(Math.min((W-150)/(b-a||1e-9),(h-40)/(d-c||1e-9))/256)));
+  const h=H-HAUT-BAS-hautFeuille(), z=Math.max(ZMIN,Math.min(14.2,Math.log2(Math.min((W-150)/(b-a||1e-9),(h-30)/(d-c||1e-9))/256)));
   return {x:(a+b)/2,y:(c+d)/2,z};
 }
 // La feuille se tire par sa poignée et se cale sur le cran le plus proche ; un toucher passe au cran suivant.
@@ -562,23 +562,28 @@ const NOMMER=12; let noms=[]; const placeNom=new Map();
 function nommer(l){
   noms=[]; const bas=H-BAS-hautFeuille()-4, rects=[];
   for(const q of l)rects.push([q.x-7,q.y-7,14,14]);
-  const fixes=rects.length; rects.push([W-60,HAUT,60,22]);
+  const points=rects.length;
+  rects.push([W-60,HAUT,60,22]);
   const vues=new Set([...sel.querySelectorAll('.r')].filter(e=>e.offsetTop+e.offsetHeight>sel.offsetTop+sel.scrollTop&&e.offsetTop<sel.offsetTop+sel.scrollTop+sel.clientHeight).map(e=>+e.dataset.i));
   const rang=q=>q.s===choisi?0:garde(q.s)?1:vues.has(q.s.i)?2:q.s.zone==zoneE?3:4;
   ct.textAlign='left';ct.textBaseline='middle';ct.lineJoin='round';
   for(const q of [...l].sort((a,b)=>rang(a)-rang(b)||a.s.i-b.s.i)){
     const s=q.s, c=s===choisi, nom=s.n.length>20?s.n.replace(/ \(.*\)/,''):s.n;
     ct.font=`${c||garde(s)?800:700} ${c?15:13}px Barlow`; const w=ct.measureText(nom).width+(c?14:6), h=c?24:17;
-    // collé à son point, à droite (la terre) ou à gauche (la mer) ; le choisi, le meilleur et les favoris passent
-    // devant les points voisins s'il le faut, les autres attendent qu'on zoome.
-    const avant=placeNom.get(s.i)??1, ecart=c?12:9;
-    let x=null;
-    for(const dur of c||garde(s)?[rects,rects.slice(fixes)]:[rects]){
-      for(const cote of [avant,-avant]){const g=cote>0?q.x+ecart:q.x-ecart-w;
-        if(g<3||g+w>W-3||q.y-h/2<HAUT+2||q.y+h/2>bas||dur.some(r=>g<r[0]+r[2]&&r[0]<g+w&&q.y-h/2<r[1]+r[3]&&r[1]<q.y+h/2))continue;
-        x=g; placeNom.set(s.i,cote); break}
+    // Collé à son point, à droite (la terre) ou à gauche (la mer), à peine décalé s'il le faut. En dernier recours, quand
+    // deux noms se toucheraient, il s'écarte et un court trait le relie : aucun nom n'est masqué.
+    if(q.x<0||q.x>W||q.y<HAUT+4||q.y>bas-4)continue;
+    const avant=placeNom.get(s.i)??1, ecart=c?12:9, libres=rects.slice(points);
+    let x=null,y=0,dy=0;
+    for(const [decals,durs] of [[[0,-7,7],rects],[[-18,18],rects],[[0,-7,7,-18,18],libres],[[-27,27,-36,36,-48,48,-60,60,-74,74],libres]]){
+      for(const d of decals){for(const cote of Math.abs(d)>9?[avant,-avant,0]:[avant,-avant]){   // 0 : centré au-dessus ou au-dessous
+          const g=cote>0?q.x+ecart:cote<0?q.x-ecart-w:borne(q.x-w/2,3,W-3-w), t=q.y+d-h/2;
+          if(g<2||g+w>W-2||t<HAUT+1||t+h>bas+2||durs.some(r=>g<r[0]+r[2]&&r[0]<g+w&&t<r[1]+r[3]&&r[1]<t+h))continue;
+          x=g;y=t;dy=d; if(cote)placeNom.set(s.i,cote); break}
+        if(x!=null)break}
       if(x!=null)break}
-    if(x!=null){const y=q.y-h/2; rects.push([x,y,w,h]); noms.push({s,x,y,w,h});
+    if(x!=null){const trait=Math.abs(dy)>9; rects.push([x,y,w,h]); noms.push({s,x,y,w,h,trait,long:trait?Math.round(Math.hypot((x>q.x?x:x+w<q.x?x+w:q.x)-q.x,y+h/2-q.y)):0});
+      if(trait){ct.strokeStyle='#ffffffc0';ct.lineWidth=1.2;ct.beginPath();ct.moveTo(q.x,q.y+Math.sign(dy)*5);ct.lineTo(x>q.x?x+2:x+w<q.x?x+w-2:q.x,x>q.x||x+w<q.x?y+h/2:dy>0?y+2:y+h-2);ct.stroke()}
       if(c){ct.fillStyle='#8FD8FF';ct.beginPath();ct.roundRect?ct.roundRect(x,y,w,h,12):ct.rect(x,y,w,h);ct.fill();ct.fillStyle='#06202c';ct.fillText(nom,x+7,y+h/2+.5)}
       else{ct.strokeStyle='#04141cd9';ct.lineWidth=3.5;ct.strokeText(nom,x+3,y+h/2+.5);ct.fillStyle=favoris.includes(s.n)?'#FFD21F':'#fff';ct.fillText(nom,x+3,y+h/2+.5)}
     }
@@ -782,6 +787,6 @@ new ResizeObserver(taille).observe(carte);
 {const d=new Date(),j=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/ 1 /,' 1er ');$('#vent').textContent=`${j[0].toUpperCase()+j.slice(1)} · ${d.getHours()} h`}
 Promise.all(['700 13px Barlow','800 13px Barlow'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{
   grouper(); listeReglages(); taille(); V=tenir(vueZone(4)); dessiner('E'); reveiller(); document.body.dataset.pret=1});
-window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get choisi(){return choisi},get compte(){return compte}}; // pour les vérifications
+window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get choisi(){return choisi},get compte(){return compte},get noms(){return noms},get amas(){return amas}}; // pour les vérifications
 }
 </script></body></html>

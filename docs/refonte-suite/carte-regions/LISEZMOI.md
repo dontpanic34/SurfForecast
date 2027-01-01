@@ -49,8 +49,8 @@ Méthode reprenable telle quelle par l'appli avec des tuiles chargées en direct
 L'écume, les digues et la plage restent en photo. Il reste la différence de teinte entre deux photos sur le sable et dans
 l'écume (au nord du Boucau, à fort zoom). La côte espagnole, absente de la couche IGN, est fermée à la main.
 
-Noms : collés à leur point, à droite ou à gauche, sans trait ; s'il n'y a pas la place, le choisi, le meilleur et les
-favoris passent d'abord, les autres apparaissent en zoomant.
+Noms (dès le zoom 12) : collés à leur point, à droite ou à gauche ; un court trait seulement quand deux noms se
+toucheraient. Aucun nom masqué. Toucher un spot cadre au zoom 13,3 ; le défilement cadre les cinq premiers spots affichés.
 
 ## Dessin E
 Essai d'une proposition de Gemini apportée par le propriétaire. Sur la carte, des points colorés selon la note, sans nom ni
