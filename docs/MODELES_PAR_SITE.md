@@ -2,7 +2,7 @@
 
 Demande : un réglage où l'on touche « Modèle », on choisit le site qu'on consulte d'habitude, et l'appli prend les modèles que ce site utilise **par défaut**. Étude et maquette seulement : **rien n'est codé**.
 
-Maquette : `docs/refonte-suite/modeles-habitude/` (captures 390 px).
+Maquette : `docs/refonte-suite/modeles-habitude/` (`maquette.html`, captures 390 px `a*.png` et `b*.png` ; `python3 faire.py` puis `node captures.js`). **Variante A** (conseillée) : ligne « Modèle » dans « Plus de réglages », liste des sites. **Variante B** : un troisième choix « Comme mon site » dans « Sources des prévisions ».
 
 ## Comment lire
 - **Vérifié** : écrit par le site lui-même (page officielle).
