@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.surfcast.surfforecast.resources.Res
@@ -148,13 +149,16 @@ internal fun LigneRefonte(icone: ImageVector, titre: String, valeur: String? = n
 
 /** Une puce à choisir. Dans une rangée, lui donner `Modifier.weight(1f)` et 6 dp d'écart. */
 @Composable
-internal fun PuceRefonte(texte: String, choisie: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun PuceRefonte(
+    texte: String, choisie: Boolean, modifier: Modifier = Modifier,
+    taille: TextUnit = 14.sp, marge: Dp = 6.dp, onClick: () -> Unit
+) {
     val couleur = if (isDarkSurfaceTheme()) Color.White else if (choisie) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
     Box(
-        modifier = modifier.fondChoix(choisie).clickable(onClick = onClick).defaultMinSize(minHeight = 40.dp).padding(horizontal = 6.dp, vertical = 10.dp),
+        modifier = modifier.fondChoix(choisie).clickable(onClick = onClick).defaultMinSize(minHeight = 40.dp).padding(horizontal = marge, vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(texte, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = couleur, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(texte, fontSize = taille, fontWeight = FontWeight.Bold, color = couleur, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -91,10 +91,14 @@ internal fun ColumnScope.BoardFormFields(draft: BoardDraft) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // Quatre par ligne comme la maquette ; deux quand le texte est grand, pour qu'aucun nom ne soit coupé.
         val columns = if (maxWidth / LocalDensity.current.fontScale >= 320.dp) 4 else 2
+        // Écran étroit : un peu plus petit, pour que « Shortboard » tienne.
+        val narrow = columns == 4 && maxWidth < 360.dp
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             BOARD_FAMILIES.chunked(columns).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    row.forEach { (id, label) -> PuceRefonte(label, id == draft.family, Modifier.weight(1f)) { draft.family = id } }
+                    row.forEach { (id, label) ->
+                        PuceRefonte(label, id == draft.family, Modifier.weight(1f), if (narrow) 13.sp else 14.sp, if (narrow) 2.dp else 6.dp) { draft.family = id }
+                    }
                 }
             }
         }

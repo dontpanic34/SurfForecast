@@ -23,7 +23,8 @@
 - Ajout et modification, d'après la planche A de `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, section 2 du LISEZMOI) : champs au style de la refonte, huit types en deux rangées de quatre (deux par rangée en très grand texte), les trois curseurs dans une carte, volume et verdict fixés au-dessus de « Annuler » et « Ajouter » / « Enregistrer ».
 - Mêmes champs, mêmes calculs. La phrase « Saisis-le tel qu'il est inscrit sur la planche… » passe derrière le « i ». Le champ du volume ouvre le clavier à chiffres.
 - Code : `BoardForm.kt` (nouveau), `QuiverUi.kt` ; test `BoardDraftTest`.
-- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation web réussie. Pas vu : téléphone, clavier ouvert sur le formulaire.
+- Écran étroit (360 px) : les noms des types sont un peu plus petits, « Shortboard » était coupé (`PuceRefonte` accepte une taille).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px avec de fausses prévisions : ajout, modification, « i ». Pas vu : téléphone, curseurs glissés au doigt, clavier ouvert sur le formulaire, très grand texte, thème clair.
 ## Réglage « Modèle » : « Surflog » et une explication sous chaque nom (1er janvier 2027)
 - Demande du propriétaire : « Pour notre modèle auto c'est nul je veux Surflog petite description consensus etc , chaque autres apps on doit savoir en mini description comment c'est calculé pas plus de 2 lignes ».
 - « Auto (conseillé) » devient « Surflog », ici et dans « Sources des prévisions ». Le calcul ne change pas ; le code dit toujours Auto.
