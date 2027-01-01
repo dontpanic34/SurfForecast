@@ -6,6 +6,8 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlin.math.round
@@ -23,6 +25,8 @@ internal class FauxOpenMeteo(
 ) {
     val today = LocalDate(2026, 1, 1)
     val requests = mutableListOf<String>()
+    // Les demandes partent en parallèle : sans verrou, la liste en perdait une de temps en temps.
+    private val verrou = Mutex()
 
     private fun rank(model: String) = ORDER.indexOf(model).coerceAtLeast(0)
     private fun covered(model: String, h: Int) =
@@ -66,7 +70,7 @@ internal class FauxOpenMeteo(
     private val engine = MockEngine { request ->
         val p = request.url.parameters
         val models = p["models"]?.split(",") ?: listOf("best_match")
-        requests += "${request.url.host} ${p["models"]} ${p["hourly"]} ${p["forecast_days"]}"
+        verrou.withLock { requests += "${request.url.host} ${p["models"]} ${p["hourly"]} ${p["forecast_days"]}" }
         if (models.any { it in broken }) return@MockEngine respond("{}", HttpStatusCode.BadRequest)
         val hours = (p["forecast_days"] ?: "7").toInt() * 24
         fun column(name: String, model: String, share: Double) = (0 until hours).joinToString(",", "[", "]") { h -> value(name, model, h)?.let { if ("height" in name) it * share else it }?.let { (round(it * 1000) / 1000).toString() } ?: "null" }
