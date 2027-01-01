@@ -8,7 +8,7 @@
 - À savoir : la montée d'une tempête se voit maintenant, donc plus d'heures varient de plus de 0,7 m (42 → 99 sur les 12 spots). Il reste 71 heures de mer de 3 m et plus, à houle inférieure à la moitié, corrigées de moins de moitié (mer du vent courte).
 - GFS Wave écrit 0° quand il ne voit pas de houle (21 % des heures) : ce faux plein nord ne compte plus, on prend la direction de la mer totale. Cela peut changer un peu la direction moyenne au-delà de 36 h, même un jour ordinaire ; les hauteurs ne bougent pas.
 - Taille au bord : calcul inchangé, mais il lit la période affichée ; sur les heures corrigées elle bouge de 0 à 3 % en général (18 % au pire).
-- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests avec les valeurs du 1er janvier et un jour de clapot ; compilation et tests en cours (intégration continue). Notes non mesurées sur les archives, rien vu à l'écran.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests avec les valeurs du 1er janvier et un jour de clapot ; compilation (Android, web) et tests réussis (intégration continue). Notes non mesurées sur les archives, rien vu à l'écran.
 
 ## Vent de la carte, de la page Spots et de « Où surfer ? » (1er janvier 2027)
 - Même calcul que l'accueil : médiane des cinq modèles, chiffre « ressenti ». Pour les favoris, la région ouverte, « Mes pics » et « Où surfer ? » (une demande de plus par lot de 25 points).
