@@ -171,3 +171,4 @@ Le SDK Android n'est pas fourni : il faut le réinstaller, puis
 - 1er janvier : « Où surfer » et le choix du spot (mode E) validés ; deux sessions codent sur claude/refonte.
 - 1er janvier : favoris en haut, conditions de maintenant au lieu de ce soir (codé sur claude/refonte).
 - 1er janvier : visites guidées remplacées par une bulle par page, en cours de code sur claude/refonte.
+- **Carte des secteurs (1er janvier 2027)** : Gironde, Landes et Pays basque ouvrent la carte d'un des sept secteurs (SurfSectors.kt, openSector(id) ; SectorMap*.kt, SectorPage.kt, SectorSea.kt ; contours de mer refaits par scripts/carte/contours_mer.py). Noms affichés sans parenthèses (spotLabel, appliqué par le Text du paquet). Sur claude/refonte, ni APK ni en ligne ; à voir sur téléphone.
