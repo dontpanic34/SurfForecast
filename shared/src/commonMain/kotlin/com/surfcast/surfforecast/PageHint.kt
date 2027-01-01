@@ -225,7 +225,7 @@ fun ColorLegend() {
 @Composable
 private fun ColorKey(band: ScoreBand, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.size(width = 18.dp, height = 6.dp).clip(RoundedCornerShape(3.dp)).background(band.color()))
+        Box(Modifier.size(width = 18.dp, height = 6.dp).clip(RoundedCornerShape(3.dp)).background(sceneTones().band(band)))
         HintText(label)
     }
 }

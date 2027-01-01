@@ -1,5 +1,10 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : vue Nouveau en thème clair
+- Validé par le propriétaire (« Theme A ») : la variante A « Brume marine » de `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, capture `clair-a`). La variante B (blanc et bleu pâle) est écartée.
+- Les chiffres posés sur l'image restent blancs avec une ombre ; les couleurs de note et de vent sont assombries.
+- Choix de l'assistant, à confirmer : cinq verts et rouges distincts sont gardés pour la légende (la maquette n'en montrait que quatre) ; le vent garde ses trois couleurs (jaune, orange, rouge), assombries, sans le vert dessiné sur la maquette ; le choix « 2D / 3D / Carte » et la pastille « Modèles » sont blancs sur l'image ; la carte et les petites bulles posées sur l'image (bouée, détail de la houle) restent sombres.
+
 ## 1er janvier 2027 : profil, comparaison des niveaux (version A)
 - Validé par le propriétaire : « Version A code , les vagues faudra plutôt mettre un surfeur sur une vague on met ça a la todo tout a la fin ! ». Maquette : `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`), version A et « profil jamais renseigné ». Les autres écrans de cette maquette ne sont pas validés.
 - Ton niveau et ses voisins en grand l'un sous l'autre, les autres en vignettes. Bouton du questionnaire fixé en bas.

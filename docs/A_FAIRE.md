@@ -80,6 +80,10 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - Android ne relit pas la note prévue d'une session : corrigé dans le code (voir le journal), à vérifier sur téléphone au prochain APK.
 - Nouvel écran sur le site : à la fin, quand tout sera réglé.
 
+## Vu en passant (1er janvier 2027, rien changé)
+
+- Courbe des heures (vue Nouveau, clair et sombre) : quand la courbe est haute et l'heure choisie est l'heure en cours, « Now » et la hauteur s'écrivent l'un sur l'autre.
+
 ## Nouvelles vagues (30 décembre) : à juger sur téléphone
 
 - L'échelle de la vue Dune (1,25), la fluidité et le mouvement des quatre vagues.

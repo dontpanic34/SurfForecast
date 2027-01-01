@@ -33,7 +33,8 @@ internal fun CamRail(
     dot: Boolean,
     onSettings: () -> Unit, onWhere: () -> Unit, onJournal: () -> Unit, onTheme: () -> Unit
 ) {
-    val ink = Color.White
+    val t = sceneTones()
+    val ink = t.ink
     val shape = RoundedCornerShape(13.dp)
     // En colonne à côté de la webcam ; en rangée quand la place est plus large que haute (vue « Carte » sans webcam).
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -43,8 +44,8 @@ internal fun CamRail(
         @Composable fun button(label: String, modifier: Modifier, onClick: () -> Unit, icon: @Composable () -> Unit) =
             Column(
                 modifier = modifier.shadow(3.dp, shape).clip(shape)
-                    .background(Brush.verticalGradient(listOf(KEY_TOP, KEY_BOTTOM)))
-                    .border(1.dp, Color.White.copy(alpha = 0.22f), shape)
+                    .background(Brush.verticalGradient(if (t.light) listOf(t.card, t.card) else listOf(KEY_TOP, KEY_BOTTOM)))
+                    .border(1.dp, if (t.light) t.border else Color.White.copy(alpha = 0.22f), shape)
                     .clickable(onClick = onClick),
                 verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally

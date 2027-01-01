@@ -109,6 +109,7 @@ internal fun DayStrip3D(
         }
     }
 
+    val t = sceneTones()
     val measurer = rememberTextMeasurer()
     val now by produceState(nowLocalDateTime()) { while (true) { delay(30_000); value = nowLocalDateTime() } }
     BoxWithConstraints(modifier = Modifier.fillMaxWidth().clipToBounds().pointerInput(days) {
@@ -175,10 +176,10 @@ internal fun DayStrip3D(
             val selX = xOf(k.toFloat())
             val z = (curvesDp / baseCurves).pow(0.6f).coerceIn(0.85f, 1.5f)
             val dp = 1.dp.toPx() * z
-            fun style(sp: Float, c: Color = Color.White, f: FontWeight = FontWeight.Bold) =
-                TextStyle(color = c, fontSize = (sp * z).sp, fontWeight = f, shadow = Shadow(Color(0xE60A1820), Offset(0f, 0f), 4f))
-            fun put(t: String, x: Float, y: Float, st: TextStyle, left: Boolean = false) {
-                val lay = measurer.measure(t, st, maxLines = 1, softWrap = false)
+            fun style(sp: Float, c: Color = t.ink, f: FontWeight = FontWeight.Bold) =
+                TextStyle(color = c, fontSize = (sp * z).sp, fontWeight = f, shadow = if (t.light) null else Shadow(Color(0xE60A1820), Offset(0f, 0f), 4f))
+            fun put(text: String, x: Float, y: Float, st: TextStyle, left: Boolean = false) {
+                val lay = measurer.measure(text, st, maxLines = 1, softWrap = false)
                 drawText(lay, topLeft = Offset(if (left) x else x - lay.size.width / 2f, y - lay.firstBaseline))
             }
 
@@ -188,7 +189,7 @@ internal fun DayStrip3D(
             // La houle : un point par heure, placé dans sa case, la ligne prolongée jusqu'aux deux bords.
             val xs = ArrayList<Float>(); val ys = ArrayList<Float>(); val colors = ArrayList<Color>()
             for ((c, slot) in day.cells.withIndex()) for (i in slot.first..slot.last) {
-                xs += xOf(c - 0.5f + (i - slot.first + 0.5f) / slot.size); ys += yS(day.hours[i].shownHeight); colors += conditionBand(day.ratings[i]).color()
+                xs += xOf(c - 0.5f + (i - slot.first + 0.5f) / slot.size); ys += yS(day.hours[i].shownHeight); colors += t.band(conditionBand(day.ratings[i]))
             }
             xs.add(0, 0f); ys.add(0, ys.first()); colors.add(0, colors.first())
             xs += w; ys += ys.last(); colors += colors.last()
@@ -200,7 +201,7 @@ internal fun DayStrip3D(
                 lineTo(xs.last(), bottom); close()
             }
             // Le même bleu que sous la courbe de la semaine.
-            drawPath(fill, Brush.verticalGradient(listOf(Color(0x803AA9C4), Color(0x0A3AA9C4)), startY = top, endY = bottom))
+            drawPath(fill, Brush.verticalGradient(t.fill, startY = top, endY = bottom))
             for (i in seen) {
                 val line = Path().apply { moveTo(xs[i - 1], ys[i - 1]); seg(i) }
                 drawPath(line, Brush.horizontalGradient(listOf(colors[i - 1], colors[i]), startX = xs[i - 1], endX = max(xs[i], xs[i - 1] + 1f)), style = Stroke(2.8f * dp, cap = StrokeCap.Round))
@@ -220,17 +221,17 @@ internal fun DayStrip3D(
             // À gauche, la plus grande et la plus petite houle du jour sous le curseur.
             val atRight = selX < 80 * dp
             val side = if (atRight) w - 26 * dp else 7 * dp
-            for (m in 1..5) drawLine(Color(0x66FFFFFF), Offset(if (atRight) w - 4 * dp else 0f, yS(m.toDouble())), Offset(if (atRight) w else 4 * dp, yS(m.toDouble())), 1.2f * dp)
+            for (m in 1..5) drawLine(t.ink.copy(alpha = 0.4f), Offset(if (atRight) w - 4 * dp else 0f, yS(m.toDouble())), Offset(if (atRight) w else 4 * dp, yS(m.toDouble())), 1.2f * dp)
             val hi = day.hours.maxOf { it.shownHeight }; val lo = day.hours.minOf { it.shownHeight }
             val left = ys.indices.filter { if (atRight) xs[it] >= w - 40 * dp else xs[it] <= 40 * dp }.map { ys[it] }
             val yHi = min(yS(hi), left.minOrNull() ?: yS(hi)) - 5 * dp
             val yLo = max(yS(lo), left.maxOrNull() ?: yS(lo)) + 13 * dp
-            put(formatDecimal(hi, 1, ','), side, yHi, style(10.5f, Color(0xFFE6EEF2)), left = true)
-            if (yLo - yHi > 11 * dp && yLo < bottom) put(formatDecimal(lo, 1, ','), side, yLo, style(10.5f, Color(0xFFE6EEF2)), left = true)
+            put(formatDecimal(hi, 1, ','), side, yHi, style(10.5f, if (t.light) t.grey else Color(0xFFE6EEF2)), left = true)
+            if (yLo - yHi > 11 * dp && yLo < bottom) put(formatDecimal(lo, 1, ','), side, yLo, style(10.5f, if (t.light) t.grey else Color(0xFFE6EEF2)), left = true)
 
             // Le vent, collé en haut : une flèche toutes les deux cases, l'heure choisie en plus gros.
             fun arrow(x: Float, hour: HourlyUiModel, s: Float): Color {
-                val color = windFeelColor(hour, beachFacing, surferLevel)
+                val color = t.wind(windFeelColor(hour, beachFacing, surferLevel))
                 val a = (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(hour.windDirectionStr)) + 180f) % 360f
                 val o = Offset(x, 10 * dp)
                 rotate(a, o) {
@@ -242,7 +243,7 @@ internal fun DayStrip3D(
                 if (i % 2 != 0 || abs(i - k) < 2) continue
                 val hour = day.hours[day.cells[i].representativeIndex()]
                 arrow(xOf(i.toFloat()), hour, 0.28f * dp)
-                put(SurfUnitsHelper.formatWindValue(windFeelKmh(hour), windUnit), xOf(i.toFloat()), 26 * dp, style(10.5f, Color(0xFFDBE7EE)))
+                put(SurfUnitsHelper.formatWindValue(windFeelKmh(hour), windUnit), xOf(i.toFloat()), 26 * dp, style(10.5f, if (t.light) t.grey else Color(0xFFDBE7EE)))
             }
             val color = arrow(selX, shown, 0.36f * dp)
             put(SurfUnitsHelper.formatCardinalFr(shown.windDirectionStr), selX, 26 * dp, style(9.5f, color, FontWeight.ExtraBold))
@@ -280,38 +281,39 @@ internal fun DayStrip3D(
             val curY = if (live) curveY(curX) else selY
             nowX?.takeIf { !live }?.let { x ->
                 val y = curveY(x)
-                drawCircle(Color(0xFF0B1820), 4.6f * dp, Offset(x, y)); drawCircle(NOW_COLOR, 3.2f * dp, Offset(x, y))
+                val nowColor = if (t.light) t.blue else NOW_COLOR
+                drawCircle(if (t.light) Color.White else Color(0xFF0B1820), 4.6f * dp, Offset(x, y)); drawCircle(nowColor, 3.2f * dp, Offset(x, y))
                 // « Now » au-dessus du point ; dessous quand le curseur est tout près.
-                put("Now", x.coerceIn(14 * dp, w - 14 * dp), if (abs(x - selX) < 34 * dp) y + 16 * dp else y - 8 * dp, style(11f, NOW_COLOR, FontWeight.ExtraBold))
+                put("Now", x.coerceIn(14 * dp, w - 14 * dp), if (abs(x - selX) < 34 * dp) y + 16 * dp else y - 8 * dp, style(11f, nowColor, FontWeight.ExtraBold))
             }
             for ((i, c) in day.cells.withIndex()) {
                 val x = xOf(i.toFloat())
                 val d = day
                 val hour = d.hours[c.first].rawTime.hour
-                var tone = Color(0xFF1A2D38)
+                var tone = t.night
                 if (!c.isBlock && hour + 0.5f > d.sunrise && hour - 0.5f < d.sunset) {
                     val light = sin(PI * ((hour - d.sunrise) / (d.sunset - d.sunrise)).coerceIn(0f, 1f)).toFloat()
-                    tone = androidx.compose.ui.graphics.lerp(Color(0xFF463E2D), Color(0xFFFFC452), light.coerceIn(0f, 1f))
+                    tone = androidx.compose.ui.graphics.lerp(if (t.light) Color(0xFFE0D6B4) else Color(0xFF463E2D), if (t.light) Color(0xFFF0B020) else Color(0xFFFFC452), light.coerceIn(0f, 1f))
                 }
                 drawRoundRect(tone, Offset(x - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round)
             }
             // Sous les cases : l'heure choisie passe devant tout, puis le lever et le coucher (à leur place, en doré), puis les heures rondes.
-            val lay = measurer.measure("${shown.rawTime.hour} h", TextStyle(color = Color(0xFF08141F), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false)
+            val lay = measurer.measure("${shown.rawTime.hour} h", TextStyle(color = if (t.light) Color.White else Color(0xFF08141F), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false)
             val pw = lay.size.width + 14.dp.toPx()
             val pillX = selX.coerceIn(pw / 2, w - pw / 2)
             val labels = ArrayList<StripLabel>()
             day.sun?.let { sun ->
-                for (t in listOf(sun.sunrise, sun.sunset)) {
+                for (sunTime in listOf(sun.sunrise, sun.sunset)) {
                     val text = measurer.measure(
-                        "${t.hour} h ${t.minute.toString().padStart(2, '0')}", TextStyle(color = SUN_GOLD, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false
+                        "${sunTime.hour} h ${sunTime.minute.toString().padStart(2, '0')}", TextStyle(color = if (t.light) Color(0xFF8A6200) else SUN_GOLD, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false
                     )
-                    val at = timeFraction(day.cells, day.hours, t.hour + t.minute / 60.0) * w
+                    val at = timeFraction(day.cells, day.hours, sunTime.hour + sunTime.minute / 60.0) * w
                     labels += StripLabel(text, (at - text.size.width / 2f).coerceIn(0f, w - text.size.width), 1)
                 }
             }
             for ((i, c) in day.cells.withIndex()) {
                 val hour = (c.first..c.last).map { day.hours[it].rawTime.hour }.firstOrNull { it % 3 == 0 } ?: continue
-                val text = measurer.measure("$hour h", TextStyle(color = Color(0xFF9FB1BD), fontSize = 10.5.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
+                val text = measurer.measure("$hour h", TextStyle(color = t.grey, fontSize = 10.5.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
                 labels += StripLabel(text, (xOf(i.toFloat()) - text.size.width / 2f).coerceIn(0f, w - text.size.width), 2)
             }
             val taken = arrayListOf(pillX - pw / 2 to pillX + pw / 2)
@@ -322,12 +324,12 @@ internal fun DayStrip3D(
                 taken += label.left to right
                 drawText(label.text, topLeft = Offset(label.left, barY + barH + 13.dp.toPx() - label.text.firstBaseline))
             }
-            drawRoundRect(Color.White, Offset(selX - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round, style = Stroke(1.6.dp.toPx()))
-            drawCircle(Color(0xFF0B1820), 5.6f * dp, Offset(curX, curY)); drawCircle(Color.White, 3.8f * dp, Offset(curX, curY))
+            drawRoundRect(t.ink, Offset(selX - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round, style = Stroke(1.6.dp.toPx()))
+            drawCircle(if (t.light) t.ink else Color(0xFF0B1820), 5.6f * dp, Offset(curX, curY)); drawCircle(Color.White, 3.8f * dp, Offset(curX, curY))
             // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus.
-            if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + 17 * dp, style(11f, NOW_COLOR, FontWeight.ExtraBold))
+            if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + 17 * dp, style(11f, if (t.light) t.blue else NOW_COLOR, FontWeight.ExtraBold))
             put(day.hours[shownAt].approxMark() + formatDecimal(day.hours[shownAt].shownHeight, 1, ','), curX, if (curY < top + 14 * dp) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
-            drawRoundRect(Color(0xFF92DCFB), Offset(pillX - pw / 2, barY + barH + 2.dp.toPx()), Size(pw, lay.size.height.toFloat()), CornerRadius(6.dp.toPx()))
+            drawRoundRect(t.blue, Offset(pillX - pw / 2, barY + barH + 2.dp.toPx()), Size(pw, lay.size.height.toFloat()), CornerRadius(6.dp.toPx()))
             drawText(lay, topLeft = Offset(pillX - pw / 2 + 7.dp.toPx(), barY + barH + 2.dp.toPx()))
         }
         // Les changements de temps, sur les mêmes cases.

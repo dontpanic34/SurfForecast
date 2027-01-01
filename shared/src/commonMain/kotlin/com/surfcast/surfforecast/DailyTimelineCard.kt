@@ -173,7 +173,7 @@ fun DailyTimelineCard(
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
             if (abs(next - DayFill.extraDp) > 1.5f) { DayFill.extraDp = next; SkyGraphSettings.saveDayFill(next) }
         },
-        colors = CardDefaults.cardColors(containerColor = if (Scene3D.active) SCENE_DARK else surfaceColor),
+        colors = CardDefaults.cardColors(containerColor = if (Scene3D.active) sceneTones().page else surfaceColor),
         shape = RoundedCornerShape(if (Scene3D.active) 0.dp else if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
@@ -199,7 +199,7 @@ fun DailyTimelineCard(
         )
         val solo = if (rail != null) Scene3D.solo else null
         SceneTheme {
-            Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 // Le pic de houle de la semaine, à droite de la phrase. Changer de jour remet d'abord son heure par défaut :
                 // l'heure voulue est reposée ensuite.
                 val clockNow = nowLocalDateTime()
@@ -230,7 +230,9 @@ fun DailyTimelineCard(
                     sceneDp = solo?.scene ?: Scene3D.sceneDp, rail = rail.takeIf { !Scene3D.map }, mapSite = mapSite
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+                    val tones = sceneTones()
+                    val shape = RoundedCornerShape(14.dp)
+                    Column(modifier = Modifier.clip(shape).background(tones.card).then(if (tones.light) Modifier.border(1.dp, tones.border, shape) else Modifier)) {
                         // La semaine glisse sous le curseur ; sans choix du jour, la journée seule.
                         if (onSelectDate != null) DayStrip3D(
                             groupedByDate, dailySunInfo, selectedDate, hour, windUnit, idealSwellDirection, surferLevel, onSelectDate, onHourSelected,
@@ -856,14 +858,16 @@ private fun WeekStrip3D(
     val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.shownHeight } }
     val measurer = rememberTextMeasurer()
     val on = days.indexOf(selected)
-    Box(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+    val t = sceneTones()
+    val shape = RoundedCornerShape(14.dp)
+    Box(modifier = Modifier.fillMaxWidth().clip(shape).background(t.card).then(if (t.light) Modifier.border(1.dp, t.border, shape) else Modifier)) {
         // Le voile du jour choisi et les pointillés entre les jours, arrêtés avant le haut et le bas.
         Canvas(modifier = Modifier.matchParentSize()) {
             val w = size.width / days.size
-            if (on >= 0) drawRoundRect(Color(0xFF92DCFB).copy(alpha = 0.11f), Offset(w * on + 1.dp.toPx(), 0f),
+            if (on >= 0) drawRoundRect(if (t.light) t.hollow else Color(0xFF92DCFB).copy(alpha = 0.11f), Offset(w * on + 1.dp.toPx(), 0f),
                 androidx.compose.ui.geometry.Size(w - 2.dp.toPx(), size.height), androidx.compose.ui.geometry.CornerRadius(9.dp.toPx()))
             val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
-            for (i in 1 until days.size) drawLine(Color.White.copy(alpha = 0.33f), Offset(w * i, size.height * 0.14f), Offset(w * i, size.height * 0.84f), 1.dp.toPx(), pathEffect = dash)
+            for (i in 1 until days.size) drawLine(t.ink.copy(alpha = if (t.light) 0.22f else 0.33f), Offset(w * i, size.height * 0.14f), Offset(w * i, size.height * 0.84f), 1.dp.toPx(), pathEffect = dash)
         }
         Column {
             Canvas(modifier = Modifier.fillMaxWidth().height(curveDp.dp)) {
@@ -874,25 +878,25 @@ private fun WeekStrip3D(
                 val all = listOf(Offset(0f, pts.first().y)) + pts + Offset(size.width, pts.last().y)
                 fun Path.seg(a: Offset, b: Offset) { val m = (a.x + b.x) / 2f; cubicTo(m, a.y, m, b.y, b.x, b.y) }
                 val fill = Path().apply { moveTo(0f, size.height); lineTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]); lineTo(size.width, size.height); close() }
-                drawPath(fill, Brush.verticalGradient(listOf(Color(0x803AA9C4), Color(0x0A3AA9C4))))
+                drawPath(fill, Brush.verticalGradient(t.fill))
                 val line = Path().apply { moveTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]) }
-                drawPath(line, Color(0xFF8FDCFB), style = Stroke(2.dp.toPx()))
+                drawPath(line, t.curve, style = Stroke(2.dp.toPx()))
                 fun put(t: String, x: Float, y: Float, sp: Float, c: Color) {
                     val lay = measurer.measure(t, TextStyle(color = c, fontSize = sp.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
                     drawText(lay, topLeft = Offset(x - lay.size.width / 2f, y - lay.firstBaseline))
                 }
                 peaks.forEachIndexed { i, p ->
                     if (p == null) return@forEachIndexed
-                    drawCircle(Color.White, (if (i == on) 4.5f else 2.3f).dp.toPx(), pts[i])
-                    put(p.approxMark(today) + formatDecimal(p.shownHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, Color.White)
-                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 15.dp.toPx(), 10f, Color(0xFFB7CCD8))
+                    drawCircle(t.ink, (if (i == on) 4.5f else 2.3f).dp.toPx(), pts[i])
+                    put(p.approxMark(today) + formatDecimal(p.shownHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, t.ink)
+                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 15.dp.toPx(), 10f, if (t.light) t.grey else Color(0xFFB7CCD8))
                 }
             }
             // Le vent de chaque jour : le créneau de 13 h, comme la semaine de l'affichage Avancé avec un créneau par jour.
             Row(modifier = Modifier.fillMaxWidth().height(22.dp)) {
                 for (d in days) Row(modifier = Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     windSlots(groupedByDate[d].orEmpty(), hoursForDensity(1)).firstOrNull()?.let { h ->
-                        val color = windFeelColor(h, beachFacing, surferLevel)
+                        val color = t.wind(windFeelColor(h, beachFacing, surferLevel))
                         NavArrow(color, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(h.windDirectionStr)) + 180f) % 360f, 12.dp)
                         Spacer(modifier = Modifier.width(2.dp))
                         Text(SurfUnitsHelper.formatWindValue(windFeelKmh(h), windUnit), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1, softWrap = false)
@@ -903,12 +907,12 @@ private fun WeekStrip3D(
                 for (date in days) {
                     val here = date == selected
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 1.dp).clip(RoundedCornerShape(9.dp)).background(if (here) Color(0xFF93DCFF) else Color.Transparent).padding(vertical = 4.dp),
+                        modifier = Modifier.weight(1f).padding(horizontal = 1.dp).clip(RoundedCornerShape(9.dp)).background(if (here) (if (t.light) t.blue else Color(0xFF93DCFF)) else Color.Transparent).padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(stripDayName(date, today), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
-                            color = if (here) Color(0xFF0B1F2C) else Color.White)
-                        DayBars(bands[date].orEmpty(), here)
+                            color = if (here) (if (t.light) Color.White else Color(0xFF0B1F2C)) else t.ink)
+                        DayBars(bands[date].orEmpty(), here, t)
                     }
                 }
             }
@@ -922,11 +926,12 @@ private fun WeekStrip3D(
 
 /** Matin, midi, après-midi : les mêmes traits que la semaine de l'affichage Avancé. */
 @Composable
-private fun DayBars(bars: List<ScoreBand>, selected: Boolean) {
+private fun DayBars(bars: List<ScoreBand>, selected: Boolean, tones: SceneTones? = null) {
+    val light = tones?.light == true
     if (bars.isEmpty()) return
     Row(modifier = Modifier.padding(top = 2.dp).fillMaxWidth(0.76f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (selected) Color(0xFF0B1F2C) else Color.Transparent)
-            .padding(if (selected) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(b.color()))
+        for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (!selected) Color.Transparent else if (light) Color.White else Color(0xFF0B1F2C))
+            .padding(if (selected) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(if (light) b.lightColor() else b.color()))
     }
 }
 
@@ -1529,28 +1534,31 @@ internal object SimpleDayBg {
  * puis revient à « Motivation ».
  */
 @Composable
-internal fun MotivationButton(onSelect: (Int) -> Unit) {
+internal fun MotivationButton(onSelect: (Int) -> Unit, light: Boolean = false) {
+    // [light] : sur l'encart clair de la vue Nouveau ; sinon la pastille sombre posée sur le ciel.
+    val tones = sceneTones()
+    val ink = if (light) tones.ink else Color.White
     val mode = ToleranceSettings.mode
     var flash by remember { mutableStateOf<String?>(null) }
     var tick by remember { mutableStateOf(0) }
     LaunchedEffect(tick) { if (tick > 0) { kotlinx.coroutines.delay(1100); flash = null } }
     val level = when (mode) { -1 -> 1; 1 -> 3; else -> 2 }
     Row(
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0x880B1624))
-            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(50))
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (light) tones.hollow else Color(0x880B1624))
+            .border(1.dp, if (light) tones.border else Color.White.copy(alpha = 0.14f), RoundedCornerShape(50))
             .clickable {
                 val next = when (mode) { -1 -> 0; 0 -> 1; else -> -1 }
                 onSelect(next); flash = ToleranceSettings.label(next); tick++
             }.padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(tr(flash ?: "Motivation"), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1,
+        Text(tr(flash ?: "Motivation"), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1,
             modifier = Modifier.widthIn(min = 62.dp))
         Spacer(modifier = Modifier.width(5.dp))
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             listOf(6, 9, 12).forEachIndexed { i, h ->
                 Box(modifier = Modifier.width(4.dp).height(h.dp).clip(RoundedCornerShape(1.dp))
-                    .background(if (i < level) Color(0xFF7CC7F0) else Color.White.copy(alpha = 0.2f)))
+                    .background(if (i < level) (if (light) tones.blue else Color(0xFF7CC7F0)) else if (light) tones.border else Color.White.copy(alpha = 0.2f)))
             }
         }
     }

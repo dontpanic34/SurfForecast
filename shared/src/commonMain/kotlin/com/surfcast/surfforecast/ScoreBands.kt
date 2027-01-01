@@ -168,3 +168,14 @@ fun scoreGradientColor(score: Int): Color {
 /** Couleur d'une heure pour le liseré : dégradé continu pour une qualité ordinaire, couleur de la raison sinon. */
 fun conditionColor(rating: SlotRating): Color =
     if (rating.kind == ConditionKind.NORMAL) scoreGradientColor(rating.score) else conditionBand(rating).color()
+
+/** Les mêmes teintes assombries, lisibles sur un fond clair. */
+fun ScoreBand.lightColor(): Color = when (this) {
+    ScoreBand.VERY_GOOD -> Color(0xFF2E7D32)
+    ScoreBand.EXCELLENT -> Color(0xFF145A32)
+    ScoreBand.GOOD -> Color(0xFF0F766E)
+    ScoreBand.FAIR -> Color(0xFFA87700)
+    ScoreBand.CHALLENGING, ScoreBand.TOO_SMALL, ScoreBand.TOO_BIG -> Color(0xFFD35400)
+    ScoreBand.POOR, ScoreBand.TOO_WINDY -> Color(0xFFC62828)
+    ScoreBand.AVOID -> Color(0xFF7F1327)
+}

@@ -188,21 +188,23 @@ private const val LN2 = 0.6931472f
 @Composable
 internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit, peak: PeakLabel? = null) {
     val phrase = remember(hourly, band, why, beachFacing) { scenePhrase(hourly, band, why, beachFacing, hourly.rawTime.date.toEpochDays().toInt()) }
-    Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD).padding(start = 10.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)) {
+    val t = sceneTones()
+    val shape = RoundedCornerShape(14.dp)
+    Column(modifier = Modifier.fillMaxWidth().clip(shape).background(t.card).then(if (t.light) Modifier.border(1.dp, t.border, shape) else Modifier).padding(start = 10.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (showMotivation) MotivationButton(onMotivationSelect)
+            if (showMotivation) MotivationButton(onMotivationSelect, light = t.light)
             Spacer(modifier = Modifier.weight(1f))
-            val st = TextStyle(color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+            val st = TextStyle(color = t.ink, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
             WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), 16.dp)
             Spacer(modifier = Modifier.width(2.dp))
             Text("${hourly.feelsLike}°", style = st, maxLines = 1, softWrap = false)
             hourly.seaTemperature?.let {
                 Spacer(modifier = Modifier.width(9.dp))
-                Text("${tr("Eau")} ${it.roundToInt()}°", style = st, maxLines = 1, softWrap = false)
+                Text("${tr("Eau")} ${it.roundToInt()}°", style = if (t.light) st.copy(color = t.blue) else st, maxLines = 1, softWrap = false)
             }
             Spacer(modifier = Modifier.width(9.dp))
             val raining = hourly.precipitationMm >= 0.05
-            CloudCoverIcon(14.dp, if (raining) Color(0xFF5AA9E6) else Color.White.copy(alpha = 0.85f))
+            CloudCoverIcon(14.dp, if (raining) (if (t.light) t.curve else Color(0xFF5AA9E6)) else t.ink.copy(alpha = 0.85f))
             Spacer(modifier = Modifier.width(2.dp))
             Text(if (raining) oneDecimal(hourly.precipitationMm) + " mm" else "${hourly.cloudCover} %", style = st, maxLines = 1, softWrap = false)
             Spacer(modifier = Modifier.width(9.dp))
@@ -219,16 +221,18 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
 @Composable
 private fun PhraseAndPeak(feel: String, detail: String, band: ScoreBand, peak: PeakLabel?) {
     val base = androidx.compose.material3.LocalTextStyle.current
-    val feelStyle = base.merge(TextStyle(color = band.textColor(), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold))
-    val detailStyle = base.merge(TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium))
+    val tones = sceneTones()
+    val feelStyle = base.merge(TextStyle(color = tones.bandText(band), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold))
+    val detailStyle = base.merge(TextStyle(color = if (tones.light) tones.grey else Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium))
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         fun width(t: String, st: TextStyle): Dp = with(density) { measurer.measure(t, st, maxLines = 1, softWrap = false).size.width.toDp() }
         val title = peak?.let { tr("Pic") + " " + it.height }
         val mark = if (peak?.selected == true) TextDecoration.Underline else TextDecoration.None
-        val titleStyle = base.merge(TextStyle(color = Refonte.Accent, fontSize = 13.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.ExtraBold))
-        val whenStyle = base.merge(TextStyle(color = Color(0xFFB7C8D1), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold))
+        val peakInk = if (tones.light) tones.blue else Refonte.Accent
+        val titleStyle = base.merge(TextStyle(color = peakInk, fontSize = 13.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.ExtraBold))
+        val whenStyle = base.merge(TextStyle(color = if (tones.light) tones.grey else Color(0xFFB7C8D1), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold))
         val beside = peak != null && maxOf(width(feel, feelStyle), width(detail, detailStyle)) +
             maxOf(width("$title ›", titleStyle), width(peak.time, whenStyle)) + PEAK_GAP <= maxWidth
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -238,7 +242,7 @@ private fun PhraseAndPeak(feel: String, detail: String, band: ScoreBand, peak: P
                     Text(detail, maxLines = 1, overflow = TextOverflow.Ellipsis, style = detailStyle, modifier = Modifier.weight(1f))
                     if (peak != null && !beside) Text(
                         "$title ${peak.time} ›", maxLines = 1, softWrap = false,
-                        style = detailStyle.merge(TextStyle(color = Refonte.Accent, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, textDecoration = mark)),
+                        style = detailStyle.merge(TextStyle(color = peakInk, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, textDecoration = mark)),
                         modifier = Modifier.clickable(onClick = peak.onClick).padding(start = PEAK_GAP)
                     )
                 }
@@ -341,16 +345,17 @@ internal fun Day3DScene(
                 Text(tr("Meilleur : {0} h à {1} h", it.first, it.second), maxLines = 1,
                     style = TextStyle(color = Color.White, fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, shadow = inkShadow), modifier = Modifier.padding(top = 2.dp))
             }
+            val pill = scenePillColors()
             // Vert si les modèles s'accordent, orange, rouge ; un toucher les compare.
             val tone = when { hourly.modelSpread <= 0.0 -> Color(0xFF8EA3B0); hourly.modelSpread < 0.2 -> Color(0xFF2BD47A); hourly.modelSpread < MODELS_SPLIT_SPREAD -> Color(0xFFFF9A1F); else -> Color(0xFFFF5A55) }
             Row(
-                modifier = Modifier.clickable(onClick = onModels).padding(top = 4.dp, bottom = 5.dp, end = 5.dp).clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
+                modifier = Modifier.clickable(onClick = onModels).padding(top = 4.dp, bottom = 5.dp, end = 5.dp).clip(RoundedCornerShape(50)).background(pill.first)
                     .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(tone))
                 Spacer(modifier = Modifier.width(5.dp))
-                Text(tr("Modèles"), fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
+                Text(tr("Modèles"), fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = pill.second, maxLines = 1)
             }
             }
         }
@@ -435,27 +440,37 @@ private fun BuoyOnSea(b: BuoyReading, at: Offset, wPx: Float, hPx: Float, open: 
 /** « 2D | 3D | Carte » : la vue affichée est remplie. */
 @Composable
 private fun ViewChoice(choices: List<Pair<String, Boolean>>, onPick: (Int) -> Unit) = Row(
-    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xD90A1C2A)).border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(50)).padding(2.dp),
+    modifier = Modifier.clip(RoundedCornerShape(50)).background(if (isDarkSurfaceTheme()) Color(0xD90A1C2A) else Color(0xD9FFFFFF))
+        .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(50)).padding(2.dp),
     horizontalArrangement = Arrangement.spacedBy(1.dp)
 ) {
+    val light = !isDarkSurfaceTheme()
+    val filled = if (light) sceneTones().blue else Color(0xFF27C5E8)
+    val onFilled = if (light) Color.White else Color(0xFF04131B)
+    val idle = if (light) Color(0xFF0A2233) else Color(0xFFC3D0D8)
     choices.forEachIndexed { i, (label, on) ->
         Box(
-            modifier = Modifier.height(26.dp).widthIn(min = 34.dp).clip(RoundedCornerShape(50)).background(if (on) Color(0xFF27C5E8) else Color.Transparent)
+            modifier = Modifier.height(26.dp).widthIn(min = 34.dp).clip(RoundedCornerShape(50)).background(if (on) filled else Color.Transparent)
                 .clickable { onPick(i) }.padding(horizontal = 8.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(label, fontSize = 12.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Bold, color = if (on) Color(0xFF04131B) else Color(0xFFC3D0D8), maxLines = 1, softWrap = false)
+            Text(label, fontSize = 12.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Bold, color = if (on) onFilled else idle, maxLines = 1, softWrap = false)
         }
     }
 }
 
 @Composable
 private fun ScenePill(text: String, onClick: () -> Unit) = Text(
-    text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, softWrap = false,
-    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xAA08141F))
+    text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = scenePillColors().second, maxLines = 1, softWrap = false,
+    modifier = Modifier.clip(RoundedCornerShape(50)).background(scenePillColors().first)
         .border(1.dp, Color.White.copy(alpha = 0.33f), RoundedCornerShape(50))
         .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 4.dp)
 )
+
+/** Le fond et l'encre des pastilles posées sur l'image (Modèles, 2D, vue). */
+@Composable
+private fun scenePillColors(): Pair<Color, Color> =
+    if (isDarkSurfaceTheme()) Color(0xAA08141F) to Color.White else Color(0xD9FFFFFF) to Color(0xFF0A2233)
 
 /** Marge autour d'un bloc (dp) : elle agrandit la zone à toucher. */
 private const val BLOCK_PAD = 5
@@ -917,10 +932,11 @@ internal fun Day3DCurves(
 
 private const val SIDE_DP = 4
 
-/** Les couleurs sombres de la scène, même quand l'appli est en thème clair : les textes sont posés sur le ciel et sur un fond foncé. */
+/** En sombre, les couleurs de la scène ; en clair, le thème de l'appli reste (les textes posés sur l'image sont écrits en blanc). */
 @Composable
 internal fun SceneTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
+    if (!isDarkSurfaceTheme()) content()
+    else MaterialTheme(
         colorScheme = MaterialTheme.colorScheme.copy(surface = SCENE_CARD, onSurface = Color.White),
         typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content
     )

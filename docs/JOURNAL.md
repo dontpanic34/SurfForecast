@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Vue Nouveau en thème clair, variante A (1er janvier 2027)
+- Avant : seuls le fond et les favoris étaient clairs, tous les encarts restaient sombres (la scène forçait les couleurs du thème sombre).
+- Maintenant : Motivation (avec le pic), courbe des heures, semaine, boutons latéraux, pastilles et choix de vue suivent la maquette A ; couleurs de note et de vent assombries, légende de la petite bulle comprise. Le thème sombre ne change pas.
+- Couleurs réunies dans `SceneTones.kt`.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 px (2D et Carte) et 360 px, avec la houle réelle, **vent et ciel simulés**. Pas vu : téléphone, webcam avec sa colonne de boutons, 3D, autres écrans que la vue Nouveau.
+
 ## Profil : comparer les niveaux, version A (1er janvier 2027)
 - Codée d'après la maquette validée (choix et retraits : `DECISIONS.md`). `ProfilePage` (`SurferProfileUi.kt`), `LevelLadder` et `LevelPictures` (`LevelQuestionnaireUi.kt`) ; le bouton du questionnaire est fixé en bas par `PreferencesDialog.kt`.
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Tests et compilation (Android, web) réussis ; vu sur la version web à 412 et 360 px (sombre) avec des prévisions simulées. Pas vu : téléphone, thème clair, grand texte, autres langues.

@@ -245,8 +245,10 @@ private fun SpotTabs(
     val dark = isDarkSurfaceTheme()
     val ink = if (dark) Color.White else MaterialTheme.colorScheme.onBackground
     var menuOpen by remember { mutableStateOf(false) }
-    val idle = if (dark) Refonte.Grise else ink.copy(alpha = 0.6f)
-    val detail = if (dark) Color(0xFFC5D5DD) else ink.copy(alpha = 0.8f)
+    val tones = sceneTones()
+    val idle = if (dark) Refonte.Grise else tones.grey
+    val detail = if (dark) Color(0xFFC5D5DD) else ink
+    val underline = if (dark) Refonte.Souligne else tones.blue
     val rule = if (dark) Color(0x558FD8FF) else ink.copy(alpha = 0.22f)
     // Une place libre : on ne montre que les favoris et les « + » (maquette 05). Les places prises, le spot ouvert qui n'est pas
     // un favori est ajouté, actif, pour toujours voir où on est.
@@ -275,7 +277,7 @@ private fun SpotTabs(
                             modifier = Modifier.drawBehind {
                                 if (on) {
                                     val h = 2.5.dp.toPx()
-                                    drawRect(Refonte.Souligne, topLeft = Offset(0f, size.height + 1.dp.toPx()), size = Size(size.width, h))
+                                    drawRect(underline, topLeft = Offset(0f, size.height + 1.dp.toPx()), size = Size(size.width, h))
                                 }
                             }
                         )
@@ -321,15 +323,16 @@ internal const val CONDITIONS_HEADER_EXTRA_DP = 14
 /** « 5,0 m ▲ ONO 45 » sur une ligne ; vide (même hauteur) tant que la prévision n'est pas là. */
 @Composable
 private fun ConditionsLine(now: HeaderConditions?, windUnit: String, color: Color, k: Float) {
+    val tones = sceneTones()
     Row(modifier = Modifier.height(16.dp), verticalAlignment = Alignment.CenterVertically) {
         if (now == null) return@Row
         val hour = now.hour
         Text(
             formatDecimal(hour.shownHeight, 1, ',') + " m", fontSize = (12.5f * k).sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold,
-            maxLines = 1, softWrap = false, color = conditionBand(now.rating).textColor()
+            maxLines = 1, softWrap = false, color = tones.bandText(conditionBand(now.rating))
         )
         if (hour.shoreHeight == null) Text(" " + tr("large"), fontSize = (8.5f * k).sp, lineHeight = 15.sp, maxLines = 1, softWrap = false, color = color.copy(alpha = 0.7f))
-        val tint = windFeelColor(hour, now.facing, now.level)
+        val tint = tones.wind(windFeelColor(hour, now.facing, now.level))
         val angle = (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(hour.windDirectionStr)) + 180f) % 360f
         Canvas(modifier = Modifier.padding(horizontal = 3.dp * k).size(9.dp * k)) {
             val u = size.width / 24f
