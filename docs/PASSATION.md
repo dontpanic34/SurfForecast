@@ -71,7 +71,7 @@ Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien rela
 ## Maquette carte Europe (31 décembre)
 
 - 1er janvier : encart du pays refait (sans spot choisi « Meilleur en France », avec spot de référence « Reste à X » ou « Ça vaut le déplacement »). Attend son avis.
-- Sources et images : `docs/refonte-suite/europe/` ; demandes dans `DEMANDES.md`. Barre de temps à vitesses, choix houle / période / vent, échelle façon Surfline et chiffres au large fixes, spots repères avec leur chiffre sur la vue Europe, zoom x1 à x4, vue Atlantique, légende cachable et filtrée : faits dans la maquette, pas validés, rien de codé.
+- Sources et images : `docs/refonte-suite/europe/` ; demandes dans `DEMANDES.md`. Barre de temps à vitesses, choix houle / période / vent, échelle façon Surfline et chiffres au large fixes, spots repères avec leur chiffre sur la vue Europe, zoom x1 à x4, vue Atlantique, vrai vent sur la mer (vent.py), légende cachable et filtrée : faits dans la maquette, pas validés, rien de codé.
 - Reste : vrai vent sur la mer (`python3 vent.py` puis `node build.js`, hôtes `api.open-meteo.com` et `data.geopf.fr` autorisés) ; reposer les trois points « Proposé, sans réponse ».
 
 ## Secteurs et spots français (31 décembre)

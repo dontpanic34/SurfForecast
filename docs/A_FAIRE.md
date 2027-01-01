@@ -388,7 +388,6 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - **Vue 2D codée dans l'appli** (31 décembre, branche `claude/loving-archimedes-odjqrg`, PAS d'APK, pas vue sur téléphone) : bouton 2D / 3D, image fixe d'après l'heure choisie, personnage d'après la note de la personne, baigneurs si plat, beau, moins de 20 km/h et eau à 18 °C ou plus. Détail dans `docs/JOURNAL.md` de cette branche. Reste : l'APK, seulement sur son ordre ; le parapluie sans planche.
 
 ## Carte Europe (maquette)
-- Attend son avis sur les trois changements ; mettre le vrai vent sur la mer (`docs/refonte-suite/europe/vent.py`).
+- Attend son avis sur les trois changements ; vrai vent sur la mer mis le 1er janvier.
 - Questions sans réponse : toucher la mer pour lire les valeurs ; terre en gris avec frontières et villes ; fond OpenStreetMap.
 - Carte Europe : choisir avec lui les spots par niveau de zoom ; vue Espagne sans spots du nord.
-- Carte Europe : ajouter le vent à la vue Atlantique (quota Open-Meteo à attendre).

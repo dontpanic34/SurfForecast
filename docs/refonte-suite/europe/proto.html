@@ -92,9 +92,6 @@ const DIR=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","O
 // vraies prévisions Open-Meteo : houle du large sur une grille de 2°, vent et vagues aux spots
 const DATA=/*DATA*/;
 const NX=DATA.lons.length,NY=DATA.lats.length,NT=168,HG=[],UG=[],VG=[],PG=[],WS=[],WU=[],WV=[];
-// PROVISOIRE (tant que data.json n'a pas "wg") : vent sur la mer estimé depuis les spots ; juste près des côtes seulement
-if(!DATA.wg){const P=SPOTS.filter(o=>DATA.s[o[0]]);DATA.wg=[];for(const la of DATA.lats)for(const lo of DATA.lons){const w=P.map(o=>1/(((la-o[1])**2+(lo-o[2])**2)**1.5+.5)),S=[],D=[];
-for(let t=0;t<NT;t++){let u=0,v=0,m=0,n=0;P.forEach((o,i)=>{const d=DATA.s[o[0]],k=d[1][t];if(k==null)return;const a=d[2][t]*Math.PI/180;m+=k*w[i];u+=Math.sin(a)*w[i];v+=Math.cos(a)*w[i];n+=w[i]});S.push(n?m/n:0);D.push((Math.atan2(u,v)*180/Math.PI+360)%360)}DATA.wg.push([S,D])}}
 for(let t=0;t<NT;t++){const s=DATA.wg.map(c=>c[0][t]??0),a=DATA.wg.map(c=>((c[1][t]??0)+180)*Math.PI/180);WS.push(s);WU.push(a.map(Math.sin));WV.push(a.map(Math.cos))}
 for(let t=0;t<NT;t++){const h=new Array(NX*NY).fill(null),u=h.slice(),v=h.slice(),p=h.slice();
 DATA.g.forEach((c,i)=>{if(!c||c[0][t]==null)return;const a=(c[1][t]+180)*Math.PI/180;h[i]=c[0][t]/10;u[i]=Math.sin(a);v[i]=Math.cos(a);p[i]=c[2][t]});
@@ -102,7 +99,8 @@ DATA.g.forEach((c,i)=>{if(!c||c[0][t]==null)return;const a=(c[1][t]+180)*Math.PI
 for(let k=0;k<30&&h.includes(null);k++){const o=[h.slice(),u.slice(),v.slice(),p.slice()];for(let i=0;i<h.length;i++){if(o[0][i]!=null)continue;const x=i%NX,y=i/NX|0;let n=0,s=[0,0,0,0];for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,j=Y*NX+X;if(X<0||Y<0||X>=NX||Y>=NY||o[0][j]==null)continue;n++;for(let q=0;q<4;q++)s[q]+=o[q][j]}if(n){h[i]=s[0]/n;u[i]=s[1]/n;v[i]=s[2]/n;p[i]=s[3]/n}}}
 HG.push(h);UG.push(u);VG.push(v);PG.push(p)}
 const ATL=/*ATL*/;
-const AX=ATL.lons.length,AY=ATL.lats.length,AH=[],AU=[],AV=[],AP=[];
+const AX=ATL.lons.length,AY=ATL.lats.length,AH=[],AU=[],AV=[],AP=[],AWS=[],AWU=[],AWV=[];
+for(let t=0;t<56;t++){const a=ATL.w.map(c=>((c[1][t]??0)+180)*Math.PI/180);AWS.push(ATL.w.map(c=>c[0][t]??0));AWU.push(a.map(Math.sin));AWV.push(a.map(Math.cos))}
 for(let t=0;t<56;t++){const h=new Array(AX*AY).fill(null),u=h.slice(),v=h.slice(),p=h.slice();
 ATL.g.forEach((c,i)=>{if(!c||c[0][t]==null)return;const a=((c[1][t]??0)+180)*Math.PI/180;h[i]=c[0][t]/10;u[i]=Math.sin(a);v[i]=Math.cos(a);p[i]=c[2][t]??0});
 for(let k=0;k<40&&h.includes(null);k++){const o=[h.slice(),u.slice(),v.slice(),p.slice()];for(let i=0;i<h.length;i++){if(o[0][i]!=null)continue;const x=i%AX,y=i/AX|0;let n=0,m=[0,0,0,0];for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,j=Y*AX+X;if(X<0||Y<0||X>=AX||Y>=AY||o[0][j]==null)continue;n++;for(let q=0;q<4;q++)m[q]+=o[q][j]}if(n){h[i]=m[0]/n;u[i]=m[1]/n;v[i]=m[2]/n;p[i]=m[3]/n}}}
@@ -136,7 +134,7 @@ cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d
 periode:{name:"Période",unit:"s",fmt:v=>Math.round(v)+" s",val:(la,lo,t)=>atl()?ocean(AP,(a,b,c)=>sample(PG,a,b,c),la,lo,t):sample(PG,la,lo,t),
 stops:[0,4,6,7,8,9,10,11,12,13,14,15,16,18,20],
 cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff"},
-vent:{name:"Vent",unit:"km/h",fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>sample(WS,la,lo,t),
+vent:{name:"Vent",unit:"km/h",fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>atl()?ocean(AWS,(a,b,c)=>sample(WS,a,b,c),la,lo,t):sample(WS,la,lo,t),
 stops:[5,8,13,21,31,39,50,61,72,87,103,119],
 cols:"454545 489494 36dddd 2cd14b e4e417 eaac11 ed702a d32126 f600f5 9c1baf 64166f 320232"}};
 for(const k in MODES){const m=MODES[k];m.cols=m.cols.split(" ");m.rgb=m.cols.map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)))}
@@ -178,7 +176,7 @@ sw.width=W;sw.height=H;const q=sw.getContext("2d");q.imageSmoothingEnabled=true;
 q.globalCompositeOperation="destination-in";const Z=atl()?3:5,M=MASKS[Z],n=2**Z;q.drawImage(M.canvas,(M.x0/n-view.x)*scale()+W/2,(M.y0/n-view.y)*scale()+H/2,M.mw/256/n*scale(),M.mh/256/n*scale());
 // traits de houle
 q.globalCompositeOperation="source-atop";q.lineCap="round";q.lineWidth=1.4;
-for(const p of parts){const wind=mode=="vent",A=atl(),v=wind?sample(WS,p.lat,p.lon,t):A?ocean(AH,swell,p.lat,p.lon,t):swell(p.lat,p.lon,t),an=wind?Math.atan2(-sample(WV,p.lat,p.lon,t),sample(WU,p.lat,p.lon,t)):A?Math.atan2(-atlS(AV,p.lat,p.lon,t),atlS(AU,p.lat,p.lon,t)):heading(p.lat,p.lon,t),sp=(wind?v:(A?atlS(AP,p.lat,p.lon,t)*1.6:sample(PG,p.lat,p.lon,t)*3))*(playing?1.6:1)*dt;p.age+=dt*30;
+for(const p of parts){const wind=mode=="vent",A=atl(),v=wind?MODES.vent.val(p.lat,p.lon,t):A?ocean(AH,swell,p.lat,p.lon,t):swell(p.lat,p.lon,t),an=wind?(A?Math.atan2(-atlS(AWV,p.lat,p.lon,t),atlS(AWU,p.lat,p.lon,t)):Math.atan2(-sample(WV,p.lat,p.lon,t),sample(WU,p.lat,p.lon,t))):A?Math.atan2(-atlS(AV,p.lat,p.lon,t),atlS(AU,p.lat,p.lon,t)):heading(p.lat,p.lon,t),sp=(wind?v:(A?atlS(AP,p.lat,p.lon,t)*1.6:sample(PG,p.lat,p.lon,t)*3))*(playing?1.6:1)*dt;p.age+=dt*30;
 let[x,y]=toScreen(p.lat,p.lon);x+=Math.cos(an)*sp;y+=Math.sin(an)*sp;p.lon=lonOf(view.x+(x-W/2)/scale());p.lat=latOf(view.y+(y-H/2)/scale());
 if(p.age>90||x<-20||y<-20||x>W+20||y>H+20){p.age=Math.random()*20;p.lon=lonOf(view.x+(Math.random()-.5)*W/scale());p.lat=latOf(view.y+(Math.random()-.5)*H/scale());continue}
 const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos(an),cy=Math.sin(an);q.strokeStyle=`rgba(255,255,255,${a})`;q.beginPath();if(wind){const n=4+Math.min(v,60)/5;q.moveTo(x-cx*n,y-cy*n);q.lineTo(x,y)}else{q.moveTo(x-cy*l,y+cx*l);q.quadraticCurveTo(x+cx*l*.55,y+cy*l*.55,x+cy*l,y-cx*l)}q.stroke()}
@@ -206,7 +204,7 @@ if(n==2){const c=CENTERS[loin?s[5]:country()];return fly(wx(c[1]),wy(c[0]),c[2])
 if(n==4)return goRegion(s);fly(wx(s[2])-60/(256*2**7.8),wy(s[1]),7.8)}
 function ui(){const niveau=atl()?0:step();[...$("zoom").children].forEach((b,i)=>b.classList.toggle("on",i==niveau));const lv=level(),t=day*24+hour,title=atl()?"Atlantique":lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
 const key=[lv,title,day,hr,playing,niveau].join();if(key==uiKey)return;uiKey=key;
-$("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";$("modes").children[2].style.display=atl()?"none":"";$("mode").style.visibility=lv?"hidden":"visible";if(lv)$("modes").style.display="none";
+$("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";$("mode").style.visibility=lv?"hidden":"visible";if(lv)$("modes").style.display="none";
 [...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
 $("when").textContent=DAYS[day]+" · "+hr+" h";
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
@@ -233,7 +231,7 @@ if(!lv&&legOuverte&&tick++%12==0)couleursVisibles(t);
 ui();rangee();requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
 const HOME=()=>fly(wx(-9),wy(42),4.6);
-const OCEAN=()=>{if(mode=="vent"){mode="houle";legend();vues=""}fly(wx(-37),wy(35),2.85)};
+const OCEAN=()=>fly(wx(-37),wy(35),2.85);
 const CENTERS={France:[46,-2.7,6.7],Espagne:[40.2,-5.3,6],Portugal:[39.3,-9.3,6.7],Maroc:[32.5,-8.4,6.3]};
 $("back").onclick=()=>{$("sheet").style.display="none";if(level()==2){const c=CENTERS[country()];fly(wx(c[1]),wy(c[0]),c[2])}else if(level()==1)HOME();else OCEAN()};
 $("close").onclick=()=>{$("sheet").style.display="none";HOME()};
