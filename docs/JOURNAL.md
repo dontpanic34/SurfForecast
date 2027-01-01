@@ -2,6 +2,10 @@
 
 
 
+
+## 1er janvier 2027, nuit : l'angle de la vue du ciel, Montalivet seulement
+- L'APK 1.0.1033 l'applique à tous les spots, contre la consigne du propriétaire (« La vue ciel concerne juste Montalivet »). Et l'angle était à l'envers (erreur dans la consigne). Corrigés dans `mer3d.html` et `app.py` : les autres spots retrouvent leur vue, Montalivet a la vue choisie (village à gauche, forêt derrière). Pas encore en APK.
+
 ## 1er janvier 2027, nuit : taille au bord hors de France
 - Demande du propriétaire : la houle au bord dans « Où surfer ? », pas celle du large. Même calcul que la France essayé pour les 139 spots étrangers : **1 retenu, Somo** ; 138 gardent « large » (129 hors de toute source utilisable, 9 où le modèle est trop grossier ou contredit par un second modèle). Détail : `docs/TAILLE_AU_BORD_ETRANGER.md`.
 - Somo : orientation corrigée, 350° au lieu de 20° (ESA WorldCover) ; son vent offshore et sa note changent un peu.

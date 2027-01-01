@@ -101,9 +101,9 @@ mer=rep(mer,"a=VUES[i][1](),b=VUES[i+1][1]()","a=vueDe(i),b=vueDe(i+1)")
 mer=rep(mer,"(DECAL[villeK]||0)","((YEUX[villeK]||[0])[0])")
 # Vue du ciel : la côte file vers le haut à gauche (tour 1,4), le village et la forêt derrière. Quand la scène est basse, l'horizon
 # remonte (VUES[0][4] de 120 à 212 unités de haut sur 398 de large, jusqu'à -200 à 150) pour garder le front de mer. Le doigt pivote.
-mer=rep(mer,"const YEUX=","let enHaut=false;const TOUR=1.4,YEUX=")
-mer=rep(mer,"const v=VUES[j][1](),y=YEUX[villeK];","const v=VUES[j][1](),y=YEUX[villeK];if(j===0)v[4]=-200+320*Math.min(1,Math.max(0,(innerHeight*398/Math.max(60,innerWidth)-150)/62));")
-mer=rep(mer,"if(za>.5)tourV=Math.round(tour/6.28319)*6.28319;","{const ciel=za<=.5;if(!ciel)tourV=Math.round(tour/6.28319)*6.28319;else if(!enHaut)tourV=Math.round(tour/6.28319)*6.28319+TOUR;enHaut=ciel;}")
+mer=rep(mer,"const YEUX=","let enHaut=false;const TOUR=-1.4,YEUX=")
+mer=rep(mer,"const v=VUES[j][1](),y=YEUX[villeK];","const v=VUES[j][1](),y=YEUX[villeK];if(j===0&&villeK==='montalivet')v[4]=-200+320*Math.min(1,Math.max(0,(innerHeight*398/Math.max(60,innerWidth)-150)/62));")
+mer=rep(mer,"if(za>.5)tourV=Math.round(tour/6.28319)*6.28319;","{const ciel=za<=.5&&(villeK||true);if(!ciel)tourV=Math.round(tour/6.28319)*6.28319;else if(enHaut!==ciel)tourV=Math.round(tour/6.28319)*6.28319+(villeK==='montalivet'?TOUR:0);enHaut=ciel;}")
 fin='''let lastT=0,som=0,nb=0,n=0,calme=0,plafond=1;
 function cale(){shown=hour;houle=at(HO,shown);periode=at(PE,shown);vents1=wind.slice();}
 // La journée de l'appli. Nouveau jour ou nouveau spot : on s'y met d'un coup, sinon tout glisse en douceur.
