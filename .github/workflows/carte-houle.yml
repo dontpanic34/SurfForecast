@@ -1,0 +1,37 @@
+# Carte « Où surfer » : fabrique quatre fois par jour les petits fichiers communs de houle et de vent (scripts/carte/carte.py).
+#
+# PAS ENCORE ACTIF. GitHub ne lance une tâche planifiée que si ce fichier est sur la branche par défaut (main), ce qui demande l'accord du
+# propriétaire. À activer : copier ce fichier et le dossier scripts/carte sur main, lancer la tâche une fois à la main (Actions, « Carte de
+# houle », Run workflow), vérifier la branche « carte », puis mettre son adresse dans WhereMapSource.FILES_URL et publier l'appli.
+#
+# Les fichiers vont sur une branche à part, « carte », qui ne garde qu'un seul commit : le dépôt ne grossit pas.
+name: Carte de houle
+
+on:
+  schedule:
+    # Après l'arrivée des modèles de 0 h, 6 h, 12 h et 18 h (heure UTC), loin des heures pleines.
+    - cron: "47 2,8,14,20 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carte-houle
+
+jobs:
+  carte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever la houle et le vent
+        run: python3 scripts/carte/carte.py "$RUNNER_TEMP/carte"
+      - name: Publier sur la branche carte (un seul commit)
+        run: |
+          cd "$RUNNER_TEMP/carte"
+          echo "Fichiers de la carte « Où surfer », fabriqués par scripts/carte/carte.py. Prévisions : Open-Meteo.com (CC BY 4.0), arrondies et moyennées." > LISEZ-MOI.txt
+          git init -q -b carte
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Carte de houle"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" carte

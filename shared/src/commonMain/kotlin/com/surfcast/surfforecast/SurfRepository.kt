@@ -1125,7 +1125,9 @@ class SurfRepository(
         allWindModels: Boolean = false,
         today: LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault()),
         config: ForecastEngineConfig = ForecastEngineConfig(),
-        shareKm: Double = 0.0
+        shareKm: Double = 0.0,
+        // Modèles de vent demandés en plus, montrés seuls sur la carte « Où surfer » : ils n'entrent pas dans la moyenne.
+        extraWind: List<Pair<String, String>> = emptyList()
     ): List<List<HourlyUiModel>?> = withContext(Dispatchers.Default) {
         val groups = mutableListOf<MutableList<Int>>()
         points.forEachIndexed { i, p ->
@@ -1162,7 +1164,7 @@ class SurfRepository(
                 val c = async {
                     if (!allWindModels) null else scanGet(
                         "https://api.open-meteo.com/v1/forecast?latitude=$wxLats&longitude=$wxLons" +
-                            "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${SCAN_WIND_MODELS.joinToString(",") { it.second }}" +
+                            "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${(SCAN_WIND_MODELS + extraWind).joinToString(",") { it.second }}" +
                             "&forecast_days=$days&timezone=auto"
                     )
                 }
@@ -1176,7 +1178,7 @@ class SurfRepository(
                     val marine = marineList?.getOrNull(position++)?.get("hourly") as? JsonObject
                     if (marine != null && wx != null) result[index] = runCatching {
                         val hours = scanHours(marine, wx, models, config, today)
-                        if (wind != null) withWindConsensus(hours, wind, today) else hours
+                        if (wind != null) withWindConsensus(hours, wind, today, extraWind) else hours
                     }.getOrNull()?.takeIf { it.isNotEmpty() }
                 }
             }
@@ -1226,33 +1228,36 @@ class SurfRepository(
                 temperature = wx.optArray("temperature_2m").doubleAt(j)?.roundToInt() ?: 0,
                 cloudCover = wx.optArray("cloudcover").doubleAt(j)?.roundToInt() ?: 0,
                 windGustKmh = (wx.optArray("wind_gusts_10m").doubleAt(j) ?: speed).roundToInt(), windSource = "Open-Meteo",
+                waveVoices = data.voices.getOrElse(k) { emptyList() },
                 sea = sea
             )
         }
     }
 
     /** Remplace le vent d'un relevé par le consensus de l'écran principal ; une heure qu'aucun modèle ne couvre garde le sien. */
-    internal fun withWindConsensus(hours: List<HourlyUiModel>, wind: JsonObject, today: LocalDate): List<HourlyUiModel> {
+    internal fun withWindConsensus(hours: List<HourlyUiModel>, wind: JsonObject, today: LocalDate, extraWind: List<Pair<String, String>> = emptyList()): List<HourlyUiModel> {
         val times = wind["time"]?.jsonArray ?: return hours
         val index = times.indices.associateBy { LocalDateTime.parse(times[it].jsonPrimitive.content) }
         val shortEnd = today.plus(2, DateTimeUnit.DAY)
-        val columns = SCAN_WIND_MODELS.map { (label, id) ->
+        val columns = (SCAN_WIND_MODELS + extraWind).map { (label, id) ->
             Triple(label, wind.optArray("wind_speed_10m_$id"), wind.optArray("wind_direction_10m_$id") to wind.optArray("wind_gusts_10m_$id"))
         }
         return hours.map { hour ->
             val i = index[hour.rawTime] ?: return@map hour
-            val consensus = windConsensus(columns.mapNotNull { (label, speeds, rest) ->
+            val voices = columns.mapNotNull { (label, speeds, rest) ->
                 // AROME et AROME HD : aujourd'hui et demain seulement, comme sur l'écran principal.
                 if (label.startsWith("AROME") && hour.rawTime.date >= shortEnd) return@mapNotNull null
                 val speed = speeds.doubleAt(i) ?: return@mapNotNull null
                 val dir = rest.first.doubleAt(i) ?: return@mapNotNull null
                 WindVoiceIn(label, speed, dir, rest.second.doubleAt(i) ?: speed)
-            }) ?: return@map hour
+            }
+            val consensus = windConsensus(voices.filter { v -> extraWind.none { it.first == v.label } }) ?: return@map hour
             hour.copy(
                 windSpeedKmh = consensus.speed.roundToInt(),
                 windGustKmh = maxOf(consensus.gust, consensus.speed).roundToInt(),
                 windDirectionStr = getCardinalDirection(consensus.dir),
-                windSource = consensus.source
+                windSource = consensus.source,
+                windVoiceList = voices.map { ModelVoice(it.label, it.speed, direction = it.dir.toFloat()) }
             )
         }
     }

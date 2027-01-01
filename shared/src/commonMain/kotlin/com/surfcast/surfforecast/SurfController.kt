@@ -1037,35 +1037,41 @@ class SurfController(
         prefs.putString("surfed_ask_dismissed", surfedAskDismissed)
     }
 
-    // « Où surfer ? » : le rayon choisi, l'état du dernier calcul et le calcul en cours.
-    var whereRadius by mutableStateOf(prefs.getInt("where_radius", WhereToSurf.DEFAULT_RADIUS))
+    // Carte « Où surfer ? » : la semaine de chaque spot montré, avec le chiffre de chaque modèle, gardée 30 min.
+    private val mapScans = mutableStateMapOf<String, Pair<Long, List<HourlyUiModel>>>()
+    private val mapScansPending = mutableSetOf<String>()
+    var mapScansFailed by mutableStateOf(false)
         private set
-    var whereState by mutableStateOf<WhereState>(WhereState.Idle)
-        private set
-    private var whereJob: Job? = null
 
-    /**
-     * Cherche où surfer autour de [spotName] dans [radiusKm] : les prévisions de spots du catalogue (un appel groupé), notées comme les
-     * étoiles de la vue semaine. [homeStars] = les étoiles d'ici, celles de la vue semaine, pour savoir si ailleurs vaut le déplacement.
-     */
-    fun loadWhereToSurf(radiusKm: Int, spotName: String, homeStars: Map<LocalDate, Float?>) {
-        val home = SurfDatabase.findSpotByName(spotName) ?: return
-        whereRadius = radiusKm
-        prefs.putInt("where_radius", radiusKm)
-        whereJob?.cancel()
-        whereState = WhereState.Loading(radiusKm)
-        whereJob = scope.launch {
-            val spots = WhereToSurf.spotsAround(home.latitude, home.longitude, radiusKm, home.name).map { it.copy(facing = facingFor(it.name)) }
-            val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }, allWindModels = true, config = engineConfig) }.getOrNull()
-            ensureActive()
-            val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to ShoreSize.apply(spot.name, it) } }
-            if (scans.isEmpty() && spots.isNotEmpty()) {
-                whereState = WhereState.Failed("Pas de réseau : impossible de comparer les spots pour le moment.")
-                return@launch
+    fun mapHours(name: String): List<HourlyUiModel>? = mapScans[name]?.second
+
+    /** Charge la semaine de spots du catalogue pour la carte « Où surfer ? » ; même calcul que l'écran principal. */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    fun loadMapSpots(names: List<String>) {
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        val wanted = names.distinct()
+            .filter { it !in mapScansPending && mapScans[it]?.let { s -> nowMs - s.first > SPOT_SCAN_MS } != false }
+            .mapNotNull { name -> SurfDatabase.findSpotByName(name)?.copy(name = name) }
+        if (wanted.isEmpty()) return
+        mapScansPending.addAll(wanted.map { it.name })
+        scope.launch {
+            try {
+                for (batch in shareScanPoints(wanted).chunked(SPOT_SCAN_BATCH)) {
+                    val members = batch.flatten()
+                    val fetched = runCatching {
+                        repository.fetchRegionScan(
+                            members.map { it.latitude to it.longitude }, allWindModels = true, config = engineConfig,
+                            shareKm = SPOT_SHARE_KM, extraWind = listOf("ICON" to "icon_seamless")
+                        )
+                    }.getOrNull()
+                    mapScansFailed = fetched?.any { it != null } != true
+                    members.forEachIndexed { i, spot ->
+                        fetched?.getOrNull(i)?.let { mapScans[spot.name] = nowMs to ShoreSize.apply(spot.name, MyPeaks.adjust(spot.name, it)) }
+                    }
+                }
+            } finally {
+                mapScansPending.removeAll(wanted.map { it.name }.toSet())
             }
-            val homeHours = (_uiState.value as? SurfUiState.Success)?.hourlyForecast.orEmpty()
-            val homeSpot = ScanSpot(home.name, "ici", "", home.latitude, home.longitude, facingFor(home.name), 0)
-            whereState = WhereState.Ready(WhereToSurf.analyse(radiusKm, homeStars, scans, if (homeHours.isEmpty()) null else homeSpot to homeHours))
         }
     }
 

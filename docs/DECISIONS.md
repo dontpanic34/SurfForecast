@@ -11,6 +11,15 @@
 - Plus aucune parenthèse dans les noms affichés ; les noms enregistrés ne changent pas.
 - Choix de l'assistant, à confirmer : « meilleur » = le meilleur du secteur ouvert (aucun quand tout est trop gros ou sans note) ; points gris pour les spots des secteurs non chargés ; une croix sous la flèche de droite pour fermer (absente de la maquette) ; en feuille plein écran, toucher une ligne redescend à la moitié pour voir le zoom ; la fiche ne dit pas « offshore / onshore ».
 
+## 1er janvier 2027 : « Où surfer ? », la carte de houle
+- Maquette `docs/refonte-suite/europe/` (branche des documents) validée par le propriétaire, avec le choix du spot : x0,5 Atlantique, x1 Europe, x2 façade, x3 secteur ; houle, période ou vent. Un toucher renseigne, il ne zoome pas. La carte se rouvre où on l'avait laissée.
+- Décisions du propriétaire : les chiffres des spots viennent de `shownHeight`, comme partout (« large » écrit quand la part au bord n'est pas sûre) ; la carte s'ouvre sur la moyenne des modèles, les modèles seuls restent au choix.
+- Aucun téléphone ne télécharge la grille point par point : huit petits fichiers communs, refaits quatre fois par jour, sur une branche `carte` à un seul commit. **Pas activé** : la mise sur `main` attend l'accord du propriétaire (voir `A_FAIRE.md`). En attendant, exemple embarqué, signalé à l'écran (« Exemple : houle du 31 décembre »).
+- Photos : ESA WorldCover 2021 (Sentinel-2), licence CC BY 4.0, embarquées, mention affichée. Les photos IGN ne sont demandées qu'en France, au x3.
+- GFS donne 0 m sur ses cases de terre : on prend la case de mer voisine.
+- Choix de l'assistant : spot de référence = celui ouvert dans l'appli, s'il est dans le pays affiché ; Hossegor remplace Capbreton parmi les repères ; au x3, tous les spots du secteur, et ceux trop serrés attendent un zoom plus fort ; toucher un spot ouvre un encart qui mène à sa prévision ; un fichier de plus de 36 h est refusé ; sans fichier, la carte le dit et garde photos et spots.
+- Disparaît de l'ancien écran : rayons 50 à 500 km et ligne « Depuis… », carte NASA avec cercle et maison, réponse du jour, pastilles des 7 jours avec étoiles ici et ailleurs, « Pas la peine de bouger », distance et temps de route, meilleure heure et raison détaillée, ligne « chez toi », avertissement de fiabilité à 3-4 jours. Restent : le point orange et ses seuils, le classement (top 5), le conseil du coin en plus court.
+
 ## 1er janvier 2027 : tempête, mer totale au large
 - Accordé par le propriétaire (« oui corrige ») : quand la houle seule s'effondre parce que le modèle range la mer en « mer du vent », « Large » et la note prennent la mer totale (hauteur, période et direction ensemble).
 - Règle choisie par l'assistant (`OffshoreSea.kt`, `totalSeaShare`), la même partout où la houle est lue, modèle par modèle, avant la moyenne. Part de mer totale = trois rampes multipliées : mer totale de 2 à 3 m ; mer totale x période moyenne de la mer du vent de 16 à 24 ; mer du vent / mer totale de 25 à 50 %.

@@ -17,6 +17,16 @@
 - Appels Open-Meteo : seuls le secteur ouvert et les favoris (2 jours, gardés 30 min ; un secteur seulement traversé en glissant n'est pas demandé). Poids estimé, favoris en plus (environ 6 chacun au plus) : Nord-Médoc 42, Sud-Médoc 36, Le Bassin 53, Nord-Landes 69, Sud-Landes 103, Le BAB 82, Sud Pays basque 75. La page « Spots » garde son relevé de 4 spots par tuile.
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Tests web réussis ; vu sur la version web à 412 et 360 px avec la houle réelle, **vent et ciel simulés** (quota Open-Meteo de la machine épuisé). Pas vu : téléphone, geste à deux doigts, glissement au doigt de la liste, thème clair, jour avec un meilleur spot (losange).
 
+## « Où surfer ? » devient une carte de houle (1er janvier 2027)
+- Nouvel écran (`WhereMap*.kt`, `SeaGrid.kt`) à la place de `WhereToSurfDialog` et `WhereToSurfMap`, retirés. Ce qui disparaît et les choix : `DECISIONS.md`.
+- Le chevron d'un secteur d'Aquitaine ouvre la carte du secteur (`openSector`) ; ailleurs, le zoom x3.
+- Spots : mêmes chiffres, étoiles et vent que le reste de l'appli, chargés selon ce qui est à l'écran (30 minutes de cache), avec le vent ICON en plus pour le choix du modèle (hors de la moyenne).
+- Fichiers de houle : `scripts/carte/carte.py` et `carte-houle.yml`, écrits, **pas activés** ; l'appli lit un exemple embarqué. Poids ajouté à l’appli : environ 4,3 Mo (photos et exemple).
+- Retiré avec l'ancien écran : le code mort de la page Semaine (`weekExtras`, `weekStarsHolder`).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px avec de fausses prévisions. Pas vu : téléphone, pincement au doigt.
+- `carte.py` essayé en entier le 1er janvier avec la vraie mer et un vent simulé (quota du jour épuisé) : huit fichiers de 93 à 139 Ko (41 à 55 Ko une fois compressés), relus par l'appli.
+- Fluidité : calcul d'une heure de houle en 3 ms environ sur ordinateur. La lecture tourne à 17 images par seconde dans le navigateur d'essai, sans carte graphique : à juger sur téléphone.
+
 ## Favoris en haut : les conditions de maintenant (1er janvier 2027)
 - Sous le nom de chaque favori, l'heure en cours remplace « ce soir » (20 h), à la demande du propriétaire.
 - État : sur `claude/refonte`, pas en APK, pas en ligne.

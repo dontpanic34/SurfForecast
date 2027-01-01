@@ -105,9 +105,8 @@ fun MainScreen(
     var showSpotDialog by remember { mutableStateOf(false) }
     var showPreferencesDialog by remember { mutableStateOf(false) }
     var showSessionLogDialog by remember { mutableStateOf(false) }
-    // « Où surfer ? » : l'écran ouvert, et les étoiles de la vue semaine d'ici (posées à chaque dessin, lues à l'ouverture).
+    // « Où surfer ? » : la carte est ouverte.
     var showWhereToSurf by remember { mutableStateOf(false) }
-    val weekStarsHolder = remember { arrayOf<Map<LocalDate, Float?>>(emptyMap()) }
     // Le point orange de « Où surfer ? » (calculé avec la semaine), repris dans le choix du spot.
     val whereDotHolder = remember { booleanArrayOf(false) }
     var showAddPeak by remember { mutableStateOf(false) }
@@ -231,23 +230,19 @@ fun MainScreen(
         )
     }
 
-    if (showWhereToSurf) {
-        val whereName = (uiState as? SurfUiState.Success)?.spotName
-        val whereHome = whereName?.let { SurfDatabase.findSpotByName(it) }
-        if (whereName == null || whereHome == null) {
-            showWhereToSurf = false
-        } else {
-            LaunchedEffect(whereName) { viewModel.loadWhereToSurf(viewModel.whereRadius, whereName, weekStarsHolder[0]) }
-            WhereToSurfDialog(
-                homeName = whereName, homeLat = whereHome.latitude, homeLon = whereHome.longitude,
-                radiusKm = viewModel.whereRadius, state = viewModel.whereState,
-                onRadius = { viewModel.loadWhereToSurf(it, whereName, weekStarsHolder[0]) },
-                onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, whereName, weekStarsHolder[0]) },
-                onPickSpot = { viewModel.openSpot(it); showWhereToSurf = false },
-                onDismiss = { showWhereToSurf = false }
-            )
-        }
-    }
+    if (showWhereToSurf) WhereMapPage(
+        prefs = viewModel.settings,
+        homeSpot = (uiState as? SurfUiState.Success)?.spotName,
+        favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull(),
+        windUnit = viewModel.windUnit,
+        hoursOf = viewModel::mapHours,
+        facingOf = viewModel::facingFor,
+        spotsFailed = viewModel.mapScansFailed,
+        onLoadSpots = viewModel::loadMapSpots,
+        onOpenSpot = { viewModel.openSpot(it); showWhereToSurf = false },
+        onSearch = { showWhereToSurf = false; showSpotDialog = true },
+        onClose = { showWhereToSurf = false }
+    )
 
     // La carte d'un secteur ouverte par openSector (depuis « Où surfer ? » par exemple), par-dessus le reste.
     SectorRequestHost(
@@ -655,7 +650,6 @@ fun MainScreen(
                             )?.let { sc -> starsForScore(sc, 0) }
                         }
 
-                        weekStarsHolder[0] = availableDates.zip(dailyStars).toMap()
 
                         // Libellé du jour : celui de la note du jour. Les cas à part (trop gros, trop petit, challengeant, trop de
                         // vent) gardent leur nom quand c'est le cas de la meilleure heure.
@@ -964,41 +958,6 @@ fun MainScreen(
                                             spotName = state.spotName,
                                             onOpenProfile = { preferencesStartPage = "profileQuiz"; showPreferencesDialog = true },
                                             onOpenModelSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
-                                            onOpenWhereToSurf = { showWhereToSurf = true },
-                                            weekExtras = {
-                                                val home = SurfDatabase.findSpotByName(state.spotName)
-                                                if (home != null) {
-                                                    LaunchedEffect(state.spotName) { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) }
-                                                    Surface(
-                                                        color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(16.dp),
-                                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                                                    ) {
-                                                        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-                                                            WhereToSurfPanel(
-                                                                homeName = state.spotName, homeLat = home.latitude, homeLon = home.longitude,
-                                                                radiusKm = viewModel.whereRadius, state = viewModel.whereState,
-                                                                onRadius = { viewModel.loadWhereToSurf(it, state.spotName, weekStarsHolder[0]) },
-                                                                onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) },
-                                                                onPickSpot = { viewModel.openSpot(it); SkyGraphSettings.simpleTab = "day" },
-                                                                onDismiss = null,
-                                                                title = "Où surfer cette semaine ?",
-                                                                extra = {
-                                                                    // La vue satellite du spot, depuis la page Semaine.
-                                                                    Row(
-                                                                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
-                                                                            .clickable { showSatellite = true }.padding(horizontal = 10.dp, vertical = 6.dp),
-                                                                        verticalAlignment = Alignment.CenterVertically
-                                                                    ) {
-                                                                        SatelliteIcon(color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(16.dp))
-                                                                        Spacer(Modifier.width(6.dp))
-                                                                        Text(tr("Satellite"), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                                                                    }
-                                                                }
-                                                            )
-                                                        }
-                                                    }
-                                                }
-                                            },
                                             afterTimeline = bestInfo,
                                             hoursForSelectedDay = hoursForSelectedDay,
                                             dailyTideInfo = dailyTide,
@@ -1308,8 +1267,6 @@ fun DynamicCardsSection(
     afterTimeline: @Composable () -> Unit,
     onOpenProfile: () -> Unit = {},
     onOpenModelSettings: () -> Unit = {},
-    onOpenWhereToSurf: (() -> Unit)? = null,
-    weekExtras: @Composable () -> Unit = {},
     // La colonne de boutons (accueil en 3D) : à droite de la webcam, sinon sur la scène.
     camRail: @Composable () -> Unit = {},
     hoursForSelectedDay: List<HourlyUiModel>,
@@ -1540,7 +1497,6 @@ fun DynamicCardsSection(
                                 toleranceLabel = null
                             )
                             // Simple, page Semaine : « Où surfer cette semaine ? » sous la semaine (il n'y a pas de webcam, il y a la place).
-                            if (SkyGraphSettings.simpleView) weekExtras()
                         }
                         "dailyTimeline" -> {
                             Spacer(modifier = Modifier.height(4.dp))
