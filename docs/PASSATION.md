@@ -206,3 +206,5 @@ Sous-pages des réglages codées (sources en résumés B), sur claude/refonte. T
 Bande sous l'image codée (SceneBand.kt) sur claude/refonte (3f982cd), plus de pic de houle ni de blocs déplaçables ; pas d'APK ni en ligne, pas essayé sur téléphone ni en 3D.
 
 APK 1.0.1032 (1er janvier 2027, soir) : toute la refonte est sur `unified` (0a1474b7). Site `web` inchangé. On attend les retours du propriétaire sur téléphone.
+
+APK 1.0.1033 (1er janvier 2027) sur `unified` (6d63d457), site `web` inchangé. Retours téléphone attendus. Houle au bord hors de France : abandonnée pour l'instant, « large » suffit.
