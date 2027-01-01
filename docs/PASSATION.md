@@ -72,13 +72,13 @@ Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien rela
 
 - 31 décembre : la taille selon la marée par spot est abandonnée par le propriétaire ; ne plus la proposer.
 
-- Carte Europe, 1er janvier : refonte en pastilles (réduites ensuite ; traits animés retirés, zooms et choix de carte dans la barre du bas ; contours des zones de houle, sans pastilles au large en mode Houle) sur l’image du propriétaire (détail en fin de `DEMANDES.md`), à valider.
+- Carte Europe, 1er janvier : dix demandes appliquées dans la maquette (contours sur les trois cartes, bulle en touchant un chiffre, textes sans pastille, choix du modèle, quatre zooms, « maintenant », passage automatique à l’Atlantique), détail en fin de `DEMANDES.md`. À valider, rien de codé dans l’appli. Données : `modeles.py`.
 - 1er janvier : essai des fonds fins arrêté par le propriétaire (non concluant), ne pas le relancer.
 
 ## Maquette carte Europe (31 décembre)
 
 - 1er janvier : encart du pays refait (sans spot choisi « Meilleur en France », avec spot de référence « Reste à X » ou « Ça vaut le déplacement »). Attend son avis.
-- Sources et images : `docs/refonte-suite/europe/` ; demandes dans `DEMANDES.md`. Barre de temps à vitesses, choix houle / période / vent, échelle façon Surfline et chiffres au large fixes, spots repères avec leur chiffre sur la vue Europe, zoom x1 à x4, vue Atlantique, vrai vent sur la mer (vent.py), légende cachable et filtrée : faits dans la maquette, pas validés, rien de codé.
+- Sources et images : `docs/refonte-suite/europe/` ; demandes dans `DEMANDES.md`. Barre de temps à vitesses, choix houle / période / vent, échelle façon Surfline, contours, spots repères avec leur chiffre sur la vue Europe, zooms x0,5 à x3, vrai vent sur la mer, modèle au choix (modeles.py), légende cachable et filtrée : faits dans la maquette, pas validés, rien de codé.
 - Reste : vrai vent sur la mer (`python3 vent.py` puis `node build.js`, hôtes `api.open-meteo.com` et `data.geopf.fr` autorisés) ; reposer les trois points « Proposé, sans réponse ».
 
 ## Secteurs et spots français (31 décembre)

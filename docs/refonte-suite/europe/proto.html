@@ -8,9 +8,9 @@ html,body{height:100%;background:#08141c;color:#fff;overflow:hidden}
 #app{position:relative;max-width:430px;height:100%;margin:0 auto;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 button{background:none;border:0;color:inherit;cursor:pointer}
-#top{position:absolute;left:0;right:0;top:0;padding:10px 6px 22px;background:linear-gradient(#08141cf5 70%,#08141c00);pointer-events:none}
+#top{position:absolute;left:0;right:0;top:0;padding:10px 6px 14px;background:linear-gradient(#08141cf5 70%,#08141c00);pointer-events:none}
 #top button{pointer-events:auto}
-#bar{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;justify-items:center;padding:0 4px;height:40px}
+#bar{display:grid;grid-template-columns:84px 1fr 84px;align-items:start;justify-items:center;padding:0 4px;height:58px}
 #bar button{width:36px;height:36px;font-size:24px;font-weight:700}
 #back{justify-self:start}
 #droite{display:flex;gap:10px;justify-self:end}
@@ -25,7 +25,7 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #days button.on span{top:5px}
 #days button u,#days button s,#days button b{display:none;text-decoration:none}
 #days button.on u{display:block;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(#0e6f82,#0a4256)}
-#days button.on s{display:block;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#27c5e8}
+#days button.on s{display:block;top:24px;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#27c5e8}
 #days button.on b{display:block;bottom:4px;transform:translateX(-50%);font-size:10px;font-weight:500;color:#9fb0bb}
 .panel{background:#0a1c2af0;border:1px solid #2a5566;border-radius:14px}
 #bottom{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
@@ -39,8 +39,8 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #modebtn{background:#0e6f82;border-color:#8FD8FF;color:#fff}
 #modes{position:absolute;right:0;bottom:calc(100% + 14px);display:none;flex-direction:column;gap:4px}
 #modes button.on{display:none}
-#legbtn{position:absolute;left:0;top:64px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 5px;font-size:12px;font-weight:700;border-radius:10px 0 0 10px}
-#legend{position:absolute;left:8px;top:64px;display:none;flex-direction:column;align-items:flex-start;gap:3px;font-size:11px;font-weight:800;text-shadow:0 1px 3px #000,0 0 4px #000}
+#legbtn{position:absolute;left:0;top:86px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 5px;font-size:12px;font-weight:700;border-radius:10px 0 0 10px}
+#legend{position:absolute;left:8px;top:86px;display:none;flex-direction:column;align-items:flex-start;gap:3px;font-size:11px;font-weight:800;text-shadow:0 1px 3px #000,0 0 4px #000}
 #legend button{width:28px;height:24px;border-radius:8px;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
 #legend .barre{display:flex;gap:4px;align-items:stretch}
 #legend i{width:7px;border-radius:4px;border:1px solid #ffffff55}
@@ -56,7 +56,16 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #worth strong{font-size:15px}
 #ref{align-self:flex-start;font-size:11px;font-weight:700;color:#FFD21F;background:#06202ccc;border:1px dashed #FFD21F88;border-radius:8px;padding:3px 8px}
 #time{display:flex;flex-direction:column;gap:8px;padding:8px}
-#head{display:flex;align-items:center;gap:7px}
+#head{display:flex;align-items:center;gap:6px}
+#now{width:34px;height:34px;border-radius:17px;border:1px solid #2a5566;flex:none;color:#8FD8FF;display:flex;align-items:center;justify-content:center}
+#now.la{color:#56707d}
+#titre{display:flex;flex-direction:column;align-items:center}
+#bar #modele{width:auto;height:26px;font-size:12px;font-weight:700;color:#8FD8FF;display:flex;align-items:center;gap:3px;padding:0 10px}
+#modeles{position:absolute;left:50%;top:72px;transform:translateX(-50%);display:none;flex-direction:column;min-width:130px;overflow:hidden;z-index:3}
+#modeles button{height:40px;font-size:14px;font-weight:700;color:#9fb0bb}
+#modeles button.on{color:#fff;background:#0e6f82}
+#bulle{position:absolute;display:none;grid-template-columns:auto auto;gap:3px 12px;padding:8px 12px;border-radius:12px;background:#08141ce0;font-size:12.5px;white-space:nowrap;pointer-events:none}
+#bulle span{color:#9fb0bb;font-weight:500}
 #play{width:34px;height:34px;border-radius:17px;border:1px solid #4fb8cc!important;flex:none}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:#0a1c2a;border-top:1px solid #4fb8cc;border-radius:18px 18px 0 0;padding:8px 12px 16px;display:none}
 #sheet header{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:6px 2px}
@@ -66,11 +75,12 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 .r>b{font-size:18px}
 </style></head><body><div id="app">
 <canvas id="c"></canvas>
-<div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><span id="droite"><button id="loupe" aria-label="Rechercher"></button><button id="close" aria-label="Revenir à l'Europe">✕</button></span></div></div>
+<div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><div id="titre"><span id="title">Europe</span><button id="modele" aria-haspopup="true" aria-label="Modèle de prévision"><span></span><svg width=11 height=11 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><span id="droite"><button id="loupe" aria-label="Rechercher"></button><button id="close" aria-label="Revenir à l'Europe">✕</button></span></div></div>
+<div id="modeles" class="panel"></div><div id="bulle"></div>
 <button id="legbtn" class="panel">Légende</button><div id="legend"></div>
 <div id="bottom">
 <button id="ref"></button><button id="worth" class="panel"></button>
-<div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div id="zoom" role="group" aria-label="Zoom"></div><div id="choix"><div id="modes" role="group" aria-label="Carte affichée"></div><button id="modebtn" aria-haspopup="true"></button></div></div><div id="days"></div></div>
+<div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><button id="now" aria-label="Revenir à maintenant"><svg width=17 height=17 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.5 10a8 8 0 1 1-.4 4"/><path d="M12 8v4.5l3 1.7"/></svg></button><div id="zoom" role="group" aria-label="Zoom"></div><div id="choix"><div id="modes" role="group" aria-label="Carte affichée"></div><button id="modebtn" aria-haspopup="true"></button></div></div><div id="days"></div></div>
 </div>
 <div id="sheet"></div>
 </div>
@@ -89,44 +99,40 @@ const SPOTS=[
 ["Espinho",41.01,-8.65,275,1,"Portugal","Nord"],["Peniche",39.34,-9.36,300,1,"Portugal","Centre"],["Ericeira",38.97,-9.42,290,1,"Portugal","Centre"],["Sagres",37.01,-8.94,270,1,"Portugal","Algarve"],
 ["Rabat",34.03,-6.85,310,1,"Maroc","Nord"],["Safi",32.31,-9.26,290,1,"Maroc","Centre"],["Taghazout",30.54,-9.71,250,1,"Maroc","Sud"]];
 const DIR=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
-// vraies prévisions Open-Meteo : houle du large sur une grille de 2°, vent et vagues aux spots
-const DATA=/*DATA*/;
-const NX=DATA.lons.length,NY=DATA.lats.length,NT=168,HG=[],UG=[],VG=[],PG=[],WS=[],WU=[],WV=[];
-for(let t=0;t<NT;t++){const s=DATA.wg.map(c=>c[0][t]??0),a=DATA.wg.map(c=>((c[1][t]??0)+180)*Math.PI/180);WS.push(s);WU.push(a.map(Math.sin));WV.push(a.map(Math.cos))}
-for(let t=0;t<NT;t++){const h=new Array(NX*NY).fill(null),u=h.slice(),v=h.slice(),p=h.slice();
-DATA.g.forEach((c,i)=>{if(!c||c[0][t]==null)return;const a=(c[1][t]+180)*Math.PI/180;h[i]=c[0][t]/10;u[i]=Math.sin(a);v[i]=Math.cos(a);p[i]=c[2][t]});
-// les points à terre prennent la moyenne de leurs voisins, pour colorer jusqu'à la côte
-for(let k=0;k<30&&h.includes(null);k++){const o=[h.slice(),u.slice(),v.slice(),p.slice()];for(let i=0;i<h.length;i++){if(o[0][i]!=null)continue;const x=i%NX,y=i/NX|0;let n=0,s=[0,0,0,0];for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,j=Y*NX+X;if(X<0||Y<0||X>=NX||Y>=NY||o[0][j]==null)continue;n++;for(let q=0;q<4;q++)s[q]+=o[q][j]}if(n){h[i]=s[0]/n;u[i]=s[1]/n;v[i]=s[2]/n;p[i]=s[3]/n}}}
-HG.push(h);UG.push(u);VG.push(v);PG.push(p)}
-const ATL=/*ATL*/;
-const AX=ATL.lons.length,AY=ATL.lats.length,AH=[],AU=[],AV=[],AP=[],AWS=[],AWU=[],AWV=[];
-for(let t=0;t<56;t++){const a=ATL.w.map(c=>((c[1][t]??0)+180)*Math.PI/180);AWS.push(ATL.w.map(c=>c[0][t]??0));AWU.push(a.map(Math.sin));AWV.push(a.map(Math.cos))}
-for(let t=0;t<56;t++){const h=new Array(AX*AY).fill(null),u=h.slice(),v=h.slice(),p=h.slice();
-ATL.g.forEach((c,i)=>{if(!c||c[0][t]==null)return;const a=((c[1][t]??0)+180)*Math.PI/180;h[i]=c[0][t]/10;u[i]=Math.sin(a);v[i]=Math.cos(a);p[i]=c[2][t]??0});
-for(let k=0;k<40&&h.includes(null);k++){const o=[h.slice(),u.slice(),v.slice(),p.slice()];for(let i=0;i<h.length;i++){if(o[0][i]!=null)continue;const x=i%AX,y=i/AX|0;let n=0,m=[0,0,0,0];for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy,j=Y*AX+X;if(X<0||Y<0||X>=AX||Y>=AY||o[0][j]==null)continue;n++;for(let q=0;q<4;q++)m[q]+=o[q][j]}if(n){h[i]=m[0]/n;u[i]=m[1]/n;v[i]=m[2]/n;p[i]=m[3]/n}}}
-AH.push(h);AU.push(u);AV.push(v);AP.push(p)}
-const atl=()=>view.z<4.2;
-function atlS(F,lat,lon,t){t=Math.max(0,Math.min(54.999,t/3));const x=Math.max(0,Math.min(AX-1.001,(lon-ATL.lons[0])/4)),y=Math.max(0,Math.min(AY-1.001,(lat-ATL.lats[0])/4)),i=x|0,j=y|0,a=x-i,b=y-j,k=t|0,f=t-k,
-q=T=>{const G=F[T];return(G[j*AX+i]*(1-a)+G[j*AX+i+1]*a)*(1-b)+(G[(j+1)*AX+i]*(1-a)+G[(j+1)*AX+i+1]*a)*b};return q(k)*(1-f)+q(k+1)*f}
-const fin=(lat,lon)=>Math.max(0,Math.min(1,(lon+30)/4,(8-lon)/4,(lat-24)/4,(60-lat)/4));
-function ocean(G,fine,lat,lon,t){const w=fin(lat,lon),a=w<1?atlS(G,lat,lon,t):0;return w?a*(1-w)+fine(lat,lon,t)*w:a}
-function sample(F,lat,lon,t){t=Math.max(0,Math.min(NT-1.001,t));const x=Math.max(0,Math.min(NX-1.001,(lon-DATA.lons[0])/2)),y=Math.max(0,Math.min(NY-1.001,(lat-DATA.lats[0])/2)),i=x|0,j=y|0,a=x-i,b=y-j,k=t|0,f=t-k,
-q=T=>{const G=F[T];return(G[j*NX+i]*(1-a)+G[j*NX+i+1]*a)*(1-b)+(G[(j+1)*NX+i]*(1-a)+G[(j+1)*NX+i+1]*a)*b};return q(k)*(1-f)+q(k+1)*f}
-// hauteur : interpolation courbe (Catmull-Rom), pour des zones aux bords ronds
+// vraies prévisions Open-Meteo (modeles.py) : vagues totales et vent, par modèle, toutes les 3 h
+const MOD=/*DATA*/;
+const NT=168,choix={vagues:"ECMWF",vent:"ECMWF"},genre=()=>mode=="vent"?"vent":"vagues",champs={},GE=MOD.grilles.eu,GA=MOD.grilles.atl;
+// mer plate ou gelée (moins de 20 cm) : pas de période
+// grille complète ; les points à terre prennent la moyenne de leurs voisins, pour colorer jusqu'à la côte
+function champ(ge,m){const cle=ge+m;if(champs[cle])return champs[cle];const r={};for(const k of["eu","atl"]){const G=MOD.grilles[k],nx=G.lons.length,n=nx*G.lats.length,d=MOD[ge][m][k],plein=new Uint8Array(n),ordre=[],T=[];
+G.mer.forEach((i,j)=>{if(d[j]&&d[j][0][20]!=null)plein[i]=1});
+for(let tour=0;tour<60;tour++){const av=plein.slice(),new_=[];for(let i=0;i<n;i++){if(av[i])continue;const x=i%nx,v=[];if(x>0&&av[i-1])v.push(i-1);if(x<nx-1&&av[i+1])v.push(i+1);if(i>=nx&&av[i-nx])v.push(i-nx);if(i+nx<n&&av[i+nx])v.push(i+nx);if(v.length)new_.push([i,v])}
+if(!new_.length)break;for(const o of new_){ordre.push(o);plein[o[0]]=1}}
+for(let t=0;t<56;t++){const A=new Float32Array(n),U=new Float32Array(n),V=new Float32Array(n),P=new Float32Array(n);
+G.mer.forEach((i,j)=>{const c=d[j];if(!c)return;const a=((c[1][t]??0)+180)*Math.PI/180;A[i]=ge=="vent"?c[0][t]??0:(c[0][t]??0)/10;U[i]=Math.sin(a);V[i]=Math.cos(a);P[i]=c[2]&&c[0][t]>1?c[2][t]??0:0});
+for(const[i,v]of ordre)for(const F of[A,U,V,P]){let q=0;for(const o of v)q+=F[o];F[i]=q/v.length}T.push({A,U,V,P})}r[k]=T}return champs[cle]=r}
+// champ à l'instant t, gardé tant que l'heure ne change pas
+const inst={};
+function instant(ge,t){const m=choix[ge],o=inst[ge];if(o&&o.m==m&&o.t==t)return o;const c=champ(ge,m),x=Math.max(0,Math.min(54.999,t/3)),k=x|0,f=x-k,r={m,t};
+for(const z of["eu","atl"]){r[z]={};for(const q of"AUVP"){const a=c[z][k][q],b=c[z][k+1][q],n=new Float32Array(a.length);for(let i=0;i<n.length;i++)n[i]=a[i]+(b[i]-a[i])*f;r[z][q]=n}}return inst[ge]=r}
+// interpolation courbe (Catmull-Rom), pour des zones aux bords ronds
 const cr=(a,b,c,d,f)=>b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
-function swell(lat,lon,t){t=Math.max(0,Math.min(NT-1.001,t));const x=Math.max(0,Math.min(NX-1.001,(lon-DATA.lons[0])/2)),y=Math.max(0,Math.min(NY-1.001,(lat-DATA.lats[0])/2)),i=x|0,j=y|0,a=x-i,b=y-j,k=t|0,f=t-k;
-const q=G=>{const r=[];for(let m=-1;m<3;m++){const J=Math.max(0,Math.min(NY-1,j+m))*NX,at=n=>G[J+Math.max(0,Math.min(NX-1,i+n))];r.push(cr(at(-1),at(0),at(1),at(2),a))}return cr(r[0],r[1],r[2],r[3],b)};return Math.max(0,q(HG[k])*(1-f)+q(HG[k+1])*f)}
-const heading=(lat,lon,t)=>Math.atan2(-sample(VG,lat,lon,t),sample(UG,lat,lon,t));
-// chiffres au large, à une place fixe : nom, lat, lon
-const ZONES=[["Irlande",52.5,-15],["Gascogne",45.6,-5.8],["Large Galice",45,-13],["Large Portugal",39,-15],["Large Maroc",33,-15],["Méditerranée",37.6,1.2]];
+function lire(G,F,lat,lon){const nx=G.lons.length,ny=G.lats.length,x=Math.max(0,Math.min(nx-1.001,(lon-G.lons[0])/G.pas)),y=Math.max(0,Math.min(ny-1.001,(lat-G.lats[0])/G.pas)),i=x|0,j=y|0,a=x-i,
+i0=i?i-1:0,i2=i+1,i3=i+2<nx?i+2:nx-1,L=J=>{const o=Math.max(0,Math.min(ny-1,J))*nx;return cr(F[o+i0],F[o+i],F[o+i2],F[o+i3],a)};return cr(L(j-1),L(j),L(j+1),L(j+2),y-j)}
+// grille fine près de l'Europe, grille large ailleurs, fondues l'une dans l'autre
+const fin=(lat,lon)=>Math.max(0,Math.min(1,(lon+30)/4,(8-lon)/4,(lat-24)/4,(60-lat)/4));
+function valeur(ge,q,lat,lon,t){const I=instant(ge,t),w=fin(lat,lon);let r=0;if(w>0)r+=w*lire(GE,I.eu[q],lat,lon);if(w<1)r+=(1-w)*lire(GA,I.atl[q],lat,lon);return q=="A"||q=="P"?Math.max(0,r):r}
+const cap=(ge,lat,lon,t)=>Math.atan2(-valeur(ge,"V",lat,lon,t),valeur(ge,"U",lat,lon,t));
+const prev=nom=>{const a=MOD.spots.vagues[choix.vagues][nom],b=MOD.spots.vent[choix.vent][nom];return{h:a[0],p:a[1],w:b[0],wd:b[1]}};
+const atl=()=>view.z<3.6;
 const MODES={
-houle:{name:"Houle",unit:"m",fmt:v=>fr(v)+" m",val:(la,lo,t)=>atl()?ocean(AH,swell,la,lo,t):swell(la,lo,t),
+houle:{name:"Houle",unit:"m",fmt:v=>fr(v)+" m",niv:[1,2,3,4,5,6,8,10,12],val:(la,lo,t)=>valeur("vagues","A",la,lo,t),
 stops:[0,.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7,3,4.6,6.1,7.6,9.1,10.7,12.2,13.7],
 cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff 9c1baf 64166f 401047"},
-periode:{name:"Période",unit:"s",fmt:v=>Math.round(v)+" s",val:(la,lo,t)=>atl()?ocean(AP,(a,b,c)=>sample(PG,a,b,c),la,lo,t):sample(PG,la,lo,t),
+periode:{name:"Période",unit:"s",fmt:v=>Math.round(v)+" s",niv:[4,6,8,10,12,14,16,18],val:(la,lo,t)=>valeur("vagues","P",la,lo,t),
 stops:[0,4,6,7,8,9,10,11,12,13,14,15,16,18,20],
 cols:"181943 06209a 0184ff 1ae5e2 0df18e 00ff03 36c726 c8e61d f3eb0b fdc332 fd9d27 fc0d1b 97040b a83fff ff00ff"},
-vent:{name:"Vent",unit:"km/h",fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>atl()?ocean(AWS,(a,b,c)=>sample(WS,a,b,c),la,lo,t):sample(WS,la,lo,t),
+vent:{name:"Vent",unit:"km/h",fmt:v=>Math.round(v)+" km/h",niv:[21,39,61,87],val:(la,lo,t)=>valeur("vent","A",la,lo,t),
 stops:[5,8,13,21,31,39,50,61,72,87,103,119],
 cols:"454545 489494 36dddd 2cd14b e4e417 eaac11 ed702a d32126 f600f5 9c1baf 64166f 320232"}};
 for(const k in MODES){const m=MODES[k];m.cols=m.cols.split(" ");m.rgb=m.cols.map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)))}
@@ -138,10 +144,10 @@ idx=[];for(let i=b;i>=a;i--)idx.push(i);const n=idx.length;
 $("legend").innerHTML=`<button aria-label="Cacher la légende" onclick="voirLegende(false)"><svg width=13 height=13 viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="barre"><i style="background:linear-gradient(${n>1?idx.map((i,k)=>"#"+m.cols[i]+" "+((k+.5)/n*100)+"%").join():"#"+m.cols[a]+",#"+m.cols[a]})"></i><div class="n">${idx.map(i=>`<span>${String(m.stops[i]).replace(".",",")}</span>`).join("")}</div></div><span>${m.unit}</span>`;
 [...$("modes").children].forEach(b=>b.classList.toggle("on",b.dataset.m==mode));
 const actif=[...$("modes").children].find(b=>b.dataset.m==mode);if(actif)$("modebtn").innerHTML=actif.innerHTML}
-function cond(s,t){const face=s[3],d=DATA.s[s[0]],i=Math.max(0,Math.min(NT-1,Math.round(t))),h=d[0][i]??0,w=Math.round(d[1][i]),wd=Math.round(d[2][i]),
+function cond(s,t){const face=s[3],d=prev(s[0]),i=Math.max(0,Math.min(NT-1,Math.round(t))),h=d.h[i]??0,p=d.p[i]??0,w=d.w[i]??0,wd=d.wd[i]??0,
 off=Math.abs(((wd-face+540)%360)-180)/180;
 let stars=4.8-Math.abs(h-1.6)*1.3-(w/11)*(1-off*.9);stars=Math.round(Math.max(1,Math.min(5,stars))*2)/2;
-return{h,w,wd,stars,col:stars>=3.5?"#22c55e":stars>=2?"#f59e0b":"#ef4444",kind:off>.75?"offshore":off>.55?"side-off":off>.4?"side":off>.2?"side-on":"onshore"}}
+return{h,p,w,wd,stars,col:stars>=3.5?"#22c55e":stars>=2?"#f59e0b":"#ef4444",kind:off>.75?"offshore":off>.55?"side-off":off>.4?"side":off>.2?"side-on":"onshore"}}
 const fr=v=>v.toFixed(1).replace(".",",");
 let W=400,H=800,view={x:wx(-9),y:wy(42),z:4.6},day=1,hour=10,playing=false,anim=null,hits=[];
 const imgs={};for(const z in TILES){imgs[z]=TILES[z].map(([x,y,src])=>{const i=new Image;i.src=src;return{x,y,i}})}
@@ -155,37 +161,70 @@ for(let i=0;i<sea.length;i++){a[i*4+3]=sea[i]?255:0}m.putImageData(d,0,0);MASKS[
 function isSea(x,y){const Z=atl()?3:5,M=MASKS[Z],n=2**Z,mx=((view.x+(x-W/2)/scale())*n-M.x0)*256|0,my=((view.y+(y-H/2)/scale())*n-M.y0)*256|0;return mx>=0&&my>=0&&mx<M.mw&&my<M.mh&&M.data[(my*M.mw+mx)*4+3]>128}
 // legende : seulement les couleurs visibles a l'ecran
 let vues="",tick=0;
-function couleursVisibles(t){const m=MODES[mode],c=new Array(m.stops.length).fill(0);let n=0;for(let y=110;y<H-100;y+=12)for(let x=6;x<W;x+=12){const lat=latOf(view.y+(y-H/2)/scale());if((atl()&&lat<ATL.lats[0])||!isSea(x,y))continue;const v=m.val(lat,lonOf(view.x+(x-W/2)/scale()),t);let i=0;while(i<m.stops.length-1&&v>=m.stops[i+1])i++;if(i<m.stops.length-1&&(v-m.stops[i])/(m.stops[i+1]-m.stops[i])>=.5)i++;c[i]++;n++}
+function couleursVisibles(t){const m=MODES[mode],c=new Array(m.stops.length).fill(0);let n=0;for(let y=110;y<H-100;y+=12)for(let x=6;x<W;x+=12){const lat=latOf(view.y+(y-H/2)/scale());if((atl()&&lat<GA.lats[0])||!isSea(x,y))continue;const v=m.val(lat,lonOf(view.x+(x-W/2)/scale()),t);let i=0;while(i<m.stops.length-1&&v>=m.stops[i+1])i++;if(i<m.stops.length-1&&(v-m.stops[i])/(m.stops[i+1]-m.stops[i])>=.5)i++;c[i]++;n++}
 const vis=c.map((v,i)=>v>n*.004?i:-1).filter(i=>i>=0),k=mode+vis.join();if(k!=vues){vues=k;legend(vis)}}
 const sw=document.createElement("canvas"),small=document.createElement("canvas");
 const scale=()=>256*2**view.z;
 const toScreen=(lat,lon)=>[(wx(lon)-view.x)*scale()+W/2,(wy(lat)-view.y)*scale()+H/2];
-const level=()=>view.z<5.8?0:view.z<8.6?1:2;
+const level=()=>view.z<5.3?0:view.z<7.6?1:2;
 function drawTiles(z){const n=2**z,s=scale()/n;for(const t of imgs[z]){const px=(t.x/n-view.x)*scale()+W/2,py=(t.y/n-view.y)*scale()+H/2;if(px>W||py>H||px+s<0||py+s<0||!t.i.complete)continue;g.drawImage(t.i,px,py,s+.7,s+.7)}}
-// contours des zones de houle : une ligne tous les mètres (puis tous les 2 m), et la direction en flèches fixes
-const NIVEAUX=[1,2,3,4,5,6,8,10,12];let reperesContours=[];
-function contours(q,t){const pas=8,nx=Math.ceil(W/pas)+3,ny=Math.ceil(H/pas)+3;let v=new Float32Array(nx*ny);
-for(let j=0;j<ny;j++){const lat=latOf(view.y+((j-1)*pas-H/2)/scale());for(let i=0;i<nx;i++)v[j*nx+i]=MODES.houle.val(lat,lonOf(view.x+((i-1)*pas-W/2)/scale()),t)}
+// contours de la carte affichée : lignes, chiffre en haut de chaque zone, direction en flèches fixes
+const PAS=8,lignes=document.createElement("canvas"),voile=document.createElement("canvas");let chaines=[],grille=null,sel=null;
+function contours(t){const nx=Math.ceil(W/PAS)+3,ny=Math.ceil(H/PAS)+3,M=MODES[mode];let v=new Float32Array(nx*ny);
+for(let j=0;j<ny;j++){const lat=latOf(view.y+((j-1)*PAS-H/2)/scale());for(let i=0;i<nx;i++)v[j*nx+i]=M.val(lat,lonOf(view.x+((i-1)*PAS-W/2)/scale()),t)}
 for(let k=0;k<3;k++){const o=v.slice();for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const c=j*nx+i;v[c]=(o[c]*4+2*(o[c-1]+o[c+1]+o[c-nx]+o[c+nx])+o[c-nx-1]+o[c-nx+1]+o[c+nx-1]+o[c+nx+1])/16}}
-q.globalCompositeOperation="source-atop";q.lineCap="round";q.lineJoin="round";
-for(const n of NIVEAUX){const seg=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const c=j*nx+i,a=v[c],b=v[c+1],d=v[c+nx+1],e=v[c+nx],x=(i-1)*pas,y=(j-1)*pas,p=[];
-if(a<n!=b<n)p.push([x+pas*(n-a)/(b-a),y]);if(b<n!=d<n)p.push([x+pas,y+pas*(n-b)/(d-b)]);if(e<n!=d<n)p.push([x+pas*(n-e)/(d-e),y+pas]);if(a<n!=e<n)p.push([x,y+pas*(n-a)/(e-a)]);
-for(let m=0;m+1<p.length;m+=2)seg.push([p[m],p[m+1]])}
-if(!seg.length)continue;q.beginPath();for(const[a,b]of seg){q.moveTo(a[0],a[1]);q.lineTo(b[0],b[1])}
-q.strokeStyle="#06202c66";q.lineWidth=3.4;q.stroke();q.strokeStyle="#fff";q.lineWidth=1.5;q.stroke();reperesContours.push([n,seg])}
-for(let y=100;y<H-90;y+=54)for(let x=(y-100)/54%2?48:20;x<W;x+=56){if(!isSea(x,y))continue;const lat=latOf(view.y+(y-H/2)/scale()),lon=lonOf(view.x+(x-W/2)/scale()),
-an=atl()?Math.atan2(-atlS(AV,lat,lon,t),atlS(AU,lat,lon,t)):heading(lat,lon,t);q.save();q.translate(x,y);q.rotate(an);q.beginPath();q.moveTo(-6,0);q.lineTo(6,0);q.moveTo(2,-3.5);q.lineTo(6,0);q.lineTo(2,3.5);
-q.strokeStyle="#06202c59";q.lineWidth=3;q.stroke();q.strokeStyle="#ffffffd9";q.lineWidth=1.3;q.stroke();q.restore()}}
-// hauteur écrite sur les lignes, après les pastilles, sans les recouvrir
-function hauteursContours(){for(const[n,seg]of reperesContours){const posés=[];for(const[[x,y]]of seg){if(posés.length>=3)break;const r=[x-13,y-8,x+13,y+8];
-if(y<80||y>basCarte()-12||!isSea(x,y)||!libre(r)||posés.some(p=>Math.hypot(p[0]-x,p[1]-y)<190))continue;posés.push([x,y]);pris.push(r);
-g.beginPath();g.roundRect(r[0],r[1],26,16,8);g.fillStyle="#fff";g.fill();g.font="800 10.5px X";g.textAlign="center";g.fillStyle="#06202c";g.fillText(n+" m",x,y+3.8)}}}
-function drawSwell(t,alpha){const cell=5,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell);small.width=gw;small.height=gh;const s=small.getContext("2d"),d=s.createImageData(gw,gh);
-for(let y=0;y<gh;y++){const lat=latOf(view.y+(y*cell-H/2)/scale());for(let x=0;x<gw;x++){const lon=lonOf(view.x+(x*cell-W/2)/scale()),c=tone(MODES[mode].val(lat,lon,t)),k=(y*gw+x)*4,hors=atl()&&lat<ATL.lats[0];d.data[k]=c[0];d.data[k+1]=c[1];d.data[k+2]=c[2];d.data[k+3]=hors?0:240}}s.putImageData(d,0,0);
-sw.width=W;sw.height=H;const q=sw.getContext("2d");q.imageSmoothingEnabled=true;q.drawImage(small,0,0,gw*cell,gh*cell);
+grille={v,nx,ny};chaines=[];
+// une ligne qui traverse la terre est coupée à la côte : chaque morceau en mer a son chiffre
+const couper=(n,pts,ferme)=>{const mer=pts.map(p=>isSea(p[0],p[1]));if(mer.every(Boolean)){if(pts.length>6)chaines.push({n,pts,ferme,petit:pts.length<14});return}
+if(ferme){const k=mer.indexOf(false);pts=[...pts.slice(k),...pts.slice(0,k+1)];mer.push(...mer.splice(0,k),false)}
+let r=[];pts.forEach((p,i)=>{if(mer[i])r.push(p);if(!mer[i]||i==pts.length-1){if(r.length>1)chaines.push({n,pts:mer[i]?r:[...r,p],ferme:false,petit:r.length<14});r=mer[i]?[]:[p]}})};
+for(const n of M.niv){const P=new Map,L=new Map,lie=(a,b)=>{(L.get(a)||L.set(a,[]).get(a)).push(b);(L.get(b)||L.set(b,[]).get(b)).push(a)};
+for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const c=j*nx+i,a=v[c],b=v[c+1],d=v[c+nx+1],e=v[c+nx],x=(i-1)*PAS,y=(j-1)*PAS,p=[],pt=(id,X,Y)=>{P.set(id,[X,Y]);p.push(id)};
+if(a<n!=b<n)pt(2*c,x+PAS*(n-a)/(b-a),y);if(b<n!=d<n)pt(2*c+3,x+PAS,y+PAS*(n-b)/(d-b));if(e<n!=d<n)pt(2*(c+nx),x+PAS*(n-e)/(d-e),y+PAS);if(a<n!=e<n)pt(2*c+1,x,y+PAS*(n-a)/(e-a));
+for(let m=0;m+1<p.length;m+=2)lie(p[m],p[m+1])}
+const vu=new Set,suivre=a=>{const r=[];while(a!=null){vu.add(a);r.push(P.get(a));a=L.get(a).find(b=>!vu.has(b))}return r};
+const pose=a=>{const ferme=L.get(a).length>1,pts=suivre(a);couper(n,pts,ferme)};
+for(const[a,b]of L)if(b.length==1&&!vu.has(a))pose(a);for(const a of L.keys())if(!vu.has(a))pose(a)}}
+// un chiffre par ligne, au point le plus haut où il tient
+function chiffres(){const u=MODES[mode].unit,bas=basCarte();g.font="800 10.5px X";for(const c of chaines){c.txt=c.n+" "+u;const w=g.measureText(c.txt).width/2+3;c.pos=null;if(c.petit&&!c.ferme)continue;
+for(const[x,y]of[...c.pts].sort((a,b)=>a[1]-b[1])){if(y<92||y>bas-10)continue;const r=[x-w,y-7,x+w,y+7];if(isSea(x,y)&&libre(r)){c.pos=[x,y];c.r=r;pris.push(r);break}}}}
+// zone touchée : on la retrouve d'une heure à l'autre, puis on cherche son cœur
+function zoneChoisie(){if(!sel)return null;const[X,Y]=toScreen(sel.lat,sel.lon);let c,bd=130;for(const o of chaines){if(o.n!=sel.n)continue;for(const[x,y]of o.pos?[o.pos]:o.pts){const d=Math.hypot(x-X,y-Y);if(d<bd){bd=d;c=o}}}
+if(!c){sel=null;return null}if(c.pos){sel.lat=latOf(view.y+(c.pos[1]-H/2)/scale());sel.lon=lonOf(view.x+(c.pos[0]-W/2)/scale())}
+const{v,nx,ny}=grille,mer=new Int8Array(nx*ny),estMer=i=>{if(!mer[i])mer[i]=isSea((i%nx-1)*PAS,((i/nx|0)-1)*PAS)?1:2;return mer[i]==1},
+remplir=haut=>{const vu=new Uint8Array(nx*ny),f=[];let bord=false;const essai=i=>{if(!vu[i]&&(v[i]>=c.n)==haut&&estMer(i)){vu[i]=1;f.push(i)}};
+for(const[x,y]of c.pts){const i=Math.floor(x/PAS)+1,j=Math.floor(y/PAS)+1;for(const q of[j*nx+i,j*nx+i+1,(j+1)*nx+i,(j+1)*nx+i+1])if(q>=0&&q<vu.length)essai(q)}
+for(let k=0;k<f.length;k++){const i=f[k],x=i%nx,y=i/nx|0;if(x<1||y<1||x>nx-2||y>ny-2){bord=true;continue}essai(i-1);essai(i+1);essai(i-nx);essai(i+nx)}return{vu,f,bord}};
+const h=remplir(true),b=remplir(false),creux=sel.creux??(sel.creux=!b.bord&&b.f.length>3&&(h.bord||h.f.length>b.f.length)),z=creux?b:h;if(!z.f.length)return null;
+let m=z.f[0];for(const i of z.f)if(creux?v[i]<v[m]:v[i]>v[m])m=i;
+return{c,vu:z.vu,creux,val:v[m],lat:latOf(view.y+((((m/nx|0)-1)*PAS)-H/2)/scale()),lon:lonOf(view.x+((m%nx-1)*PAS-W/2)/scale())}}
+function dessineLignes(t,alpha,zone){const d=cv.width/W;lignes.width=cv.width;lignes.height=cv.height;const q=lignes.getContext("2d");q.scale(d,d);q.lineCap=q.lineJoin="round";
+if(zone){const{nx,ny}=grille;voile.width=nx;voile.height=ny;const o=voile.getContext("2d"),im=o.createImageData(nx,ny);for(let i=0;i<nx*ny;i++){im.data[i*4]=6;im.data[i*4+1]=20;im.data[i*4+2]=30;im.data[i*4+3]=zone.vu[i]?0:150}o.putImageData(im,0,0);q.drawImage(voile,-1.5*PAS,-1.5*PAS,nx*PAS,ny*PAS)}
+for(const c of chaines){const fort=zone&&zone.c==c;q.beginPath();c.pts.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));if(c.ferme)q.closePath();
+q.strokeStyle="#06202c55";q.lineWidth=fort?5:3;q.stroke();q.strokeStyle="#fff";q.lineWidth=fort?2.6:1.3;q.stroke()}
+if(!zone)for(const c of chaines)if(c.r)q.clearRect(c.r[0],c.r[1],c.r[2]-c.r[0],c.r[3]-c.r[1]);
+const ge=genre(),bas=basCarte();for(let y=100;y<bas;y+=54)for(let x=(y-100)/54%2?48:20;x<W;x+=56){if(!isSea(x,y)||pris.some(r=>x>r[0]-8&&x<r[2]+8&&y>r[1]-6&&y<r[3]+6))continue;
+q.save();q.translate(x,y);q.rotate(cap(ge,latOf(view.y+(y-H/2)/scale()),lonOf(view.x+(x-W/2)/scale()),t));q.beginPath();q.moveTo(-6,0);q.lineTo(6,0);q.moveTo(2,-3.5);q.lineTo(6,0);q.lineTo(2,3.5);
+q.strokeStyle="#06202c59";q.lineWidth=3;q.stroke();q.strokeStyle="#ffffffd9";q.lineWidth=1.3;q.stroke();q.restore()}
 q.globalCompositeOperation="destination-in";const Z=atl()?3:5,M=MASKS[Z],n=2**Z;q.drawImage(M.canvas,(M.x0/n-view.x)*scale()+W/2,(M.y0/n-view.y)*scale()+H/2,M.mw/256/n*scale(),M.mh/256/n*scale());
-reperesContours=[];if(mode=="houle")contours(q,t);
-g.globalAlpha=alpha;g.drawImage(sw,0,0);g.globalAlpha=1}
+g.globalAlpha=alpha;g.drawImage(lignes,0,0,W,H);for(const c of chaines)if(c.pos)text(c.txt,c.pos[0],c.pos[1]+3.8,10.5,800,"#fff","center");g.globalAlpha=1}
+// bulle : tout sur la zone touchée, au cœur de la zone, et ça suit l'heure
+const VERS=["le nord","le nord-est","l’est","le sud-est","le sud","le sud-ouest","l’ouest","le nord-ouest"];let bulleTxt="";
+function bulle(zone,t){const el=$("bulle");if(!zone){if(el.style.display!="none"){el.style.display="none";bulleTxt=""}return}
+const{lat,lon,c,creux,val}=zone,M=MODES[mode],nb=v=>mode=="houle"?fr(v):String(Math.round(v)),
+etendue=creux?nb(val)+" à "+c.n+" "+M.unit:nb(val)==nb(c.n)||val<=c.n?c.n+" "+M.unit:c.n+" à "+nb(val)+" "+M.unit,
+v=k=>mode==k?etendue:MODES[k].fmt(MODES[k].val(lat,lon,t)),a=cap("vagues",lat,lon,t),b=cap("vent",lat,lon,t),de=DIR[Math.round(((270+b*180/Math.PI)%360+360)%360/22.5)%16],
+lignesTxt=[["Houle",v("houle")],["Période",v("periode")],["Direction","vers "+VERS[Math.round(((90+a*180/Math.PI)%360+360)%360/45)%8]],["Vent",v("vent")+" "+de]].map(([x,y])=>`<span>${x}</span><b>${y}</b>`).join("");
+if(lignesTxt!=bulleTxt){bulleTxt=lignesTxt;el.innerHTML=lignesTxt}el.style.display="grid";
+// à côté de la zone si possible : dessous, dessus, à droite, à gauche ; sinon sous son chiffre
+const[x,y]=c.pos||toScreen(lat,lon),w=el.offsetWidth,h=el.offsetHeight,bas=basCarte()-6,xs=c.pts.map(p=>p[0]),ys=c.pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),
+bx=Math.max(6,Math.min(W-w-6,x-w/2)),by=Math.max(86,Math.min(bas-h,y)),
+p=[[bx,y1+10],[bx,y0-h-16],[x1+10,by],[x0-w-10,by]].find(([a,b])=>a>=6&&a+w<=W-6&&b>=86&&b+h<=bas)||[bx,y+14+h<bas?y+14:Math.max(86,y-14-h)];el.style.left=p[0]+"px";el.style.top=p[1]+"px"}
+let cleMer="";
+function couleurs(t){const cell=5,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell);small.width=gw;small.height=gh;const s=small.getContext("2d"),d=s.createImageData(gw,gh);
+for(let y=0;y<gh;y++){const lat=latOf(view.y+(y*cell-H/2)/scale());for(let x=0;x<gw;x++){const lon=lonOf(view.x+(x*cell-W/2)/scale()),c=tone(MODES[mode].val(lat,lon,t)),k=(y*gw+x)*4,hors=atl()&&lat<GA.lats[0];d.data[k]=c[0];d.data[k+1]=c[1];d.data[k+2]=c[2];d.data[k+3]=hors?0:240}}s.putImageData(d,0,0);
+sw.width=W;sw.height=H;const q=sw.getContext("2d");q.imageSmoothingEnabled=true;q.drawImage(small,0,0,gw*cell,gh*cell);
+q.globalCompositeOperation="destination-in";const Z=atl()?3:5,M=MASKS[Z],n=2**Z;q.drawImage(M.canvas,(M.x0/n-view.x)*scale()+W/2,(M.y0/n-view.y)*scale()+H/2,M.mw/256/n*scale(),M.mh/256/n*scale());}
 function text(t,x,y,size,weight,color,align){g.font=`${weight} ${size}px X`;g.textAlign=align||"left";g.lineWidth=3.5;g.strokeStyle="#06202ccc";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=color||"#fff";g.fillText(t,x,y);return g.measureText(t).width}
 const WAVE=new Path2D("M0 0 C14 0 20 -18 34 -19 C42 -20 48 -14 45 -9 C43 -13 36 -13 36 -8 C36 -3 41 0 48 0");
 // places prises : barres de l'écran, points des spots, pastilles déjà posées
@@ -193,32 +232,33 @@ let pris=[];
 const touche=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const libre=r=>r[0]>=3&&r[2]<=W-3&&!pris.some(q=>touche(r,q));
 function obstacles(){const app=$("app").getBoundingClientRect(),vu=id=>{const e=$(id);if(getComputedStyle(e).display=="none")return null;const r=e.getBoundingClientRect();return[r.left-app.left-3,r.top-app.top-3,r.right-app.left+3,r.bottom-app.top+3]};
-pris=[[0,0,W,66],...["modes","legend","legbtn","ref","worth","time"].map(vu).filter(Boolean)]}
+pris=[[0,0,W,80],...["modes","modeles","legend","legbtn","ref","worth","time"].map(vu).filter(Boolean)]}
 const basCarte=()=>Math.min(...["ref","worth","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
-const PH=17,HS=25,F=(w,s)=>`${w} ${s}px X`;
+const HS=25,F=(w,s)=>`${w} ${s}px X`;
 function largeur(parts){let w=9;for(const p of parts){g.font=F(p[1],10.5);w+=p[0]==null?8:g.measureText(p[0]).width}return Math.ceil(w)}
-// parties : [texte, graisse, couleur] ; texte null = repère bleu, "→" dessiné avec l'angle donné
-function pastille(x,y,w,parts,h=PH,bas){g.beginPath();g.roundRect(x,y,w,h,8);g.fillStyle="#08141cb3";g.fill();
-let cx=x+4.5;g.textAlign="left";for(const[t,poids,col,ang]of parts){if(t==null){if(ang==null){g.fillStyle="#27c5e8";g.beginPath();g.arc(cx+2.2,y+8.8,2.5,0,7);g.fill()}else{g.save();g.translate(cx+3,y+PH/2);g.rotate(ang);g.scale(.75,.75);g.fillStyle="#8FD8FF";g.beginPath();g.moveTo(5,0);g.lineTo(-5,-4.5);g.lineTo(-2,0);g.lineTo(-5,4.5);g.fill();g.restore()}cx+=8}else{g.font=F(poids,10.5);g.fillStyle=col||"#fff";g.fillText(t,cx,y+12.4);cx+=g.measureText(t).width}}
-if(bas){g.font=F(700,9.5);g.fillStyle="#a9c1cf";g.fillText(bas,x+12.5,y+22)}}
+// texte posé sur la carte, avec une ombre légère : [texte, graisse, couleur] ; texte null = repère bleu
+function etiquette(x,y,parts,bas){const ecrit=(t,x,y,f,c)=>{g.font=f;g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y);return g.measureText(t).width};
+g.textAlign="left";g.lineJoin="round";g.lineWidth=2.6;g.strokeStyle="#06202cb8";let cx=x+4.5;
+for(const[t,poids,col]of parts){if(t==null){g.beginPath();g.arc(cx+2.2,y+8.8,2.5,0,7);g.stroke();g.fillStyle="#27c5e8";g.fill();cx+=8}else cx+=ecrit(t,cx,y+12.4,F(poids,10.5),col||"#fff")}
+ecrit(bas,x+12.5,y+22.5,F(700,9.5),"#dbe7ee")}
 // essaie les côtés dans l'ordre ; la pastille n'est posée que si elle tient entière sans rien recouvrir
 function poser(px,py,w,cotes,h){const borne=x=>Math.max(4,Math.min(W-4-w,x)),
 P={g:[px-9-w,py-h/2],d:[px+9,py-h/2],h:[borne(px-w/2),py-h-7],b:[borne(px-w/2),py+7],hg:[borne(px-w+10),py-h-6],bg:[borne(px-w+10),py+6],hd:[borne(px-10),py-h-6],bd:[borne(px-10),py+6],hh:[borne(px-w/2),py-2*h-9],bb:[borne(px-w/2),py+h+9]};
 for(const c of cotes){const[x,y]=P[c],r=[x,y,x+w,y+h];if(libre(r)){pris.push([x-2,y-2,x+w+2,y+h+2]);return[x,y]}}return null}
-const SEP=[" • ",500,"#7f95a3"];
+const SEP=[" • ",500,"#b9cbd6"];
 function infos(nom,fav,c,lat,lon,t){const v=mode=="vent";return{haut:[[null],[nom,fav?800:700,fav?"#FFD21F":"#fff"],SEP,[v?Math.round(c.w)+" km/h":fr(c.h)+" m",800]],
-bas:v?DIR[Math.round(c.wd/22.5)%16]:Math.round(sample(PG,lat,lon,t))+" s"}}
+bas:v?DIR[Math.round(c.wd/22.5)%16]:Math.round(c.p)+" s"}}
 const point=(x,y,fav,r)=>{g.fillStyle=fav?"#FFD21F":"#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke()};
 // écarte des hauteurs d'au moins min entre lo et hi (comme au choix du spot)
 const ecarte=(ys,min,lo,hi)=>{const o=[...ys];o[0]=Math.max(o[0],lo);for(let i=1;i<o.length;i++)o[i]=Math.max(o[i],o[i-1]+min);if(o[o.length-1]>hi){o[o.length-1]=hi;for(let i=o.length-2;i>=0;i--)o[i]=Math.min(o[i],o[i+1]-min)}return o};
 let caches=[];
-function etiquettes(liste,cotes,t,rayon){const pts=liste.filter(o=>o.x>4&&o.x<W-4&&o.y>60&&o.y<basCarte()-4&&!pris.some(q=>o.x>q[0]&&o.x<q[2]&&o.y>q[1]&&o.y<q[3]));
+function etiquettes(liste,cotes,t,rayon){const pts=liste.filter(o=>o.x>4&&o.x<W-4&&o.y>82&&o.y<basCarte()-4&&!pris.some(q=>o.x>q[0]&&o.x<q[2]&&o.y>q[1]&&o.y<q[3]));
 for(const o of pts)pris.push([o.x-rayon-1,o.y-rayon-1,o.x+rayon+1,o.y+rayon+1]);
 for(const o of pts){const{haut,bas}=infos(o.nom,o.fav,o.c,o.lat,o.lon,t),w=largeur(haut),p=poser(o.x,o.y,w,o.cotes||cotes,HS);
 if(!p){caches.push(o.nom);continue}
-point(o.x,o.y,o.fav,rayon);pastille(p[0],p[1],w,haut,HS,bas);if(o.s)hits.push({s:o.s,x0:p[0],x1:Math.max(p[0]+w,o.x+8),y:p[1]+HS/2})}}
-function drawSpots(t,lv){let list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>{const[x,y]=toScreen(s[1],s[2]);return{s,nom:s[0],lat:s[1],lon:s[2],fav:s[7],c:cond(s,t),x,y}});
-if(view.z>=7.3){const haut=76,bas=basCarte()-21,pas=27.5;let serre=list.filter(o=>o.s[3]>=240&&o.s[3]<=320&&o.y>50&&o.y<bas+90&&o.x>0&&o.x<W);
+point(o.x,o.y,o.fav,rayon);etiquette(p[0],p[1],haut,bas);if(o.s)hits.push({s:o.s,x0:p[0],x1:Math.max(p[0]+w,o.x+8),y:p[1]+HS/2})}}
+function drawSpots(t,lv){let list=SPOTS.filter(s=>lv==2||s[4]==1).map(s=>{const[x,y]=toScreen(s[1],s[2]);return{s,nom:s[0],lat:s[1],lon:s[2],fav:s[7],c:cond(s,t),x,y}});
+if(lv==2){const haut=96,bas=basCarte()-21,pas=27.5;let serre=list.filter(o=>o.s[3]>=240&&o.s[3]<=320&&o.y>50&&o.y<bas+90&&o.x>0&&o.x<W);
 const cote=serre.map(o=>[o.x,o.y]).sort((a,b)=>a[1]-b[1]),places=Math.floor((bas-haut)/pas)+1;
 if(serre.length>places){serre.sort((a,b)=>(b.fav|0)-(a.fav|0)||a.s[4]-b.s[4]||a.y-b.y);for(const o of serre.slice(places)){caches.push(o.nom);list.splice(list.indexOf(o),1)}serre=serre.slice(0,places)}
 serre.sort((a,b)=>a.y-b.y);
@@ -229,57 +269,57 @@ etiquettes(list,["g","d","hg","bg","h","b","hd","bd","hh","bb"],t,lv==2?4:4.5)}
 // spots repères de la vue Europe : nom, lat, lon
 const REPERES=[["La Torche",47.84,-4.35],["Lacanau",45.0,-1.2],["Zarautz",43.29,-2.17],["Pantín",43.53,-8.09],["Peniche",39.34,-9.36],["Sagres",37.01,-8.94],["Taghazout",30.54,-9.71]];
 function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));
-etiquettes(REPERES.map(([nom,lat,lon])=>{const d=DATA.s[nom],[x,y]=toScreen(lat,lon);return{nom,lat,lon,x,y,c:{h:d[0][i]??0,w:d[1][i],wd:d[2][i]}}}),["d","bd","hd","b","h","bg","hg","g","bb","hh"],t,3.5)}
-// au large : hauteur et période (ou vent), avec la flèche de direction
-function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);
-const vent=mode=="vent",an=vent?Math.atan2(-sample(WV,lat,lon,t),sample(WU,lat,lon,t)):heading(lat,lon,t),
-parts=[[null,0,0,an],...(vent?[[Math.round(sample(WS,lat,lon,t))+" km/h",800]]:[[fr(swell(lat,lon,t))+" m",800],[" · ",500,"#7f95a3"],[Math.round(sample(PG,lat,lon,t))+" s",800]])],w=largeur(parts),r=[[0,0],[0,-26],[0,26],[-30,0],[-30,-26],[-30,26]].map(([dx,dy])=>[x+dx-w/2,y+dy-PH/2,x+dx+w/2,y+dy+PH/2]).find(r=>r[1]>66&&r[3]<basCarte()&&libre(r));
-if(!r)continue;pris.push(r);pastille(r[0],r[1],w,parts)}}
+etiquettes(REPERES.map(([nom,lat,lon])=>{const d=prev(nom),[x,y]=toScreen(lat,lon);return{nom,lat,lon,x,y,c:{h:d.h[i]??0,p:d.p[i]??0,w:d.w[i]??0,wd:d.wd[i]??0}}}),["d","bd","hd","b","h","bg","hg","g","bb","hh"],t,3.5)}
 const ranking=t=>SPOTS.map(s=>({s,c:cond(s,t)})).filter(o=>o.s[5]==country()).sort((a,b)=>b.c.stars-a.c.stars||b.c.h-a.c.h);
 function nearest(){let best,bd=1e9;for(const s of SPOTS){const d=(wx(s[2])-view.x)**2+(wy(s[1])-view.y)**2;if(d<bd){bd=d;best=s}}return best}
-const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in CENTERS){const c=CENTERS[n],d=(wx(c[1])-view.x)**2+(wy(c[0])-view.y)**2;if(d<bd){bd=d;k=n}}return k};
+const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in CENTERS){const c=CENTERS[n],d=(wx(c[2])-view.x)**2+(wy((c[0]+c[1])/2)-view.y)**2;if(d<bd){bd=d;k=n}}return k};
 let last=performance.now(),uiKey="",avecRef=false;
-const step=()=>view.z<5.6?1:view.z<7.3?2:view.z<8.6?3:4;
-// acces direct a un niveau : 0 Atlantique, 1 Europe, 2 pays, 3 zone, 4 secteur
+// accès direct à un niveau : 0 Atlantique, 1 Europe, 2 façade, 3 secteur
 function zoomTo(n){$("sheet").style.display="none";if(n==0)return OCEAN();if(n==1)return HOME();
-const loin=atl()||step()==1,favs=SPOTS.filter(o=>o[7]&&(loin||(([x,y])=>x>0&&x<W&&y>0&&y<H)(toScreen(o[1],o[2])))).sort((a,b)=>Math.hypot(wx(a[2])-view.x,wy(a[1])-view.y)-Math.hypot(wx(b[2])-view.x,wy(b[1])-view.y)),
+const loin=level()==0,favs=SPOTS.filter(o=>o[7]&&(loin||(([x,y])=>x>0&&x<W&&y>0&&y<H)(toScreen(o[1],o[2])))).sort((a,b)=>Math.hypot(wx(a[2])-view.x,wy(a[1])-view.y)-Math.hypot(wx(b[2])-view.x,wy(b[1])-view.y)),
 s=loin?SPOTS.find(o=>o[7]):favs[0]||nearest();
-if(n==2)return pays(loin?s[5]:country());
-if(n==4)return goRegion(s);fly(wx(s[2])-60/(256*2**7.8),wy(s[1]),7.8)}
-function ui(){const niveau=atl()?0:step();[...$("zoom").children].forEach((b,i)=>b.classList.toggle("on",i==niveau));const lv=level(),t=day*24+hour,title=atl()?"Atlantique":lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
-const key=[lv,title,day,hr,playing,niveau].join();if(key==uiKey)return;uiKey=key;
+if(n==2)return pays(loin?s[5]:country());goRegion(s)}
+function ui(){const niveau=atl()?0:level()+1;[...$("zoom").children].forEach((b,i)=>b.classList.toggle("on",i==niveau));const lv=level(),t=day*24+hour,title=atl()?"Atlantique":lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
+const key=[lv,title,day,hr,playing,niveau,mode,choix.vagues,choix.vent].join();if(key==uiKey)return;uiKey=key;
 $("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";
-[...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
+[...$("days").children].forEach((b,i)=>{b.classList.toggle("on",i==day);b.querySelector("span").textContent=DAYS[i]+(i==day?" · "+hr+" h":"")});
+$("now").classList.toggle("la",Math.abs(t-maintenant())<1);$("modele").firstChild.textContent=choix[genre()];
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
 const w=$("worth");w.style.display=lv==1?"flex":"none";$("ref").style.display=lv==1?"block":"none";$("ref").textContent=avecRef?"Maquette : retirer Montalivet":"Maquette : essayer avec Montalivet";
 if(lv==1){const l=ranking(t),b=l[0],r=avecRef&&l.find(o=>o.s[0]=="Montalivet"),go=r&&b.c.stars>=3&&b.c.stars-r.c.stars>=1.5,o=r&&!go?r:b;
 const titre=r?(go?"Ça vaut le déplacement":"Reste à"):"Meilleur en "+country()+" :";
 w.innerHTML=`<span><small style="color:${go?"#2BD47A":"#9fb0bb"}">${titre}</small><strong>${o.s[0]}</strong></span><span style="font-size:15px;font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span> <span style="color:#9fb0bb">›</span></span>`}
 if($("sheet").style.display=="block")sheet()}
-function rangee(){const eu=level()==0;$("legbtn").style.display=eu&&!legOuverte?"block":"none";$("legend").style.display=eu&&legOuverte?"flex":"none"}
+function rangee(){const eu=view.z<7.2;$("legbtn").style.display=eu&&!legOuverte?"block":"none";$("legend").style.display=eu&&legOuverte?"flex":"none"}
 function sheet(){const t=day*24+hour,l=ranking(t).slice(0,5),b=l[0],el=$("sheet");el.style.display="block";
 el.innerHTML=`<header><span>${DAYS[day]} · ${Math.floor(hour)} h · ${country()}</span><button id="x" style="font-size:20px;width:36px;height:36px">✕</button></header>`+
 l.map((o,i)=>`<button class="r" data-n="${o.s[0]}"><em>${i+1}</em><div><b>${o.s[0]}</b><span>${o.c.kind} ${o.c.w} km/h · ${o.s[6]}</span></div><b>${fr(o.c.h)} m</b><span style="font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span></span></button>`).join("")+
 `<div style="border-top:1px solid #ffffff14;padding-top:12px"><b>Le conseil du coin</b><p class="grey" style="margin-top:4px">Vent ${b.c.kind} à ${b.s[0]} : ${b.c.w} km/h, ${fr(b.c.h)} m.</p></div>`;
 $("x").onclick=()=>el.style.display="none";el.querySelectorAll(".r").forEach(r=>r.onclick=()=>{el.style.display="none";goRegion(SPOTS.find(s=>s[0]==r.dataset.n))})}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-if(playing){hour+=dt*2*speed;if(hour>=24){hour-=24;day=(day+1)%7}}
+if(playing){hour+=dt*2*speed;if(hour>=24){hour-=24;if(!level())day=(day+1)%7}} // vues larges : les jours s'enchaînent ; façade et secteur : la journée tourne en boucle
 $("days").children[day].style.setProperty("--p",hour/24*100+"%");
 if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.to;view.z=a.z+(b.z-a.z)*e;
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
-const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.6)drawTiles(3);if(view.z>=4.2)drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
-const a=Math.max(0,Math.min(1,(6-view.z)/.5));reperesContours=[];if(a>0)drawSwell(t,a);
-ui();rangee();hits=[];caches=[];obstacles();if(lv)drawSpots(t,lv);else if(!atl()){reperes(t);if(mode!="houle")zones(t)}if(!lv)hauteursContours();window.__pose={pris,caches};
-if(!lv&&legOuverte&&tick++%12==0)couleursVisibles(t);
+const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.2)drawTiles(3);if(!atl())drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
+const a=Math.max(0,Math.min(1,(7.5-view.z)/.6));
+ui();rangee();hits=[];caches=[];obstacles();let zone=null;
+if(a>0){const cle=[view.x,view.y,view.z,W,H,t,mode,choix.vagues,choix.vent].join();if(cle!=cleMer){cleMer=cle;contours(t);couleurs(t)}g.globalAlpha=a;g.drawImage(sw,0,0);g.globalAlpha=1}else{chaines=[];sel=null;cleMer=""}
+const poserSpots=()=>{if(lv)drawSpots(t,lv);else if(!atl())reperes(t)};
+// les spots prennent leur place d'abord, puis les chiffres des lignes ; on redessine les spots par-dessus
+if(a>0){for(const c of chaines)c.pos=c.r=null;poserSpots();chiffres();zone=zoneChoisie();dessineLignes(t,a,zone);const p=pris;obstacles();hits=[];caches=[];poserSpots();pris=p}else poserSpots();
+bulle(zone,t);window.__pose={pris,caches,chaines};
+if(a>0&&legOuverte&&tick++%12==0)couleursVisibles(t);
 requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
 // cadre les latitudes nord..sud entre le haut (titre, choix de carte) et les barres du bas
 function cadre(lon,nord,sud,zmax,zmin,bas){const haut=118,h=H-bas-haut,d=wy(sud)-wy(nord),z=Math.max(zmin,Math.min(zmax,Math.log2(h/(d*256))));
 return fly(wx(lon),(wy(nord)+wy(sud))/2+(H/2-haut-h/2)/(256*2**z),z)}
-const HOME=()=>cadre(-9,47.84,30.54,4.6,4.25,132);
-function pays(n){const c=CENTERS[n],l=SPOTS.filter(s=>s[5]==n&&s[4]==1).map(s=>s[1]);cadre(c[1],Math.max(...l),Math.min(...l),c[2],5.85,n=="France"?212:200)}
-const OCEAN=()=>fly(wx(-37),wy(35),2.85);
-const CENTERS={France:[46,-2.7,6.7],Espagne:[40.2,-5.3,6],Portugal:[39.3,-9.3,6.7],Maroc:[32.5,-8.4,6.3]};
+const HOME=()=>cadre(-9,47.84,30.54,4.6,3.7,132);
+const OCEAN=()=>fly(wx(-37),wy(33),2.85);
+// façades : lat nord, lat sud, lon du centre, zoom au plus
+const CENTERS={France:[48,43.2,-3.4,6.4],Espagne:[45.6,41.6,-5.2,6],Portugal:[41.4,36.2,-10.2,6.2],Maroc:[34.6,30.2,-9.8,6.2]};
+function pays(n){const c=CENTERS[n];cadre(c[2],c[0],c[1],c[3],5.45,212)}
 $("back").onclick=()=>{$("sheet").style.display="none";if(level()==2)pays(country());else if(level()==1)HOME();else OCEAN()};
 $("close").onclick=()=>{$("sheet").style.display="none";HOME()};
 $("worth").onclick=sheet;
@@ -287,7 +327,7 @@ $("ref").onclick=()=>{avecRef=!avecRef;uiKey="";ui()};
 $("play").onclick=()=>{playing=!playing};
 $("speed").onclick=()=>{speed=speed==4?1:speed*2;$("speed").textContent=speed+"x"};
 const ICONES={houle:'<path d="M3 15c3 0 4-7 9-7 3 0 4 2 3 4-1-1-3-1-3 1s2 3 4 3h5"/><path d="M3 19h18"/>',periode:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',vent:'<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/>'};
-for(const k in MODES){const b=document.createElement("button");b.innerHTML=`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg>${MODES[k].name}`;b.dataset.m=k;b.onclick=()=>{mode=k;$("modes").style.display="none";legend()};$("modes").appendChild(b)}
+for(const k in MODES){const b=document.createElement("button");b.innerHTML=`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg>${MODES[k].name}`;b.dataset.m=k;b.onclick=()=>{mode=k;sel=null;$("modes").style.display=$("modeles").style.display="none";legend()};$("modes").appendChild(b)}
 $("modebtn").onclick=()=>{const m=$("modes");m.style.display=m.style.display=="flex"?"none":"flex"};
 legend();
 $("legbtn").onclick=()=>voirLegende(true);
@@ -299,20 +339,35 @@ $("days").onpointerdown=e=>{const i=[...$("days").children].indexOf(e.target.clo
 $("days").onpointermove=e=>{if(e.pointerId===prise)heureDe(e)};
 $("days").onpointerup=$("days").onpointercancel=()=>{prise=null};
 const icon=(p,c)=>`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="${c||"#fff"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+// heure actuelle, si elle est dans la semaine figée de la maquette ; sinon vendredi 10 h
+const maintenant=()=>{const h=(Date.now()-Date.parse(MOD.debut+"T00:00:00+01:00"))/36e5;return h>=0&&h<NT?h:34};
+const allerMaintenant=()=>{const h=maintenant();day=Math.floor(h/24);hour=h%24;playing=false};allerMaintenant();$("now").onclick=allerMaintenant;
+// modèles : ceux des vagues pour Houle et Période, ceux du vent pour Vent
+$("modele").onclick=()=>{const m=$("modeles"),ge=genre();if(m.style.display=="flex"){m.style.display="none";return}m.innerHTML="";for(const n in MOD[ge]){const b=document.createElement("button");b.textContent=n;b.className=choix[ge]==n?"on":"";b.onclick=()=>{choix[ge]=n;m.style.display="none"};m.appendChild(b)}m.style.display="flex"};
+// la carte se rouvre où on l'a laissée : même endroit, même zoom, même carte, mêmes modèles
+const CLE="maquette-europe";let garde="";
+function garder(){if(anim)return;const v=JSON.stringify({x:view.x,y:view.y,z:view.z,mode,choix});if(v!=garde){garde=v;try{localStorage.setItem(CLE,v)}catch(e){}}}
+function reprendre(){try{const v=JSON.parse(localStorage.getItem(CLE));if(v&&v.z>=2.8&&v.z<=11&&MODES[v.mode]&&MOD.vagues[v.choix.vagues]&&MOD.vent[v.choix.vent]){view={x:v.x,y:v.y,z:v.z};mode=v.mode;Object.assign(choix,v.choix);legend();clamp();return true}}catch(e){}return false}
 $("loupe").innerHTML=icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>');
-["x0,5","x1","x2","x3","x4"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>zoomTo(i);$("zoom").appendChild(b)});
+["x0,5","x1","x2","x3"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>zoomTo(i);$("zoom").appendChild(b)});
 // glisser, pincer, toucher, molette
 const pts=new Map;let moved=0,pinch=null;
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function zoomAt(px,py,z){z=Math.max(2.85,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
-function clamp(){view.x=Math.max(wx(atl()?-55:-20),Math.min(wx(6),view.x));view.y=Math.max(wy(56),Math.min(wy(28),view.y))}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display="none"};
+const BORD=-33; // au-delà, la vue Europe passe toute seule en vue Atlantique
+function clamp(){const M=MASKS[atl()?3:5],n=2**(atl()?3:5),dx=W/2/scale(),dy=H/2/scale(),x0=M.x0/n,x1=Math.min((M.x0+M.mw/256)/n,atl()?wx(20):1),y0=Math.max(M.y0/n,atl()?wy(76):0),y1=Math.min((M.y0+M.mh/256)/n,atl()?wy(-36):1),
+b=(v,a,c,d)=>c-a<2*d?(a+c)/2:Math.max(a+d,Math.min(c-d,v));view.x=b(view.x,x0,x1,dx);view.y=b(view.y,y0,y1,dy)}
+function bordOuest(){if(atl()||lonOf(view.x-W/2/scale())>BORD)return;pts.clear();pinch=null;OCEAN()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display=$("modeles").style.display="none"};
 cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const old=pts.get(e.pointerId),p=rel(e);pts.set(e.pointerId,p);
-if(pts.size==1){const dx=p[0]-old[0],dy=p[1]-old[1];moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/scale();view.y-=dy/scale();clamp()}
+if(pts.size==1){const dx=p[0]-old[0],dy=p[1]-old[1];moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/scale();view.y-=dy/scale();clamp();if(dx>0)bordOuest()}
 else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;moved=99;if(pinch){view.x-=(mx-pinch.mx)/scale();view.y-=(my-pinch.my)/scale();zoomAt(mx,my,view.z+Math.log2(d/pinch.d))}pinch={d,mx,my}}};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pinch=null;if(e.type!="pointerup"||pts.size||moved>8)return;
 if($("sheet").style.display=="block"){$("sheet").style.display="none";return}
 const[x,y]=rel(e),lv=level(),h=hits.find(h=>x>=h.x0&&x<=h.x1&&Math.abs(y-h.y)<17);
+const z=chaines.filter(c=>c.pos).map(c=>[Math.hypot((c.pos[0]-x)*.7,c.pos[1]-y),c]).sort((a,b)=>a[0]-b[0])[0];
+if(z&&z[0]<18&&!(h&&z[0]>10)){sel={n:z[1].n,lat:latOf(view.y+(z[1].pos[1]-H/2)/scale()),lon:lonOf(view.x+(z[1].pos[0]-W/2)/scale())};return}
+if(sel){sel=null;return}
 if(atl())return HOME();if(lv==2)return;const sc=scale(),px=view.x+(x-W/2)/sc,py=view.y+(y-H/2)/sc;
 const sp=h?h.s:SPOTS.reduce((m,s)=>(wx(s[2])-px)**2+(wy(s[1])-py)**2<(wx(m[2])-px)**2+(wy(m[1])-py)**2?s:m);
 if(lv==0)pays(sp[5]);else goRegion(sp)};
@@ -322,5 +377,5 @@ const z=Math.max(8.8,Math.min(9.7,Math.log2((H-390)/span)));fly(wx(lo)-90/(256*2
 cv.onwheel=e=>{e.preventDefault();anim=null;const[x,y]=rel(e);zoomAt(x,y,view.z-e.deltaY*.004)};
 function size(){const r=$("app").getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.round(r.width);H=Math.round(r.height);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
 addEventListener("resize",size);size();
-Promise.all([buildMask(5),buildMask(3),document.fonts.load("800 14px X"),document.fonts.load("700 14px X")]).then(()=>{HOME();anim.t=-1e9;requestAnimationFrame(frame)});
+Promise.all([buildMask(5),buildMask(3),document.fonts.load("800 14px X"),document.fonts.load("700 14px X")]).then(()=>{if(!reprendre()){HOME();anim.t=-1e9}setInterval(garder,700);requestAnimationFrame(frame)});
 </script></body></html>

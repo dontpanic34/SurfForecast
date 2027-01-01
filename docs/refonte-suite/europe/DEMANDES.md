@@ -48,7 +48,7 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - 1er janvier : contours des zones de houle (ligne et hauteur tous les mètres) avec flèches fixes de direction, à x0,5 et x1 : priorité du propriétaire, fait dans la maquette, à valider. La carte Pression viendra ensuite, en 4e choix.
 - 1er janvier : pastilles de houle au large retirées de la carte Houle (les contours donnent la hauteur) ; gardées sur Période et Vent.
 
-## En attente du « top » du propriétaire (1er janvier) : ne rien faire avant
+## Dix points demandés le 1er janvier : faits dans la maquette, à valider
 1. Passage automatique en vue x0,5 quand on se déplace au bord.
 2. Chiffres des contours sur la ligne, en haut de chaque zone, un peu plus petits.
 3. L'heure à côté du jour ouvert.
@@ -60,3 +60,10 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 9. Bouton modèle en haut, avec son nom.
 10. Quatre niveaux de zoom au lieu de cinq : x0,5 Atlantique, x1 Europe, x2 façade avec couleurs et contours, x3 secteur avec ses spots (validé).
 Couleur de qualité sur le point du spot : à part, pas pour le moment.
+
+Précisions sur ces dix points :
+- Disparus : zoom x4 (l'ancien x4 devient x3, l'ancien x3 n'existe plus), toutes les pastilles, les chiffres au large de Période et Vent. Ajouté : bouton « maintenant » (horloge) à droite de la vitesse. La légende s'affiche aussi à x2.
+- Houle : hauteur totale des vagues (houle et mer du vent), car la houle seule n'existe pas chez ECMWF dans Open-Meteo. C'est aussi ce que montrait déjà le calcul des spots. Les chiffres au large sont donc plus hauts qu'avant.
+- Modèles : vagues ECMWF, MF-WAM, GFS ; vent ECMWF, GFS, ICON. ARPEGE et AROME absents : ils s'arrêtent avant la fin de la semaine. ECMWF affiché par défaut. Pas de consensus dans la maquette, alors que l'appli en a un : à trancher.
+- Contours : Houle 1, 2, 3, 4, 5, 6, 8, 10, 12 m ; Période tous les 2 s ; Vent 21, 39, 61, 87 km/h. Une ligne trop courte ou coincée entre deux noms n'a pas de chiffre.
+- GFS donne 0 m sur ses cases de terre, même au bord (Lacanau, La Torche, Pantín…) : `modeles.py` prend la case de mer voisine. À prévoir aussi si la carte est codée dans l'appli.
