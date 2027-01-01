@@ -251,3 +251,4 @@ Noms validés par le propriétaire (retour relayé par la conversation principal
 - Vue Carte validée (dernière maquette), sans ligne « Pic » sur la carte : le pic va dans l'encart Motivation (validé, à coder).
 - Plus aucune suggestion de planche. Les stats disent seulement quelle planche est la plus surfée.
 - « Modèles » doit aller à côté de « Motivation » : maquette d'abord.
+- Validé (« Oui code les deux ») : « Modèles » à côté de « Motivation » ; Réglages, Où surfer, Carnet, Thème dans un encart ouvert par une languette au bord droit (variante C). En code, pas d'APK.
