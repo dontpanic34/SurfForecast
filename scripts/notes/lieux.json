@@ -384,5 +384,8 @@
   "Bretagne",
   "Manche",
   "Méditerranée"
- ]
+ ],
+ "decalage_archive": {
+  "MF-WAM": 1
+ }
 }

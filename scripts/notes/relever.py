@@ -4,8 +4,9 @@
 Écrit <data>/notes/cumul/AAAA-MM.json.gz (gros rattrapage) ou AAAA-MM-JJ.json.gz (chaque jour). Une valeur toutes les 3 h, en entiers :
 vagues h (cm), t (dixièmes de s), d (°) ; vent v et r (dixièmes de km/h), d (°, d'où il vient). -1 : pas de valeur.
 Deux pistes, jamais mélangées :
-- « archive » : Open-Meteo, ce qui était annoncé N × 24 h avant l'heure visée ;
-- « releve » : nos propres lectures (data/runs, data/vent, data/ww3, data/ibi), la dernière faite entre N × 24 h et (N + 1) × 24 h avant.
+- « archive » : Open-Meteo, calcul parti N × 24 h avant l'heure visée (voir DECALAGE dans noter.py pour ce qu'on pouvait vraiment lire) ;
+- « releve » : nos propres lectures (data/runs, data/vent, data/ww3, data/ibi). J+N : la plus fraîche faite entre 24 N - 12 h et 24 N + 12 h avant ;
+  l'avance réelle, en heures, est gardée à côté (« avance »).
   Tout modèle présent dans ces fichiers est pris, sans rien changer ici.
 Une lecture manquée ou un site en panne ne bloque rien : les derniers jours sont refaits à chaque passage.
 
@@ -203,10 +204,11 @@ def releves(C, data):
             if t.hour % S.PAS or not C.debut <= t.date().isoformat() <= C.fin:
                 continue
             avance = (t - lu).total_seconds() / 3600
-            if avance < 0 or avance >= 24 * len(S.ECHEANCES):
+            n = int((avance + 12) // 24)            # J : lu moins de 12 h avant ; J+1 : 12 à 36 h avant ; J+2 : 36 à 60 h…
+            if avance < 0 or n not in S.ECHEANCES:
                 continue
             x = {c: s[i] for c, s in V.items() if s and i < len(s) and s[i] is not None}
-            k = (fam, m, int(avance // 24), lieu, t)
+            k = (fam, m, n, lieu, t)
             if x and (k not in choix or avance < choix[k][0]):       # la lecture la plus fraîche de cette échéance
                 choix[k] = (avance, x)
     for (fam, m, n, lieu, t), (avance, x) in choix.items():

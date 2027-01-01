@@ -59,6 +59,14 @@ jobs:
           [ -n "$FIN" ] && args+=(--fin "$FIN")
           [ "$ARCHIVE" = "oui" ] && args+=(--bouees-archive)
           python3 scripts/notes/relever.py "${args[@]}"
+      - name: GEFS, archive de la NOAA
+        # Open-Meteo ne garde pas GEFS par échéance. Une panne ici ne bloque pas le bilan : les 5 derniers jours sont repris à chaque passage.
+        if: steps.garde.outputs.faire == 'oui' && inputs.debut == ''
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install -q numpy eccodes
+          python3 scripts/notes/gefs_archive.py ../data-wt/data
       - name: Archive officielle des bouées (deux fois par mois)
         # Candhis publie le mois écoulé vers le 20 : hauteur Hm0, périodes et direction, plus justes que le direct.
         if: steps.garde.outputs.faire == 'oui' && inputs.debut == ''
@@ -71,7 +79,7 @@ jobs:
         # Pas pendant un rattrapage : il ne fait qu'ajouter des données.
         if: steps.garde.outputs.faire == 'oui' && inputs.debut == ''
         run: |
-          pip install -q numpy
+          python3 -c "import numpy" 2>/dev/null || pip install -q numpy
           python3 scripts/notes/noter.py ../data-wt
       - name: Enregistrer
         if: steps.garde.outputs.faire == 'oui' && !cancelled()
