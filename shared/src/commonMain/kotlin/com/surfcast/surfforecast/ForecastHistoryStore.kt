@@ -60,7 +60,7 @@ class ForecastHistoryStore(private val prefs: KeyValueStore) {
         val snapshot = Snapshot(
             spotName = spotName,
             loadedAt = now,
-            models = "Vent ${config.shortTermWeather.displayName} / ${config.longTermWeather.displayName} · " +
+            models = config.site?.let { "Comme ${it.label} : vent ${it.windText} · houle ${it.swellText}" } ?: "Vent ${config.shortTermWeather.displayName} / ${config.longTermWeather.displayName} · " +
                 "Houle ${config.shortTermWave.displayName} / ${config.longTermWave.displayName}",
             hours = forecast
                 .filter { it.rawTime.date in firstDay..lastDay }

@@ -146,6 +146,18 @@ enum class WaveModel(
         resolution = "16 km",
         description = "Le modèle de vagues américain, celui de Windguru : il voit loin, mais surestime souvent la période près de nos côtes."
     ),
+    GFS_WAVE_25(
+        apiParam = "ncep_gfswave025",
+        displayName = "NOAA GFS Wave 25 km (WaveWatch III)",
+        resolution = "25 km",
+        description = "Le même modèle américain à sa maille large, celui d'Allosurf."
+    ),
+    GEFS_WAVE(
+        apiParam = "ncep_gefswave025",
+        displayName = "NOAA GEFS Wave",
+        resolution = "25 km",
+        description = "La moyenne de 31 calculs du modèle américain, lue dans un fichier commun (voir GefsFile)."
+    ),
     // Les deux modèles du service météo allemand : affichés dans la fenêtre « Modèles », pas comptés dans le consensus.
     DWD_EWAM(
         apiParam = "dwd_ewam",
@@ -158,7 +170,10 @@ enum class WaveModel(
         displayName = "DWD GWAM",
         resolution = "25 km",
         description = "Le modèle de vagues mondial du service météo allemand, 7 jours."
-    )
+    );
+
+    /** La famille GFS Wave donne des périodes de pic là où les autres donnent des moyennes. */
+    val givesPeakPeriods: Boolean get() = this == GFS_WAVE || this == GFS_WAVE_25
 }
 
 data class ForecastEngineConfig(
@@ -167,7 +182,9 @@ data class ForecastEngineConfig(
     val longTermWeather: WeatherModel = WeatherModel.ECMWF_IFS,
     val longTermWave: WaveModel = WaveModel.ECMWF_WAM,
     // Consensus des trois modèles de vagues (Auto) : hauteur et période d'un même calcul, au lieu d'un modèle choisi.
-    val consensus: Boolean = true
+    val consensus: Boolean = true,
+    // Le site que le surfeur consulte d'habitude (réglage « Modèle ») : ses modèles remplacent Auto là où ils ont des valeurs. null = Auto.
+    val site: ForecastSite? = null
 )
 
 /** Un vent passé : vitesse et rafales (km/h) et direction. */

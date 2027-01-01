@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## Réglage « Modèle » : l'appli suit le site qu'on consulte d'habitude (1er janvier 2027)
+- Réglages, Plus de réglages, « Modèle » : « Auto (conseillé) » en tête et par défaut, puis huit sites (Surfline, Surf-Forecast, Yadusurf, Windguru, Windy, Allosurf, Surf-report, Lacanau Surf Info). Logo et nom dans la liste ; en bas, l'encart du choix : houle, vent, une phrase. Référence : `docs/refonte-suite/modeles-habitude/maquette-validee.html` (branche `claude/elegant-franklin-gjwm1y`).
+- Le choix s'applique en quittant la page (un seul rechargement) et partout : page du spot, favoris, listes, secteurs, « Où surfer ? » et sa carte, note, étoiles, widget. La taille au bord garde son calcul.
+- Fonctionnement (`ForecastSites.kt`) : Auto est calculé comme avant, puis la houle et le vent du site passent par-dessus, heure par heure. Un modèle absent, troué ou fini laisse la place au suivant, puis à Auto, avec un fondu de 12 h (houle) et 6 h (vent).
+- Nouveau : vent d'un seul modèle (rafales du même modèle, ressenti comme avant), période du même modèle, trois vents à la suite pour Yadusurf, ECMWF 9 km (`ecmwf_ifs`), GFS Wave 25 km (`ncep_gfswave025`).
+- Point de mer (`SeaPoints.kt`, `scripts/modeles/points_de_mer.py`) : près de la côte, la case de GFS Wave est parfois sur la terre, ou à moitié (Montalivet, tempête du 1er janvier : 2,1 m contre 6,3 m dans la case voisine ; Lacanau en 25 km : zéro). Pour 30 spots (16 km) et 168 spots (25 km) sur 532, un site lit la case voisine, vers le large. Auto n'est pas touché.
+- Un changement de modèle vide les relevés gardés en mémoire, et un relevé parti avec l'ancien choix n'est plus enregistré.
+- GEFS (Surf-Forecast) : chez Open-Meteo, les 31 séries de `ncep_gefswave025` sont **vides**. Fichier commun préparé à la place (`scripts/gefs/gefs.py`, `.github/workflows/gefs.yml`, `GefsFile.kt`), **non activé**. En attendant : GFS Wave 25 km, et l'encart le dit.
+- Previmer (Yadusurf) : pas de source trouvée. En attendant : WaveWatch III, et l'encart le dit. À brancher dans `ForecastSite.YADUSURF` et `SurfRepository.fetchSiteWave`.
+- Logos embarqués (`composeResources/drawable/logo_*.png`, 29 Ko en tout) : en retirer un laisse le nom seul.
+- Tests : `AutoInchangeTest` (chiffres et demandes d'Auto figés sur le code d'avant : identiques), `ModeleSiteTest` (liste = page du spot pour les huit sites, modèle absent, troué ou arrêté, lecture du fichier GEFS).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. 382 tests réussis. Vu sur la version web à 412 px (sombre) avec la houle réelle et le vent réel des mêmes modèles, lu dans les fichiers publics d'Open-Meteo (quota du jour épuisé) ; icônes du ciel déduites des nuages, marées estimées. Montalivet à 15 h : Auto 4,5 m et 77 km/h, Windguru 4,7 m et 66, Windy 4,8 m et 61 ; même taille dans l'en-tête. Pas vu : téléphone, widget, thème clair, listes des secteurs.
+
 ## Petites bulles refaites : légende des couleurs, trait et curseur (1er janvier 2027)
 - Vue Nouveau : un trait part de la légende et pose un curseur sur le liseré de la houle. Vue Classique : la visite en trois bulles disparaît, remplacée par la même bulle, curseur sur le trait de couleur du jour. Carte d'un secteur : icônes « Top » et « Favori », puis la légende.
 - Ce qui disparaît en plus : les bulles « Étoiles et couleurs », « Régler, plier, déplacer » et « Noter une session » de la vue Classique (`CoachMarks.kt` ne garde que les astuces du journal).

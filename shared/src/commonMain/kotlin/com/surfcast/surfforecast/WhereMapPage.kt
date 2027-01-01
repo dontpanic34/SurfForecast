@@ -94,6 +94,8 @@ fun WhereMapPage(
     homeSpot: String?,
     favorites: List<String>,
     windUnit: String,
+    /** Le réglage « Modèle » : les spots suivent ce site, et la mer prend le fichier le plus proche. null = Auto. */
+    site: ForecastSite? = null,
     hoursOf: (String) -> List<HourlyUiModel>?,
     facingOf: (String) -> Int?,
     spotsFailed: Boolean,
@@ -108,6 +110,7 @@ fun WhereMapPage(
     s.home = homeSpot?.let { mapSpotNamed(it) }
     s.favorites = favorites.mapNotNull { mapSpotNamed(it) }
     s.windUnit = windUnit
+    s.site = site
     Dialog(onDismissRequest = { if (!s.back()) onClose() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(Refonte.Fond), contentAlignment = Alignment.TopCenter) {
             BoxWithConstraints(Modifier.widthIn(max = 520.dp).fillMaxSize().clipToBounds()) {
@@ -132,8 +135,8 @@ fun WhereMapPage(
 private fun MapLoads(s: WhereMapState, onLoadSpots: (List<String>) -> Unit) {
     val client = remember { defaultHttpClient() }
     DisposableEffect(client) { onDispose { client.close() } }
-    LaunchedEffect(s.waveModel, s.reload) { s.loadGrid(client, "vagues", s.waveModel) }
-    LaunchedEffect(s.windModel, s.reload) { s.loadGrid(client, "vent", s.windModel) }
+    LaunchedEffect(s.waveModel, s.site, s.reload) { s.loadGrid(client, "vagues", s.waveModel) }
+    LaunchedEffect(s.windModel, s.site, s.reload) { s.loadGrid(client, "vent", s.windModel) }
     val names = s.neededSpots
     LaunchedEffect(names) { delay(250); onLoadSpots(names) }
     LaunchedEffect(s.playing) {
@@ -221,10 +224,10 @@ private fun RoundButton(icon: ImageVector, label: String, size: Dp, iconSize: Dp
 /** La hauteur prise par l'en-tête, fondu compris. */
 internal const val MAP_TOP_H = 54
 
-/** « ECMWF · modèle européen » : le nom en couleur, ce que c'est à côté. */
-private fun modelWords(model: String, nameColor: Color, wordsColor: Color): AnnotatedString = buildAnnotatedString {
-    withStyle(SpanStyle(color = nameColor, fontWeight = FontWeight.Bold)) { append(tr(model)) }
-    withStyle(SpanStyle(color = wordsColor, fontWeight = FontWeight.Medium)) { append(" · " + tr(WhereMapSource.about(model))) }
+/** « ECMWF · modèle européen » : le nom en couleur, ce que c'est à côté. Avec un site choisi dans les réglages : « Windy · modèle européen ». */
+private fun modelWords(s: WhereMapState, model: String, nameColor: Color, wordsColor: Color): AnnotatedString = buildAnnotatedString {
+    withStyle(SpanStyle(color = nameColor, fontWeight = FontWeight.Bold)) { append(s.modelName(model)) }
+    withStyle(SpanStyle(color = wordsColor, fontWeight = FontWeight.Medium)) { append(" · " + tr(WhereMapSource.about(s.fileOf(s.mode.kind, model)))) }
 }
 
 /** Une seule ligne : retour, le modèle et ce que c'est (le toucher en change), recherche, fermer. */
@@ -242,7 +245,7 @@ private fun BoxScope.MapTop(s: WhereMapState, onSearch: () -> Unit, onClose: () 
                     .clickable(onClickLabel = tr("Modèle de prévision")) { s.modelsOpen = !s.modelsOpen; s.modesOpen = false }.padding(horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(modelWords(s.model, Refonte.Accent, Color.White), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(modelWords(s, s.model, Refonte.Accent, Color.White), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 Icon(DownIcon, null, tint = Refonte.Accent, modifier = Modifier.padding(start = 5.dp).size(12.dp))
             }
         }
@@ -256,7 +259,7 @@ private fun BoxScope.MapTop(s: WhereMapState, onSearch: () -> Unit, onClose: () 
             WhereMapSource.models(s.mode.kind).forEach { m ->
                 val on = m == s.model
                 Box(Modifier.fillMaxWidth().height(40.dp).background(if (on) CHOSEN else Color.Transparent).clickable { s.pickModel(m) }.padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
-                    Text(modelWords(m, Color.White, if (on) Color.White else Refonte.Grise), fontSize = 14.sp, maxLines = 1)
+                    Text(modelWords(s, m, Color.White, if (on) Color.White else Refonte.Grise), fontSize = 14.sp, maxLines = 1)
                 }
             }
         }

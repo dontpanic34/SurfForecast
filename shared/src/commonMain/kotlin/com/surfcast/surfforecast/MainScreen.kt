@@ -232,6 +232,7 @@ fun MainScreen(
         homeSpot = (uiState as? SurfUiState.Success)?.spotName,
         favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull(),
         windUnit = viewModel.windUnit,
+        site = viewModel.engineConfig.site,
         hoursOf = viewModel::mapHours,
         facingOf = viewModel::facingFor,
         spotsFailed = viewModel.mapScansFailed,
@@ -697,7 +698,7 @@ fun MainScreen(
                                     val topInk = if (overlay) Color.White else onSurfaceColor
                                     // Vue Nouveau : sous chaque favori, les conditions de maintenant.
                                     val headerSpots = (viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull().take(HEADER_FAVORITES) + state.spotName).distinct()
-                                    val headerHours by produceState(emptyMap<String, List<HourlyUiModel>>(), headerSpots, state.lastUpdatedTime, Scene3D.active) {
+                                    val headerHours by produceState(emptyMap<String, List<HourlyUiModel>>(), headerSpots, viewModel.forecastVersion, Scene3D.active) {
                                         if (!Scene3D.active) return@produceState
                                         headerSpots.forEach { name -> viewModel.headerHoursFor(name)?.let { value = value + (name to it) } }
                                     }

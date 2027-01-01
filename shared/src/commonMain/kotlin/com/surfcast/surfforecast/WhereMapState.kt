@@ -47,6 +47,7 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
     var home by mutableStateOf<MapSpot?>(null, androidx.compose.runtime.referentialEqualityPolicy())
     var favorites by mutableStateOf<List<MapSpot>>(emptyList())
     var windUnit by mutableStateOf("km/h")
+    var site by mutableStateOf<ForecastSite?>(null)
 
     var w by mutableFloatStateOf(0f)
         private set
@@ -127,7 +128,14 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
 
     // --- Prévisions
 
-    private fun key(kind: String, model: String) = "$kind-$model"
+    /** La première ligne des modèles : la moyenne de l'appli, ou le site choisi dans les réglages. */
+    fun modelName(model: String): String = site?.label?.takeIf { model == WhereMapSource.AVERAGE } ?: tr(model)
+
+    /** Le fichier de la mer pour ce choix : avec un site, celui du modèle le plus proche. */
+    fun fileOf(kind: String, model: String): String =
+        site?.takeIf { model == WhereMapSource.AVERAGE }?.let { if (kind == "vent") it.mapWind else it.mapWaves } ?: model
+
+    private fun key(kind: String, model: String) = "$kind-${fileOf(kind, model)}"
     fun gridOf(kind: String): SeaGrid? = grids[key(kind, if (kind == "vent") windModel else waveModel)]
     val grid: SeaGrid? get() = gridOf(mode.kind)
     val gridFailed: Boolean get() = grid == null && key(mode.kind, model) in missing
@@ -135,7 +143,7 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
     suspend fun loadGrid(client: HttpClient, kind: String, model: String) {
         val k = key(kind, model)
         if (k in grids) return
-        val g = WhereMapSource.load(client, kind, model, Clock.System.now().epochSeconds)
+        val g = WhereMapSource.load(client, kind, fileOf(kind, model), Clock.System.now().epochSeconds)
         if (g != null) { grids[k] = g; missing = missing - k } else missing = missing + k
     }
 

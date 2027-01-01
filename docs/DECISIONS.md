@@ -236,3 +236,20 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - Le travail demandé est confié à d'autres agents pour que le propriétaire puisse continuer à discuter.
 - Les trois traits des jours reprennent le code de la vue avancée (`dayBandsInTimeOrder`).
 - **Favoris en haut** (1er janvier 2027) : sous chaque nom, les conditions de maintenant (l'heure en cours), et non celles de ce soir.
+
+## Réglage « Modèle » (1er janvier 2027)
+Décidé par le propriétaire : la maquette (une ligne « Modèle », la liste des sites), les huit sites, les logos, GEFS et Previmer à ajouter.
+
+Choix de l'assistant, à confirmer :
+- Auto reste le réglage par défaut et ne change pas d'un chiffre. Un site passe par-dessus Auto, qui finit la semaine quand le modèle du site s'arrête.
+- Fondu de 12 h pour la houle et 6 h pour le vent entre deux modèles : pas de saut.
+- Jamais le nom d'une source qui n'est pas lue : Surf-Forecast affiche « GFS Wave 25 km » et Yadusurf « GFS Wave (WaveWatch III) » tant que GEFS et Previmer ne sont pas branchés, avec une phrase qui le dit. La maquette écrivait « GEFS » et « Previmer, puis WaveWatch III ».
+- Choisir un site, ou Auto, repart des modèles conseillés : un choix fait à la main dans « Sources des prévisions » est remplacé. L'inverse est vrai aussi.
+- ECMWF ne donne que la mer totale : pour Windy, la houle affichée est la mer totale, et le clapot reste celui d'Auto.
+- Yadusurf : AROME s'arrête à la fin de demain, comme ailleurs dans l'appli, puis ARPEGE, puis GFS.
+- Un seul modèle affiché : pas de fourchette de périodes ni de vent. La fenêtre « Modèles » montre toujours ce que dit chaque modèle.
+- « Où surfer ? » : la ligne « Moyenne » porte le nom du site ; la couleur de la mer prend le fichier commun le plus proche (ECMWF pour Windy, GFS pour les autres).
+- Les jours passés ne suivent pas le réglage : ce sont des relevés, pas des prévisions.
+- GEFS : la moyenne publiée par la NOAA, contrôlée contre les 31 calculs (hauteur et période égales). Sa direction est fausse près du nord (350 et 10 donnent 180) : au-delà de 40 degrés d'écart, on garde celle du calcul de contrôle.
+- Point de mer : quand la case de GFS Wave donne moins de 70 % de la mer d'Auto par grosse houle, un site lit la case voisine, vers le large. Sans cela, « Windguru » montrait 2,2 m un jour à 4,7 m.
+- Coût : un site ajoute une ou deux demandes à Open-Meteo par écran (vent d'ECMWF 9 km, modèle de houle en plus, point de mer). Auto n'en ajoute aucune.

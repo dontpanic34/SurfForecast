@@ -308,6 +308,10 @@ class SurfController(
     var engineConfig by mutableStateOf(loadEngineConfigFromPrefs(prefs))
         private set
 
+    /** Change à chaque prévision chargée et à chaque changement de modèle : l'en-tête relit alors ses favoris. */
+    var forecastVersion by mutableIntStateOf(0)
+        private set
+
     // Dernier spot chargé avec succès (favori ou spot consulté) et quand : sert à recharger
     // ce même spot quand l'appli revient au premier plan.
     private val history = ForecastHistoryStore(prefs)
@@ -531,6 +535,7 @@ class SurfController(
         if (wanted.isEmpty()) return
         spotScansPending.addAll(wanted.map { pendingKey(it.first) })
         scope.launch {
+            val asked = engineConfig
             try {
                 // Par lots : les premiers spots s'affichent sans attendre les derniers.
                 // Les spots voisins partagent le vent (même appel), pas la houle : chacun a la sienne, comme à l'écran principal.
@@ -538,8 +543,9 @@ class SurfController(
                 for (batch in groups.chunked(SPOT_SCAN_BATCH)) {
                     val members = batch.flatten()
                     val fetched = runCatching {
-                        repository.fetchRegionScan(members.map { it.latitude to it.longitude }, days = 2, allWindModels = allWindModels, config = engineConfig, shareKm = SPOT_SHARE_KM)
+                        repository.fetchRegionScan(members.map { it.latitude to it.longitude }, days = 2, allWindModels = allWindModels, config = asked, shareKm = SPOT_SHARE_KM)
                     }.getOrNull()
+                    if (asked != engineConfig) return@launch   // le modèle a changé entre-temps : ce relevé ne vaut plus
                     members.map { listOf(it) }.forEachIndexed { i, group ->
                         fetched?.getOrNull(i)?.let { hours ->
                             group.forEach {
@@ -552,7 +558,7 @@ class SurfController(
                     }
                 }
             } finally {
-                spotScansPending.removeAll(wanted.map { pendingKey(it.first) }.toSet())
+                if (asked == engineConfig) spotScansPending.removeAll(wanted.map { pendingKey(it.first) }.toSet())
             }
         }
     }
@@ -629,9 +635,10 @@ class SurfController(
         val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
         favoriteHoursCache[spotName]?.takeIf { nowMs - it.first < LIVE_CACHE_MS }?.let { return it.second }
         val spot = SurfDatabase.findSpotByName(spotName) ?: return null
+        val asked = engineConfig
         return try {
-            ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly))
-                .also { favoriteHoursCache[spotName] = nowMs to it }
+            ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, asked).hourly))
+                .also { if (asked == engineConfig) favoriteHoursCache[spotName] = nowMs to it }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -709,6 +716,16 @@ class SurfController(
         prefs.putString("long_weather", newConfig.longTermWeather.name)
         prefs.putString("long_wave", newConfig.longTermWave.name)
         prefs.putBoolean("wave_consensus", newConfig.consensus)
+        prefs.putString("forecast_site", newConfig.site?.name)
+        // Tout ce qui a été relevé avec l'ancien réglage est oublié : le même spot donne la même taille partout.
+        spotScans.clear()
+        spotScansFull.clear()
+        spotScansPending.clear()
+        mapScans.clear()
+        mapScansPending.clear()
+        favoriteHoursCache.clear()
+        liveConditionsCache.clear()
+        forecastVersion++
         loadActiveSpot(initialLoad = false)
     }
 
@@ -758,7 +775,9 @@ class SurfController(
             modelPreview = null
             scope.launch { buoyReading = runCatching { repository.fetchBuoyReading(spot.latitude, spot.longitude) }.getOrNull() }
             scope.launch { observedNow = runCatching { repository.fetchObservedNow(spot.latitude, spot.longitude) }.getOrNull() }
-            val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
+            val asked = engineConfig
+            val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, asked)
+            if (asked != engineConfig) return   // le modèle a changé pendant le chargement : la demande suivante est déjà partie
             offlineSinceMillis = repository.staleSinceMillis
             // Un pic du téléphone : la houle du spot de référence, corrigée par le rapport des coefficients SWAN.
             val forecast = ShoreSize.apply(spot.name, MyPeaks.adjust(spot.name, forecastResult.hourly))
@@ -794,6 +813,7 @@ class SurfController(
                 lastUpdatedTime = nowLocalDateTime().formatHHmm()
             )
             _uiState.value = successState
+            forecastVersion++
             lastLoadedSpot = spot
             lastLoadedAt = nowLocalDateTime()
             // Journal des prévisions (gardé 2 jours) : ne doit jamais faire échouer le chargement.
@@ -1047,22 +1067,24 @@ class SurfController(
         if (wanted.isEmpty()) return
         mapScansPending.addAll(wanted.map { it.name })
         scope.launch {
+            val asked = engineConfig
             try {
                 for (batch in shareScanPoints(wanted).chunked(SPOT_SCAN_BATCH)) {
                     val members = batch.flatten()
                     val fetched = runCatching {
                         repository.fetchRegionScan(
-                            members.map { it.latitude to it.longitude }, allWindModels = true, config = engineConfig,
+                            members.map { it.latitude to it.longitude }, allWindModels = true, config = asked,
                             shareKm = SPOT_SHARE_KM, extraWind = listOf("ICON" to "icon_seamless")
                         )
                     }.getOrNull()
+                    if (asked != engineConfig) return@launch
                     mapScansFailed = fetched?.any { it != null } != true
                     members.forEachIndexed { i, spot ->
                         fetched?.getOrNull(i)?.let { mapScans[spot.name] = nowMs to ShoreSize.apply(spot.name, MyPeaks.adjust(spot.name, it)) }
                     }
                 }
             } finally {
-                mapScansPending.removeAll(wanted.map { it.name }.toSet())
+                if (asked == engineConfig) mapScansPending.removeAll(wanted.map { it.name }.toSet())
             }
         }
     }

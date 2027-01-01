@@ -1,5 +1,14 @@
 # À faire
 
+## Réglage « Modèle » (1er janvier 2027)
+- À voir sur téléphone à la prochaine APK (le widget aussi : il lit le même réglage, pas vu).
+- **Accord attendu : mettre GEFS en service** pour Surf-Forecast. Une tâche GitHub deux fois par jour, gratuite, 150 Mo lus chez la NOAA, aucun appel à Open-Meteo ; le téléphone lit 35 Ko. Les trois étapes sont en tête de `.github/workflows/gefs.yml`.
+- Previmer pour Yadusurf : à brancher quand une source réelle est trouvée (`ForecastSite.YADUSURF`, `SurfRepository.fetchSiteWave`).
+- À relire d'un clic, pages fermées à ce serveur : le modèle affiché par défaut par Surf-Forecast (GEFS ou GFS, pas tranché), Allosurf (WaveWatch III 27 km), Surf-report, et Windy (ECMWF par défaut, d'après des modérateurs du forum).
+- **À décider : Auto lit la même case de terre.** À Montalivet, GFS Wave y est trois fois trop faible par grosse mer ; il compte pour un sixième au plus, dès 60 h. Le corriger comme pour les sites changerait les chiffres d'Auto.
+- Quand des spots s'ajoutent : relancer `scripts/modeles/points_de_mer.py`, puis `scripts/gefs/gefs.py --cases`.
+- La fiche du modèle ECMWF écrit 9 km alors que la moyenne de l'appli lit la version à 25 km (`ecmwf_ifs025`) : corriger le texte, ou passer Auto au 9 km (ce qui changerait ses chiffres) ?
+
 ## Carte des secteurs (1er janvier 2027)
 - Codée sur `claude/refonte` : à voir sur téléphone à la prochaine APK (gestes à deux doigts, liste qui fait suivre la carte, fluidité, fond IGN).
 - À confirmer : les choix notés dans `DECISIONS.md` (meilleur spot par secteur, croix de fermeture, deux touchers pour ouvrir un spot).

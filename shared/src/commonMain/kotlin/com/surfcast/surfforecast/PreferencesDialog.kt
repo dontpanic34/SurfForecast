@@ -106,13 +106,15 @@ fun SurfPreferencesDialog(
     var longTermWave by remember { mutableStateOf(waveModelLabel(engineConfig.longTermWave)) }
 
     // Sources des prévisions : Auto (les modèles conseillés) ou choix à la main (modèles et orientation de la plage).
-    var autoModels by remember { mutableStateOf(engineConfig == ForecastEngineConfig()) }
+    var autoModels by remember { mutableStateOf(engineConfig.copy(site = null) == ForecastEngineConfig()) }
+    // Le réglage « Modèle » en cours de choix : il ne s'applique qu'en quittant la page, pour ne recharger qu'une fois.
+    var siteDraft by remember { mutableStateOf(engineConfig) }
     var showModelsInfo by remember { mutableStateOf(false) }
     var infoTab by remember { mutableStateOf("France") }
     var showScoreInfo by remember { mutableStateOf(false) }
     // Modèle de prévision dont on affiche la fiche (petit « i » à côté de chaque modèle).
     var modelInfo by remember { mutableStateOf<String?>(null) }
-    // Page ouverte : null = les Réglages, sinon "more", "language", "profile", "forecast" ou "app".
+    // Page ouverte : null = les Réglages, sinon "more", "modele", "language", "profile", "forecast" ou "app".
     var page by remember { mutableStateOf(if (startPage == "profileQuiz") "profile" else startPage) }
 
     modelInfo?.let { name ->
@@ -294,6 +296,7 @@ fun SurfPreferencesDialog(
                     titre = tr(when (page) {
                         null -> "Réglages"
                         "more" -> "Plus de réglages"
+                        "modele" -> "Modèle"
                         "language" -> "Langue"
                         "profile" -> "Profil"
                         "forecast" -> "Sources et modèles"
@@ -304,7 +307,7 @@ fun SurfPreferencesDialog(
                     onBack = {
                         when (page) {
                             null -> onDismiss()
-                            "forecast" -> page = "more"
+                            "forecast", "modele" -> page = "more"
                             else -> page = null
                         }
                     },
@@ -324,7 +327,7 @@ fun SurfPreferencesDialog(
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(scrollState),
-                    verticalArrangement = Arrangement.spacedBy(if (page == null || page == "more") 8.dp else 14.dp)
+                    verticalArrangement = Arrangement.spacedBy(if (page == null || page == "more" || page == "modele") 8.dp else 14.dp)
                 ) {
                     if (page == null) {
                         BandeauProfil(
@@ -377,8 +380,11 @@ fun SurfPreferencesDialog(
                     }
 
                     if (page == "more") {
+                        val manuel = engineConfig.site == null && engineConfig != ForecastEngineConfig()
                         CarteRefonte {
-                            LigneRefonte(SettingsIcons.Layers, "Sources des prévisions", valeur = tr(if (autoModels) "Auto" else "Manuel")) { page = "forecast" }
+                            LigneRefonte(SettingsIcons.Wave, "Modèle", valeur = engineConfig.site?.label ?: tr(if (manuel) "Manuel" else "Auto")) { page = "modele" }
+                            SeparateurCarte()
+                            LigneRefonte(SettingsIcons.Layers, "Sources des prévisions") { page = "forecast" }
                             SeparateurCarte()
                             LigneRefonte(SettingsIcons.Clock, "Historique des relevés", onClick = onViewLogs)
                         }
@@ -388,6 +394,15 @@ fun SurfPreferencesDialog(
                                 LigneRefonte(SettingsIcons.Code, "Développeur") { devUri.openUri("https://surflog.fr/api/stats/") }
                             }
                         }
+                    }
+
+                    if (page == "modele") {
+                        // Choisir ici repart des modèles conseillés : un choix fait à la main ne se mélange pas à un site.
+                        ListeModeles(siteDraft.site, auto = siteDraft == ForecastEngineConfig()) { siteDraft = ForecastEngineConfig(site = it); autoModels = true }
+                        val choix by rememberUpdatedState(siteDraft)
+                        val actif by rememberUpdatedState(engineConfig)
+                        val appliquer by rememberUpdatedState(onEngineConfigChanged)
+                        DisposableEffect(Unit) { onDispose { if (choix != actif) appliquer(choix) } }
                     }
 
                     if (page == "language") CarteRefonte {
@@ -418,7 +433,7 @@ fun SurfPreferencesDialog(
                         longWave = longTermWave, onLongWave = { longTermWave = it },
                         shortWind = shortTermWind, onShortWind = { shortTermWind = it },
                         longWind = longTermWind, onLongWind = { longTermWind = it },
-                        preview = modelPreview, onNeedPreview = onNeedModelPreview
+                        preview = modelPreview, onNeedPreview = onNeedModelPreview, site = engineConfig.site
                     )
                     if (page == "app" && installable && install != null) {
                     var showIosGuide by remember { mutableStateOf(false) }
@@ -503,12 +518,17 @@ fun SurfPreferencesDialog(
 
                 }
 
+                if (page == "modele") {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    EncartModele(siteDraft.site, manuel = siteDraft.site == null && siteDraft != ForecastEngineConfig())
+                }
+
                 if (page == "forecast") {
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Button(
                         onClick = {
-                            val newConfig = if (autoModels) ForecastEngineConfig() else ForecastEngineConfig(
+                            val newConfig = if (autoModels) ForecastEngineConfig(site = engineConfig.site) else ForecastEngineConfig(
                             shortTermWeather = weatherModelFromLabel(shortTermWind),
                             shortTermWave = waveModelFromLabel(shortTermWave),
                             longTermWeather = weatherModelFromLabel(longTermWind),
@@ -616,6 +636,8 @@ private fun waveModelLabel(model: WaveModel): String = when (model) {
     WaveModel.GFS_WAVE -> "GFS Wave"
     WaveModel.DWD_EWAM -> "DWD EWAM"
     WaveModel.DWD_GWAM -> "DWD GWAM"
+    WaveModel.GFS_WAVE_25 -> "GFS Wave 25 km"
+    WaveModel.GEFS_WAVE -> "GEFS"
 }
 
 private fun waveModelFromLabel(label: String): WaveModel =

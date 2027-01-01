@@ -26,7 +26,8 @@ fun ForecastSourcesPage(
     shortWind: String, onShortWind: (String) -> Unit,
     longWind: String, onLongWind: (String) -> Unit,
     preview: ModelPreview? = null,
-    onNeedPreview: () -> Unit = {}
+    onNeedPreview: () -> Unit = {},
+    site: ForecastSite? = null
 ) {
     val colors = MaterialTheme.colorScheme
     // Les annonces de chaque modèle se chargent à l'ouverture de la page, pour les montrer sous chaque choix.
@@ -34,6 +35,7 @@ fun ForecastSourcesPage(
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SettingsSegments(listOf("auto" to "Auto (conseillé)", "manual" to "Choisir moi-même"), if (autoModels) "auto" else "manual") { onAutoChanged(it == "auto") }
         if (autoModels) {
+            if (site != null) SettingsNote("Le réglage « Modèle » est sur ${site.label} : ses modèles passent devant ceux d'Auto, qui termine la semaine quand ils s'arrêtent.")
             SettingsNote("En Auto, l'appli compare plusieurs modèles pour toi et affiche une seule valeur. Rien à régler.")
             SettingsSection("Ce que fait Auto") {
                 SettingsRow("Houle", "Consensus de MF-WAM, ECMWF Wave et GFS Wave : la hauteur et la période viennent du même calcul. Les modèles fins pèsent plus aujourd'hui et demain, GFS Wave s'y ajoute ensuite pour une petite part.", SettingsIcons.Wave, top = false)
