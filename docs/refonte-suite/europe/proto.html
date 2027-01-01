@@ -182,14 +182,14 @@ let pris=[];
 const touche=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const libre=r=>r[0]>=3&&r[2]<=W-3&&!pris.some(q=>touche(r,q));
 function obstacles(){const app=$("app").getBoundingClientRect(),vu=id=>{const e=$(id);if(getComputedStyle(e).display=="none")return null;const r=e.getBoundingClientRect();return[r.left-app.left-3,r.top-app.top-3,r.right-app.left+3,r.bottom-app.top+3]};
-pris=[[0,0,W,54],...["modes","legend","legbtn","ref","worth","zoom","time"].map(vu).filter(Boolean)]}
+pris=[[0,0,W,66],...["modes","legend","legbtn","ref","worth","zoom","time"].map(vu).filter(Boolean)]}
 const basCarte=()=>Math.min(...["ref","worth","zoom","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
-const PH=22,HS=33,F=(w,s)=>`${w} ${s}px X`;
-function largeur(parts){let w=14;for(const p of parts){g.font=F(p[1],12);w+=p[0]==null?11:g.measureText(p[0]).width}return Math.ceil(w)}
+const PH=17,HS=25,F=(w,s)=>`${w} ${s}px X`;
+function largeur(parts){let w=9;for(const p of parts){g.font=F(p[1],10.5);w+=p[0]==null?8:g.measureText(p[0]).width}return Math.ceil(w)}
 // parties : [texte, graisse, couleur] ; texte null = repère bleu, "→" dessiné avec l'angle donné
-function pastille(x,y,w,parts,h=PH,bas){g.beginPath();g.roundRect(x,y,w,h,11);g.fillStyle="#08141ce6";g.fill();g.strokeStyle="#2a5566";g.lineWidth=1;g.stroke();
-let cx=x+7;g.textAlign="left";for(const[t,poids,col,ang]of parts){if(t==null){if(ang==null){g.fillStyle="#27c5e8";g.beginPath();g.arc(cx+3,y+11.5,3.5,0,7);g.fill()}else{g.save();g.translate(cx+4,y+PH/2);g.rotate(ang);g.fillStyle="#8FD8FF";g.beginPath();g.moveTo(5,0);g.lineTo(-5,-4.5);g.lineTo(-2,0);g.lineTo(-5,4.5);g.fill();g.restore()}cx+=11}else{g.font=F(poids,12);g.fillStyle=col||"#fff";g.fillText(t,cx,y+PH/2+4.3);cx+=g.measureText(t).width}}
-if(bas){g.font=F(700,11.5);g.fillStyle="#a9c1cf";g.fillText(bas,x+18,y+28)}}
+function pastille(x,y,w,parts,h=PH,bas){g.beginPath();g.roundRect(x,y,w,h,8);g.fillStyle="#08141cb3";g.fill();
+let cx=x+4.5;g.textAlign="left";for(const[t,poids,col,ang]of parts){if(t==null){if(ang==null){g.fillStyle="#27c5e8";g.beginPath();g.arc(cx+2.2,y+8.8,2.5,0,7);g.fill()}else{g.save();g.translate(cx+3,y+PH/2);g.rotate(ang);g.scale(.75,.75);g.fillStyle="#8FD8FF";g.beginPath();g.moveTo(5,0);g.lineTo(-5,-4.5);g.lineTo(-2,0);g.lineTo(-5,4.5);g.fill();g.restore()}cx+=8}else{g.font=F(poids,10.5);g.fillStyle=col||"#fff";g.fillText(t,cx,y+12.4);cx+=g.measureText(t).width}}
+if(bas){g.font=F(700,9.5);g.fillStyle="#a9c1cf";g.fillText(bas,x+12.5,y+22)}}
 // essaie les côtés dans l'ordre ; la pastille n'est posée que si elle tient entière sans rien recouvrir
 function poser(px,py,w,cotes,h){const borne=x=>Math.max(4,Math.min(W-4-w,x)),
 P={g:[px-9-w,py-h/2],d:[px+9,py-h/2],h:[borne(px-w/2),py-h-7],b:[borne(px-w/2),py+7],hg:[borne(px-w+10),py-h-6],bg:[borne(px-w+10),py+6],hd:[borne(px-10),py-h-6],bd:[borne(px-10),py+6],hh:[borne(px-w/2),py-2*h-9],bb:[borne(px-w/2),py+h+9]};
@@ -207,7 +207,7 @@ for(const o of pts){const{haut,bas}=infos(o.nom,o.fav,o.c,o.lat,o.lon,t),w=large
 if(!p){caches.push(o.nom);continue}
 point(o.x,o.y,o.fav,rayon);pastille(p[0],p[1],w,haut,HS,bas);if(o.s)hits.push({s:o.s,x0:p[0],x1:Math.max(p[0]+w,o.x+8),y:p[1]+HS/2})}}
 function drawSpots(t,lv){let list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>{const[x,y]=toScreen(s[1],s[2]);return{s,nom:s[0],lat:s[1],lon:s[2],fav:s[7],c:cond(s,t),x,y}});
-if(view.z>=7.3){const haut=76,bas=basCarte()-21,pas=35.5;let serre=list.filter(o=>o.s[3]>=240&&o.s[3]<=320&&o.y>50&&o.y<bas+90&&o.x>0&&o.x<W);
+if(view.z>=7.3){const haut=76,bas=basCarte()-21,pas=27.5;let serre=list.filter(o=>o.s[3]>=240&&o.s[3]<=320&&o.y>50&&o.y<bas+90&&o.x>0&&o.x<W);
 const cote=serre.map(o=>[o.x,o.y]).sort((a,b)=>a[1]-b[1]),places=Math.floor((bas-haut)/pas)+1;
 if(serre.length>places){serre.sort((a,b)=>(b.fav|0)-(a.fav|0)||a.s[4]-b.s[4]||a.y-b.y);for(const o of serre.slice(places)){caches.push(o.nom);list.splice(list.indexOf(o),1)}serre=serre.slice(0,places)}
 serre.sort((a,b)=>a.y-b.y);
@@ -222,7 +222,7 @@ etiquettes(REPERES.map(([nom,lat,lon])=>{const d=DATA.s[nom],[x,y]=toScreen(lat,
 // au large : hauteur et période (ou vent), avec la flèche de direction
 function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);
 const vent=mode=="vent",an=vent?Math.atan2(-sample(WV,lat,lon,t),sample(WU,lat,lon,t)):heading(lat,lon,t),
-parts=[[null,0,0,an],...(vent?[[Math.round(sample(WS,lat,lon,t))+" km/h",800]]:[[fr(swell(lat,lon,t))+" m",800],[" · ",500,"#7f95a3"],[Math.round(sample(PG,lat,lon,t))+" s",800]])],w=largeur(parts),r=[[0,0],[0,-26],[0,26],[-30,0],[-30,-26],[-30,26]].map(([dx,dy])=>[x+dx-w/2,y+dy-PH/2,x+dx+w/2,y+dy+PH/2]).find(r=>r[1]>54&&r[3]<basCarte()&&libre(r));
+parts=[[null,0,0,an],...(vent?[[Math.round(sample(WS,lat,lon,t))+" km/h",800]]:[[fr(swell(lat,lon,t))+" m",800],[" · ",500,"#7f95a3"],[Math.round(sample(PG,lat,lon,t))+" s",800]])],w=largeur(parts),r=[[0,0],[0,-26],[0,26],[-30,0],[-30,-26],[-30,26]].map(([dx,dy])=>[x+dx-w/2,y+dy-PH/2,x+dx+w/2,y+dy+PH/2]).find(r=>r[1]>66&&r[3]<basCarte()&&libre(r));
 if(!r)continue;pris.push(r);pastille(r[0],r[1],w,parts)}}
 const ranking=t=>SPOTS.map(s=>({s,c:cond(s,t)})).filter(o=>o.s[5]==country()).sort((a,b)=>b.c.stars-a.c.stars||b.c.h-a.c.h);
 function nearest(){let best,bd=1e9;for(const s of SPOTS){const d=(wx(s[2])-view.x)**2+(wy(s[1])-view.y)**2;if(d<bd){bd=d;best=s}}return best}

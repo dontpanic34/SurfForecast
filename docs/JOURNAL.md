@@ -980,3 +980,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : maquette carte Europe : vrai vent sur la mer (Europe et Atlantique), « Vent » disponible aux deux vues. Rien en ligne.
 - 1er janvier : essai des fonds fins (Hossegor à Hendaye) arrêté par le propriétaire, non concluant. Ne pas l'étendre ni le relancer ; ESSAI_FONDS_FINS.md reste comme archive. La taille au bord s'appuie sur WW3.
 - 1er janvier : maquette carte Europe refaite sur l'image du propriétaire (pastilles, boutons Houle / Période / Vent, légende en barre, zooms en bas). Rien en ligne.
+- 1er janvier : maquette carte Europe : pastilles réduites. Rien en ligne.
