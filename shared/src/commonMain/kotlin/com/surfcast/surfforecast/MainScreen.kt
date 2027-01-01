@@ -750,6 +750,19 @@ fun MainScreen(
                                         }
                                     ) }
                             }
+                            // Hors de la liste : dans un élément défilé hors champ, la fenêtre ne s'ouvrait pas, puis surgissait
+                            // plus tard par-dessus une autre (les Réglages).
+                            if (showModels) {
+                                val now = nowLocalDateTime()
+                                ModelsExplorerDialog(
+                                    groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
+                                    windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
+                                    // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
+                                    initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
+                                    onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
+                                    onDismiss = { showModels = false }
+                                )
+                            }
                             LazyColumn(
                                 state = mainListState,
                                 userScrollEnabled = !simpleDay || CardGear.open != null,
@@ -775,18 +788,6 @@ fun MainScreen(
                                             onUpdateSession = { viewModel.updateSession(it) },
                                             onDeleteSession = { viewModel.deleteSession(it) },
                                             backup = backup
-                                        )
-                                    }
-
-                                    if (showModels) {
-                                        val now = nowLocalDateTime()
-                                        ModelsExplorerDialog(
-                                            groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
-                                            windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
-                                            // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
-                                            initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
-                                            onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
-                                            onDismiss = { showModels = false }
                                         )
                                     }
 

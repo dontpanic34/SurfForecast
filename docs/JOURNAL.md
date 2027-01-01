@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## Bug de l'audit 1029 : deux fenêtres superposées (1er janvier 2027)
+- En vue Classique, écran défilé, « Modèles » n'affichait rien puis surgissait sur les Réglages. Corrigé (`MainScreen.kt`), sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Formulaire de planche, version A à curseurs (1er janvier 2027)
 - Ajout et modification, d'après la planche A de `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, section 2 du LISEZMOI) : champs au style de la refonte, huit types en deux rangées de quatre (deux par rangée en très grand texte), les trois curseurs dans une carte, volume et verdict fixés au-dessus de « Annuler » et « Ajouter » / « Enregistrer ».
 - Mêmes champs, mêmes calculs. La phrase « Saisis-le tel qu'il est inscrit sur la planche… » passe derrière le « i ». Le champ du volume ouvre le clavier à chiffres.
