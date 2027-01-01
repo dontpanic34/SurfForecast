@@ -45,7 +45,7 @@
 - Plus aucune suggestion de planche : les trois planches de l'encart, la « Planche du jour » (calcul, carte de la semaine, carte de la marée, textes) et les deux phrases qui en parlaient.
 - Carnet : ligne « Planche la plus surfée · Xero · 12 sessions sur 20 », sur toutes les sessions.
 - Tests : `NouveauVueTest` (pic, son libellé, planche la plus surfée, cadrage de la carte) ; `BoardOfTheDayTest` supprimé avec le code qu'il testait.
-- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px (sombre), vent et marée simulés, houle et carte réelles. Pas vu : téléphone, gestes à deux doigts, fluidité, vue 3D à côté de la carte (Android seul), thème clair, très grand texte, spot avec webcam sur la carte.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px (sombre), vent et marée simulés, houle et carte réelles. Compilation Android et web et tests réussis (`build-kmp.yml`). Pas vu : téléphone, gestes à deux doigts, fluidité, vue 3D à côté de la carte (Android seul), thème clair, très grand texte, spot avec webcam sur la carte.
 
 ## Réglage « Modèle » : « Surflog » et une explication sous chaque nom (1er janvier 2027)
 - Demande du propriétaire : « Pour notre modèle auto c'est nul je veux Surflog petite description consensus etc , chaque autres apps on doit savoir en mini description comment c'est calculé pas plus de 2 lignes ».
