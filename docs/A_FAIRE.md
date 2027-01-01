@@ -396,4 +396,5 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - Questions sans réponse : toucher la mer pour lire les valeurs ; terre en gris avec frontières et villes ; fond OpenStreetMap.
 - Carte Europe : choisir avec lui les spots par niveau de zoom ; vue Espagne sans spots du nord.
 - Carte Europe : avis du propriétaire attendu sur les dix points du 1er janvier (maquette) ; modèle par défaut à trancher (ECMWF ou le consensus de l'appli).
+- Carte Europe : revoir avec lui les secteurs hors Aquitaine ; relancer `modeles.py` pour le vent des six spots ajoutés ; avant l'appli, choisir des photos à licence sûre hors de France (Sentinel-2).
 - Carte Europe : plus tard, 4e choix « Pression » (lignes, D et A, flèches), après les contours de houle.

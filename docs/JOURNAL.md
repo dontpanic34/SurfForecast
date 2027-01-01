@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Maquette carte Europe : photos nettes au x3 dans tous les pays, toucher une zone de houle ou un secteur de côte l'allume et ouvre un encart, sans zoomer. Licence des photos hors de France à confirmer avant l'appli. Maquette seulement, à valider. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette carte Europe : contours et flèches sur Houle, Période et Vent, bulle en touchant un chiffre, textes sans pastille, choix du modèle, quatre zooms, « maintenant », passage automatique à l'Atlantique au bord. Maquette seulement, à valider. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Vent différent entre spots voisins : diagnostic, `docs/VENT_SPOTS_VOISINS.md`. La carte utilise un seul modèle (vent moyen), l'écran principal la médiane de 5 (ressenti) ; le modèle de la carte saute entre cases de mer et de terre. Rien dans l'appli. **En attente de sa décision.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Relevé élargi : WW3 côtier, 21 bouées, les 5 modèles à leur emplacement, IBI chaque jour. (branche `main`, en ligne)

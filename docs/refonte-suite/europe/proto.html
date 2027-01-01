@@ -64,8 +64,16 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #modeles{position:absolute;left:50%;top:72px;transform:translateX(-50%);display:none;flex-direction:column;min-width:130px;overflow:hidden;z-index:3}
 #modeles button{height:40px;font-size:14px;font-weight:700;color:#9fb0bb}
 #modeles button.on{color:#fff;background:#0e6f82}
-#bulle{position:absolute;display:none;grid-template-columns:auto auto;gap:3px 12px;padding:8px 12px;border-radius:12px;background:#08141ce0;font-size:12.5px;white-space:nowrap;pointer-events:none}
-#bulle span{color:#9fb0bb;font-weight:500}
+#fiche{display:none;padding:8px 6px 10px 12px}
+#fiche header{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800}
+#fiche small{font-size:12.5px;font-weight:700;color:#9fb0bb}
+#fiche .x{margin-left:auto;width:36px;height:30px;display:flex;align-items:center;justify-content:center;color:#9fb0bb}
+#fiche .l{display:flex;align-items:center}
+#fiche dl{flex:1;display:flex;justify-content:space-between;gap:8px;margin:0;white-space:nowrap}
+#fiche dt{font-size:11px;font-weight:500;color:#9fb0bb}
+#fiche dd{margin:1px 0 0;font-size:13.5px;font-weight:700}
+#fiche dd svg{vertical-align:-1px}
+#fiche .ouvrir{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#8FD8FF}
 #play{width:34px;height:34px;border-radius:17px;border:1px solid #4fb8cc!important;flex:none}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:#0a1c2a;border-top:1px solid #4fb8cc;border-radius:18px 18px 0 0;padding:8px 12px 16px;display:none}
 #sheet header{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:6px 2px}
@@ -76,10 +84,11 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 </style></head><body><div id="app">
 <canvas id="c"></canvas>
 <div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><div id="titre"><span id="title">Europe</span><button id="modele" aria-haspopup="true" aria-label="Modèle de prévision"><span></span><svg width=11 height=11 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><span id="droite"><button id="loupe" aria-label="Rechercher"></button><button id="close" aria-label="Revenir à l'Europe">✕</button></span></div></div>
-<div id="modeles" class="panel"></div><div id="bulle"></div>
+<div id="modeles" class="panel"></div>
 <button id="legbtn" class="panel">Légende</button><div id="legend"></div>
 <div id="bottom">
 <button id="ref"></button><button id="worth" class="panel"></button>
+<div id="fiche" class="panel"></div>
 <div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><button id="now" aria-label="Revenir à maintenant"><svg width=17 height=17 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.5 10a8 8 0 1 1-.4 4"/><path d="M12 8v4.5l3 1.7"/></svg></button><div id="zoom" role="group" aria-label="Zoom"></div><div id="choix"><div id="modes" role="group" aria-label="Carte affichée"></div><button id="modebtn" aria-haspopup="true"></button></div></div><div id="days"></div></div>
 </div>
 <div id="sheet"></div>
@@ -94,11 +103,19 @@ const lonOf=x=>x*360-180,latOf=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math
 const SPOTS=[
 ["La Torche",47.84,-4.35,250,1,"France","Bretagne"],["Port-Blanc",47.53,-3.15,230,1,"France","Bretagne"],["Les Sables",46.49,-1.79,240,1,"France","Vendée"],
 ["Le Verdon",45.548,-1.096,300,2,"France","Gironde"],["Soulac",45.514,-1.13,285,2,"France","Gironde"],["L’Amélie",45.495,-1.144,280,2,"France","Gironde"],["Le Gurp",45.437,-1.155,280,2,"France","Gironde"],["Montalivet",45.38,-1.159,280,1,"France","Gironde",1],["Hourtin",45.185,-1.177,280,2,"France","Gironde",1],["Carcans",45.083,-1.196,280,2,"France","Gironde"],["Lacanau",44.998,-1.205,280,1,"France","Gironde"],["Le Porge",44.887,-1.218,280,2,"France","Gironde"],["Grand Crohot",44.795,-1.24,280,2,"France","Gironde"],
+["Biscarrosse",44.446,-1.257,275,2,"France","Landes"],["Mimizan",44.208,-1.298,280,2,"France","Landes"],["Hossegor",43.665,-1.442,280,2,"France","Landes"],["Côte des Basques",43.475,-1.568,290,2,"France","Pays Basque"],["Lafitenia",43.414,-1.628,310,2,"France","Pays Basque"],["Hendaye",43.373,-1.774,350,2,"France","Pays Basque"],
 ["Capbreton",43.66,-1.45,285,1,"France","Landes"],["Anglet",43.51,-1.55,300,2,"France","Pays Basque"],
 ["Zarautz",43.29,-2.17,340,1,"Espagne","Pays Basque"],["Somo",43.46,-3.73,350,1,"Espagne","Cantabrie"],["Pantín",43.64,-8.11,320,1,"Espagne","Galice"],["El Palmar",36.23,-6.07,250,1,"Espagne","Andalousie"],
 ["Espinho",41.01,-8.65,275,1,"Portugal","Nord"],["Peniche",39.34,-9.36,300,1,"Portugal","Centre"],["Ericeira",38.97,-9.42,290,1,"Portugal","Centre"],["Sagres",37.01,-8.94,270,1,"Portugal","Algarve"],
 ["Rabat",34.03,-6.85,310,1,"Maroc","Nord"],["Safi",32.31,-9.26,290,1,"Maroc","Centre"],["Taghazout",30.54,-9.71,250,1,"Maroc","Sud"]];
 const DIR=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
+// secteurs (secteurs.py) : nom, pays, nombre de spots de l'appli, tracé de la côte
+const SECT=/*SECTEURS*/;
+for(const s of SECT){const la=s.cote.map(p=>p[0]),lo=s.cote.map(p=>p[1]);s.la=[Math.min(...la),Math.max(...la)];s.lo=[Math.min(...lo),Math.max(...lo)];s.p=s.cote.map(([a,b])=>[wx(b),wy(a)])}
+// distance (en fraction de carte) d'un point au tracé d'un secteur
+const loin=(s,x,y)=>{let m=1e9;for(let i=1;i<s.p.length;i++){const[a,b]=s.p[i-1],[c,d]=s.p[i],u=c-a,v=d-b,k=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));m=Math.min(m,Math.hypot(x-a-u*k,y-b-v*k))}return m};
+const pres=(x,y)=>{let r,m=1e9;for(const s of SECT){const d=loin(s,x,y);if(d<m){m=d;r=s}}return[r,m]};
+for(const s of SPOTS)s.sec=pres(wx(s[2]),wy(s[1]))[0];
 // vraies prévisions Open-Meteo (modeles.py) : vagues totales et vent, par modèle, toutes les 3 h
 const MOD=/*DATA*/;
 const NT=168,choix={vagues:"ECMWF",vent:"ECMWF"},genre=()=>mode=="vent"?"vent":"vagues",champs={},GE=MOD.grilles.eu,GA=MOD.grilles.atl;
@@ -188,19 +205,20 @@ for(const[a,b]of L)if(b.length==1&&!vu.has(a))pose(a);for(const a of L.keys())if
 // un chiffre par ligne, au point le plus haut où il tient
 function chiffres(){const u=MODES[mode].unit,bas=basCarte();g.font="800 10.5px X";for(const c of chaines){c.txt=c.n+" "+u;const w=g.measureText(c.txt).width/2+3;c.pos=null;if(c.petit&&!c.ferme)continue;
 for(const[x,y]of[...c.pts].sort((a,b)=>a[1]-b[1])){if(y<92||y>bas-10)continue;const r=[x-w,y-7,x+w,y+7];if(isSea(x,y)&&libre(r)){c.pos=[x,y];c.r=r;pris.push(r);break}}}}
-// zone touchée : on la retrouve d'une heure à l'autre, puis on cherche son cœur
-function zoneChoisie(){if(!sel)return null;const[X,Y]=toScreen(sel.lat,sel.lon);let c,bd=130;for(const o of chaines){if(o.n!=sel.n)continue;for(const[x,y]of o.pos?[o.pos]:o.pts){const d=Math.hypot(x-X,y-Y);if(d<bd){bd=d;c=o}}}
-if(!c){sel=null;return null}if(c.pos){sel.lat=latOf(view.y+(c.pos[1]-H/2)/scale());sel.lon=lonOf(view.x+(c.pos[0]-W/2)/scale())}
-const{v,nx,ny}=grille,mer=new Int8Array(nx*ny),estMer=i=>{if(!mer[i])mer[i]=isSea((i%nx-1)*PAS,((i/nx|0)-1)*PAS)?1:2;return mer[i]==1},
-remplir=haut=>{const vu=new Uint8Array(nx*ny),f=[];let bord=false;const essai=i=>{if(!vu[i]&&(v[i]>=c.n)==haut&&estMer(i)){vu[i]=1;f.push(i)}};
-for(const[x,y]of c.pts){const i=Math.floor(x/PAS)+1,j=Math.floor(y/PAS)+1;for(const q of[j*nx+i,j*nx+i+1,(j+1)*nx+i,(j+1)*nx+i+1])if(q>=0&&q<vu.length)essai(q)}
-for(let k=0;k<f.length;k++){const i=f[k],x=i%nx,y=i/nx|0;if(x<1||y<1||x>nx-2||y>ny-2){bord=true;continue}essai(i-1);essai(i+1);essai(i-nx);essai(i+nx)}return{vu,f,bord}};
-const h=remplir(true),b=remplir(false),creux=sel.creux??(sel.creux=!b.bord&&b.f.length>3&&(h.bord||h.f.length>b.f.length)),z=creux?b:h;if(!z.f.length)return null;
-let m=z.f[0];for(const i of z.f)if(creux?v[i]<v[m]:v[i]>v[m])m=i;
-return{c,vu:z.vu,creux,val:v[m],lat:latOf(view.y+((((m/nx|0)-1)*PAS)-H/2)/scale()),lon:lonOf(view.x+((m%nx-1)*PAS-W/2)/scale())}}
+// ce qu'on a touché : un secteur de côte {sec}, ou un point en mer {lat,lon} ; la zone est celle entre deux lignes, sous le doigt
+function zoneTouchee(t){if(!sel||sel.sec)return null;const{v,nx,ny}=grille,M=MODES[mode],[X,Y]=toScreen(sel.lat,sel.lon),i0=Math.round(X/PAS)+1,j0=Math.round(Y/PAS)+1,vu=new Uint8Array(nx*ny);if(i0<1||j0<1||i0>nx-2||j0>ny-2)return{vu,hors:true};
+const c=j0*nx+i0,bas=[...M.niv].reverse().find(n=>n<=v[c])??-1,haut=M.niv.find(n=>n>v[c])??1e9,mer=new Int8Array(nx*ny),estMer=i=>{if(!mer[i])mer[i]=isSea((i%nx-1)*PAS,((i/nx|0)-1)*PAS)?1:2;return mer[i]==1},f=[c];vu[c]=1;let mi=v[c],ma=v[c];
+for(let k=0;k<f.length;k++){const i=f[k],x=i%nx,y=i/nx|0;mi=Math.min(mi,v[i]);ma=Math.max(ma,v[i]);if(x<1||y<1||x>nx-2||y>ny-2)continue;for(const q of[i-1,i+1,i-nx,i+nx])if(!vu[q]&&v[q]>=bas&&v[q]<haut&&estMer(q)){vu[q]=1;f.push(q)}}
+// bord sur une ligne si la zone la touche, sinon la vraie valeur
+return{vu,mi:mi-bas<.12*(haut>1e8?bas:haut-bas)&&bas>0?bas:mi,ma:haut<1e8&&haut-ma<.12*(haut-Math.max(0,bas))?haut:ma}}
+// le secteur choisi : bande claire au contour net, le long de la côte
+const bande=document.createElement("canvas");
+function dessineSecteur(s){const d=cv.width/W;bande.width=cv.width;bande.height=cv.height;const q=bande.getContext("2d"),l=atl()?12:level()==2?30:22;q.scale(d,d);q.lineCap=q.lineJoin="round";
+const P=new Path2D;s.p.forEach(([x,y],i)=>{const X=(x-view.x)*scale()+W/2,Y=(y-view.y)*scale()+H/2;i?P.lineTo(X,Y):P.moveTo(X,Y)});
+q.lineWidth=l+7;q.strokeStyle="#06202c99";q.stroke(P);q.lineWidth=l+4;q.strokeStyle="#fff";q.stroke(P);q.globalCompositeOperation="destination-out";q.lineWidth=l;q.stroke(P);q.globalCompositeOperation="source-over";q.strokeStyle="#27c5e859";q.stroke(P);g.drawImage(bande,0,0,W,H)}
 function dessineLignes(t,alpha,zone){const d=cv.width/W;lignes.width=cv.width;lignes.height=cv.height;const q=lignes.getContext("2d");q.scale(d,d);q.lineCap=q.lineJoin="round";
-if(zone){const{nx,ny}=grille;voile.width=nx;voile.height=ny;const o=voile.getContext("2d"),im=o.createImageData(nx,ny);for(let i=0;i<nx*ny;i++){im.data[i*4]=6;im.data[i*4+1]=20;im.data[i*4+2]=30;im.data[i*4+3]=zone.vu[i]?0:150}o.putImageData(im,0,0);q.drawImage(voile,-1.5*PAS,-1.5*PAS,nx*PAS,ny*PAS)}
-for(const c of chaines){const fort=zone&&zone.c==c;q.beginPath();c.pts.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));if(c.ferme)q.closePath();
+if(zone){const{nx,ny}=grille;voile.width=nx;voile.height=ny;const o=voile.getContext("2d"),im=o.createImageData(nx,ny);for(let i=0;i<nx*ny;i++){im.data[i*4]=6;im.data[i*4+1]=20;im.data[i*4+2]=30;im.data[i*4+3]=zone.vu[i]?0:130}o.putImageData(im,0,0);q.drawImage(voile,-1.5*PAS,-1.5*PAS,nx*PAS,ny*PAS)}
+for(const c of chaines){const fort=zone&&c.pts.filter((_,i)=>i%4==0).some(([x,y])=>{const i=Math.floor(x/PAS)+1,j=Math.floor(y/PAS)+1,n=grille.nx;return zone.vu[j*n+i]||zone.vu[j*n+i+1]||zone.vu[(j+1)*n+i]||zone.vu[(j+1)*n+i+1]});q.beginPath();c.pts.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));if(c.ferme)q.closePath();
 q.strokeStyle="#06202c55";q.lineWidth=fort?5:3;q.stroke();q.strokeStyle="#fff";q.lineWidth=fort?2.6:1.3;q.stroke()}
 if(!zone)for(const c of chaines)if(c.r)q.clearRect(c.r[0],c.r[1],c.r[2]-c.r[0],c.r[3]-c.r[1]);
 const ge=genre(),bas=basCarte();for(let y=100;y<bas;y+=54)for(let x=(y-100)/54%2?48:20;x<W;x+=56){if(!isSea(x,y)||pris.some(r=>x>r[0]-8&&x<r[2]+8&&y>r[1]-6&&y<r[3]+6))continue;
@@ -208,18 +226,20 @@ q.save();q.translate(x,y);q.rotate(cap(ge,latOf(view.y+(y-H/2)/scale()),lonOf(vi
 q.strokeStyle="#06202c59";q.lineWidth=3;q.stroke();q.strokeStyle="#ffffffd9";q.lineWidth=1.3;q.stroke();q.restore()}
 q.globalCompositeOperation="destination-in";const Z=atl()?3:5,M=MASKS[Z],n=2**Z;q.drawImage(M.canvas,(M.x0/n-view.x)*scale()+W/2,(M.y0/n-view.y)*scale()+H/2,M.mw/256/n*scale(),M.mh/256/n*scale());
 g.globalAlpha=alpha;g.drawImage(lignes,0,0,W,H);for(const c of chaines)if(c.pos)text(c.txt,c.pos[0],c.pos[1]+3.8,10.5,800,"#fff","center");g.globalAlpha=1}
-// bulle : tout sur la zone touchée, au cœur de la zone, et ça suit l'heure
-const VERS=["le nord","le nord-est","l’est","le sud-est","le sud","le sud-ouest","l’ouest","le nord-ouest"];let bulleTxt="";
-function bulle(zone,t){const el=$("bulle");if(!zone){if(el.style.display!="none"){el.style.display="none";bulleTxt=""}return}
-const{lat,lon,c,creux,val}=zone,M=MODES[mode],nb=v=>mode=="houle"?fr(v):String(Math.round(v)),
-etendue=creux?nb(val)+" à "+c.n+" "+M.unit:nb(val)==nb(c.n)||val<=c.n?c.n+" "+M.unit:c.n+" à "+nb(val)+" "+M.unit,
-v=k=>mode==k?etendue:MODES[k].fmt(MODES[k].val(lat,lon,t)),a=cap("vagues",lat,lon,t),b=cap("vent",lat,lon,t),de=DIR[Math.round(((270+b*180/Math.PI)%360+360)%360/22.5)%16],
-lignesTxt=[["Houle",v("houle")],["Période",v("periode")],["Direction","vers "+VERS[Math.round(((90+a*180/Math.PI)%360+360)%360/45)%8]],["Vent",v("vent")+" "+de]].map(([x,y])=>`<span>${x}</span><b>${y}</b>`).join("");
-if(lignesTxt!=bulleTxt){bulleTxt=lignesTxt;el.innerHTML=lignesTxt}el.style.display="grid";
-// à côté de la zone si possible : dessous, dessus, à droite, à gauche ; sinon sous son chiffre
-const[x,y]=c.pos||toScreen(lat,lon),w=el.offsetWidth,h=el.offsetHeight,bas=basCarte()-6,xs=c.pts.map(p=>p[0]),ys=c.pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),
-bx=Math.max(6,Math.min(W-w-6,x-w/2)),by=Math.max(86,Math.min(bas-h,y)),
-p=[[bx,y1+10],[bx,y0-h-16],[x1+10,by],[x0-w-10,by]].find(([a,b])=>a>=6&&a+w<=W-6&&b>=86&&b+h<=bas)||[bx,y+14+h<bas?y+14:Math.max(86,y-14-h)];el.style.left=p[0]+"px";el.style.top=p[1]+"px"}
+// encart du bas : la zone ou le secteur touché, à l'heure choisie
+const VERS=["le nord","le nord-est","l’est","le sud-est","le sud","le sud-ouest","l’ouest","le nord-ouest"];let ficheTxt="";
+const fleche=(de,col)=>`<svg width=13 height=13 viewBox="0 0 24 24"><path d="M2 3L23 12L2 21L7 12Z" fill="${col}" transform="rotate(${de+90} 12 12)"/></svg>`;
+// couleur du vent comme dans l'appli (sans les rafales)
+const couleurVent=(w,wd,face)=>{const e=Math.abs(((wd-face+540)%360)-180);return 180-e<=45?"#FFD21F":180-e<=100?"#FF9A1F":w<8?"#FFD21F":w<=15?"#FF9A1F":"#FF5A4F"};
+const CROIX='<button class="x" aria-label="Fermer"><svg width=16 height=16 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>',CHEVRON='<svg width=18 height=18 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+function fiche(zone,t){const el=$("fiche");let h="";
+if(sel&&sel.sec){const s=sel.sec,b=SPOTS.filter(o=>o.sec==s).map(o=>({o,c:cond(o,t)})).sort((a,b)=>b.c.stars-a.c.stars||b.c.h-a.c.h)[0],c=b.c;
+h=`<header><b>${s.nom}</b><small>${s.spots} spot${s.spots>1?"s":""}</small>${CROIX}</header><div class="l"><dl><div><dt>Meilleur spot</dt><dd>${b.o[0]}</dd></div><div><dt>Au bord</dt><dd>${fr(c.h)} m</dd></div><div><dt>Période</dt><dd>${c.p} s</dd></div><div><dt>Vent (km/h)</dt><dd>${c.w} ${fleche(c.wd,couleurVent(c.w,c.wd,b.o[3]))} ${DIR[Math.round(c.wd/22.5)%16]}</dd></div></dl><button class="ouvrir" aria-label="Ouvrir le secteur">${CHEVRON}</button></div>`}
+else if(sel){const{lat,lon}=sel,val=k=>{const x=MODES[k].val(lat,lon,t);return k==mode&&!zone.hors?Math.max(zone.mi,Math.min(zone.ma,x)):x},v=k=>MODES[k].fmt(val(k)),a=cap("vagues",lat,lon,t),b=cap("vent",lat,lon,t),de=((270+b*180/Math.PI)%360+360)%360,M=MODES[mode],nb=x=>mode=="houle"?fr(x).replace(",0",""):String(Math.round(x)),
+titre=zone.hors?v(mode):nb(zone.mi)==nb(zone.ma)?nb(zone.ma)+" "+M.unit:nb(zone.mi)+" à "+nb(zone.ma)+" "+M.unit;
+h=`<header><b>${M.name} ${titre}</b>${CROIX}</header><div class="l"><dl><div><dt>Houle</dt><dd>${v("houle")}</dd></div><div><dt>Période</dt><dd>${v("periode")}</dd></div><div><dt>Direction</dt><dd>vers ${VERS[Math.round(((90+a*180/Math.PI)%360+360)%360/45)%8]}</dd></div><div><dt>Vent (km/h)</dt><dd>${Math.round(val("vent"))} ${fleche(de,"#8FD8FF")} ${DIR[Math.round(de/22.5)%16]}</dd></div></dl></div>`}
+if(h!=ficheTxt){ficheTxt=h;el.innerHTML=h;el.style.display=h?"block":"none"}}
+$("fiche").onclick=e=>{const b=e.target.closest("button");if(!b&&!(sel&&sel.sec))return;if(b&&b.classList.contains("x")){sel=null;return}if(sel&&sel.sec)goSecteur(sel.sec)};
 let cleMer="";
 function couleurs(t){const cell=5,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell);small.width=gw;small.height=gh;const s=small.getContext("2d"),d=s.createImageData(gw,gh);
 for(let y=0;y<gh;y++){const lat=latOf(view.y+(y*cell-H/2)/scale());for(let x=0;x<gw;x++){const lon=lonOf(view.x+(x*cell-W/2)/scale()),c=tone(MODES[mode].val(lat,lon,t)),k=(y*gw+x)*4,hors=atl()&&lat<GA.lats[0];d.data[k]=c[0];d.data[k+1]=c[1];d.data[k+2]=c[2];d.data[k+3]=hors?0:240}}s.putImageData(d,0,0);
@@ -232,8 +252,8 @@ let pris=[];
 const touche=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const libre=r=>r[0]>=3&&r[2]<=W-3&&!pris.some(q=>touche(r,q));
 function obstacles(){const app=$("app").getBoundingClientRect(),vu=id=>{const e=$(id);if(getComputedStyle(e).display=="none")return null;const r=e.getBoundingClientRect();return[r.left-app.left-3,r.top-app.top-3,r.right-app.left+3,r.bottom-app.top+3]};
-pris=[[0,0,W,80],...["modes","modeles","legend","legbtn","ref","worth","time"].map(vu).filter(Boolean)]}
-const basCarte=()=>Math.min(...["ref","worth","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
+pris=[[0,0,W,80],...["modes","modeles","legend","legbtn","ref","worth","fiche","time"].map(vu).filter(Boolean)]}
+const basCarte=()=>Math.min(...["ref","worth","fiche","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
 const HS=25,F=(w,s)=>`${w} ${s}px X`;
 function largeur(parts){let w=9;for(const p of parts){g.font=F(p[1],10.5);w+=p[0]==null?8:g.measureText(p[0]).width}return Math.ceil(w)}
 // texte posé sur la carte, avec une ombre légère : [texte, graisse, couleur] ; texte null = repère bleu
@@ -275,17 +295,17 @@ function nearest(){let best,bd=1e9;for(const s of SPOTS){const d=(wx(s[2])-view.
 const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in CENTERS){const c=CENTERS[n],d=(wx(c[2])-view.x)**2+(wy((c[0]+c[1])/2)-view.y)**2;if(d<bd){bd=d;k=n}}return k};
 let last=performance.now(),uiKey="",avecRef=false;
 // accès direct à un niveau : 0 Atlantique, 1 Europe, 2 façade, 3 secteur
-function zoomTo(n){$("sheet").style.display="none";if(n==0)return OCEAN();if(n==1)return HOME();
-const loin=level()==0,favs=SPOTS.filter(o=>o[7]&&(loin||(([x,y])=>x>0&&x<W&&y>0&&y<H)(toScreen(o[1],o[2])))).sort((a,b)=>Math.hypot(wx(a[2])-view.x,wy(a[1])-view.y)-Math.hypot(wx(b[2])-view.x,wy(b[1])-view.y)),
-s=loin?SPOTS.find(o=>o[7]):favs[0]||nearest();
-if(n==2)return pays(loin?s[5]:country());goRegion(s)}
-function ui(){const niveau=atl()?0:level()+1;[...$("zoom").children].forEach((b,i)=>b.classList.toggle("on",i==niveau));const lv=level(),t=day*24+hour,title=atl()?"Atlantique":lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
-const key=[lv,title,day,hr,playing,niveau,mode,choix.vagues,choix.vent].join();if(key==uiKey)return;uiKey=key;
-$("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";
+function zoomTo(n){if(n==3&&ouvert&&level()==2&&!(sel&&sel.sec))return goSecteur(ouvert);$("sheet").style.display="none";if(n==0)return OCEAN();if(n==1)return HOME();
+const eu=level()==0,favs=SPOTS.filter(o=>o[7]&&(eu||(([x,y])=>x>0&&x<W&&y>0&&y<H)(toScreen(o[1],o[2])))).sort((a,b)=>Math.hypot(wx(a[2])-view.x,wy(a[1])-view.y)-Math.hypot(wx(b[2])-view.x,wy(b[1])-view.y)),
+s=sel&&sel.sec?SPOTS.find(o=>o.sec==sel.sec):eu?SPOTS.find(o=>o[7]):favs[0]||nearest();
+if(n==2)return pays(eu||sel&&sel.sec?s[5]:country());goSecteur(s.sec)}
+function ui(){const niveau=atl()?0:level()+1;[...$("zoom").children].forEach((b,i)=>b.classList.toggle("on",i==niveau));const lv=level(),t=day*24+hour,title=atl()?"Atlantique":lv==0?"Europe":lv==1?country():(ouvert||pres(view.x+45/scale(),view.y-30/scale())[0]).nom,hr=Math.floor(hour);
+const key=[lv,title,day,hr,playing,niveau,mode,choix.vagues,choix.vent,!!sel].join();if(key==uiKey)return;uiKey=key;
+$("title").textContent=title;$("title").style.fontSize=title.length>16?"16px":"";$("back").style.visibility=atl()?"hidden":"visible";
 [...$("days").children].forEach((b,i)=>{b.classList.toggle("on",i==day);b.querySelector("span").textContent=DAYS[i]+(i==day?" · "+hr+" h":"")});
 $("now").classList.toggle("la",Math.abs(t-maintenant())<1);$("modele").firstChild.textContent=choix[genre()];
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
-const w=$("worth");w.style.display=lv==1?"flex":"none";$("ref").style.display=lv==1?"block":"none";$("ref").textContent=avecRef?"Maquette : retirer Montalivet":"Maquette : essayer avec Montalivet";
+const w=$("worth");w.style.display=lv==1&&!sel?"flex":"none";$("ref").style.display=lv==1&&!sel?"block":"none";$("ref").textContent=avecRef?"Maquette : retirer Montalivet":"Maquette : essayer avec Montalivet";
 if(lv==1){const l=ranking(t),b=l[0],r=avecRef&&l.find(o=>o.s[0]=="Montalivet"),go=r&&b.c.stars>=3&&b.c.stars-r.c.stars>=1.5,o=r&&!go?r:b;
 const titre=r?(go?"Ça vaut le déplacement":"Reste à"):"Meilleur en "+country()+" :";
 w.innerHTML=`<span><small style="color:${go?"#2BD47A":"#9fb0bb"}">${titre}</small><strong>${o.s[0]}</strong></span><span style="font-size:15px;font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span> <span style="color:#9fb0bb">›</span></span>`}
@@ -295,20 +315,20 @@ function sheet(){const t=day*24+hour,l=ranking(t).slice(0,5),b=l[0],el=$("sheet"
 el.innerHTML=`<header><span>${DAYS[day]} · ${Math.floor(hour)} h · ${country()}</span><button id="x" style="font-size:20px;width:36px;height:36px">✕</button></header>`+
 l.map((o,i)=>`<button class="r" data-n="${o.s[0]}"><em>${i+1}</em><div><b>${o.s[0]}</b><span>${o.c.kind} ${o.c.w} km/h · ${o.s[6]}</span></div><b>${fr(o.c.h)} m</b><span style="font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span></span></button>`).join("")+
 `<div style="border-top:1px solid #ffffff14;padding-top:12px"><b>Le conseil du coin</b><p class="grey" style="margin-top:4px">Vent ${b.c.kind} à ${b.s[0]} : ${b.c.w} km/h, ${fr(b.c.h)} m.</p></div>`;
-$("x").onclick=()=>el.style.display="none";el.querySelectorAll(".r").forEach(r=>r.onclick=()=>{el.style.display="none";goRegion(SPOTS.find(s=>s[0]==r.dataset.n))})}
+$("x").onclick=()=>el.style.display="none";el.querySelectorAll(".r").forEach(r=>r.onclick=()=>{el.style.display="none";goSecteur(SPOTS.find(s=>s[0]==r.dataset.n).sec)})}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 if(playing){hour+=dt*2*speed;if(hour>=24){hour-=24;if(!level())day=(day+1)%7}} // vues larges : les jours s'enchaînent ; façade et secteur : la journée tourne en boucle
 $("days").children[day].style.setProperty("--p",hour/24*100+"%");
 if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.to;view.z=a.z+(b.z-a.z)*e;
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
-const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.2)drawTiles(3);if(!atl())drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
-const a=Math.max(0,Math.min(1,(7.5-view.z)/.6));
-ui();rangee();hits=[];caches=[];obstacles();let zone=null;
-if(a>0){const cle=[view.x,view.y,view.z,W,H,t,mode,choix.vagues,choix.vent].join();if(cle!=cleMer){cleMer=cle;contours(t);couleurs(t)}g.globalAlpha=a;g.drawImage(sw,0,0);g.globalAlpha=1}else{chaines=[];sel=null;cleMer=""}
+const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.2)drawTiles(3);if(!atl())drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>7.9)drawTiles(10);
+let a=Math.max(0,Math.min(1,(7.5-view.z)/.6));
+ui();rangee();hits=[];caches=[];obstacles();let zone=null;if(a<=0&&sel&&!sel.sec){a=.001}
+if(a>0){const cle=[view.x,view.y,view.z,W,H,t,mode,choix.vagues,choix.vent].join();if(cle!=cleMer){cleMer=cle;contours(t);couleurs(t)}g.globalAlpha=a;g.drawImage(sw,0,0);g.globalAlpha=1}else{chaines=[];cleMer=""}
 const poserSpots=()=>{if(lv)drawSpots(t,lv);else if(!atl())reperes(t)};
 // les spots prennent leur place d'abord, puis les chiffres des lignes ; on redessine les spots par-dessus
-if(a>0){for(const c of chaines)c.pos=c.r=null;poserSpots();chiffres();zone=zoneChoisie();dessineLignes(t,a,zone);const p=pris;obstacles();hits=[];caches=[];poserSpots();pris=p}else poserSpots();
-bulle(zone,t);window.__pose={pris,caches,chaines};
+if(a>0){for(const c of chaines)c.pos=c.r=null;poserSpots();if(a>.01)chiffres();zone=zoneTouchee(t);dessineLignes(t,zone&&a<.01?1:a,zone);if(sel&&sel.sec)dessineSecteur(sel.sec);const p=pris;obstacles();hits=[];caches=[];poserSpots();pris=p}else{if(sel&&sel.sec)dessineSecteur(sel.sec);poserSpots()}
+fiche(zone,t);window.__pose={pris,caches,chaines};
 if(a>0&&legOuverte&&tick++%12==0)couleursVisibles(t);
 requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
@@ -355,7 +375,7 @@ const pts=new Map;let moved=0,pinch=null;
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function zoomAt(px,py,z){z=Math.max(2.85,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
 const BORD=-33; // au-delà, la vue Europe passe toute seule en vue Atlantique
-function clamp(){const M=MASKS[atl()?3:5],n=2**(atl()?3:5),dx=W/2/scale(),dy=H/2/scale(),x0=M.x0/n,x1=Math.min((M.x0+M.mw/256)/n,atl()?wx(20):1),y0=Math.max(M.y0/n,atl()?wy(76):0),y1=Math.min((M.y0+M.mh/256)/n,atl()?wy(-36):1),
+function clamp(){if(pts.size)ouvert=null;const M=MASKS[atl()?3:5],n=2**(atl()?3:5),dx=W/2/scale(),dy=H/2/scale(),x0=M.x0/n,x1=Math.min((M.x0+M.mw/256)/n,atl()?wx(20):1),y0=Math.max(M.y0/n,atl()?wy(76):0),y1=Math.min((M.y0+M.mh/256)/n,atl()?wy(-36):1),
 b=(v,a,c,d)=>c-a<2*d?(a+c)/2:Math.max(a+d,Math.min(c-d,v));view.x=b(view.x,x0,x1,dx);view.y=b(view.y,y0,y1,dy)}
 function bordOuest(){if(atl()||lonOf(view.x-W/2/scale())>BORD)return;pts.clear();pinch=null;OCEAN()}
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display=$("modeles").style.display="none"};
@@ -365,15 +385,20 @@ else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pinch=null;if(e.type!="pointerup"||pts.size||moved>8)return;
 if($("sheet").style.display=="block"){$("sheet").style.display="none";return}
 const[x,y]=rel(e),lv=level(),h=hits.find(h=>x>=h.x0&&x<=h.x1&&Math.abs(y-h.y)<17);
-const z=chaines.filter(c=>c.pos).map(c=>[Math.hypot((c.pos[0]-x)*.7,c.pos[1]-y),c]).sort((a,b)=>a[0]-b[0])[0];
-if(z&&z[0]<18&&!(h&&z[0]>10)){sel={n:z[1].n,lat:latOf(view.y+(z[1].pos[1]-H/2)/scale()),lon:lonOf(view.x+(z[1].pos[0]-W/2)/scale())};return}
-if(sel){sel=null;return}
-if(atl())return HOME();if(lv==2)return;const sc=scale(),px=view.x+(x-W/2)/sc,py=view.y+(y-H/2)/sc;
-const sp=h?h.s:SPOTS.reduce((m,s)=>(wx(s[2])-px)**2+(wy(s[1])-py)**2<(wx(m[2])-px)**2+(wy(m[1])-py)**2?s:m);
-if(lv==0)pays(sp[5]);else goRegion(sp)};
-function goRegion(sp){const l=SPOTS.filter(s=>s[5]==sp[5]&&s[6]==sp[6]),lat=l.map(s=>s[1]),lon=l.map(s=>s[2]),la=(Math.min(...lat)+Math.max(...lat))/2,lo=(Math.min(...lon)+Math.max(...lon))/2;
-const span=Math.max(.25,wy(Math.min(...lat))-wy(Math.max(...lat))>0?(wy(Math.min(...lat))-wy(Math.max(...lat)))*256:0);
-const z=Math.max(8.8,Math.min(9.7,Math.log2((H-390)/span)));fly(wx(lo)-90/(256*2**z),wy(la)+30/(256*2**z),z)}
+// si l'encart doit cacher l'endroit touché, la carte remonte juste ce qu'il faut
+const lim=H-255,voir=()=>{if(y>lim)fly(view.x,view.y+(y-lim+20)/scale(),view.z)};
+if(h){sel={sec:h.s.sec};voir();return}
+const X=view.x+(x-W/2)/scale(),Y=view.y+(y-H/2)/scale(),[s,d]=pres(X,Y),px=d*scale(),mer=isSea(x,y);
+if(px<(atl()?12:30)||!mer&&px<130){sel={sec:s};voir();return}
+if(!mer){sel=null;return}
+// sur un chiffre : la zone qu'il annonce, donc le côté le plus haut de la ligne
+let qx=x,qy=y;const c=chaines.find(c=>c.pos&&Math.abs(c.pos[0]-x)<22&&Math.abs(c.pos[1]-y)<16);
+if(c){let m=-1;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const X=c.pos[0]+i*PAS,Y=c.pos[1]+j*PAS,v=grille.v[(Math.round(Y/PAS)+1)*grille.nx+Math.round(X/PAS)+1];if(v>m&&isSea(X,Y)){m=v;qx=X;qy=Y}}}
+voir();sel={lat:latOf(view.y+(qy-H/2)/scale()),lon:lonOf(view.x+(qx-W/2)/scale())}};
+// ouvre un secteur : toute sa côte entre le titre et la barre du bas
+let ouvert=null; // secteur ouvert, tant qu'on ne déplace pas la carte
+function goSecteur(s){ouvert=s;sel=null;$("sheet").style.display="none";const[n,d]=[wy(s.la[1]),wy(s.la[0])],[o,e]=[wx(s.lo[0]),wx(s.lo[1])],haut=104,h=H-140-haut,z=Math.max(8.4,Math.min(9.3,Math.log2((h-40)/(256*(d-n))),Math.log2((W-150)/(256*(e-o)))));
+fly((o+e)/2-45/(256*2**z),(n+d)/2+(H/2-haut-h/2)/(256*2**z),z)}
 cv.onwheel=e=>{e.preventDefault();anim=null;const[x,y]=rel(e);zoomAt(x,y,view.z-e.deltaY*.004)};
 function size(){const r=$("app").getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.round(r.width);H=Math.round(r.height);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
 addEventListener("resize",size);size();

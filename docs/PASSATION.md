@@ -77,7 +77,7 @@ Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien rela
 
 - 31 décembre : la taille selon la marée par spot est abandonnée par le propriétaire ; ne plus la proposer.
 
-- Carte Europe, 1er janvier : dix demandes appliquées dans la maquette (contours sur les trois cartes, bulle en touchant un chiffre, textes sans pastille, choix du modèle, quatre zooms, « maintenant », passage automatique à l’Atlantique), détail en fin de `DEMANDES.md`. À valider, rien de codé dans l’appli. Données : `modeles.py`.
+- Carte Europe, 1er janvier : dix demandes appliquées dans la maquette (contours sur les trois cartes, bulle en touchant un chiffre, textes sans pastille, choix du modèle, quatre zooms, « maintenant », passage automatique à l’Atlantique), détail en fin de `DEMANDES.md`. Puis : photos nettes au x3, toucher une zone ou un secteur sans zoomer (`secteurs.py`). À valider, rien de codé dans l’appli. Données : `modeles.py`.
 - 1er janvier : essai des fonds fins arrêté par le propriétaire (non concluant), ne pas le relancer.
 
 ## Maquette carte Europe (31 décembre)

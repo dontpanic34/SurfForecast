@@ -39,11 +39,11 @@ ar=lambda l,k=1:[None if v is None else round(v*k) for v in l]
 # GFS donne 0 m tout le temps sur ses cases de terre, même au bord : ce n'est pas une prévision
 plat=lambda h:not any(h)
 def spots_vagues(m,api):
-    R=get('vagues_%s_spots'%m,M,[(s[1],s[2]) for s in SPOTS],VV,api)
+    R=get('vagues_%s_spots%d'%(m,len(SPOTS)),M,[(s[1],s[2]) for s in SPOTS],VV,api)
     for n,(dla,dlo) in enumerate([(0,-.25),(.25,0),(.25,-.25),(0,-.5)]):   # case de mer voisine, vers le large
         v=[i for i,r in enumerate(R) if plat(r[2][0])]
         if not v: break
-        for i,r in zip(v,get('vagues_%s_spots_large%d'%(m,n),M,[(SPOTS[i][1]+dla,SPOTS[i][2]+dlo) for i in v],VV,api)): R[i]=r
+        for i,r in zip(v,get('vagues_%s_spots%d_large%d'%(m,len(SPOTS),n),M,[(SPOTS[i][1]+dla,SPOTS[i][2]+dlo) for i in v],VV,api)): R[i]=r
     return R
 mer={}; out={'debut':DEBUT,'grilles':{},'vagues':{},'vent':{},'spots':{'vagues':{},'vent':{}}}
 for m,api in VAGUES.items():
@@ -66,7 +66,7 @@ for m,api in VENT.items():
         tous=[(a,o) for a in la for o in lo]
         R=get('vent_%s_%s'%(m,g),F,[tous[i] for i in mer[g]],WW,api)
         out['vent'][m][g]=[[ar(r[2][0][::3]),ar(r[2][1][::3])] for r in R]
-    R=get('vent_%s_spots'%m,F,[(s[1],s[2]) for s in SPOTS],WW,api)
+    R=get('vent_%s_spots%d'%(m,len(SPOTS)),F,[(s[1],s[2]) for s in SPOTS],WW,api)
     out['spots']['vent'][m]={s[0]:[ar(r[2][0]),ar(r[2][1])] for s,r in zip(SPOTS,R)}
 json.dump(out,open('modeles.json','w'),separators=(',',':'))
 print({g:len(v) for g,v in mer.items()},os.path.getsize('modeles.json'))

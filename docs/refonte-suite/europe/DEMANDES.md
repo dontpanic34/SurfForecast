@@ -67,3 +67,12 @@ Précisions sur ces dix points :
 - Modèles : vagues ECMWF, MF-WAM, GFS ; vent ECMWF, GFS, ICON. ARPEGE et AROME absents : ils s'arrêtent avant la fin de la semaine. ECMWF affiché par défaut. Pas de consensus dans la maquette, alors que l'appli en a un : à trancher.
 - Contours : Houle 1, 2, 3, 4, 5, 6, 8, 10, 12 m ; Période tous les 2 s ; Vent 21, 39, 61, 87 km/h. Une ligne trop courte ou coincée entre deux noms n'a pas de chiffre.
 - GFS donne 0 m sur ses cases de terre, même au bord (Lacanau, La Torche, Pantín…) : `modeles.py` prend la case de mer voisine. À prévoir aussi si la carte est codée dans l'appli.
+
+## 1er janvier, retours relayés par une autre session : faits dans la maquette, à valider
+- « La terre est floue en x3 » : photos nettes (IGN, zoom 10) sur les 20 secteurs, tous pays.
+- Un toucher ne zoome plus. Côte, terre proche ou spot : le secteur s'allume, encart en bas (nombre de spots, meilleur spot, taille au bord, période, vent), chevron pour l'ouvrir. Mer : toute la zone entre deux lignes s'allume, encart houle, période, direction, vent à l'endroit touché. Remplace la bulle sur le chiffre. Le détail suit l'heure ; croix pour fermer.
+- Aquitaine : les sept secteurs du dessin E. Ailleurs, treize secteurs provisoires (`secteurs.py`), à revoir avec le propriétaire.
+- x3 ouvre maintenant un secteur, plus toute la Gironde. Encart du pays caché pendant qu'une zone est choisie.
+- Six spots ajoutés pour que chaque secteur ait le sien : Biscarrosse, Mimizan, Hossegor, Côte des Basques, Lafitenia, Hendaye. Leur vent est celui du spot voisin (quota du jour atteint) : relancer `modeles.py` pour le vrai.
+- Nombre de spots : celui de l'appli. Meilleur spot : choisi seulement parmi les spots de la maquette.
+- Licence : hors de France, ces images viennent du service de l'IGN mais leur origine et leur licence ne sont pas confirmées. Maquette seulement. Pour l'appli, l'option déjà connue est Sentinel-2 (Copernicus, 10 m, voir `docs/COTE.md`).
