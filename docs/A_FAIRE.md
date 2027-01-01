@@ -1,5 +1,9 @@
 # À faire
 
+## Vent entre spots voisins : sa décision attendue (1er janvier 2027)
+
+Diagnostic dans `docs/VENT_SPOTS_VOISINS.md`. À trancher : P1 (même calcul partout : médiane de 5 modèles et ressenti) ou rien ; et pour les tuiles de régions, modèle unique ou pas de vent (quota). Aucun code avant son accord.
+
 ## Taille au bord (31 décembre) : A choisie, reste un point et son « go »
 A choisie ; multiplicateur par type abandonné ; relevé WW3 ajouté sur `main`. Reste : la part partout ou WW3 en direct deux jours (réexpliqué), puis le « go » pour coder. Ensuite : recalcul des parts chaque mois (`scripts/houle/taille_bord/ajuster.py`), 20 à 30 observations pour vérifier.
 
