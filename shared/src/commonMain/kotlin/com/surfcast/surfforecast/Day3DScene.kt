@@ -156,7 +156,7 @@ private fun Modifier.seaGestures(minZoom: Float, camera: Boolean): Modifier = po
                 if (turning == true) { Scene3D.cap -= a; Sea3DHost.turn(a) }
                 else if (turning == false && z > 0f && z != 1f) {
                     Scene3D.zoom = (max(Scene3D.zoom, minZoom) + ln(z) / LN2 * 0.9f).coerceIn(minZoom, 2f); Sea3DHost.zoom(Scene3D.zoom)
-                    if (Scene3D.zoom > 0.5f) Scene3D.cap = Scene3D.SKY_TURN
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = Scene3D.skyTurn
                 }
                 ev.changes.forEach { it.consume() }
                 continue
@@ -335,7 +335,7 @@ internal fun Day3DScene(
                 ScenePill(tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()])) {
                     val now = max(Scene3D.zoom, minZoom).roundToInt()
                     Scene3D.zoom = if (now >= 2) minZoom else now + 1f
-                    if (Scene3D.zoom > 0.5f) Scene3D.cap = Scene3D.SKY_TURN
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = Scene3D.skyTurn
                     Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
                 }
             }

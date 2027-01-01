@@ -38,8 +38,8 @@ object Sea3DHost {
  */
 object Scene3D {
     const val MIN_CAM = 70f
-    /** L'angle de départ de la vue du ciel (radians), le même que dans mer3d.html : la côte file vers le haut à gauche. */
-    const val SKY_TURN = 1.4f
+    /** L'angle de départ de la vue du ciel de Montalivet (radians), le même que dans mer3d.html : le village à gauche, la forêt derrière. */
+    const val SKY_TURN = -1.4f
     const val MIN_SCENE = 170f
     const val MIN_CURVES = 80f
     const val DEFAULT_CURVES = 118f
@@ -53,7 +53,19 @@ object Scene3D {
     /** Augmente quand la personne touche le favori affiché : la carte se recentre. */
     var recenter by mutableStateOf(0)
     /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
-    var cap = SKY_TURN
+    var cap = 0f
+    /** L'angle de départ pour la ville montrée : les autres villes que Montalivet gardent leur vue. */
+    var skyTurn = 0f
+        private set
+    private var skyTown = ""
+
+    /** La ville montrée change : la caméra reprend son angle de départ, comme dans la page. */
+    fun aimAt(town: String) {
+        if (town == skyTown) return
+        skyTown = town
+        skyTurn = if (town == "montalivet") SKY_TURN else 0f
+        cap = skyTurn
+    }
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
     var rect: androidx.compose.ui.geometry.Rect? = null
 
@@ -212,6 +224,7 @@ internal fun seaDayJson(
     val at = (0..23).map { h -> hours.minByOrNull { abs(it.rawTime.hour - h) } }
     fun num(v: Double) = ((v * 100).roundToInt() / 100.0).toString()
     fun serie(f: (HourlyUiModel) -> Double) = at.joinToString(",", "[", "]") { num(it?.let(f) ?: 0.0) }
+    Scene3D.aimAt(town)
     val safeKey = key.filter { it.isLetterOrDigit() || it == ' ' || it == '-' }
     return buildString {
         append("{\"cle\":\"").append(safeKey).append("\",\"heure\":").append(selectedHour)

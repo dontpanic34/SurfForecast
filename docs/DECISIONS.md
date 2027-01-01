@@ -3,7 +3,7 @@
 ## 1er janvier 2027 : bouée dans Motivation, webcam nue, widget en trois colonnes
 - La bouée quitte la webcam pour l'encart Motivation. La barre de lecture de la webcam ne se montre qu'au toucher.
 - Le widget se présente comme la bande, sans fond ni emoji, en une seule taille, et donne les mêmes marées que l'appli.
-- Vue du ciel : la côte file vers le haut à gauche par défaut, sur tous les spots.
+- Vue du ciel : ce réglage (village à gauche, forêt derrière) ne concerne que Montalivet. « La vue ciel concerne juste Montalivet en vrai. »
 - Choix de l'assistant, à confirmer : barre cachée seulement sur la webcam de l'accueil (en plein écran elle reste) ; une seule pastille de vitesse qui passe de x1 à x2 puis x4.
 
 ## 1er janvier 2027 : tout sur un écran, bouée sur la webcam
