@@ -496,15 +496,32 @@ function remplirE(force){
 }
 function poserCran(c,recadrer=true){cran=c;se.style.height=hautFeuille()+'px';if(recadrer&&c<2)aller(vueZone(zoneE),350);reveiller()}
 function choisirE(s){
+  suivi=false; glisse=null;
   choisi=s; sel.querySelectorAll('.r').forEach(e=>e.classList.toggle('ch',S[e.dataset.i]===s));reveiller();
 }
-$('#se-f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;filtre=b.dataset.f;document.querySelectorAll('#se-f button').forEach(q=>q.setAttribute('aria-pressed',q===b));remplirE();reveiller()};
+$('#se-f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;suivi=false;filtre=b.dataset.f;document.querySelectorAll('#se-f button').forEach(q=>q.setAttribute('aria-pressed',q===b));remplirE();reveiller()};
 sel.onclick=ev=>{const l=ev.target.closest('.r');if(!l)return;const s=S[l.dataset.i];
   if(ev.target.closest('.c')||s===choisi){choisirE(s);fiche(s);return}
   choisirE(s);
-  // le spot choisi vient au milieu de la carte visible, assez près pour sortir de son groupe
-  const z=Math.max(V.z,12.5); aller({z,x:s.x,y:s.y+(milieu()-centreE())/ech(z)},450);
+  approcher(s);
 };
+// Le spot choisi vient au milieu de la carte visible, assez près pour lire les noms autour de lui.
+function approcher(s){suivi=false;const z=Math.max(V.z,12.6);aller({z,x:s.x,y:s.y+(milieu()-centreE())/ech(z)},450)}
+// Quand le doigt fait défiler la liste, la carte va en douceur sur les spots affichés.
+let suivi=false, glisse=null;
+for(const t of ['touchstart','pointerdown','wheel'])sel.addEventListener(t,()=>{suivi=true;fermer()},{passive:true});
+sel.addEventListener('scroll',()=>reveiller(),{passive:true});
+function vueListe(){
+  const haut=sel.offsetTop+sel.scrollTop, l=[...sel.querySelectorAll('.r')];
+  let i=l.findIndex(e=>e.offsetTop+e.offsetHeight/2>haut); if(i<0)return null;
+  let n=l.filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>haut&&m<haut+sel.clientHeight}).length;
+  n=Math.max(n,5); i=Math.max(0,Math.min(i,l.length-n));      // au moins cinq spots, pour ne pas plonger sur un seul
+  const q=l.slice(i,i+n).map(e=>S[e.dataset.i]).filter((s,k,t)=>s.n!='Belharra'||t.length==1);
+  if(!q.length)return null;
+  const xs=q.map(s=>s.x),ys=q.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  const h=H-HAUT-BAS-hautFeuille(), z=Math.max(ZMIN,Math.min(13.6,Math.log2(Math.min((W-150)/(b-a||1e-9),(h-40)/(d-c||1e-9))/256)));
+  return {x:(a+b)/2,y:(c+d)/2,z};
+}
 // La feuille se tire par sa poignée et se cale sur le cran le plus proche ; un toucher passe au cran suivant.
 let tirage=null;
 $('#se-h').addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))return;fermer();tirage={y:ev.clientY,h:se.offsetHeight,d:0};se.classList.add('tire');$('#se-h').setPointerCapture(ev.pointerId)});
@@ -514,11 +531,35 @@ const lacher=()=>{if(!tirage)return;const d=tirage.d,h=tirage.h+d;tirage=null;se
   const a=H-HAUT-BAS,c=[Math.max(108,a*.15),a*.5,a],p=c.map((v,i)=>[Math.abs(v-h),i]).sort((x,y)=>x[0]-y[0])[0][1];
   poserCran(p==cran?borne(cran+Math.sign(d),0,2):p)};
 $('#se-h').addEventListener('pointerup',lacher);$('#se-h').addEventListener('pointercancel',lacher);
-// On ne réunit que les points à moins de 25 px ; les favoris et le meilleur spot restent seuls.
+// Carte serrée : les noms seuls à côté des points (la liste donne le reste). Aucun nom n'en touche un autre ni ne cache
+// un point ; celui qui n'a pas de place attend qu'on zoome. Le spot choisi passe d'abord, sur fond clair.
+const NOMMER=12; let noms=[]; const placeNom=new Map();
+function nommer(l){
+  noms=[]; const bas=H-BAS-hautFeuille()-4, rects=[], pris=(x,y,w,h)=>rects.some(r=>x<r[0]+r[2]&&r[0]<x+w&&y<r[1]+r[3]&&r[1]<y+h);
+  for(const q of l)rects.push([q.x-7,q.y-7,14,14]);
+  rects.push([W-60,HAUT,60,22]);
+  const vues=new Set([...sel.querySelectorAll('.r')].filter(e=>e.offsetTop+e.offsetHeight>sel.offsetTop+sel.scrollTop&&e.offsetTop<sel.offsetTop+sel.scrollTop+sel.clientHeight).map(e=>+e.dataset.i));
+  const rang=q=>q.s===choisi?0:garde(q.s)?1:vues.has(q.s.i)?2:q.s.zone==zoneE?3:4;
+  ct.textAlign='left';ct.textBaseline='middle';ct.lineJoin='round';
+  for(const q of [...l].sort((a,b)=>rang(a)-rang(b)||a.s.i-b.s.i)){
+    const s=q.s, c=s===choisi, nom=s.n.length>20?s.n.replace(/ \(.*\)/,''):s.n;
+    ct.font=`${c||garde(s)?800:700} ${c?15:13}px Barlow`; const w=ct.measureText(nom).width+(c?14:6), h=c?24:17;
+    const places=[]; for(const dy of [0,-17,17,-34,34])for(const dx of [1,-1])places.push([dx,dy]);
+    const avant=placeNom.get(s.i); const ordre=avant==null?places.map((_,i)=>i):[avant,...places.map((_,i)=>i).filter(i=>i!=avant)];
+    for(const i of ordre){const [cote,dy]=places[i], ecart=dy?16:10, x=cote>0?q.x+ecart:q.x-ecart-w, y=q.y+dy-h/2;
+      if(x<3||x+w>W-3||y<HAUT+2||y+h>bas||pris(x,y,w,h))continue;
+      rects.push([x,y,w,h]); placeNom.set(s.i,i); noms.push({s,x,y,w,h});
+      if(dy){ct.strokeStyle='#ffffffb0';ct.lineWidth=1.2;ct.beginPath();ct.moveTo(q.x,q.y);ct.lineTo(cote>0?x:x+w,q.y+dy);ct.stroke()}
+      if(c){ct.fillStyle='#8FD8FF';ct.beginPath();ct.roundRect?ct.roundRect(x,y,w,h,12):ct.rect(x,y,w,h);ct.fill();ct.fillStyle='#06202c';ct.fillText(nom,x+7,y+h/2+.5)}
+      else{ct.strokeStyle='#04141cd9';ct.lineWidth=3.5;ct.strokeText(nom,x+3,y+h/2+.5);ct.fillStyle=favoris.includes(s.n)?'#FFD21F':'#fff';ct.fillText(nom,x+3,y+h/2+.5)}
+      break}
+  }
+}
+// On ne réunit que les points à moins de 25 px (carte large) ; les favoris et le meilleur spot restent seuls.
 function tracerE(pt){
-  const e=ech(V.z); amas=[];
+  const e=ech(V.z), pres=V.z>=NOMMER; amas=[]; noms=[];
   for(const s of S){const [x,y]=pt(s); if(x<-10||x>W+10||y<HAUT-10||y>H-BAS+10)continue;
-    const a=!garde(s)&&amas.find(a=>!a.seul&&Math.hypot(a.x-x,a.y-y)<25);
+    const a=!pres&&!garde(s)&&amas.find(a=>!a.seul&&Math.hypot(a.x-x,a.y-y)<25);
     if(a){a.m.push(s);const n=a.m.length;a.x+=(x-a.x)/n;a.y+=(y-a.y)/n}else amas.push({x,y,m:[s],seul:garde(s)})}
   // un groupe ne passe pas sous un favori ou sous le meilleur spot : il s'en écarte
   for(const a of amas)if(!a.seul&&a.m.length>1)for(const q of amas)if(q.seul){const d=Math.hypot(a.x-q.x,a.y-q.y)||1;if(d<24){a.x=q.x+(a.x-q.x)/d*24;a.y=q.y+(a.y-q.y)/d*24}}
@@ -529,24 +570,38 @@ function tracerE(pt){
     const f=favoris.includes(s.n),m=s.n==MEILLEUR; ct.fillStyle=LIGNE[s.note];ct.strokeStyle='#fff';ct.lineWidth=1.8;ct.beginPath();
     if(f)for(let i=0;i<10;i++){const q=i%2?5:11,g=i*Math.PI/5;ct[i?'lineTo':'moveTo'](a.x+q*Math.sin(g),a.y-q*Math.cos(g))}
     else if(m){ct.moveTo(a.x,a.y-10);ct.lineTo(a.x+9,a.y);ct.lineTo(a.x,a.y+10);ct.lineTo(a.x-9,a.y);}
-    else ct.arc(a.x,a.y,6.5,0,7);
+    else ct.arc(a.x,a.y,pres?5.5:6.5,0,7);
     ct.closePath();ct.fill();ct.stroke()}
-  if(choisi){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=3;ct.beginPath();ct.arc(x,y,15,0,7);ct.stroke()}
+  if(choisi){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=pres?2.5:3;ct.beginPath();ct.arc(x,y,pres?10:15,0,7);ct.stroke()}
+  if(pres)nommer(amas.map(a=>({x:a.x,y:a.y,s:a.m[0]})));
   return amas.reduce((n,a)=>n+(a.y>=HAUT&&a.y<=H-BAS-hautFeuille()?a.m.length:0),0);
 }
 function toucherE(x,y){
   let m=24,a=null;for(const q of amas){const d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;a=q}}
+  const nom=noms.find(q=>x>=q.x-3&&x<=q.x+q.w+3&&y>=q.y-4&&y<=q.y+q.h+4);
+  if(nom&&(!a||m>12))a={m:[nom.s]};
   if(!a)return false;
   if(a.m.length>1){const c=cadre(a.m,90,90);c.z=borne(Math.max(c.z,V.z+1.2),V.z+.5,ZMAX);c.y+=(milieu()-centreE())/ech(c.z);aller(c,550);return true}
   const s=a.m[0]; if(s===choisi){fiche(s);return true}
   zoneE=s.zone; if(!listeE().includes(s))$('#se-f [data-f=tous]').click(); remplirE(); choisirE(s); if(cran==0){cran=1;se.style.height=hautFeuille()+'px'}
   const el=sel.querySelector(`.r[data-i="${s.i}"]`); if(el)sel.scrollTop=el.offsetTop-sel.offsetTop-(sel.clientHeight-el.offsetHeight)/2;
+  if(V.z<NOMMER+.5)approcher(s);
   return true;
 }
-function suivreE(){
+function suivreE(dt){
+  let bouge=false;
+  if(suivi&&cran<2&&!vol&&!doigts.size){
+    const c=vueListe();
+    if(c){const e=ech(V.z), dec=h=>(milieu()-(HAUT+H-BAS-hautFeuille())/2)/h;
+      glisse??={x:V.x,y:V.y-dec(e),z:V.z};
+      const k=calme?1:1-Math.exp(-dt/200); glisse.x+=(c.x-glisse.x)*k;glisse.y+=(c.y-glisse.y)*k;glisse.z+=(c.z-glisse.z)*k;
+      V={z:glisse.z,x:glisse.x,y:glisse.y+dec(ech(glisse.z))};
+      bouge=Math.abs(c.z-glisse.z)+Math.hypot(c.x-glisse.x,c.y-glisse.y)*ech(c.z)/100>.004}
+  }
+  if(!bouge)glisse=null;
   if(vol?.c!=null)zoneE=vol.c;
   else if(doigts.size||elan){const e=ech(V.z),y=V.y-(milieu()-centreE())/e;let m=1e9;for(const s of COTE){const d=Math.hypot(s.x-V.x,s.y-y);if(d<m){m=d;zoneE=s.zone}}}
-  remplirE();
+  remplirE(); return bouge;
 }
 
 /* ---------- Boucle : ne tourne que si quelque chose bouge ---------- */
@@ -558,7 +613,7 @@ function image1(t){
     const f=Math.abs(c.z-a.z)<.01?1-k:(2**-z-2**-c.z)/(2**-a.z-2**-c.z); V={z,x:c.x+(a.x-c.x)*f,y:c.y+(a.y-c.y)*f}; b=true; if(q==1){V={...c};vol=null}}
   else if(elan){const e=ech(V.z);V.x-=elan.x*dt/e;V.y-=elan.y*dt/e;const f=Math.exp(-dt/300);elan.x*=f;elan.y*=f;tenir(V);b=true;if(Math.hypot(elan.x,elan.y)<.02)elan=null}
   if(DESSIN=='D'){vol=elan=null;b=suivreD(dt)}
-  if(DESSIN=='E')suivreE();
+  if(DESSIN=='E')b=suivreE(dt)|b;
   b=peindre(t,dt)|b; if(DESSIN!='D'&&DESSIN!='E')b=poser(dt)|b; const n=tracer(); etat(n);
   if(b||doigts.size)requestAnimationFrame(image1); else actif=false;
 }
@@ -582,7 +637,7 @@ const autour=(z,px,py,v=V)=>{z=borne(z,ZMIN,ZMAX);const f=1/ech(v.z)-1/ech(z);re
 const point=()=>{const l=[...doigts.values()];return l.length<2?{x:l[0].x,y:l[0].y,d:0}:{x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2,d:Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)}};
 const reprise=()=>{base=doigts.size?{...point(),v:{...V}}:null};
 carte.addEventListener('pointerdown',ev=>{
-  if(ev.button)return; fermer(); if(DESSIN=='D'){toucherBande(ev.clientX,ev.clientY);return} const enVol=vol||elan; vol=elan=null; doigts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); reprise(); trace=[];
+  if(ev.button)return; suivi=false; fermer(); if(DESSIN=='D'){toucherBande(ev.clientX,ev.clientY);return} const enVol=vol||elan; vol=elan=null; doigts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); reprise(); trace=[];
   if(doigts.size==1){appui={x:ev.clientX,y:ev.clientY,t:ev.timeStamp,el:ev.target.closest('[data-pid]'),star:!!ev.target.closest('[data-star]')};
     clearTimeout(long); long=setTimeout(()=>{const n=appui?.el&&P.get(appui.el.dataset.pid)?.n;if(n&&n.m.length==1){appui=null;basculer(n.m[0])}},520)}
   else{appui=null;clearTimeout(long)} reveiller()});
@@ -676,7 +731,7 @@ function vueZone(i){
   const z=Math.min(ZMAX,Math.log2(Math.min(70/(b-a||1e-9),(H-HAUT-BAS-60)/(d-c||1e-9))/256));
   return {z,x:b-(Math.min(W,700)/2-14+Math.max(0,W-700)/2)/ech(z),y:(c+d)/2};
 }
-function ouvrir(i,d=750){fermer();if(DESSIN=='D'){allerZoneD(i);return}aller(vueZone(i),d);if(vol)vol.c=i}
+function ouvrir(i,d=750){fermer();suivi=false;if(DESSIN=='D'){allerZoneD(i);return}aller(vueZone(i),d);if(vol)vol.c=i}
 const voisine=k=>ouvrir((compte.c+k+ZONES.length)%ZONES.length);
 $('#avant').onclick=()=>voisine(-1); $('#apres').onclick=()=>voisine(1);
 $('#zones ul').innerHTML=ZONES.map((z,i)=>`<li><button data-z="${i}"><span>${z[0]}</span><small>${S.filter(s=>s.zone==i).length} spots</small></button></li>`).join('');

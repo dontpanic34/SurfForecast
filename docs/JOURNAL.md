@@ -989,3 +989,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Maquette : bouton plein écran (en haut à droite) qui masque le bandeau des outils, pour l'essayer comme dans l'appli.
 - 1er janvier : ajouté à la liste : choisir les modèles d'après le site qu'on consulte d'habitude.
 - 1er janvier : choix du spot : le E est retenu. Rien de codé.
+- Choix E, après son essai (1er janvier) : la carte suit la liste qu'on fait défiler ; à zoom serré, les noms seuls s'écrivent à côté des points, le spot choisi en avant. Vérifié dans Chromium (Sud-Landes, BAB, Sud Pays basque). Rien dans l'appli, en attente de son avis.
