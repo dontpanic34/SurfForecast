@@ -1,5 +1,9 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : taille au bord et vent
+- Maquette A validée ; chaque spot a sa part (calée sur WAVEWATCH III), la même toute la semaine ; plus de multiplicateur par type de spot. Notes inchangées.
+- Vent de la carte, de la page Spots et de « Où surfer ? » : même calcul que l'écran principal.
+
 ## Comment travailler avec le propriétaire
 - **Maquette d'abord** (HTML), puis validation du propriétaire, puis code. On ne code pas avant le « go » sur la maquette.
 - **Rien n'est mis en ligne sans « go » explicite.** « En ligne » veut dire le site ET l'appli (APK).

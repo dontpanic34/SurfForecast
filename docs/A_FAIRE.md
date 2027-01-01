@@ -1,5 +1,9 @@
 # À faire
 
+## Taille au bord et vent (1er janvier 2027)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (quand le propriétaire la demande).
+- À décider : faut-il aussi la taille au bord sur la page Spots, la carte des régions, « Où surfer ? », le carnet et la phrase de l'accueil ? Aujourd'hui l'accueil montre 3,6 m à Montalivet et la liste des favoris 4,0 m (large).
+
 ## Pluie, parapluie, spot sans webcam (31 décembre)
 - Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (quand le propriétaire la demande).
 - « Now » et la hauteur se chevauchent sur la courbe des heures quand la houle est haute : à corriger si le propriétaire le veut.

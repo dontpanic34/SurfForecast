@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## Vent de la carte, de la page Spots et de « Où surfer ? » (1er janvier 2027)
+- Même calcul que l'accueil : médiane des cinq modèles, chiffre « ressenti ». Pour les favoris, la région ouverte, « Mes pics » et « Où surfer ? » (une demande de plus par lot de 25 points).
+- Les tuiles des régions et la recherche gardent un seul modèle (quota d'Open-Meteo) : leur chiffre peut différer. La sous-estimation par fort vent de mer n'est pas traitée.
+- Page des sources : le texte périmé « Moyenne de ECMWF et de GFS » est corrigé.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis ; vu sur la version web avec les vraies prévisions (carte de Gironde : Montalivet 45 km/h, comme l'accueil).
+
+## Taille au bord, spot par spot (1er janvier 2027)
+- Maquette A : « Au bord » en grand, « Large X m » en petit. Chaque spot a sa part de la houle du large, calée sur WAVEWATCH III (Météo-France, Shom), la même toute la semaine. Plus de multiplicateur par type de spot.
+- 265 spots concernés ; les spots à part incertaine gardent l'affichage d'avant. Spots derrière une digue : « Abri du port non compté ». À partir de J+4 : « ≈ ».
+- Les notes et leurs seuils ne changent pas (houle du large).
+- Pas encore alignés, ils montrent toujours la houle du large : tuiles et carte des régions, lignes de la page Spots et favoris, « Où surfer ? », explorateur des modèles, carnet et historique, phrase « houle qui baisse de … à … » de l'accueil.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation et tests réussis ; vu sur la version web à Montalivet (3,6 m au bord, 4,0 m au large). Pas vu à l'écran : « ≈ », note de digue, vue Nouveau, téléphone.
+
 ## Dix doublons retirés (31 décembre 2026)
 - France : 403 → 393 spots. Retirés, avec l'accord du propriétaire : Lacanau Sud, La Garonne, L'Horizon, Biscarrosse Plage Nord, Biscarrosse Plage Sud, Cap de l'Homy, La Lette Blanche, Soustons Plage, Les Allassins, Les Conches. Voisin gardé pour chacun : `docs/SPOTS_AJOUTES.md`.
 - Tous dataient du jour même, jamais publiés. Un favori sur un de ces noms n'est plus trouvé : l'appli montre alors le premier spot de la liste (code relu, test ajouté pour la recherche du nom).
