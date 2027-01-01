@@ -269,7 +269,7 @@ if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.t
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.6)drawTiles(3);if(view.z>=4.2)drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
 const a=Math.max(0,Math.min(1,(6-view.z)/.5));reperesContours=[];if(a>0)drawSwell(t,a);
-ui();rangee();hits=[];caches=[];obstacles();if(lv)drawSpots(t,lv);else if(!atl()){reperes(t);zones(t)}if(!lv)hauteursContours();window.__pose={pris,caches};
+ui();rangee();hits=[];caches=[];obstacles();if(lv)drawSpots(t,lv);else if(!atl()){reperes(t);if(mode!="houle")zones(t)}if(!lv)hauteursContours();window.__pose={pris,caches};
 if(!lv&&legOuverte&&tick++%12==0)couleursVisibles(t);
 requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
