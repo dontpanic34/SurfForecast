@@ -1099,6 +1099,8 @@ fun MainScreen(
         if (SkyGraphSettings.simpleView) {
             PageHint(
                 PageHints.NOUVEAU, "Les couleurs suivent ton niveau.",
+                // Au-dessus de la bande colorée des heures, qui borde la semaine.
+                gap = 66.dp,
                 ready = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding && SkyGraphSettings.simpleTab == "day" &&
                     !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
                     !showSatellite && !showLiveCam && !showModels

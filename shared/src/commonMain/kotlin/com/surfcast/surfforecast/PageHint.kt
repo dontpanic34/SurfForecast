@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.dismiss
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,9 +71,10 @@ fun Modifier.hintAnchor(page: String): Modifier {
  * La petite bulle d'une page, montrée une seule fois et fermée en touchant n'importe où (le toucher agit quand même
  * sur la page). À poser en dernier dans un Box qui couvre toute la page ; l'élément expliqué porte [hintAnchor].
  * [ready] : la page est chargée et rien n'est ouvert par-dessus. [text] est en français, traduit ici.
+ * [gap] : l'écart avec l'élément, à agrandir pour ne pas cacher ce qui le borde.
  */
 @Composable
-fun PageHint(page: String, text: String, ready: Boolean = true) {
+fun PageHint(page: String, text: String, ready: Boolean = true, gap: Dp = 10.dp) {
     if (PageHints.seen(page)) return
     val anchor = PageHints.anchors[page]
     var origin by remember { mutableStateOf(Offset.Zero) }
@@ -99,13 +101,13 @@ fun PageHint(page: String, text: String, ready: Boolean = true) {
         val bottom = anchor.bottom - origin.y
         Box(
             modifier = Modifier.layout { measurable, constraints ->
-                val gap = 10.dp.roundToPx()
+                val space = gap.roundToPx()
                 val bubble = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
                 // Au-dessus de l'élément, sinon au-dessous ; s'il remplit l'écran, dedans, en haut.
                 val wanted = when {
-                    top >= bubble.height + gap -> top - bubble.height - gap
-                    constraints.maxHeight - bottom >= bubble.height + gap -> bottom + gap
-                    else -> top + gap
+                    top >= bubble.height + space -> top - bubble.height - space
+                    constraints.maxHeight - bottom >= bubble.height + space -> bottom + space
+                    else -> top + space
                 }
                 val y = wanted.roundToInt().coerceIn(0, (constraints.maxHeight - bubble.height).coerceAtLeast(0))
                 layout(constraints.maxWidth, constraints.maxHeight) { bubble.place((constraints.maxWidth - bubble.width) / 2, y) }
