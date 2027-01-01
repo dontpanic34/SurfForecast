@@ -11,7 +11,7 @@ for a, d, fd, t in ((ax[0], W, f, "Avec le gouffre (réalité)"), (ax[1], Wg, fg
     a.contour(X, Y, zz, levels=[-100, -50, -20, -10, -5], colors="k", linewidths=.5, alpha=.6, linestyles="solid")
     for l, p in segments("z1").values(): a.plot(*zip(*p), color="black", lw=2)
     for s in sp:
-        if g[1] < s[1] < g[3] and s[0] not in ("Notre Dame", "La Sud, plage contre la digue nord", "La Sud (point de l'appli)"):
+        if g[1] < s[1] < g[3] and s[0] not in ("Notre Dame", "La Sud, plage contre la digue nord"):
             a.plot(s[2], s[1], "o", ms=5, mfc="white", mec="black"); a.annotate(s[0].split(" (")[0].replace("La Sud, entrée du port", "La Sud, port"), (s[2], s[1]), xytext=(8, 7 if "Sud" in s[0] else (-5 if "Estacade" in s[0] else 0)), textcoords="offset points", fontsize=8, va="center", bbox=dict(boxstyle="round,pad=.15", fc="white", ec="none", alpha=.85))
     a.set_xlim(g[0], g[2] + .006); a.set_ylim(g[1], g[3]); a.set_aspect(1 / math.cos(math.radians(43.65))); a.set_xticks([]); a.set_yticks([]); a.set_title(t)
 fig.colorbar(im, ax=ax, shrink=.7, label="hauteur de la houle, Hs (m)"); fig.suptitle("Rôle du gouffre : houle ouest-nord-ouest 2 m, 13 s, mi-marée", fontsize=13)
