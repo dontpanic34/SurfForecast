@@ -56,3 +56,6 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 ## Carte de région (maquette interactive envoyée)
 - Attend son avis et le zoom qu'il préfère (bouton « Mémoriser » de la maquette, à coller dans la conversation). Aucun code avant son « go ».
 - Carte de région : mode E choisi (1er janvier) ; attendre son avis sur la dernière version de la maquette, puis son « go » avant de coder.
+
+## Tout à la fin
+- Niveaux du profil : remplacer les vagues par des photos avec un surfeur sur la vague.
