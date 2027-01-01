@@ -85,6 +85,25 @@ button.mod,button.pill{background:none}
 .vues{top:42px;right:8px}.credit{position:absolute;right:5px;bottom:1px;font-size:6.5px;line-height:8px;color:#ffffff99;display:none;pointer-events:none}
 #scene.m2D .vues,#scene.m2D .ign,#scene.mCarte .vues,#scene.mCarte .ign,#scene.mCarte .best,#scene.mCarte .title{display:none}
 #scene.mCarte #carte,#scene.mCarte .credit{display:block}#scene.mCarte img{visibility:hidden}
+
+/* Tout tient sur un écran, sans défiler : l'image prend la place qui reste. */
+html,body{height:100%;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;padding-bottom:6px}
+#app>*{flex:none}
+header{height:clamp(46px,6.6vh,58px);padding-top:3px}
+.spot div{margin-top:1px}
+#cam{height:clamp(84px,16.5vh,152px)}
+#tab{top:calc(clamp(46px,6.6vh,58px) + clamp(84px,16.5vh,152px)/2 - 22px);height:44px}#menu{top:clamp(46px,6.6vh,58px)}
+.mot{height:54px;padding-top:4px;margin-top:4px}
+#app>#scene{flex:1 1 0;min-height:0}#scene img{aspect-ratio:auto;height:100%;object-fit:cover;object-position:50% 62%}
+.bande{margin-top:4px;padding:5px 0 5px}
+.bande h3{height:13px;line-height:13px;font-size:10px}.bande .coef{line-height:12px;font-size:10px}
+.bande .l{min-height:22px}.bande .big{font-size:23px;line-height:22px}.bande .u{font-size:10.5px;line-height:11px}
+.bande .h1{font-size:17.5px}.bande .h2{font-size:13px}.bande .dir{font-size:9.5px;line-height:10px}
+.bande .l.sec{min-height:20px;margin-top:0}.bande .p{font-size:11px;line-height:14px}
+.bande .next{font-size:19px;line-height:22px}.bande .reste{font-size:12px;line-height:14px}.bande .suite{margin-top:3px;font-size:11.5px;line-height:13px}
+.strip{margin-top:4px}
+@media(max-width:380px){.bande .h1{font-size:15.5px}.bande .h2{font-size:12px}.bande .l{gap:3px}.bande .next{font-size:17.5px}.bande .suite{font-size:10.5px;gap:4px}.bande .p{font-size:10.5px}}
 </style></head><body>
 <div id="app">
 <header><div class="search"><svg width="24" height="24" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:1.6"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg></div>
@@ -96,7 +115,7 @@ button.mod,button.pill{background:none}
 <div id="scene"><img id="img3d" alt="vue 3D de la plage"><div class="title"><b class="nom">Montalivet </b><span id="titre"></span></div><div class="best" id="best"></div><canvas id="carte" aria-label="Carte de la houle, à déplacer au doigt"></canvas><div class="choix" role="group" aria-label="Vue"><button data-m="2D">2D</button><button data-m="3D" class="on">3D</button><button data-m="Carte">Carte</button></div><div class="vues"><button id="vue">Vue large</button></div><div class="ign">© IGN</div><div class="credit">© IGN · Open-Meteo</div></div>
 <div class="bande" id="bande"></div>
 <svg class="strip" id="heures"></svg>
-<svg class="strip" id="semaine" viewBox="0 0 776 289" style="width:calc(100% - 12px)"></svg>
+<svg class="strip" id="semaine" viewBox="0 26 776 263" style="width:calc(100% - 12px)"></svg>
 <div id="toast"></div>
 </div>
 <script>
@@ -248,16 +267,16 @@ function scene(){const nuit=st.h+.5<lever()||st.h>coucher(st.j)+.5;
 function bande(){const d=heure(st.j,st.h),q=st.j*24+st.h,c=cVent(d),B=auBord(d);
  const i=MAREES.findIndex(m=>m[0]>q),[n,a,b]=[MAREES[i],MAREES[i+1],MAREES[i+2]];
  const reste=Math.round((n[0]-q)*60),dans=reste<60?reste+' min':Math.floor(reste/60)+' h '+String(reste%60).padStart(2,'0');
- $('#bande').innerHTML=`<div class="col"><h3>Vent</h3><div class="l">${fl(c,(d.dir+90)%360,19)}<span class="big">${d.vent}</span><span class="u">km/h<br><span style="color:${c}">${rose(d.dir)}</span></span></div><div class="p" style="margin-top:6px">Rafales ${d.raf} km/h</div></div>
- <div class="col"><h3>Houle</h3><div class="bord">Au bord</div><div class="l" style="min-height:24px"><span class="h1">${fr(B)} m · ${d.p} s</span></div>
- <div class="large">Large ${fr(d.h)} m ${fl('#fff',(d.houleDir+90)%360,14)}<span class="dir">${rose(d.houleDir)}<br>${d.houleDir}°</span></div><div class="p">${d.kj} kJ</div>
+ $('#bande').innerHTML=`<div class="col"><h3>Vent</h3><div class="l">${fl(c,(d.dir+90)%360,19)}<span class="big">${d.vent}</span><span class="u">km/h<br><span style="color:${c}">${rose(d.dir)}</span></span></div><div class="p" style="margin-top:3px">Rafales ${d.raf} km/h</div></div>
+ <div class="col"><h3>Au bord</h3><div class="l"><span class="h1">${fr(B)} m · ${d.p} s</span>${fl('#fff',(d.houleDir+90)%360,14)}<span class="dir">${rose(d.houleDir)}<br>${d.houleDir}°</span></div>
+ <div class="p">Large ${fr(d.h)} m · ${d.kj} kJ</div>
  ${d.sec?`<div class="l sec"><span class="h2">${fr(d.sec.h)} m · ${d.sec.p} s</span>${fl('#C9B3FF',(d.sec.d+90)%360,13)}<span class="dir">${rose(d.sec.d)}<br>${d.sec.d}°</span></div>`:''}</div>
- <div class="col"><h3>Marée<span class="coef">${J[st.j][6]}</span></h3><div class="next" style="margin-top:3px">${chv(n[1],'#FFD873',17)}<span>${hm(n[0])}</span></div><div class="reste">dans ${dans}</div>
+ <div class="col"><h3>Marée<span class="coef">${J[st.j][6]}</span></h3><div class="next">${chv(n[1],'#FFD873',17)}<span>${hm(n[0])}</span></div><div class="reste">dans ${dans}</div>
  <div class="suite">${[a,b].map(m=>`<span>${chv(m[1],'#b7c8d1')}${hm(m[0])}</span>`).join('')}</div></div>`}
 
 /* Les heures : une seule échelle, linéaire, pour les cases, le lever, le coucher, la courbe et le curseur. */
-function heures(){const e=$('#heures'),W=$('#app').clientWidth-12,cour=116,X=t=>(t+.5)/24*W,j=st.j,y=h=>cour-4-(cour-70)*Math.min(h,3.6)/3.6;
- e.setAttribute('width',W);e.setAttribute('height',cour+50);
+function heures(){const e=$('#heures'),W=$('#app').clientWidth-12,cour=Math.round(Math.max(80,Math.min(104,innerHeight*.118))),X=t=>(t+.5)/24*W,j=st.j,y=h=>cour-4-(cour-60)*Math.min(h,3.6)/3.6;
+ e.setAttribute('width',W);e.setAttribute('height',cour+49);
  const H=[...Array(24)].map((_,h)=>heure(j,h));
  let d=`M0 ${y(H[0].h)}L${X(0)} ${y(H[0].h)}`;for(let h=1;h<24;h++){const m=(X(h-1)+X(h))/2;d+=`C${m} ${y(H[h-1].h)} ${m} ${y(H[h].h)} ${X(h)} ${y(H[h].h)}`}d+=`L${W} ${y(H[23].h)}`;
  const stops=H.map((x,h)=>`<stop offset="${(h+.5)/24}" stop-color="${BANDE[note(x)]}"/>`).join('');
@@ -281,9 +300,9 @@ function heures(){const e=$('#heures'),W=$('#app').clientWidth-12,cour=116,X=t=>
  s+=`<rect x="${Math.min(Math.max(sel-cw/2,1),W-cw)}" y="${cy-1}" width="${cw-1}" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="${pill-18}" y="${cy+14}" width="36" height="16" rx="6" fill="#93dcff"/>`+T(pill,cy+26,11.5,st.h+' h','#08141c',800);
  e.innerHTML=s}
 
-function semaine(){const D=J.map((_,j)=>heure(j,14)),y=v=>135-v*22;
+function semaine(){const D=J.map((_,j)=>heure(j,14)),y=v=>124-v*19;
  let d=`M0 ${y(D[0].h)}L55 ${y(D[0].h)}`;for(let i=1;i<7;i++)d+=`C${i*111} ${y(D[i-1].h)} ${i*111} ${y(D[i].h)} ${55+i*111} ${y(D[i].h)}`;d+=`L776 ${y(D[6].h)}`;
- let s=`<rect x="${st.j*111+1}" y="1" width="108" height="287" rx="16" fill="#ffffff14"/><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".75"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient><path d="${d}V182H0Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#8fd8ff" stroke-width="3.5"/>`;
+ let s=`<rect x="${st.j*111+1}" y="27" width="108" height="260" rx="16" fill="#ffffff14"/><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".75"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient><path d="${d}V182H0Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#8fd8ff" stroke-width="3.5"/>`;
  D.forEach((e,i)=>{const x=55+i*111;if(i)s+=`<path d="M${i*111} 45V275" stroke="#ffffff1c" stroke-width="2"/>`;
   s+=`<circle cx="${x}" cy="${y(e.h)}" r="${i===st.j?8:4.5}" fill="#fff"/>`+T(x,y(e.h)-14,23,fr(e.h)+' m','#fff',800)+T(x,y(e.h)+29,19,e.p+' s','#b7c8d1');
   s+=`<path d="M-9-7 11 0-9 7-4 0Z" fill="${cVent(e)}" transform="translate(${x-19} 206) rotate(${(e.dir+90)%360})"/>`+T(x+10,214,23,e.vent,cVent(e));
