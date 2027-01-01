@@ -109,6 +109,7 @@ header{height:clamp(46px,6.6vh,58px);padding-top:3px}
 @media(max-width:380px){.mot .a{font-size:13.5px}.mot .bouee{font-size:11px}}
 .bande .col{min-height:69px}.bande .bas{margin-top:auto;line-height:14px;height:14px}.bande .suite.bas{align-items:center}
 .bande .p.bas{display:flex;align-items:center;justify-content:center;gap:4px}
+.bande .kj{font-size:12px;margin-left:1px}@media(max-width:380px){.bande .kj{font-size:11px}}
 </style></head><body>
 <div id="app">
 <header><div class="search"><svg width="24" height="24" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:1.6"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg></div>
@@ -202,7 +203,7 @@ function bande(){const d=heure(st.j,st.h),q=st.j*24+st.h,c=cVent(d),B=auBord(d);
  const i=MAREES.findIndex(m=>m[0]>q),[n,a,b]=[MAREES[i],MAREES[i+1],MAREES[i+2]];
  const reste=Math.round((n[0]-q)*60),dans=reste<60?reste+' min':Math.floor(reste/60)+' h '+String(reste%60).padStart(2,'0');
  $('#bande').innerHTML=`<div class="col"><h3>Vent</h3><div class="l">${fl(c,(d.dir+90)%360,19)}<span class="big">${d.vent}</span><span class="u">km/h<br><span style="color:${c}">${rose(d.dir)}</span></span></div><div class="p bas">Rafales ${d.raf} km/h</div></div>
- <div class="col"><h3>Au bord</h3><div class="l"><span class="h1">${fr(B)} m · ${d.p} s</span><span class="u" style="margin-left:2px">${d.kj}<br>kJ</span></div>
+ <div class="col"><h3>Au bord</h3><div class="l"><span class="h1">${fr(B)} m · ${d.p} s</span><span class="u kj">${d.kj} kJ</span></div>
  ${d.sec?`<div class="l sec"><span class="h2">${fr(d.sec.h)} m · ${d.sec.p} s</span>${fl('#C9B3FF',(d.sec.d+90)%360,13)}<span class="dir">${rose(d.sec.d)}<br>${d.sec.d}°</span></div>`:''}<div class="p bas">Large ${fr(d.h)} m ${fl('#fff',(d.houleDir+90)%360,12)} ${rose(d.houleDir)} ${d.houleDir}°</div></div>
  <div class="col"><h3>Marée<span class="coef">${J[st.j][6]}</span></h3><div class="next">${chv(n[1],'#FFD873',17)}<span>${hm(n[0])}</span></div><div class="reste">dans ${dans}</div>
  <div class="suite bas">${[a,b].map(m=>`<span>${chv(m[1],'#b7c8d1')}${hm(m[0])}</span>`).join('')}</div></div>`}
