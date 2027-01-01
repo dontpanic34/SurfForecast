@@ -1,7 +1,7 @@
 # À faire
 
 ## Boutons dans un encart dépliable : à valider
-- Maquette `docs/refonte-suite/encart-boutons/` : choisir A (flèche sur la webcam) ou B (à côté), valider le texte de la bulle et son ordre avec la bulle des couleurs.
+- Maquette `docs/refonte-suite/encart-boutons/` : valider la variante C (languette au bord droit, demandée ; A et B en réserve), le texte de la bulle et son ordre avec la bulle des couleurs.
 
 ## Essai « fonds fins » : décision du propriétaire attendue (1er janvier 2027)
 
