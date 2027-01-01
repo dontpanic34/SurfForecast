@@ -96,6 +96,8 @@ class MemeTailleTest {
         val shore = spot.copy(heightM = 0.9, offshore = false)
         assertEquals(listOf(shore), regionPool(listOf(spot, shore)))
         assertEquals(listOf(spot), regionPool(listOf(spot)))
+        // Un seul spot au bord parmi dix (Somo en Cantabrie) ne résume pas la région.
+        assertEquals(List(9) { spot }, regionPool(List(9) { spot } + shore))
     }
 
     @Test

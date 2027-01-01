@@ -1,27 +1,33 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -100,34 +106,55 @@ private fun filled(name: String, path: String) =
 private val Play by lazy { filled("lecture", "M7 4l13 8-13 8z") }
 private val Pause by lazy { filled("pause", "M6 4h4v16H6zM14 4h4v16h-4z") }
 
-/** La barre de lecture sous la webcam : pause, recul de 10 s, curseur, retard ou temps, retour au direct. */
+/**
+ * La barre de lecture de la webcam : pause, recul de 10 s, une ligne fine avec un point, et « Direct » quand on est revenu en
+ * arrière. Pas de temps écrit à droite. [onUse] : la personne s'en sert (la barre cachée à la demande reste alors un peu plus).
+ */
 @Composable
-fun CamPlayerBar(state: CamState?, onCommand: (String) -> Unit, modifier: Modifier = Modifier) {
-    // Pendant qu'on fait glisser le curseur, il suit le doigt et non le lecteur.
+fun CamPlayerBar(state: CamState?, onCommand: (String) -> Unit, modifier: Modifier = Modifier, onUse: () -> Unit = {}) {
+    // Pendant qu'on fait glisser le point, il suit le doigt et non le lecteur.
     var drag by remember { mutableStateOf<Float?>(null) }
+    val command by rememberUpdatedState(onCommand)
+    val used by rememberUpdatedState(onUse)
     val blue = Color(0xFF7CC7F0)
     Row(
-        modifier = modifier.fillMaxWidth().height(40.dp).background(Color(0xFF081018)).padding(horizontal = 4.dp),
+        modifier = modifier.fillMaxWidth().height(36.dp).background(Color(0xB3081018)).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         val ready = state != null
         val ink = if (ready) Color.White else Color(0x66FFFFFF)
-        Box(Modifier.size(36.dp).clip(RoundedCornerShape(50)).clickable(enabled = ready) { onCommand("bascule()") }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(36.dp).clip(RoundedCornerShape(50)).clickable(enabled = ready) { used(); command("bascule()") }, contentAlignment = Alignment.Center) {
             val paused = state?.paused == true
-            Icon(if (paused) Play else Pause, contentDescription = if (paused) tr("Lecture") else tr("Pause"), tint = ink, modifier = Modifier.size(18.dp))
+            Icon(if (paused) Play else Pause, contentDescription = if (paused) tr("Lecture") else tr("Pause"), tint = ink, modifier = Modifier.size(16.dp))
         }
         Text("−10 s", color = ink, fontSize = 12.5.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier.clip(RoundedCornerShape(50)).clickable(enabled = ready) { onCommand("recule(10)") }.padding(horizontal = 6.dp, vertical = 8.dp))
-        Slider(
-            value = drag ?: state?.fraction ?: 1f,
-            enabled = ready,
-            onValueChange = { drag = it; onCommand("va($it)") },
-            onValueChangeFinished = { drag = null },
-            colors = SliderDefaults.colors(thumbColor = blue, activeTrackColor = blue, inactiveTrackColor = Color(0x40FFFFFF)),
-            modifier = Modifier.weight(1f)
-        )
-        Text(state?.label ?: "…", color = ink, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            modifier = Modifier.clip(RoundedCornerShape(50)).clickable(enabled = ready) { used(); command("recule(10)") }.padding(horizontal = 6.dp, vertical = 8.dp))
+        Canvas(
+            Modifier.weight(1f).fillMaxHeight().padding(horizontal = 6.dp).pointerInput(ready) {
+                if (!ready) return@pointerInput
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    fun go(x: Float) {
+                        val f = (x / size.width).coerceIn(0f, 1f)
+                        drag = f; used(); command("va($f)")
+                    }
+                    go(down.position.x)
+                    while (true) {
+                        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                        if (!change.pressed) break
+                        change.consume(); go(change.position.x)
+                    }
+                    drag = null
+                }
+            }
+        ) {
+            val y = size.height / 2
+            val x = size.width * (drag ?: state?.fraction ?: 1f)
+            drawLine(Color(0x59FFFFFF), Offset(0f, y), Offset(size.width, y), 2.dp.toPx(), StrokeCap.Round)
+            drawLine(blue, Offset(0f, y), Offset(x, y), 2.dp.toPx(), StrokeCap.Round)
+            drawCircle(if (ready) blue else Color(0x80FFFFFF), 5.dp.toPx(), Offset(x, y))
+        }
         if (state?.rewound == true) Text(tr("Direct"), color = Color(0xFF06202E), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xFF8FD8FF)).clickable { onCommand("direct()") }.padding(horizontal = 10.dp, vertical = 5.dp))
+            modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xFF8FD8FF)).clickable { used(); command("direct()") }.padding(horizontal = 10.dp, vertical = 5.dp))
     }
 }

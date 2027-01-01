@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -277,7 +278,8 @@ private class MapTexts(private val measurer: TextMeasurer, private val base: Tex
 private fun DrawScope.write(t: MapText, x: Float, baseline: Float) {
     val at = Offset(x.dp.toPx(), baseline.dp.toPx() - t.fill.firstBaseline)
     drawText(t.edge, topLeft = at)
-    drawText(t.fill, topLeft = at)
+    // Fill en toutes lettres : sur Android les deux textes partagent le même pinceau, qui garderait sinon le trait du contour.
+    drawText(t.fill, topLeft = at, drawStyle = Fill)
 }
 
 /** Un spot posé : son point, et son étiquette si elle a trouvé sa place. */
@@ -306,7 +308,7 @@ internal fun WhereMapCanvas(s: WhereMapState, images: MapImages) {
             made.second, dstSize = IntSize((made.second.width * MapField.COLOR_CELL).dp.roundToPx(), (made.second.height * MapField.COLOR_CELL).dp.roundToPx()), alpha = alpha
         )
         // Places : les spots d'abord, puis les chiffres des lignes, puis les flèches.
-        val bottom = listOf("pays", "fiche", "temps", "note", "credit").mapNotNull { s.panels[it]?.t }.minOrNull() ?: s.h
+        val bottom = listOf("pays", "fiche", "temps", "note", "credit", "lecture").mapNotNull { s.panels[it]?.t }.minOrNull() ?: s.h
         val room = MapRoom(s.w, listOf(Box4(0f, 0f, s.w, MAP_TOP_H.toFloat())) + s.panels.values)
         val spots = placeSpots(s, geo, room, texts, bottom)
         s.hits = spots.map { SpotHit(it.spot, minOf(it.box.l, it.x - 8), maxOf(it.box.r, it.x + 8), (it.box.t + it.box.b) / 2) }

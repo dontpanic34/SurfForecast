@@ -284,8 +284,8 @@ internal fun DayStrip3D(
                 val y = curveY(x)
                 val nowColor = if (t.light) t.blue else NOW_COLOR
                 drawCircle(if (t.light) Color.White else Color(0xFF0B1820), 4.6f * dp, Offset(x, y)); drawCircle(nowColor, 3.2f * dp, Offset(x, y))
-                // « Now » au-dessus du point ; dessous quand le curseur est tout près.
-                put("Now", x.coerceIn(14 * dp, w - 14 * dp), if (abs(x - selX) < 34 * dp) y + 16 * dp else y - 8 * dp, style(11f, nowColor, FontWeight.ExtraBold))
+                // « Now » au-dessus du point ; rien d'écrit quand le curseur est tout près : il tomberait sur la hauteur de l'heure choisie.
+                if (abs(x - selX) >= 34 * dp) put("Now", x.coerceIn(14 * dp, w - 14 * dp), y - 8 * dp, style(11f, nowColor, FontWeight.ExtraBold))
             }
             for ((i, c) in day.cells.withIndex()) {
                 val x = xOf(i.toFloat())
@@ -334,9 +334,11 @@ internal fun DayStrip3D(
             }
             drawRoundRect(t.ink, Offset(selX - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round, style = Stroke(1.6.dp.toPx()))
             drawCircle(if (t.light) t.ink else Color(0xFF0B1820), 5.6f * dp, Offset(curX, curY)); drawCircle(Color.White, 3.8f * dp, Offset(curX, curY))
-            // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus.
-            if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + 17 * dp, style(11f, if (t.light) t.blue else NOW_COLOR, FontWeight.ExtraBold))
-            put(day.hours[shownAt].approxMark() + formatDecimal(day.hours[shownAt].shownHeight, 1, ','), curX, if (curY < top + 14 * dp) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
+            // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus. Courbe tout en haut : la
+            // hauteur passe sous le point, et « Now » descend d'une ligne.
+            val below = curY < top + 14 * dp
+            if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + (if (below) 30 else 17) * dp, style(11f, if (t.light) t.blue else NOW_COLOR, FontWeight.ExtraBold))
+            put(day.hours[shownAt].approxMark() + formatDecimal(day.hours[shownAt].shownHeight, 1, ','), curX, if (below) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
             drawRoundRect(t.blue, Offset(pillX - pw / 2, barY + barH + 2.dp.toPx()), Size(pw, lay.size.height.toFloat()), CornerRadius(6.dp.toPx()))
             drawText(lay, topLeft = Offset(pillX - pw / 2 + 7.dp.toPx(), barY + barH + 2.dp.toPx()))
         }

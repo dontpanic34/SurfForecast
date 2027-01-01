@@ -20,13 +20,14 @@ data class SeaState(val height: Double, val meanPeriod: Double, val direction: F
  * 1. au large, la moyenne des modèles de l'appli ;
  * 2. devant la plage (12 m de fond), la part de cette houle qui arrive au spot, apprise sur le modèle côtier WW3 de Météo-France et du Shom ;
  * 3. à la casse, Komar et Gaughan, sans compter deux fois la remontée déjà faite à 12 m, calé sur Montalivet.
+ * Hors de France, seuls les spots vérifiés ont une part (`docs/TAILLE_AU_BORD_ETRANGER.md`) ; les autres gardent le large.
  * La note des sessions reste calculée sur la houle du large.
  */
 object ShoreSize {
     internal class Part(val face: Int, val c: DoubleArray, val min: Double, val max: Double, val dike: Boolean)
 
     private val parts: Map<String, Part> by lazy {
-        SHORE_PARTS.associate { line ->
+        (SHORE_PARTS + SHORE_PARTS_ABROAD).associate { line ->
             val p = line.split("|")
             p[0] to Part(p[1].toInt(), p[2].split(";").map { it.toDouble() }.toDoubleArray(), p[3].toDouble(), p[4].toDouble(), p[5] == "1")
         }

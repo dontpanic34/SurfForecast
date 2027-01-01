@@ -36,7 +36,6 @@ class WidgetRefreshWorker(
             // Un pic du téléphone en premier favori : il faut connaître ses pics pour le retrouver et corriger sa houle.
             MyPeaks.load(store)
             val spot = SurfDatabase.findSpotByName(spotName) ?: return Result.success()
-            val windUnit = prefs.getString("wind_unit", "kmh") ?: "kmh"
             val engineConfig = loadEngineConfigFromPrefs(store)
 
             val repository = SurfRepository()
@@ -58,8 +57,7 @@ class WidgetRefreshWorker(
                 context = applicationContext,
                 spotName = spot.name,
                 forecast = forecast,
-                allTideExtrema = tidesBundle.rawByDate,
-                windUnit = windUnit
+                tides = tidesBundle.dailyByDate
             )
 
             Result.success()

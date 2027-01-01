@@ -1,9 +1,41 @@
 # Journal des modifications
 
+
+
+## 1er janvier 2027, nuit : taille au bord hors de France
+- Demande du propriétaire : la houle au bord dans « Où surfer ? », pas celle du large. Même calcul que la France essayé pour les 139 spots étrangers : **1 retenu, Somo** ; 138 gardent « large » (129 hors de toute source utilisable, 9 où le modèle est trop grossier ou contredit par un second modèle). Détail : `docs/TAILLE_AU_BORD_ETRANGER.md`.
+- Somo : orientation corrigée, 350° au lieu de 20° (ESA WorldCover) ; son vent offshore et sa note changent un peu.
+- Tuile de région : elle montre le bord seulement si au moins un spot sur huit l'a (sinon Somo seul aurait résumé la Cantabrie). Aucune région de France ne change.
+- Carte, fiches et secteurs prennent Somo au bord sans autre changement ; la couleur de la mer reste celle du large.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Pas vu à l'écran.
+
+## Bande alignée, bouée dans Motivation, webcam, carte, vue du ciel, widget (1er janvier 2027)
+- Bande : rafales, « Large x m + flèche + direction » et les deux marées suivantes sur la même ligne en bas ; houle secondaire sous « Au bord » ; énergie à côté de la taille ; même hauteur avec ou sans houle secondaire.
+- Bouée : plus de pastille sur la webcam ; en bas à droite de l'encart Motivation (nom, puis hauteur, période, heure), « pas de relevé » après 12 h, rien sans bouée à moins de 120 km ; aussi sans webcam.
+- Barre de lecture de la webcam : cachée jusqu'à un toucher sur l'image, se recache après 4 s ; ligne fine avec un point ; plus de temps à droite.
+- « Où surfer ? » : lecture et vitesse (x1, x2, x4) sur la carte, au-dessus de « Update ».
+- Vue du ciel : angle de départ 1,4 (`mer3d.html` et sa source), horizon remonté quand la scène est basse. Vérifié en rendu sur les 42 villes : front de mer visible partout.
+- Courbe des heures : « Now » ne chevauche plus la hauteur quand la courbe est tout en haut.
+- Marées : la bande prend les vraies marées du lendemain (avant : la dernière du jour + 6 h 12, d'où 00:10 au lieu de 00:46) et le coefficient du jour de la prochaine.
+- Widget : refait sans fond ni emoji, une seule taille, trois colonnes (vent, houle, marée avec décompte) ; son contenu est calculé par `WidgetModel.kt`, comme dans l'appli.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis. Pas vu sur téléphone : widget, bouée sur l'encart, barre de la webcam, boutons de la carte, 3D.
+
+## 1er janvier 2027, soir : « Now » sur la hauteur, courbe des heures
+- Heure choisie juste à côté de l'heure actuelle : « Now » s'écrivait sur la hauteur (capture du propriétaire). Le mot n'est plus écrit dans ce cas, le point reste. Pas encore en APK.
+
+## 1er janvier 2027, soir : étiquettes de la carte « Où surfer ? » illisibles sur Android
+- Les hauteurs (« 3 m ») et la ligne sous chaque spot sortaient en pâtés blancs (capture du propriétaire, APK 1.0.1032) : le remplissage gardait le trait épais du contour. Corrigé dans `WhereMapCanvas.kt` (`drawStyle = Fill`), comme `SectorMap.kt` le faisait déjà.
+- À vérifier sur téléphone : le défaut n'existe que sur Android.
+
+## Fusion d'`unified` dans la refonte (1er janvier 2027)
+- Les 8 commits de spots d'`unified` sont fusionnés dans `claude/refonte` ; leur contenu y était déjà (`SurfSpotsData.kt` identique), le code ne change pas.
+- État : sur `claude/refonte`. `unified` n'est pas mis à jour (l'APK attend l'accord direct du propriétaire), rien en ligne.
+
 ## Tout sur un écran, bande plus basse, bouée sur la webcam (1er janvier 2027)
 - La bande vent, houle, marée descend à environ 79 dp, sans rien retirer.
 - Vue Nouveau : la page tient sur un écran sans défiler ; l'image prend la place restante, et sur un écran bas les courbes et la webcam rapetissent (`fitSizes` dans `Scene3D.kt`).
 - Bouée la plus proche en pastille en haut à droite de la webcam (nom, hauteur, période, heure du relevé), avant le numéro de caméra ; rien sans bouée ou si le relevé a plus de 12 heures ; sans webcam, elle n'est mise nulle part. Le point de bouée de la 3D reste.
+  (Remplacé le même soir : la bouée est dans l'encart Motivation.)
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis (heure de la bouée corrigée pour la compilation Android) ; mesuré sur la version web à 412x870, 412x720 et 360x640, avec une webcam factice et sans, sombre et clair, 2D et Carte. Pas vu : la pastille sur la vraie webcam (Android seul), téléphone, 3D, très grand texte.
 
 ## Bande vent, houle, marée sous l'image ; pic retiré (1er janvier 2027)

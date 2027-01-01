@@ -4,6 +4,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlin.math.abs
+import kotlin.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -94,13 +95,45 @@ class NouveauVueTest {
     }
 
     @Test
-    fun laPastilleDeLaBouee() {
+    fun laBoueeDansLEncart() {
         val b = BuoyReading(Buoy("03302", "Cap Ferret", 44.65, -1.45), 43, 1.92, 2.8, 11.2, 280, LocalDateTime(2027, 1, 1, 13, 0))
-        val now = LocalDateTime(2027, 1, 1, 14, 30).toInstant(TimeZone.UTC)
-        val chip = buoyChip(b, now, TimeZone.UTC)!!
-        assertTrue(chip.first.contains("Cap Ferret"))
-        assertEquals(" · 1,9 m 11 s · 13 h", chip.second)
-        assertEquals(null, buoyChip(b, LocalDateTime(2027, 1, 2, 2, 0).toInstant(TimeZone.UTC), TimeZone.UTC))
+        val now = Instant.parse("2027-01-01T14:30:00Z")
+        val (name, values) = buoyCorner(b, now, TimeZone.UTC)
+        assertTrue(name.contains("Cap Ferret"))
+        assertEquals("1,9 m · 11 s · 13 h", values)
+        assertEquals(tr("pas de relevé"), buoyCorner(b, Instant.parse("2027-01-02T02:00:00Z"), TimeZone.UTC).second)
+    }
+
+
+    @Test
+    fun leWidgetEtLaBandeOntLesMemesMarees() {
+        val date = { d: Int -> kotlinx.datetime.LocalDate(2027, 1, d) }
+        val days = mapOf(
+            date(1) to DailyTideInfo(coefficient = 47, extrema = listOf(MareeExtremum("PM", "05:30"), MareeExtremum("BM", "11:45"), MareeExtremum("PM", "17:57"))),
+            date(2) to DailyTideInfo(coefficient = 45, extrema = listOf(MareeExtremum("BM", "00:46"), MareeExtremum("PM", "06:40")))
+        )
+        // Après la dernière marée du jour : la vraie du lendemain, avec son coefficient.
+        val next = nextTides(tideSeries(days, date(1)), 21f).first()
+        assertTrue(abs(next.hour - (24f + 46 / 60f)) < 0.001f)
+        assertEquals(45, days[tideDay(date(1), next)]?.coefficient)
+        val store = object : KeyValueStore {
+            override fun getString(key: String, default: String?) = if (key == "app_language_v2") "fr" else default
+            override fun putString(key: String, value: String?) {}
+            override fun getInt(key: String, default: Int) = default
+            override fun putInt(key: String, value: Int) {}
+            override fun getBoolean(key: String, default: Boolean) = default
+            override fun putBoolean(key: String, value: Boolean) {}
+            override fun contains(key: String) = false
+            override fun remove(key: String) {}
+        }
+        val hours = (0..23).map { hour(it) }
+        val now = LocalDateTime(2027, 1, 1, 21, 5)
+        val model = widgetModel(store, "Montalivet", hours, days, now, TimeZone.UTC)!!
+        val shown = model.nextTides(now.toInstant(TimeZone.UTC).toEpochMilliseconds())
+        assertEquals("00:46", shown.first().clock)
+        assertEquals(45, shown.first().coef)
+        assertEquals("1,5 m · 12 s", model.swell)
+        assertEquals(model, WidgetModel.decode(model.encode()))
     }
 
 }

@@ -95,8 +95,14 @@ internal fun regionWaves(all: List<SpotNow>): List<Pair<Double, Color>> {
     else listOf(low.heightM to low.color, high.heightM to high.color)
 }
 
-/** Les spots dont la tuile montre les vagues : ceux qui ont une taille au bord ; à défaut, tous (au large). Jamais un mélange. */
-internal fun regionPool(spots: List<SpotNow>): List<SpotNow> = spots.filter { !it.offshore }.ifEmpty { spots }
+/**
+ * Les spots dont la tuile montre les vagues : ceux qui ont une taille au bord ; s'il y en a moins d'un sur huit, les autres, au
+ * large (un seul spot ne résume pas une région). Jamais un mélange.
+ */
+internal fun regionPool(spots: List<SpotNow>): List<SpotNow> {
+    val (open, shore) = spots.partition { it.offshore }
+    return if (shore.isNotEmpty() && shore.size * 8 >= spots.size) shore else open
+}
 
 /** Le vent d'une région : celui du spot du milieu (ni le plus venté, ni le plus abrité). */
 internal fun regionWind(spots: List<SpotNow>): SpotNow? = spots.sortedBy { it.windKmh }.getOrNull(spots.size / 2)
