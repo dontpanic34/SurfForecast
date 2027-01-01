@@ -245,7 +245,7 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             if (rotating != null) ChevronTrait(SettingsIcons.ChevronDown, Color(0xCCFFFFFF), 14.dp)
         }
         // En haut à droite : la bouée la plus proche, puis le numéro de la caméra. La place de « Direct », à gauche, reste libre.
-        val buoy = InlineCamHost.buoy?.let { buoyChip(it, kotlinx.datetime.Clock.System.now()) }
+        val buoy = InlineCamHost.buoy?.let { buoyChip(it, kotlin.time.Clock.System.now()) }
         Row(
             modifier = Modifier.align(Alignment.TopEnd).padding(start = 108.dp, top = 8.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)

@@ -4,7 +4,7 @@
 - La bande vent, houle, marée descend à environ 79 dp, sans rien retirer.
 - Vue Nouveau : la page tient sur un écran sans défiler ; l'image prend la place restante, et sur un écran bas les courbes et la webcam rapetissent (`fitSizes` dans `Scene3D.kt`).
 - Bouée la plus proche en pastille en haut à droite de la webcam (nom, hauteur, période, heure du relevé), avant le numéro de caméra ; rien sans bouée ou si le relevé a plus de 12 heures ; sans webcam, elle n'est mise nulle part. Le point de bouée de la 3D reste.
-- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis ; mesuré sur la version web à 412x870, 412x720 et 360x640, avec une webcam factice et sans, sombre et clair, 2D et Carte. Pas vu : la pastille sur la vraie webcam (Android seul), téléphone, 3D, très grand texte.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis (heure de la bouée corrigée pour la compilation Android) ; mesuré sur la version web à 412x870, 412x720 et 360x640, avec une webcam factice et sans, sombre et clair, 2D et Carte. Pas vu : la pastille sur la vraie webcam (Android seul), téléphone, 3D, très grand texte.
 
 ## Bande vent, houle, marée sous l'image ; pic retiré (1er janvier 2027)
 - Vue Nouveau : vent, houle et marée sortent de l'image et vont dans une bande à trois colonnes (`SceneBand.kt`), sous la 2D, la 3D et la Carte. Toucher le vent change d'unité, toucher la houle ouvre le détail sur l'image. Les blocs qu'on déplaçait sur la scène n'existent plus (ni « Remettre en place »).
