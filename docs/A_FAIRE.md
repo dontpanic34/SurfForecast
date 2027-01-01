@@ -1,5 +1,8 @@
 # À faire
 
+## Boutons dans un encart dépliable : à valider
+- Maquette `docs/refonte-suite/encart-boutons/` : choisir A (flèche sur la webcam) ou B (à côté), valider le texte de la bulle et son ordre avec la bulle des couleurs.
+
 ## Essai « fonds fins » : décision du propriétaire attendue (1er janvier 2027)
 
 Voir `ESSAI_FONDS_FINS.md`. Proposé : ne pas étendre aux autres ports ; d'abord comparer sur place La Gravière, La Piste et Santosha.

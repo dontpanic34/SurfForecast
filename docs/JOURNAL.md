@@ -71,6 +71,10 @@
 - Maquette (gen46) : eau et écume faites avec les images générées par le propriétaire (eau_gemini.webp, ecume_gemini.webp) ; vue Dune sans ville ni photo aérienne floue devant, du vrai sable et des oyats dessinés. Pas encore dans l'appli ; pas essayé sur téléphone.
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
 - Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
+## Maquette : boutons dans un encart dépliable (1er janvier 2027)
+- `docs/refonte-suite/encart-boutons/` : une flèche en haut à droite à la place de la colonne de boutons.
+- État : maquette envoyée, aucun code.
+
 ## Taille au bord et vent : codés sur claude/refonte (1er janvier 2027)
 - App : `ShoreSize.kt` + `ShoreSizeData.kt` (généré par `scripts/houle/taille_bord/vers_kotlin.py` depuis `parts.json`). Vent : `fetchRegionScan(allWindModels)`. Détail et écrans pas encore alignés : `docs/JOURNAL.md` de `claude/refonte`.
 - Ni APK ni site. En attente du propriétaire : aligner les autres écrans ? mettre les nouvelles positions dans `ww3_points.json` de `main` (le relevé utilise encore les anciennes) ?
