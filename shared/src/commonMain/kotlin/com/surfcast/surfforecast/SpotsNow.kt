@@ -7,6 +7,9 @@ import kotlin.math.abs
 /** Combien de temps les conditions d'un spot de la page « Spots » sont gardées. */
 internal const val SPOT_SCAN_MS = 30 * 60 * 1000L
 
+/** Spots de la page « Spots » demandés à la fois. */
+internal const val SPOT_SCAN_BATCH = 25
+
 /**
  * Les conditions de l'heure en cours à un spot, pour la page « Spots » et la carte d'une région. [score] et [color] : le calcul
  * de la vue semaine (niveau du profil, houle, vent) ; [score] vaut -1 quand c'est trop gros.

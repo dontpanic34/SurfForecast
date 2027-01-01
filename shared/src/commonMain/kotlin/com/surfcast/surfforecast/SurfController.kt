@@ -550,8 +550,11 @@ class SurfController(
         spotScansPending.addAll(wanted.map { it.first })
         scope.launch {
             try {
-                val fetched = runCatching { repository.fetchRegionScan(wanted.map { it.second.latitude to it.second.longitude }, days = 2) }.getOrNull()
-                wanted.forEachIndexed { i, (name, _) -> fetched?.getOrNull(i)?.let { spotScans[name] = nowMs to MyPeaks.adjust(name, it) } }
+                // Par lots : les premiers spots s'affichent sans attendre les derniers.
+                for (batch in wanted.chunked(SPOT_SCAN_BATCH)) {
+                    val fetched = runCatching { repository.fetchRegionScan(batch.map { it.second.latitude to it.second.longitude }, days = 2) }.getOrNull()
+                    batch.forEachIndexed { i, (name, _) -> fetched?.getOrNull(i)?.let { spotScans[name] = nowMs to MyPeaks.adjust(name, it) } }
+                }
             } finally {
                 spotScansPending.removeAll(wanted.map { it.first }.toSet())
             }
