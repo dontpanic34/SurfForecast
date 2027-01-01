@@ -9,8 +9,8 @@
 .drawing nav,.drawing #library,.drawing .legend,.drawing .tools,.drawing #controls,.drawing #manage{display:none}
 #editor.drawing{display:block}#manage{margin:12px 0}summary{cursor:pointer;color:#abdadf}#manage button{margin:5px 0}#storage{color:#ffd39e}
 @media(max-height:500px) and (orientation:landscape){#editor.drawing{display:grid;grid-template-columns:66% 33%}#studio{grid-column:2;grid-row:1}}
-</style><meta id="seed" content="">
-<header><h1><span id="brand">Roundhouse</span><span style="color:#87f0d7">.</span></h1><button id="compare" class="ghost">Voir les 3 propositions</button></header>
+</style><meta id="seed" content=""><script>if(window.top===window&&/^https?:/.test(location.protocol)&&!document.getElementById("seed").content)location.replace("game#dessiner")</script>
+<header><h1><span id="brand">Roundhouse</span><span style="color:#87f0d7">.</span></h1><button id="retour" hidden>← Le jeu</button><button id="compare" class="ghost">Voir les 3 propositions</button></header>
 <section id="editor"><div><nav><button id="cut">1 · Séparateurs</button><button id="paint">2 · Appuis</button></nav>
 <div id="library" class="row"><select id="tracks" aria-label="Mes manœuvres"></select><button id="new">＋ Dessiner ma manœuvre</button></div>
 <p id="hint" aria-live="polite"></p>
@@ -24,7 +24,7 @@
 <div class="row equal" style="margin-top:7px"><button class="rail" style="--c:var(--p)" data-v="1">Pointes</button><button class="rail" style="--c:var(--t)" data-v="-1">Talons</button><button class="rail" style="--c:white" data-v="0">À plat</button></div>
 <div id="rangeBox"><div class="row between"><label for="intensity">Intensité de l’appui</label><output id="pct"></output></div><input id="intensity" type="range" min="1" max="100" step="1"></div>
 <div class="row between"><button class="plain" id="clear">Effacer</button><button id="forward" class="primary">Segment suivant →</button></div></div>
-<div class="row equal" id="actions"><button id="save">Enregistrer</button><button class="primary" id="share">Partager ↗</button></div>
+<button id="bob" class="primary" style="width:100%;margin:10px 0 2px" hidden>Voir Bob la surfer →</button><p id="bobMsg" role="status" hidden></p><div class="row equal" id="actions"><button id="save">Enregistrer</button><button class="primary" id="share">Partager ↗</button></div>
 <div class="row between"><button class="plain" id="reset">Recommencer</button><small id="status"></small></div><details id="manage" hidden><summary>Gérer mes manœuvres</summary><button id="rename">Renommer</button> <button id="forget">Supprimer le tracé</button><p>Envoie tous tes tracés sans tes séparateurs ni tes appuis.</p><button id="blank">Télécharger le HTML vierge</button></details><p hidden id="storage">Stockage indisponible. Télécharge le HTML pour garder tes tracés vierges.</p></div></section>
 <section hidden id="examples"><p>Les trois propositions de référence. Sur téléphone, fais défiler l’image horizontalement ou pince pour zoomer.</p><div id="refs"><svg viewBox="0 0 3100 4020" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="o" x2="0.9" y2=".45"><stop stop-color="#177681"></stop><stop offset="1" stop-color="#093447"></stop></linearGradient>
@@ -204,6 +204,17 @@ function file(){if(lastName!==$("who").value)refresh();let raw=atob(data.split('
 function saveAs(f){let a=document.createElement('a');a.href=data;a.download=f.name;document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Téléchargement demandé. Tu peux aussi garder le doigt sur l’image pour l’enregistrer.'}
 $('download').onclick=async()=>{let f=file();if(window.showSaveFilePicker){try{let h=await window.showSaveFilePicker({suggestedName:f.name,types:[{description:'Image PNG',accept:{'image/png':['.png']}}]});let w=await h.createWritable();await w.write(f);await w.close();$('msg').textContent='Image enregistrée.';return}catch(e){if(e.name==='AbortError')return}}saveAs(f)}
 $('send').onclick=async()=>{let f=file();try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[f]}))){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}$('msg').textContent='Le partage direct est indisponible ici. Enregistre le PNG puis joins-le dans ton application.'}
+if(window.parent!==window){
+$('retour').hidden=$('bob').hidden=false
+const dire=(m)=>window.parent.postMessage(m,location.origin==='null'?'*':location.origin)
+$('retour').onclick=()=>dire({type:'retour'})
+$('bob').onclick=()=>{
+let len=[0];for(let i=1;i<=N;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))
+let p=Array.from({length:241},(_,i)=>pts[i*10]),s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]))
+$('bobMsg').hidden=true
+dire({type:'ligne',nom:title(),reference:!current,pts:p,appuis:values.map((v,i)=>[i===values.length-1?s.at(-1)+9:s[Math.round(cuts[i+1]/10)],v===null?null:-v])})}
+window.addEventListener('message',e=>{if(e.source===window.parent&&e.data&&e.data.type==='recu'&&!e.data.ok){$('bobMsg').textContent='Bob ne peut pas surfer ce tracé. Essaie une ligne plus longue.';$('bobMsg').hidden=false}})
+}
 window.addEventListener('resize',()=>{if(!$('editor').hidden)draw()});restore()
 </script></html>
 

@@ -10,6 +10,9 @@
 
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
+## 1er janvier 2027
+- **Jeu de Bob sur `/game`, fusionné avec le tracé Roundhouse** (état : publication demandée par le propriétaire, site 1.0.584 et APK inchangés) : `game.html` est le jeu en un seul fichier (WebGL, sans bibliothèque) ; le bouton « Dessiner ma ligne » ouvre `roundhouse.html` dans le jeu, et « Voir Bob la surfer » renvoie la ligne, ses séparateurs et ses appuis. Ouvrir `/roundhouse` directement mène à `/game#dessiner` ; les tracés déjà enregistrés sur le téléphone sont conservés (même adresse, même clé). `game.html` est une page construite : ses sources sont hors du dépôt. Mise en ligne par un workflow court reparti de l'archive du site 584, comme pour `/roundhouse`, puis workflow habituel rétabli.
+
 ## 26 décembre 2026
 - **Pics « Montalivet » en double dans la fenêtre de session** (état : **en ligne** 1.0.582) : capture du propriétaire avec une quarantaine de pastilles « Montalivet ». Cause : après un changement de spot dans la fenêtre, la liste des pics restait un instant celle de l'ancien spot ; filtrée sur le nouveau, elle paraissait vide et la fenêtre créait le pic par défaut, à chaque changement. Corrigé à trois niveaux : la liste lue est marquée du spot pour lequel elle a été lue (`MainScreen.kt`) ; `addMicroSpot` ne crée jamais deux pics du même nom sur un spot ; au chargement, le journal du site fusionne les doublons existants (même spot, même nom) en gardant le premier et en y rattachant les sessions (`JsonSessionLogStore.kt`). Compilé pour le web, pas vu sur téléphone.
 
