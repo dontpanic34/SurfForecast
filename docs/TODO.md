@@ -37,6 +37,7 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 - Porspoder : la 3D montre encore le bourg.
 
 ## 5. Idées demandées (maquette d'abord)
+- Réglage « comme d'habitude » pour les modèles (demandé le 1er janvier, nom libre) : on touche « Modèle », on choisit le site qu'on consulte d'habitude (Surfline, Surf-Forecast, Yadusurf, Lacanau Surf Info, Windguru, Windy et autres grands sites), et l'appli prend les modèles que ce site utilise par défaut (la plupart des gens ne les changent pas). À vérifier d'abord : quels modèles chaque site utilise vraiment, et lesquels nous pouvons obtenir (Surfline annonce son propre modèle, LOTUS).
 - Une option pour cacher des spots (demandé le 1er janvier). Rien de décidé sur la forme.
 - Bouée dans la vue 3D (vue du ciel), infos au toucher.
 - Troisième vue « Carte » : la houle arriver, couleurs selon la taille.
