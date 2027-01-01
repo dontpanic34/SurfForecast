@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Bugs de l'audit 1029 (nuit du 1er janvier 2027)
+- Deux fenêtres superposées (69) : en vue Classique, écran défilé, « Modèles » n'affichait rien puis surgissait sur les Réglages. Corrigé (`MainScreen.kt`), vu avant et après dans un navigateur.
+- État : sur `claude/nuit-bugs`, pas en APK, pas en ligne.
+
 ## Dix doublons retirés (31 décembre 2026)
 - France : 403 → 393 spots. Retirés, avec l'accord du propriétaire : Lacanau Sud, La Garonne, L'Horizon, Biscarrosse Plage Nord, Biscarrosse Plage Sud, Cap de l'Homy, La Lette Blanche, Soustons Plage, Les Allassins, Les Conches. Voisin gardé pour chacun : `docs/SPOTS_AJOUTES.md`.
 - Tous dataient du jour même, jamais publiés. Un favori sur un de ces noms n'est plus trouvé : l'appli montre alors le premier spot de la liste (code relu, test ajouté pour la recherche du nom).
