@@ -120,6 +120,7 @@ private val StarGold = Color(0xFFF5B50A)
  *   Les favoris sont des pastilles sous le titre ; l'étoile ajoute ou retire le spot.
  * - Plein écran (bouton ⤢ ou téléphone tourné) : la vidéo seule, nom de la caméra, croix, flèches entre caméras et
  *   la barre houle / marée / vent ; les commandes se masquent seules et reviennent au toucher.
+ * - Sous la vidéo (en bas en plein écran), la barre de lecture [CamPlayerBar] : pause, recul, retour au direct.
  * - Le lecteur officiel Viewsurf (pv.viewsurf.com) ne contient que la vidéo : rien à nettoyer. Les autres pages
  *   (GoSurf) gardent le nettoyage par script, la recherche GoSurf et « Lier cette page ».
  *
@@ -143,9 +144,13 @@ fun LiveCamOverlayScreen(
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     var refreshTrigger by remember(currentSpotName) { mutableIntStateOf(0) }
-    val spotWebcams = remember(currentSpotName, refreshTrigger) {
+    val allWebcams = remember(currentSpotName, refreshTrigger) {
         SurfWebcamHelper.getCamerasForSpot(currentSpotName, prefs)
     }
+    var healthRound by remember { mutableIntStateOf(0) }
+    CheckViewsurf(allWebcams.cameras, healthRound)
+    // Viewsurf d'abord ; GoSurf seulement là où Viewsurf manque ou ne marche pas.
+    val spotWebcams = allWebcams.copy(cameras = SurfWebcamHelper.visibleCameras(allWebcams.cameras, CamHealth.broken))
     var selectedCamIndex by remember(currentSpotName) { mutableIntStateOf(0) }
     val activeCamera = spotWebcams.cameras.getOrNull(selectedCamIndex) ?: spotWebcams.cameras.firstOrNull()
 
@@ -368,6 +373,28 @@ fun LiveCamOverlayScreen(
         }
     }
 
+    val player by rememberCamState(webView, if (manualNavigation) null else activeCamera)
+    val command: (String) -> Unit = { controlsTouch++; webView.evaluateJavascript(CamState.JS + "SurfCam.$it", null) }
+    // Direct, ou heure à laquelle la vidéo a été filmée (lu dans la page Viewsurf ; GoSurf ne le dit pas).
+    var source by remember(activeCamera?.pageUrl) { mutableStateOf("") }
+    LaunchedEffect(activeCamera?.pageUrl, player != null) {
+        val cam = activeCamera ?: return@LaunchedEffect
+        if (cam.isViewsurfPlayer && player != null) webView.evaluateJavascript(CamWaves.SOURCE_JS) { r ->
+            source = CamWaves.source(r.orEmpty().trim('"'), java.time.LocalDate.now(java.time.ZoneId.of("Europe/Paris")).toString())
+        }
+    }
+    // Réessayer redonne sa chance à Viewsurf avant de recharger.
+    val retry = {
+        loadError = false; isLoading = true
+        CamHealth.forget(allWebcams.cameras); healthRound++
+        webView.reload()
+    }
+    // Page principale en erreur sur un lecteur Viewsurf : GoSurf prend la place.
+    LaunchedEffect(loadError) {
+        val cam = activeCamera ?: return@LaunchedEffect
+        if (loadError && cam.isViewsurfPlayer && allWebcams.cameras.any { !it.isViewsurfPlayer }) CamHealth.report(cam.pageUrl)
+    }
+
     val liveConditions by produceState<LiveConditions?>(initialValue = null, currentSpotName) {
         value = null
         value = loadLiveConditions(currentSpotName)
@@ -427,9 +454,12 @@ fun LiveCamOverlayScreen(
             loadError = loadError,
             liveConditions = if (showLiveOverlay) liveConditions else null,
             windUnit = windUnit,
+            player = player,
+            source = source,
+            onCommand = command,
             onPrev = { selectCamera((selectedCamIndex - 1 + spotWebcams.cameras.size) % spotWebcams.cameras.size) },
             onNext = { selectCamera((selectedCamIndex + 1) % spotWebcams.cameras.size) },
-            onRetry = { loadError = false; isLoading = true; webView.reload() },
+            onRetry = retry,
             onClose = { exitFullscreen() }
         )
         else -> {
@@ -453,6 +483,9 @@ fun LiveCamOverlayScreen(
                     showLinkSuccess = showLinkSuccess,
                     liveConditions = if (showLiveOverlay) liveConditions else null,
                     windUnit = windUnit,
+                    player = player,
+                    source = source,
+                    onCommand = command,
                     onBack = onClose,
                     onToggleFavorite = {
                         val ok = SurfWebcamHelper.toggleWebcamFavorite(prefs, currentSpotName)
@@ -466,7 +499,7 @@ fun LiveCamOverlayScreen(
                     onSwitchSpot = { name -> if (!name.equals(currentSpotName, ignoreCase = true)) onSwitchSpot(name) },
                     onSelectCamera = { selectCamera(it) },
                     onFullscreen = { enterFullscreen() },
-                    onRetry = { loadError = false; isLoading = true; webView.reload() },
+                    onRetry = retry,
                     onGoSurfSearch = { startGoSurfSearch() },
                     onLinkPage = { linkCurrentPage() },
                     onShowAll = { showAllCams = true }
@@ -486,7 +519,6 @@ fun LiveCamOverlayScreen(
     }
 }
 
-/** Relance la vidéo du lecteur Viewsurf (coupée du son : l'autoplay muet est toujours permis). */
 /** Pose le WebView unique dans la mise en page courante (il est d'abord retiré de l'ancienne). */
 @Composable
 private fun CamWebView(webView: WebView, modifier: Modifier = Modifier) {
@@ -519,6 +551,9 @@ private fun CamPage(
     showLinkSuccess: Boolean,
     liveConditions: LiveConditions?,
     windUnit: String,
+    player: CamState?,
+    source: String,
+    onCommand: (String) -> Unit,
     onBack: () -> Unit,
     onToggleFavorite: () -> Unit,
     onSwitchSpot: (String) -> Unit,
@@ -549,7 +584,7 @@ private fun CamPage(
             Column(modifier = Modifier.weight(1f)) {
                 Text(spotName, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    text = (if (camCount > 1) "$camCount caméras" else "1 caméra") + " · en direct",
+                    text = if (camCount > 1) "$camCount caméras" else "1 caméra",
                     fontSize = 12.sp, color = colors.onSurfaceVariant
                 )
             }
@@ -590,16 +625,16 @@ private fun CamPage(
 
             // Lecteur.
             item {
+                Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)
-                        .clip(RoundedCornerShape(16.dp))
                         .background(Color.Black)
                 ) {
                     CamWebView(webView, Modifier.fillMaxSize())
                     PlayerStateOverlay(isLoading = isLoading, loadError = loadError, onRetry = onRetry, compact = true)
-                    LivePill(Modifier.align(Alignment.TopStart).padding(8.dp))
+                    SourcePill(source, Modifier.align(Alignment.TopStart).padding(8.dp))
                     Row(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
@@ -612,6 +647,8 @@ private fun CamPage(
                         Text("Images : ${activeCamera.sourceName}", color = Color.White.copy(alpha = 0.75f), fontSize = 10.5.sp, maxLines = 1)
                         IconButton(onClick = onFullscreen, modifier = Modifier.size(38.dp)) { FullscreenGlyph(Color.White) }
                     }
+                }
+                CamPlayerBar(player, onCommand)
                 }
             }
 
@@ -725,15 +762,19 @@ private fun AddFavoriteChip(text: String, onClick: () -> Unit) {
     }
 }
 
+/** « Direct » (point rouge) ou heure de la vidéo enregistrée ; rien quand on ne sait pas. */
 @Composable
-private fun LivePill(modifier: Modifier = Modifier) {
+private fun SourcePill(text: String, modifier: Modifier = Modifier) {
+    if (text.isEmpty()) return
     Row(
         modifier = modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(6.dp).clip(CircleShape).background(LiveRed))
-        Spacer(Modifier.width(5.dp))
-        Text("EN DIRECT", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.6.sp)
+        if (text == tr("Direct")) {
+            Box(Modifier.size(6.dp).clip(CircleShape).background(LiveRed))
+            Spacer(Modifier.width(5.dp))
+        }
+        Text(text, color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.ExtraBold)
     }
 }
 
@@ -901,6 +942,9 @@ private fun FullscreenCam(
     loadError: Boolean,
     liveConditions: LiveConditions?,
     windUnit: String,
+    player: CamState?,
+    source: String,
+    onCommand: (String) -> Unit,
     onPrev: () -> Unit,
     onNext: () -> Unit,
     onRetry: () -> Unit,
@@ -920,11 +964,13 @@ private fun FullscreenCam(
                         .padding(start = 40.dp, end = 16.dp, top = 12.dp, bottom = 22.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(LiveRed))
-                    Spacer(Modifier.width(8.dp))
+                    if (source == tr("Direct")) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(LiveRed))
+                        Spacer(Modifier.width(8.dp))
+                    }
                     Text(camera.shortName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
                     Text(
-                        "  ·  $spotName · ${camera.sourceName}", color = Color.White.copy(alpha = 0.7f), fontSize = 11.5.sp,
+                        "  ·  $spotName · ${camera.sourceName}" + if (source.isEmpty() || source == tr("Direct")) "" else " · $source", color = Color.White.copy(alpha = 0.7f), fontSize = 11.5.sp,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
                     )
                     IconButton(
@@ -939,7 +985,7 @@ private fun FullscreenCam(
                     RoundArrow(left = true, onClick = onPrev, modifier = Modifier.align(Alignment.CenterStart).padding(start = 40.dp))
                     RoundArrow(left = false, onClick = onNext, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp))
                     Row(
-                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = if (liveConditions != null) 64.dp else 16.dp),
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = if (liveConditions != null) 100.dp else 52.dp),
                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         repeat(cameraCount) { i ->
@@ -953,11 +999,13 @@ private fun FullscreenCam(
                         hourlyModel = c.hour, tideInfo = c.tide, windUnit = windUnit, onOpenCam = {},
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = 12.dp)
+                            .padding(bottom = 48.dp)
                             .fillMaxWidth(0.72f)
                             .widthIn(max = 520.dp)
                     )
                 }
+
+                CamPlayerBar(player, onCommand, Modifier.align(Alignment.BottomCenter))
             }
         }
     }
@@ -1075,7 +1123,7 @@ private fun AllCamsSheet(currentSpotName: String, onPick: (String) -> Unit, onDi
                     filtered.forEach { (region, names) ->
                         item { Box(Modifier.padding(top = 8.dp)) { SectionTitle(region) } }
                         items(names) { name ->
-                            val camCount = SurfWebcamHelper.getCamerasForSpot(name).cameras.size
+                            val camCount = SurfWebcamHelper.visibleCameras(SurfWebcamHelper.getCamerasForSpot(name).cameras, CamHealth.broken).size
                             val current = name.equals(currentSpotName, ignoreCase = true)
                             Row(
                                 modifier = Modifier

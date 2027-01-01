@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## Webcam : barre de lecture, Viewsurf d'abord (1er janvier 2027)
+- Toucher l'image ne change plus de caméra (bouton « 1/2 › » et points seulement) ; deux touchers remettent le zoom à 1.
+- Ce qui empêchait de reculer : le cadre de l'accueil prenait tous les touchers ; le direct de Viewsurf n'a ni barre ni pause ; en plein écran, le bandeau houle couvrait la barre des vidéos.
+- Ce que Viewsurf permet (vérifié sur le vrai lecteur, Montalivet) : direct, environ 2 minutes en arrière ; vidéos enregistrées, 60 s, avec l'heure de tournage. Pas plus loin.
+- « Glisse pour regarder la plage » : seulement quand l'endroit filmé est reconnu et que la vidéo suit. La barre prend la main sur « Vagues seulement » jusqu'à « Direct ».
+- « Montalivet Nord » retirée.
+- GoSurf en secours seulement. GoSurf avait renuméroté ses pages : beaucoup montraient une autre plage ou répondaient 404. Adresses corrigées (liste gosurf.fr/list, titres contrôlés). Sans page GoSurf : Messanges, La Torche (plus de webcam), Tarnos (reste Viewsurf). Ajoutés en secours : Seignosse, Saint-Jean-de-Luz, Les Sables-d'Olonne.
+- GoSurf rediffuse souvent les mêmes flux que Viewsurf (même identifiant à Montalivet et à Hossegor) : le secours peut tomber en même temps. Biarritz et Bidart : maintenance chez GoSurf ce jour.
+- En maintenance ou périmés chez Viewsurf ce jour : Biscarrosse Nord et Sud, Morgat, Golf de Moliets (10 novembre), Plage du Rocher à Longeville.
+- Doublons ailleurs : aucun constaté (vues distinctes dans les pages Viewsurf de Mimizan, Saint-Jean-de-Luz, Longeville, Les Sables) ; rien retiré.
+- Site : le bouton ouvre la page Viewsurf elle-même (pas de barre de l'appli, et le site ne sait pas détecter une panne) ; la liste des webcams ne montre GoSurf que sans Viewsurf.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis ; commandes essayées sur le vrai lecteur dans un navigateur d'ordinateur ; barre vue rendue à part. Pas vu : les écrans Android, un téléphone, le passage automatique à GoSurf.
+
 ## Bug de l'audit 1029 : deux fenêtres superposées (1er janvier 2027)
 - En vue Classique, écran défilé, « Modèles » n'affichait rien puis surgissait sur les Réglages. Corrigé (`MainScreen.kt`), sur `claude/refonte`, pas en APK, pas en ligne.
 

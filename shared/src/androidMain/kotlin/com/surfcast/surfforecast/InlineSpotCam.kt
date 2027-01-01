@@ -54,23 +54,24 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.abs
 
-/** Relance la vidéo du lecteur Viewsurf, son coupé (l'autoplay muet est toujours permis). */
 /**
  * Affichage Simple : la webcam du spot dans l'écran, sous le graphique (maquette `simple-onglets.html`).
- * Un toucher passe à la caméra suivante (« 1/2 › ») ; ⛶ ouvre le lecteur plein écran habituel. Le zoom à deux doigts
- * reste celui de toute l'appli, comme aujourd'hui.
+ * On change de caméra par « 1/2 › » ou les points seulement : toucher l'image ne change rien. Sous l'image, la barre
+ * de lecture (pause, recul) ; ⛶ ouvre le lecteur plein écran habituel.
  */
 @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
 @Composable
 fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember(context) { SharedPreferencesStore(context) }
-    val cams = remember(spotName) { SurfWebcamHelper.getCamerasForSpot(spotName, prefs).cameras }
+    val all = remember(spotName) { SurfWebcamHelper.getCamerasForSpot(spotName, prefs).cameras }
+    var round by remember(spotName) { mutableIntStateOf(0) }
+    CheckViewsurf(all, round)
+    val cams = SurfWebcamHelper.visibleCameras(all, CamHealth.broken)
     if (cams.isEmpty()) return
     var index by remember(spotName) { mutableIntStateOf(0) }
     val cam = cams[index.coerceIn(0, cams.lastIndex)]
     val camState = rememberUpdatedState(cam)
-    val countState = rememberUpdatedState(cams.size)
     // Webcam qui tourne : « Vagues seulement » (`camvagues.js`), choix gardé pour chaque caméra.
     val rotating = CamWaves.cams[cam.pageUrl]
     var waves by remember(cam.pageUrl) { mutableStateOf(CamWaves.load(prefs.getString(camWavesKey(cam.pageUrl), ""))) }
@@ -119,7 +120,7 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         }
     }
     // Le cadre qui découpe l'image : la webcam y zoome à deux doigts (de ×1 à ×4) et se déplace d'un doigt une fois zoomée,
-    // sans toucher au zoom de l'appli. Un toucher : caméra suivante ; deux touchers : retour à ×1.
+    // sans toucher au zoom de l'appli. Deux touchers : retour à ×1.
     val frame = remember {
         // Le cadre intercepte tous les touchers (sinon la page de la webcam les prendrait avant lui).
         object : android.widget.FrameLayout(context) {
@@ -151,10 +152,6 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
             // Sens du geste en cours sur une webcam qui tourne : 0 pas encore connu, 1 horizontal, 2 vertical.
             var slide = 0
             val taps = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
-                override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-                    if (countState.value > 1) index = (index + 1) % countState.value
-                    return true
-                }
                 override fun onDoubleTap(e: MotionEvent): Boolean {
                     webView.scaleX = 1f; webView.scaleY = 1f; webView.translationX = 0f; webView.translationY = 0f
                     saveCamZoom(webView, prefs, camState.value.pageUrl)
@@ -220,7 +217,9 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         webView.evaluateJavascript("window.CamVagues&&CamVagues.regle(false,0,1,1,0,false)", null)
     }
 
-    Box(modifier = modifier.background(Color.Black).clipToBounds()) {
+    val player by rememberCamState(webView, cam)
+    Column(modifier = modifier) {
+    Box(modifier = Modifier.weight(1f).fillMaxWidth().background(Color.Black).clipToBounds()) {
         // Panneau ouvert : l'image monte un peu, la mer reste visible au-dessus.
         AndroidView(modifier = Modifier.fillMaxSize().offset(y = if (panelOpen) (-30).dp else 0.dp), factory = {
             (frame.parent as? ViewGroup)?.removeView(frame)
@@ -245,7 +244,7 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                 shadow = androidx.compose.ui.graphics.Shadow(Color.Black, androidx.compose.ui.geometry.Offset(0f, 1f), 5f)))
             if (rotating != null) ChevronTrait(SettingsIcons.ChevronDown, Color(0xCCFFFFFF), 14.dp)
         }
-        if (rotating != null && waves.on && hint && !panelOpen && camStatus[0] != "perdu" && camStatus[2].isNotEmpty()) Text(tr("Glisse pour regarder la plage"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White,
+        if (rotating != null && waves.on && hint && !panelOpen && CamWaves.canSlide(camStatus[0], camStatus[2])) Text(tr("Glisse pour regarder la plage"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White,
             modifier = Modifier.align(Alignment.Center).clip(RoundedCornerShape(50)).background(Color(0xC7081018)).padding(horizontal = 14.dp, vertical = 7.dp))
         if (rotating != null && panelOpen) {
             CamWavesPanel(rotating, waves, camStatus[2].toFloatOrNull(), Modifier.align(Alignment.BottomCenter),
@@ -254,15 +253,19 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
         }
         CamButton(SettingsIcons.FullScreen, tr("Plein écran"), Modifier.align(Alignment.BottomEnd).padding(6.dp)) { onFullscreen() }
         // Image figée : recharge la caméra affichée, sans toucher au zoom.
-        CamButton(SettingsIcons.Refresh, tr("Actualiser"), Modifier.align(Alignment.BottomEnd).padding(end = 44.dp, bottom = 6.dp)) { webView.loadUrl(cam.pageUrl) }
+        CamButton(SettingsIcons.Refresh, tr("Actualiser"), Modifier.align(Alignment.BottomEnd).padding(end = 44.dp, bottom = 6.dp)) {
+            CamHealth.forget(all); round++; webView.loadUrl(cam.pageUrl)
+        }
         if (cams.size > 1) {
-            Row(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 13.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (i in cams.indices) Box(modifier = Modifier.size(width = if (i == index) 17.dp else 7.dp, height = 7.dp).clip(RoundedCornerShape(50))
-                    .background(if (i == index) Color.White else Color(0x80FFFFFF)))
+            Row(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 7.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (i in cams.indices) Box(modifier = Modifier.clickable { index = i }.padding(vertical = 6.dp).size(width = if (i == index) 17.dp else 7.dp, height = 7.dp)
+                    .clip(RoundedCornerShape(50)).background(if (i == index) Color.White else Color(0x80FFFFFF)))
             }
             Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
                 modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
         }
+    }
+    if (!panelOpen) CamPlayerBar(player, { webView.evaluateJavascript(CamState.JS + "SurfCam.$it", null) })
     }
 }
 

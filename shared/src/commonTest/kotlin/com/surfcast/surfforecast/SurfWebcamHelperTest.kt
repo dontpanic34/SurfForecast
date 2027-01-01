@@ -99,4 +99,45 @@ class SurfWebcamHelperTest {
         kotlin.test.assertFalse(SurfWebcamHelper.isAdUrl("https://gosurf.fr/page?u=doubleclick.net"))
         for (c in SurfWebcamHelper.allSpotsWithCameras.flatMap { it.cameras }) kotlin.test.assertFalse(SurfWebcamHelper.isAdUrl(c.pageUrl))
     }
+
+    @Test
+    fun viewsurfComesFirstAndGoSurfOnlyWhenItFails() {
+        val all = SurfWebcamHelper.getCamerasForSpot("Montalivet").cameras
+        assertEquals(listOf("Montalivet"), SurfWebcamHelper.visibleCameras(all).map { it.camName })
+        val broken = setOf(all.first().pageUrl)
+        assertEquals(listOf("Plage Centrale (GoSurf)"), SurfWebcamHelper.visibleCameras(all, broken).map { it.camName })
+        // Sans caméra Viewsurf : GoSurf. Sans secours GoSurf : Viewsurf reste.
+        assertEquals("GoSurf", SurfWebcamHelper.visibleCameras(SurfWebcamHelper.getCamerasForSpot("Contis").cameras).single().sourceName)
+        val tranche = SurfWebcamHelper.getCamerasForSpot("La Tranche-sur-Mer").cameras
+        assertEquals(tranche, SurfWebcamHelper.visibleCameras(tranche, setOf(tranche.single().pageUrl)))
+    }
+
+    @Test
+    fun staleOrMissingViewsurfViewIsBroken() {
+        val url = "https://pv.viewsurf.com/1704/x?i=NjU5Njp1bmRlZmluZWQ"
+        val html = """playerOptions "maintenance": { "active": false }, "id": "6596", "default": true, "date": "2027-01-01T13:00:11+01:00" """
+        val filmed = SurfWebcamHelper.isoMinutes("2027-01-01T12:00:00Z")!!
+        assertEquals(29_979_360L, SurfWebcamHelper.isoMinutes("2027-01-01T00:00:00Z"))
+        kotlin.test.assertFalse(SurfWebcamHelper.isViewsurfBroken(html, url, filmed + 60))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken(html, url, filmed + 25 * 60))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken(html.replace("\"active\": false", "\"active\": true"), url, filmed))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken(html.replace("6596", "1111"), url, filmed))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken("<html>404</html>", url, filmed))
+    }
+
+    @Test
+    fun slideHintOnlyWhenSlidingWorks() {
+        kotlin.test.assertTrue(CamWaves.canSlide("direct", "0.500"))
+        kotlin.test.assertFalse(CamWaves.canSlide("direct", ""))
+        kotlin.test.assertFalse(CamWaves.canSlide("cherche", "0.500"))
+        kotlin.test.assertFalse(CamWaves.canSlide("perdu", "0.500"))
+    }
+
+    @Test
+    fun playerStateReadsPositionAndDelay() {
+        assertEquals("0:12 / 1:00", CamState.parse("0;0;12.0;60.0;0")!!.label)
+        assertEquals("−24 s", CamState.parse("1;0;80.0;110.0;24")!!.label)
+        kotlin.test.assertFalse(CamState.parse("1;0;110.0;110.0;0")!!.rewound)
+        assertEquals(null, CamState.parse(""))
+    }
 }

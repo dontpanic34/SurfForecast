@@ -348,7 +348,7 @@ fun MainScreen(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
-                                spotEntry.cameras.forEach { cam ->
+                                SurfWebcamHelper.visibleCameras(spotEntry.cameras).forEach { cam ->
                                     Surface(
                                         modifier = Modifier
                                             .fillMaxWidth()

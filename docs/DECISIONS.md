@@ -1,5 +1,10 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : webcam, Viewsurf d'abord et une vraie barre de lecture
+- Demande du propriétaire : toucher l'image ne change plus de caméra ; on doit pouvoir revenir en arrière pour revoir une vague ; priorité à Viewsurf ; GoSurf seulement quand Viewsurf ne marche pas ; la vue « Montalivet Nord » (même caméra) retirée.
+- Choisi par la session : barre de l'appli sous l'image (pause, −10 s, curseur, retour au direct), la même sur les deux écrans. Elle pilote la vidéo du lecteur officiel, dans ce qu'il garde déjà en mémoire : rien n'est enregistré, ni téléchargé en plus, le logo et le lecteur restent.
+- « Viewsurf ne marche pas » : lecteur en maintenance, vue disparue, page introuvable, dernière vidéo de plus de 24 h, ou aucune image 25 s après l'ouverture. Hors ligne : on ne conclut rien de la page. « Actualiser » redonne sa chance à Viewsurf.
+
 ## 1er janvier 2027 : formulaire de planche
 - Validé par le propriétaire : la maquette A, à curseurs (« Version A code »). La variante B à molettes est écartée.
 - Choix de l'assistant, à confirmer : hors fourchette, le verdict reste en blanc (seul « Dans ta fourchette » est vert, comme sur la maquette).
