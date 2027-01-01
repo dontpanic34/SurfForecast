@@ -221,7 +221,7 @@ internal fun SectorPage(
         val sheetShape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
         val dark = isDarkSurfaceTheme()
         Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(sheet.dp).clip(sheetShape)
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(sheet.dp).hintAnchor(PageHints.SECTEUR).clip(sheetShape)
                 .background(if (dark) Color(0xFF0A1C2A) else Refonte.fond())
                 .border(BorderStroke(1.dp, if (dark) Color(0xFF2F6A7A) else Refonte.grise().copy(alpha = 0.4f)), sheetShape)
                 .pointerInput(Unit) { detectTapGestures {} }
@@ -349,6 +349,12 @@ internal fun SectorPage(
                 BoutonRefonte(if (card in favorites) tr("Retirer des favoris") else tr("Ajouter aux favoris"), onClick = { page.card = null; onStar(card) })
             }
         }
+
+        // La petite bulle de la page, une seule fois : carte et notes du secteur là, rien d'ouvert par-dessus.
+        PageHint(
+            PageHints.SECTEUR, "Losange : le meilleur. Étoile : ton favori. Les couleurs suivent ton niveau.",
+            ready = map.view != null && page.sector.spots.any { spotNow(it.name) != null } && !page.menu && page.card == null && page.detent < 2
+        )
     }
 }
 
