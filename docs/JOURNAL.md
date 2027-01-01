@@ -995,3 +995,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Maquette, E : boutons dans l'ordre Tous, Top, Favoris, qui portent sur le secteur affiché, nommé au-dessus (« Dans le secteur Sud-Landes ») ; une ligne dit quand le secteur n'a pas de favori. Vérifié dans Chromium.
 - 1er janvier : décidé : pas de parenthèses dans les noms affichés. Maquette d'abord.
 - Maquette, E : flèche du vent devant la direction, comme dans l'appli (couleurs de `windFeelColor`, orientation réelle de chaque spot) ; en Sud Pays basque le vent inventé est le même partout, pour que seule l'orientation change la couleur. Plus aucune parenthèse dans les noms affichés. Vérifié dans Chromium. Rien dans l'appli.
+- 1er janvier (nuit) : maquette « cacher des spots » sur le choix E (`docs/refonte-suite/cacher-spots/`), vérifiée dans Chromium à 390 et 360 px. Rien dans l'appli. (branche `claude/nuit-cacher`, pas en ligne)

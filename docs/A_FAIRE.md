@@ -1,5 +1,9 @@
 # À faire
 
+## Cacher des spots : son avis attendu (1er janvier 2027)
+
+Maquette `docs/refonte-suite/cacher-spots/`. À trancher : A (ligne en bas de liste, conseillée) ou B (bouton Cachés) ; un favori caché sort des favoris puis y revient ; la recherche trouve-t-elle un spot caché (proposé : oui). Aucun code avant son accord.
+
 ## Essai « fonds fins » : décision du propriétaire attendue (1er janvier 2027)
 
 Voir `ESSAI_FONDS_FINS.md`. Proposé : ne pas étendre aux autres ports ; d'abord comparer sur place La Gravière, La Piste et Santosha.
