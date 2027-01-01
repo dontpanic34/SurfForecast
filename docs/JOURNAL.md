@@ -78,6 +78,12 @@
 - Maquette (gen46) : eau et écume faites avec les images générées par le propriétaire (eau_gemini.webp, ecume_gemini.webp) ; vue Dune sans ville ni photo aérienne floue devant, du vrai sable et des oyats dessinés. Pas encore dans l'appli ; pas essayé sur téléphone.
 - Maquette (gen45) : vues Dune et Bord avec nettement plus de ciel (horizon plus bas) et les vraies photos de nuages de l'appli (selon l'heure, la couverture, la pluie, la nuit). Pas encore dans l'appli. Remarque : dans l'APK 1020, aucun ciel n'apparaît à 12 h (cause cherchée à part).
 - Maquette (gen43, gen44) : unité des rafales remise (« 9 km/h rafales ») ; appui long sur la marée puis glisser pour changer sa hauteur (la 3D récupère la place, réglage gardé) ; « 21:37 » passé sous la courbe pour ne plus toucher « Modèles ». Pas encore dans l'appli. À faire : eau et écume plus réalistes.
+
+## 1er janvier 2027, soir : APK 1.0.1032, toute la refonte
+- `unified` (0a1474b7) reçoit tout `claude/refonte` (4bb86535), sur ordre du propriétaire (« Code et envoie tout dans l'apk »). Les 393 spots de France sont conservés.
+- Derniers ajouts : bande vent, houle, marée abaissée, vue Nouveau sur un seul écran, bouée en pastille sur la webcam.
+- État : en APK, pas en ligne. À essayer sur téléphone.
+
 ## Maquette : vue Nouveau en 3D, tout réuni (1er janvier 2027)
 - `docs/refonte-suite/vue-3d/` : sélecteur 2D / 3D / Carte, « Modèles » à côté de « Motivation », pic de houle sans planches, languette (variante C). Aucun chevauchement à 412 et 360. Maquette seulement, à valider. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 

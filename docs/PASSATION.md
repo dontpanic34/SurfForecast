@@ -204,3 +204,5 @@ Profil, comparaison des niveaux version A (1er janvier 2027) : en place sur clau
 Sous-pages des réglages codées (sources en résumés B), sur claude/refonte. Textes corrigés d'après le code : AROME HD compte dans le vent, nuages ECMWF, historique gardé 14 jours. À trancher : doublon Modèle / Sources des prévisions (rien retiré) ; en Choisir moi-même, le modèle de vent choisi ne décide pas du vent affiché (médiane).
 
 Bande sous l'image codée (SceneBand.kt) sur claude/refonte (3f982cd), plus de pic de houle ni de blocs déplaçables ; pas d'APK ni en ligne, pas essayé sur téléphone ni en 3D.
+
+APK 1.0.1032 (1er janvier 2027, soir) : toute la refonte est sur `unified` (0a1474b7). Site `web` inchangé. On attend les retours du propriétaire sur téléphone.
