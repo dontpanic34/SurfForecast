@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.boundsInRoot
@@ -678,6 +679,8 @@ fun MainScreen(
                                 .systemBarsPadding()
                         ) {
                             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            // Le haut de la liste sous les favoris : là où commence la webcam.
+                            var headerPx by remember { mutableStateOf(0) }
                             Column(modifier = Modifier.fillMaxSize()) {
                             // La roue ne s'affiche que si l'utilisateur a tiré la liste : les rechargements automatiques (changement de
                             // spot, retour sur l'appli) restent silencieux, sinon la roue recouvrait le titre du jour sous l'en-tête.
@@ -773,7 +776,7 @@ fun MainScreen(
                                 // Quand le tiroir de réglages d'un encart est ouvert, la liste s'allonge d'autant : l'encart peut monter au-dessus.
                                 contentPadding = PaddingValues(bottom = 16.dp + CardGear.sheetHeightDp.dp)
                             ) {
-                                stickyHeader { spotBar(false) }
+                                stickyHeader { Box(Modifier.onSizeChanged { headerPx = it.height }) { spotBar(false) } }
                                 item {
                                     Spacer(modifier = Modifier.height(4.dp))
 
@@ -942,16 +945,6 @@ fun MainScreen(
                                         // Lu ici : dans la scène, toujours sombre, on ne saurait plus quel thème est en place.
                                         val darkNow = isDarkSurfaceTheme()
                                         DynamicCardsSection(
-                                            camRail = {
-                                                CamRail(
-                                                    dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                                        nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
-                                                    onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
-                                                    onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
-                                                    onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
-                                                    onTheme = { viewModel.changeThemeMode(if (darkNow) "light" else "dark") }
-                                                )
-                                            },
                                             listState = mainListState,
                                             selectedHourState = pickedHourState,
                                             spotName = state.spotName,
@@ -1045,6 +1038,18 @@ fun MainScreen(
                             ) {
                                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) { CardSettingsSheet() }
                             }
+                            if (Scene3D.active && headerPx > 0 && CardGear.open == null) {
+                                val darkNow = isDarkSurfaceTheme()
+                                ToolDrawer(
+                                    top = with(LocalDensity.current) { headerPx.toDp() } + 8.dp,
+                                    dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
+                                        nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
+                                    onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
+                                    onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
+                                    onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
+                                    onTheme = { viewModel.changeThemeMode(if (darkNow) "light" else "dark") }
+                                )
+                            }
                             }
 
                             // Barre du bas : Prévisions, Journal, Météo, Réglages (toujours visible, à portée de pouce).
@@ -1096,8 +1101,13 @@ fun MainScreen(
         val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding &&
             !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
             !showSatellite && !showLiveCam && !showModels
+        // La bulle des outils attend l'ouverture qui suit celle des couleurs : une seule à la fois.
+        val colorsSeenBefore = remember { PageHints.seen(PageHints.NOUVEAU) }
         if (SkyGraphSettings.simpleView) {
             PageHint(PageHints.NOUVEAU, ready = hintReady && SkyGraphSettings.simpleTab == "day", pointer = true) { ColorLegend() }
+            if (colorsSeenBefore) PageHint(PageHints.OUTILS, ready = hintReady && Scene3D.active, beside = true) {
+                HintText("Tout est ici : réglages, où surfer, carnet et thème.")
+            }
         } else {
             PageHint(PageHints.CLASSIQUE, ready = hintReady, pointer = true) {
                 ColorLegend()
@@ -1252,7 +1262,6 @@ fun DynamicCardsSection(
     onOpenProfile: () -> Unit = {},
     onOpenModelSettings: () -> Unit = {},
     // La colonne de boutons (accueil en 3D) : à droite de la webcam, sinon sur la scène.
-    camRail: @Composable () -> Unit = {},
     hoursForSelectedDay: List<HourlyUiModel>,
     dailyTideInfo: DailyTideInfo?,
     isToday: Boolean,
@@ -1402,22 +1411,19 @@ fun DynamicCardsSection(
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
                 BoxWithConstraints(modifier = Modifier.padding(top = 4.dp).padding(horizontal = if (Scene3D.active) 0.dp else 4.dp).fillMaxWidth()) {
-                    // Fond 3D : webcam réduite, avec les boutons à sa droite, tant que la personne n'a pas tiré la poignée.
+                    // Fond 3D : webcam réduite tant que la personne n'a pas tiré la poignée.
                     // La place des conditions sous les favoris est prise ici.
                     val natural = if (!Scene3D.active) maxWidth / ratio
                         else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - CONDITIONS_HEADER_EXTRA_DP.dp
                     val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Box(modifier = Modifier.weight(1f)) {
+                    // La languette des outils se loge à sa droite.
+                    Box(modifier = Modifier.fillMaxWidth().padding(end = if (Scene3D.active) TOOL_TAB_ROOM.dp else 0.dp)) {
                             SideEffect { InlineCamHost.topInset = 0f }
                             cam(spotName, { InlineCamHost.openFull(spotName) },
                                 Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))
                                     .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
                             if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 11.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else natural.value, dy) }
                         }
-                        // La colonne a la hauteur de la webcam (au moins la place de ses quatre touches).
-                        if (Scene3D.active) Box(modifier = Modifier.width(52.dp).height(h.coerceAtLeast(RAIL_MIN_DP.dp))) { camRail() }
-                    }
                 }
                 if (Scene3D.active) Spacer(modifier = Modifier.height(1.dp))
             }
@@ -1480,7 +1486,7 @@ fun DynamicCardsSection(
                         "dailyTimeline" -> {
                             Spacer(modifier = Modifier.height(4.dp))
                             DailyTimelineCard(
-                                rail = if (Scene3D.active && !hasInlineCam(spotName)) camRail else null,
+                                noCam = Scene3D.active && !hasInlineCam(spotName),
                                 onOpenModelSettings = onOpenModelSettings,
                                 selectedDate = selectedDate ?: availableDates.firstOrNull() ?: nowLocalDateTime().date,
                                 groupedByDate = groupedByDate,

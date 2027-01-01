@@ -6,6 +6,11 @@
 - Non vérifié : les bouées sont au large. Dans quelques criques (Trestraou, baie d'Audierne…), MF-WAM annonce jusqu'à 45 % de moins qu'ECMWF par grosse houle (60 jours comparés) ; abri réel ou case de terre, on ne sait pas.
 - État : sur `claude/refonte`, pas en APK, pas en ligne.
 
+## « Modèles » à côté de « Motivation », boutons derrière une languette (1er janvier 2027)
+- Vue Nouveau : « Modèles » passe dans l'encart, à côté de « Motivation » ; la scène 2D et 3D n'a plus que le titre et le meilleur moment.
+- La colonne Réglages / Où surfer / Carnet / Thème disparaît (`CamRail.kt` supprimé). Une languette au bord droit ouvre un encart qui glisse (`ToolDrawer.kt`) ; la webcam gagne la place ; même chose sans webcam. Petite bulle montrée une fois.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis ; vu sur la version web à 412 et 360 px, sombre et clair, spot sans webcam (le site n'affiche pas la webcam sur l'accueil). Pas vu : téléphone, la webcam élargie et la languette à sa hauteur (Android seul), retour d'Android, très grand texte, vue 3D.
+
 ## Réglages : les sous-pages dans le style de la refonte (1er janvier 2027)
 - Sources des prévisions (Surflog en résumés, texte au toucher ; « Choisir moi-même » en deux onglets d'échéance), Historique des relevés (retour vers les réglages, fermer), Langue (drapeau et nom), Widget, Application, Comprendre (pages pleines, la flèche remonte d'un cran, le retour de l'accueil revient aux réglages).
 - Textes corrigés d'après le code : AROME HD compte dans le vent ; nuages d'ECMWF ; fiches GFS et GFS Wave (médiane, « Surflog » au lieu d'« Auto ») ; l'historique est gardé 14 jours, un relevé par jour et par spot (la page disait 2 jours).

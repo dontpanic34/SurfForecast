@@ -1,5 +1,9 @@
 # À faire
 
+## « Modèles » et languette (1er janvier 2027)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (webcam élargie, languette à sa hauteur, glissement, retour d'Android, très grand texte).
+- À confirmer : les choix notés dans `DECISIONS.md` (bulle à l'ouverture suivante).
+
 ## Sous-pages des réglages (1er janvier 2027)
 - À voir sur téléphone à la prochaine APK (très grand texte compris).
 - À trancher par le propriétaire : « Modèle » et « Sources des prévisions » se recoupent (deux endroits pour choisir les modèles). Rien de retiré.
@@ -15,8 +19,8 @@
 - À vérifier un jour : la vue « Surf club » de Lacanau montre en fait la vidéo « Plage Centrale » de Viewsurf (`?i=` 2696 ; la vue Surf Club est la 2694).
 
 ## Vue « Carte » et pic (1er janvier 2027)
-- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, colonne webcam à côté de la carte, pic avec très grand texte).
-- À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, boutons en ligne sans webcam, rien quand il n'y a pas de pic).
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, pic avec très grand texte).
+- À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, rien quand il n'y a pas de pic).
 - À décider : garder le volume conseillé de « Mon matériel » et les planches des pros de « Aller plus loin » ?
 
 ## Réglage « Modèle » (1er janvier 2027)

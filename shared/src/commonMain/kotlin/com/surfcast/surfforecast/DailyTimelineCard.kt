@@ -118,7 +118,7 @@ fun DailyTimelineCard(
     // La dernière mesure de la bouée la plus proche : la bouée au loin de la vue du ciel.
     buoy: BuoyReading? = null,
     // Pas de webcam : la colonne de boutons, posée sur la scène ; null = elle est ailleurs.
-    rail: (@Composable () -> Unit)? = null
+    noCam: Boolean = false
 ) {
     if (groupedByDate.isEmpty()) return
 
@@ -165,7 +165,7 @@ fun DailyTimelineCard(
             val gapPx = DayFill.listBottomY - (c.positionInRoot().y + c.size.height) - with(fillDensity) { 4.dp.toPx() }
             // Fond 3D : c'est la scène qui prend la place restante, entre la webcam et les courbes.
             if (Scene3D.active) {
-                if (rail != null) { Scene3D.fillSolo(gapPx / fillDensity.density); return@onGloballyPositioned }
+                if (noCam) { Scene3D.fillSolo(gapPx / fillDensity.density); return@onGloballyPositioned }
                 val s = (Scene3D.sceneDp + gapPx / fillDensity.density).coerceIn(Scene3D.MIN_SCENE, 900f)
                 if (abs(s - Scene3D.sceneDp) > 1.5f) { Scene3D.sceneDp = s; Scene3D.saveScene() }
                 return@onGloballyPositioned
@@ -197,7 +197,7 @@ fun DailyTimelineCard(
             idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = hour,
             onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
         )
-        val solo = if (rail != null) Scene3D.solo else null
+        val solo = if (noCam) Scene3D.solo else null
         SceneTheme {
             Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 // Le pic de houle de la semaine, à droite de la phrase. Changer de jour remet d'abord son heure par défaut :
@@ -217,17 +217,16 @@ fun DailyTimelineCard(
                 }
                 Day3DPhraseCard(
                     hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, motivationLabel != null, onMotivationSelect,
+                    onModels = { showVoices = true },
                     peak = peak?.let { p -> PeakLabel(p, clockNow, selected = p.rawTime == hour.rawTime) { wanted = p } }
                 )
-                // Sans webcam, la carte ne porte pas les boutons : ils passent en rangée au-dessus d'elle.
-                if (Scene3D.map && rail != null) Box(modifier = Modifier.fillMaxWidth().height(MAP_RAIL_ROW.dp)) { rail() }
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
                     spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
-                    approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }, buoy = buoy,
-                    sceneDp = solo?.scene ?: Scene3D.sceneDp, rail = rail.takeIf { !Scene3D.map }, mapSite = mapSite
+                    approxTide = tides?.let { it.estimated || it.abroad } == true, buoy = buoy,
+                    sceneDp = solo?.scene ?: Scene3D.sceneDp, mapSite = mapSite
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     val tones = sceneTones()
@@ -246,7 +245,7 @@ fun DailyTimelineCard(
                             TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
                         }
                     }
-                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-11).dp).height(18.dp)) { dy -> if (rail != null) Scene3D.dragSolo(dy) else Scene3D.dragCurves(dy) }
+                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-11).dp).height(18.dp)) { dy -> if (noCam) Scene3D.dragSolo(dy) else Scene3D.dragCurves(dy) }
                 }
                 if (onSelectDate != null) {
                     val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
@@ -257,8 +256,6 @@ fun DailyTimelineCard(
             }
         }
       } else Column {
-        // Pas assez d'heures pour la scène : les boutons restent accessibles.
-        if (rail != null) Box(modifier = Modifier.align(Alignment.End).padding(SOLO_RAIL_PAD.dp).size(SOLO_RAIL_W.dp, SOLO_RAIL_H.dp)) { rail() }
         // Simple : plus de semaine dans la page Jour (elle a sa page, Semaine ; toucher un jour y revient ici).
         Box(modifier = Modifier.onGloballyPositioned { if (AppZoom.scale == 1f) { cardTopY = it.positionInRoot().y; cardLeftX = it.positionInRoot().x } }) {
         if (SkyGraphSettings.simpleView) {

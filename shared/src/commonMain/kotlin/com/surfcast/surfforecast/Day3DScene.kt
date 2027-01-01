@@ -185,32 +185,59 @@ private fun Modifier.seaGestures(minZoom: Float, camera: Boolean): Modifier = po
 private const val LN2 = 0.6931472f
 
 /** La carte au-dessus de la 3D : Motivation, la météo de l'heure ; la phrase dans la couleur de la note ; la houle et le vent en mots, le soleil. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit, peak: PeakLabel? = null) {
+internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit, onModels: () -> Unit, peak: PeakLabel? = null) {
     val phrase = remember(hourly, band, why, beachFacing) { scenePhrase(hourly, band, why, beachFacing, hourly.rawTime.date.toEpochDays().toInt()) }
     val t = sceneTones()
     val shape = RoundedCornerShape(14.dp)
     Column(modifier = Modifier.fillMaxWidth().clip(shape).background(t.card).then(if (t.light) Modifier.border(1.dp, t.border, shape) else Modifier).padding(start = 10.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (showMotivation) MotivationButton(onMotivationSelect, light = t.light)
-            Spacer(modifier = Modifier.weight(1f))
-            val st = TextStyle(color = t.ink, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
-            WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), 16.dp)
-            Spacer(modifier = Modifier.width(2.dp))
-            Text("${hourly.feelsLike}°", style = st, maxLines = 1, softWrap = false)
-            hourly.seaTemperature?.let {
-                Spacer(modifier = Modifier.width(9.dp))
-                Text("${tr("Eau")} ${it.roundToInt()}°", style = if (t.light) st.copy(color = t.blue) else st, maxLines = 1, softWrap = false)
+        // Motivation et « Modèles » à gauche, la météo de l'heure à droite ; sur un écran étroit, écrites un point plus petit,
+        // et la météo passe à la ligne plutôt que d'être coupée (très grand texte).
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val small = maxWidth / LocalDensity.current.fontScale < 350.dp
+            val st = TextStyle(color = t.ink, fontSize = if (small) 11.5.sp else 12.5.sp, fontWeight = FontWeight.Bold)
+            val gap = if (small) 6.dp else 9.dp
+            FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (small) 4.dp else 6.dp)) {
+                    if (showMotivation) MotivationButton(onMotivationSelect, light = t.light)
+                    ModelsPill(hourly.modelSpread, t, onModels)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), if (small) 14.dp else 16.dp)
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Text("${hourly.feelsLike}°", style = st, maxLines = 1, softWrap = false)
+                    hourly.seaTemperature?.let {
+                        Spacer(modifier = Modifier.width(gap))
+                        Text("${tr("Eau")} ${it.roundToInt()}°", style = if (t.light) st.copy(color = t.blue) else st, maxLines = 1, softWrap = false)
+                    }
+                    Spacer(modifier = Modifier.width(gap))
+                    val raining = hourly.precipitationMm >= 0.05
+                    CloudCoverIcon(if (small) 12.dp else 14.dp, if (raining) (if (t.light) t.curve else Color(0xFF5AA9E6)) else t.ink.copy(alpha = 0.85f))
+                    Spacer(modifier = Modifier.width(2.dp))
+                    Text(if (raining) oneDecimal(hourly.precipitationMm) + " mm" else "${hourly.cloudCover} %", style = st, maxLines = 1, softWrap = false)
+                    Spacer(modifier = Modifier.width(gap))
+                    Text("UV ${hourly.uvIndex.roundToInt()}", style = st, maxLines = 1, softWrap = false)
+                }
             }
-            Spacer(modifier = Modifier.width(9.dp))
-            val raining = hourly.precipitationMm >= 0.05
-            CloudCoverIcon(14.dp, if (raining) (if (t.light) t.curve else Color(0xFF5AA9E6)) else t.ink.copy(alpha = 0.85f))
-            Spacer(modifier = Modifier.width(2.dp))
-            Text(if (raining) oneDecimal(hourly.precipitationMm) + " mm" else "${hourly.cloudCover} %", style = st, maxLines = 1, softWrap = false)
-            Spacer(modifier = Modifier.width(9.dp))
-            Text("UV ${hourly.uvIndex.roundToInt()}", style = st, maxLines = 1, softWrap = false)
         }
         PhraseAndPeak(tr(phrase.feel), tr(phrase.detail), band, peak)
+    }
+}
+
+/** « Modèles » : le point dit si les modèles s'accordent (vert), un peu moins (orange) ou pas (rouge) ; un toucher les compare. */
+@Composable
+private fun ModelsPill(spread: Double, t: SceneTones, onClick: () -> Unit) {
+    val tone = when { spread <= 0.0 -> Color(0xFF8EA3B0); spread < 0.2 -> Color(0xFF2BD47A); spread < MODELS_SPLIT_SPREAD -> Color(0xFFFF9A1F); else -> Color(0xFFFF5A55) }
+    val shape = RoundedCornerShape(50)
+    Row(
+        modifier = Modifier.clip(shape).background(if (t.light) t.hollow else Color(0x880B1624)).border(1.dp, t.border, shape)
+            .clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(tone))
+        Spacer(modifier = Modifier.width(5.dp))
+        Text(tr("Modèles"), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = t.ink, maxLines = 1)
     }
 }
 
@@ -268,9 +295,9 @@ internal class PeakLabel(val height: String, val time: String, val selected: Boo
 internal fun Day3DScene(
     dayJson: String, printJson: String, town: String, hourly: HourlyUiModel, best: Pair<Int, Int>?,
     windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float,
-    spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit, buoy: BuoyReading? = null,
-    // La hauteur de la scène ; [rail] : sans webcam, la colonne de boutons posée dessus, à droite.
-    sceneDp: Float, rail: (@Composable () -> Unit)? = null,
+    spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, buoy: BuoyReading? = null,
+    // La hauteur de la scène.
+    sceneDp: Float,
     // Vue « Carte » : le site de prévision choisi (null : Surflog).
     mapSite: ForecastSite? = null
 ) {
@@ -282,8 +309,6 @@ internal fun Day3DScene(
     val printHost = Print2DHost.content?.takeIf { !Print2DHost.failed }
     val map = Scene3D.map
     val flat = !map && printHost != null && Scene3D.flat
-    // Ce qui est dans l'angle se décale à gauche de la colonne.
-    val aside = if (rail != null) (SOLO_RAIL_W + SOLO_RAIL_PAD).dp else 0.dp
     BoxWithConstraints(
         modifier = Modifier.fillMaxWidth().height(sceneDp.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0D1A22))
             .onGloballyPositioned { Scene3D.rect = it.boundsInRoot() }
@@ -330,8 +355,8 @@ internal fun Day3DScene(
 
         SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, pinned = map, onDetail = { detail = !detail })
 
-        // Le spot, l'heure choisie, le meilleur moment et l'accord des modèles.
-        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = aside + (if (printHost != null) 142.dp else 110.dp))) {
+        // Le spot, l'heure choisie et le meilleur moment.
+        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = if (printHost != null) 142.dp else 110.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(spotName, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
@@ -339,28 +364,14 @@ internal fun Day3DScene(
                 Text(" " + tr("à {0} h", hourly.rawTime.hour), fontSize = 14.sp, lineHeight = 19.sp, maxLines = 1, softWrap = false,
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.SemiBold, shadow = inkShadow))
             }
-            // La carte n'a que son titre : ni meilleur moment, ni bouton « Modèles ».
-            if (!map) {
-            best?.let {
+            // La carte n'a que son titre : pas de meilleur moment.
+            if (!map) best?.let {
                 Text(tr("Meilleur : {0} h à {1} h", it.first, it.second), maxLines = 1,
                     style = TextStyle(color = Color.White, fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, shadow = inkShadow), modifier = Modifier.padding(top = 2.dp))
             }
-            val pill = scenePillColors()
-            // Vert si les modèles s'accordent, orange, rouge ; un toucher les compare.
-            val tone = when { hourly.modelSpread <= 0.0 -> Color(0xFF8EA3B0); hourly.modelSpread < 0.2 -> Color(0xFF2BD47A); hourly.modelSpread < MODELS_SPLIT_SPREAD -> Color(0xFFFF9A1F); else -> Color(0xFFFF5A55) }
-            Row(
-                modifier = Modifier.clickable(onClick = onModels).padding(top = 4.dp, bottom = 5.dp, end = 5.dp).clip(RoundedCornerShape(50)).background(pill.first)
-                    .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(tone))
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(tr("Modèles"), fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = pill.second, maxLines = 1)
-            }
-            }
         }
         // Dans l'angle, le choix de la vue : 2D, 3D, Carte ; dessous, en 3D, la vue du moment : un toucher passe à la suivante.
-        Column(modifier = Modifier.align(Alignment.TopEnd).padding(end = aside).padding(6.dp), horizontalAlignment = Alignment.End) {
+        Column(modifier = Modifier.align(Alignment.TopEnd).padding(6.dp), horizontalAlignment = Alignment.End) {
             ViewChoice(
                 buildList {
                     add("2D" to (!map && (printHost == null || flat)))
@@ -385,12 +396,8 @@ internal fun Day3DScene(
         // Photo, relief et bâtiments de l'IGN (Licence Ouverte) : la source reste écrite sur la vue.
         if (threeD && town.isNotEmpty()) Text(
             SEA_TOWN_CREDIT, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, style = TextStyle(color = Color.White.copy(alpha = 0.9f), shadow = inkShadow),
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = 66.dp, end = 12.dp + aside)
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 66.dp, end = 12.dp)
         )
-        if (rail != null) Box(
-            modifier = Modifier.align(Alignment.TopEnd).padding(SOLO_RAIL_PAD.dp).width(SOLO_RAIL_W.dp)
-                .height((sceneDp - 106f).coerceIn(RAIL_MIN_DP.toFloat(), SOLO_RAIL_H.toFloat()).dp)
-        ) { rail() }
         // Un toucher sur la houle : hauteur, secondes et direction de chaque houle.
         if (detail) Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(start = d(230f), bottom = d(204f)).clip(RoundedCornerShape(10.dp))

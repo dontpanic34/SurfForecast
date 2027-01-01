@@ -1,5 +1,9 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : « Modèles » dans l'encart, les boutons derrière une languette
+- Validé par le propriétaire (maquettes `docs/refonte-suite/vue-3d/` et `encart-boutons/`, variante C, branche des documents) : « Oui code les deux ». « Modèles » est à côté de « Motivation » et n'est plus sur la scène ; Réglages, Où surfer, Carnet et Thème sont dans un encart qui glisse depuis le bord droit, ouvert par une languette à la hauteur de la webcam, au même endroit sans webcam ; la webcam prend la largeur libérée ; toucher ailleurs referme ; bulle montrée une fois : « Tout est ici : réglages, où surfer, carnet et thème. »
+- Choix de l'assistant, à confirmer : la bulle des outils arrive à l'ouverture qui suit celle des couleurs (une seule bulle à la fois) ; le retour d'Android referme l'encart ; le point orange de « Où surfer » se voit aussi sur la languette ; en thème clair, l'encart prend les couleurs claires.
+
 ## 1er janvier 2027 : sous-pages des réglages, variante B pour les sources
 - Validé par le propriétaire : « Oui code avec les résumés ». Maquette : `claude/nuit-ecrans`, `docs/refonte-suite/ecrans-restants/` (section 3 du LISEZMOI).
 - Sources, Surflog : un résumé par ligne, le texte entier au toucher. Le titre « Sources des prévisions » reprend le nom de la ligne qui y mène.
@@ -30,7 +34,7 @@
 ## 1er janvier 2027 : vue Carte, pic dans l'encart Motivation, plus de suggestion de planche
 - Validé par le propriétaire (maquettes `docs/refonte-suite/vue-carte/` et `pic-encart/`, branche des documents) : « Carte » devient le troisième choix de la vue Nouveau, à côté de 2D et 3D. Vue large seule, déplaçable et zoomable, mer colorée avec les contours et leurs chiffres, point jaune sans nom, mentions en minuscule ; pas de lecture, d'échelle, de boutons ni de ligne « Pic » sur la carte ; Vent, Au bord et Marée restent.
 - Ses mots : « l'arrivée du [pic], on va le changer. Et on va le mettre là où il est normalement. Dans son onglet motivation. Les planches, on n'aura plus aucune suggestion de planche. On saura juste dans nos stats quelle planche on a le plus surfée. » Cette règle remplace tout ce qui concerne la « planche du jour ».
-- Choix de l'assistant, à confirmer : fond ESA WorldCover (comme « Où surfer ? »), la mention nomme donc ESA, Copernicus et Open-Meteo, pas IGN ; sans webcam, les boutons latéraux passent en ligne au-dessus de la carte ; toucher Vent ou Au bord ne fait rien sur la carte ; sans pic (montée de moins de 0,2 m sur 7 jours), rien à la place ; les heures de nuit comptent ; la statistique porte sur toutes les sessions ; les phrases « Sors la grosse planche ! » et « Jour de longboard ! » sont remplacées.
+- Choix de l'assistant, à confirmer : fond ESA WorldCover (comme « Où surfer ? »), la mention nomme donc ESA, Copernicus et Open-Meteo, pas IGN ; toucher Vent ou Au bord ne fait rien sur la carte ; sans pic (montée de moins de 0,2 m sur 7 jours), rien à la place ; les heures de nuit comptent ; la statistique porte sur toutes les sessions ; les phrases « Sors la grosse planche ! » et « Jour de longboard ! » sont remplacées.
 - Gardé, à trancher par le propriétaire : le volume conseillé de « Mon matériel » (« Ton volume ») et les planches des pros dans « Aller plus loin ».
 
 ## 1er janvier 2027 : une petite bulle par page au lieu des visites guidées

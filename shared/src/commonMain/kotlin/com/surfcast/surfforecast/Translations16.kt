@@ -103,5 +103,8 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "{0} session sur {1}" to t("{0} session of {1}", "{0} Session von {1}", "{0} sessie van {1}", "{0} sesión de {1}"),
     "{0} sessions sur {1}" to t("{0} sessions of {1}", "{0} Sessions von {1}", "{0} sessies van {1}", "{0} sesiones de {1}"),
     "Petit jour, à jauger sur place" to t("Small day, check it out on site", "Kleiner Tag, vor Ort prüfen", "Kleine dag, ter plekke bekijken", "Día pequeño, míralo en el sitio"),
-    "Petit jour, profite de la glisse !" to t("Small day, enjoy the glide!", "Kleiner Tag, genieß das Gleiten!", "Kleine dag, geniet van het glijden!", "Día pequeño, ¡disfruta deslizando!")
+    "Petit jour, profite de la glisse !" to t("Small day, enjoy the glide!", "Kleiner Tag, genieß das Gleiten!", "Kleine dag, geniet van het glijden!", "Día pequeño, ¡disfruta deslizando!"),
+    // Vue Nouveau : la languette des outils.
+    "Réglages, où surfer, carnet, thème" to t("Settings, where to surf, logbook, theme", "Einstellungen, wo surfen, Logbuch, Design", "Instellingen, waar surfen, logboek, thema", "Ajustes, dónde surfear, diario, tema"),
+    "Tout est ici : réglages, où surfer, carnet et thème." to t("It's all here: settings, where to surf, logbook and theme.", "Alles hier: Einstellungen, wo surfen, Logbuch und Design.", "Alles staat hier: instellingen, waar surfen, logboek en thema.", "Todo está aquí: ajustes, dónde surfear, diario y tema.")
 )
