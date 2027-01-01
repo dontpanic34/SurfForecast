@@ -1,6 +1,9 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import androidx.compose.ui.unit.min
+import androidx.compose.ui.unit.max
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -1415,7 +1418,13 @@ fun DynamicCardsSection(
                     // La place des conditions sous les favoris est prise ici.
                     val natural = if (!Scene3D.active) maxWidth / ratio
                         else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - CONDITIONS_HEADER_EXTRA_DP.dp
-                    val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
+                    // La page tient sur un écran : sur un écran bas, la webcam se fait plus petite.
+                    val screen = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+                    val h = if (!Scene3D.active) natural
+                        else if (Scene3D.camDp > 0f) min(Scene3D.camDp.dp, max(Scene3D.MIN_CAM.dp, screen * 0.28f))
+                        else min(natural, max(84.dp, screen * 0.165f))
+                    val buoy = viewModel.buoyReading
+                    SideEffect { InlineCamHost.buoy = if (Scene3D.active) buoy else null }
                     // La languette des outils se loge à sa droite.
                     Box(modifier = Modifier.fillMaxWidth().padding(end = if (Scene3D.active) TOOL_TAB_ROOM.dp else 0.dp)) {
                             SideEffect { InlineCamHost.topInset = 0f }

@@ -1,5 +1,10 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : tout sur un écran, bouée sur la webcam
+- La vue Nouveau tient sur un écran, sans défiler, en 2D, 3D et Carte ; c'est l'image qui prend la place restante.
+- La bouée la plus proche s'écrit en pastille sur la webcam.
+- Choix de l'assistant, à confirmer : relevé de plus de 12 heures masqué ; sans webcam, pas de pastille ; sur un écran bas, webcam et courbes rapetissent aussi.
+
 ## 1er janvier 2027 : bande sous l'image, plus de pic
 - Le pic de houle est retiré (« Donc oui, on continue de retirer, le pic. ») ; cela remplace ce qui a été décidé le même jour sur le pic dans Motivation. Les planches ne reviennent pas.
 - Bande sous l'image d'après `docs/refonte-suite/bande-sous-image/` (branche des documents), chevron de marée à côté de l'heure (« Oui code avec le chevron à côté »).

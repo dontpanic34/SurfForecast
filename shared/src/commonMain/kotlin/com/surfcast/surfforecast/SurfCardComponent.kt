@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.Instant
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 
@@ -166,6 +167,20 @@ internal fun chopColor(h: Double): Color = when {
     else -> Color(0xFFEF6A62)
 }
 
+
+/** Un relevé de plus de 12 heures n'est plus montré sur la webcam. */
+private const val BUOY_CHIP_HOURS = 12
+
+/** La pastille de la webcam, en deux morceaux (le nom peut se couper, pas les chiffres) : « Bouée Cap Ferret » et « · 1,9 m 11 s · 14 h ». */
+internal fun buoyChip(b: BuoyReading, now: Instant, zone: TimeZone = TimeZone.currentSystemDefault()): Pair<String, String>? {
+    val at = b.timeUtc.toInstant(TimeZone.UTC)
+    if ((now - at).inWholeHours >= BUOY_CHIP_HOURS) return null
+    val local = at.toLocalDateTime(zone)
+    val h = formatDecimal(b.significantHeight, 1).replace('.', ',')
+    val period = b.period?.let { " ${it.roundToInt()} s" }.orEmpty()
+    val minutes = if (local.minute == 0) "" else " " + local.minute.toString().padStart(2, '0')
+    return tr("Bouée {0}", b.buoy.name) to " · $h m$period · ${local.hour} h$minutes"
+}
 
 /** « Bouée Cap Ferret, à 43 km : 1,7 m · 9,8 s · mesuré à 09 h 30 » (heure locale). */
 internal fun buoyLine(b: BuoyReading): String {

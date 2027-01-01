@@ -165,9 +165,7 @@ fun DailyTimelineCard(
             val gapPx = DayFill.listBottomY - (c.positionInRoot().y + c.size.height) - with(fillDensity) { 4.dp.toPx() }
             // Fond 3D : c'est la scène qui prend la place restante, entre la webcam et les courbes.
             if (Scene3D.active) {
-                if (noCam) { Scene3D.fillSolo(gapPx / fillDensity.density); return@onGloballyPositioned }
-                val s = (Scene3D.sceneDp + gapPx / fillDensity.density).coerceIn(Scene3D.MIN_SCENE, 900f)
-                if (abs(s - Scene3D.sceneDp) > 1.5f) { Scene3D.sceneDp = s; Scene3D.saveScene() }
+                Scene3D.fill(gapPx / fillDensity.density, noCam)
                 return@onGloballyPositioned
             }
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
@@ -197,7 +195,7 @@ fun DailyTimelineCard(
             idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = hour,
             onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
         )
-        val solo = if (noCam) Scene3D.solo else null
+        val sizes = if (noCam) Scene3D.solo else Scene3D.sizes
         SceneTheme {
             Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Day3DPhraseCard(
@@ -210,7 +208,7 @@ fun DailyTimelineCard(
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
                     spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
                     approxTide = tides?.let { it.estimated || it.abroad } == true, buoy = buoy,
-                    sceneDp = solo?.scene ?: Scene3D.sceneDp, mapSite = mapSite
+                    sceneDp = sizes.scene, mapSite = mapSite
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     val tones = sceneTones()
@@ -219,12 +217,12 @@ fun DailyTimelineCard(
                         // La semaine glisse sous le curseur ; sans choix du jour, la journée seule.
                         if (onSelectDate != null) DayStrip3D(
                             groupedByDate, dailySunInfo, selectedDate, hour, windUnit, idealSwellDirection, surferLevel, onSelectDate, onHourSelected,
-                            curvesDp = solo?.curves ?: Scene3D.curvesDp, baseCurves = solo?.baseCurves ?: Scene3D.DEFAULT_CURVES
+                            curvesDp = sizes.curves, baseCurves = sizes.baseCurves
                         ) else {
                             Day3DCurves(
                                 hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex, sunrise = sunrise, sunset = sunset,
                                 windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, onHourSelected = onHourSelected,
-                                curvesDp = solo?.curves ?: Scene3D.curvesDp, baseCurves = solo?.baseCurves ?: Scene3D.DEFAULT_CURVES
+                                curvesDp = sizes.curves, baseCurves = sizes.baseCurves
                             )
                             TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
                         }
@@ -235,7 +233,7 @@ fun DailyTimelineCard(
                     val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
                         dayBandsByDate(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel)
                     }
-                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate, solo?.week ?: WEEK_CURVE)
+                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate, sizes.week)
                 }
             }
         }

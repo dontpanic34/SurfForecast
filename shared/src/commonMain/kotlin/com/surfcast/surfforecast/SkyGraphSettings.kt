@@ -123,6 +123,8 @@ object InlineCamHost {
     var openFull: (String) -> Unit = {}
     /** La place (dp) prise en haut de la webcam par la barre des spots quand elle est posée dessus. */
     var topInset by androidx.compose.runtime.mutableStateOf(0f)
+    /** La dernière mesure de la bouée du spot, écrite en haut à droite de la webcam (vue Nouveau) ; null : rien. */
+    var buoy by androidx.compose.runtime.mutableStateOf<BuoyReading?>(null)
 }
 
 /** Zoom à deux doigts de toute l'appli : son échelle, et la zone de la webcam intégrée, qui a son zoom à elle. */

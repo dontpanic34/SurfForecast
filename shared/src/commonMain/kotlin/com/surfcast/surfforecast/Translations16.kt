@@ -96,6 +96,7 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Explication" to t("Explanation", "Erklärung", "Uitleg", "Explicación"),
     "Carte" to t("Map", "Karte", "Kaart", "Mapa"),
     "Carte indisponible" to t("Map unavailable", "Karte nicht verfügbar", "Kaart niet beschikbaar", "Mapa no disponible"),
+    "Bouée {0}" to t("{0} buoy", "Boje {0}", "Boei {0}", "Boya {0}"),
     "dans {0}" to t("in {0}", "in {0}", "over {0}", "en {0}"),
     "Planche la plus surfée" to t("Most surfed board", "Meistgesurftes Brett", "Meest gesurfte board", "Tabla más surfeada"),
     "{0} session sur {1}" to t("{0} session of {1}", "{0} Session von {1}", "{0} sessie van {1}", "{0} sesión de {1}"),

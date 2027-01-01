@@ -19,7 +19,7 @@
 - À vérifier un jour : la vue « Surf club » de Lacanau montre en fait la vidéo « Plage Centrale » de Viewsurf (`?i=` 2696 ; la vue Surf Club est la 2694).
 
 ## Vue « Carte » et bande sous l'image (1er janvier 2027)
-- Codées sur `claude/refonte` : à voir sur téléphone à la prochaine APK (glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, bande avec très grand texte, détail de la houle en 3D).
+- Codées sur `claude/refonte` : à voir sur téléphone à la prochaine APK (page sans défilement, pastille de bouée sur la webcam, glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, bande avec très grand texte, détail de la houle en 3D).
 - À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, bande sous la Carte aussi).
 
 ## Réglage « Modèle » (1er janvier 2027)

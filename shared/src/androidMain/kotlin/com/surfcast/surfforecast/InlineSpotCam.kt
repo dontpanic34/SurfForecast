@@ -244,6 +244,23 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                 shadow = androidx.compose.ui.graphics.Shadow(Color.Black, androidx.compose.ui.geometry.Offset(0f, 1f), 5f)))
             if (rotating != null) ChevronTrait(SettingsIcons.ChevronDown, Color(0xCCFFFFFF), 14.dp)
         }
+        // En haut à droite : la bouée la plus proche, puis le numéro de la caméra. La place de « Direct », à gauche, reste libre.
+        val buoy = InlineCamHost.buoy?.let { buoyChip(it, kotlinx.datetime.Clock.System.now()) }
+        Row(
+            modifier = Modifier.align(Alignment.TopEnd).padding(start = 108.dp, top = 8.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            if (buoy != null && !panelOpen) Row(
+                modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(50)).background(Color(0xC7081018))
+                    .border(1.dp, Color(0x888FD8FF), RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 4.dp)
+            ) {
+                val style = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(buoy.first, style = style, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(buoy.second, style = style, maxLines = 1, softWrap = false)
+            }
+            if (cams.size > 1) Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
+                modifier = chip.clickable { index = (index + 1) % cams.size })
+        }
         if (rotating != null && waves.on && hint && !panelOpen && CamWaves.canSlide(camStatus[0], camStatus[2])) Text(tr("Glisse pour regarder la plage"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White,
             modifier = Modifier.align(Alignment.Center).clip(RoundedCornerShape(50)).background(Color(0xC7081018)).padding(horizontal = 14.dp, vertical = 7.dp))
         if (rotating != null && panelOpen) {
@@ -261,8 +278,6 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                 for (i in cams.indices) Box(modifier = Modifier.clickable { index = i }.padding(vertical = 6.dp).size(width = if (i == index) 17.dp else 7.dp, height = 7.dp)
                     .clip(RoundedCornerShape(50)).background(if (i == index) Color.White else Color(0x80FFFFFF)))
             }
-            Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
-                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
         }
     }
     if (!panelOpen) CamPlayerBar(player, { webView.evaluateJavascript(CamState.JS + "SurfCam.$it", null) })

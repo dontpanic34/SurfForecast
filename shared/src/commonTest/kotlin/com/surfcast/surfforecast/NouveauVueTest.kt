@@ -1,6 +1,8 @@
 package com.surfcast.surfforecast
 
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -77,6 +79,28 @@ class NouveauVueTest {
         assertTrue(abs(midFraction(cells, hours, 9.0) * 24 - 9.5f) < 0.001f)
         assertTrue(abs(midFraction(cells, hours, 8 + 43 / 60.0) * 24 - (9 + 13 / 60f)) < 0.001f)
         assertTrue(abs(midFraction(cells, hours, 17.5) * 24 - 18f) < 0.001f)
+    }
+
+
+    @Test
+    fun laPageTientSurUnPetitEcran() {
+        // Grand écran : rien ne change.
+        val large = SoloSizes(300f, 118f, 94f, 118f)
+        assertEquals(large, fitSizes(512f, large))
+        // Écran bas : les courbes rendent de la place à l'image, et la somme reste celle de l'écran.
+        val low = fitSizes(250f, SoloSizes(250f - 118f - 94f, 118f, 94f, 118f))
+        assertTrue(low.scene >= 100f && low.curves < 118f && low.week < 94f)
+        assertTrue(abs(low.scene + low.curves + low.week - 250f) < 0.5f)
+    }
+
+    @Test
+    fun laPastilleDeLaBouee() {
+        val b = BuoyReading(Buoy("03302", "Cap Ferret", 44.65, -1.45), 43, 1.92, 2.8, 11.2, 280, LocalDateTime(2027, 1, 1, 13, 0))
+        val now = LocalDateTime(2027, 1, 1, 14, 30).toInstant(TimeZone.UTC)
+        val chip = buoyChip(b, now, TimeZone.UTC)!!
+        assertTrue(chip.first.contains("Cap Ferret"))
+        assertEquals(" · 1,9 m 11 s · 13 h", chip.second)
+        assertEquals(null, buoyChip(b, LocalDateTime(2027, 1, 2, 2, 0).toInstant(TimeZone.UTC), TimeZone.UTC))
     }
 
 }
