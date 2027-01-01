@@ -1,5 +1,10 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : bande sous l'image, plus de pic
+- Le pic de houle est retiré (« Donc oui, on continue de retirer, le pic. ») ; cela remplace ce qui a été décidé le même jour sur le pic dans Motivation. Les planches ne reviennent pas.
+- Bande sous l'image d'après `docs/refonte-suite/bande-sous-image/` (branche des documents), chevron de marée à côté de l'heure (« Oui code avec le chevron à côté »).
+- Choix de l'assistant, à confirmer : la bande est sous la Carte comme sous la 2D et la 3D ; quand la taille au bord est connue, la colonne s'intitule « Au bord » et garde la taille au large ; le détail de la houle s'ouvre toujours sur l'image.
+
 ## 1er janvier 2027 : « Modèles » dans l'encart, les boutons derrière une languette
 - Validé par le propriétaire (maquettes `docs/refonte-suite/vue-3d/` et `encart-boutons/`, variante C, branche des documents) : « Oui code les deux ». « Modèles » est à côté de « Motivation » et n'est plus sur la scène ; Réglages, Où surfer, Carnet et Thème sont dans un encart qui glisse depuis le bord droit, ouvert par une languette à la hauteur de la webcam, au même endroit sans webcam ; la webcam prend la largeur libérée ; toucher ailleurs referme ; bulle montrée une fois : « Tout est ici : réglages, où surfer, carnet et thème. »
 - Choix de l'assistant, à confirmer : la bulle des outils arrive à l'ouverture qui suit celle des couleurs (une seule bulle à la fois) ; le retour d'Android referme l'encart ; le point orange de « Où surfer » se voit aussi sur la languette ; en thème clair, l'encart prend les couleurs claires.

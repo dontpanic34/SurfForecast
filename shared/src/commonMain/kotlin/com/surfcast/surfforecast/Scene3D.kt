@@ -33,28 +33,14 @@ object Sea3DHost {
     var buoyAt by mutableStateOf<androidx.compose.ui.geometry.Offset?>(null)
 }
 
-/** Un bloc que la personne déplace et agrandit : son centre en millièmes de la scène (-1 : sa place d'origine) et sa taille en %. */
-class SceneItem(val key: String) {
-    var x by mutableStateOf(-1)
-    var y by mutableStateOf(-1)
-    var pct by mutableStateOf(100)
-}
-
 /**
- * Le fond 3D de l'affichage Simple : tailles des trois parties de l'écran (webcam, 3D, courbes) et place des blocs Houle, Vent
- * et Période. Tout est gardé d'une ouverture à l'autre.
+ * Le fond 3D de l'affichage Simple : tailles des trois parties de l'écran (webcam, 3D, courbes). Tout est gardé d'une ouverture à l'autre.
  */
 object Scene3D {
-    const val MIN_PCT = 50
-    const val MAX_PCT = 115
     const val MIN_CAM = 70f
     const val MIN_SCENE = 170f
     const val MIN_CURVES = 80f
     const val DEFAULT_CURVES = 118f
-
-    /** La ligne de chiffres posée sur le sable : vent, houle, marée. Elle se déplace et change de taille d'un bloc. */
-    val stats = SceneItem("sable")
-    private val items = listOf(stats)
 
     /** La hauteur de la caméra : 0 vue du ciel, 1 dune, 2 bord. */
     var zoom by mutableStateOf(1f)
@@ -68,9 +54,6 @@ object Scene3D {
     var cap = 0f
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
     var rect: androidx.compose.ui.geometry.Rect? = null
-
-    /** Le bloc en cours de réglage (appui long) ; null : la scène est au repos. */
-    var editing by mutableStateOf<SceneItem?>(null)
 
     /** Hauteur de la webcam (dp) ; 0 : la taille choisie dans l'engrenage. */
     var camDp by mutableStateOf(0f)
@@ -88,12 +71,6 @@ object Scene3D {
     val active: Boolean get() = SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day" && SkyGraphSettings.simpleBg == "3"
 
     fun load(get: (String, Int) -> Int) {
-        for (i in items) {
-            i.x = get("s3d_${i.key}_x", -1).coerceIn(-1, 1000)
-            i.y = get("s3d_${i.key}_y", -1).coerceIn(-1, 1000)
-            i.pct = get("s3d_${i.key}_pct", 100).coerceIn(MIN_PCT, MAX_PCT)
-        }
-        zoom = get("s3d_zoom", 100).coerceIn(0, 200) / 100f
         flat = get("s3d_flat", 0) != 0
         map = get("s3d_map", 0) != 0
         camDp = get("s3d_cam_dp", 0).coerceIn(0, 600).toFloat()
@@ -102,14 +79,6 @@ object Scene3D {
         soloCurvesDp = get("s3d_solo_curves_dp", 0).coerceIn(0, 500).toFloat()
         curvesDp = get("s3d_curves2_dp", (get("s3d_curves_dp", 150) * DEFAULT_CURVES / 150f).roundToInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
     }
-
-    fun save(i: SceneItem) {
-        SkyGraphSettings.persist("s3d_${i.key}_x", i.x)
-        SkyGraphSettings.persist("s3d_${i.key}_y", i.y)
-        SkyGraphSettings.persist("s3d_${i.key}_pct", i.pct)
-    }
-
-    fun resetItems() { for (i in items) { i.x = -1; i.y = -1; i.pct = 100; save(i) } }
 
     /** Glisser la poignée sous la webcam : ce que la webcam gagne, la 3D le perd. [shown] : la hauteur actuelle de la webcam. */
     fun dragCam(shown: Float, dy: Float) {

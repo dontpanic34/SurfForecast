@@ -70,6 +70,20 @@ fun timeFraction(cells: List<TimeCell>, hours: List<HourlyUiModel>, hour: Double
     return ((k + inside) / cells.size).toFloat()
 }
 
+/**
+ * Comme [timeFraction], mais chaque heure ronde est au milieu de sa case, comme le curseur : « 9 h » va de 8 h 30 à
+ * 9 h 30. Pour le lever et le coucher du soleil sur la bande des heures de la vue Nouveau.
+ */
+fun midFraction(cells: List<TimeCell>, hours: List<HourlyUiModel>, hour: Double): Float {
+    if (cells.isEmpty() || hours.isEmpty()) return 0f
+    val nearest = floor(hour + 0.5).toInt()
+    val i = hours.indexOfLast { it.rawTime.hour <= nearest }.coerceAtLeast(0)
+    val k = cellIndexOf(cells, i)
+    val c = cells[k]
+    val inside = (i - c.first + 0.5 + (hour - hours[i].rawTime.hour)) / c.size
+    return ((k + inside.coerceIn(0.0, 1.0)) / cells.size).toFloat()
+}
+
 /** La cellule de l'heure actuelle si les heures affichées sont celles d'aujourd'hui, sinon null (pour le petit point « maintenant »). */
 fun nowCellIndex(cells: List<TimeCell>, hours: List<HourlyUiModel>): Int? {
     val now = nowLocalDateTime()

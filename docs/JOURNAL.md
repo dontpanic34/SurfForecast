@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## Bande vent, houle, marée sous l'image ; pic retiré (1er janvier 2027)
+- Vue Nouveau : vent, houle et marée sortent de l'image et vont dans une bande à trois colonnes (`SceneBand.kt`), sous la 2D, la 3D et la Carte. Toucher le vent change d'unité, toucher la houle ouvre le détail sur l'image. Les blocs qu'on déplaçait sur la scène n'existent plus (ni « Remettre en place »).
+- Houle secondaire sans « 2nd », en violet, seulement quand elle compte. Marée : coefficient en pastille, chevron à côté de l'heure (haut : pleine mer, bas : basse mer), « dans 4 h 26 », les deux marées suivantes.
+- Lever et coucher : seule la part de jour de la case est dorée, et l'heure du soleil est écrite à sa place (chaque heure au milieu de sa case, comme le curseur).
+- Le pic de houle est retiré de l'encart Motivation ; les planches ne reviennent pas.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis ; vu sur la version web à 412 et 360 px avec vent, rafales et houle secondaire simulés. Pas vu : téléphone, 3D, très grand texte.
+
 ## Bretagne : MF-WAM seul pour la houle jusqu'à J+3 (1er janvier 2027)
 - Accord du propriétaire (« Oui intègre »). Aux spots des côtes bretonnes (`isBrittanyCoast` : 113 spots), Surflog prend MF-WAM seul jusqu'à J+3, puis revient à la moyenne ordinaire sur un jour. Même calcul sur la page du spot, les listes et la carte. Ailleurs, le vent et un modèle choisi à la main ne changent pas.
 - Mesure (décembre 2025 à décembre 2026, 4 bouées au large) : erreur à J+1 de 23 cm contre 27, à J+3 de 27 contre 29. Par grosse mer à J+2 et J+3, la moyenne faisait un peu mieux (environ 5 cm).

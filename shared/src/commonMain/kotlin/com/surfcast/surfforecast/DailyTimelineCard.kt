@@ -200,25 +200,9 @@ fun DailyTimelineCard(
         val solo = if (noCam) Scene3D.solo else null
         SceneTheme {
             Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                // Le pic de houle de la semaine, à droite de la phrase. Changer de jour remet d'abord son heure par défaut :
-                // l'heure voulue est reposée ensuite.
-                val clockNow = nowLocalDateTime()
-                val peak = remember(groupedByDate, clockNow.date, clockNow.hour) { swellPeak(groupedByDate.values.flatten(), clockNow) }
-                var wanted by remember { mutableStateOf<HourlyUiModel?>(null) }
-                val selectDay by rememberUpdatedState(onSelectDate)
-                val selectHour by rememberUpdatedState(onHourSelected)
-                LaunchedEffect(wanted, selectedDate, hour.rawTime) {
-                    val w = wanted ?: return@LaunchedEffect
-                    when {
-                        selectedDate != w.rawTime.date && selectDay != null -> { selectDay?.invoke(w.rawTime.date); selectHour(w) }
-                        hour.rawTime != w.rawTime -> selectHour(w)
-                        else -> wanted = null
-                    }
-                }
                 Day3DPhraseCard(
                     hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, motivationLabel != null, onMotivationSelect,
-                    onModels = { showVoices = true },
-                    peak = peak?.let { p -> PeakLabel(p, clockNow, selected = p.rawTime == hour.rawTime) { wanted = p } }
+                    onModels = { showVoices = true }
                 )
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,

@@ -20,38 +20,6 @@ class NouveauVueTest {
         assertEquals(null, currentHourOf(hours, LocalDateTime(2027, 1, 2, 9, 0)))
     }
 
-    private val nine = LocalDateTime(2027, 1, 1, 9, 0)
-
-    @Test
-    fun lePicEstLaPlusGrosseTailleApresUneMontee() {
-        val hours = listOf(hour(9, 1.3), hour(19, 4.2, day = 4), hour(12, 2.0, day = 2), hour(12, 3.0, day = 6))
-        assertEquals(4.2, swellPeak(hours, nine)?.shownHeight)
-        // Au-delà de sept jours, ou avant maintenant : ignoré.
-        assertEquals(2.0, swellPeak(listOf(hour(8, 5.0), hour(9, 1.0), hour(10, 2.0), hour(9, 6.0, day = 8)), nine)?.shownHeight)
-    }
-
-    @Test
-    fun houleQuiBaisseOuPlatePasDePic() {
-        assertEquals(null, swellPeak(listOf(hour(9, 3.6), hour(12, 2.0), hour(12, 1.0, day = 3)), nine))
-        assertEquals(null, swellPeak(listOf(hour(9, 1.5), hour(12, 1.6)), nine))
-        assertEquals(null, swellPeak(emptyList(), nine))
-    }
-
-    @Test
-    fun uneRemonteeApresLaBaisseEstUnPicMemeSousLaTailleDuMoment() {
-        val hours = listOf(hour(9, 4.0), hour(9, 1.0, day = 3), hour(9, 2.5, day = 5))
-        assertEquals(2.5, swellPeak(hours, nine)?.shownHeight)
-    }
-
-    @Test
-    fun quandTombeLePic() {
-        assertEquals("dans 2 h", peakWhen(LocalDateTime(2027, 1, 1, 11, 0), nine))
-        assertEquals("auj. 19 h", peakWhen(LocalDateTime(2027, 1, 1, 19, 0), nine))
-        assertEquals("dem. 7 h", peakWhen(LocalDateTime(2027, 1, 2, 7, 0), nine))
-        assertEquals("ven. 19 h", peakWhen(LocalDateTime(2027, 1, 8, 19, 0), nine))
-        assertEquals("dans 2 h", peakWhen(LocalDateTime(2027, 1, 2, 1, 0), LocalDateTime(2027, 1, 1, 23, 0)))
-    }
-
     private fun session(board: Long, minutes: Int) = SurfSessionWithRelations(
         SurfSession(id = board * 1000 + minutes, startTime = 0, endTime = minutes * 60_000L, microSpotId = 1, quiverId = board, conditionId = 1, rating = 3),
         MicroSpot(1, "Montalivet", "Plage"),
@@ -88,4 +56,27 @@ class NouveauVueTest {
         val west = MapFrameGeo(clampSceneMap(start.copy(x = 0.0), w, h), w, h)
         assertTrue(abs(west.lon(0f) + 44.0) < 0.01)
     }
+
+    @Test
+    fun laProchaineMareeEtLesDeuxSuivantes() {
+        val day = listOf(TideMark(7.2f, true), TideMark(1f, false), TideMark(13.4f, false), TideMark(19.6f, true))
+        assertEquals(listOf(13.4f, 19.6f), nextTides(day, 9f).take(2).map { it.hour })
+        // Après la dernière connue : environ 6 h 12 plus tard, haute et basse en alternance.
+        val late = nextTides(day, 20f)
+        assertEquals(3, late.size)
+        assertEquals(listOf(false, true, false), late.map { it.high })
+        assertTrue(abs(late.first().hour - 25.81f) < 0.01f)
+        assertEquals(emptyList(), nextTides(emptyList(), 9f))
+    }
+
+    @Test
+    fun leLeverTombeASaMinuteDansLaCaseDeSonHeure() {
+        val hours = (0..23).map { hour(it) }
+        val cells = hours.indices.map { TimeCell(it, it, false) }
+        // « 9 h » est au milieu de sa case : 8 h 43 y tombe un peu après le début (8 h 30).
+        assertTrue(abs(midFraction(cells, hours, 9.0) * 24 - 9.5f) < 0.001f)
+        assertTrue(abs(midFraction(cells, hours, 8 + 43 / 60.0) * 24 - (9 + 13 / 60f)) < 0.001f)
+        assertTrue(abs(midFraction(cells, hours, 17.5) * 24 - 18f) < 0.001f)
+    }
+
 }

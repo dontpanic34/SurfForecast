@@ -188,9 +188,9 @@ internal fun SceneMap(spotName: String, site: ForecastSite?, time: LocalDateTime
                 drawCircle(Color(0xFFFFD21F), 6.dp.toPx(), at)
                 drawCircle(Color(0xFF08141C), 6.dp.toPx(), at, style = Stroke(2.5.dp.toPx()))
             }
-            // Deux voiles pour que le titre et les chiffres du bas se lisent sur les couleurs.
+            // Deux voiles pour que le titre et les sources se lisent sur les couleurs.
             drawRect(Brush.verticalGradient(listOf(Color(0xC006131C), Color.Transparent), 0f, 92.dp.toPx()), size = Size(size.width, 92.dp.toPx()))
-            val low = 118.dp.toPx()
+            val low = 26.dp.toPx()
             drawRect(
                 Brush.verticalGradient(0f to Color.Transparent, .55f to Color(0xD906131C), 1f to Color(0xD906131C), startY = size.height - low, endY = size.height),
                 Offset(0f, size.height - low), Size(size.width, low)
@@ -215,7 +215,7 @@ private const val LABEL_CELL = 110f
 
 /**
  * Les chiffres des contours, un par ligne et par case de la carte (pour qu'ils ne sautent pas quand on la déplace), en mer,
- * hors du titre, du choix de la vue, des chiffres du bas et du point du spot, jamais les uns sur les autres.
+ * hors du titre, du choix de la vue, des sources et du point du spot, jamais les uns sur les autres.
  */
 internal fun sceneMapLabels(field: MapField, spotX: Float?, spotY: Float?): List<MapLabel> {
     val geo = field.geo
@@ -237,7 +237,7 @@ internal fun sceneMapLabels(field: MapField, spotX: Float?, spotY: Float?): List
     for ((_, label) in best.values.sortedBy { it.first }) {
         val x = label.x
         val y = label.y
-        val free = x > 18 && x < geo.w - 18 && y > 12 && y < geo.h - 112 &&
+        val free = x > 18 && x < geo.w - 18 && y > 12 && y < geo.h - 24 &&
             !(x < 190 && y < 40) && !(x > geo.w - 165 && y < 44) &&
             (spotX == null || spotY == null || hypot(x - spotX, y - spotY) > 30) &&
             field.isSea(x, y) && placed.none { hypot(it.x - x, it.y - y) < 62 }

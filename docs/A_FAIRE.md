@@ -18,10 +18,9 @@
 - Au prochain APK, sur téléphone : barre de lecture (accueil, page webcam, plein écran), toucher l'image, glissement sur la plage de jour, passage à GoSurf quand Viewsurf est en panne.
 - À vérifier un jour : la vue « Surf club » de Lacanau montre en fait la vidéo « Plage Centrale » de Viewsurf (`?i=` 2696 ; la vue Surf Club est la 2694).
 
-## Vue « Carte » et pic (1er janvier 2027)
-- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, pic avec très grand texte).
-- À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, rien quand il n'y a pas de pic).
-- À décider : garder le volume conseillé de « Mon matériel » et les planches des pros de « Aller plus loin » ?
+## Vue « Carte » et bande sous l'image (1er janvier 2027)
+- Codées sur `claude/refonte` : à voir sur téléphone à la prochaine APK (glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, bande avec très grand texte, détail de la houle en 3D).
+- À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, bande sous la Carte aussi).
 
 ## Réglage « Modèle » (1er janvier 2027)
 - À voir sur téléphone à la prochaine APK (le widget aussi : il lit le même réglage, pas vu).

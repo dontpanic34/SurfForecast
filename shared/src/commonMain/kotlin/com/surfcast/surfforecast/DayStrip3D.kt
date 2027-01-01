@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
@@ -140,7 +141,7 @@ internal fun DayStrip3D(
                     ch.consume()
                 }
             }
-            if (!locked) { Scene3D.editing = null; pick(down.position.x); return@awaitEachGesture }
+            if (!locked) { pick(down.position.x); return@awaitEachGesture }
             val quick = until - down.uptimeMillis <= FLICK_MS
             val to = when {
                 from >= 22 && quick && total.x > reach -> d + 1
@@ -290,12 +291,19 @@ internal fun DayStrip3D(
                 val x = xOf(i.toFloat())
                 val d = day
                 val hour = d.hours[c.first].rawTime.hour
-                var tone = t.night
-                if (!c.isBlock && hour + 0.5f > d.sunrise && hour - 0.5f < d.sunset) {
-                    val light = sin(PI * ((hour - d.sunrise) / (d.sunset - d.sunrise)).coerceIn(0f, 1f)).toFloat()
-                    tone = androidx.compose.ui.graphics.lerp(if (t.light) Color(0xFFE0D6B4) else Color(0xFF463E2D), if (t.light) Color(0xFFF0B020) else Color(0xFFFFC452), light.coerceIn(0f, 1f))
+                val left = x - cellW / 2 + gap / 2
+                drawRoundRect(t.night, Offset(left, barY), Size(cellW - gap, barH), round)
+                // La case va de h - 30 min à h + 30 min : seule sa part de jour est dorée, à la minute.
+                val from = max(hour - 0.5f, d.sunrise)
+                val to = min(hour + 0.5f, d.sunset)
+                if (!c.isBlock && to > from) {
+                    val light = sin(PI * (((from + to) / 2 - d.sunrise) / (d.sunset - d.sunrise)).coerceIn(0f, 1f)).toFloat()
+                    val gold = androidx.compose.ui.graphics.lerp(if (t.light) Color(0xFFE0D6B4) else Color(0xFF463E2D), if (t.light) Color(0xFFF0B020) else Color(0xFFFFC452), 0.35f + 0.65f * light.coerceIn(0f, 1f))
+                    val shape = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(left, barY, left + cellW - gap, barY + barH, round)) }
+                    clipPath(shape) {
+                        drawRect(gold, Offset(x + (from - hour) * cellW, barY), Size(max((to - from) * cellW, 1.5.dp.toPx()), barH))
+                    }
                 }
-                drawRoundRect(tone, Offset(x - cellW / 2 + gap / 2, barY), Size(cellW - gap, barH), round)
             }
             // Sous les cases : l'heure choisie passe devant tout, puis le lever et le coucher (à leur place, en doré), puis les heures rondes.
             val lay = measurer.measure("${shown.rawTime.hour} h", TextStyle(color = if (t.light) Color.White else Color(0xFF08141F), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false)
@@ -307,7 +315,7 @@ internal fun DayStrip3D(
                     val text = measurer.measure(
                         "${sunTime.hour} h ${sunTime.minute.toString().padStart(2, '0')}", TextStyle(color = if (t.light) Color(0xFF8A6200) else SUN_GOLD, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false
                     )
-                    val at = timeFraction(day.cells, day.hours, sunTime.hour + sunTime.minute / 60.0) * w
+                    val at = midFraction(day.cells, day.hours, sunTime.hour + sunTime.minute / 60.0) * w
                     labels += StripLabel(text, (at - text.size.width / 2f).coerceIn(0f, w - text.size.width), 1)
                 }
             }

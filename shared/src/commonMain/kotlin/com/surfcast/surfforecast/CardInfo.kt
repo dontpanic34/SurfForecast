@@ -211,7 +211,7 @@ private fun CardGuideSettings(key: String) {
                 }
                 // Fond 3D : les hauteurs se règlent avec les poignées à l'écran ; ici, seulement le retour aux tailles de départ.
                 if (Scene3D.active) {
-                    SettingsRow("Valeurs par défaut", icon = SettingsIcons.Tune, chevron = false) { Scene3D.resetItems(); Scene3D.resetSizes() }
+                    SettingsRow("Valeurs par défaut", icon = SettingsIcons.Tune, chevron = false) { Scene3D.resetSizes() }
                 } else {
                 GearSlider("Hauteur de l'encart", "${SkyGraphSettings.dayPct} %", SkyGraphSettings.dayPct.toFloat(), 25f..70f) { SkyGraphSettings.setDay(it.toInt()) }
                 SettingsDivider()
