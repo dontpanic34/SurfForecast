@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Fusion d'`unified` dans la refonte (1er janvier 2027)
+- Les 8 commits de spots d'`unified` sont fusionnés dans `claude/refonte` ; leur contenu y était déjà (`SurfSpotsData.kt` identique), le code ne change pas.
+- État : sur `claude/refonte`. `unified` n'est pas mis à jour (l'APK attend l'accord direct du propriétaire), rien en ligne.
+
 ## Tout sur un écran, bande plus basse, bouée sur la webcam (1er janvier 2027)
 - La bande vent, houle, marée descend à environ 79 dp, sans rien retirer.
 - Vue Nouveau : la page tient sur un écran sans défiler ; l'image prend la place restante, et sur un écran bas les courbes et la webcam rapetissent (`fitSizes` dans `Scene3D.kt`).
