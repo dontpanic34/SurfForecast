@@ -116,7 +116,7 @@ object WhereToSurf {
         if (day.size < 6) return null
         val score = dayQualityScore(day, spot.facing, NEUTRAL_LEVEL, null) ?: return null
         val bestHour = day.maxByOrNull { calculateSlotRating(it, spot.facing, NEUTRAL_LEVEL, bandShift = 0).score } ?: return null
-        return SpotDay(spot, score, starsForScore(score, 0), bestHour.waveHeight, bestHour.wavePeriod, windFeelKmh(bestHour), bestHour.windDirectionStr, bestHour)
+        return SpotDay(spot, score, starsForScore(score, 0), bestHour.shownHeight, bestHour.wavePeriod, windFeelKmh(bestHour), bestHour.windDirectionStr, bestHour)
     }
 
     /**
@@ -138,7 +138,7 @@ object WhereToSurf {
                 scans.mapNotNull { (spot, hrs) ->
                     val hour = hrs.firstOrNull { it.rawTime.date == date && it.rawTime.hour == h } ?: return@mapNotNull null
                     val rating = calculateSlotRating(hour, spot.facing, NEUTRAL_LEVEL, bandShift = 0)
-                    if (rating.tooBig) null else HourPick(h, spot, rating.score, hour.waveHeight)
+                    if (rating.tooBig) null else HourPick(h, spot, rating.score, hour.shownHeight)
                 }.maxByOrNull { it.score }
             }
             DayPick(date, here, best, worth, perSpot.take(5), hours, home?.let { (spot, hrs) -> spotDay(spot, hrs, date) })
@@ -158,8 +158,10 @@ object WhereToSurf {
         val swell = h?.let { swellSide(it.waveDirection.toDouble(), day.spot.facing) }
         val wind = h?.let { windCategoryFor(it.windDirectionStr, day.spot.facing) } ?: "side"
         return buildString {
+            append(h?.approxMark().orEmpty())
             append(formatDecimal(day.heightM, 1).replace('.', ','))
-            append(" m à ${day.periodS.roundToInt()} s")
+            append(if (h != null && h.shoreHeight == null) " m " + tr("large") else " m")
+            append(" à ${day.periodS.roundToInt()} s")
             if (swell != null) append(" $swell")
             append(", vent $wind ${day.windKmh} km/h")
         }

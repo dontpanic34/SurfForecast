@@ -83,8 +83,8 @@ private fun ModelCard(model: String, preview: ModelPreview?, day: Int, isWave: B
         val line: String? = when {
             preview == null -> "Chargement des valeurs de chaque modèle…"
             isWave -> preview.waves[model]?.get(day)?.let { w ->
-                val own = comma(w.height) + " m" + (if (w.period > 0) " · ${w.period.roundToInt()} s" else "")
-                val others = preview.waves.filterKeys { it != model }.mapNotNull { it.value[day]?.height }
+                val own = comma(w.shown) + " m" + (if (w.period > 0) " · ${w.period.roundToInt()} s" else "")
+                val others = preview.waves.filterKeys { it != model }.mapNotNull { it.value[day]?.shown }
                 "$when_ : $own" + rangeOf(others, { comma(it) }, " m")
             }
             else -> preview.winds[model]?.get(day)?.let { w ->

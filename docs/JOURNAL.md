@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## La même taille au bord partout (1er janvier 2027)
+- Taille au bord sur : favoris en haut, page Spots (lignes, pics, gestion des favoris), tuiles et carte de région, « Où surfer ? », carnet (liste, bilan, saisie, comparaison), historique des prévisions, « Tu as surfé ? », phrases du jour et de la nuit, explorateur des modèles, page des sources, ligne horaire, bande webcam, encart « Maintenant », « Ce que ça donne au bord », widget Android. Aucune notification ne montre de taille.
+- « Large X m » : seulement sur la page de la vue, sous la taille au bord (Nouveau et Classique, dont l'encart « Maintenant »).
+- Spot sans part sûre : chiffre du large avec le petit mot « large ». Une tuile de région ne mélange jamais les deux sortes. Widget : pas de mot « large ».
+- Carnet : colonne `shoreHeight` en plus (base en version 7), vide pour les anciennes sessions, qui gardent leur chiffre marqué « large ». La valeur du large ne change pas.
+- Pour que le chiffre soit le même, les listes et « Où surfer ? » demandent maintenant les mêmes modèles de houle que l'accueil, et chaque spot a sa propre houle. Open-Meteo : nombre d'appels inchangé, aucun champ nouveau ; mais l'appel de houle des listes pèse environ trois fois plus (trois modèles), et des spots à moins de 3 km comptent chacun comme un point.
+- Restent sur la houle du large : les notes, les fiches du banc.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 px (Nouveau et Classique). Pas vu : widget, migration de la base sur un appareil, téléphone.
+
 ## Tempête : la mer totale quand la houle seule s'effondre (1er janvier 2027)
 - Défaut : le modèle de Météo-France range presque toute la mer de tempête en « mer du vent ». Montalivet, 1er janvier, 12 h UTC : houle 0,72 m pour 4,76 m de mer ; « Large » et les notes s'effondraient. Corrigé dans la prévision, le jour passé, la carte, la page Spots et « Où surfer ? » (règle : `DECISIONS.md`).
 - Ce jour-là, MF-WAM passe à 3,44 m à 6 h (au lieu de 2,68), 4,76 à 12 h (au lieu de 0,72) ; 18 h ne change pas (4,74). À l'écran, c'est la moyenne avec ECMWF, qui donnait déjà la mer totale (6,7 m à 12 h) : 5,7 m au lieu de 3,7.

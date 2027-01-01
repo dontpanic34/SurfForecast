@@ -54,7 +54,13 @@ class OffshoreSeaTest {
     """.trimIndent()
 
     private fun repository(marine: (String?) -> String) = SurfRepository(HttpClient(MockEngine { request ->
-        val body = if (request.url.host == "marine-api.open-meteo.com") marine(request.url.parameters["models"]) else weather
+        val models = request.url.parameters["models"]
+        val body = when {
+            request.url.host != "marine-api.open-meteo.com" -> weather
+            // Plusieurs modèles dans une demande : Open-Meteo suffixe chaque variable. Ici seul MF-WAM a des données.
+            models != null && "," in models -> marine(models).replace(Regex("\"((?:wave|swell|wind_wave|secondary_swell)_[a-z_]+)\":"), "\"$1_meteofrance_wave\":")
+            else -> marine(models)
+        }
         respond(body, headers = headersOf(HttpHeaders.ContentType, "application/json"))
     }))
 

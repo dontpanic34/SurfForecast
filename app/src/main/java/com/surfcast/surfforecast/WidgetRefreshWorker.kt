@@ -41,7 +41,7 @@ class WidgetRefreshWorker(
 
             val repository = SurfRepository()
             val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
-            val forecast = MyPeaks.adjust(spotName, forecastResult.hourly)
+            val forecast = ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, forecastResult.hourly))
             val grouped = forecast.groupBy { it.rawTime.date }
 
             val fromDate = grouped.keys.minOrNull()?.toString() ?: nowLocalDateTime().date.toString()

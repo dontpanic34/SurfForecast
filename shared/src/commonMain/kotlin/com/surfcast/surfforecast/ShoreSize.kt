@@ -70,8 +70,19 @@ object ShoreSize {
         val part = parts[spotName] ?: return hours
         return hours.map { h ->
             val sea = h.sea ?: return@map h
-            h.copy(shoreHeight = height(spotName, sea, h.wavePeriod), shoreDike = part.dike)
+            h.copy(
+                shoreHeight = height(spotName, sea, h.wavePeriod), shoreDike = part.dike,
+                waveVoices = h.waveVoices.map { v -> v.copy(shore = v.sea?.let { height(spotName, it, v.period) }) }
+            )
         }
+    }
+
+    /** Les annonces de chaque modèle (page des sources), ramenées au bord du spot. */
+    fun apply(spotName: String, preview: ModelPreview): ModelPreview {
+        if (spotName !in parts) return preview
+        return preview.copy(waves = preview.waves.mapValues { (_, days) ->
+            days.mapValues { (_, w) -> w.copy(shore = w.sea?.let { height(spotName, it, w.period) }) }
+        })
     }
 
     /** À partir de J+4, la taille au bord est moins sûre : un « ≈ » le dit. */

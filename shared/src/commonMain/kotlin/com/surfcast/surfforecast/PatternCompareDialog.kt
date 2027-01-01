@@ -110,8 +110,8 @@ fun PatternCompareDialog(
                 Spacer6()
                 CompareRow(
                     tr("Houle"), swellGap,
-                    "${formatDecimal(f.waveHeight, 1).replace('.', ',')} m · ${f.wavePeriod.roundToInt()} s", "${f.energyKj} kJ",
-                    "${formatDecimal(c.waveHeight, 1).replace('.', ',')} m · ${c.wavePeriod.roundToInt()} s", "${c.energyKj} kJ"
+                    "${formatDecimal(f.shownHeight, 1).replace('.', ',')} m${if (f.shoreHeight == null) " " + tr("large") else ""} · ${f.wavePeriod.roundToInt()} s", "${f.energyKj} kJ",
+                    "${formatDecimal(c.shownHeight, 1).replace('.', ',')} m${if (c.shoreHeight == null) " " + tr("large") else ""} · ${c.wavePeriod.roundToInt()} s", "${c.energyKj} kJ"
                 )
                 Spacer6()
                 CompareRow(

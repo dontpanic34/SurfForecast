@@ -79,6 +79,7 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo"),
     "Au bord" to t("At the beach", "Am Strand", "Aan het strand", "En la orilla"),
     "Large" to t("Offshore", "Draußen", "Op zee", "Mar adentro"),
+    "large" to t("offshore", "draußen", "op zee", "mar adentro"),
     "Abri du port non compté" to t("Harbour shelter not counted", "Hafenschutz nicht berücksichtigt", "Beschutting haven niet meegerekend", "Abrigo del puerto no incluido"),
     "La taille des séries devant la plage, spot par spot, apprise sur le modèle côtier WAVEWATCH III de Météo-France et du Shom. Une estimation : compter à peu près 20 % d'écart. Les notes restent calculées sur la houle du large." to
         t("Set size at the beach, spot by spot, learned from the Météo-France and Shom coastal WAVEWATCH III model. An estimate: expect about 20% error. Ratings are still computed on the offshore swell.",

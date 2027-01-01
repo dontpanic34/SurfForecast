@@ -76,7 +76,7 @@ class WhereToSurfTest {
         val good = spot("Propre", 270) to hours(1.8, 12.0, 270f, 8, "E")
         val d = WhereToSurf.analyse(300, mapOf(day to 1.0f), listOf(good)).days.single()
         val reason = WhereToSurf.reasonFor(d.best!!)
-        assertTrue(reason.startsWith("1,8 m à 12 s de face"), reason)
+        assertTrue(reason.startsWith("1,8 m large à 12 s de face"), reason)
         assertTrue(reason.contains("vent offshore"), reason)
         assertNotNull(d.best!!.bestHour)
     }

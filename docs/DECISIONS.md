@@ -11,6 +11,12 @@
 - Maquette A validée ; chaque spot a sa part (calée sur WAVEWATCH III), la même toute la semaine ; plus de multiplicateur par type de spot. Notes inchangées.
 - Vent de la carte, de la page Spots et de « Où surfer ? » : même calcul que l'écran principal.
 
+## 1er janvier 2027 : la même taille partout
+- Ses mots : « On affiche partout la même taille pour que ça soit crédible mais on met la taille au large visible seulement sur la page vue (sous la taille au bord) sinon ça va trop chargé de tout avoir partout ».
+- La taille au bord est la taille montrée sur tous les écrans. La taille au large ne s'écrit que sur la page de la vue (Nouveau et Classique), en petit dessous.
+- Spot sans part sûre : on n'invente rien, il garde le chiffre du large, avec un petit mot « large » dans les listes.
+- Notes et couleurs inchangées (houle du large). Carnet : la valeur du large reste enregistrée telle quelle ; la taille au bord s'ajoute à côté pour les nouvelles sessions, les anciennes gardent leur chiffre.
+
 ## Comment travailler avec le propriétaire
 - **Maquette d'abord** (HTML), puis validation du propriétaire, puis code. On ne code pas avant le « go » sur la maquette.
 - **Rien n'est mis en ligne sans « go » explicite.** « En ligne » veut dire le site ET l'appli (APK).

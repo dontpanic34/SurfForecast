@@ -203,10 +203,10 @@ internal fun RegionMapPage(
                 Box(
                     modifier = Modifier.anchor(ends[i] - 7f, labelY[i]).size(104.dp, 30.dp).clickable { onSpot(spot.name) }
                 ) {
-                    if (now != null) Text(
-                        heightText(now.heightM) + " m", style = ink.merge(TextStyle(fontSize = 13.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold)),
-                        modifier = Modifier.align(Alignment.TopStart).offset(y = (-2).dp)
-                    )
+                    if (now != null) Row(modifier = Modifier.align(Alignment.TopStart).offset(y = (-2).dp)) {
+                        Text(heightText(now.heightM) + " m", style = ink.merge(TextStyle(fontSize = 13.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold)), modifier = Modifier.alignByBaseline())
+                        if (now.offshore) Text(" " + tr("large"), style = ink.merge(TextStyle(fontSize = 9.5.sp, lineHeight = 14.sp)), modifier = Modifier.alignByBaseline())
+                    }
                 }
             }
           }

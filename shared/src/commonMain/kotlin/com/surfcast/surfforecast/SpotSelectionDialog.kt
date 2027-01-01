@@ -265,6 +265,15 @@ internal fun SpotStar(favorite: Boolean, onClick: () -> Unit, size: Dp = 20.dp, 
 
 internal fun heightText(heightM: Double): String = formatDecimal(heightM, 1).replace('.', ',')
 
+/** La taille d'un spot dans une liste ; « large » en petit quand c'est la houle du large (spot sans part sûre). */
+@Composable
+private fun ListHeight(now: SpotNow, modifier: Modifier = Modifier) {
+    Row(modifier = modifier) {
+        Text(heightText(now.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.alignByBaseline())
+        if (now.offshore) Text(" " + tr("large"), fontSize = 11.sp, color = Refonte.grise(), modifier = Modifier.alignByBaseline())
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SpotRow(name: String, favorite: Boolean, now: SpotNow?, onStar: (() -> Unit)?, onOpen: () -> Unit, onLong: (() -> Unit)? = null) {
@@ -274,7 +283,7 @@ private fun SpotRow(name: String, favorite: Boolean, now: SpotNow?, onStar: (() 
     ) {
         if (onStar != null) SpotStar(favorite, onStar) else Spacer(modifier = Modifier.width(8.dp))
         Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
-        if (now != null) Text(heightText(now.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.padding(horizontal = 8.dp))
+        if (now != null) ListHeight(now, Modifier.padding(horizontal = 8.dp))
         ChevronTrait(SettingsIcons.Chevron, Refonte.grise(), 16.dp)
     }
 }
@@ -298,7 +307,7 @@ private fun PeakRow(peak: MyPeak, favorite: Boolean, now: SpotNow?, onStar: () -
                 fontSize = 12.sp, color = Refonte.grise()
             )
         }
-        if (now != null) Text(heightText(now.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.padding(start = 8.dp))
+        if (now != null) ListHeight(now, Modifier.padding(start = 8.dp))
         Box {
             IconeAction(SettingsIcons.Bin, tr("Supprimer ce pic"), Refonte.grise()) { menu = true }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -321,7 +330,7 @@ private fun ManageFavorites(favorites: List<String>, spotNow: (String) -> SpotNo
                 Row(modifier = Modifier.fillMaxWidth().height(62.dp).padding(start = 3.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     SpotStar(true, { onStar(name) }, size = 24.dp)
                     Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
-                    spotNow(name)?.let { Text(heightText(it.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent()) }
+                    spotNow(name)?.let { ListHeight(it) }
                     Canvas(
                         modifier = Modifier.padding(start = 6.dp).size(40.dp).pointerInput(name) {
                             var moved = 0f
@@ -392,6 +401,7 @@ private fun CountryTabs(names: List<String>, selected: String, onSelect: (String
 private fun RegionTile(name: String, spots: List<SpotNow>, windUnit: String, chosen: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val wind = regionWind(spots)
     val waves = regionWaves(spots)
+    val offshore = regionPool(spots).any { it.offshore }
     Box(
         modifier = modifier.height(128.dp).fondCarte()
             .then(if (chosen) Modifier.border(BorderStroke(1.dp, Refonte.accent()), RoundedCornerShape(16.dp)) else Modifier)
@@ -421,6 +431,7 @@ private fun RegionTile(name: String, spots: List<SpotNow>, windUnit: String, cho
                     Row(modifier = Modifier.padding(top = 2.dp)) {
                         Text(heightText(height), fontSize = if (single) 30.sp else 24.sp, lineHeight = if (single) 32.sp else 26.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.alignByBaseline())
                         Text(if (single) " " + tr("m en moy.") else " m", fontSize = 13.sp, color = Refonte.grise(), modifier = Modifier.alignByBaseline())
+                        if (offshore) Text(" " + tr("large"), fontSize = 10.sp, color = Refonte.grise(), maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline())
                     }
                 }
             }

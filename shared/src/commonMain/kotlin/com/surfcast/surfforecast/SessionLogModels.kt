@@ -49,11 +49,16 @@ data class ConditionSnapshot(
     val forecastScore: Int? = null,
     // Prochaine marée après le milieu de la session : haute ou basse, et dans combien de minutes (null = session ancienne).
     val tideNextHigh: Boolean? = null,
-    val tideNextMin: Int? = null
+    val tideNextMin: Int? = null,
+    // Taille au bord relevée à côté de [waveHeight] (qui reste la houle du large) ; null = spot sans part sûre ou session ancienne.
+    val shoreHeight: Double? = null
 )
 
 /** Vrai si les conditions ont été relevées ; une session saisie à la main pour un jour sans prévision gardée n'en a pas (tout à zéro). */
 val ConditionSnapshot.hasConditions: Boolean get() = energyKj > 0 || waveHeight > 0.0
+
+/** La taille montrée d'une session : au bord si elle a été relevée, sinon la houle du large enregistrée. */
+val ConditionSnapshot.shownHeight: Double get() = shoreHeight ?: waveHeight
 
 @Serializable
 data class SurfSession(

@@ -8,7 +8,14 @@ import kotlinx.datetime.LocalTime
 // java.time remplacé par kotlinx-datetime pour compiler aussi sur iOS.
 
 /** La prévision d'un modèle pour une heure : hauteur (m) ou vent (km/h) dans [value], période (s) et direction (°, NaN = inconnue). */
-data class ModelVoice(val label: String, val value: Double, val period: Double = 0.0, val direction: Float = Float.NaN)
+data class ModelVoice(
+    val label: String, val value: Double, val period: Double = 0.0, val direction: Float = Float.NaN,
+    // Vagues seulement : la mer totale de ce modèle, et la taille au bord qu'elle donne au spot (null = spot sans part sûre).
+    val sea: SeaState? = null, val shore: Double? = null
+) {
+    /** Le chiffre montré : au bord quand on le connaît. */
+    val shown: Double get() = shore ?: value
+}
 
 data class HourlyUiModel(
     val timeFormatted: String,
@@ -179,7 +186,9 @@ internal fun waveConsensusWeights(leadHours: Double): DoubleArray {
 }
 
 /** Ce qu'un modèle de vagues annonce pour un moment : hauteur (m) et période (s). */
-data class PreviewWave(val height: Double, val period: Double)
+data class PreviewWave(val height: Double, val period: Double, val sea: SeaState? = null, val shore: Double? = null) {
+    val shown: Double get() = shore ?: height
+}
 
 /** Ce qu'un modèle de vent et de météo annonce pour un moment. */
 data class PreviewWind(val speedKmh: Int, val directionDeg: Int?, val temperature: Int?, val cloudCover: Int?, val rainMm: Double?)

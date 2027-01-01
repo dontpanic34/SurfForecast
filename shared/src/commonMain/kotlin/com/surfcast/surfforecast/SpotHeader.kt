@@ -328,6 +328,7 @@ private fun EveningLine(now: EveningConditions?, windUnit: String, color: Color,
             formatDecimal(hour.shownHeight, 1, ',') + " m", fontSize = (12.5f * k).sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold,
             maxLines = 1, softWrap = false, color = conditionBand(now.rating).textColor()
         )
+        if (hour.shoreHeight == null) Text(" " + tr("large"), fontSize = (8.5f * k).sp, lineHeight = 15.sp, maxLines = 1, softWrap = false, color = color.copy(alpha = 0.7f))
         val tint = windFeelColor(hour, now.facing, now.level)
         val angle = (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(hour.windDirectionStr)) + 180f) % 360f
         Canvas(modifier = Modifier.padding(horizontal = 3.dp * k).size(9.dp * k)) {

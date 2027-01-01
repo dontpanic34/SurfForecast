@@ -152,7 +152,7 @@ fun NowTideCard(
             val buoyLive = buoy?.let { b -> tr("bouée") + " " + formatDecimal(b.significantHeight, 1).replace('.', ',') + " m" + (b.period?.let { " · ${it.roundToInt()} s" }.orEmpty()) }
             val windLive = observed?.let { o -> tr("station") + " " + SurfUnitsHelper.formatWindValue(o.windKmh, windUnit) + " $unitSym" + (o.directionDeg?.let { " " + SurfUnitsHelper.formatCardinalFr(getCardinalDirection(it.toDouble())) }.orEmpty()) }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                NowTile("", "${formatDecimal(hourlyModel.waveHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f), live = buoyLive,
+                NowTile("", "${formatDecimal(hourlyModel.shownHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f), live = buoyLive,
                     onClick = if (buoy != null) ({ detail = if (detail == 1) 0 else 1 }) else null)
                 NowTile("", "$speed $unit $dirFr", Modifier.weight(1f), live = windLive,
                     onClick = if (observed != null) ({ detail = if (detail == 2) 0 else 2 }) else null)
@@ -176,7 +176,8 @@ fun NowTideCard(
             return@Column
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            NowTile(tr(if (hourlyModel.shoreHeight != null) "Au bord" else "Houle"), "${formatDecimal(hourlyModel.shownHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f))
+            NowTile(tr(if (hourlyModel.shoreHeight != null) "Au bord" else "Houle"), "${formatDecimal(hourlyModel.shownHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f),
+                sub = if (hourlyModel.shoreHeight != null) tr("Large") + " ${formatDecimal(hourlyModel.waveHeight, 1).replace('.', ',')} m" else null)
             NowTile(tr("Vent"), "$speed $unit $dirFr", Modifier.weight(1f))
             if (coef != null || next != null) {
                 NowTile(tr("Marée"), (if (next != null) (if (next.first) "▲ " else "▼ ") + next.second.replace(" h ", ":") else ""), Modifier.weight(1f), coef = coef)
@@ -212,7 +213,7 @@ internal fun cardinalWordFr(c: String): String {
 
 /** Une tuile de « Maintenant » : un titre discret et la donnée sur une seule ligne (pour la marée : point de couleur et coefficient, puis la prochaine marée). */
 @Composable
-private fun NowTile(title: String, value: String, modifier: Modifier = Modifier, coef: Int? = null, live: String? = null, onClick: (() -> Unit)? = null) {
+private fun NowTile(title: String, value: String, modifier: Modifier = Modifier, coef: Int? = null, live: String? = null, sub: String? = null, onClick: (() -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     Column(
         modifier = modifier.clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant.copy(alpha = 0.6f))
@@ -227,6 +228,8 @@ private fun NowTile(title: String, value: String, modifier: Modifier = Modifier,
             }
             Text(value, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface, maxLines = 1)
         }
+        // La taille au large, en petit sous la taille au bord (page de la vue seulement).
+        if (sub != null) Text(sub, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSurface.copy(alpha = 0.55f), maxLines = 1, softWrap = false)
         // La mesure en direct, en vert, avec sa source (« bouée … », « station … »).
         if (live != null) Text(live, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3FCB7E), maxLines = 1, softWrap = false)
     }

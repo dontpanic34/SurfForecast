@@ -532,13 +532,13 @@ fun MainScreen(
                                             hrs.maxOf { calculateSlotRating(it, idealSwellDirection, viewModel.surferLevel).let { r -> if (r.tooBig) -1 else r.score } }
                                         }
                                         if (slot >= 0 && !alreadyLogged && viewModel.surfedAskDismissed != target.toString() && bestTarget != null && bestTarget >= 40) {
-                                            val top = past!!.first.maxByOrNull { it.waveHeight }!!
+                                            val top = past!!.first.maxByOrNull { it.shownHeight }!!
                                             Column(
                                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)
                                                     .clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(12.dp),
                                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                                             ) {
-                                                Text((if (evening) tr("Aujourd'hui") else tr("Hier")) + ", ${state.spotName} · ${formatDecimal(top.waveHeight, 1).replace('.', ',')} m", fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.65f))
+                                                Text((if (evening) tr("Aujourd'hui") else tr("Hier")) + ", ${state.spotName} · ${formatDecimal(top.shownHeight, 1).replace('.', ',')} m", fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.65f))
                                                 Text("Tu as surfé ?", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor)
                                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     Text(

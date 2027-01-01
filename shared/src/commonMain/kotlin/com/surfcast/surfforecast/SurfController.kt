@@ -555,16 +555,19 @@ class SurfController(
         scope.launch {
             try {
                 // Par lots : les premiers spots s'affichent sans attendre les derniers.
-                // Les spots voisins partagent le même appel : chacun garde sa propre orientation pour la note.
+                // Les spots voisins partagent le vent (même appel), pas la houle : chacun a la sienne, comme à l'écran principal.
                 val groups = shareScanPoints(wanted.map { (name, spot) -> spot.copy(name = name) })
                 for (batch in groups.chunked(SPOT_SCAN_BATCH)) {
-                    val fetched = runCatching { repository.fetchRegionScan(batch.map { it[0].latitude to it[0].longitude }, days = 2, allWindModels = allWindModels) }.getOrNull()
-                    batch.forEachIndexed { i, group ->
+                    val members = batch.flatten()
+                    val fetched = runCatching {
+                        repository.fetchRegionScan(members.map { it.latitude to it.longitude }, days = 2, allWindModels = allWindModels, config = engineConfig, shareKm = SPOT_SHARE_KM)
+                    }.getOrNull()
+                    members.map { listOf(it) }.forEachIndexed { i, group ->
                         fetched?.getOrNull(i)?.let { hours ->
                             group.forEach {
                                 // Un relevé simple arrivé en retard n'écrase pas un relevé complet encore frais.
                                 if (!allWindModels && it.name in spotScansFull && spotScans[it.name]?.let { s -> nowMs - s.first <= SPOT_SCAN_MS } == true) return@forEach
-                                spotScans[it.name] = nowMs to MyPeaks.adjust(it.name, hours)
+                                spotScans[it.name] = nowMs to ShoreSize.apply(it.name, MyPeaks.adjust(it.name, hours))
                                 if (allWindModels) spotScansFull.add(it.name) else spotScansFull.remove(it.name)
                             }
                         }
@@ -753,7 +756,7 @@ class SurfController(
     fun loadModelPreview() {
         val spot = lastLoadedSpot ?: return
         if (modelPreview != null) return
-        scope.launch { modelPreview = runCatching { repository.fetchModelPreview(spot.latitude, spot.longitude, nowLocalDateTime().date) }.getOrNull() }
+        scope.launch { modelPreview = runCatching { ShoreSize.apply(spot.name, repository.fetchModelPreview(spot.latitude, spot.longitude, nowLocalDateTime().date)) }.getOrNull() }
     }
 
     /** Dernière mesure de la bouée de référence du spot affiché (null = pas de bouée proche ou pas de mesure). */
@@ -1067,9 +1070,9 @@ class SurfController(
         whereState = WhereState.Loading(radiusKm)
         whereJob = scope.launch {
             val spots = WhereToSurf.spotsAround(home.latitude, home.longitude, radiusKm, home.name).map { it.copy(facing = facingFor(it.name)) }
-            val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }, allWindModels = true) }.getOrNull()
+            val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }, allWindModels = true, config = engineConfig) }.getOrNull()
             ensureActive()
-            val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to it } }
+            val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to ShoreSize.apply(spot.name, it) } }
             if (scans.isEmpty() && spots.isNotEmpty()) {
                 whereState = WhereState.Failed("Pas de réseau : impossible de comparer les spots pour le moment.")
                 return@launch
@@ -1083,7 +1086,8 @@ class SurfController(
     /** Les conditions d'un jour passé que l'appli n'a pas gardées : cherchées chez Open-Meteo (spot du catalogue). */
     suspend fun fetchPastConditions(spotName: String, date: LocalDate): Pair<List<HourlyUiModel>, DailyTideInfo?>? {
         val spot = SurfDatabase.findSpotByName(spotName) ?: return null
-        return repository.fetchPastDay(spot.latitude, spot.longitude, date)
+        val past = repository.fetchPastDay(spot.latitude, spot.longitude, date) ?: return null
+        return ShoreSize.apply(spot.name, past.first) to past.second
     }
 
     fun pastConditions(spotName: String, date: LocalDate): Pair<List<HourlyUiModel>, DailyTideInfo?>? =
@@ -1173,6 +1177,7 @@ class SurfController(
             ) else ConditionSnapshot(
                 energyKj = hourlyModel.energyKj,
                 waveHeight = (hourlyModel.waveHeight * 100).roundToInt() / 100.0,
+                shoreHeight = hourlyModel.shoreHeight?.let { (it * 100).roundToInt() / 100.0 },
                 wavePeriod = (hourlyModel.wavePeriod * 10).roundToInt() / 10.0,
                 waveDirection = hourlyModel.waveDirection.roundToInt(),
                 // Le vent ressenti (rafales comprises), comme partout dans l'appli ; les sessions d'avant gardent le vent moyen.

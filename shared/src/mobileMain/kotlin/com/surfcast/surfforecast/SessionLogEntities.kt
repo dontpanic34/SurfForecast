@@ -46,7 +46,8 @@ data class ConditionSnapshotEntity(
     val tidePhase: String? = null,
     val forecastScore: Int? = null,
     val tideNextHigh: Boolean? = null,
-    val tideNextMin: Int? = null
+    val tideNextMin: Int? = null,
+    val shoreHeight: Double? = null
 )
 
 @Entity(
@@ -75,10 +76,10 @@ internal fun QuiverBoard.toEntity() = QuiverBoardEntity(id, model, family, lengt
 internal fun MicroSpotEntity.toModel() = MicroSpot(id, parentSpotName, name, tidePhase, minHeight, maxHeight, notes)
 internal fun MicroSpot.toEntity() = MicroSpotEntity(id, parentSpotName, name, tidePhase, minHeight, maxHeight, notes)
 internal fun ConditionSnapshotEntity.toModel() = ConditionSnapshot(
-    id, energyKj, waveHeight, wavePeriod, waveDirection, windSpeedKmh, windDirection, tideCoeff, isNearHighTide, tidePhase, forecastScore, tideNextHigh, tideNextMin
+    id, energyKj, waveHeight, wavePeriod, waveDirection, windSpeedKmh, windDirection, tideCoeff, isNearHighTide, tidePhase, forecastScore, tideNextHigh, tideNextMin, shoreHeight
 )
 internal fun ConditionSnapshot.toEntity() = ConditionSnapshotEntity(
-    id, energyKj, waveHeight, wavePeriod, waveDirection, windSpeedKmh, windDirection, tideCoeff, isNearHighTide, tidePhase, forecastScore, tideNextHigh, tideNextMin
+    id, energyKj, waveHeight, wavePeriod, waveDirection, windSpeedKmh, windDirection, tideCoeff, isNearHighTide, tidePhase, forecastScore, tideNextHigh, tideNextMin, shoreHeight
 )
 internal fun SurfSession.toEntity() = SurfSessionEntity(id, startTime, endTime, microSpotId, quiverId, conditionId, rating, comment, mediaUri)
 internal fun SurfSessionEntity.toModel() = SurfSession(

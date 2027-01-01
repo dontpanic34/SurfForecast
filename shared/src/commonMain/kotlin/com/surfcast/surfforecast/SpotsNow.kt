@@ -50,7 +50,9 @@ data class SpotNow(
     val windFrom: Float,
     val score: Int,
     val color: Color,
-    val windColor: Color
+    val windColor: Color,
+    /** Vrai pour un spot sans part sûre : [heightM] est alors la houle du large, et la liste le dit. */
+    val offshore: Boolean = false
 )
 
 internal fun spotNowFrom(hours: List<HourlyUiModel>, now: LocalDateTime, facing: Int?, level: String): SpotNow? {
@@ -61,7 +63,8 @@ internal fun spotNowFrom(hours: List<HourlyUiModel>, now: LocalDateTime, facing:
     val scoring = hoursWithWindMemory(shown.rawTime.date, grouped).firstOrNull { it.rawTime == shown.rawTime } ?: shown
     val rating = calculateSlotRating(scoring, facing, level, displayedWind = shown)
     return SpotNow(
-        heightM = shown.waveHeight,
+        heightM = shown.shownHeight,
+        offshore = shown.shoreHeight == null,
         windKmh = windFeelKmh(shown),
         windFrom = SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(shown.windDirectionStr)),
         score = if (rating.tooBig) -1 else rating.score,
@@ -80,13 +83,17 @@ internal fun compactFavorites(saved: List<String?>): List<String?> {
  * Les vagues d'une tuile de région : la plus petite et la plus grosse, chacune à la couleur de son spot ; si l'écart est
  * inférieur à 0,5 m, une seule vague à la moyenne, couleur du meilleur spot.
  */
-internal fun regionWaves(spots: List<SpotNow>): List<Pair<Double, Color>> {
-    if (spots.isEmpty()) return emptyList()
+internal fun regionWaves(all: List<SpotNow>): List<Pair<Double, Color>> {
+    if (all.isEmpty()) return emptyList()
+    val spots = regionPool(all)
     val low = spots.minBy { it.heightM }
     val high = spots.maxBy { it.heightM }
     return if (high.heightM - low.heightM < 0.5) listOf(spots.map { it.heightM }.average() to spots.maxBy { it.score }.color)
     else listOf(low.heightM to low.color, high.heightM to high.color)
 }
+
+/** Les spots dont la tuile montre les vagues : ceux qui ont une taille au bord ; à défaut, tous (au large). Jamais un mélange. */
+internal fun regionPool(spots: List<SpotNow>): List<SpotNow> = spots.filter { !it.offshore }.ifEmpty { spots }
 
 /** Le vent d'une région : celui du spot du milieu (ni le plus venté, ni le plus abrité). */
 internal fun regionWind(spots: List<SpotNow>): SpotNow? = spots.sortedBy { it.windKmh }.getOrNull(spots.size / 2)

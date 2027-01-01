@@ -36,7 +36,7 @@ fun sessionWindowSummary(hours: List<HourlyUiModel>, beachFacing: Int?, tidePhas
     val cat = hours.groupingBy { windCategoryFor(it.windDirectionStr, beachFacing) }.eachCount().maxByOrNull { it.value }?.key
     val windy = cat != null && windKmh >= 4
     return SessionWindow(
-        height = hours.map { it.waveHeight }.average(),
+        height = hours.map { it.shownHeight }.average(),
         period = hours.map { it.wavePeriod }.average().roundToInt(),
         wind = if (windy) tr(categoryWord(cat!!)) else tr("Pas de vent"),
         windStrength = if (windy) tr(strengthOf(windKmh)) else null,

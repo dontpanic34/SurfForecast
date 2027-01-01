@@ -168,8 +168,8 @@ fun ModelsExplorerDialog(
                         Text(tr("Pas de prévision pour ce jour."), fontSize = 13.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(vertical = 12.dp))
                     } else {
                         val waves = shown.waveVoices
-                        Header(tr("Houle"), waves.takeIf { it.size >= 2 }?.let { v -> tr("écart") + " " + formatDecimal(v.maxOf { it.value } - v.minOf { it.value }, 1).replace('.', ',') + " m" })
-                        if (waves.isEmpty()) Line(tr("Prévision"), formatDecimal(shown.waveHeight, 1).replace('.', ',') + " m")
+                        Header(tr(if (shown.shoreHeight != null) "Au bord" else "Houle"), waves.takeIf { it.size >= 2 }?.let { v -> tr("écart") + " " + formatDecimal(v.maxOf { it.shown } - v.minOf { it.shown }, 1).replace('.', ',') + " m" })
+                        if (waves.isEmpty()) Line(tr("Prévision"), formatDecimal(shown.shownHeight, 1).replace('.', ',') + " m")
                         // Les cinq modèles toujours dans le même ordre ; un modèle sans donnée à cette heure (EWAM au-delà de 3 jours et demi) : « — ».
                         val order = listOf("MF-WAM", "ECMWF", "GFS", "EWAM", "GWAM")
                         if (waves.isNotEmpty()) order.forEach { name ->
@@ -177,7 +177,7 @@ fun ModelsExplorerDialog(
                             if (v == null) Line(name, "—") else {
                                 val per = if (v.period > 0.0) " · ${v.period.roundToInt()} s" else ""
                                 val dir = if (!v.direction.isNaN()) " · ${SurfUnitsHelper.formatCardinalFr(getCardinalDirection(v.direction.toDouble()))}" else ""
-                                Line(name, "${formatDecimal(v.value, 1).replace('.', ',')} m$per$dir")
+                                Line(name, "${formatDecimal(v.shown, 1).replace('.', ',')} m$per$dir")
                             }
                         }
                         val winds = shown.windVoiceList

@@ -122,7 +122,7 @@ object WidgetDataCache {
         val fullIdx = forecast.indexOfFirst { it.rawTime == hourly.rawTime }
         val aheadHours = (1..3).mapNotNull { forecast.getOrNull(fullIdx + it) }
 
-        val (waveTrend, waveChangeHour) = trendAndChangeHour(hourly, aheadHours, forecast, fullIdx, 0.2) { it.waveHeight }
+        val (waveTrend, waveChangeHour) = trendAndChangeHour(hourly, aheadHours, forecast, fullIdx, 0.2) { it.shownHeight }
         val (periodTrend, periodChangeHour) = trendAndChangeHour(hourly, aheadHours, forecast, fullIdx, 1.5) { it.wavePeriod }
         val (windSpeedTrend, _) = trendAndChangeHour(hourly, aheadHours, forecast, fullIdx, 4.0) { windFeelKmh(it).toDouble() }
 
@@ -161,11 +161,11 @@ object WidgetDataCache {
             .minByOrNull { it.at }
 
         prefs.edit {
-            putFloat("widget_wave_height", hourly.waveHeight.toFloat())
+            putFloat("widget_wave_height", hourly.shownHeight.toFloat())
             putString("widget_wave_trend", waveTrend.name)
             if (waveChangeHour != null) {
                 putString("widget_wave_change_time", hhmm(waveChangeHour.rawTime))
-                putFloat("widget_wave_change_height", waveChangeHour.waveHeight.toFloat())
+                putFloat("widget_wave_change_height", waveChangeHour.shownHeight.toFloat())
             } else {
                 remove("widget_wave_change_time")
                 remove("widget_wave_change_height")

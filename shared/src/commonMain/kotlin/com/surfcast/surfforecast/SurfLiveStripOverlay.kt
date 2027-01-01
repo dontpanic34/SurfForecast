@@ -36,7 +36,7 @@ fun SurfLiveStripOverlay(
     val speedValue = SurfUnitsHelper.formatWindValue(effectiveWindKmh(hourlyModel), windUnit)
     val unitSymbol = SurfUnitsHelper.getWindUnitSymbol(windUnit)
 
-    val formattedH = "${formatDecimal(hourlyModel.waveHeight, 1)}m"
+    val formattedH = "${formatDecimal(hourlyModel.shownHeight, 1)}m"
     val periodSec = hourlyModel.wavePeriod.toInt()
     val tempVal = hourlyModel.feelsLike
 

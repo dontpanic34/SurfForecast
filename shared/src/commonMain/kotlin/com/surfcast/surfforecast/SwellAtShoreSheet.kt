@@ -62,7 +62,7 @@ private fun dec(v: Double): String = formatDecimal(v, 1).replace('.', ',')
 @Composable
 fun SwellAtShoreLine(spotName: String, hour: HourlyUiModel, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val result = SwellAtShoreCalc.compute(hour.waveHeight, hour.wavePeriod, ShoreSettings.typeFor(spotName))
+    val result = SwellAtShoreCalc.compute(hour.waveHeight, hour.wavePeriod, ShoreSettings.typeFor(spotName), hour.shoreHeight)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -98,7 +98,7 @@ fun SwellAtShoreSheet(spotName: String, hour: HourlyUiModel, onDismiss: () -> Un
 
     val hs = if (manual) manualHs else hour.waveHeight
     val t = if (manual) manualT else hour.wavePeriod
-    val r = SwellAtShoreCalc.compute(hs, t, type)
+    val r = SwellAtShoreCalc.compute(hs, t, type, if (manual) null else hour.shoreHeight)
     val hourLabel = "${hour.rawTime.hour} h"
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -153,7 +153,7 @@ fun SwellAtShoreSheet(spotName: String, hour: HourlyUiModel, onDismiss: () -> Un
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Pill(
-                            if (manual) "À la main · ${dec(hs)} m · ${t.roundToInt()} s" else "$hourLabel · ${dec(hs)} m · ${t.roundToInt()} s",
+                            if (manual) "À la main · ${dec(hs)} m · ${t.roundToInt()} s" else "$hourLabel · " + (if (hour.shoreHeight != null) tr("large") + " " else "") + "${dec(hs)} m · ${t.roundToInt()} s",
                             selected = false
                         ) {}
                         Spacer(Modifier.weight(1f))

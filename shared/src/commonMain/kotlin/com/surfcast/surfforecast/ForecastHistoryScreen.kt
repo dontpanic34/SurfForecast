@@ -169,7 +169,7 @@ private fun HistoryHourRow(h: ForecastHistoryStore.HourEntry) {
             modifier = Modifier.width(72.dp)
         )
         Text(
-            text = "${formatDecimal(h.waveHeight, 1)}m ${h.wavePeriod.toInt()}s ${h.waveDirection.toInt()}°",
+            text = "${formatDecimal(h.shoreHeight ?: h.waveHeight, 1)}m${if (h.shoreHeight == null) " " + tr("large") else ""} ${h.wavePeriod.toInt()}s ${h.waveDirection.toInt()}°",
             fontSize = 12.sp,
             color = colors.onSurface
         )

@@ -76,10 +76,11 @@ object SwellAtShoreCalc {
         else -> ShoreType.GENTLE
     }
 
-    fun compute(hs: Double, period: Double, type: ShoreType): SwellAtShore {
+    /** [series] : la taille au bord déjà connue pour ce spot ([ShoreSize]) ; elle remplace la formule, pour un même chiffre partout. */
+    fun compute(hs: Double, period: Double, type: ShoreType, series: Double? = null): SwellAtShore {
         val h = hs.coerceAtLeast(0.05)
         val t = period.coerceAtLeast(3.0)
-        val hb = komarGaughan(h, t) * calibration * type.sizeFactor
+        val hb = series ?: (komarGaughan(h, t) * calibration * type.sizeFactor)
         val l0 = G * t * t / (2 * PI)
         val iribarren = type.slope / sqrt(h / l0)
         val shape = when {

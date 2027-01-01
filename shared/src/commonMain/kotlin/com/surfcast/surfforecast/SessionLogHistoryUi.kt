@@ -320,7 +320,9 @@ private fun windDirectionName(cardinal: String): String = when (cardinal) {
 private fun BestCard(sessions: List<SurfSessionWithRelations>) {
     val good = sessions.filter { feelIndexOf(it.session.rating) in 3..5 && it.condition.hasConditions }
     if (good.isEmpty()) return
-    val heights = good.map { it.condition.waveHeight }
+    // Au bord seulement si toutes ces sessions l'ont : on ne mélange pas les deux mesures dans un même écart.
+    val allShore = good.all { it.condition.shoreHeight != null }
+    val heights = good.map { if (allShore) it.condition.shownHeight else it.condition.waveHeight }
     val periods = good.map { it.condition.wavePeriod.roundToInt() }
     val windDir = good.groupingBy { getCardinalDirection(it.condition.windDirection.toDouble()) }.eachCount().maxByOrNull { it.value }?.key
     val windAvg = good.map { it.condition.windSpeedKmh }.average().roundToInt()
@@ -334,6 +336,7 @@ private fun BestCard(sessions: List<SurfSessionWithRelations>) {
                 StatColumn(tr("Houle"), Modifier.weight(1f)) {
                     val low = dec(heights.min()); val high = dec(heights.max())
                     BigValue(if (low == high) low else "$low–$high", "m", 32)
+                    if (!allShore) Text(tr("large"), fontSize = 11.sp, color = Refonte.grise())
                     Text(
                         if (periods.min() == periods.max()) "${periods.min()} s" else "${periods.min()} " + tr("à") + " ${periods.max()} s",
                         fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte()
@@ -407,7 +410,7 @@ private fun SessionRecapCard(session: SurfSessionWithRelations, onEdit: () -> Un
             } else {
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     val swellDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.waveDirection.toDouble()))
-                    RecapColumn(dec(c.waveHeight) + " m", "${c.wavePeriod.roundToInt()} s", "$swellDir ${c.waveDirection}° · ${c.energyKj} kJ", Modifier.weight(1.12f))
+                    RecapColumn(dec(c.shownHeight) + " m", (if (c.shoreHeight == null) tr("large") + " · " else "") + "${c.wavePeriod.roundToInt()} s", "$swellDir ${c.waveDirection}° · ${c.energyKj} kJ", Modifier.weight(1.12f))
                     ColumnDivider(36)
                     val windDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.windDirection.toDouble()))
                     RecapColumn("$windDir ${c.windSpeedKmh}", "km/h", tr("vent"), Modifier.weight(0.9f))
