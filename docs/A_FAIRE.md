@@ -69,6 +69,7 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
   - Encart motivation (validé en maquette) : jusqu’à 3 planches avec leur jauge à la place des heures de soleil ; une phrase longue passe avant les planches. Lever et coucher écrits dans la bande dorée ; l’heure ronde qui les gêne disparaît. L’heure sélectionnée passe toujours devant : si elle gêne le lever ou le coucher, celui-ci s’efface.
   - Tes icônes partout (vue Nouveau refaite avec) : validé. Rien n’est codé.
   - Reste à maquetter : Où surfer, comparaison des niveaux du profil, visite guidée avec les favoris, formulaire de planche, sous-pages des réglages, thème clair.
+  - 1er janvier 2027 : niveaux, formulaire de planche, sous-pages des réglages et thème clair de la vue Nouveau maquettés (`refonte-suite/ecrans-restants/`, branche `claude/nuit-ecrans`), **en attente de son avis**.
   - **Où surfer : la présentation ne va pas, dossier à part, à voir ensuite.**
 
 ## Demandé le 31 décembre (rien de validé pour le code)

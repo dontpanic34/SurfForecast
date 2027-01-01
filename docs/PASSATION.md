@@ -2,6 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Refonte : écrans restants maquettés (1er janvier 2027)
+`docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, lire son `LISEZMOI.md` : choix, ce qui disparaît, cinq questions). Rien de validé, aucun code d'appli.
+
 ## Essai « fonds fins » (1er janvier 2027) : fini, décision attendue
 
 `docs/ESSAI_FONDS_FINS.md`, scripts `scripts/houle_fine/`, cartes `docs/maquettes/fonds/fins/`. Aucun code dans l'appli, pas d'APK. SWAN avec Litto3D et les digues, trois zones (Hossegor à Labenne, Anglet à Ilbarritz, Hendaye). **Contrôle principal raté** (La Gravière > La Piste dans 18 cas sur 54) ; La Sud freinée par le gouffre, pas par le port (chiffres refaits à la position confirmée, 43,65847 / -1,44353 ; rien de déplacé dans l'appli). Proposé : ne pas étendre aux autres ports. Attendre sa décision.
