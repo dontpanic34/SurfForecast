@@ -58,7 +58,7 @@ internal fun scenePhrase(h: HourlyUiModel, band: ScoreBand, why: String, beachFa
         why == "Bonne taille, vent propre" -> ""
         else -> { f = when { "très fort" in why -> 3; "un peu fort" in why || "dégrade" in why -> 1; "fort" in why -> 2; else -> 0 }; "vent" }
     }
-    val shore = SwellAtShoreCalc.compute(size, p, ShoreType.GENTLE).seriesHeight
+    val shore = h.shoreHeight ?: SwellAtShoreCalc.compute(size, p, ShoreType.GENTLE).seriesHeight
     val clean = calm || t == "offshore"
     val storm = g >= STORM_GUST
     val storms = h.weatherCode >= 95

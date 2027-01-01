@@ -501,7 +501,7 @@ private fun DailyTimelineBody(
 
                 // --- Courbe sur son fond météo ---
                 // Échelle fixe : seules les graduations changent (elles s'arrêtent à la houle la plus haute de la journée).
-                val rawMax = (hours.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(0.3)
+                val rawMax = (hours.maxOfOrNull { it.shownHeight } ?: 1.0).coerceAtLeast(0.3)
                 val gridValues = swellAxisGrid(rawMax)
                 // Part du graphique prise par l'eau, à la houle la plus haute de la journée ; au-dessus, c'est du ciel.
                 val waterF = swellAxisFraction(rawMax)
@@ -833,7 +833,7 @@ private fun WeekStrip3D(
     val days = groupedByDate.keys.filter { it >= today }.sorted().take(7)
     if (days.isEmpty()) return
     // La même heure que la semaine de l'affichage Avancé : la plus grosse des heures de jour, et sa période.
-    val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.waveHeight } }
+    val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.shownHeight } }
     val measurer = rememberTextMeasurer()
     val on = days.indexOf(selected)
     Box(modifier = Modifier.fillMaxWidth().repere("visite_semaine").clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
@@ -848,9 +848,9 @@ private fun WeekStrip3D(
         Column {
             Canvas(modifier = Modifier.fillMaxWidth().height(curveDp.dp)) {
                 val w = size.width / days.size
-                val top = peaks.maxOf { it?.waveHeight ?: 0.0 }.coerceAtLeast(0.5)
+                val top = peaks.maxOf { it?.shownHeight ?: 0.0 }.coerceAtLeast(0.5)
                 // L'échelle part de zéro : on voit d'un coup d'œil la différence entre 1,8 m et 4 m.
-                val pts = peaks.indices.map { Offset(w * (it + 0.5f), (curveDp - 22f).dp.toPx() - (curveDp - 42f).dp.toPx() * ((peaks[it]?.waveHeight ?: 0.0) / top).toFloat()) }
+                val pts = peaks.indices.map { Offset(w * (it + 0.5f), (curveDp - 22f).dp.toPx() - (curveDp - 42f).dp.toPx() * ((peaks[it]?.shownHeight ?: 0.0) / top).toFloat()) }
                 val all = listOf(Offset(0f, pts.first().y)) + pts + Offset(size.width, pts.last().y)
                 fun Path.seg(a: Offset, b: Offset) { val m = (a.x + b.x) / 2f; cubicTo(m, a.y, m, b.y, b.x, b.y) }
                 val fill = Path().apply { moveTo(0f, size.height); lineTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]); lineTo(size.width, size.height); close() }
@@ -864,7 +864,7 @@ private fun WeekStrip3D(
                 peaks.forEachIndexed { i, p ->
                     if (p == null) return@forEachIndexed
                     drawCircle(Color.White, (if (i == on) 4.5f else 2.3f).dp.toPx(), pts[i])
-                    put(formatDecimal(p.waveHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, Color.White)
+                    put(p.approxMark(today) + formatDecimal(p.shownHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, Color.White)
                     put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 15.dp.toPx(), 10f, Color(0xFFB7CCD8))
                 }
             }
@@ -919,7 +919,7 @@ private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, sel
         for (date in days) {
             val isSel = date == selected
             val hours = groupedByDate[date].orEmpty()
-            val height = (hours.filter { it.rawTime.hour in 7..20 }.ifEmpty { hours }).maxOfOrNull { it.waveHeight }
+            val height = (hours.filter { it.rawTime.hour in 7..20 }.ifEmpty { hours }).maxOfOrNull { it.shownHeight }
             Column(
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(9.dp))
                     .background(if (isSel) Color(0xFF93DCFF) else Color.Transparent)
@@ -1036,7 +1036,7 @@ private fun DailyCurveCanvas(
             drawLine(Color.White.copy(alpha = 0.60f), Offset(0f, y), Offset(size.width, y), strokeWidth = 1.2.dp.toPx(), pathEffect = dash)
         }
 
-        val pts = hours.map { Offset(xOf(it.rawTime.hour + 0.5f), yOf(it.waveHeight)) }
+        val pts = hours.map { Offset(xOf(it.rawTime.hour + 0.5f), yOf(it.shownHeight)) }
         if (pts.size >= 2) {
             // La courbe va d'un bord à l'autre de la fenêtre (lever − 0,5 h → coucher + 0,5 h) : on prolonge à plat le premier
             // et le dernier point jusqu'aux bords.
@@ -1177,7 +1177,7 @@ private fun DailyCurveCanvas(
             // La taille est au-dessus de la courbe (sur le ciel), la période dessous (sur l'eau).
             // Simple : la taille et la période sont déjà en gros au-dessus ; écrites ici, elles passaient sous le vent de l'heure choisie.
             if (!SkyGraphSettings.simpleView) {
-                haloText(formatDecimal(hourly.waveHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
+                haloText(formatDecimal(hourly.shownHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
                 haloText("${hourly.wavePeriod.roundToInt()} s", p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
             }
             if (SkyGraphSettings.simpleView) {
@@ -1428,18 +1428,19 @@ private fun SimpleHeader(
             // Houle
             Column(modifier = Modifier.weight(1f).clickable { dirOpen = !dirOpen }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(buildAnnotatedString {
-                    append(tr("Houle") + "  ")
+                    append(tr(if (hourly.shoreHeight != null) "Au bord" else "Houle") + "  ")
                     withStyle(SpanStyle(color = mute)) { append("${hourly.energyKj} kJ") }
                 }, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
                 // La flèche se pose en bas, au niveau de l'unité « m » (centrée, elle flottait plus haut que le « m »).
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(buildAnnotatedString {
-                        append(m1(hourly.waveHeight))
+                        append(m1(hourly.shownHeight))
                         withStyle(SpanStyle(fontSize = 14.sp)) { append(" m") }
                     }, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1)
                     Spacer(modifier = Modifier.width(3.dp))
                     Box(modifier = Modifier.padding(bottom = 6.dp)) { NavArrow(sky, (hourly.waveDirection.toFloat() + 180f) % 360f, 15.dp) }
                 }
+                if (hourly.shoreHeight != null) Text(tr("Large") + " " + m1(hourly.waveHeight) + " m", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
                 if (hasSecondary) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(m1(hourly.secondaryHeight) + " m", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = violet, maxLines = 1)
                     Spacer(modifier = Modifier.width(3.dp))

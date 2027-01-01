@@ -216,7 +216,7 @@ internal fun seaDayJson(
     val safeKey = key.filter { it.isLetterOrDigit() || it == ' ' || it == '-' }
     return buildString {
         append("{\"cle\":\"").append(safeKey).append("\",\"heure\":").append(selectedHour)
-        append(",\"h\":").append(serie { it.waveHeight.coerceIn(0.05, 12.0) })
+        append(",\"h\":").append(serie { it.shownHeight.coerceIn(0.05, 12.0) })
         append(",\"p\":").append(serie { it.wavePeriod.coerceIn(4.0, 22.0) })
         append(",\"wind\":").append(serie { windFeelKmh(it).toDouble() })
         append(",\"raf\":").append(serie { it.windGustKmh.toDouble() })

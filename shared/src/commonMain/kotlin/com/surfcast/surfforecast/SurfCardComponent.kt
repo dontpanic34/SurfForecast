@@ -51,7 +51,7 @@ fun SurfCardComponent(
     val surfaceColor = MaterialTheme.colorScheme.surface
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
     val primaryColor = MaterialTheme.colorScheme.primary
-    val maxWave = (allHoursOfDay.maxOfOrNull { it.waveHeight } ?: 1.5).coerceAtLeast(2.0)
+    val maxWave = (allHoursOfDay.maxOfOrNull { it.shownHeight } ?: 1.5).coerceAtLeast(2.0)
 
     // Remplace le Paint Android (non multiplateforme) : même taille, même graisse.
     val textMeasurer = rememberTextMeasurer()
@@ -66,20 +66,24 @@ fun SurfCardComponent(
     ) {
         Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
             CardControlsRow(
-                title = "Houle",
+                title = if (selectedHour.shoreHeight != null) "Au bord" else "Houle",
                 isCollapsed = isCollapsed,
                 onToggleCollapse = onToggleCollapse,
                 dragHandleModifier = dragHandleModifier,
-                summary = "${formatDecimal(selectedHour.waveHeight, 1).replace('.', ',')} m · ${selectedHour.wavePeriod.roundToInt()} s · " +
+                summary = "${formatDecimal(selectedHour.shownHeight, 1).replace('.', ',')} m · ${selectedHour.wavePeriod.roundToInt()} s · " +
                     "${SurfUnitsHelper.formatCardinalFr(getCardinalDirection(selectedHour.waveDirection.toDouble()))} ${selectedHour.waveDirection.roundToInt()}° · ${selectedHour.energyKj} kJ"
             )
             if (!isCollapsed) {
             Spacer(modifier = Modifier.height(2.dp))
             SwellLine(
-                height = selectedHour.waveHeight, period = selectedHour.wavePeriod, energyKj = selectedHour.energyKj,
+                height = selectedHour.shownHeight, period = selectedHour.wavePeriod, energyKj = selectedHour.energyKj,
                 direction = selectedHour.waveDirection, onSurfaceColor = onSurfaceColor, primaryColor = primaryColor, secondary = false, beachFacing = beachFacing,
                 chopHeight = selectedHour.windWaveHeight, // le clapot s'affiche toujours
                 mixedPeriods = if (seaIsMixed(selectedHour)) selectedHour.periodMin to selectedHour.periodMax else null
+            )
+            if (selectedHour.shoreHeight != null) Text(
+                (if (selectedHour.shoreDike) tr("Abri du port non compté") + " · " else "") + tr("Large") + " ${formatDecimal(selectedHour.waveHeight, 1).replace('.', ',')} m",
+                fontSize = 12.sp, fontWeight = FontWeight.Bold, color = onSurfaceColor.copy(alpha = 0.65f)
             )
             if (selectedHour.secondaryHeight >= 0.2 && selectedHour.secondaryPeriod >= 7.0) {
                 Spacer(modifier = Modifier.height(2.dp))
@@ -95,7 +99,7 @@ fun SurfCardComponent(
             CellBars(
                 hours = allHoursOfDay, sun = sun, selected = selectedHour, onHourSelected = onHourSelected,
                 maxValue = maxWave,
-                valueOf = { g -> g.map { it.waveHeight }.average() },
+                valueOf = { g -> g.map { it.shownHeight }.average() },
                 colorOf = { _, sel -> if (sel) primaryColor else primaryColor.copy(alpha = 0.78f) }
             )
             if (shoreSpotName != null && onOpenShore != null) {

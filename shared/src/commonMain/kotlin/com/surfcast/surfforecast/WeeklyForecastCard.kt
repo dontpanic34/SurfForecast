@@ -398,7 +398,7 @@ internal fun WeekAxisCanvas(allHourlyData: List<HourlyUiModel>, modifier: Modifi
     Canvas(modifier = modifier) {
         val padTop = 16.dp.toPx()
         val usableH = size.height - padTop - 16.dp.toPx()
-        val rawMax = (allHourlyData.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(0.3)
+        val rawMax = (allHourlyData.maxOfOrNull { it.shownHeight } ?: 1.0).coerceAtLeast(0.3)
         swellAxisGrid(rawMax).forEach { value ->
             val y = padTop + usableH * (1f - swellAxisFraction(value, SkyGraphSettings.waterWeekFraction))
             // Graduations DANS la courbe, collées à gauche : mêmes marges à gauche et à droite, comme le déroulé.
@@ -453,7 +453,7 @@ fun ContinuousWaveCanvas(
         val baseY = padTop + usableH
 
         // Échelle fixe : seules les graduations changent, elles s'arrêtent à la houle la plus haute de la semaine.
-        val rawMax = (allHourlyData.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(0.3)
+        val rawMax = (allHourlyData.maxOfOrNull { it.shownHeight } ?: 1.0).coerceAtLeast(0.3)
         val gridValues = swellAxisGrid(rawMax)
         gridValues.forEach { value ->
             val y = padTop + usableH * (1f - swellAxisFraction(value, SkyGraphSettings.waterWeekFraction))
@@ -480,7 +480,7 @@ fun ContinuousWaveCanvas(
 
         val stepX = plotW / (allHourlyData.size - 1).coerceAtLeast(1).toFloat()
         val points = allHourlyData.mapIndexed { index, item ->
-            Offset(plotLeft + index * stepX, padTop + usableH * (1f - swellAxisFraction(item.waveHeight, SkyGraphSettings.waterWeekFraction)))
+            Offset(plotLeft + index * stepX, padTop + usableH * (1f - swellAxisFraction(item.shownHeight, SkyGraphSettings.waterWeekFraction)))
         }
 
         val fillPath = Path().apply {
@@ -877,7 +877,7 @@ internal fun weekSkyScene(
     // Les nuages sont étalés sur le ciel, au-dessus de la houle la plus haute de la semaine.
     val padTop = 16f * density
     val usableH = size.height - 32f * density
-    val weekMaxWave = dates.flatMap { daylightHoursFor(it, groupedByDate, sunInfo) }.maxOfOrNull { it.waveHeight } ?: 1.0
+    val weekMaxWave = dates.flatMap { daylightHoursFor(it, groupedByDate, sunInfo) }.maxOfOrNull { it.shownHeight } ?: 1.0
     val waterline = padTop + usableH * (1f - swellAxisFraction(weekMaxWave.coerceAtLeast(0.3), SkyGraphSettings.waterWeekFraction))
     return SkyScene(
         left = 0f, right = size.width, top = top, bottom = bottom,

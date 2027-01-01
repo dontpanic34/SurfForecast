@@ -22,8 +22,8 @@ internal const val PRINT_BATH_SEA = 18.0
 /** La taille dessinée, en dixièmes de mètre : 0 (plat), puis de 5 à 35 par demi-mètre, d'après la hauteur au déferlement. */
 internal fun printSize(h: HourlyUiModel): Int {
     // « Plat » au même seuil que la phrase du jour.
-    if (h.waveHeight < 0.4) return 0
-    return ((breakingHeight(h.waveHeight, h.wavePeriod) * 2).roundToInt() * 5).coerceIn(5, 35)
+    if (h.shownHeight < 0.4) return 0
+    return (((h.shoreHeight ?: breakingHeight(h.waveHeight, h.wavePeriod)) * 2).roundToInt() * 5).coerceIn(5, 35)
 }
 
 /** Le plan d'eau dessiné, d'après la force ressentie et la direction du vent par rapport à la plage. */

@@ -638,7 +638,7 @@ class SurfController(
         favoriteHoursCache[spotName]?.takeIf { nowMs - it.first < LIVE_CACHE_MS }?.let { return it.second }
         val spot = SurfDatabase.findSpotByName(spotName) ?: return null
         return try {
-            MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly)
+            ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly))
                 .also { favoriteHoursCache[spotName] = nowMs to it }
         } catch (e: CancellationException) {
             throw e
@@ -658,7 +658,7 @@ class SurfController(
         liveConditionsCache[spotName]?.takeIf { nowMs - it.first < LIVE_CACHE_MS }?.let { return it.second }
         val spot = SurfDatabase.findSpotByName(spotName) ?: return null
         return try {
-            val forecast = MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly)
+            val forecast = ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly))
             val today = now.date
             val tides = try {
                 repository.getTides(spot.latitude, spot.longitude, today.toString(), today.plus(1, DateTimeUnit.DAY).toString()).dailyByDate
@@ -769,7 +769,7 @@ class SurfController(
             val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
             offlineSinceMillis = repository.staleSinceMillis
             // Un pic du téléphone : la houle du spot de référence, corrigée par le rapport des coefficients SWAN.
-            val forecast = MyPeaks.adjust(spot.name, forecastResult.hourly)
+            val forecast = ShoreSize.apply(spot.name, MyPeaks.adjust(spot.name, forecastResult.hourly))
             val grouped = forecast.groupBy { it.rawTime.date }
 
             val summaries = grouped.mapValues { (_, hours) ->

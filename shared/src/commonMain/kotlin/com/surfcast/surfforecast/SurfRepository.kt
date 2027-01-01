@@ -227,7 +227,9 @@ class SurfRepository(
         val periodMins: List<Double> = emptyList(),
         val periodMaxs: List<Double> = emptyList(),
         // Ce que dit chaque modèle pour chaque heure (consensus) ; vide hors consensus.
-        val voices: List<List<ModelVoice>> = emptyList()
+        val voices: List<List<ModelVoice>> = emptyList(),
+        // La mer totale (hauteur, période moyenne, direction) par heure, pour la taille au bord.
+        val sea: List<SeaState?> = emptyList()
     )
 
     private class RawWeatherHourly(
@@ -283,6 +285,7 @@ class SurfRepository(
         val secHeights = mutableListOf<Double>()
         val secPeriods = mutableListOf<Double>()
         val secDirs = mutableListOf<Float>()
+        val sea = mutableListOf<SeaState?>()
 
         for (i in timeArr.indices) {
             secHeights.add(secHArr.doubleAt(i) ?: 0.0)
@@ -318,6 +321,9 @@ class SurfRepository(
             }
             val finalD = if (!swellD.isNaN()) swellD else totalD
 
+            // GFS Wave donne une période de pic là où les autres donnent la moyenne.
+            val meanP = if (waveModel == WaveModel.GFS_WAVE) totalP / MEAN_TO_PEAK_PERIOD else totalP
+            sea.add(if (totalH > 0.0 && meanP > 0.0) SeaState(totalH, meanP, totalD) else null)
             waveHeights.add(finalH)
             wavePeriods.add(finalP)
             waveDirs.add(finalD)
@@ -335,7 +341,7 @@ class SurfRepository(
             windWaveDirs.add(windWaveDArr.doubleAt(i)?.toFloat() ?: 0f)
         }
 
-        return RawMarineHourly(times, waveHeights, wavePeriods, waveDirs, windWaveHeights, windWavePeriods, windWaveDirs, secHeights, secPeriods, secDirs)
+        return RawMarineHourly(times, waveHeights, wavePeriods, waveDirs, windWaveHeights, windWavePeriods, windWaveDirs, secHeights, secPeriods, secDirs, sea = sea)
     }
 
     /**
@@ -460,6 +466,7 @@ class SurfRepository(
         val periodMins = ArrayList<Double>(); val periodMaxs = ArrayList<Double>()
         val voices = ArrayList<List<ModelVoice>>()
         val voiceLabels = listOf("MF-WAM", "ECMWF", "GFS", "EWAM", "GWAM")
+        val seas = ArrayList<SeaState?>()
         for (t in times) {
             val leadHours = ((t.date.toEpochDays() - today.toEpochDays()) * 24L + t.hour).toDouble()
             val weights = waveConsensusWeights(leadHours)
@@ -487,6 +494,15 @@ class SurfRepository(
                 hMin = minOf(hMin, h); hMax = maxOf(hMax, h); hMean += h; hCount++
                 (b.wavePeriods.getOrNull(idx) ?: 0.0).let { pp -> if (pp > 0.0) { pMin = minOf(pMin, pp); pMax = maxOf(pMax, pp); pCount++ } }
             }
+            // La mer totale, avec les mêmes poids que la houle affichée.
+            var tw = 0.0; var th = 0.0; var tp = 0.0; var tx = 0.0; var ty = 0.0
+            for (k in 0 until consensusCount) {
+                val w = weights[k]
+                val s = maps[k]?.get(t)?.let { blocks[k]?.sea?.getOrNull(it) } ?: continue
+                tw += w; th += w * s.height; tp += w * s.meanPeriod
+                tx += w * cos(s.direction * PI / 180.0); ty += w * sin(s.direction * PI / 180.0)
+            }
+            seas += if (tw > 0.0) SeaState(th / tw, tp / tw, ((atan2(ty, tx) * 180.0 / PI + 360.0) % 360.0).toFloat()) else null
             if (sw <= 0.0) {
                 // Aucun modèle pesant n'a cette heure : on prend le premier qui l'a, sans consensus.
                 val k = ok.firstOrNull { maps[it]?.containsKey(t) == true }
@@ -513,7 +529,7 @@ class SurfRepository(
             periodMins += if (pCount >= 2) pMin else 0.0; periodMaxs += if (pCount >= 2) pMax else 0.0
             voices += hourVoices
         }
-        RawMarineHourly(times, heights, periods, dirs, wwH, wwP, wwD, sH, sP, sD, spreads, periodMins, periodMaxs, voices)
+        RawMarineHourly(times, heights, periods, dirs, wwH, wwP, wwD, sH, sP, sD, spreads, periodMins, periodMaxs, voices, seas)
     }
 
     /**
@@ -930,7 +946,8 @@ class SurfRepository(
                         feelsLike = wxData.apparentTemperatures.getOrElse(wxIndex) {
                             wxData.temperatures.getOrElse(wxIndex) { 20.0 }
                         }.roundToInt(),
-                        seaTemperature = seaTemps[t]
+                        seaTemperature = seaTemps[t],
+                        sea = mData.sea.getOrNull(mIndex)
                     )
                 )
             }

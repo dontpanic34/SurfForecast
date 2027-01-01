@@ -53,7 +53,12 @@ data class HourlyUiModel(
     val windMaxKmh: Int = 0,
     // Ce que dit chaque modèle pour cette heure (pour la feuille « Modèles partagés ») ; vide = un seul modèle.
     val waveVoices: List<ModelVoice> = emptyList(),
-    val windVoiceList: List<ModelVoice> = emptyList()
+    val windVoiceList: List<ModelVoice> = emptyList(),
+    // La mer totale des modèles : ce qu'il faut pour la taille au bord ([ShoreSize]) ; null = inconnue.
+    val sea: SeaState? = null,
+    // La taille des séries au bord (m) ; null = spot sans part sûre, on montre alors la houle du large.
+    val shoreHeight: Double? = null,
+    val shoreDike: Boolean = false
 )
 
 data class DailyTideInfo(

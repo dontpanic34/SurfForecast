@@ -176,7 +176,7 @@ fun NowTideCard(
             return@Column
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            NowTile(tr("Houle"), "${formatDecimal(hourlyModel.waveHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f))
+            NowTile(tr(if (hourlyModel.shoreHeight != null) "Au bord" else "Houle"), "${formatDecimal(hourlyModel.shownHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f))
             NowTile(tr("Vent"), "$speed $unit $dirFr", Modifier.weight(1f))
             if (coef != null || next != null) {
                 NowTile(tr("Marée"), (if (next != null) (if (next.first) "▲ " else "▼ ") + next.second.replace(" h ", ":") else ""), Modifier.weight(1f), coef = coef)

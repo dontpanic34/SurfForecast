@@ -62,7 +62,7 @@ internal fun SimpleWeekStrip(
             .minByOrNull { BAND_RANK.indexOf(it).let { i -> if (i < 0) 99 else i } }
         // Le vent du jour : celui du milieu de la journée.
         val mid = hours.getOrNull(hours.size / 2)
-        Day(d, hours.maxOfOrNull { it.waveHeight } ?: 0.0, best, mid)
+        Day(d, hours.maxOfOrNull { it.shownHeight } ?: 0.0, best, mid)
     }
     val n = days.size
     val selIndex = dates.indexOf(selectedDate).coerceAtLeast(0)

@@ -364,6 +364,7 @@ internal fun Day3DScene(
         ) {
             @Composable fun line(h: Double, p: Double, dir: Float, c: Color) = Text(
                 "${oneDecimal(h)} m · ${p.roundToInt()} s · ${rose16(dir)} (${dir.roundToInt()}°)", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = c, maxLines = 1)
+            hourly.shoreHeight?.let { Text(tr("Au bord") + " " + hourly.approxMark() + oneDecimal(it) + " m · " + tr("Large") + " :", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF8FD8FF), maxLines = 1) }
             line(hourly.waveHeight, hourly.wavePeriod, hourly.waveDirection, Color.White)
             if (hourly.hasSecondSwell()) line(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, SECOND_SWELL)
             if (hourly.windWaveHeight >= 0.1) Text(tr("clapot").replaceFirstChar { it.uppercase() } + " " + oneDecimal(hourly.windWaveHeight) + " m", fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF9FB1BD), maxLines = 1)
@@ -637,7 +638,29 @@ private fun SandSwell(hourly: HourlyUiModel, k: Float) {
         UText("${period.roundToInt()}", s, k, FontWeight.ExtraBold, c, spacing = -1.5f, line = 1f, modifier = Modifier.alignByBaseline())
         UText(" s", unit, k, FontWeight.Bold, c, line = 1f, modifier = Modifier.alignByBaseline())
     }
-    if (!secondSwellBothers(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, hourly.waveHeight, hourly.waveDirection)) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    val second = secondSwellBothers(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, hourly.waveHeight, hourly.waveDirection)
+    val shore = hourly.shoreHeight
+    if (shore != null) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        UText(tr("Au bord"), 23f, k)
+        if (hourly.shoreDike) UText(tr("Abri du port non compté"), 16f, k, color = Color(0xFFDBE8EE))
+        Spacer(modifier = Modifier.height(d(if (hourly.shoreDike) 2f else 8f)))
+        Row {
+            val mark = hourly.approxMark()
+            if (mark.isNotEmpty()) UText(mark, 34f, k, FontWeight.Bold, Color(0xFFB4C5CE), line = 1f, modifier = Modifier.alignByBaseline())
+            Box(modifier = Modifier.alignByBaseline()) { value(shore, hourly.wavePeriod, if (mark.isEmpty()) 76f else 66f, 24f, Color.White) }
+        }
+        Spacer(modifier = Modifier.height(d(4f)))
+        UText(tr("Large") + " " + oneDecimal(hourly.waveHeight) + " m", 27f, k, FontWeight.Bold, Color(0xFFDBE8EE))
+        Spacer(modifier = Modifier.height(d(3f)))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            UText("${hourly.energyKj} kJ · ", 19f, k, color = Color(0xFFB4C5CE))
+            SandArrow(15f, k, Color(0xFFB4C5CE)) { (hourly.waveDirection + 180f) % 360f }
+            Spacer(modifier = Modifier.width(d(5f)))
+            UText("${rose16(hourly.waveDirection)} ${hourly.waveDirection.roundToInt()}°", 19f, k, color = Color(0xFFB4C5CE))
+        }
+        // La houle secondaire qui gêne reste dite, sur une ligne.
+        if (second) UText("+ ${oneDecimal(hourly.secondaryHeight)} m ${hourly.secondaryPeriod.roundToInt()} s ${rose16(hourly.secondaryDirection)}", 19f, k, FontWeight.Bold, SECOND_SWELL)
+    } else if (!second) Column(horizontalAlignment = Alignment.CenterHorizontally) {
         UText(tr("Houle"), 23f, k)
         Spacer(modifier = Modifier.height(d(8f)))
         value(hourly.waveHeight, hourly.wavePeriod, 76f, 24f, Color.White)
@@ -777,7 +800,7 @@ internal fun Day3DCurves(
             val bottom = size.height
             val top = 53 * dp
             fun yS(v: Double) = bottom - 4 * dp - (bottom - 4 * dp - top).coerceAtLeast(8 * dp) * swellScale(v)
-            val pts = hours.indices.map { Offset(xOf(hours[it].rawTime.hour + 0.5f), yS(hours[it].waveHeight)) }
+            val pts = hours.indices.map { Offset(xOf(hours[it].rawTime.hour + 0.5f), yS(hours[it].shownHeight)) }
             val all = listOf(Offset(0f, pts.first().y)) + pts + Offset(size.width, pts.last().y)
             fun Path.seg(a: Offset, b: Offset) { val m = (a.x + b.x) / 2f; cubicTo(m, a.y, m, b.y, b.x, b.y) }
             for (m in 1..5) drawLine(Color(0x66FFFFFF), Offset(0f, yS(m.toDouble())), Offset(4 * dp, yS(m.toDouble())), 1.2f * dp)
@@ -793,7 +816,7 @@ internal fun Day3DCurves(
             val low = sel != null && (selY!! < top + 14 * dp)
             val selText = selY?.let { if (low) it + 16.5f * dp else it - 8 * dp }
             // À gauche, la plus grande et la plus petite de la journée, à leur hauteur, sans unité.
-            val hi = hours.maxOf { it.waveHeight }; val lo = hours.minOf { it.waveHeight }
+            val hi = hours.maxOf { it.shownHeight }; val lo = hours.minOf { it.shownHeight }
             val yHi = yS(hi) - 5 * dp
             val yLo = (yS(lo) + 13 * dp).let { if (it > bottom - 2 * dp) yS(lo) - 5.5f * dp else it }
             for ((v, y) in if (yLo - yHi < 11 * dp && yLo > yHi - 11 * dp) listOf(hi to yHi) else listOf(hi to yHi, lo to yLo))
@@ -801,7 +824,7 @@ internal fun Day3DCurves(
             if (sel != null) {
                 val at = Offset(pts[sel].x, selY!!)
                 drawCircle(Color(0xFF0B1820), 5.6f * dp, at); drawCircle(Color.White, 3.8f * dp, at)
-                put(oneDecimal(hours[sel].waveHeight), at.x, selText!!, style(12.5f, w = FontWeight.ExtraBold))
+                put(hours[sel].approxMark() + oneDecimal(hours[sel].shownHeight), at.x, selText!!, style(12.5f, w = FontWeight.ExtraBold))
             }
 
             // Le vent, collé en haut : une flèche toutes les deux cases ; l'heure choisie en plus gros, avec sa direction et un trait dessous.

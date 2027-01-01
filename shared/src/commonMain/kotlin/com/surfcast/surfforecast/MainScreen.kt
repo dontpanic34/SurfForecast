@@ -618,12 +618,12 @@ fun MainScreen(
 
                         val dailyPeriods = availableDates.map { date ->
                             val dailyData = daylightHoursFor(date, groupedByDate, state.dailySunInfo)
-                            dailyData.maxByOrNull { it.waveHeight }?.wavePeriod?.roundToInt() ?: 10
+                            dailyData.maxByOrNull { it.shownHeight }?.wavePeriod?.roundToInt() ?: 10
                         }
 
                         val dailyHeights = availableDates.map { date ->
                             val dailyData = daylightHoursFor(date, groupedByDate, state.dailySunInfo)
-                            dailyData.maxByOrNull { it.waveHeight }?.waveHeight ?: 0.0
+                            dailyData.maxByOrNull { it.shownHeight }?.shownHeight ?: 0.0
                         }
 
                         // Notation avec la mémoire du vent (la mer garde le vent qui vient de souffler).

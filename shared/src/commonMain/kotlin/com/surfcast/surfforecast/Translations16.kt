@@ -76,5 +76,13 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Côte d'Azur" to t("French Riviera", "Côte d'Azur", "Côte d'Azur", "Costa Azul"),
     "Corse" to t("Corsica", "Korsika", "Corsica", "Córcega"),
     "Normandie & Nord" to t("Normandy & North", "Normandie & Norden", "Normandië & Noorden", "Normandía y Norte"),
-    "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo")
+    "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo"),
+    "Au bord" to t("At the beach", "Am Strand", "Aan het strand", "En la orilla"),
+    "Large" to t("Offshore", "Draußen", "Op zee", "Mar adentro"),
+    "Abri du port non compté" to t("Harbour shelter not counted", "Hafenschutz nicht berücksichtigt", "Beschutting haven niet meegerekend", "Abrigo del puerto no incluido"),
+    "La taille des séries devant la plage, spot par spot, apprise sur le modèle côtier WAVEWATCH III de Météo-France et du Shom. Une estimation : compter à peu près 20 % d'écart. Les notes restent calculées sur la houle du large." to
+        t("Set size at the beach, spot by spot, learned from the Météo-France and Shom coastal WAVEWATCH III model. An estimate: expect about 20% error. Ratings are still computed on the offshore swell.",
+          "Setgröße am Strand, Spot für Spot, gelernt aus dem Küstenmodell WAVEWATCH III von Météo-France und Shom. Eine Schätzung: etwa 20 % Abweichung. Die Noten beruhen weiter auf der Dünung draußen.",
+          "Sethoogte aan het strand, per spot, geleerd van het kustmodel WAVEWATCH III van Météo-France en Shom. Een schatting: reken op ongeveer 20 % afwijking. De scores blijven op de deining op zee gebaseerd.",
+          "Tamaño de las series en la orilla, spot por spot, aprendido del modelo costero WAVEWATCH III de Météo-France y Shom. Una estimación: cuenta con un 20 % de error. Las notas siguen calculadas con el oleaje de mar adentro.")
 )

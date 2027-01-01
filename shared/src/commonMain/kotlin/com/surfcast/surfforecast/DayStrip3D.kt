@@ -176,7 +176,7 @@ internal fun DayStrip3D(
             // La houle : un point par heure, placé dans sa case, la ligne prolongée jusqu'aux deux bords.
             val xs = ArrayList<Float>(); val ys = ArrayList<Float>(); val colors = ArrayList<Color>()
             for ((c, slot) in day.cells.withIndex()) for (i in slot.first..slot.last) {
-                xs += xOf(c - 0.5f + (i - slot.first + 0.5f) / slot.size); ys += yS(day.hours[i].waveHeight); colors += conditionBand(day.ratings[i]).color()
+                xs += xOf(c - 0.5f + (i - slot.first + 0.5f) / slot.size); ys += yS(day.hours[i].shownHeight); colors += conditionBand(day.ratings[i]).color()
             }
             xs.add(0, 0f); ys.add(0, ys.first()); colors.add(0, colors.first())
             xs += w; ys += ys.last(); colors += colors.last()
@@ -204,7 +204,7 @@ internal fun DayStrip3D(
             val atRight = selX < 80 * dp
             val side = if (atRight) w - 26 * dp else 7 * dp
             for (m in 1..5) drawLine(Color(0x66FFFFFF), Offset(if (atRight) w - 4 * dp else 0f, yS(m.toDouble())), Offset(if (atRight) w else 4 * dp, yS(m.toDouble())), 1.2f * dp)
-            val hi = day.hours.maxOf { it.waveHeight }; val lo = day.hours.minOf { it.waveHeight }
+            val hi = day.hours.maxOf { it.shownHeight }; val lo = day.hours.minOf { it.shownHeight }
             val left = ys.indices.filter { if (atRight) xs[it] >= w - 40 * dp else xs[it] <= 40 * dp }.map { ys[it] }
             val yHi = min(yS(hi), left.minOrNull() ?: yS(hi)) - 5 * dp
             val yLo = max(yS(lo), left.maxOrNull() ?: yS(lo)) + 13 * dp
@@ -309,7 +309,7 @@ internal fun DayStrip3D(
             drawCircle(Color(0xFF0B1820), 5.6f * dp, Offset(curX, curY)); drawCircle(Color.White, 3.8f * dp, Offset(curX, curY))
             // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus.
             if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + 17 * dp, style(11f, NOW_COLOR, FontWeight.ExtraBold))
-            put(formatDecimal(day.hours[shownAt].waveHeight, 1, ','), curX, if (curY < top + 14 * dp) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
+            put(day.hours[shownAt].approxMark() + formatDecimal(day.hours[shownAt].shownHeight, 1, ','), curX, if (curY < top + 14 * dp) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
             drawRoundRect(Color(0xFF92DCFB), Offset(pillX - pw / 2, barY + barH + 2.dp.toPx()), Size(pw, lay.size.height.toFloat()), CornerRadius(6.dp.toPx()))
             drawText(lay, topLeft = Offset(pillX - pw / 2 + 7.dp.toPx(), barY + barH + 2.dp.toPx()))
         }

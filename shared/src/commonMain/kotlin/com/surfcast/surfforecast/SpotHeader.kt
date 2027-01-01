@@ -325,7 +325,7 @@ private fun EveningLine(now: EveningConditions?, windUnit: String, color: Color,
         if (now == null) return@Row
         val hour = now.hour
         Text(
-            formatDecimal(hour.waveHeight, 1, ',') + " m", fontSize = (12.5f * k).sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold,
+            formatDecimal(hour.shownHeight, 1, ',') + " m", fontSize = (12.5f * k).sp, lineHeight = 15.sp, fontWeight = FontWeight.ExtraBold,
             maxLines = 1, softWrap = false, color = conditionBand(now.rating).textColor()
         )
         val tint = windFeelColor(hour, now.facing, now.level)
