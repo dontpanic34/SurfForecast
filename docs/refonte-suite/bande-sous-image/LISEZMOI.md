@@ -15,3 +15,7 @@ Vue Nouveau en 3D : vent, houle et marée sous l'image (validé). Cette maquette
 - Avec 8 h 43 et 17 h 33 : l'or est lu de 8 h 30 à 18 h 30.
 
 Proposition : la case h va de h − 30 min à h + 30 min, seule la part de jour est dorée (avec un or un peu plus soutenu aux deux bouts pour qu'elle se voie), et l'heure en ambre est écrite à ce bord.
+
+## Vue du ciel
+
+`ciel-412.png` : le même écran avec la vue du ciel (`ciel-montalivet.jpg`, rendu par `mer3d.html`), vent 40, rafales 55, marée « chevron à côté », avec et sans houle secondaire. Bouton « Vue Dune » (retour à la vue proche) ; dans l'appli actuelle, ce bouton affiche la vue en cours (« Vue large »). Refaire : `node ciel.js <dossier des assets>`, `python3 gen.py`, `node ciel-captures.js`.
