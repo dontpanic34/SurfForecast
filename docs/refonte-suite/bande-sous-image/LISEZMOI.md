@@ -19,3 +19,13 @@ Proposition : la case h va de h − 30 min à h + 30 min, seule la part de jour 
 ## Vue du ciel
 
 `ciel-412.png` : le même écran avec la vue du ciel (`ciel-montalivet.jpg`, rendu par `mer3d.html`), vent 40, rafales 55, marée « chevron à côté », avec et sans houle secondaire. Bouton « Vue Dune » (retour à la vue proche) ; dans l'appli actuelle, ce bouton affiche la vue en cours (« Vue large »). Refaire : `node ciel.js <dossier des assets>`, `python3 gen.py`, `node ciel-captures.js`.
+
+## Maquette interactive (1er janvier 2027)
+
+`maquette-interactive.html`, en ligne en artefact privé : https://claude.ai/artifact/9pWJqDTsBrxVZ6xKCHrGe3
+Sa demande : « Corrige tout ce qui cloche et donne la maquette interactive ».
+
+- Toucher ou glisser sur les heures, toucher un jour, « Vue large » (plage ou ciel), flèche au bord droit (Réglages, Où surfer, Carnet, Thème).
+- Bouée en pastille sur la webcam, à l'heure du relevé ; au bord et large ; couleurs du vent de l'appli ; cases des heures et lever / coucher sur une seule échelle, à la minute (16 cases de 1 h 30).
+- Chiffres d'exemple. Les quatre images 3D (plage et ciel, jour et nuit) sont fixes : elles ne suivent ni la houle ni le vent de l'heure choisie.
+- Refaire : `node scenes.js <dossier des assets>`, `python3 gen-interactif.py`, `node interactif-captures.js <dossier>`.

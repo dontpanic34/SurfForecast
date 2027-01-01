@@ -3,7 +3,7 @@
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
 ## Bande sous l'image (1er janvier 2027) : maquettes envoyées, avis attendu
-`docs/refonte-suite/bande-sous-image/` (`LISEZMOI.md`) : marées, chevrons, lever et coucher, vue du ciel. Aucun code dans l'appli avant son « go ».
+`docs/refonte-suite/bande-sous-image/` (`LISEZMOI.md`) : marées, chevrons, lever et coucher, vue du ciel, et la **maquette interactive** qui réunit les corrections (artefact privé https://claude.ai/artifact/9pWJqDTsBrxVZ6xKCHrGe3). Aucun code dans l'appli avant son « go ».
 
 ## MF-WAM en Bretagne : codé, pas en ligne (1er janvier 2027)
 Sa demande : MF-WAM pour les vagues en Bretagne s'il est meilleur, la moyenne ailleurs. Branche `claude/bretagne-mfwam` (partie de `web`) : MF-WAM seul jusqu'à J+3, mode Auto seulement ; compilation et tests verts. **Attend son « go »** pour `web` puis, s'il le demande, `unified`. Après publication : `noter.py` (`appli`, sur `main`) et `scripts/carte/carte.py` (`poids`) doivent suivre la même règle. À trancher : en Vendée, EWAM ou GWAM battent la moyenne de J à J+2 (22 cm contre 30).

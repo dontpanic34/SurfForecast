@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surf Log : maquette interactive</title>
+<meta name="claude:search" content="Maquette interactive d'une page de prévisions de surf : image 3D de la plage, colonnes vent, houle et marée, heures et semaine. On touche une heure ou un jour et tout se met à jour. Chiffres d'exemple, thème sombre, format téléphone.">
+<style>
+/*POLICES*/
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050d12;color:#dbe9ef;font-family:B,sans-serif}
+#app{position:relative;max-width:412px;margin:0 auto;background:#08141c;overflow:hidden;padding-bottom:10px}
+svg{display:block;fill:none;stroke:none}
+header{display:flex;height:69px;padding-top:16px;align-items:center}
+.search{width:58px;display:flex;justify-content:center}
+.spot{flex:1;text-align:center;min-width:0;white-space:nowrap}.spot+.spot{border-left:1px solid #23404f}
+.spot b{display:inline-block;font-size:16px;line-height:20px;font-weight:500;color:#9fb0bb;border-bottom:2px solid transparent}
+.spot.on b{color:#fff;font-weight:800;border-color:#27c5e8}
+.spot div{font-size:11.5px;font-weight:500;color:#c3d2da;margin-top:3px}.spot em{font-style:normal;font-weight:800;color:#2ad07a}
+#cam{position:relative;margin:1px 6px 0;height:152px;border-radius:14px;overflow:hidden;background:#000}#cam>img{width:100%;height:100%;object-fit:cover}
+.direct{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:13px;background:#0b1119cc;border:1px solid #ffffff44;font-size:12.5px;font-weight:700;color:#fff}
+.direct i{width:8px;height:8px;border-radius:4px;background:#ff3b30}
+.count{position:absolute;right:8px;bottom:8px;height:22px;line-height:22px;padding:0 7px;border-radius:8px;background:#0b111999;font-size:12px;font-weight:700;color:#8FD8FF}
+.handle{width:44px;height:4px;margin:2px auto 0;border-radius:3px;background:#8c9ea9}
+#tab{position:absolute;right:0;top:82px;width:14px;height:52px;display:flex;align-items:center;justify-content:center;background:#123447;border:1px solid #4fb8cc;border-right:0;border-radius:11px 0 0 11px;box-shadow:-2px 2px 6px #0009}
+.mot{margin:5px 6px 0;height:57px;border-radius:14px;background:#0e2330;padding:5px 9px 0;position:relative;white-space:nowrap;overflow:hidden}
+.pill,.mod{display:inline-flex;align-items:center;gap:7px;height:17px;border:1px solid #ffffff44;border-radius:9px;padding:0 8px;font-size:12px;font-weight:700;color:#fff;vertical-align:top}
+.mod{margin-left:5px;gap:5px;padding:0 7px}.mod i{width:7px;height:7px;border-radius:4px;background:#ff9a1f}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:4px;background:#5bb8e8;height:6px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:11px;background:#50646f}
+.meteo{position:absolute;right:9px;top:5px;font-size:12.5px;font-weight:700;color:#fff;display:flex;gap:9px}
+.a{font-size:14.5px;font-weight:800;color:#2ad07a;line-height:17px;margin-top:1px}.c{font-size:10.5px;font-weight:500;color:#b7c8d1;line-height:14px}
+#scene{position:relative;margin:4px 6px 0;border-radius:14px;overflow:hidden}#scene img{display:block;width:100%}
+.title{position:absolute;left:11px;top:9px;text-shadow:0 1px 3px #000;color:#fff;font-size:15px;font-weight:800}.title span{font-size:14px;font-weight:500}
+.best{position:absolute;left:11px;top:30px;font-size:10.5px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000}
+.vues{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.vues span{height:23px;line-height:21px;padding:0 11px;border-radius:12px;background:#08141fcc;border:1px solid #ffffff38;font-size:11px;font-weight:700;color:#fff}
+.ign{position:absolute;right:12px;bottom:6px;font-size:10px;color:#ffffffe6;text-shadow:0 1px 3px #000}
+
+.bande{display:grid;grid-template-columns:1fr 1.5fr 1.14fr;margin:5px 6px 0;padding:7px 0 8px;border-radius:14px;background:#10222d;text-align:center;white-space:nowrap;color:#fff}
+.col{min-width:0;display:flex;flex-direction:column;align-items:center}.col+.col{border-left:1px solid #2b4655}
+h3{font-size:10.5px;font-weight:800;color:#8fa6b3;letter-spacing:1px;text-transform:uppercase;height:15px}
+.l{display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px}
+.big{font-size:26px;font-weight:800;line-height:28px}.u{font-size:11.5px;font-weight:700;color:#c3d2da;text-align:left;line-height:13px}
+.p{font-size:12px;font-weight:700;color:#c3d2da;line-height:17px}
+.h1{font-size:19px;font-weight:800}.h2{font-size:14px;font-weight:700;color:#C9B3FF}
+.dir{font-size:10.5px;font-weight:800;line-height:11.5px;text-align:left}
+.sec{color:#C9B3FF;margin-top:3px}
+.next{font-size:20px;font-weight:800;color:#FFD873;line-height:27px}.next small{font-size:12px;margin-right:3px}
+.reste{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;line-height:18px}
+.autres{font-size:10.5px;font-weight:700;color:#8fa6b3;line-height:13.5px;margin-top:4px}
+.coef{display:inline-block;margin-left:5px;padding:0 5px;border-radius:7px;background:#ffffff1c;color:#dbe9ef;letter-spacing:0;font-size:10.5px;line-height:14px;vertical-align:top}
+.jauge{position:relative;width:calc(100% - 14px);height:17px;margin:2px 0 3px;border-radius:9px;background:#0a1922;overflow:hidden;font-size:11px;font-weight:800;line-height:17px}
+.jauge i{position:absolute;left:0;top:0;bottom:0;background:#2188d0}.jauge b{position:relative}
+.bouts{display:flex;justify-content:space-between;align-items:baseline;width:calc(100% - 14px);font-size:11.5px;font-weight:700;color:#8fa6b3}
+.bouts em{font-style:normal;font-size:17px;font-weight:800;color:#FFD873}
+@media(max-width:380px){.big{font-size:23px}.h1{font-size:16px}.h2{font-size:12px}.dir{font-size:9.5px}.next{font-size:18px}.reste{font-size:12px}.autres{font-size:9.5px}.l{gap:3px}.bouts{font-size:10px;width:calc(100% - 10px)}.bouts em{font-size:15px}
+ .pill{gap:5px;padding:0 6px}.pill,.mod{font-size:11px}.mod{padding:0 6px;margin-left:4px}.meteo{font-size:11.5px;gap:5px}}
+.strip{margin:5px 6px 0;border-radius:14px;background:#10222d}
+
+#app{min-height:100vh;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.spot em{color:inherit}
+.bouee{position:absolute;right:20px;top:8px;height:25px;line-height:23px;padding:0 9px;border-radius:13px;background:#0b1119d9;border:1px solid #8FD8FF88;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap}
+.bouee b{color:#8FD8FF;font-weight:800}
+#tab{top:112px;height:52px;z-index:22;padding:0;transition:right .22s}
+#tab::before{content:"";position:absolute;inset:-6px 0 -6px -26px}
+#tab.open{right:170px}#tab.open svg{transform:rotate(180deg)}
+#menu{position:absolute;z-index:21;right:0;top:82px;width:170px;padding:5px;border-radius:16px 0 0 16px;background:linear-gradient(#0a2a3af7,#0a1c2afa);border:1px solid #4fb8cc88;border-right:0;box-shadow:0 8px 24px #000a;transform:translateX(105%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+#menu.open{transform:none;visibility:visible;transition:transform .22s}
+#menu button{display:flex;align-items:center;gap:12px;width:100%;height:46px;padding:0 10px;font-size:15px;font-weight:700;color:#fff}#menu button+button{border-top:1px solid #2a5566}
+#menu svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button.mod,button.pill{background:none}
+#scene img{aspect-ratio:400/245;width:100%}
+.vues button{height:28px;padding:0 12px;border-radius:14px;background:#08141fd9;border:1px solid #ffffff38;font-size:11.5px;font-weight:700;color:#fff}
+.bord{font-size:9.5px;font-weight:800;color:#8fa6b3;letter-spacing:.5px;text-transform:uppercase;line-height:11px;margin-top:1px}
+.large{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;color:#dbe9ef;min-height:25px}
+.l.sec{min-height:24px}
+.next{display:flex;align-items:center;justify-content:center;gap:5px}
+.suite{display:flex;justify-content:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700;color:#b7c8d1;line-height:16px}
+.suite span{display:flex;align-items:center;gap:3px}
+.coef{font-size:11px}
+#heures{touch-action:pan-y;cursor:pointer}#semaine{cursor:pointer}
+#toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:40;background:#000e;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;display:none;white-space:nowrap;color:#fff}
+@media(max-width:380px){.bouee{font-size:10.5px;padding:0 7px}.direct{padding:0 7px;font-size:11.5px}.suite{font-size:12px;gap:5px}.large{font-size:11px;gap:3px}}
+</style></head><body>
+<div id="app">
+<header><div class="search"><svg width="24" height="24" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:1.6"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg></div>
+<div class="spot on"><b>Montalivet</b><div id="s0"></div></div><div class="spot"><b>Hourtin</b><div id="s1"></div></div><div class="spot"><b>Hossegor</b><div id="s2"></div></div></header>
+<div id="cam"><img src="__CAM__" alt="webcam"><div class="direct"><i></i>Direct</div><div class="bouee">Bouée Cap Ferret · <b>1,9 m 11 s</b> · 14 h</div><div class="count">1/3 ›</div></div><div class="handle"></div>
+<button id="tab" aria-label="Réglages, où surfer, carnet, thème" aria-expanded="false"><svg width="12" height="14" viewBox="0 0 12 14" style="stroke:#fff;stroke-width:2.4;fill:none"><path d="M8 2 3 7l5 5"/></svg></button><div id="menu"></div>
+<div class="mot"><button class="pill" data-t="Motivation : non dessinée ici">Motivation <span class="bars" id="bars"></span></button><button class="mod" data-t="Modèles : non dessinés ici"><i></i>Modèles</button>
+<div class="meteo" id="meteo"></div><div class="a" id="a"></div><div class="c" id="c"></div></div>
+<div id="scene"><img id="img3d" alt="vue 3D de la plage"><div class="title">Montalivet <span id="titre"></span></div><div class="best" id="best"></div><div class="vues"><button id="vue">Vue large</button><button data-t="2D : non dessinée ici">2D</button></div><div class="ign">© IGN</div></div>
+<div class="bande" id="bande"></div>
+<svg class="strip" id="heures"></svg>
+<svg class="strip" id="semaine" viewBox="0 0 776 289" style="width:calc(100% - 12px)"></svg>
+<div id="toast"></div>
+</div>
+<script>
+const IMG={'plage-jour':'__plage-jour__','ciel-jour':'__ciel-jour__','plage-nuit':'__plage-nuit__','ciel-nuit':'__ciel-nuit__'};
+const $=s=>document.querySelector(s),fr=v=>v.toFixed(1).replace('.',','),hm=t=>{const m=Math.round(t*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const T=(x,y,s,t,f='#fff',w=700,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}" font-family="B">${t}</text>`;
+const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+
+/* ---------- Chiffres d'exemple : 7 jours, heure par heure ---------- */
+const ROSE=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+const rose=d=>ROSE[Math.round(d/22.5)%16];
+const NOMS=['Auj. 1','Dem. 2','dim. 3','lun. 4','mar. 5','mer. 6','jeu. 7'];
+/* par jour : [houle m à 14 h, période, [vent, rafales, degrés] matin, après-midi, secondaire [m, s, degrés] ou 0, temps, coefficient] */
+const J=[
+ [1.8,10,[7,12,90],[9,16,337],[1.1,14,315],'eclaircies',46],
+ [2.1,11,[18,29,315],[26,41,315],[0.8,13,292],'pluie',41],
+ [3.0,13,[34,52,270],[40,55,270],0,'pluie',39],
+ [2.6,12,[20,28,0],[18,26,0],[1.0,9,330],'nuages',43],
+ [2.0,11,[14,22,45],[12,19,45],0,'soleil',51],
+ [1.6,10,[10,15,90],[12,18,90],0,'soleil',60],
+ [1.9,11,[16,27,225],[22,36,225],[0.7,8,250],'nuages',69]];
+const HEURE_MAINTENANT=14, RISE=8+43/60;
+const lever=()=>RISE, coucher=j=>17+(33+j)/60;
+function heure(j,h){const[H,P,am,pm,sec,temps]=J[j],v=h<12?am:pm,k=1+.18*Math.sin((h-14)/9);
+ const houle=Math.max(.3,H*(1+(j===0?.004:.012)*(h-14)*(J[j+1]&&J[j+1][0]<H?-1:1)));
+ const vent=h===14?v[0]:Math.round(v[0]*(j===0&&h<12?1:k)),raf=h===14?v[1]:Math.round(v[1]*(j===0&&h<12?1:k));
+ return{h:houle,p:P,vent,raf,dir:v[2],houleDir:j===0?286:[286,300,278,310,295,285,265][j],kj:Math.round(21.6*houle*houle*P),sec:sec?{h:sec[0],p:sec[1],d:sec[2]}:null,temps,
+  air:Math.round(9+3*Math.sin((h-9)/7.5)),pluie:temps==='pluie'?[0,.4,1.2,.8,2.1,.6][h%6]:0,uv:h>10&&h<16&&temps!=='pluie'?1:0}}
+/* Vent : la couleur de l'appli (windFeelColor), plage face à l'ouest. */
+const ressenti=d=>Math.round(d.vent+.35*Math.max(0,d.raf-d.vent));
+function classe(dir){const e=Math.abs((dir-90+540)%360-180);return e<=45?0:e<=100?1:2}
+function cVent(d){const c=classe(d.dir),v=ressenti(d);return c===0?'#FDD835':c===1?'#FF9800':v<8?'#FDD835':v<=15?'#FF9800':'#FF7468'}
+const auBord=d=>1.6*Math.pow(d.p*d.h*d.h/(14*1.3*1.3),.4);
+/* note d'exemple pour les couleurs de houle */
+function note(d){const c=classe(d.dir),v=ressenti(d);if(d.h>=2.8||(c===2&&v>25))return 0;if(d.h>=2.3||(c===2&&v>12)||(c===1&&v>25))return 1;return 2}
+const BANDE=['#ff5a55','#ff9a1f','#2ad07a'];
+function meilleur(j){const r=[...Array(24)].map((_,h)=>h+.5>=lever()&&h+.5<=coucher(j)&&note(heure(j,h))===2);
+ let best=null,a=-1;for(let h=0;h<=24;h++){if(r[h]&&a<0)a=h;if(!r[h]&&a>=0){if(!best||h-a>best[1]-best[0])best=[a,h];a=-1}}return best}
+/* Marées : les quatre du 1er janvier, puis une toutes les 6 h 12 environ. */
+const MAREES=[[1+50/60,1],[7.6,0],[14+19/60,1],[20+2/60,0],[26+25/60,1],[32.25,0]];
+while(MAREES.length<32){const[t,h]=MAREES[MAREES.length-1];MAREES.push([t+6.21,1-h])}
+
+/* ---------- Dessins au trait ---------- */
+const fl=(c,a,s=15)=>`<svg width="${s}" height="${s}" viewBox="-12 -12 24 24" style="flex:none"><path d="M-9-8 11 0-9 8-4 0Z" fill="${c}" transform="rotate(${a})"/></svg>`;
+const chv=(haut,c,w=13)=>`<svg width="${w}" height="${w*.75}" viewBox="0 0 12 9" style="flex:none"><path d="${haut?'M1 7 6 2 11 7':'M1 2 6 7 11 2'}" style="stroke:${c};stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round"/></svg>`;
+const NUAGE='M-6 5a3.5 3.5 0 0 1 1-6.8 5 5 0 0 1 9.4 1A3 3 0 0 1 4 5Z';
+function ciel(t,x,y){const trait='fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"',sol=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<path d="M${cx+Math.cos(a)*(r+2)} ${cy+Math.sin(a)*(r+2)}l${Math.cos(a)*1.8} ${Math.sin(a)*1.8}"/>`}).join('');
+ const s=t==='soleil'?`<g stroke="#ffc83d" ${trait}>${sol(0,0,3.4)}</g>`
+  :t==='eclaircies'?`<g stroke="#ffc83d" ${trait}>${sol(-3,-3,2.6)}</g><path d="${NUAGE}" stroke="#dfe9ee" ${trait} fill="#10222d" style="fill:#10222d"/>`
+  :t==='nuages'?`<path d="${NUAGE}" stroke="#b7c8d1" ${trait}/>`
+  :t==='pluie'?`<g stroke="#b7c8d1" ${trait}><path d="${NUAGE}" transform="translate(0 -2)"/></g><path d="M-3 5l-1 3M1 5l-1 3M5 5l-1 3" stroke="#6fc3ff" ${trait}/>`
+  :`<path d="M2-6a6 6 0 1 0 4 9A7 7 0 0 1 2-6Z" stroke="#c9d6df" ${trait}/>`;
+ return`<g transform="translate(${x} ${y})">${s}</g>`}
+
+/* ---------- État ---------- */
+const st={j:0,h:HEURE_MAINTENANT,ciel:false};
+
+function haut(){const d=heure(st.j,st.h);
+ [[1,0,0],[1,1,0],[.84,-1,-22]].forEach(([k,dv,dd],i)=>{const e={...d,h:d.h*k,vent:Math.max(2,d.vent+dv),dir:(d.dir+dd+360)%360};
+  $('#s'+i).innerHTML=`<span style="color:${BANDE[note(e)]};font-weight:800">${fr(e.h)} m</span> <span style="color:${cVent(e)}">➤</span> ${rose(e.dir)} ${e.vent}`});
+ const n=note(d),onsh=classe(d.dir),v=ressenti(d);
+ $('#a').textContent=n===2?(onsh===0?'Beau créneau, mer propre':'Petit créneau, à jauger sur place'):n===1?'Gros jour, à jauger sur place':'Ça risque d’être chaud pour toi';
+ $('#a').style.color=BANDE[n];
+ const taille=d.h>=2.8?'Houle massive':d.p>=12?'Houle longue':d.p>=10?'Houle moyenne':'Houle courte';
+ $('#c').textContent=taille+' · '+(v<8?'Vent faible':onsh===0?'Vent de terre':onsh===1?'Vent de côté':'Vent de mer')+(v>30?' fort':v>15?' soutenu':'');
+ $('#meteo').innerHTML=`<span>${d.air}°</span><span>Eau 12°</span><span>${d.pluie?fr(d.pluie):0} mm</span><span>UV ${d.uv}</span>`;
+ const m=Math.min(3,n===2?2:n===1?3:1);$('#bars').innerHTML=[0,1,2].map(i=>`<i style="background:${i<m?'#5bb8e8':'#50646f'}"></i>`).join('')}
+
+function scene(){const nuit=st.h+.5<lever()||st.h>coucher(st.j)+.5;
+ const img=$('#img3d'),src=IMG[(st.ciel?'ciel':'plage')+(nuit?'-nuit':'-jour')];if(img.getAttribute('src')!==src)img.src=src;
+ $('#titre').textContent=(st.j?NOMS[st.j]+' ':'')+'à '+st.h+' h';
+ const b=meilleur(st.j);$('#best').textContent=b?`Meilleur : ${b[0]} h à ${b[1]} h`:'';
+ $('#vue').textContent=st.ciel?'Vue Dune':'Vue large'}
+
+function bande(){const d=heure(st.j,st.h),q=st.j*24+st.h,c=cVent(d),B=auBord(d);
+ const i=MAREES.findIndex(m=>m[0]>q),[n,a,b]=[MAREES[i],MAREES[i+1],MAREES[i+2]];
+ const reste=Math.round((n[0]-q)*60),dans=reste<60?reste+' min':Math.floor(reste/60)+' h '+String(reste%60).padStart(2,'0');
+ $('#bande').innerHTML=`<div class="col"><h3>Vent</h3><div class="l">${fl(c,(d.dir+90)%360,19)}<span class="big">${d.vent}</span><span class="u">km/h<br><span style="color:${c}">${rose(d.dir)}</span></span></div><div class="p" style="margin-top:6px">Rafales ${d.raf} km/h</div></div>
+ <div class="col"><h3>Houle</h3><div class="bord">Au bord</div><div class="l" style="min-height:24px"><span class="h1">${fr(B)} m · ${d.p} s</span></div>
+ <div class="large">Large ${fr(d.h)} m ${fl('#fff',(d.houleDir+90)%360,14)}<span class="dir">${rose(d.houleDir)}<br>${d.houleDir}°</span></div><div class="p">${d.kj} kJ</div>
+ ${d.sec?`<div class="l sec"><span class="h2">${fr(d.sec.h)} m · ${d.sec.p} s</span>${fl('#C9B3FF',(d.sec.d+90)%360,13)}<span class="dir">${rose(d.sec.d)}<br>${d.sec.d}°</span></div>`:''}</div>
+ <div class="col"><h3>Marée<span class="coef">${J[st.j][6]}</span></h3><div class="next" style="margin-top:3px">${chv(n[1],'#FFD873',17)}<span>${hm(n[0])}</span></div><div class="reste">dans ${dans}</div>
+ <div class="suite">${[a,b].map(m=>`<span>${chv(m[1],'#b7c8d1')}${hm(m[0])}</span>`).join('')}</div></div>`}
+
+/* Les heures : une seule échelle, linéaire, pour les cases, le lever, le coucher, la courbe et le curseur. */
+function heures(){const e=$('#heures'),W=$('#app').clientWidth-12,cour=116,X=t=>(t+.5)/24*W,j=st.j,y=h=>cour-4-(cour-70)*Math.min(h,3.6)/3.6;
+ e.setAttribute('width',W);e.setAttribute('height',cour+50);
+ const H=[...Array(24)].map((_,h)=>heure(j,h));
+ let d=`M0 ${y(H[0].h)}L${X(0)} ${y(H[0].h)}`;for(let h=1;h<24;h++){const m=(X(h-1)+X(h))/2;d+=`C${m} ${y(H[h-1].h)} ${m} ${y(H[h].h)} ${X(h)} ${y(H[h].h)}`}d+=`L${W} ${y(H[23].h)}`;
+ const stops=H.map((x,h)=>`<stop offset="${(h+.5)/24}" stop-color="${BANDE[note(x)]}"/>`).join('');
+ let s=`<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".8"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${stops}</linearGradient>`;
+ const r=X(lever()),c=X(coucher(j)),cw=W/16,cy=cour+17;
+ s+=`<linearGradient id="go" gradientUnits="userSpaceOnUse" x1="${r}" y1="0" x2="${c}" y2="0"><stop offset="0" stop-color="#8f7438"/><stop offset=".5" stop-color="#FFC452"/><stop offset="1" stop-color="#8f7438"/></linearGradient><clipPath id="cases">${[...Array(16)].map((_,i)=>`<rect x="${i*cw+1}" y="${cy}" width="${cw-2}" height="12" rx="3"/>`).join('')}</clipPath></defs>
+ <path d="${d}V${cour}H0Z" fill="url(#g2)"/><path d="${d}" fill="none" stroke="url(#gl)" stroke-width="2.8"/>`;
+ for(let h=1;h<24;h+=3){if(Math.abs(h-st.h)<2)continue;s+=`<path d="M-5-4 6 0-5 4-2 0Z" fill="${cVent(H[h])}" transform="translate(${X(h)} 10) rotate(${(H[h].dir+90)%360})"/>`+T(X(h),26,10.5,H[h].vent,'#dbe7ee')}
+ const S=H[st.h],sx=Math.min(Math.max(X(st.h),14),W-14);
+ s+=`<path d="M-6-5 8 0-6 5-2 0Z" fill="${cVent(S)}" transform="translate(${sx} 10) rotate(${(S.dir+90)%360})"/>`+T(sx,26,9.5,rose(S.dir),cVent(S),800)+T(sx,38,12,S.vent,'#fff',800);
+ if(j===0&&st.h!==HEURE_MAINTENANT){const n=HEURE_MAINTENANT;s+=`<circle cx="${X(n)}" cy="${y(H[n].h)}" r="3.6" fill="#93dcff" stroke="#0b1820" stroke-width="1.5"/>`+T(X(n),y(H[n].h)+(Math.abs(n-st.h)<4?16:-8),11,'Now','#93dcff',800)}
+ s+=`<circle cx="${X(st.h)}" cy="${y(S.h)}" r="5" fill="#fff" stroke="#0b1820" stroke-width="2"/>`+T(sx,y(S.h)-9,12.5,fr(S.h),'#fff',800);
+ /* un repère de temps au milieu de chaque période de trois heures de jour */
+ [10,13,16].forEach(h=>s+=ciel(H[h].temps,X(h),cour+8));s+=ciel('lune',X(3),cour+8)+ciel('lune',X(21),cour+8);
+ s+=`<g clip-path="url(#cases)"><rect x="0" y="${cy}" width="${W}" height="12" fill="#1b2f3b"/><rect x="${r}" y="${cy}" width="${c-r}" height="12" fill="url(#go)"/></g>`;
+ const sel=X(st.h),pill=Math.min(Math.max(sel,19),W-19),pris=[[pill-18,pill+18]];
+ const pose=(t,x,taille,coul,poids)=>{const cv=pose.c||(pose.c=document.createElement('canvas').getContext('2d'));cv.font=`${poids} ${taille}px B`;const l=cv.measureText(t).width,g=Math.min(Math.max(x-l/2,0),W-l);if(pris.some(([a,b])=>g<b+3&&g+l>a-3))return;pris.push([g,g+l]);s+=T(g,cy+25,taille,t,coul,poids,'start')};
+ const hh=t=>{const m=Math.round(t*60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+ pose(hh(lever()),r,11.5,'#FFC857',800);pose(hh(coucher(j)),c,11.5,'#FFC857',800);
+ [0,12,6,18,3,21,15,9].forEach(h=>pose(h+' h',X(h),10.5,'#9fb0bb',700));
+ s+=`<rect x="${Math.min(Math.max(sel-cw/2,1),W-cw)}" y="${cy-1}" width="${cw-1}" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="${pill-18}" y="${cy+14}" width="36" height="16" rx="6" fill="#93dcff"/>`+T(pill,cy+26,11.5,st.h+' h','#08141c',800);
+ e.innerHTML=s}
+
+function semaine(){const D=J.map((_,j)=>heure(j,14)),y=v=>135-v*22;
+ let d=`M0 ${y(D[0].h)}L55 ${y(D[0].h)}`;for(let i=1;i<7;i++)d+=`C${i*111} ${y(D[i-1].h)} ${i*111} ${y(D[i].h)} ${55+i*111} ${y(D[i].h)}`;d+=`L776 ${y(D[6].h)}`;
+ let s=`<rect x="${st.j*111+1}" y="1" width="108" height="287" rx="16" fill="#ffffff14"/><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".75"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient><path d="${d}V182H0Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#8fd8ff" stroke-width="3.5"/>`;
+ D.forEach((e,i)=>{const x=55+i*111;if(i)s+=`<path d="M${i*111} 45V275" stroke="#ffffff1c" stroke-width="2"/>`;
+  s+=`<circle cx="${x}" cy="${y(e.h)}" r="${i===st.j?8:4.5}" fill="#fff"/>`+T(x,y(e.h)-14,23,fr(e.h)+' m','#fff',800)+T(x,y(e.h)+29,19,e.p+' s','#b7c8d1');
+  s+=`<path d="M-9-7 11 0-9 7-4 0Z" fill="${cVent(e)}" transform="translate(${x-19} 206) rotate(${(e.dir+90)%360})"/>`+T(x+10,214,23,e.vent,cVent(e));
+  if(i===st.j)s+=`<rect x="${x-48}" y="226" width="106" height="55" rx="18" fill="#93dcff"/>`;s+=T(x+4,255,22,NOMS[i],i===st.j?'#08141c':'#fff',800);
+  [9,12,16].forEach((h,k)=>s+=`<rect x="${x-36+k*28}" y="266" width="23" height="7" rx="3.5" fill="${BANDE[note(heure(i,h))]}"/>`);
+  s+=`<rect data-j="${i}" x="${i*111}" width="111" height="289" fill="transparent"/>`});
+ $('#semaine').innerHTML=s}
+
+function tout(){haut();scene();bande();heures();semaine()}
+
+const IC=['<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ '<path d="M17 2.5a3.8 3.8 0 0 1 3.8 3.8c0 2.700-3.800 6.200-3.800 6.200s-3.800-3.500-3.800-6.200A3.800 3.800 0 0 1 17 2.500ZM2 16c1.500-4 5-7 9-6-2.500.5-3 3.500-.5 4.500s4.500 1.500 7 .5M2 19.500c2-1.500 3.500-1.500 5.500 0s3.500 1.500 5.500 0 3.500-1.500 5.500 0"/>',
+ '<path d="M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 7.500h6M8 11h4M11 18l1-3 8-8 2 2-8 8Z"/>',
+ '<path d="M13 3a9 9 0 0 1 0 18ZM13 3c0 5 1 9 6 11M13 7a5 5 0 0 0 0 10M2.500 12h2.500M4.500 5.500l2 2M4.500 18.500l2-2"/>'];
+$('#menu').innerHTML=['Réglages','Où surfer','Carnet','Thème'].map((t,i)=>`<button data-t="${t} : non dessiné ici"><svg viewBox="0 0 24 24">${IC[i]}</svg>${t}</button>`).join('');
+let tt;function menu(o){$('#menu').classList.toggle('open',o);$('#tab').classList.toggle('open',o);$('#tab').setAttribute('aria-expanded',o)}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(q('#tab'))return menu(!$('#menu').classList.contains('open'));menu(false);
+ if(q('#vue')){st.ciel=!st.ciel;return scene()}
+ if(b=q('[data-t]')){const t=$('#toast');t.textContent=b.dataset.t;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',1200);return}
+ if(b=q('[data-j]')){st.j=+b.dataset.j;tout()}});
+/* les heures : toucher ou glisser */
+function choisit(ev){const r=$('#heures').getBoundingClientRect(),h=Math.max(0,Math.min(23,Math.floor((ev.clientX-r.left)/r.width*24)));if(h!==st.h){st.h=h;haut();scene();bande();heures()}}
+let tient=false;$('#heures').addEventListener('pointerdown',e=>{tient=true;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}choisit(e)});
+$('#heures').addEventListener('pointermove',e=>{if(tient)choisit(e)});['pointerup','pointercancel'].forEach(n=>$('#heures').addEventListener(n,()=>tient=false));
+addEventListener('resize',tout);
+Promise.all([400,500,700,800].map(w=>document.fonts.load(w+' 14px B'))).catch(()=>{}).then(()=>{tout();document.body.dataset.pret=1});
+</script></body></html>
