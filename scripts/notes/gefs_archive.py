@@ -86,7 +86,7 @@ def main():
         entier = dict(R.lire(a.data, f + "-01", f + "-31")) if len(f) == 7 else {}
         R.ecrire(R.chemin(a.data, f), {**entier, **c})
     print(f"GEFS : {len(faire)} fichiers demandés, {rates} absents")
-    if faire and rates == len(faire):
+    if len(faire) >= 28 and rates == len(faire):      # un jour entier sans rien : panne ; quelques fichiers absents : la NOAA ne les a pas
         sys.exit("GEFS : rien reçu")
 
 
