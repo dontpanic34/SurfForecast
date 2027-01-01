@@ -29,3 +29,9 @@ Sa demande : « Corrige tout ce qui cloche et donne la maquette interactive ».
 - Bouée en pastille sur la webcam, à l'heure du relevé ; au bord et large ; couleurs du vent de l'appli ; cases des heures et lever / coucher sur une seule échelle, à la minute (16 cases de 1 h 30).
 - Chiffres d'exemple. Les quatre images 3D (plage et ciel, jour et nuit) sont fixes : elles ne suivent ni la houle ni le vent de l'heure choisie.
 - Refaire : `node scenes.js <dossier des assets>`, `python3 gen-interactif.py`, `node interactif-captures.js <dossier>`.
+
+### Ajout : choix 2D / 3D / Carte (« Tu as intégré la vu carte ? »)
+
+La bande sous l'image reste dans les trois vues.
+- 2D : la page d'estampe de l'appli (`node estampes.js <dossier des assets>`), une image par jour, jour et nuit.
+- Carte : le moteur de la vue large validée (`../vue-carte/`), déplaçable au doigt, pincement ; contours, point jaune, « © IGN · Open-Meteo ». Sa houle est la prévision Open-Meteo de cette maquette-là : elle ne correspond pas aux chiffres d'exemple de la bande. Toucher le favori allumé recentre.

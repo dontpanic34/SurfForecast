@@ -14,6 +14,11 @@ for(const w of [412,360]){const p=await b.newPage({viewport:{width:w,height:900}
  const apres=await p.evaluate(()=>[document.querySelector('#titre').textContent,document.querySelector('.bouee').textContent]);
  await p.click('#vue');await p.locator('#semaine [data-j="2"]').click();await p.screenshot({path:`${dest}/i2-${w}.png`,fullPage:true});
  await p.click('#tab');await p.waitForTimeout(400);await p.screenshot({path:`${dest}/i3-${w}.png`});await p.click('#tab');
+
+ await p.evaluate(()=>{st.j=0;st.h=14;st.ciel=false;tout()});
+ for(const m of ['2D','Carte']){await p.click(`[data-m="${m}"]`);await p.waitForTimeout(1500);(await controle()).forEach(x=>pb.add(m+' '+x));await p.screenshot({path:`${dest}/v-${m}-${w}.png`,fullPage:true})}
+ const avant=await p.evaluate(()=>Carte.etat()),r=await p.locator('#carte').boundingBox();await p.mouse.move(r.x+100,r.y+120);await p.mouse.down();await p.mouse.move(r.x+260,r.y+130,{steps:8});await p.mouse.up();await p.waitForTimeout(600);
+ await p.screenshot({path:`${dest}/v-glisse-${w}.png`,fullPage:true});console.log('carte',avant,await p.evaluate(()=>Carte.etat()));await p.click('[data-m="3D"]');
  const ferme=await p.evaluate(()=>!document.querySelector('#menu').classList.contains('open'));
  console.log(w,n,'états',[...pb].slice(0,15),pb.size,apres,'encart refermé',ferme,err);await p.close()}
 await b.close()})();
