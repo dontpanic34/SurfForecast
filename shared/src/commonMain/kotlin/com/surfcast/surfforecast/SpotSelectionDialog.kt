@@ -82,6 +82,8 @@ fun SpotSelectionDialog(
         )
     }
     var region by remember { mutableStateOf<SurfSubRegionItem?>(null) }
+    // Gironde, Landes et Pays basque ouvrent la carte d'un secteur ; les autres régions gardent leur carte.
+    var sectorPage by remember { mutableStateOf<SectorPageState?>(null) }
     var managing by remember { mutableStateOf(false) }
     // Le spot à mettre en favori quand les 3 places sont prises.
     var replacing by remember { mutableStateOf<String?>(null) }
@@ -118,6 +120,7 @@ fun SpotSelectionDialog(
         when {
             replacing != null -> replacing = null
             managing -> managing = false
+            sectorPage != null -> { if (sectorPage?.back() == false) sectorPage = null }
             region != null -> region = null
             !mandatory -> onDismiss()
         }
@@ -127,7 +130,13 @@ fun SpotSelectionDialog(
         Surface(modifier = Modifier.fillMaxSize(), color = Refonte.fond(), contentColor = Refonte.texte()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 val shownRegion = region
-                if (shownRegion != null) {
+                val page = sectorPage
+                if (page != null) {
+                    SectorPage(
+                        page, favorites, spotNow, onLoadSpots, windUnit, stars = !mandatory,
+                        onChoose = ::open, onStar = ::star, onClose = { sectorPage = null }
+                    )
+                } else if (shownRegion != null) {
                     RegionMapPage(
                         region = shownRegion, favorites = favorites, spotNow = spotNow, windUnit = windUnit, stars = !mandatory,
                         onSpot = ::open, onStar = ::star, onBack = { region = null }, onClose = if (mandatory) null else onDismiss
@@ -173,7 +182,10 @@ fun SpotSelectionDialog(
                                             RegionTile(
                                                 r.name, samples[r.name].orEmpty().mapNotNull { spotNow(it) }, windUnit,
                                                 chosen = r.spots.any { it.name == currentSpot }, modifier = Modifier.weight(1f)
-                                            ) { region = r }
+                                            ) {
+                                                val sector = sectorForSubRegion(r.name, currentSpot, favorites)
+                                                if (sector != null) sectorPage = SectorPageState(sector) else region = r
+                                            }
                                         }
                                         if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
                                     }
@@ -357,7 +369,7 @@ private fun ManageFavorites(favorites: List<String>, spotNow: (String) -> SpotNo
 
 /** « Remplacer lequel ? » : les 3 favoris, posés en bas de la page assombrie. */
 @Composable
-private fun BoxScope.ReplaceSheet(favorites: List<String>, onCancel: () -> Unit, onPick: (String) -> Unit) {
+internal fun BoxScope.ReplaceSheet(favorites: List<String>, onCancel: () -> Unit, onPick: (String) -> Unit) {
     Box(modifier = Modifier.matchParentSize().background(Color(0xCC02080D)).clickable(onClick = onCancel))
     Column(modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 520.dp).padding(horizontal = 6.dp, vertical = 12.dp)) {
         CarteRefonte(modifier = Modifier.border(BorderStroke(1.dp, Color(0xFF4FB8CC)), RoundedCornerShape(16.dp))) {

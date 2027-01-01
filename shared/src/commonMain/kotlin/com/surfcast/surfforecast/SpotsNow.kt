@@ -52,7 +52,9 @@ data class SpotNow(
     val color: Color,
     val windColor: Color,
     /** Vrai pour un spot sans part sûre : [heightM] est alors la houle du large, et la liste le dit. */
-    val offshore: Boolean = false
+    val offshore: Boolean = false,
+    /** La note en mots (« Bon », « Très bon »…), pour la fiche de la carte d'un secteur. */
+    val band: ScoreBand? = null
 )
 
 internal fun spotNowFrom(hours: List<HourlyUiModel>, now: LocalDateTime, facing: Int?, level: String): SpotNow? {
@@ -69,6 +71,7 @@ internal fun spotNowFrom(hours: List<HourlyUiModel>, now: LocalDateTime, facing:
         windFrom = SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(shown.windDirectionStr)),
         score = if (rating.tooBig) -1 else rating.score,
         color = conditionBand(rating).color(),
+        band = conditionBand(rating),
         windColor = windFeelColor(shown, facing, level)
     )
 }

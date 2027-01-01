@@ -249,6 +249,18 @@ fun MainScreen(
         }
     }
 
+    // La carte d'un secteur ouverte par openSector (depuis « Où surfer ? » par exemple), par-dessus le reste.
+    SectorRequestHost(
+        currentFavorites = viewModel.favoriteSpots,
+        spotNow = viewModel::spotNow,
+        onLoadSpots = viewModel::loadSpotsNow,
+        windUnit = viewModel.windUnit,
+        onOpenSpot = { showSpotDialog = false; showWhereToSurf = false; viewModel.openSpot(it) },
+        onToggleFavorite = { viewModel.toggleFavorite(it) },
+        onReplaceFavorite = { name, slot -> viewModel.replaceFavorite(name, slot) }
+    )
+
+
     // La section « Comprendre » s'ouvre de partout (accueil, ⚙ des encarts, Réglages) par ComprendreState.open.
     ComprendreState.request?.let { start -> ComprendreDialog(startLesson = start, onDismiss = { ComprendreState.close() }) }
 
