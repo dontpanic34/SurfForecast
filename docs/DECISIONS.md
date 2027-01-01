@@ -245,3 +245,4 @@ Noms validés par le propriétaire (retour relayé par la conversation principal
 - **Validé le 1er janvier 2027** : la maquette « Où surfer » (docs/refonte-suite/europe) et le choix du spot, mode E (docs/refonte-suite/carte-regions, 1a2b6cd). En cours de code sur claude/refonte, pas d'APK.
 - **Visites guidées supprimées** (1er janvier 2027) : une seule petite bulle par page (vue Nouveau, choix du spot, Où surfer), montrée une fois, fermée d'un toucher ; le bouton « Visite guidée » des Réglages disparaît. Les maquettes de visites de la nuit ne servent plus.
 - **Modèle du site habituel** (1er janvier 2027) : variante A, huit sites avec leur logo (Surfline, Surf-Forecast, Yadusurf, Windguru, Windy, Allosurf, Surf-report, Lacanau Surf Info) ; GEFS et Previmer ajoutés aux sources et à l'analyse des modèles.
+- **Cacher des spots : abandonné** (1er janvier 2027) : inutile maintenant que la liste suit la carte. La maquette reste sur claude/nuit-cacher.
