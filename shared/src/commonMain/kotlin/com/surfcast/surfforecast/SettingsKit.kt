@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -290,27 +293,38 @@ val LocalSegmentFontSize = androidx.compose.runtime.compositionLocalOf { 13.sp }
 
 /** Choix entre quelques options sur une seule ligne, l'option choisie cernée. */
 @Composable
-fun SettingsSegments(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
+fun SettingsSegments(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) = Segments(options, selected, false, onSelect)
+
+/** Comme [SettingsSegments], mais une case passe à la ligne suivante plutôt que de couper son nom. */
+@Composable
+fun SettingsSegmentsWrap(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) = Segments(options, selected, true, onSelect)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Segments(options: List<Pair<String, String>>, selected: String, wrap: Boolean, onSelect: (String) -> Unit) {
     val fontSize = LocalSegmentFontSize.current
     val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.background)
-            .border(BorderStroke(1.dp, colors.outlineVariant), RoundedCornerShape(10.dp)).padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        options.forEach { (key, label) ->
-            val on = key == selected
-            Box(
-                modifier = Modifier.weight(1f).defaultMinSize(minHeight = 36.dp).clip(RoundedCornerShape(8.dp))
-                    .background(if (on) colors.primaryContainer else Color.Transparent)
-                    .then(if (on) Modifier.border(BorderStroke(1.dp, colors.primary), RoundedCornerShape(8.dp)) else Modifier)
-                    .clickable { onSelect(key) }.padding(horizontal = 4.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(tr(label), fontSize = fontSize, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1,
-                    color = if (on) colors.onPrimaryContainer else colors.onSurfaceVariant)
-            }
+    val box = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.background)
+        .border(BorderStroke(1.dp, colors.outlineVariant), RoundedCornerShape(10.dp)).padding(2.dp)
+    val segment: @Composable RowScope.(String, String) -> Unit = { key, label ->
+        val on = key == selected
+        Box(
+            // En passant à la ligne, chaque case a la largeur de son nom ; sinon toutes la même.
+            modifier = (if (wrap) Modifier else Modifier.weight(1f)).defaultMinSize(minHeight = 36.dp).clip(RoundedCornerShape(8.dp))
+                .background(if (on) colors.primaryContainer else Color.Transparent)
+                .then(if (on) Modifier.border(BorderStroke(1.dp, colors.primary), RoundedCornerShape(8.dp)) else Modifier)
+                .clickable { onSelect(key) }.padding(horizontal = if (wrap) 6.dp else 4.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            // [wrap] : le nom garde sa largeur entière, la case passe à la ligne suivante au lieu de le couper.
+            Text(tr(label), fontSize = fontSize, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1,
+                softWrap = !wrap, color = if (on) colors.onPrimaryContainer else colors.onSurfaceVariant)
         }
+    }
+    if (wrap) FlowRow(modifier = box, horizontalArrangement = Arrangement.SpaceEvenly, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        options.forEach { (key, label) -> segment(key, label) }
+    } else Row(modifier = box, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        options.forEach { (key, label) -> segment(key, label) }
     }
 }
 

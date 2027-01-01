@@ -140,13 +140,14 @@ fun LevelXpBar(score: Int, modifier: Modifier = Modifier, height: Int = 10) {
 }
 
 /** Le niveau actuel en un coup d'œil : nom + barre d'XP. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LevelCard(result: LevelResult, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(result.name, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
         LevelXpBar(result.score)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             LEVEL_NAMES.forEach { Text(it, fontSize = 10.sp, color = colors.onSurfaceVariant, maxLines = 1) }
         }
     }
@@ -262,7 +263,7 @@ fun LevelLadder(result: LevelResult, modifier: Modifier = Modifier) {
     var selected by remember(mine) { mutableStateOf(mine) }
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("COMPARER LES NIVEAUX", fontSize = 11.5.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
-        SettingsSegments(LEVEL_NAMES.mapIndexed { i, n -> i.toString() to (if (i == mine) "$n ●" else n) }, selected.toString()) { selected = it.toInt() }
+        SettingsSegmentsWrap(LEVEL_NAMES.mapIndexed { i, n -> i.toString() to (if (i == mine) "$n ●" else n) }, selected.toString()) { selected = it.toInt() }
         val step = LADDER[selected]
         val acquired = selected <= mine
         SettingsSection {
