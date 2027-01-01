@@ -97,6 +97,10 @@ def texte(J, alertes, notes, W, V, W2, V2):
         p(f"{i}. {l}")
     p("")
     p("« ou » : les écarts sont trop petits pour départager. Rien n'est changé dans l'appli.\n")
+    dep = {f: sorted({J["depart"][f][n] for n in range(1, 8) if n in J["depart"][f]}) for f in ("vagues", "vent")}
+    if dep["vagues"] and dep["vent"]:
+        court = [n for n in range(1, 8) if J["depart"]["vent"].get(n, "") > dep["vent"][0]]
+        p(f"Recul : vagues depuis le {date(dep['vagues'][0])}, vent depuis le {date(dep['vent'][0])}" + (f", mais seulement depuis le {date(dep['vent'][-1])} pour {', '.join(N.jn(n) for n in court)} (l'archive d'AROME et d'ARPEGE commence là : à confirmer sur une année entière)" if court else "") + ".\n")
 
     p("## Qui gagne, côte par côte\n")
     for fam, t in (("vagues", "Vagues (hauteur à la bouée)"), ("vent", "Vent (vitesse et direction ensemble, à la station)")):
@@ -198,7 +202,7 @@ def texte(J, alertes, notes, W, V, W2, V2):
 - Vent fort en Aquitaine : tous les modèles en annoncent trop peu (à J+1, environ 10 km/h de moins que la mesure à partir de 30 km/h, Biscarrosse mise à part).
 - L'archive ne donne pas les rafales d'ECMWF : à partir de J+4, la colonne « Rafales » de l'appli est pessimiste.
 - Archive d'Open-Meteo : son « J+1 » était lisible 12 à 24 h avant l'heure, son « J+3 » 60 à 72 h avant. MF-WAM y paraît un jour plus tard que les autres : c'est corrigé ici.
-- Sources : Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0), Météo-France et Shom (Licence Ouverte 2.0), Copernicus Marine.""")
+- Sources : Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0), Météo-France et Shom (Licence Ouverte 2.0), NOAA (GEFS, domaine public), Ifremer (MARC), Copernicus Marine.""")
     return "\n".join(T) + "\n"
 
 
