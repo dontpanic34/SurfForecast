@@ -9,7 +9,8 @@
 - Composant commun `PageHint.kt` : `Modifier.hintAnchor(page)` sur l'élément expliqué, `PageHint(page, texte, ready)` en dernier dans le Box de la page. Une fois par page (`hint_<page>_v1`), 600 ms après le chargement, fermée au premier toucher, annoncée au lecteur d'écran, même habillage que les anciennes bulles.
 - Vue Nouveau : « Les couleurs suivent ton niveau. », près de la bande de la semaine.
 - Ce qui disparaît : la visite en cinq bulles (« Tes spots », « La webcam », « La scène », « La semaine », « Le carnet »), avec le fond assombri, « Passer », les points et « Suivant » ; le bouton « Visite guidée » des Réglages (les deux affichages). La visite de la vue Classique reste à la première venue, mais ne se relance plus. Les explications de Réglages, Aide, ne changent pas.
-- État : sur `claude/refonte`, pas en APK, pas en ligne.
+- Les trois pages ont leur bulle (secteur et « Où surfer ? » ajoutées par leurs sessions). À savoir : une installation neuve ouvre l'affichage Classique, qui garde sa visite en trois bulles ; la bulle de la vue Nouveau ne se voit qu'en passant sur Nouveau.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Intégration continue réussie (4d0db098). Vu sur la version web à 412 px (sombre, clair, très grand texte) avec la houle réelle, vent et ciel simulés. Pas vu : téléphone, lecteur d'écran.
 
 ## Carte des secteurs : le choix du spot, dessin E (1er janvier 2027)
 - Validée par le propriétaire (« je valide le où surfer ainsi que le choix du spot »). Référence : `docs/refonte-suite/carte-regions/` (branche `claude/elegant-franklin-gjwm1y`, commit 1a2b6cd).
