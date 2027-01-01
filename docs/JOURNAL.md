@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Réglages : les sous-pages dans le style de la refonte (1er janvier 2027)
+- Sources des prévisions (Surflog en résumés, texte au toucher ; « Choisir moi-même » en deux onglets d'échéance), Historique des relevés (retour vers les réglages, fermer), Langue (drapeau et nom), Widget, Application, Comprendre (pages pleines, la flèche remonte d'un cran, le retour de l'accueil revient aux réglages).
+- Textes corrigés d'après le code : AROME HD compte dans le vent ; nuages d'ECMWF ; fiches GFS et GFS Wave (médiane, « Surflog » au lieu d'« Auto ») ; l'historique est gardé 14 jours, un relevé par jour et par spot (la page disait 2 jours).
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Vue Nouveau en thème clair, variante A (1er janvier 2027)
 - Avant : seuls le fond et les favoris étaient clairs, tous les encarts restaient sombres (la scène forçait les couleurs du thème sombre).
 - Maintenant : Motivation (avec le pic), courbe des heures, semaine, boutons latéraux, pastilles et choix de vue suivent la maquette A ; couleurs de note et de vent assombries, légende de la petite bulle comprise. Le thème sombre ne change pas.

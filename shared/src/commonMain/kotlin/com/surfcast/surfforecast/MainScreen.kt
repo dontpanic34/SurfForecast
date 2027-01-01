@@ -252,7 +252,12 @@ fun MainScreen(
 
 
     // La section « Comprendre » s'ouvre de partout (accueil, ⚙ des encarts, Réglages) par ComprendreState.open.
-    ComprendreState.request?.let { start -> ComprendreDialog(startLesson = start, onDismiss = { ComprendreState.close() }) }
+    ComprendreState.request?.let { start ->
+        ComprendreDialog(
+            startLesson = start, onDismiss = { ComprendreState.close() },
+            onCloseAll = { ComprendreState.close(); showPreferencesDialog = false; preferencesStartPage = null }
+        )
+    }
 
     if (showPreferencesDialog) {
         SurfPreferencesDialog(
@@ -299,10 +304,8 @@ fun MainScreen(
             levelQuiz = LevelQuizHost(viewModel.levelAnswers, viewModel.levelShift, viewModel.tolerance, viewModel.levelResult) { a, shift, tol -> viewModel.saveLevelQuestionnaire(a, shift, tol) },
             engineConfig = viewModel.engineConfig,
             onEngineConfigChanged = { viewModel.updateEngineConfig(it) },
-            onViewLogs = {
-                showPreferencesDialog = false
-                showForecastHistory = true
-            },
+            // Les Réglages restent ouverts dessous : le retour de l'historique y ramène.
+            onViewLogs = { showForecastHistory = true },
             spotName = (uiState as? SurfUiState.Success)?.spotName ?: "",
             beachFacing = (uiState as? SurfUiState.Success)?.spotName?.let { viewModel.facingFor(it) },
             defaultBeachFacing = (uiState as? SurfUiState.Success)?.spotName?.let { viewModel.defaultFacingFor(it) },
@@ -320,7 +323,8 @@ fun MainScreen(
         ForecastHistoryScreen(
             snapshots = snapshots,
             currentSpotName = (uiState as? SurfUiState.Success)?.spotName,
-            onDismiss = { showForecastHistory = false }
+            onBack = { showForecastHistory = false },
+            onClose = { showForecastHistory = false; showPreferencesDialog = false; preferencesStartPage = null }
         )
     }
 

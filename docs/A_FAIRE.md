@@ -1,5 +1,11 @@
 # À faire
 
+## Sous-pages des réglages (1er janvier 2027)
+- À voir sur téléphone à la prochaine APK (très grand texte compris).
+- À trancher par le propriétaire : « Modèle » et « Sources des prévisions » se recoupent (deux endroits pour choisir les modèles). Rien de retiré.
+- Constaté dans le code, pas changé : en « Choisir moi-même », le modèle de vent choisi ne décide pas du vent affiché (toujours la médiane de cinq modèles) ; il change surtout le ciel, la température et la pluie.
+- La leçon « Lire une carte » / « Pourquoi les prévisions se trompent » dit « les trois à égalité ensuite » ; le code donne un sixième à GFS Wave. « Lire les cartes de l'appli » décrit la vue Classique.
+
 ## Profil, niveaux (1er janvier 2027)
 - **Tout à la fin** (demande du propriétaire) : remplacer les vagues provisoires par des photos d'un surfeur sur une vague, une par niveau (`LEVEL_PICTURES`, `LevelQuestionnaireUi.kt`).
 - À voir sur téléphone à la prochaine APK.
@@ -61,7 +67,6 @@
 
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
-
 ## Refonte, lot 5 (vue Nouveau) : à vérifier
 - Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, le lever et le coucher dans la bande des heures.
 
@@ -104,7 +109,6 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## À vérifier sur le téléphone (APK du 30 décembre)
 - La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours le bourg (tourné à 320° ; les vues de Penfoul sortent mal : crique et rochers), à choisir avec le propriétaire.
 - Vue du ciel nette (31 décembre, dans l’APK demandé ce jour, avec 22 vues tournées au bon angle) : à vérifier sur téléphone (netteté, temps d’arrivée de la photo, mémoire, fluidité).
-
 
 ## À trancher / valider par le propriétaire
 - **Page Jour en 3D** (1.0.1019, 29 décembre) : à essayer sur téléphone (fluidité avec la webcam, batterie, déplacement des blocs, poignées). Ensuite seulement : le site.
@@ -175,8 +179,6 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - **Recaler les seuils d'énergie des profils** après le passage au consensus (les kJ sont plus bas) : à faire avec les premiers relevés contre la bouée.
 - **Bouées hors de France** (Espagne, Portugal, Royaume-Uni) pour les spots sans bouée proche.
 - **Bilan de la phase de test** (relevés des prévisions et des bouées) : à faire dans 3 à 4 semaines.
-
-
 
 ## Statistiques anonymes : réglage Cloudflare à faire par le propriétaire
 1. Cloudflare > Workers & Pages > KV : créer un espace nommé `surflog-stats`.

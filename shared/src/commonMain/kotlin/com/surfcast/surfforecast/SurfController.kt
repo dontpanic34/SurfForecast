@@ -821,7 +821,7 @@ class SurfController(
             forecastVersion++
             lastLoadedSpot = spot
             lastLoadedAt = nowLocalDateTime()
-            // Journal des prévisions (gardé 2 jours) : ne doit jamais faire échouer le chargement.
+            // Journal des prévisions (gardé 14 jours) : ne doit jamais faire échouer le chargement.
             runCatching { history.record(spot.name, engineConfig, forecast, tidesBundle.dailyByDate) }
             // Ne doit jamais faire échouer le chargement (cache, widget... côté hôte).
             runCatching { onForecastLoaded(successState, tidesBundle) }

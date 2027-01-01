@@ -1,30 +1,18 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import kotlin.math.roundToInt
 
 /**
@@ -140,106 +127,90 @@ private fun locate(lessonId: String): CView? {
 }
 
 @Composable
-fun ComprendreDialog(startLesson: String, onDismiss: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
+fun ComprendreDialog(startLesson: String, onDismiss: () -> Unit, onCloseAll: () -> Unit = onDismiss) {
     var view by remember(startLesson) { mutableStateOf<CView>(locate(startLesson) ?: CView.Home) }
-    Dialog(onDismissRequest = onDismiss) {
-      // La fenêtre épouse son contenu (jusqu'à 90 % de l'écran), au lieu d'être toujours haute.
-      BoxWithConstraints {
-        Surface(
-            modifier = Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.9f).clip(RoundedCornerShape(14.dp)),
-            color = colors.background
-        ) {
-            Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    val current = view
-                    when (current) {
-                        is CView.Home -> Text("Comprendre", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                        is CView.Chapter -> TextButton(onClick = { view = CView.Home }) { Text("‹ Comprendre", fontSize = 13.sp, color = colors.primary) }
-                        is CView.LessonView -> TextButton(onClick = { view = CView.Chapter(current.chapter) }) {
-                            Text("‹ " + tr(COMPRENDRE_CHAPTERS[current.chapter].title), fontSize = 13.sp, color = colors.primary)
-                        }
-                    }
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(30.dp)) {
-                        Icon(imageVector = SurfIcons.Close, contentDescription = "Fermer", tint = colors.onSurfaceVariant)
-                    }
+    // La flèche remonte d'un cran : leçon, chapitre, accueil, puis l'écran d'où l'on vient.
+    val retour: () -> Unit = {
+        when (val v = view) {
+            is CView.Home -> onDismiss()
+            is CView.Chapter -> view = CView.Home
+            is CView.LessonView -> view = CView.Chapter(v.chapter)
+        }
+    }
+    val v = view
+    val titre = when (v) {
+        is CView.Home -> "Comprendre"
+        is CView.Chapter -> COMPRENDRE_CHAPTERS[v.index].title
+        is CView.LessonView -> COMPRENDRE_CHAPTERS[v.chapter].title
+    }
+    // Chaque page repart du haut.
+    val defilement = remember(v) { ScrollState(0) }
+    PageRefonte(
+        onDismissRequest = retour,
+        entete = { EnTetePage(titre = tr(titre), onBack = retour, onClose = onCloseAll) },
+        defilement = defilement,
+        bas = (v as? CView.LessonView)?.let { lecon ->
+            {
+                val dernier = COMPRENDRE_CHAPTERS[lecon.chapter].lessons.size - 1
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BoutonRefonte(tr("‹ Précédente"), Modifier.weight(1f), actif = lecon.index > 0) { view = CView.LessonView(lecon.chapter, lecon.index - 1) }
+                    BoutonRefonte(tr("Suivante ›"), Modifier.weight(1f), principal = true, actif = lecon.index < dernier) { view = CView.LessonView(lecon.chapter, lecon.index + 1) }
                 }
-                Spacer(Modifier.height(8.dp))
-                Column(modifier = Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    when (val v = view) {
-                        is CView.Home -> {
-                            Text("Houle, vagues et prévisions, en leçons courtes.", fontSize = 13.sp, color = colors.onSurfaceVariant)
-                            COMPRENDRE_CHAPTERS.forEachIndexed { i, ch ->
-                                ComprendreRow(ch.title, "${ch.subtitle} · ${ch.lessons.size} leçons") { view = CView.Chapter(i) }
-                            }
-                            Text("La météo : bientôt.", fontSize = 12.sp, color = colors.onSurfaceVariant)
-                        }
-                        is CView.Chapter -> {
-                            Text(COMPRENDRE_CHAPTERS[v.index].title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                            COMPRENDRE_CHAPTERS[v.index].lessons.forEachIndexed { j, le ->
-                                ComprendreRow(le.title, null) { view = CView.LessonView(v.index, j) }
-                            }
-                        }
-                        is CView.LessonView -> {
-                            val chapter = COMPRENDRE_CHAPTERS[v.chapter]
-                            val le = chapter.lessons[v.index]
-                            Text(le.title, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                            Text(richText(le.body, colors.onBackground), fontSize = 14.sp, lineHeight = 20.sp, color = colors.onBackground)
-                            when (le.id) {
-                                "periode" -> EnergyTool()
-                                "arrivee" -> ArrivalTool()
-                                "vague-fond" -> BreakingTool()
-                            }
-                            Column(
-                                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.primary.copy(alpha = 0.12f)).padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                Text("À retenir", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-                                Text(le.takeaway, fontSize = 14.sp, color = colors.onBackground)
-                            }
-                            le.inApp?.let {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant).padding(10.dp),
-                                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                                ) {
-                                    Text("Dans Surf Log", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                                    Text(it, fontSize = 13.sp, color = colors.onSurfaceVariant)
-                                }
-                            }
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                if (v.index > 0) TextButton(onClick = { view = CView.LessonView(v.chapter, v.index - 1) }) { Text("‹ Précédente", color = colors.primary) } else Spacer(Modifier)
-                                if (v.index < chapter.lessons.size - 1) TextButton(onClick = { view = CView.LessonView(v.chapter, v.index + 1) }) { Text("Suivante ›", color = colors.primary) } else Spacer(Modifier)
-                            }
+            }
+        }
+    ) {
+        when (v) {
+            is CView.Home -> {
+                Text("Houle, vagues et prévisions, en leçons courtes.", fontSize = 14.sp, color = Refonte.grise(), modifier = Modifier.padding(horizontal = 6.dp))
+                val icones = listOf(SettingsIcons.Wave, SettingsIcons.Layers, SettingsIcons.Cloud)
+                COMPRENDRE_CHAPTERS.forEachIndexed { i, ch ->
+                    CarteRefonte { LigneRefonte(icones.getOrNull(i), ch.title, sous = "${ch.subtitle} · ${ch.lessons.size} leçons") { view = CView.Chapter(i) } }
+                }
+                Text("La météo : bientôt.", fontSize = 13.sp, color = Refonte.grise(), modifier = Modifier.padding(horizontal = 6.dp))
+            }
+            is CView.Chapter -> CarteRefonte {
+                COMPRENDRE_CHAPTERS[v.index].lessons.forEachIndexed { j, le ->
+                    if (j > 0) SeparateurCarte()
+                    LigneRefonte(null, le.title) { view = CView.LessonView(v.index, j) }
+                }
+            }
+            is CView.LessonView -> {
+                val le = COMPRENDRE_CHAPTERS[v.chapter].lessons[v.index]
+                val marge = Modifier.padding(horizontal = 6.dp)
+                Text(le.title, fontSize = 23.sp, lineHeight = 27.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), modifier = marge)
+                Text(richText(le.body, Refonte.texte()), fontSize = 15.5.sp, lineHeight = 22.sp, color = Refonte.texte(), modifier = marge)
+                when (le.id) {
+                    "periode" -> EnergyTool()
+                    "arrivee" -> ArrivalTool()
+                    "vague-fond" -> BreakingTool()
+                }
+                val colors = MaterialTheme.colorScheme
+                Column(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.primary.copy(alpha = 0.14f))
+                        .border(1.dp, colors.primary.copy(alpha = 0.4f), RoundedCornerShape(14.dp)).padding(horizontal = 13.dp, vertical = 9.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text("À retenir", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Refonte.accent())
+                    Text(le.takeaway, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+                }
+                le.inApp?.let {
+                    CarteRefonte {
+                        Column(modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("Dans Surf Log", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Refonte.grise())
+                            Text(it, fontSize = 14.sp, color = Refonte.texte())
                         }
                     }
                 }
             }
         }
-      }
-    }
-}
-
-@Composable
-private fun ComprendreRow(title: String, subtitle: String?, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(colors.surface).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
-            subtitle?.let { Text(it, fontSize = 12.sp, color = colors.onSurfaceVariant) }
-        }
-        Text("›", fontSize = 18.sp, color = colors.onSurfaceVariant)
     }
 }
 
 @Composable
 private fun ToolBox(content: @Composable () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) { content() }
+    CarteRefonte {
+        Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { content() }
+    }
 }
 
 @Composable

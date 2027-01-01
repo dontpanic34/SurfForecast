@@ -1,5 +1,11 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : sous-pages des réglages, variante B pour les sources
+- Validé par le propriétaire : « Oui code avec les résumés ». Maquette : `claude/nuit-ecrans`, `docs/refonte-suite/ecrans-restants/` (section 3 du LISEZMOI).
+- Sources, Surflog : un résumé par ligne, le texte entier au toucher. Le titre « Sources des prévisions » reprend le nom de la ligne qui y mène.
+- Pages pleines pour Langue, Widget, Application, Historique des relevés et Comprendre ; le titre de section répété est retiré (Widget, Application).
+- Deux résumés de la maquette étaient faux et ont été corrigés : AROME HD n'est pas « en coulisses » (son vent entre dans la médiane aujourd'hui et demain) ; les nuages viennent d'ECMWF, pas de Météo-France.
+
 ## 1er janvier 2027 : vue Nouveau en thème clair
 - Validé par le propriétaire (« Theme A ») : la variante A « Brume marine » de `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, capture `clair-a`). La variante B (blanc et bleu pâle) est écartée.
 - Les chiffres posés sur l'image restent blancs avec une ombre ; les couleurs de note et de vent sont assombries.
@@ -188,7 +194,6 @@ Débutant, Intermédiaire, Confirmé, **Avancé** (nouveau), Expert. Définition
 - **Maintenant (17 octobre)** : version C validée (une ligne avec COEF en gras entre le vent et la marée, puis flèche et heure).
 - **Résultat du questionnaire** : l'encart « Pour passer à… » dit une chose différente pour chacune des huit tranches (de Débutant à Avancé +) ; au sommet (Expert) il n'y en a pas. Pour un « + », on ajoute le seul point qui retient.
 
-
 ## Réponses du 13 octobre au soir (maquettes v3)
 - **Marées** : solution A (toutes les marées entre lever et coucher). Pas d'horaires lever/coucher en plus (déjà dans le déroulé). COEF et heures de marée sur la même ligne.
 - **Icônes par jour** : solution B à l'essai (le chiffre 1/2/3 règle aussi les segments) ; à juger à l'usage, à retirer si l'écran est trop chargé.
@@ -224,17 +229,14 @@ Débutant, Intermédiaire, Confirmé, **Avancé** (nouveau), Expert. Définition
 
 - **Vocabulaire de la marée** (13 octobre 2026, nuit) : partout dans l'appli, on dit « Montant » et « Descendant » (le vocabulaire du surf), avec une majuscule, comme les noms de planche (Xero, Grace). Pas « montante » ni « descendante ».
 
-
 ## Statistiques anonymes (14 octobre 2026)
 Le niveau n'est pas une donnée sensible pour le propriétaire : envoi automatique, sans case à accepter, d'un identifiant aléatoire + version + langue + niveau + réponses au questionnaire. Aucune position, aucune identité. La page de statistiques n'est accessible qu'avec une clé secrète (`STATS_KEY`, dans Cloudflare uniquement).
 
 ## Taille au déferlement (14 octobre 2026)
 Pas de taille « estimée au déferlement » affichée, ni de leçon chiffrée, ni de champ « taille observée » dans le journal. La formule théorique de Komar et Gaughan donne des tailles bien trop hautes sur nos côtes (1,3 m à 14 s ≈ 2,2 m, démenti par l'expérience du propriétaire : plutôt 1,6 m). La période compte déjà dans la note via l'énergie (hauteur² × période²).
 
-
 ## Où surfer ? et mode surf trip (19 octobre 2026)
 Tendance sur 7 jours : option B de la maquette `ou-surfer-tendance.html` (une ligne par jour, étoiles ici, « → zone » quand ça vaut le déplacement, détail heure par heure au toucher). Rayons 50, 100, 300, 500 km ; fond de carte libre de droit (NASA Blue Marble). L'entrée « Où surfer ? » n'apparaît d'elle-même (sous la vue semaine et sous le nom du spot) que si la semaine est mauvaise ici (règle proposée : au moins 3 jours sur 7 à moins de 2 étoiles, à valider) ; la ligne des réglages est toujours là. Le mode surf trip complet (décision monter / attendre / changer, météo du séjour, conseils de van) se développe dans `docs/CAHIER_SURF_TRIP.md`.
-
 
 ## Vent : consensus de tous les modèles (21 octobre 2026)
 Le vent affiché est la **médiane des vitesses** de tous les modèles qui ont l'heure (ECMWF, GFS, AROME HD, AROME, ARPEGE), la direction est la moyenne pondérée par la vitesse, et les **rafales** sont la moyenne des deux plus fortes annoncées. Raison : le 20 octobre, ECMWF et GFS donnaient 50 km/h de rafales à Montalivet contre 70 à 87 pour l'AROME HD et les sites de prévision ; la moyenne des deux modèles mondiaux (règle du 12 octobre) était trop faible ce jour-là. Hors de France et au-delà de quatre jours, il ne reste souvent que deux modèles (leur moyenne). Les notes baissent les jours de rafales fortes, voulu (remarque d'un ami sur le poids du vent).

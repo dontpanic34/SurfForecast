@@ -133,15 +133,18 @@ internal fun SeparateurCarte() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(couleur))
 }
 
-/** Une ligne d'une carte : icône au trait, titre, valeur à droite (facultative) et chevron. */
+/** Une ligne d'une carte : icône au trait (facultative), titre et sous-titre, valeur à droite (facultative) et chevron. */
 @Composable
-internal fun LigneRefonte(icone: ImageVector, titre: String, valeur: String? = null, onClick: () -> Unit) {
+internal fun LigneRefonte(icone: ImageVector?, titre: String, valeur: String? = null, sous: String? = null, onClick: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).defaultMinSize(minHeight = 50.dp).padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        SettingsIcon(icone, Refonte.texte(), 26.dp)
-        Text(tr(titre), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), modifier = Modifier.weight(1f).padding(start = 14.dp))
+        if (icone != null) SettingsIcon(icone, Refonte.texte(), 26.dp)
+        Column(modifier = Modifier.weight(1f).padding(start = if (icone != null) 14.dp else 0.dp)) {
+            Text(tr(titre), fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+            if (sous != null) Text(tr(sous), fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+        }
         if (valeur != null) Text(valeur, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp))
         ChevronTrait(SettingsIcons.Chevron, Refonte.grise(), 18.dp)
     }

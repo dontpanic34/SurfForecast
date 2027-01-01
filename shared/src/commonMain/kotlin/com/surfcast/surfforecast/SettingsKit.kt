@@ -182,6 +182,8 @@ object SettingsIcons {
     val Back = icon("back", "m15 6-6 6 6 6")
     val Close = icon("close", "M6 6l12 12M18 6 6 18")
     val Wind = icon("wind", "M3 9h10a2.5 2.5 0 1 0-2.5-2.5M3 14h14a2.5 2.5 0 1 1-2.5 2.5M3 19h7")
+    val Info = icon("info", "M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0", "M12 11v5.5", "M12 7.5v0.2")
+    val Alert = icon("alert", "M12 3.5 22 20H2Z", "M12 10v4.5", "M12 17.2v0.2")
     val Check = icon("check", "M5 12.5l4.5 4.5L19 7.5")
     val Wave = icon("wave", "M2.5 9c2.5-3 4.5-3 7 0s4.5 3 7 0 3.5-2 5 0M2.5 15c2.5-3 4.5-3 7 0s4.5 3 7 0 3.5-2 5 0")
     val Cloud = icon("cloud", "M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17.5 18H7Z")

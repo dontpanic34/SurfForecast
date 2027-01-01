@@ -3,6 +3,8 @@ package com.surfcast.surfforecast
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -299,7 +301,7 @@ fun SurfPreferencesDialog(
                         "modele" -> "Modèle"
                         "language" -> "Langue"
                         "profile" -> "Profil"
-                        "forecast" -> "Sources et modèles"
+                        "forecast" -> "Sources des prévisions"
                         "app" -> if (onPinWidget != null) "Widget" else "Application"
                         else -> "Réglages"
                     }),
@@ -356,7 +358,7 @@ fun SurfPreferencesDialog(
                             LigneRefonte(SettingsIcons.Globe, "Langue", valeur = appLanguage(language).name) { page = "language" }
                         }
                         CarteRefonte {
-                            LigneRefonte(SettingsIcons.Book, "Comprendre") { onDismiss(); ComprendreState.open() }
+                            LigneRefonte(SettingsIcons.Book, "Comprendre") { ComprendreState.open() }
                         }
                         CarteRefonte {
                             if (pageAppli) {
@@ -407,18 +409,14 @@ fun SurfPreferencesDialog(
                         DisposableEffect(Unit) { onDispose { if (choix != actif) appliquer(choix) } }
                     }
 
-                    if (page == "language") CarteRefonte {
-                        Box(modifier = Modifier.fillMaxWidth().padding(14.dp), contentAlignment = Alignment.Center) {
-                            LanguageFlags(language = language, onChange = onLanguageChanged)
-                        }
-                    }
+                    if (page == "language") ListeLangues(language, onLanguageChanged)
 
                     if (page == "profile") ProfilePage(surferLevel = surferLevel, levelQuiz = levelQuiz, quiz = quiz, onQuizChange = { quiz = it })
 
                     // Épinglage du widget : Android seulement (rien à afficher sur le site).
                     if (page == "app" && onPinWidget != null) {
-                        SettingsSection("Widget") {
-                            SettingsRow("Épingler le widget d'accueil", "Marée, houle et vent sur l'écran d'accueil du téléphone", SettingsIcons.Widget, top = false, onClick = onPinWidget)
+                        CarteRefonte {
+                            LigneRefonte(SettingsIcons.Widget, "Épingler le widget d'accueil", sous = "Marée, houle et vent sur l'écran d'accueil du téléphone", onClick = onPinWidget)
                         }
                     }
 
@@ -433,10 +431,10 @@ fun SurfPreferencesDialog(
                     if (page == "app" && installable && install != null) {
                     var showIosGuide by remember { mutableStateOf(false) }
                     var showAndroidInstall by remember { mutableStateOf(false) }
-                    SettingsSection("Appli") {
+                    CarteRefonte {
                         when (install.platform) {
-                            "android" -> SettingsRow("Installer l'appli", "Plus complète que le site : photos, vidéos et widget", SettingsIcons.Widget, top = false) { showAndroidInstall = true }
-                            "ios" -> SettingsRow("Ajouter à l'écran d'accueil", "Le site s'ouvre comme une appli", SettingsIcons.Widget, top = false) { showIosGuide = true }
+                            "android" -> LigneRefonte(SettingsIcons.Widget, "Installer l'appli", sous = "Plus complète que le site : photos, vidéos et widget") { showAndroidInstall = true }
+                            "ios" -> LigneRefonte(SettingsIcons.Widget, "Ajouter à l'écran d'accueil", sous = "Le site s'ouvre comme une appli") { showIosGuide = true }
                         }
                     }
                     if (showIosGuide) IosInstallGuideDialog(onDismiss = { showIosGuide = false })
@@ -525,9 +523,8 @@ fun SurfPreferencesDialog(
                 if (page == "forecast") {
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    Button(
-                        onClick = {
-                            val newConfig = if (autoModels) ForecastEngineConfig(site = engineConfig.site) else ForecastEngineConfig(
+                    BoutonRefonte(tr("Appliquer et fermer"), principal = true) {
+                        val newConfig = if (autoModels) ForecastEngineConfig(site = engineConfig.site) else ForecastEngineConfig(
                             shortTermWeather = weatherModelFromLabel(shortTermWind),
                             shortTermWave = waveModelFromLabel(shortTermWave),
                             longTermWeather = weatherModelFromLabel(longTermWind),
@@ -537,13 +534,7 @@ fun SurfPreferencesDialog(
                         // updateEngineConfig recharge les prévisions : seulement si ça a changé.
                         if (newConfig != engineConfig) onEngineConfigChanged(newConfig)
                         onDismiss()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = pillShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = colors.primaryContainer)
-                ) {
-                    Text("Appliquer et fermer", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                }
+                    }
                 }
             }
             }
@@ -693,8 +684,7 @@ internal fun forecastModelInfo(model: String): Pair<String, String> = when (mode
         "Le modèle du Centre européen de prévision à moyen terme (9 km), l'un des meilleurs au monde. Très stable, il prévoit jusqu'à 10 jours. " +
         "Moins fin que AROME sur les brises locales."
     "GFS" -> "GFS (NOAA)" to
-        "Le modèle américain (13 km), qui voit loin (plus d'une semaine). En mode Auto, le vent est la moyenne de ECMWF et de GFS : " +
-        "deux modèles indépendants qui se corrigent l'un l'autre."
+        "Le modèle américain (13 km), qui voit loin (plus d'une semaine). Avec Surflog, il compte dans le vent avec les autres modèles."
     "MF-WAM" -> "MF-WAM (Météo-France)" to
         "Modèle de vagues de Météo-France (8 km). Bon sur les côtes françaises : il tient compte des fonds et des effets côtiers, " +
         "donc de la houle telle qu'elle arrive près du rivage."
@@ -703,26 +693,25 @@ internal fun forecastModelInfo(model: String): Pair<String, String> = when (mode
         "Moins précis tout près de la côte."
     "GFS Wave" -> "GFS Wave (NOAA, WaveWatch III)" to
         "Le modèle de vagues américain (16 km), celui de Windguru. Il voit loin, mais sur notre côte il surestime la période d'environ 2 s : " +
-        "c'est pourquoi l'Auto le met de côté à court terme."
+        "c'est pourquoi Surflog le met de côté à court terme."
     else -> model to "Modèle de prévision."
 }
 
-/** Les drapeaux de langue (page « Langue »). */
+/** La page « Langue » : une ligne par langue, drapeau, nom dans sa propre langue et coche. */
 @Composable
-private fun LanguageFlags(language: String, onChange: (String) -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        APP_LANGUAGES.forEach { lang ->
-            val selected = language == lang.code
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(if (selected) colors.primary.copy(alpha = 0.25f) else Color.Transparent)
-                    .clickable { onChange(lang.code) }
-                    .padding(horizontal = 5.dp, vertical = 4.dp),
-                contentAlignment = Alignment.Center
+private fun ListeLangues(language: String, onChange: (String) -> Unit) {
+    CarteRefonte {
+        APP_LANGUAGES.forEachIndexed { n, lang ->
+            if (n > 0) SeparateurCarte()
+            Row(
+                modifier = Modifier.fillMaxWidth().selectable(selected = language == lang.code, role = Role.RadioButton) { onChange(lang.code) }
+                    .defaultMinSize(minHeight = 58.dp).padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                FlagIcon(lang.code, if (selected) 20.dp else 17.dp)
+                FlagIcon(lang.code, 21.dp)
+                // Le Text de Material : un nom de langue ne se traduit pas.
+                androidx.compose.material3.Text(lang.name, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), modifier = Modifier.weight(1f).padding(start = 14.dp))
+                if (language == lang.code) SettingsIcon(SettingsIcons.Check, Refonte.accent(), 22.dp)
             }
         }
     }
