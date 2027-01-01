@@ -1,6 +1,7 @@
 # Journal des modifications
 
 
+- Modèles par site (Surfline, Windguru, Windy…) : étude `docs/MODELES_PAR_SITE.md` et maquette du réglage « Modèle » (`docs/refonte-suite/modeles-habitude/`). Aucun code d'appli. **En attente de sa décision.** (branche `claude/nuit-modeles`, pas en ligne)
 - Vent différent entre spots voisins : diagnostic, `docs/VENT_SPOTS_VOISINS.md`. La carte utilise un seul modèle (vent moyen), l'écran principal la médiane de 5 (ressenti) ; le modèle de la carte saute entre cases de mer et de terre. Rien dans l'appli. **En attente de sa décision.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Relevé élargi : WW3 côtier, 21 bouées, les 5 modèles à leur emplacement, IBI chaque jour. (branche `main`, en ligne)
 - Modèles classés contre 3 bouées (`docs/MODELES.md`) : GWAM inutile, EWAM sans apport. Maquette A choisie pour la taille au bord. Rien dans l'appli. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
