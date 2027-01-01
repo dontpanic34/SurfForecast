@@ -257,3 +257,4 @@ Noms validés par le propriétaire (retour relayé par la conversation principal
 - Formulaire de planche : version A (curseurs) validée (1er janvier), en code.
 - Sous-pages des réglages : maquette validée avec les résumés (B) pour les sources (1er janvier), en code.
 - Thème clair : variante A « Brume marine » choisie (1er janvier).
+- Installation neuve : la vue Nouveau s'ouvre par défaut (1er janvier), codé sur claude/refonte.
