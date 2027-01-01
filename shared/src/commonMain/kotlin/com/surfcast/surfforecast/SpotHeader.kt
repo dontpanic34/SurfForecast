@@ -83,8 +83,8 @@ fun SpotHeader(
     overlay: Boolean = false,
     // Les boutons sont dans la colonne à droite de la webcam : la barre ne garde que les spots.
     rail: Boolean = false,
-    // Vue Nouveau : les conditions de ce soir de chaque favori, sous son nom.
-    evening: Map<String, EveningConditions> = emptyMap(),
+    // Vue Nouveau : les conditions de maintenant de chaque favori, sous son nom.
+    conditions: Map<String, HeaderConditions> = emptyMap(),
     windUnit: String = "kmh",
     themeToggle: @Composable () -> Unit
 ) {
@@ -122,7 +122,7 @@ fun SpotHeader(
     ) {
         // Loupe à gauche, les favoris en pastilles au centre (l'actif est plein), le thème à droite. Plus de titre ni de chevrons :
         // le nom du spot actif est dans sa pastille ; la loupe ouvre le choix du spot.
-        if (tabs) SpotTabs(spotName, filled.map { favorites[it]!! to it }, evening, windUnit, whereToSurfDot, onOpenSpots, onSelectIndex,
+        if (tabs) SpotTabs(spotName, filled.map { favorites[it]!! to it }, conditions, windUnit, whereToSurfDot, onOpenSpots, onSelectIndex,
             Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, if (rail) null else themeToggle)
         else if (SkyGraphSettings.simpleView) SimpleBar(spotName, filled.map { favorites[it]!! to it }, activeIndex, overlay, whereToSurfDot, onOpenSpots, onSelectIndex,
             Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, themeToggle)
@@ -234,12 +234,12 @@ private fun SimpleBar(
 }
 
 /**
- * Vue Nouveau : la loupe puis les favoris, séparés par de fins filets dégradés ; sous chaque nom, les conditions de ce soir
+ * Vue Nouveau : la loupe puis les favoris, séparés par de fins filets dégradés ; sous chaque nom, les conditions de maintenant
  * (hauteur dans la couleur de la note, flèche et direction du vent, vitesse sans unité). L'actif est souligné.
  */
 @Composable
 private fun SpotTabs(
-    spotName: String, spots: List<Pair<String, Int>>, evening: Map<String, EveningConditions>, windUnit: String, dot: Boolean,
+    spotName: String, spots: List<Pair<String, Int>>, conditions: Map<String, HeaderConditions>, windUnit: String, dot: Boolean,
     onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit, modifier: Modifier, actions: (@Composable () -> Unit)?
 ) {
     val dark = isDarkSurfaceTheme()
@@ -255,7 +255,7 @@ private fun SpotTabs(
     val measurer = rememberTextMeasurer()
     val nameStyle = androidx.compose.material3.LocalTextStyle.current.merge(TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold))
     val density = LocalDensity.current
-    Row(modifier = modifier.fillMaxWidth().height(EVENING_HEADER_DP.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = modifier.fillMaxWidth().height(CONDITIONS_HEADER_DP.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
             SettingsIcon(SettingsIcons.Search, ink, 24.dp)
             // Avec la colonne de boutons, le point « Où surfer » est sur son bouton.
@@ -284,7 +284,7 @@ private fun SpotTabs(
                     }
                     Spacer(modifier = Modifier.height(5.dp))
                     // Colonne étroite (boutons dans l'en-tête, ou 4 noms) : la ligne rapetisse pour tenir.
-                    EveningLine(evening[name], windUnit, detail, (this@BoxWithConstraints.maxWidth / 100.dp).coerceIn(0.7f, 1f))
+                    ConditionsLine(conditions[name], windUnit, detail, (this@BoxWithConstraints.maxWidth / 100.dp).coerceIn(0.7f, 1f))
                 }
                 if (on) SpotMenu(spotName, menuOpen, { menuOpen = false }, onOpenSpots)
             }
@@ -315,12 +315,12 @@ private fun PlaceLibre(onClick: () -> Unit, modifier: Modifier) {
 }
 
 /** La hauteur de l'en-tête de la vue Nouveau, et ce qu'il prend de plus qu'avant (retiré à la webcam). */
-internal const val EVENING_HEADER_DP = 48
-internal const val EVENING_HEADER_EXTRA_DP = 14
+internal const val CONDITIONS_HEADER_DP = 48
+internal const val CONDITIONS_HEADER_EXTRA_DP = 14
 
 /** « 5,0 m ▲ ONO 45 » sur une ligne ; vide (même hauteur) tant que la prévision n'est pas là. */
 @Composable
-private fun EveningLine(now: EveningConditions?, windUnit: String, color: Color, k: Float) {
+private fun ConditionsLine(now: HeaderConditions?, windUnit: String, color: Color, k: Float) {
     Row(modifier = Modifier.height(16.dp), verticalAlignment = Alignment.CenterVertically) {
         if (now == null) return@Row
         val hour = now.hour

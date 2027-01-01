@@ -713,20 +713,20 @@ fun MainScreen(
                                     // L'icône montre le thème vers lequel on bascule : un soleil en thème sombre, une lune en thème clair.
                                     val darkTop = isDarkSurfaceTheme()
                                     val topInk = if (overlay) Color.White else onSurfaceColor
-                                    // Vue Nouveau : sous chaque favori, les conditions de ce soir.
+                                    // Vue Nouveau : sous chaque favori, les conditions de maintenant.
                                     val headerSpots = (viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull().take(HEADER_FAVORITES) + state.spotName).distinct()
                                     val headerHours by produceState(emptyMap<String, List<HourlyUiModel>>(), headerSpots, state.lastUpdatedTime, Scene3D.active) {
                                         if (!Scene3D.active) return@produceState
                                         headerSpots.forEach { name -> viewModel.headerHoursFor(name)?.let { value = value + (name to it) } }
                                     }
                                     val facings = headerSpots.map { viewModel.facingFor(it) }
-                                    val evening = remember(headerHours, facings, viewModel.surferLevel, clock) {
+                                    val conditions = remember(headerHours, facings, viewModel.surferLevel, clock) {
                                         headerSpots.mapIndexedNotNull { i, name ->
-                                            headerHours[name]?.let { eveningConditions(it, facings[i], viewModel.surferLevel, clock) }?.let { name to it }
+                                            headerHours[name]?.let { headerConditions(it, facings[i], viewModel.surferLevel, clock) }?.let { name to it }
                                         }.toMap()
                                     }
                                     Box(modifier = Modifier.repere("visite_spots")) { SpotHeader(
-                                        evening = evening,
+                                        conditions = conditions,
                                         windUnit = viewModel.windUnit,
                                         overlay = overlay,
                                         rail = Scene3D.active,
@@ -1474,7 +1474,7 @@ fun DynamicCardsSection(
                     // Fond 3D : webcam réduite, avec les boutons à sa droite, tant que la personne n'a pas tiré la poignée.
                     // La place des conditions sous les favoris est prise ici.
                     val natural = if (!Scene3D.active) maxWidth / ratio
-                        else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - EVENING_HEADER_EXTRA_DP.dp
+                        else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - CONDITIONS_HEADER_EXTRA_DP.dp
                     val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         Box(modifier = Modifier.weight(1f).repere("visite_webcam")) {

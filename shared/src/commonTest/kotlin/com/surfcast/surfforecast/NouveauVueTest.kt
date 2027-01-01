@@ -37,10 +37,10 @@ class NouveauVueTest {
     }
 
     @Test
-    fun ceSoirEstVingtHeuresOuPlusTard() {
+    fun lesFavorisMontrentLHeureEnCours() {
         val hours = (0..23).map { hour(it) }
-        assertEquals(20, eveningHour(hours, LocalDateTime(2026, 12, 31, 9, 0))?.rawTime?.hour)
-        assertEquals(22, eveningHour(hours, LocalDateTime(2026, 12, 31, 22, 0))?.rawTime?.hour)
-        assertEquals(null, eveningHour(hours, LocalDateTime(2027, 1, 1, 9, 0)))
+        assertEquals(9, currentHourOf(hours, LocalDateTime(2026, 12, 31, 9, 40))?.rawTime?.hour)
+        assertEquals(22, currentHourOf(hours, LocalDateTime(2026, 12, 31, 22, 0))?.rawTime?.hour)
+        assertEquals(null, currentHourOf(hours, LocalDateTime(2027, 1, 1, 9, 0)))
     }
 }

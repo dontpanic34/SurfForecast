@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Favoris en haut : les conditions de maintenant (1er janvier 2027)
+- Sous le nom de chaque favori, l'heure en cours remplace « ce soir » (20 h), à la demande du propriétaire.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## La même taille au bord partout (1er janvier 2027)
 - Taille au bord sur : favoris en haut, page Spots (lignes, pics, gestion des favoris), tuiles et carte de région, « Où surfer ? », carnet (liste, bilan, saisie, comparaison), historique des prévisions, « Tu as surfé ? », phrases du jour et de la nuit, explorateur des modèles, page des sources, ligne horaire, bande webcam, encart « Maintenant », « Ce que ça donne au bord », widget Android. Aucune notification ne montre de taille.
 - « Large X m » : seulement sur la page de la vue, sous la taille au bord (Nouveau et Classique, dont l'encart « Maintenant »).

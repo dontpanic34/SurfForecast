@@ -34,7 +34,7 @@
 - En-tête réuni avec le lot 5 : avec une place libre, seuls les favoris et les « + » (maquette 05), même si le spot ouvert n'est pas un favori (son nom reste sur la scène) ; les 3 places prises, il s'ajoute en 4e nom.
 
 ## Lot 5
-- « Ce soir » : 20 h aujourd'hui (comme la maquette), ou l'heure qu'il est après 20 h.
+- Favoris en haut : les conditions de maintenant (l'heure en cours), demandé le 1er janvier 2027 ; avant, 20 h.
 - Le spot ouvert qui n'est pas un des 3 favoris montrés s'ajoute en 4e nom, comme avant.
 - « Conditions proches » pour les planches : sessions notées 4 ou 5, ressemblance d'au moins 50 sur 100 et énergie dans un rapport de 1 à 2.
 - La colonne de droite garde ses quatre touches séparées (décision du 31 décembre), la maquette montrant un seul bloc ; seules les icônes changent.

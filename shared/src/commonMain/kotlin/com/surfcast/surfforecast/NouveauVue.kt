@@ -6,24 +6,19 @@ import kotlinx.datetime.LocalDateTime
 /** Les favoris montrés en haut de la vue Nouveau (les suivants restent en mémoire). */
 internal const val HEADER_FAVORITES = 3
 
-/** L'heure qui vaut « ce soir » dans l'en-tête. */
-internal const val EVENING_HOUR = 20
-
-/** Les conditions de ce soir : 20 h aujourd'hui, ou l'heure qu'il est si la soirée est plus avancée ; null sans prévision du jour. */
-internal fun eveningHour(hours: List<HourlyUiModel>, now: LocalDateTime): HourlyUiModel? {
-    val target = maxOf(EVENING_HOUR, now.hour)
-    return hours.filter { it.rawTime.date == now.date }.minByOrNull { kotlin.math.abs(it.rawTime.hour - target) }
-}
+/** Les conditions de maintenant : l'heure en cours aujourd'hui (la plus proche si elle manque) ; null sans prévision du jour. */
+internal fun currentHourOf(hours: List<HourlyUiModel>, now: LocalDateTime): HourlyUiModel? =
+    hours.filter { it.rawTime.date == now.date }.minByOrNull { kotlin.math.abs(it.rawTime.hour - now.hour) }
 
 /** Ce qu'un favori montre sous son nom. */
-data class EveningConditions(val hour: HourlyUiModel, val rating: SlotRating, val facing: Int?, val level: String)
+data class HeaderConditions(val hour: HourlyUiModel, val rating: SlotRating, val facing: Int?, val level: String)
 
-internal fun eveningConditions(hours: List<HourlyUiModel>, facing: Int?, surferLevel: String, now: LocalDateTime): EveningConditions? {
-    val hour = eveningHour(hours, now) ?: return null
+internal fun headerConditions(hours: List<HourlyUiModel>, facing: Int?, surferLevel: String, now: LocalDateTime): HeaderConditions? {
+    val hour = currentHourOf(hours, now) ?: return null
     val byDate = hours.groupBy { it.rawTime.date }
     // La note garde la mémoire du vent, comme la bande des heures.
     val scoring = hoursWithWindMemory(now.date, byDate).firstOrNull { it.rawTime == hour.rawTime } ?: hour
-    return EveningConditions(hour, calculateSlotRating(scoring, facing, surferLevel, displayedWind = hour), facing, surferLevel)
+    return HeaderConditions(hour, calculateSlotRating(scoring, facing, surferLevel, displayedWind = hour), facing, surferLevel)
 }
 
 /** Ressemblance (0-100) à partir de laquelle des conditions passées sont « proches » : la planche se propose. */

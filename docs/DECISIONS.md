@@ -212,3 +212,4 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - Trois vues : vue du ciel, dune, bord. Pas de vue « vague ».
 - Le travail demandé est confié à d'autres agents pour que le propriétaire puisse continuer à discuter.
 - Les trois traits des jours reprennent le code de la vue avancée (`dayBandsInTimeOrder`).
+- **Favoris en haut** (1er janvier 2027) : sous chaque nom, les conditions de maintenant (l'heure en cours), et non celles de ce soir.

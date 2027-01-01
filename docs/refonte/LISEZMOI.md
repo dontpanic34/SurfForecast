@@ -53,7 +53,7 @@ Les fichiers `sources/*.js` sont le code HTML des maquettes : **toutes les taill
 - « Où surfer ? » : ne pas le refaire (dossier à part).
 
 ### Lot 5 : Vue Nouveau (09 est la référence pour l'en-tête, les icônes et l'encart)
-- En-tête : loupe, 3 favoris séparés par de fins filets dégradés ; sous chaque nom, **les conditions de ce soir** : hauteur en couleur, flèche, direction, km/h sans unité, sur une ligne. La place se prend sur la webcam.
+- En-tête : loupe, 3 favoris séparés par de fins filets dégradés ; sous chaque nom, **les conditions de maintenant** (demandé le 1er janvier 2027, à la place de ce soir) : hauteur en couleur, flèche, direction, km/h sans unité, sur une ligne. La place se prend sur la webcam.
 - Colonne de droite et webcam : icônes au trait ; « Direct » avec chevron.
 - Encart motivation : **jusqu'à 3 planches** à droite, à la place des heures de soleil, la plus proche en bleu, les autres grisées, chacune avec une jauge de la largeur du nom = ressemblance. La planche vient des sessions passées **bien notées du même spot** aux conditions proches (`SessionMatching.kt`), et non plus de `boardOfTheDay` ; sans session proche, rien. Aucune justification écrite, aucune icône de planche. Une phrase longue passe avant les planches (en afficher moins). La planche proposée n'apparaît **nulle part ailleurs** (ni en-tête, ni « Actuellement », ni bande des heures).
 - Bande des heures : lever et coucher du soleil en doré à leur place ; l'heure ronde qui gêne disparaît ; **l'heure sélectionnée passe toujours devant** (le lever ou le coucher s'efface alors).
