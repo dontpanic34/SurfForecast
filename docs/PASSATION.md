@@ -202,3 +202,5 @@ Vue Carte (SceneMap.kt) à côté de 2D/3D dans Nouveau, lit les fichiers de la 
 Profil, comparaison des niveaux version A (1er janvier 2027) : en place sur claude/refonte, ni APK ni en ligne ; photos d'un surfeur sur une vague tout à la fin ; choix à confirmer dans DECISIONS (toucher un voisin ou une vignette).
 
 Sous-pages des réglages codées (sources en résumés B), sur claude/refonte. Textes corrigés d'après le code : AROME HD compte dans le vent, nuages ECMWF, historique gardé 14 jours. À trancher : doublon Modèle / Sources des prévisions (rien retiré) ; en Choisir moi-même, le modèle de vent choisi ne décide pas du vent affiché (médiane).
+
+Bande sous l'image codée (SceneBand.kt) sur claude/refonte (3f982cd), plus de pic de houle ni de blocs déplaçables ; pas d'APK ni en ligne, pas essayé sur téléphone ni en 3D.
