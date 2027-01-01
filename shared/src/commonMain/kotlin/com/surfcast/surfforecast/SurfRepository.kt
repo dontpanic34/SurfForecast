@@ -85,6 +85,12 @@ data class MareeExtremaResponse(
 private const val AROME_HD_MODEL = "meteofrance_arome_france_hd"
 private const val GFS_MODEL = "gfs_seamless"
 
+/** Les cinq modèles de vent de l'écran principal, pour les relevés de la carte et de « Où surfer ? ». */
+private val SCAN_WIND_MODELS = listOf(
+    "ECMWF" to WeatherModel.ECMWF_IFS.apiParam, "GFS" to GFS_MODEL, "AROME HD" to AROME_HD_MODEL,
+    "AROME" to WeatherModel.AROME.apiParam, "ARPEGE" to WeatherModel.ARPEGE.apiParam
+)
+
 /** Relais Cloudflare des marées (functions/api/maree) : jeton côté serveur + cache. Repli : appel direct. */
 const val MAREE_RELAY_BASE = "https://surflog.fr/api/maree"
 
@@ -1063,11 +1069,16 @@ class SurfRepository(
      * lot de [SCAN_BATCH] points, un seul modèle chacun (celui par défaut d'Open-Meteo, qui marche partout). Résultat dans l'ordre des
      * points ; null pour un point sans réponse. Rien n'est gardé en cache : ce sont des relevés de passage.
      */
-    suspend fun fetchRegionScan(points: List<Pair<Double, Double>>, days: Int = 7): List<List<HourlyUiModel>?> = withContext(Dispatchers.Default) {
+    suspend fun fetchRegionScan(
+        points: List<Pair<Double, Double>>, days: Int = 7,
+        // Le vent de l'écran principal (médiane des cinq modèles) : une demande de plus, pour les favoris, la région ouverte et « Où surfer ? ».
+        allWindModels: Boolean = false,
+        today: LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
+    ): List<List<HourlyUiModel>?> = withContext(Dispatchers.Default) {
         points.chunked(SCAN_BATCH).flatMap { batch ->
             val lats = batch.joinToString(",") { it.first.toString() }
             val lons = batch.joinToString(",") { it.second.toString() }
-            val (marineList, wxList) = coroutineScope {
+            val (marineList, wxList, windList) = coroutineScope {
                 val m = async {
                     scanGet(
                         "https://marine-api.open-meteo.com/v1/marine?latitude=$lats&longitude=$lons" +
@@ -1083,7 +1094,14 @@ class SurfRepository(
                             "&forecast_days=$days&timezone=auto"
                     )
                 }
-                m.await() to w.await()
+                val c = async {
+                    if (!allWindModels) null else scanGet(
+                        "https://api.open-meteo.com/v1/forecast?latitude=$lats&longitude=$lons" +
+                            "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${SCAN_WIND_MODELS.joinToString(",") { it.second }}" +
+                            "&forecast_days=$days&timezone=auto"
+                    )
+                }
+                Triple(m.await(), w.await(), c.await())
             }
             batch.indices.map { k ->
                 val marine = marineList?.getOrNull(k)?.get("hourly") as? JsonObject
@@ -1091,10 +1109,36 @@ class SurfRepository(
                 if (marine == null || wx == null) null
                 else runCatching {
                     val times = marine.getValue("time").jsonArray
-                    times.indices.mapNotNull { i -> openMeteoHour(marine, wx, i, LocalDateTime.parse(times[i].jsonPrimitive.content)) }
-                        .takeIf { it.isNotEmpty() }
-                }.getOrNull()
+                    val hours = times.indices.mapNotNull { i -> openMeteoHour(marine, wx, i, LocalDateTime.parse(times[i].jsonPrimitive.content)) }
+                    (windList?.getOrNull(k)?.get("hourly") as? JsonObject)?.let { withWindConsensus(hours, it, today) } ?: hours
+                }.getOrNull()?.takeIf { it.isNotEmpty() }
             }
+        }
+    }
+
+    /** Remplace le vent d'un relevé par le consensus de l'écran principal ; une heure qu'aucun modèle ne couvre garde le sien. */
+    internal fun withWindConsensus(hours: List<HourlyUiModel>, wind: JsonObject, today: LocalDate): List<HourlyUiModel> {
+        val times = wind["time"]?.jsonArray ?: return hours
+        val index = times.indices.associateBy { LocalDateTime.parse(times[it].jsonPrimitive.content) }
+        val shortEnd = today.plus(2, DateTimeUnit.DAY)
+        val columns = SCAN_WIND_MODELS.map { (label, id) ->
+            Triple(label, wind.optArray("wind_speed_10m_$id"), wind.optArray("wind_direction_10m_$id") to wind.optArray("wind_gusts_10m_$id"))
+        }
+        return hours.map { hour ->
+            val i = index[hour.rawTime] ?: return@map hour
+            val consensus = windConsensus(columns.mapNotNull { (label, speeds, rest) ->
+                // AROME et AROME HD : aujourd'hui et demain seulement, comme sur l'écran principal.
+                if (label.startsWith("AROME") && hour.rawTime.date >= shortEnd) return@mapNotNull null
+                val speed = speeds.doubleAt(i) ?: return@mapNotNull null
+                val dir = rest.first.doubleAt(i) ?: return@mapNotNull null
+                WindVoiceIn(label, speed, dir, rest.second.doubleAt(i) ?: speed)
+            }) ?: return@map hour
+            hour.copy(
+                windSpeedKmh = consensus.speed.roundToInt(),
+                windGustKmh = maxOf(consensus.gust, consensus.speed).roundToInt(),
+                windDirectionStr = getCardinalDirection(consensus.dir),
+                windSource = consensus.source
+            )
         }
     }
 

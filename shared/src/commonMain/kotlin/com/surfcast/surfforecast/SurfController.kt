@@ -169,6 +169,8 @@ class SurfController(
     // Les conditions des autres spots (page « Spots » et cartes de région) : heures et moment du relevé.
     private val spotScans = mutableStateMapOf<String, Pair<Long, List<HourlyUiModel>>>()
     private val spotScansPending = HashSet<String>()
+    // Les spots dont le relevé a le vent des cinq modèles.
+    private val spotScansFull = mutableSetOf<String>()
 
     var themeMode by mutableStateOf(prefs.getString("theme_mode", "system") ?: "system")
         private set
@@ -541,26 +543,35 @@ class SurfController(
 
     /** Charge les conditions des spots de la page « Spots » (un seul modèle, gardé 30 min). */
     @OptIn(kotlin.time.ExperimentalTime::class)
-    fun loadSpotsNow(names: List<String>) {
+    fun loadSpotsNow(names: List<String>, allWindModels: Boolean = false) {
         val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        // Un spot déjà relevé avec le modèle unique est redemandé quand on veut les cinq modèles de vent.
+        fun pendingKey(name: String) = if (allWindModels) "$name\t5" else name
         val wanted = names.distinct()
-            .filter { it !in spotScansPending && (spotScans[it]?.let { s -> nowMs - s.first > SPOT_SCAN_MS } != false) }
+            .filter { pendingKey(it) !in spotScansPending && (spotScans[it]?.let { s -> nowMs - s.first > SPOT_SCAN_MS || (allWindModels && it !in spotScansFull) } != false) }
             .mapNotNull { name -> SurfDatabase.findSpotByName(name)?.let { name to it } }
         if (wanted.isEmpty()) return
-        spotScansPending.addAll(wanted.map { it.first })
+        spotScansPending.addAll(wanted.map { pendingKey(it.first) })
         scope.launch {
             try {
                 // Par lots : les premiers spots s'affichent sans attendre les derniers.
                 // Les spots voisins partagent le même appel : chacun garde sa propre orientation pour la note.
                 val groups = shareScanPoints(wanted.map { (name, spot) -> spot.copy(name = name) })
                 for (batch in groups.chunked(SPOT_SCAN_BATCH)) {
-                    val fetched = runCatching { repository.fetchRegionScan(batch.map { it[0].latitude to it[0].longitude }, days = 2) }.getOrNull()
+                    val fetched = runCatching { repository.fetchRegionScan(batch.map { it[0].latitude to it[0].longitude }, days = 2, allWindModels = allWindModels) }.getOrNull()
                     batch.forEachIndexed { i, group ->
-                        fetched?.getOrNull(i)?.let { hours -> group.forEach { spotScans[it.name] = nowMs to MyPeaks.adjust(it.name, hours) } }
+                        fetched?.getOrNull(i)?.let { hours ->
+                            group.forEach {
+                                // Un relevé simple arrivé en retard n'écrase pas un relevé complet encore frais.
+                                if (!allWindModels && it.name in spotScansFull && spotScans[it.name]?.let { s -> nowMs - s.first <= SPOT_SCAN_MS } == true) return@forEach
+                                spotScans[it.name] = nowMs to MyPeaks.adjust(it.name, hours)
+                                if (allWindModels) spotScansFull.add(it.name) else spotScansFull.remove(it.name)
+                            }
+                        }
                     }
                 }
             } finally {
-                spotScansPending.removeAll(wanted.map { it.first }.toSet())
+                spotScansPending.removeAll(wanted.map { pendingKey(it.first) }.toSet())
             }
         }
     }
@@ -1056,7 +1067,7 @@ class SurfController(
         whereState = WhereState.Loading(radiusKm)
         whereJob = scope.launch {
             val spots = WhereToSurf.spotsAround(home.latitude, home.longitude, radiusKm, home.name).map { it.copy(facing = facingFor(it.name)) }
-            val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }) }.getOrNull()
+            val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }, allWindModels = true) }.getOrNull()
             ensureActive()
             val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to it } }
             if (scans.isEmpty() && spots.isNotEmpty()) {

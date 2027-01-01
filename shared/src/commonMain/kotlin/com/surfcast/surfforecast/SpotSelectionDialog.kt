@@ -59,7 +59,7 @@ fun SpotSelectionDialog(
     currentFavorites: List<String?>,
     currentSpot: String?,
     spotNow: (String) -> SpotNow?,
-    onLoadSpots: (List<String>) -> Unit,
+    onLoadSpots: (List<String>, Boolean) -> Unit,
     windUnit: String,
     onDismiss: () -> Unit,
     onSpotSelected: (String) -> Unit = {},
@@ -94,14 +94,18 @@ fun SpotSelectionDialog(
     }
     // Une tuile ne lit que quelques spots répartis dans sa région ; la carte d'une région charge tous les siens.
     val samples = remember(countryName) { regions.associate { it.name to tileSample(it.spots) } }
-    LaunchedEffect(countryName, favorites) { onLoadSpots(favorites + samples.values.flatten()) }
-    LaunchedEffect(region) { region?.let { r -> onLoadSpots(r.spots.map { it.name }) } }
+    LaunchedEffect(countryName, favorites) {
+        // Favoris et région ouverte : le vent des cinq modèles ; les tuiles et la recherche : un seul (quota d'Open-Meteo).
+        onLoadSpots(favorites, true)
+        onLoadSpots(samples.values.flatten(), false)
+    }
+    LaunchedEffect(region) { region?.let { r -> onLoadSpots(r.spots.map { it.name }, true) } }
     val found = remember(query, MyPeaks.items.size) {
         if (query.isBlank()) emptyList() else (MyPeaks.items.map { it.name } + SurfDatabase.getAllSpots().map { it.name })
             .filter { it.contains(query.trim(), ignoreCase = true) }.distinct().take(SEARCH_LIMIT)
     }
     // La recherche attend la fin de la frappe avant de demander les prévisions.
-    LaunchedEffect(found) { if (found.isNotEmpty()) { delay(400); onLoadSpots(found) } }
+    LaunchedEffect(found) { if (found.isNotEmpty()) { delay(400); onLoadSpots(found, false) } }
 
     fun open(name: String) {
         if (mandatory) onChosen?.invoke(name) else onSpotSelected(name)
@@ -182,7 +186,7 @@ fun SpotSelectionDialog(
                                             PeakRow(peak, peak.name in favorites, spotNow(peak.name), { star(peak.name) }, onDeletePeak) { open(peak.name) }
                                         }
                                     }
-                                    LaunchedEffect(MyPeaks.items.size) { onLoadSpots(MyPeaks.items.map { it.name }) }
+                                    LaunchedEffect(MyPeaks.items.size) { onLoadSpots(MyPeaks.items.map { it.name }, true) }
                                 }
                             }
                         }

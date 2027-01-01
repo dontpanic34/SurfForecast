@@ -242,7 +242,7 @@ fun LocalAdvice(result: WhereResult, date: LocalDate, hour: Int) {
         spot to calculateSlotRating(h, f, NEUTRAL_LEVEL, bandShift = 0).score
     }.sortedByDescending { it.second }.take(3).map { it.first.name }
     val text = buildString {
-        append(tr("Vent de") + " " + compassWord(windDeg) + " ${hr.windSpeedKmh} km/h : ")
+        append(tr("Vent de") + " " + compassWord(windDeg) + " ${windFeelKmh(hr)} km/h : ")
         append(
             when (here) {
                 "onshore" -> tr("de face chez toi")
@@ -253,7 +253,7 @@ fun LocalAdvice(result: WhereResult, date: LocalDate, hour: Int) {
             }
         )
         append(". ")
-        if (here == "offshore" || here == "side-off" || hr.windSpeedKmh < 10) {
+        if (here == "offshore" || here == "side-off" || windFeelKmh(hr) < 10) {
             append(tr("Pas de piège de vent ce jour-là : la note suit surtout la taille de la houle."))
         } else {
             append(tr("Les plages tournées vers le") + " " + compassWord(bestFacing.toDouble()) + " " + tr("s'en sortent mieux"))

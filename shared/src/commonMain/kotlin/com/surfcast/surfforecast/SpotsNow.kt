@@ -62,7 +62,7 @@ internal fun spotNowFrom(hours: List<HourlyUiModel>, now: LocalDateTime, facing:
     val rating = calculateSlotRating(scoring, facing, level, displayedWind = shown)
     return SpotNow(
         heightM = shown.waveHeight,
-        windKmh = shown.windSpeedKmh,
+        windKmh = windFeelKmh(shown),
         windFrom = SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(shown.windDirectionStr)),
         score = if (rating.tooBig) -1 else rating.score,
         color = conditionBand(rating).color(),

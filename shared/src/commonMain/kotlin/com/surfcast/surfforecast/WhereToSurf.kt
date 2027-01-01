@@ -116,7 +116,7 @@ object WhereToSurf {
         if (day.size < 6) return null
         val score = dayQualityScore(day, spot.facing, NEUTRAL_LEVEL, null) ?: return null
         val bestHour = day.maxByOrNull { calculateSlotRating(it, spot.facing, NEUTRAL_LEVEL, bandShift = 0).score } ?: return null
-        return SpotDay(spot, score, starsForScore(score, 0), bestHour.waveHeight, bestHour.wavePeriod, bestHour.windSpeedKmh, bestHour.windDirectionStr, bestHour)
+        return SpotDay(spot, score, starsForScore(score, 0), bestHour.waveHeight, bestHour.wavePeriod, windFeelKmh(bestHour), bestHour.windDirectionStr, bestHour)
     }
 
     /**
