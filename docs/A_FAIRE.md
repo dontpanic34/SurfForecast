@@ -3,6 +3,8 @@
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
 ## À trancher / valider par le propriétaire
+- **Jeu `/game`, planche dans l'eau** (demandé le 1er janvier) : la planche reste presque à plat. Rechercher les proportions immergées et la physique avant de coder.
+- **Jeu `/game`, bras et dessins** : à juger sur téléphone ; galerie commune des dessins à décider (demanderait un stockage en ligne ouvert en écriture).
 - **Modèles à la volée** (publié le 14 décembre) : essai sur téléphone (bouton « Modèles », bande des heures, 7 boutons dans la barre) ; plus tard, si utile, compter EWAM et GWAM dans la moyenne après comparaison aux bouées.
 - **Journal de session : choix du spot** (en ligne le 7 décembre, choix dans le titre) : essai sur téléphone (enregistrer une session à un autre spot et la retrouver dans le journal).
 - **Safari 27 (iPhone), écrans dessinés au mauvais endroit** : correctif prêt le 4 décembre (réécriture des fonctions de passage de skiko). À confirmer sur un vrai iPhone : choisir un autre spot que celui touché d'abord, puis le questionnaire. Retirer le contournement quand skiko ou Safari le corrigeront.

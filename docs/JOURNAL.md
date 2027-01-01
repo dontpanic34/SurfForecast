@@ -11,6 +11,7 @@
 Du plus récent au plus ancien. État : **en ligne** = site et APK ; **branche** = poussé sur la branche de travail `claude/new-session-pume8w` seulement ; **maquette** = maquette validée ou en attente, pas de code.
 
 ## 1er janvier 2027
+- **`/game` : cinq rubriques et bras de Bob d'un seul bloc** (état : publication sur « go » du propriétaire, site 1.0.584 et APK inchangés) : Take-off, Carve, Roller, Cutback et Roundhouse ; on choisit la manœuvre et son pseudo avant de dessiner, le dessin se range à ce nom (sur le téléphone seulement). Roundhouse garde Othman, Arnaud et « IA » ; les tracés Muse et ChatGPT sont retirés, ainsi que la vue « 3 propositions ». L'avant-bras ne bouge plus à part du bras.
 - **Jeu de Bob sur `/game`, fusionné avec le tracé Roundhouse** (état : publication demandée par le propriétaire, site 1.0.584 et APK inchangés) : `game.html` est le jeu en un seul fichier (WebGL, sans bibliothèque) ; le bouton « Dessiner ma ligne » ouvre `roundhouse.html` dans le jeu, et « Voir Bob la surfer » renvoie la ligne, ses séparateurs et ses appuis. Ouvrir `/roundhouse` directement mène à `/game#dessiner` ; les tracés déjà enregistrés sur le téléphone sont conservés (même adresse, même clé). `game.html` est une page construite : ses sources sont hors du dépôt. Mise en ligne par un workflow court reparti de l'archive du site 584, comme pour `/roundhouse`, puis workflow habituel rétabli.
 
 ## 26 décembre 2026
