@@ -1,5 +1,9 @@
 # À faire
 
+## Essai « fonds fins » : décision du propriétaire attendue (1er janvier 2027)
+
+Voir `ESSAI_FONDS_FINS.md`. Proposé : ne pas étendre aux autres ports ; d'abord comparer sur place La Gravière, La Piste et Santosha.
+
 ## Vent entre spots voisins : sa décision attendue (1er janvier 2027)
 
 Diagnostic dans `docs/VENT_SPOTS_VOISINS.md`. À trancher : P1 (même calcul partout : médiane de 5 modèles et ressenti) ou rien ; et pour les tuiles de régions, modèle unique ou pas de vent (quota). Aucun code avant son accord.

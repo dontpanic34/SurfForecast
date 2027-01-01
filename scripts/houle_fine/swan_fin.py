@@ -6,6 +6,7 @@ import sys, os, json, math, subprocess, time, re, itertools, shutil, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 DIRS = [float(x) if "." in x else int(x) for x in os.environ.get("DIRS", "292.5 270").split()]; TPS = [int(x) for x in os.environ.get("TPS", "13 9 16").split()]; HS = [2, 1, 3]; MAREES = {"mi": 0.0, "basse": -1.8, "haute": 1.9}   # vive-eau, par rapport au niveau moyen
 ICI = os.path.dirname(os.path.abspath(__file__))
+if os.environ.get("MAREE"): MAREES = {os.environ["MAREE"]: MAREES[os.environ["MAREE"]]}
 COTE = (-1.85, 43.345, -1.42, 43.795, 0.001, 0.001)
 ZONES = {"z1": (-1.505, 43.580, -1.4275, 43.750, 0.0005, 0.00036), "z2": (-1.605, 43.435, -1.505, 43.560, 0.0005, 0.00036), "z3": (-1.830, 43.365, -1.700, 43.420, 0.0005, 0.00036)}
 PORTS = {"z1": (-1.4665, 43.6350, -1.4390, 43.6770, 0.000125, 0.00009), "z2": (-1.5600, 43.4880, -1.5150, 43.5420, 0.0001875, 0.000135), "z3": (-1.7980, 43.3700, -1.7500, 43.3980, 0.0001875, 0.000135)}
@@ -18,6 +19,11 @@ def bloc(F, g):
     s = nd.uniform_filter(z, (fy, fx)) if fy * fx > 1 else z
     X = g[0] + (np.arange(nx + 1)) * g[4]; Y = g[3] - np.arange(ny + 1) * g[5]
     return nd.map_coordinates(s, np.meshgrid((Y - lat[0]) / (lat[1] - lat[0]), (X - lon[0]) / (lon[1] - lon[0]), indexing="ij"), order=1, mode="nearest"), X, Y
+def dune(z, g, zone):
+    """met au sec ce qui est derrière 150 m de terre continue en venant de l'ouest (lac d'Hossegor, terrains bas) ; pas à Hendaye, qui regarde le nord"""
+    if zone == "z3": return z
+    n = max(2, round(150 / (g[4] * 80600))); t = np.cumsum(np.pad(z > 3., ((0, 0), (n, 0))), axis=1); plein = (t[:, n:] - t[:, :-n]) >= n
+    return np.where(np.maximum.accumulate(plein, axis=1) & (z < 6), 6., z)
 def segments(zone):
     from pyproj import Transformer
     t = Transformer.from_crs(2154, 4326, always_xy=True); o = json.load(open(ICI + "/ouvrages.json")).get(zone, {})
@@ -39,7 +45,7 @@ def avec_ouvrages(z, X, Y, zone, pose):
         q = np.min([d - l / 2 for l, d in D], axis=0); trou = q < 15; bord = (q >= 15) & (q < 45); i = np.argwhere(bord); j = np.argwhere(trou)
         z[trou] = griddata(i, z[bord], j, "linear", fill_value=0.) if len(j) else z[trou]
     return z
-def entree(d, g, z, niveau, bord, nids=(), obst=(), diffraction=False, extra="", spectre="SECTOR 180. 360. 36 0.04 0.3 21"):
+def entree(d, g, z, niveau, bord, nids=(), obst=(), diffraction=False, extra="", spectre=os.environ.get("SECTEUR", "SECTOR 180. 360. 36") + " 0.04 0.3 21"):
     os.makedirs(d, exist_ok=True); nx, ny = dims(g); np.savetxt(d + "/fond.txt", -z, fmt="%.2f"); L, H = (g[2] - g[0]), (g[3] - g[1])
     t = f"""PROJECT 'essai' '01'
 SET LEVEL {niveau} NAUTICAL
@@ -109,7 +115,7 @@ def main():
                 if etape == "zone":
                     d = f"{W}/{zone}_{c}"
                     if fait(d): continue
-                    if "z" not in cache: z, X, Y = bloc(F, ZONES[zone]); cache["z"] = z
+                    if "z" not in cache: z, X, Y = bloc(F, ZONES[zone]); cache["z"] = dune(z, ZONES[zone], zone)
                     os.makedirs(d, exist_ok=True); echelle(f"{W}/cote_{D}_{T}_{M}/{zone}.nest", d + "/bord.nest", (H / 2) ** 2)
                     entree(d, ZONES[zone], cache["z"], niv, nid("bord.nest"), [("port", PORTS[zone])], segments(zone).values()); J.append((d, ZONES[zone]))
                 else:
@@ -117,9 +123,9 @@ def main():
                         d = f"{W}/{zone}port_{v}_{c}"
                         if fait(d) or (v != "avec" and H != 2): continue
                         g = PORTS[zone]
-                        if v not in cache: z, X, Y = bloc(F, g); cache[v] = avec_ouvrages(z, X, Y, zone, v != "sans")
+                        if v not in cache: z, X, Y = bloc(F, g); cache[v] = dune(avec_ouvrages(z, X, Y, zone, v != "sans"), g, zone)
                         os.makedirs(d, exist_ok=True); shutil.copy(f"{W}/{zone}_{c}/port.nest", d + "/bord.nest")
-                        entree(d, g, cache[v], niv, nid("bord.nest"), (), segments(zone).values() if v != "sans" else (), "" if v == "sansdiffr" else diffr); J.append((d, g))
+                        entree(d, g, cache[v], niv, nid("bord.nest"), (), segments(zone).values() if v != "sans" else (), diffr if v == "avecdiffr" else ""); J.append((d, g))
     print(len(J), "calculs", flush=True)
     with ThreadPoolExecutor(n) as ex: list(ex.map(lambda j: lancer(*j, exe), J))
 if __name__ == "__main__": main()

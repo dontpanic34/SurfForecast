@@ -17,7 +17,7 @@ def panneau(ax, g, f, port):
     for s in sp:
         if not (g[0] < s[2] < g[2] and g[1] < s[1] < g[3]): continue
         if not port and PORTS[zone][1] < s[1] < PORTS[zone][3] and zone != "z3": continue
-        ax.plot(s[2], s[1], "o", ms=5, mfc="white", mec="black"); ax.annotate(s[0].split(" (")[0], (s[2], s[1]), xytext=(7, 0), textcoords="offset points", fontsize=8, va="center", bbox=dict(boxstyle="round,pad=.15", fc="white", ec="none", alpha=.8))
+        ax.plot(s[2], s[1], "o", ms=5, mfc="white", mec="black"); ax.annotate(s[0].split(" (")[0].replace("La Sud, entrée du port", "La Sud, port"), (s[2], s[1]), xytext=(7, 0), textcoords="offset points", fontsize=8, va="center", bbox=dict(boxstyle="round,pad=.15", fc="white", ec="none", alpha=.8))
     ax.set_aspect(1 / math.cos(math.radians((g[1] + g[3]) / 2))); ax.set_xticks([]); ax.set_yticks([]); return im
 pq = [v for v in ("avec", "sans") if os.path.exists(f"{W}/{zone}port_{v}_{cas}/res.npz")]
 large = zone == "z3"

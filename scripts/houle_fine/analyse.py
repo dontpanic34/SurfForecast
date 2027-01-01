@@ -40,7 +40,7 @@ def dansport(k):
 R = []
 for D, T, M, H in itertools.product(DIRS, TPS, MAREES, HS):
     c = f"{D}_{T}_{M}_{H}"; A = {}
-    for v in ("zone", "avec", "sans", "sansdiffr"):
+    for v in ("zone", "avec", "sans", "avecdiffr"):
         p = f"{W}/{zone}_{c}/res.npz" if v == "zone" else f"{W}/{zone}port_{v}_{c}/res.npz"
         if os.path.exists(p): h = np.load(p)["hs"]; A[v] = np.where(h > 0, h, 0)
     for k, s in enumerate(SP):
