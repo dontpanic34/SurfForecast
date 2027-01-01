@@ -240,3 +240,4 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 
 ## Zones de la carte de région (31 décembre 2026)
 Noms validés par le propriétaire (retour relayé par la conversation principale) : **Nord-Médoc** (Le Verdon à Montalivet), **Sud-Médoc** (Le Pin Sec à Lacanau, Super Sud compris), **Le Bassin** (Le Porge au Wharf), **Nord-Landes** (Biscarrosse à Vieux-Boucau, Le Vivier compris), **Sud-Landes** (Les Casernes à La Digue de Tarnos), **Le BAB** (Tarnos et Boucau à Milady), **Sud Pays basque** (Ilbarritz à Hendaye). Le Pays basque espagnol reste à part, dans la liste Espagne.
+- **Choix du spot (1er janvier 2027)** : le propriétaire part sur le choix E de la maquette des cartes (points colorés sur la carte, liste en feuille en bas avec Tous / Favoris / Top, la carte suit la liste, noms seuls quand elle est zoomée). Pas encore de « go » pour coder.
