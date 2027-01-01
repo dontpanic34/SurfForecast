@@ -1,7 +1,7 @@
 // Vérifie le dessin E (points et feuille). Usage : node verifier_feuille.js page.html dossier_captures
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),err=[];const out=process.argv[3];
 for(const [w,h] of [[412,608],[390,780],[360,640]]){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));
-await p.goto('file://'+process.argv[2]);await p.waitForSelector('body[data-pret]');await p.tap('[data-d=E]');const calme=async()=>{await p.waitForTimeout(700);await p.waitForFunction(()=>!maquette.actif)};
+await p.goto('file://'+process.argv[2]);await p.waitForSelector('body[data-pret]');await p.tap('[data-d=A]');await p.waitForTimeout(300);await p.tap('[data-d=E]');const calme=async()=>{await p.waitForTimeout(700);await p.waitForFunction(()=>!maquette.actif)};
 const etat=async n=>console.log(w,n,'|',await p.textContent('#zone'),'|',await p.textContent('#etat'),'|',await p.locator('#se-l .r').count(),'lignes | feuille',await p.locator('#se').evaluate(e=>e.offsetHeight),'| débordement',await p.evaluate(()=>['#dessin','#se-f'].map(q=>{const e=document.querySelector(q);return e.scrollWidth-e.clientWidth}).join('/')));
 for(let z=0;z<7;z++){await p.evaluate(z=>maquette.ouvrir(z),z);await calme();await p.screenshot({path:`${out}/E${w}-${z}.png`});await etat(z)}
 await p.evaluate(()=>maquette.ouvrir(4));await calme();

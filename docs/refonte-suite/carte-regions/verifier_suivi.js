@@ -1,7 +1,7 @@
 // Dessin E : la carte suit la liste, noms au zoom serré. Usage : node verifier_suivi.js page.html dossier_captures
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),err=[];const out=process.argv[3];
 for(const [w,h,pl] of [[412,608,0],[412,860,1],[360,640,0]]){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));
-await p.addInitScript(()=>{Element.prototype.requestFullscreen=undefined});await p.goto('file://'+process.argv[2]);await p.waitForSelector('body[data-pret]');await p.tap('[data-d=E]');const calme=async()=>{await p.waitForTimeout(900);await p.waitForFunction(()=>!maquette.actif,null,{timeout:10000})};
+await p.addInitScript(()=>{Element.prototype.requestFullscreen=undefined});await p.goto('file://'+process.argv[2]);await p.waitForSelector('body[data-pret]');await p.tap('[data-d=A]');await p.waitForTimeout(300);await p.tap('[data-d=E]');const calme=async()=>{await p.waitForTimeout(900);await p.waitForFunction(()=>!maquette.actif,null,{timeout:10000})};
 if(pl)await p.tap('#plein');await calme();
 const cdp=await c.newCDPSession(p),t=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))});
 const vue=()=>p.evaluate(()=>{const M=maquette,l=document.querySelector('#se-l'),vus=[...l.querySelectorAll('.r')].filter(e=>{const m=e.offsetTop+e.offsetHeight/2-l.offsetTop-l.scrollTop;return m>0&&m<l.clientHeight}).map(e=>M.S[e.dataset.i]),e=256*2**M.V.z,bas=document.querySelector('#se').getBoundingClientRect().top;

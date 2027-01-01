@@ -4,7 +4,7 @@ const {chromium,devices}=require('playwright'); const [,,page,out,partie]=proces
 (async()=>{
  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true});
  const p=await c.newPage(); const err=[]; p.on('pageerror',e=>err.push(e.message)); p.on('console',m=>m.type()=='error'&&err.push(m.text())); const ext=[]; p.on('request',r=>/^https?:/.test(r.url())&&ext.push(r.url()));
- await p.goto('file://'+page); await p.waitForSelector('body[data-pret]',{timeout:20000});
+ await p.goto('file://'+page); await p.waitForSelector('body[data-pret]',{timeout:20000});await p.tap('[data-d=A]');await p.waitForTimeout(300);
  const calme=()=>p.waitForFunction(()=>!maquette.actif,null,{timeout:15000});
  const controle=(tot=true)=>p.evaluate(tot=>{const r=[],l=[...document.querySelectorAll('[data-pid]')].filter(e=>+e.style.opacity>.05).map(e=>({t:e.innerText.replace(/\n/g,' '),r:e.getBoundingClientRect(),o:+e.style.opacity}));
    for(let i=0;i<l.length;i++){const a=l[i].r;if(tot&&(a.left<0||a.right>innerWidth||a.top<92||a.bottom>innerHeight-64))r.push('coupée : '+l[i].t);for(let j=i+1;j<l.length;j++){const b=l[j].r;if(a.left<b.right-.5&&b.left<a.right-.5&&a.top<b.bottom-.5&&b.top<a.bottom-.5)r.push('chevauche : '+l[i].t+' / '+l[j].t)}}return r},tot);

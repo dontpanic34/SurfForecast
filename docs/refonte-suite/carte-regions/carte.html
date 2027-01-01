@@ -94,9 +94,9 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}dt{color:#9
 <div id="carte" role="application" aria-label="Carte des spots" tabindex="0"><canvas id="fond"></canvas><canvas id="traits"></canvas><div id="pastilles"></div></div>
 <div id="ld" role="list" aria-label="Spots du nord au sud"></div>
 <section id="se" aria-label="Liste de la zone"><div id="se-h"><i></i><div id="se-f" role="group" aria-label="Filtre"><button data-f="tous" aria-pressed="true">Tous</button><button data-f="fav" aria-pressed="false">Favoris</button><button data-f="top" aria-pressed="false">Top</button></div></div><div id="se-l"></div></section>
-<header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent">Vendredi 10 h · vent <b>12</b> km/h E, offshore</div><button id="plein" aria-label="Plein écran" aria-pressed="false"><svg class="t" width="19" height="19" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></header>
+<header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent"></div><button id="plein" aria-label="Plein écran" aria-pressed="false"><svg class="t" width="19" height="19" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></header>
 <div id="ign">© IGN</div>
-<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Vague</button><button data-d="C" aria-pressed="false">C. Côtés</button><button data-d="D" aria-pressed="false">D. Liste</button><button data-d="E" aria-pressed="false">E. Feuille</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
+<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Vague</button><button data-d="C" aria-pressed="false">C. Côtés</button><button data-d="D" aria-pressed="false">D. Liste</button><button data-d="E" aria-pressed="false">E. Feuille</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs, vents, notes inventés</small></div><button class="gris" id="garder">Mémoriser</button></div>
 <section class="tiroir" id="fiche" aria-label="Fiche du spot"><h2></h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="h"><b></b><span></span></div><dl></dl>
 <button id="bfav"><svg class="t" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span></span></button>
@@ -135,8 +135,11 @@ const S=JSON.parse($('#spots').textContent).map((s,i)=>{
   const base={Gironde:1.7,Landes:1.950,'Pays basque':1.6}[s.c], h=EXC[s.n]?EXC[s.n][0]:+(base+.22*Math.sin(i*.61)+.1*Math.sin(i*2.3)).toFixed(1);
   const note=EXC[s.n]?EXC[s.n][1]:['bon','bon','tb','moy','bon','bon','moy'][Math.floor(i/3)%7];
   const r=Math.sin(s.lat*Math.PI/180);
-  return {...s,i,h,note,v:Math.round(12+3*Math.sin(i*.45)),zone:ZONES.findIndex(z=>z[1](s)),x:(s.lon+180)/360,y:.5-Math.log((1+r)/(1-r))/4/Math.PI};
-}).sort((a,b)=>a.y-b.y); S.forEach((s,i)=>s.i=i);
+  return {...s,i,h,note,v:0,zone:ZONES.findIndex(z=>z[1](s)),x:(s.lon+180)/360,y:.5-Math.log((1+r)/(1-r))/4/Math.PI};
+}).sort((a,b)=>a.y-b.y);
+const ABR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+S.forEach((s,i)=>{s.i=i; s.v=Math.round(11+3.4*Math.sin(i*.23)+1.8*Math.sin(i*1.7));
+  s.vd=Math.round(90+34*Math.sin(i*.14)+14*Math.sin(i*.9)); s.dv=ABR[Math.round(s.vd/22.5)%16]});
 // Un nom trop long perd sa parenthèse sur la carte ; la fiche garde le nom entier.
 const court=n=>n.length>26?n.replace(/ \(.*\)/,''):n;
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -341,7 +344,7 @@ function habillerB(p,n){
   if(n.m.length>1){const hs=n.m.map(q=>q.h),a=Math.min(...hs),b=Math.max(...hs);p.el.className='l grp2';
     p.el.innerHTML=`<i class="nom" style="margin-left:6px;font-weight:800">${n.m.length} spots</i>${SVG('M9 5l7 7-7 7',12)}<i class="tr">${trait((a+b)/2,'#8FD8FF')}<b>${a==b?fr(a):fr(a)+' à '+fr(b)} m</b></i>`;return}
   const f=favoris.includes(s.n),t=s.n==MEILLEUR; p.el.className='l'+(f?' fv':'');
-  p.el.innerHTML=`<i class="et" data-star><svg viewBox="0 0 24 24" fill="${f?'#FFD21F':'none'}" stroke="${f?'#FFD21F':'#fff'}" stroke-width="1.7" stroke-linejoin="round"><path d="${ETOILE}"/></svg></i>${t?`<i class="t">${SVG(COUPE,13)}</i>`:''}<i class="nom" style="max-width:${Math.max(122,W-248)}px">${court(s.n)}</i><i class="v">${s.v}</i><i class="u">km/h</i><svg class="f" width="9" height="9" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M2 3l21 9-21 9 5-9z" fill="${couleurVent(s.v)}"/></svg><i class="c">E</i><i class="tr">${trait(s.h,LIGNE[s.note])}<b>${fr(s.h)} m</b></i>`;
+  p.el.innerHTML=`<i class="et" data-star><svg viewBox="0 0 24 24" fill="${f?'#FFD21F':'none'}" stroke="${f?'#FFD21F':'#fff'}" stroke-width="1.7" stroke-linejoin="round"><path d="${ETOILE}"/></svg></i>${t?`<i class="t">${SVG(COUPE,13)}</i>`:''}<i class="nom" style="max-width:${Math.max(122,W-248)}px">${court(s.n)}</i><i class="v">${s.v}</i><i class="u">km/h</i><svg class="f" width="9" height="9" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M2 3l21 9-21 9 5-9z" fill="${couleurVent(s.v)}"/></svg><i class="c">${s.dv}</i><i class="tr">${trait(s.h,LIGNE[s.note])}<b>${fr(s.h)} m</b></i>`;
   p.el.setAttribute('aria-label',`${s.n}, ${fr(s.h)} m, vent ${s.v} km/h${f?', favori':''}${t?', meilleur spot du moment':''}`);
 }
 function poser(dt){
@@ -427,7 +430,7 @@ function tracer(){
 const ld=$('#ld'); let choisi=null, bande=null, vusD=[];
 function ligneD(s){
   const c=NOTES[s.note],f=favoris.includes(s.n),t=s.n==MEILLEUR;
-  return `<div class="r${s===choisi?' ch':''}" role="listitem" data-i="${s.i}"><button class="n"><b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b><span><span>${s.n}</span><small>${t?SVG(COUPE,13):''}${s.v} km/h E${t?' · meilleur spot':''}</small></span></button><button class="e${f?' o':''}" aria-label="${f?'Retirer des favoris':'Ajouter aux favoris'} : ${s.n}"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg></button></div>`;
+  return `<div class="r${s===choisi?' ch':''}" role="listitem" data-i="${s.i}"><button class="n"><b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b><span><span>${s.n}</span><small>${t?SVG(COUPE,13):''}${s.v} km/h ${s.dv}${t?' · meilleur spot':''}</small></span></button><button class="e${f?' o':''}" aria-label="${f?'Retirer des favoris':'Ajouter aux favoris'} : ${s.n}"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg></button></div>`;
 }
 function remplirD(){ld.innerHTML=ZONES.map((z,i)=>`<div class="zh" data-zh="${i}">${z[0]}</div>`+S.filter(s=>s.zone==i).map(ligneD).join('')).join('')+'<div class="fin"></div>'}
 function allerZoneD(i,doux_=true){const l=S.find(s=>s.zone==i),el=ld.querySelector(`.r[data-i="${l.i}"]`);ld.scrollTo({top:el.offsetTop-26,behavior:doux_&&!calme?'smooth':'auto'});reveiller()}
@@ -479,7 +482,7 @@ function toucherBande(x,y){
 
 /* ---------- Dessin E (suggestion de Gemini) : des points colorés sur la carte, la liste dans une feuille qu'on tire ---------- */
 const se=$('#se'), sel=$('#se-l'); let cran=1, filtre='tous', zoneE=4, faitE='', amas=[];
-const VENT=12, hautFeuille=()=>{const a=H-HAUT-BAS;return [Math.max(108,a*.15),a*.5,a][cran]};
+const hautFeuille=()=>{const a=H-HAUT-BAS;return [Math.max(108,a*.15),a*.5,a][cran]};
 const centreE=()=>(HAUT+H-BAS-Math.min(hautFeuille(),(H-HAUT-BAS)*.5))/2;   // milieu de la carte restée visible
 const RANG={tb:0,bon:1,moy:2,gros:3,faible:4};
 function listeE(){
@@ -491,7 +494,7 @@ function listeE(){
 function remplirE(force){
   const k=zoneE+filtre+favoris.join(); if(!force&&k==faitE)return; const meme=faitE.startsWith(zoneE+filtre),t=sel.scrollTop; faitE=k;
   sel.innerHTML=listeE().map(s=>{const f=favoris.includes(s.n),m=s.n==MEILLEUR;
-    return `<div class="r${s===choisi?' ch':''}" data-i="${s.i}"><i style="background:${LIGNE[s.note]}" title="${NOTES[s.note][2]}"></i><button class="n" aria-label="${s.n}, ${fr(s.h)} m, ${NOTES[s.note][2]}${f?', favori':''}">${f?`<svg class="t et" width="14" height="14" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg>`:''}${m?SVG(COUPE,14):''}<span>${s.n}</span><em>· <b>${fr(s.h)} m</b></em>${Math.abs(s.v-VENT)>=2?`<em>· ${s.v} km/h</em>`:''}</button><button class="c" aria-label="Fiche : ${s.n}">${SVG('M9 5l7 7-7 7',16)}</button></div>`}).join('')||`<p>Aucun favori dans cette zone.</p>`;
+    return `<div class="r${s===choisi?' ch':''}" data-i="${s.i}"><i style="background:${LIGNE[s.note]}" title="${NOTES[s.note][2]}"></i><button class="n" aria-label="${s.n}, ${fr(s.h)} m, ${NOTES[s.note][2]}${f?', favori':''}">${f?`<svg class="t et" width="14" height="14" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg>`:''}${m?SVG(COUPE,14):''}<span>${s.n}</span><em>· <b>${fr(s.h)} m</b></em><em>· ${s.v} km/h ${s.dv}</em></button><button class="c" aria-label="Fiche : ${s.n}">${SVG('M9 5l7 7-7 7',16)}</button></div>`}).join('')||`<p>Aucun favori dans cette zone.</p>`;
   sel.scrollTop=meme?t:0;
 }
 function poserCran(c,recadrer=true){cran=c;se.style.height=hautFeuille()+'px';if(recadrer&&c<2)aller(vueZone(zoneE),350);reveiller()}
@@ -675,8 +678,8 @@ let ouverte=null; const NOMS=['au nord','au nord-nord-est','au nord-est',"à l'e
 function fiche(s){
   ouverte=s; const f=$('#fiche'),c=NOTES[s.note]; f.querySelector('h2').textContent=s.n; const b=f.querySelector('.h b'); b.textContent=fr(s.h)+' m'; b.style.background=c[0]; b.style.color=c[1];
   f.querySelector('.h span').textContent=c[2]+(s.n==MEILLEUR?', le meilleur spot du moment':'');
-  const o=s.o??275,a=Math.abs((90-o+540)%360-180),v=a>135?'offshore':a>100?'side-off':a>80?'vent de travers':a>45?'side-on':'onshore';
-  f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h E, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
+  const o=s.o??275,a=Math.abs((s.vd-o+540)%360-180),v=a>135?'offshore':a>100?'side-off':a>80?'vent de travers':a>45?'side-on':'onshore';
+  f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h ${s.dv}, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
   majFav(); $('#reglages').classList.remove('o'); f.classList.add('o');
   const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(DESSIN!='D'&&DESSIN!='E'&&y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
 }
@@ -750,8 +753,9 @@ function taille(){
   for(const c of ['#fond','#traits']){$(c).width=W*R;$(c).height=H*R} ZMIN=cadre(COTE,40,24).z; if(DESSIN=='E')se.style.height=hautFeuille()+'px'; tenir(V); reveiller();
 }
 new ResizeObserver(taille).observe(carte);
+{const d=new Date(),j=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/ 1 /,' 1er ');$('#vent').textContent=`${j[0].toUpperCase()+j.slice(1)} · ${d.getHours()} h`}
 Promise.all(['700 13px Barlow','800 13px Barlow'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{
-  grouper(); listeReglages(); taille(); V=tenir(vueZone(4)); for(const p of P.values())p.el.remove(); P.clear(); reveiller(); document.body.dataset.pret=1});
+  grouper(); listeReglages(); taille(); V=tenir(vueZone(4)); dessiner('E'); reveiller(); document.body.dataset.pret=1});
 window.maquette={get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get choisi(){return choisi},get compte(){return compte}}; // pour les vérifications
 }
 </script></body></html>

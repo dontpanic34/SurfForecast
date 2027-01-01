@@ -55,4 +55,4 @@ Pour chaque écran : liste de tout ce qui est affiché (gardé, déplacé, retir
 
 ## Carte de région (maquette interactive envoyée)
 - Attend son avis et le zoom qu'il préfère (bouton « Mémoriser » de la maquette, à coller dans la conversation). Aucun code avant son « go ».
-- Carte de région : choisir entre le dessin A (pastilles), B (trait avec la vague), C (des deux côtés de la côte), D (liste et trait de côte) et E (points et feuille), et le zoom, sur la version à sept zones.
+- Carte de région : mode E choisi (1er janvier) ; attendre son avis sur la dernière version de la maquette, puis son « go » avant de coder.
