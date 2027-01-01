@@ -382,7 +382,7 @@ fun SurfPreferencesDialog(
                     if (page == "more") {
                         val manuel = engineConfig.site == null && engineConfig != ForecastEngineConfig()
                         CarteRefonte {
-                            LigneRefonte(SettingsIcons.Wave, "Modèle", valeur = engineConfig.site?.label ?: tr(if (manuel) "Manuel" else "Auto")) { page = "modele" }
+                            LigneRefonte(SettingsIcons.Wave, "Modèle", valeur = engineConfig.site?.label ?: if (manuel) tr("Manuel") else SURFLOG) { page = "modele" }
                             SeparateurCarte()
                             LigneRefonte(SettingsIcons.Layers, "Sources des prévisions") { page = "forecast" }
                             SeparateurCarte()

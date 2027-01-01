@@ -2,8 +2,8 @@
 
 ## Réglage « Modèle » (1er janvier 2027)
 - À voir sur téléphone à la prochaine APK (le widget aussi : il lit le même réglage, pas vu).
-- **Accord attendu : mettre GEFS en service** pour Surf-Forecast. Une tâche GitHub deux fois par jour, gratuite, 150 Mo lus chez la NOAA, aucun appel à Open-Meteo ; le téléphone lit 35 Ko. Les trois étapes sont en tête de `.github/workflows/gefs.yml`.
-- Previmer pour Yadusurf : à brancher quand une source réelle est trouvée (`ForecastSite.YADUSURF`, `SurfRepository.fetchSiteWave`).
+- **Accord attendu : mettre GEFS en service** pour Surf-Forecast. Une tâche GitHub deux fois par jour, gratuite, 150 Mo lus chez la NOAA, aucun appel à Open-Meteo ; le téléphone lit 35 Ko. Les trois étapes sont en tête de `.github/workflows/gefs.yml`. Autre voie, sans nouvelle tâche : le relevé écrit déjà GEFS sur la branche `data` (`data/gefs/dernier.json`, 400 spots) ; `GefsFile` devrait alors lire ce format.
+- Yadusurf : brancher MARC (Ifremer), ex-Previmer, quand ses calculs reprennent (arrêts annoncés jusqu'en février 2027) ; à l'écran « MARC (Ifremer), ex-Previmer ». Endroit : `ForecastSite.YADUSURF`, `SurfRepository.fetchSiteWave`.
 - À relire d'un clic, pages fermées à ce serveur : le modèle affiché par défaut par Surf-Forecast (GEFS ou GFS, pas tranché), Allosurf (WaveWatch III 27 km), Surf-report, et Windy (ECMWF par défaut, d'après des modérateurs du forum).
 - **À décider : Auto lit la même case de terre.** À Montalivet, GFS Wave y est trois fois trop faible par grosse mer ; il compte pour un sixième au plus, dès 60 h. Le corriger comme pour les sites changerait les chiffres d'Auto.
 - Quand des spots s'ajoutent : relancer `scripts/modeles/points_de_mer.py`, puis `scripts/gefs/gefs.py --cases`.

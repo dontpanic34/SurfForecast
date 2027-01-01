@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## Réglage « Modèle » : « Surflog » et une explication sous chaque nom (1er janvier 2027)
+- Demande du propriétaire : « Pour notre modèle auto c'est nul je veux Surflog petite description consensus etc , chaque autres apps on doit savoir en mini description comment c'est calculé pas plus de 2 lignes ».
+- « Auto (conseillé) » devient « Surflog », ici et dans « Sources des prévisions ». Le calcul ne change pas ; le code dit toujours Auto.
+- Sous chaque nom, deux lignes au plus : ce que le site fait, seulement ce qui est établi (`docs/MODELES_PAR_SITE.md`, branche `claude/elegant-franklin-gjwm1y`). Surf-Forecast : « pas confirmé ». Surf-report : ne dit rien pour ses fiches de spot.
+- L'encart du bas garde Houle et Vent, et la phrase quand l'appli lit autre chose que le site. Yadusurf : Previmer a fermé en 2016, sa suite MARC (Ifremer) est en panne ; il affiche GFS Wave, l'appli aussi.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 360 et 412 px. Pas vu : téléphone, très grand texte.
+
 ## Réglage « Modèle » : l'appli suit le site qu'on consulte d'habitude (1er janvier 2027)
 - Réglages, Plus de réglages, « Modèle » : « Auto (conseillé) » en tête et par défaut, puis huit sites (Surfline, Surf-Forecast, Yadusurf, Windguru, Windy, Allosurf, Surf-report, Lacanau Surf Info). Logo et nom dans la liste ; en bas, l'encart du choix : houle, vent, une phrase. Référence : `docs/refonte-suite/modeles-habitude/maquette-validee.html` (branche `claude/elegant-franklin-gjwm1y`).
 - Le choix s'applique en quittant la page (un seul rechargement) et partout : page du spot, favoris, listes, secteurs, « Où surfer ? » et sa carte, note, étoiles, widget. La taille au bord garde son calcul.

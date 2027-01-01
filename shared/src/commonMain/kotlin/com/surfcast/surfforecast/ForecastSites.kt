@@ -28,6 +28,8 @@ enum class ForecastSite(
     val swellText: String,
     val windText: String,
     val note: String,
+    /** Sous le nom, dans la liste : comment ce site calcule sa prévision (deux lignes au plus). Seulement ce qui est établi, ou dit comme tel. */
+    val how: String,
     val waves: List<WaveModel>,
     val winds: List<WindSource>,
     val mapWaves: String = "GFS",
@@ -35,6 +37,7 @@ enum class ForecastSite(
 ) {
     SURFLINE(
         "Surfline", "GFS Wave", "GFS", "Surfline garde son modèle privé : l'appli prend le plus ressemblant.",
+        "Son modèle privé, LOTUS, parti de WaveWatch III, et l'avis de ses prévisionnistes.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     ),
     // La moyenne GEFS n'est lue que dans le fichier commun (voir [GefsFile]) : tant qu'il n'est pas en service, l'encart le dit.
@@ -42,32 +45,40 @@ enum class ForecastSite(
         "Surf-Forecast", if (GefsFile.ACTIVE) "GEFS" else "GFS Wave 25 km", "GFS",
         if (GefsFile.ACTIVE) "La moyenne de 31 calculs américains."
         else "Surf-Forecast prend la moyenne GEFS, pas encore disponible ici : l'appli lit GFS Wave, de la même famille.",
+        "Sans doute la moyenne de 31 calculs américains (GEFS) : ce n'est pas confirmé.",
         if (GefsFile.ACTIVE) listOf(WaveModel.GEFS_WAVE, WaveModel.GFS_WAVE_25) else listOf(WaveModel.GFS_WAVE_25), listOf(WindSource.GFS)
     ),
-    // Previmer se branche ici : un [WaveModel] de plus, placé devant GFS_WAVE, et sa lecture dans `SurfRepository.fetchSiteWave`.
+    // Previmer a fermé en 2016. Sa suite, MARC (Ifremer), est en panne au 1er janvier 2027 (`docs/MODELES_PAR_SITE.md`) ; à l'afficher :
+    // « MARC (Ifremer), ex-Previmer ». Elle se branche ici : un [WaveModel] de plus, devant GFS_WAVE, lu dans `SurfRepository.fetchSiteWave`.
     YADUSURF(
         "Yadusurf", "GFS Wave (WaveWatch III)", "AROME, ARPEGE puis GFS",
-        "Ses 5 premiers jours viennent de Previmer, pas encore disponible ici : l'appli lit WaveWatch III, son autre source.",
+        "Son modèle français, MARC (Ifremer), ex-Previmer, est en panne : Yadusurf affiche l'américain, l'appli aussi.",
+        "D'après sa notice : houle d'un modèle français puis américain, vent de trois modèles.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.AROME, WindSource.ARPEGE, WindSource.GFS)
     ),
     WINDGURU(
-        "Windguru", "GFS Wave 16 km", "GFS 13 km", "Le premier tableau de Windguru.",
+        "Windguru", "GFS Wave 16 km", "GFS 13 km", "",
+        "Le modèle américain seul, houle et vent : c'est son premier tableau.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     ),
     WINDY(
         "Windy", "ECMWF WAM", "ECMWF 9 km", "Ceux de sa carte. Sa fiche d'un point (meteoblue) n'est pas disponible.",
+        "Sa carte montre le modèle européen seul, houle et vent.",
         listOf(WaveModel.ECMWF_WAM), listOf(WindSource.ECMWF_9KM), mapWaves = "ECMWF", mapWind = "ECMWF"
     ),
     ALLOSURF(
         "Allosurf", "WaveWatch III 27 km", "GFS", "",
+        "Le modèle américain seul, houle et vent, en plus grosses mailles.",
         listOf(WaveModel.GFS_WAVE_25), listOf(WindSource.GFS)
     ),
     SURF_REPORT(
         "Surf-report", "GFS Wave", "GFS", "D'après ses cartes : la source des fiches de spot n'est pas écrite.",
+        "Ses cartes montrent le modèle américain. Pour ses fiches de spot, il ne dit rien.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     ),
     LACANAU_SURF_INFO(
-        "Lacanau Surf Info", "GFS Wave 16 km", "GFS 13 km", "Sa page de prévisions affiche le tableau de Windguru.",
+        "Lacanau Surf Info", "GFS Wave 16 km", "GFS 13 km", "",
+        "Le tableau de Windguru, et un bulletin écrit par une personne.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     )
 }

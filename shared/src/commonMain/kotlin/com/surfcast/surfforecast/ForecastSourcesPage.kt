@@ -33,11 +33,11 @@ fun ForecastSourcesPage(
     // Les annonces de chaque modèle se chargent à l'ouverture de la page, pour les montrer sous chaque choix.
     LaunchedEffect(autoModels) { onNeedPreview() }
     Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        SettingsSegments(listOf("auto" to "Auto (conseillé)", "manual" to "Choisir moi-même"), if (autoModels) "auto" else "manual") { onAutoChanged(it == "auto") }
+        SettingsSegments(listOf("auto" to "Surflog (conseillé)", "manual" to "Choisir moi-même"), if (autoModels) "auto" else "manual") { onAutoChanged(it == "auto") }
         if (autoModels) {
-            if (site != null) SettingsNote("Le réglage « Modèle » est sur ${site.label} : ses modèles passent devant ceux d'Auto, qui termine la semaine quand ils s'arrêtent.")
-            SettingsNote("En Auto, l'appli compare plusieurs modèles pour toi et affiche une seule valeur. Rien à régler.")
-            SettingsSection("Ce que fait Auto") {
+            if (site != null) SettingsNote("Le réglage « Modèle » est sur ${site.label} : ses modèles passent devant ceux de Surflog, qui termine la semaine quand ils s'arrêtent.")
+            SettingsNote("Avec Surflog, l'appli compare plusieurs modèles pour toi et affiche une seule valeur. Rien à régler.")
+            SettingsSection("Ce que fait Surflog") {
                 SettingsRow("Houle", "Consensus de MF-WAM, ECMWF Wave et GFS Wave : la hauteur et la période viennent du même calcul. Les modèles fins pèsent plus aujourd'hui et demain, GFS Wave s'y ajoute ensuite pour une petite part.", SettingsIcons.Wave, top = false)
                 SettingsRow("Au bord", "La taille des séries devant la plage, spot par spot, apprise sur le modèle côtier WAVEWATCH III de Météo-France et du Shom. Une estimation : compter à peu près 20 % d'écart. Les notes restent calculées sur la houle du large.", SettingsIcons.Wave)
                 SettingsRow("Vent", "Médiane de cinq modèles (ECMWF, GFS, AROME HD, AROME, ARPEGE), ressenti (rafales comprises), jusqu'à J+7.", SettingsIcons.Wind)

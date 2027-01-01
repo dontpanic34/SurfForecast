@@ -253,3 +253,4 @@ Choix de l'assistant, à confirmer :
 - GEFS : la moyenne publiée par la NOAA, contrôlée contre les 31 calculs (hauteur et période égales). Sa direction est fausse près du nord (350 et 10 donnent 180) : au-delà de 40 degrés d'écart, on garde celle du calcul de contrôle.
 - Point de mer : quand la case de GFS Wave donne moins de 70 % de la mer d'Auto par grosse houle, un site lit la case voisine, vers le large. Sans cela, « Windguru » montrait 2,2 m un jour à 4,7 m.
 - Coût : un site ajoute une ou deux demandes à Open-Meteo par écran (vent d'ECMWF 9 km, modèle de houle en plus, point de mer). Auto n'en ajoute aucune.
+- Notre modèle s'appelle « Surflog » (et non « Auto »), et chaque choix dit en deux lignes au plus comment il est calculé (**décidé par le propriétaire**). « Sources des prévisions » suit le même nom (choix de l'assistant).

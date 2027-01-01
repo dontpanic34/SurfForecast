@@ -38,6 +38,12 @@ import com.surfcast.surfforecast.resources.logo_yadusurf
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
+/** Le réglage conseillé : nos modèles réunis (« Auto » dans le code). */
+internal const val SURFLOG = "Surflog"
+
+/** Ce que fait [SURFLOG], en deux lignes : la houle ([ForecastEngineConfig.consensus]), la médiane du vent, puis [ShoreSize]. */
+internal const val SURFLOG_HOW = "Trois modèles de houle et cinq de vent réunis, puis la taille calculée au bord, spot par spot."
+
 /** Les logos des sites, embarqués dans l'appli. Pour en retirer un : supprimer sa ligne (et son image) ; le nom prend sa place. */
 private val LOGOS: Map<ForecastSite, DrawableResource> = mapOf(
     ForecastSite.SURFLINE to Res.drawable.logo_surfline,
@@ -56,7 +62,7 @@ private fun LogoSite(site: ForecastSite?, modifier: Modifier = Modifier) {
     Image(painterResource(logo), contentDescription = null, contentScale = ContentScale.Fit, modifier = modifier.size(28.dp).clip(RoundedCornerShape(7.dp)))
 }
 
-/** La liste du réglage « Modèle » : Auto en tête, puis les sites. */
+/** La liste du réglage « Modèle » : Surflog en tête, puis les sites. */
 @Composable
 internal fun ListeModeles(choisi: ForecastSite?, auto: Boolean, onChoisir: (ForecastSite?) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -76,7 +82,7 @@ private fun LigneModele(site: ForecastSite?, choisi: Boolean, onClick: () -> Uni
     val colors = MaterialTheme.colorScheme
     val fond = if (!choisi) Color.Transparent else if (sombre) Color(0x470E6F82) else colors.primaryContainer
     Row(
-        modifier = Modifier.fillMaxWidth().background(fond).clickable(onClick = onClick).defaultMinSize(minHeight = 44.dp).padding(horizontal = 14.dp, vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().background(fond).clickable(onClick = onClick).defaultMinSize(minHeight = 44.dp).padding(horizontal = 14.dp, vertical = 7.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
     ) {
         val bord = if (choisi) (if (sombre) Color(0xFF4FB8CC) else colors.primary) else if (sombre) Color(0xFF4A6674) else colors.outline
@@ -87,10 +93,11 @@ private fun LigneModele(site: ForecastSite?, choisi: Boolean, onClick: () -> Uni
             contentAlignment = Alignment.Center
         ) { if (choisi) SettingsIcon(SettingsIcons.Check, Color.White, 14.dp) }
         LogoSite(site)
-        Text(
-            site?.label ?: tr("Auto (conseillé)"), fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1,
-            color = if (choisi && !sombre) colors.onPrimaryContainer else Refonte.texte(), modifier = Modifier.weight(1f)
-        )
+        val texte = if (choisi && !sombre) colors.onPrimaryContainer else Refonte.texte()
+        Column(modifier = Modifier.weight(1f)) {
+            Text(site?.label ?: SURFLOG, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, color = texte)
+            Text(tr(site?.how ?: SURFLOG_HOW), fontSize = 12.5.sp, lineHeight = 15.5.sp, color = if (choisi && !sombre) texte else Refonte.grise())
+        }
     }
 }
 
@@ -98,17 +105,16 @@ private fun LigneModele(site: ForecastSite?, choisi: Boolean, onClick: () -> Uni
 @Composable
 internal fun EncartModele(site: ForecastSite?, manuel: Boolean) {
     CarteRefonte {
-        Column(modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 132.dp).padding(horizontal = 14.dp, vertical = 12.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 108.dp).padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
                 LogoSite(site)
-                Text(site?.label ?: tr(if (manuel) "Manuel" else "Auto"), fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte())
+                Text(site?.label ?: (if (manuel) tr("Manuel") else SURFLOG), fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte())
             }
             Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                val reunis = if (manuel) "Modèles choisis à la main" else "Plusieurs modèles réunis"
-                LigneEncart("Houle", site?.swellText ?: tr(reunis))
-                LigneEncart("Vent", tr(site?.windText ?: reunis))
+                LigneEncart("Houle", site?.swellText ?: if (manuel) tr("Modèles choisis à la main") else "MF-WAM, ECMWF et GFS Wave")
+                LigneEncart("Vent", tr(site?.windText ?: if (manuel) "Modèles choisis à la main" else "Le milieu de cinq modèles"))
             }
-            val phrase = if (site != null) site.note else if (manuel) "Le choix se fait dans « Sources des prévisions »." else "Le réglage actuel de l'appli."
+            val phrase = if (site != null) site.note else if (manuel) "Le choix se fait dans « Sources des prévisions »." else "Le réglage conseillé."
             if (phrase.isNotEmpty()) Text(tr(phrase), fontSize = 13.sp, lineHeight = 17.sp, color = Refonte.grise(), modifier = Modifier.padding(top = 8.dp))
         }
     }

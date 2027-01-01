@@ -175,11 +175,22 @@ class ModeleSiteTest {
     @Test
     fun theCardNeverNamesASourceThatIsNotRead() {
         val yadusurf = ForecastSite.YADUSURF
-        assertFalse("Previmer" in yadusurf.swellText)
-        assertTrue("Previmer, pas encore disponible" in yadusurf.note)
+        assertFalse("Previmer" in yadusurf.swellText || "MARC" in yadusurf.swellText)
+        assertTrue("ex-Previmer, est en panne" in yadusurf.note)
         val sf = ForecastSite.SURF_FORECAST
         assertEquals(WaveModel.GEFS_WAVE in sf.waves, sf.swellText == "GEFS")
         if (!GefsFile.ACTIVE) assertTrue("GEFS, pas encore disponible" in sf.note)
+    }
+
+    /** Deux lignes au plus sous chaque nom, et tout est traduit. */
+    @Test
+    fun everyChoiceSaysInTwoLinesHowItIsComputed() {
+        val texts = ForecastSite.entries.map { it.how } + SURFLOG_HOW
+        assertTrue(texts.all { it.length in 30..95 })
+        try {
+            I18n.language = "en"
+            (texts + ForecastSite.entries.map { it.note }.filter { it.isNotEmpty() }).forEach { assertNotEquals(it, tr(it)) }
+        } finally { I18n.language = "fr" }
     }
 
     @Test
