@@ -17,6 +17,8 @@ Prévisions de vagues et de vent comparées aux bouées et aux stations, du 1er 
 
 « ou » : les écarts sont trop petits pour départager. Rien n'est changé dans l'appli.
 
+Recul : vagues depuis le 1er décembre 2025, vent depuis le 1er décembre 2025, mais seulement depuis le 9 août 2026 pour J+1, J+2, J+3 (l'archive d'AROME et d'ARPEGE commence là : à confirmer sur une année entière).
+
 ## Qui gagne, côte par côte
 
 ### Vagues (hauteur à la bouée)
@@ -256,4 +258,4 @@ Lectures commencées le 31 décembre 2026 : pas encore de mesure en face.
 - Vent fort en Aquitaine : tous les modèles en annoncent trop peu (à J+1, environ 10 km/h de moins que la mesure à partir de 30 km/h, Biscarrosse mise à part).
 - L'archive ne donne pas les rafales d'ECMWF : à partir de J+4, la colonne « Rafales » de l'appli est pessimiste.
 - Archive d'Open-Meteo : son « J+1 » était lisible 12 à 24 h avant l'heure, son « J+3 » 60 à 72 h avant. MF-WAM y paraît un jour plus tard que les autres : c'est corrigé ici.
-- Sources : Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0), Météo-France et Shom (Licence Ouverte 2.0), Copernicus Marine.
+- Sources : Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0), Météo-France et Shom (Licence Ouverte 2.0), NOAA (GEFS, domaine public), Ifremer (MARC), Copernicus Marine.
