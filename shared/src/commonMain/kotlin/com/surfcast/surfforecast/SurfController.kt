@@ -551,9 +551,13 @@ class SurfController(
         scope.launch {
             try {
                 // Par lots : les premiers spots s'affichent sans attendre les derniers.
-                for (batch in wanted.chunked(SPOT_SCAN_BATCH)) {
-                    val fetched = runCatching { repository.fetchRegionScan(batch.map { it.second.latitude to it.second.longitude }, days = 2) }.getOrNull()
-                    batch.forEachIndexed { i, (name, _) -> fetched?.getOrNull(i)?.let { spotScans[name] = nowMs to MyPeaks.adjust(name, it) } }
+                // Les spots voisins partagent le même appel : chacun garde sa propre orientation pour la note.
+                val groups = shareScanPoints(wanted.map { (name, spot) -> spot.copy(name = name) })
+                for (batch in groups.chunked(SPOT_SCAN_BATCH)) {
+                    val fetched = runCatching { repository.fetchRegionScan(batch.map { it[0].latitude to it[0].longitude }, days = 2) }.getOrNull()
+                    batch.forEachIndexed { i, group ->
+                        fetched?.getOrNull(i)?.let { hours -> group.forEach { spotScans[it.name] = nowMs to MyPeaks.adjust(it.name, hours) } }
+                    }
                 }
             } finally {
                 spotScansPending.removeAll(wanted.map { it.first }.toSet())

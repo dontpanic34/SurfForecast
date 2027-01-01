@@ -47,9 +47,9 @@ class WeatherMarksTest {
     @Test fun quarante_et_un_spots_francais_ont_chacun_leur_vue_du_ciel_et_les_autres_pays_aucune() {
         val (france, others) = SurfDatabase.countries.partition { it.name == "France" }
         fun names(l: List<SurfCountryItem>) = l.flatMap { c -> c.regions.flatMap { r -> r.subRegions.flatMap { it.spots } } }
-        // Les spots ajoutés le 31 décembre n'ont pas de photo.
+        // Les spots ajoutés les 31 décembre n'ont pas de photo.
         val towns = names(france).map { seaTown(it.name) }.filter { it.isNotEmpty() }
-        assertEquals(127, names(france).size)
+        assertEquals(403, names(france).size)
         assertEquals(41, towns.size)
         assertEquals(41, towns.toSet().size)
         assertTrue(towns.all { t -> t.all { it in 'a'..'z' || it == '_' } })
