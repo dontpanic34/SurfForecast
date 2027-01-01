@@ -195,3 +195,7 @@ Webcam (06639ef3) : à essayer sur téléphone à la prochaine APK (barre sur ac
 Formulaire de planche (ajout et modification) : version A à curseurs faite sur claude/refonte (BoardForm.kt), ni en APK ni en ligne ; vu sur la version web à 412 et 360 px, reste à essayer sur téléphone. À confirmer : hors fourchette, le verdict reste en blanc.
 
 Vue Carte (SceneMap.kt) à côté de 2D/3D dans Nouveau, lit les fichiers de la branche carte ; le pic de houle remplace les planches dans l'encart Motivation ; plus aucune suggestion de planche ; planche la plus surfée dans le Carnet. Sur claude/refonte (22f71b4), à voir sur téléphone à la prochaine APK ; choix à confirmer dans DECISIONS.md (fond ESA et non IGN, boutons en ligne sans webcam, rien sans pic).
+
+Profil, comparaison des niveaux version A (1er janvier 2027) : en place sur claude/refonte, ni APK ni en ligne ; photos d'un surfeur sur une vague tout à la fin ; choix à confirmer dans DECISIONS (toucher un voisin ou une vignette).
+
+Sous-pages des réglages codées (sources en résumés B), sur claude/refonte. Textes corrigés d'après le code : AROME HD compte dans le vent, nuages ECMWF, historique gardé 14 jours. À trancher : doublon Modèle / Sources des prévisions (rien retiré) ; en Choisir moi-même, le modèle de vent choisi ne décide pas du vent affiché (médiane).
