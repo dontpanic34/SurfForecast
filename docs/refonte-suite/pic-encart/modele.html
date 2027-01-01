@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surf Log : le pic de houle dans l'encart</title>
+<style>
+/*POLICES*/
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#050d12;color:#dbe9ef;font-family:B,sans-serif}
+#app{position:relative;max-width:412px;margin:0 auto;background:#08141c;overflow:hidden;padding-bottom:10px;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;height:69px;padding-top:16px;align-items:center}
+.search{width:58px;display:flex;justify-content:center;color:#fff}.search svg{width:24px;height:24px}
+.spot{flex:1;text-align:center;min-width:0;white-space:nowrap}.spot+.spot{border-left:1px solid #23404f}
+.spot b{display:inline-block;font-size:16px;line-height:20px;font-weight:500;color:#9fb0bb;border-bottom:2px solid transparent}
+.spot.on b{color:#fff;font-weight:800;border-color:#27c5e8}
+.spot div{font-size:11.5px;font-weight:500;color:#c3d2da;margin-top:3px}.spot em{font-style:normal;font-weight:800}
+#camrow{display:flex;gap:5px;margin:1px 6px 0;height:152px;position:relative}
+#cam{flex:1;position:relative;border-radius:14px;overflow:hidden;background:#000;min-width:0}#cam>img{width:100%;height:100%;object-fit:cover}
+.handle{position:absolute;left:50%;bottom:-6px;width:44px;height:4px;margin-left:-50px;border-radius:3px;background:#8c9ea9}
+.direct{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:13px;background:#0b1119cc;border:1px solid #ffffff44;font-size:12.5px;font-weight:700;color:#fff}
+.direct i{width:8px;height:8px;border-radius:4px;background:#ff3b30}.direct svg{width:10px;height:10px;stroke-width:2.6}
+.count{position:absolute;right:8px;top:8px;height:22px;line-height:22px;padding:0 7px;border-radius:8px;background:#0b111999;font-size:12px;font-weight:700;color:#8FD8FF}
+.rail{display:flex;flex-direction:column;gap:4px;width:52px}
+.key{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:13px;background:linear-gradient(#173343,#0e1f2a);border:1px solid #ffffff38;box-shadow:0 2px 3px #0008;color:#fff;font-size:8.5px;font-weight:700;white-space:nowrap}
+.key svg{width:20px;height:20px}
+.mot{margin:11px 6px 0;height:57px;border-radius:14px;background:#0e2330;padding:5px 9px 0;position:relative;white-space:nowrap;overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:7px;height:17px;border:1px solid #ffffff44;border-radius:9px;padding:0 8px;font-size:12px;font-weight:700;color:#fff}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:4px;background:#5bb8e8;height:6px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:11px;background:#50646f}
+.meteo{position:absolute;right:9px;top:5px;font-size:12.5px;font-weight:700;color:#fff;display:flex;gap:9px}
+.txt{overflow:hidden}
+.a,.c{overflow:hidden;text-overflow:ellipsis}
+.a{font-size:14.5px;font-weight:800;color:#ff9a1f;line-height:17px;margin-top:1px}.c{font-size:10.5px;font-weight:500;color:#b7c8d1;line-height:14px}
+.boards{position:absolute;right:9px;top:27px;display:flex;gap:11px;font-size:12px;font-weight:700;color:#8c9ea9}
+.boards span{line-height:15px}.boards i{display:block;height:3px;border-radius:2px;background:#ffffff2a;margin-top:1px}.boards b{display:block;height:3px;border-radius:2px;background:#8c9ea9}
+.boards span:first-child{color:#8FD8FF}.boards span:first-child b{background:#8FD8FF}
+.pk{position:absolute;right:9px;color:#8FD8FF;text-align:right;white-space:nowrap}
+.pk.deux{top:26px;line-height:13px}.pk.deux strong{display:block;font-size:13.5px;line-height:15px;font-weight:800}.pk.deux small{display:block;font-size:11px;font-weight:700;color:#b7c8d1}
+.pk.un{top:39px;font-size:11.5px;line-height:15px;font-weight:700}.pk.un strong{font-weight:800}
+.pk.deux strong:after,.pk.un:after{content:" ›"}
+.pk::before{content:"";position:absolute;inset:-6px -9px -6px -8px}
+.pk.on strong{text-decoration:underline;text-underline-offset:3px}
+.pk.calme{color:#8c9ea9;pointer-events:none}.pk.calme strong:after,.pk.calme.un:after{content:""}
+#scene{position:relative;margin:4px 6px 0;border-radius:14px;overflow:hidden;background:#0d1a22}
+#scene img{display:block;width:100%}#scene>svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.title{position:absolute;left:11px;top:9px;text-shadow:0 1px 3px #000;color:#fff;font-size:15px;font-weight:800}.title span{font-size:14px;font-weight:500}
+.models{position:absolute;left:11px;top:33px;display:flex;gap:5px;align-items:center;height:18px;padding:0 8px;border-radius:9px;background:#08141faa;border:1px solid #ffffff38;font-size:10px;font-weight:700;color:#fff}
+.models i{width:7px;height:7px;border-radius:4px;background:#ff5a55}
+.d3{position:absolute;right:8px;top:8px;height:23px;padding:0 11px;border-radius:12px;background:#08141fcc;border:1px solid #ffffff38;font-size:11px;font-weight:700;color:#fff;line-height:21px}
+.strip{display:block;width:calc(100% - 12px);margin:5px 6px 0;stroke:none}
+.page{display:none;min-height:760px;padding:0 10px 14px}
+.page h1{display:flex;align-items:center;justify-content:space-between;height:60px;font-size:19px;color:#fff}.page h1 button{width:40px;height:40px;font-size:24px}
+.carte{background:#11222e;border-radius:16px;padding:10px 6px;margin-bottom:10px}
+.vol{text-align:center;color:#8c9ea9;font-size:14px;font-weight:700}.vol b{display:block;font-size:44px;color:#fff;font-weight:800}
+.tuiles{display:flex;gap:8px;margin-bottom:10px}.tuiles div{flex:1;background:#11222e;border-radius:16px;padding:10px 14px;font-size:12px;color:#8c9ea9;font-weight:700}.tuiles b{display:block;font-size:20px;color:#fff}
+.sous{font-size:14px;font-weight:700;color:#8c9ea9;margin:0 0 8px 2px}
+.pl{display:flex;align-items:center}.pl .et{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#8c9ea9}.pl .et svg{width:21px;height:21px}
+.pl .et.on{color:#ffd21f}.pl .et.on svg{fill:currentColor}
+.pl strong{flex:1;font-size:20px;color:#fff}.pl em{font-style:normal;font-size:18px;font-weight:800;color:#fff;padding-right:6px}.fam{font-size:12.5px;color:#8c9ea9;padding-left:10px}
+.btn{display:block;width:100%;height:48px;border-radius:14px;background:#11222e;border:1px solid #2a5566;font-size:15px;font-weight:700;margin-top:10px}
+#ctl{max-width:412px;margin:0 auto;padding:14px 10px 30px;border-top:2px dashed #2a5566;font-size:14px}
+#ctl h2{font-size:13px;color:#9fb0bb;margin:10px 0 5px}
+.seg{display:flex;gap:5px;flex-wrap:wrap}.seg button{flex:1;min-width:30%;min-height:36px;border-radius:10px;background:#102a3a;border:1px solid #2a5566;font-size:13px;font-weight:700;padding:3px}
+.seg button.on{border-color:#4fb8cc;background:#0e6f8266}
+#ctl p{color:#9fb0bb;margin-top:8px;line-height:18px}
+</style></head><body>
+<div id="app">
+<div id="main">
+<header><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg></div>
+<div class="spot on"><b>Montalivet</b><div id="h0"></div></div><div class="spot"><b>Hourtin</b><div id="h1"></div></div><div class="spot"><b>Hossegor</b><div id="h2"></div></div></header>
+<div id="camrow"><div id="cam"><img src="__CAM__" alt="webcam"><div class="direct"><i></i>Direct <svg viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5"/></svg></div><div class="count">1/3 ›</div></div>
+<div class="rail" id="rail"></div><div class="handle"></div></div>
+<div class="mot" id="mot"><span class="pill">Motivation <span class="bars"><i></i><i></i><i></i></span></span>
+<div class="meteo" id="meteo"></div><div class="txt" id="txt"><div class="a" id="a"></div><div class="c" id="c"></div></div><div id="droite"></div></div>
+<div id="scene"><img src="__SCENE__" alt="scène"><svg id="houle" viewBox="0 0 775 475"></svg>
+<div class="title">Montalivet <span id="hh"></span></div><div class="models"><i></i>Modèles</div><div class="d3">3D</div></div>
+<svg class="strip" id="heures" viewBox="0 0 776 280"></svg>
+<svg class="strip" id="semaine" viewBox="0 0 776 289"></svg>
+</div>
+<div class="page" id="carnet"><h1><button data-p="main">‹</button>Carnet<button data-p="main">✕</button></h1>
+<p class="sous">(Résumé et sessions, inchangés)</p>
+<button class="btn" data-p="matos">Mon matériel</button><button class="btn">+ Ajouter une session</button></div>
+<div class="page" id="matos"><h1><button data-p="carnet">‹</button>Mon matériel<button data-p="main">✕</button></h1>
+<div class="carte vol">Ton volume<b id="vol"></b><span id="famv"></span></div>
+<div class="tuiles"><div>Poids<b>81 kg</b></div><div>Âge<b>40 ans</b></div></div>
+<p class="sous">Mes planches</p><div id="planches"></div></div>
+</div>
+<div id="ctl">
+ <h2>Version</h2><div class="seg" data-k="v"><button data-v="avant">Aujourd'hui</button><button data-v="apres" class="on">Avec le pic</button></div>
+ <h2>Cas</h2><div class="seg" data-k="cas"><button data-v="pic" class="on">Pic à venir</button><button data-v="baisse">Houle en baisse</button><button data-v="bientot">Pic dans 2 h</button><button data-v="long">Texte long</button></div>
+ <h2>Quand la houle baisse</h2><div class="seg" data-k="calme"><button data-v="rien" class="on">Rien (proposé)</button><button data-v="dire">« En baisse »</button></div>
+ <h2>Planche favorite</h2><div class="seg"><button data-p="matos">Voir où on la choisit</button></div>
+ <p>Toucher « Pic … » règle l'écran sur ce jour et cette heure ; toucher un jour de la semaine en bas en change aussi. Étoile : Carnet (bouton de la colonne) puis Mon matériel.</p>
+ <p>Chiffres inventés pour la démonstration. Vent, marée, webcam et fond de scène ne bougent pas dans la maquette.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s),fr=v=>v.toFixed(1).replace('.',',');
+const JOURS=['Auj. 29','Dem. 30','jeu. 31','ven. 1','sam. 2','dim. 3','lun. 4'],COURT=['auj.','dem.','jeu.','ven.','sam.','dim.','lun.'];
+// h : taille au bord la plus haute de chaque jour ; pic : jour et heure du pic ; now : heure actuelle
+const CAS={
+ pic:{h:[1.4,2.1,3.0,4.2,3.1,2.2,1.8],p:[10,11,12,13,13,12,11],pic:[3,19],now:9},
+ baisse:{h:[3.6,2.9,2.3,1.8,1.4,1.1,0.9],p:[13,12,12,11,10,10,9],pic:null,now:9},
+ bientot:{h:[4.2,3.4,2.6,2.0,1.6,1.9,2.3],p:[13,13,12,11,10,10,11],pic:[0,19],now:17},
+ long:{h:[1.4,2.1,3.0,4.2,3.1,2.2,1.8],p:[10,11,12,13,13,12,11],pic:[3,19],now:9}};
+const st={v:'apres',cas:'pic',calme:'rien',j:0,h:9};
+const coul=h=>h>=3.5?'#ff5a55':h>=2.3?'#ff9a1f':'#2ad07a';
+function taille(j,h){const c=CAS[st.cas],m=c.h[j];
+ if(c.pic&&c.pic[0]==j)return m-Math.abs(h-c.pic[1])*.035;
+ const prev=c.h[j-1]??m*(st.cas=='baisse'?1.15:.9),next=c.h[j+1]??m;
+ return next>=prev?m*(.88+.12*h/23):m*(1-.12*h/23)}
+function phrase(h){
+ if(st.cas=='long')return['Mer encore marquée par le vent d’avant','Houle longue et puissante · Onshore violent et rafaleux'];
+ if(h>=3.5)return["Ça risque d'être chaud pour toi !",'Houle massive · Onshore violent et rafaleux'];
+ if(h>=2.3)return['Gros jour, à jauger sur place','Houle puissante · Onshore soutenu'];
+ return['Petit jour, à jauger sur place','Houle courte · Onshore violent et rafaleux']}
+const T=(x,y,s,txt,f='#fff',w=800,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}" font-family="B">${txt}</text>`;
+const fleche=(x,y,c,a)=>`<path d="M-9-7 11 0-9 7-4 0Z" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+function semaine(){const c=CAS[st.cas],y=h=>135-h*22,pts=c.h.map((h,i)=>[55+i*111,y(h)]);
+ let d=`M0 ${pts[0][1]}L${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<7;i++){const[a,b]=[pts[i-1],pts[i]];d+=`C${a[0]+55} ${a[1]} ${b[0]-55} ${b[1]} ${b[0]} ${b[1]}`}d+=`L776 ${pts[6][1]}`;
+ let s=`<rect width="776" height="289" rx="18" fill="#10222d"/><rect x="${st.j*111+1}" y="1" width="108" height="287" rx="16" fill="#ffffff14"/>
+ <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".75"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient></defs>
+ <path d="${d}V182H0Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#8fd8ff" stroke-width="3.5"/>`;
+ c.h.forEach((h,i)=>{const[x,py]=pts[i];if(i)s+=`<path d="M${i*111} 45V275" stroke="#ffffff33" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  s+=`<circle cx="${x}" cy="${py}" r="${i==st.j?8:4.5}" fill="#fff"/>`+T(x,py-14,23,fr(h)+' m')+T(x,py+29,19,c.p[i]+' s','#b7c8d1',700);
+  s+=fleche(x-19,206,i<2?'#e23b35':'#ff9a00',i*17-20)+T(x+10,214,23,[34,28,22,18,14,12,16][i],i<2?'#e23b35':'#ff9a00',700);
+  if(i==st.j)s+=`<rect x="${x-48}" y="226" width="106" height="55" rx="18" fill="#93dcff"/>`;
+  s+=T(x+4,255,22,JOURS[i],i==st.j?'#08141c':'#fff',800);
+  for(let k=0;k<3;k++)s+=`<rect x="${x-36+k*28}" y="266" width="23" height="7" rx="3.5" fill="${coul(h)}"/>`;
+  s+=`<rect data-j="${i}" x="${i*111}" width="111" height="289" fill="transparent"/>`});
+ $('#semaine').innerHTML=s}
+function heures(){const y=h=>150-h*15,x=h=>12+h*32.6;
+ let d='';for(let h=0;h<=23;h++)d+=(h?'L':'M')+x(h)+' '+y(taille(st.j,h));
+ let s=`<rect width="776" height="280" rx="18" fill="#10222d"/><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".8"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient></defs>
+ <path d="${d}L${x(23)} 186H${x(0)}Z" fill="url(#g2)"/><path d="${d}" fill="none" stroke="${coul(CAS[st.cas].h[st.j])}" stroke-width="5"/>`;
+ [0,3,6,9,12,15,18,21].forEach((h,i)=>s+=fleche(24+i*97,16,'#e23b35',[0,14,0,0,12,0,12,8][i])+T(24+i*97,44,19,[46,51,43,55,50,48,52,45][i]));
+ if(st.j==0){const n=CAS[st.cas].now;s+=`<circle cx="${x(n)}" cy="${y(taille(0,n))}" r="7" fill="#93dcff" stroke="#08141c" stroke-width="3"/>`+T(x(n),y(taille(0,n))-16,19,'Now','#93dcff')}
+ const h=taille(st.j,st.h);s+=`<circle cx="${x(st.h)}" cy="${y(h)}" r="8" fill="#fff" stroke="#08141c" stroke-width="3"/>`+T(x(st.h),y(h)+29,21,fr(h));
+ for(let i=0;i<16;i++){const hr=i*1.5,l=Math.max(0,1-Math.abs(hr-13)/6);s+=`<rect x="${3+i*48.4}" y="218" width="44" height="23" rx="5" fill="${l?'#ffc454':'#1b2f3b'}" fill-opacity="${l?.3+.7*l:1}"/>`}
+ s+=`<rect x="${x(st.h)-23}" y="217" width="46" height="25" rx="6" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+ [[0,'0 h'],[6,'6 h'],[12,'12 h'],[18,'18 h']].forEach(([h,t])=>{if(Math.abs(h-st.h)>2)s+=T(x(h)+12,266,21,t,'#9fb0bb',700)});
+ const px=Math.min(Math.max(x(st.h),40),736);s+=`<rect x="${px-36}" y="246" width="72" height="27" rx="13" fill="#93dcff"/>`+T(px,267,21,st.h+' h','#08141c');
+ $('#heures').innerHTML=s}
+function houle(h,p){const o=`style="paint-order:stroke" stroke="#000000aa" stroke-width="5"`;
+ $('#houle').innerHTML=`<g ${o}><text x="364" y="388" text-anchor="middle" fill="#fff" font-family="B" font-weight="800" font-size="62">${fr(h)}<tspan font-size="20" dx="3">m</tspan><tspan dx="16">${p}</tspan><tspan font-size="20" dx="3">s</tspan></text>${T(362,432,21,Math.round(h*h*p*26)+' kJ','#fff',700)}</g>`}
+function texte(){
+ const c=CAS[st.cas],h=taille(st.j,st.h),[a,b]=phrase(c.h[st.j]);
+ $('#a').textContent=a;$('#c').textContent=b;$('#a').style.color=st.cas=='long'?'#ffd24a':coul(h);
+ $('#meteo').innerHTML=`<span>4°</span><span>Eau 12°</span><span>0,9 mm</span><span>UV ${st.h>10&&st.h<16?1:0}</span>`;
+ const D=$('#droite'),txt=$('#txt');D.innerHTML='';txt.style.marginRight=$('#a').style.marginRight=$('#c').style.marginRight='0';
+ if(st.v=='avant'){D.innerHTML='<div class="boards">'+[['Xero',92],['Spun',71],['G-Skate',58]].map(([n,s])=>`<span>${n}<i><b style="width:${s}%"></b></i></span>`).join('')+'</div>';
+  // comme dans l'appli : la phrase passe avant, on retire les planches qui ne tiennent pas
+  const B=D.firstChild,w=()=>Math.max($('#a').scrollWidth,$('#c').scrollWidth);
+  txt.style.width='max-content';const besoin=txt.offsetWidth;txt.style.width='';
+  while(B.children.length&&besoin+B.offsetWidth+11>$('#mot').clientWidth-18)B.lastChild.remove();
+  txt.style.marginRight=(B.children.length?B.offsetWidth+11:0)+'px';return}
+ let titre,quand,clic=null;
+ if(c.pic){const[pj,ph]=c.pic;titre='Pic '+fr(c.h[pj])+' m';
+  quand=pj==0&&ph-c.now<3?'dans '+(ph-c.now)+' h':COURT[pj]+' '+ph+' h';clic=()=>{st.j=pj;st.h=ph;tout()}}
+ else{if(st.calme=='rien')return;const m=Math.min(...c.h),j=c.h.indexOf(m);titre='En baisse';quand=fr(m)+' m '+COURT[j]}
+ const on=c.pic&&st.j==c.pic[0]&&st.h==c.pic[1];
+ D.innerHTML=`<div class="pk deux${clic?'':' calme'}${on?' on':''}"><strong>${titre}</strong><small>${quand}</small></div>`;
+ let P=D.firstChild;
+ txt.style.width='max-content';const besoin=txt.offsetWidth;txt.style.width='';
+ const place=$('#mot').clientWidth-18;
+ if(besoin+P.offsetWidth+11<=place)txt.style.marginRight=(P.offsetWidth+11)+'px';
+ else{P.className='pk un'+(clic?'':' calme')+(on?' on':'');P.innerHTML=`<strong>${titre}</strong> ${quand}`;$('#c').style.marginRight=(P.offsetWidth+9)+'px'}
+ P.onclick=clic}
+function tout(){const c=CAS[st.cas],n=taille(0,c.now);
+ [['#h0',1,45],['#h1',1.04,48],['#h2',.76,30]].forEach(([id,k,v])=>$(id).innerHTML=`<em style="color:${coul(n*k)}">${fr(n*k)} m</em> <span style="color:${coul(n*k)}">➤</span> ONO ${v}`);
+ $('#hh').textContent='à '+st.h+' h';houle(taille(st.j,st.h),c.p[st.j]);heures();semaine();texte()}
+const IC=['<path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0M10.3 3h3.4l.5 2.4 1.7.7 2.1-1.3 2.4 2.4-1.3 2.1.7 1.7 2.4.5v3.400l-2.400.5-.7 1.7 1.3 2.1-2.4 2.4-2.1-1.3-1.7.7-.5 2.4h-3.4l-.5-2.4-1.7-.7-2.1 1.3-2.4-2.4 1.3-2.1-.7-1.7-2.4-.5v-3.4l2.4-.5.7-1.7-1.3-2.1L6 3.600l2.100 1.300 1.700-.7Z"/>',
+ '<path d="M17 2.5a3.8 3.8 0 0 1 3.8 3.8c0 2.7-3.8 6.2-3.8 6.2s-3.8-3.500-3.800-6.200A3.800 3.800 0 0 1 17 2.500ZM2 16c1.500-4 5-7 9-6-2.500.5-3 3.500-.5 4.500s4.500 1.500 7 .5M2 19.500c2-1.500 3.500-1.500 5.500 0s3.500 1.500 5.500 0 3.500-1.500 5.500 0"/>',
+ '<path d="M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 7.500h6M8 11h4M11 18l1-3 8-8 2 2-8 8Z"/>',
+ '<path d="M13 3a9 9 0 0 1 0 18ZM13 3c0 5 1 9 6 11M13 7a5 5 0 0 0 0 10M2.500 12h2.500M4.500 5.500l2 2M4.500 18.500l2-2"/>'];
+$('#rail').innerHTML=['Réglages','Où surfer','Carnet','Thème'].map((t,i)=>`<button class="key"${i==2?' data-p="carnet"':''}><svg viewBox="0 0 24 24">${IC[i]}</svg>${t}</button>`).join('');
+const PL=[['Xero','Shortboard',31,'31 à 35 L','Shortboard'],['Spun','Fish',34,'34 à 39 L','Fish, twin, groveler'],['G-Skate','Fish',33,'34 à 39 L','Fish, twin, groveler']];let fav=0;
+function matos(){$('#vol').textContent=PL[fav][3];$('#famv').textContent=PL[fav][4];
+ $('#planches').innerHTML=PL.map((p,i)=>`<div class="carte"><div class="pl"><button class="et${i==fav?' on':''}" data-f="${i}" aria-label="Principale"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.100-6-4.500-4.200 6.100-.8Z"/></svg></button><strong>${p[0]}</strong><em>${p[2]} L</em></div><div class="fam">${p[1]}</div></div>`).join('')}
+function page(p){['main','carnet','matos'].forEach(i=>$('#'+i).style.display=i==p?'block':'none');if(p=='main')tout();scrollTo(0,0)}
+function choisir(k,v){st[k]=v;if(k=='cas'){st.j=0;st.h=CAS[v].now}document.querySelectorAll(`.seg[data-k="${k}"] button`).forEach(b=>b.classList.toggle('on',b.dataset.v==v));page('main')}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-f]')){fav=+b.dataset.f;return matos()}
+ if(b=q('[data-p]'))return page(b.dataset.p);
+ if(b=q('[data-j]')){st.j=+b.dataset.j;return tout()}
+ if(b=q('.seg[data-k] button'))choisir(b.parentNode.dataset.k,b.dataset.v)});
+addEventListener('resize',tout);
+matos();st.h=CAS.pic.now;document.fonts.load('800 14px B').then(()=>document.fonts.ready).then(tout);
+</script></body></html>

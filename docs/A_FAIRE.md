@@ -1,5 +1,8 @@
 # À faire
 
+## Pic de houle dans l'encart : maquette à valider
+- `docs/refonte-suite/pic-encart/`. À trancher : houle en baisse (rien ou « En baisse ») ; la planche favorite doit-elle apparaître quelque part (aujourd'hui l'étoile ne guide aucun conseil) ?
+
 ## Vue Carte : son avis sur la maquette 2 (1er janvier 2027)
 `docs/VUE_CARTE.md`. Garder ou non la ligne « Pic … » ; aucun code avant son « go ».
 
