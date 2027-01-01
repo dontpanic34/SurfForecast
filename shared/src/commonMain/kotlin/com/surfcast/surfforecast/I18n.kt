@@ -309,7 +309,6 @@ private val CORE: Map<String, List<String>> = mapOf(
     "Installer l'appli" to t("Install the app", "App installieren", "App installeren", "Instalar la aplicación"),
     "Ajouter à l'écran d'accueil" to t("Add to home screen", "Zum Startbildschirm hinzufügen", "Toevoegen aan beginscherm", "Añadir a la pantalla de inicio"),
     "Ton niveau et ce que tu surfes" to t("Your level and what you surf", "Dein Level und was du surfst", "Je niveau en wat je surft", "Tu nivel y lo que surfeas"),
-    "Planches et planche du jour" to t("Boards and board of the day", "Bretter und Brett des Tages", "Boards en board van de dag", "Tablas y tabla del día"),
     "D'où viennent la houle, le vent et la météo" to t("Where swell, wind and weather come from", "Woher Dünung, Wind und Wetter kommen", "Waar deining, wind en weer vandaan komen", "De dónde vienen el oleaje, el viento y el tiempo"),
     "Visite guidée et langue" to t("Guided tour and language", "Geführte Tour und Sprache", "Rondleiding en taal", "Visita guiada e idioma"),
     "Recommandé" to t("Recommended", "Empfohlen", "Aanbevolen", "Recomendado"),

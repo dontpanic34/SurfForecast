@@ -110,8 +110,7 @@ fun WeeklyForecastCard(
     modifier: Modifier = Modifier,
     // Tolérance du jour (« Normal » / « Prudent » / « Motivé »), un tap la change.
     toleranceLabel: String? = null,
-    onToleranceClick: () -> Unit = {},
-    boardOfDay: String? = null
+    onToleranceClick: () -> Unit = {}
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -126,7 +125,7 @@ fun WeeklyForecastCard(
                 }
             }
             if (phrase != null) {
-                DayPhraseHeader(phrase, toleranceLabel, onToleranceClick, boardOfDay, isCollapsed, onToggleCollapse)
+                DayPhraseHeader(phrase, toleranceLabel, onToleranceClick, isCollapsed, onToggleCollapse)
             } else {
                 CardControlsRow(
                     title = "Prévisions de la semaine",
@@ -314,7 +313,7 @@ fun WeeklyForecastCard(
 
 /** Le jour choisi en trois lignes, à la place du titre fixe de la semaine. */
 @Composable
-private fun DayPhraseHeader(phrase: DayPhrase, toleranceLabel: String? = null, onToleranceClick: () -> Unit = {}, boardOfDay: String? = null, isCollapsed: Boolean = false, onToggleCollapse: () -> Unit = {}) {
+private fun DayPhraseHeader(phrase: DayPhrase, toleranceLabel: String? = null, onToleranceClick: () -> Unit = {}, isCollapsed: Boolean = false, onToggleCollapse: () -> Unit = {}) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(verticalAlignment = Alignment.Top) {
@@ -331,7 +330,6 @@ private fun DayPhraseHeader(phrase: DayPhrase, toleranceLabel: String? = null, o
             CollapseChevron(isCollapsed, onToggleCollapse)
         }
         if (phrase.line.isNotBlank()) Text(phrase.line, fontSize = 13.sp, color = onSurface, maxLines = 2)
-        if (boardOfDay != null) Text("Planche du jour : $boardOfDay", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
     }
 }
 

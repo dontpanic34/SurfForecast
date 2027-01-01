@@ -93,5 +93,15 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
           "Sethoogte aan het strand, per spot, geleerd van het kustmodel WAVEWATCH III van Météo-France en Shom. Een schatting: reken op ongeveer 20 % afwijking. De scores blijven op de deining op zee gebaseerd.",
           "Tamaño de las series en la orilla, spot por spot, aprendido del modelo costero WAVEWATCH III de Météo-France y Shom. Una estimación: cuenta con un 20 % de error. Las notas siguen calculadas con el oleaje de mar adentro."),
     // Formulaire de planche : le « i » du volume précis.
-    "Explication" to t("Explanation", "Erklärung", "Uitleg", "Explicación")
+    "Explication" to t("Explanation", "Erklärung", "Uitleg", "Explicación"),
+    "Carte" to t("Map", "Karte", "Kaart", "Mapa"),
+    "Carte indisponible" to t("Map unavailable", "Karte nicht verfügbar", "Kaart niet beschikbaar", "Mapa no disponible"),
+    "dans {0} h" to t("in {0} h", "in {0} h", "over {0} u", "en {0} h"),
+    "auj." to t("today", "heute", "vand.", "hoy"),
+    "dem." to t("tmrw", "morgen", "morgen", "mañ."),
+    "Planche la plus surfée" to t("Most surfed board", "Meistgesurftes Brett", "Meest gesurfte board", "Tabla más surfeada"),
+    "{0} session sur {1}" to t("{0} session of {1}", "{0} Session von {1}", "{0} sessie van {1}", "{0} sesión de {1}"),
+    "{0} sessions sur {1}" to t("{0} sessions of {1}", "{0} Sessions von {1}", "{0} sessies van {1}", "{0} sesiones de {1}"),
+    "Petit jour, à jauger sur place" to t("Small day, check it out on site", "Kleiner Tag, vor Ort prüfen", "Kleine dag, ter plekke bekijken", "Día pequeño, míralo en el sitio"),
+    "Petit jour, profite de la glisse !" to t("Small day, enjoy the glide!", "Kleiner Tag, genieß das Gleiten!", "Kleine dag, geniet van het glijden!", "Día pequeño, ¡disfruta deslizando!")
 )

@@ -13,7 +13,7 @@ internal val FEELS: Map<String, List<String>> = mapOf(
     "tresbon" to listOf("Y a bon, c'est bien propre !", "Y a bon, file à l'eau !"),
     "bon" to listOf("Y a de quoi s'amuser !", "Y a moyen de se faire plaisir !"),
     "correct" to listOf("Ça se tente !", "Ça peut le faire !"),
-    "petit" to listOf("Sors la grosse planche !", "Jour de longboard !"),
+    "petit" to listOf("Petit jour, à jauger sur place", "Petit jour, profite de la glisse !"),
     "mou" to listOf("Va falloir pomper !", "Ça manque de jus !"),
     "flat" to listOf("Va pêcher !", "Sors la canne à pêche !"),
     "onshore" to listOf("Y a de la taille, mais c'est le chantier !", "De la houle, mais le vent gâche tout !"),

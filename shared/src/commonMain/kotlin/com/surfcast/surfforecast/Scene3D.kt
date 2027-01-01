@@ -60,6 +60,10 @@ object Scene3D {
     var zoom by mutableStateOf(1f)
     /** La vue 2D (l'estampe) à la place de la 3D : le choix de la personne, gardé d'une ouverture à l'autre. */
     var flat by mutableStateOf(false)
+    /** La vue « Carte » (la houle sur la carte) à la place de la 2D ou de la 3D ; gardée d'une ouverture à l'autre. */
+    var map by mutableStateOf(false)
+    /** Augmente quand la personne touche le favori affiché : la carte se recentre. */
+    var recenter by mutableStateOf(0)
     /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
     var cap = 0f
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
@@ -91,6 +95,7 @@ object Scene3D {
         }
         zoom = get("s3d_zoom", 100).coerceIn(0, 200) / 100f
         flat = get("s3d_flat", 0) != 0
+        map = get("s3d_map", 0) != 0
         camDp = get("s3d_cam_dp", 0).coerceIn(0, 600).toFloat()
         sceneDp = get("s3d_scene_dp", 300).coerceIn(MIN_SCENE.toInt(), 900).toFloat()
         soloRoomDp = get("s3d_solo_room_dp", 560).coerceIn(MIN_ROOM.toInt(), MAX_ROOM.toInt()).toFloat()
@@ -136,6 +141,8 @@ object Scene3D {
         SkyGraphSettings.persist("s3d_curves2_dp", curvesDp.roundToInt())
         saveScene()
     }
+
+    fun chooseMap(v: Boolean) { map = v; SkyGraphSettings.persist("s3d_map", if (v) 1 else 0) }
 
     fun chooseFlat(v: Boolean) { flat = v; SkyGraphSettings.persist("s3d_flat", if (v) 1 else 0) }
 

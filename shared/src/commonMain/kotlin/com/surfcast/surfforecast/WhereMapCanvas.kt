@@ -63,7 +63,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** La mer sous les couleurs : celle des photos de l'IGN au large, pour qu'on ne voie pas de bord au zoom x3. */
-private val SEA = Color(0xFF0A3B59)
+internal val MAP_SEA = Color(0xFF0A3B59)
 private val INK = Color(0xFF06202C)
 
 /** Une photo de la terre (la mer y est transparente) et ses bords, en Web Mercator. */
@@ -76,26 +76,15 @@ private val OCEAN_PHOTO = PhotoSpec("fond_atlantique", -92.0, 22.0, 76.0, -40.0)
 private val EUROPE_PHOTO = PhotoSpec("fond_europe", -44.0, 22.0, 62.0, 20.0)
 private val COAST_PHOTO = PhotoSpec("fond_facade", -12.0, 2.0, 50.0, 29.0)
 
-/** Les images de la carte : photos embarquées chargées quand elles servent, photos de l'IGN en France au zoom x3, masques de la mer. */
-internal class MapImages(private val s: WhereMapState, private val scope: CoroutineScope, private val client: HttpClient) {
+/** Les photos embarquées et les masques de la mer, chargés quand ils servent : « Où surfer » et la vue « Carte ». */
+internal open class MapPhotos(protected val scope: CoroutineScope) {
     private val photos = mutableStateMapOf<String, MapPhoto>()
-    private val tiles = mutableStateMapOf<Triple<Int, Int, Int>, ImageBitmap>()
-    private val asked = HashSet<Any>()
+    protected val asked = HashSet<Any>()
     private val masks = mutableStateMapOf<String, SeaMask>()
-
-    /** Le dernier champ calculé (contours, chiffres) et la zone touchée : lus au toucher et par l'encart. */
-    var field: MapField? = null
-        private set
-    var zone by mutableStateOf<MapZone?>(null)
-    private var fieldKey: Any? = null
-    /** Change à chaque champ calculé : la légende s'y accroche. */
-    var fieldCount by mutableIntStateOf(0)
-        private set
-    private var colors: ImageBitmap? = null
 
     private fun photo(p: PhotoSpec): MapPhoto? = photo(p.file, mercatorX(p.west), mercatorX(p.east), mercatorY(p.north), mercatorY(p.south))
 
-    private fun photo(file: String, x0: Double, x1: Double, y0: Double, y1: Double): MapPhoto? {
+    protected fun photo(file: String, x0: Double, x1: Double, y0: Double, y1: Double): MapPhoto? {
         photos[file]?.let { return it }
         if (asked.add(file)) scope.launch {
             runCatching { Res.readBytes("files/carte/$file.webp").let { withContext(Dispatchers.Default) { it.decodeToImageBitmap() } } }
@@ -120,6 +109,9 @@ internal class MapImages(private val s: WhereMapState, private val scope: Corout
         return null
     }
 
+    /** Le masque de la mer qui va avec la vue. */
+    fun maskFor(view: SeaMapView): SeaMask? = mask(if (view.ocean) OCEAN_PHOTO else EUROPE_PHOTO)
+
     /** Mer ou terre en un point, sur le masque le plus fin qui le couvre ; faux tant qu'aucun n'est chargé. */
     fun isSea(lat: Double, lon: Double): Boolean {
         val x = mercatorX(lon)
@@ -134,6 +126,21 @@ internal class MapImages(private val s: WhereMapState, private val scope: Corout
         if (!view.ocean) photo(EUROPE_PHOTO)?.let(::add)
         if (view.z > 5.6) photo(COAST_PHOTO)?.takeIf { view.z > 6.1 }?.let(::add)
     }
+}
+
+/** Les images de la carte « Où surfer » : les mêmes, plus les secteurs et les photos de l'IGN en France au zoom x3. */
+internal class MapImages(private val s: WhereMapState, scope: CoroutineScope, private val client: HttpClient) : MapPhotos(scope) {
+    private val tiles = mutableStateMapOf<Triple<Int, Int, Int>, ImageBitmap>()
+
+    /** Le dernier champ calculé (contours, chiffres) et la zone touchée : lus au toucher et par l'encart. */
+    var field: MapField? = null
+        private set
+    var zone by mutableStateOf<MapZone?>(null)
+    private var fieldKey: Any? = null
+    /** Change à chaque champ calculé : la légende s'y accroche. */
+    var fieldCount by mutableIntStateOf(0)
+        private set
+    private var colors: ImageBitmap? = null
 
     fun sectors(geo: MapFrameGeo): List<MapPhoto> = if (geo.view.z <= 7.9) emptyList() else MAP_SECTORS.mapNotNull { m ->
         val (x0, x1, y0, y1) = m.photo?.map { it / 1024.0 } ?: return@mapNotNull null
@@ -174,7 +181,7 @@ internal class MapImages(private val s: WhereMapState, private val scope: Corout
     /** Le champ à l'heure affichée, recalculé seulement si la vue, l'heure, la carte ou le modèle changent. */
     fun fieldAt(geo: MapFrameGeo, epochS: Double): Pair<MapField, ImageBitmap>? {
         val grid = s.grid ?: return null
-        val mask = mask(if (geo.view.ocean) OCEAN_PHOTO else EUROPE_PHOTO)
+        val mask = maskFor(geo.view)
         val key = listOf(geo.view, geo.w, geo.h, epochS, s.mode, grid, mask)
         if (key != fieldKey) {
             val f = MapField(geo, s.mode, grid.at(epochS), mask)
@@ -289,7 +296,7 @@ internal fun WhereMapCanvas(s: WhereMapState, images: MapImages) {
         if (s.w <= 0f) return@Canvas
         val geo = MapFrameGeo(s.view, s.w, s.h)
         val z = s.view.z
-        drawRect(SEA)
+        drawRect(MAP_SEA)
         val alpha = ((7.5 - z) / .6).coerceIn(0.0, 1.0).toFloat()
         val touched = s.touched
         // Les contours servent aussi, sans couleurs, à la zone touchée au zoom x3.
@@ -317,7 +324,7 @@ internal fun WhereMapCanvas(s: WhereMapState, images: MapImages) {
     }
 }
 
-private fun DrawScope.drawPhoto(p: MapPhoto, geo: MapFrameGeo) {
+internal fun DrawScope.drawPhoto(p: MapPhoto, geo: MapFrameGeo) {
     if (p.fade) {
         val box = Rect(geo.px(p.x0) * density, geo.py(p.y0) * density, geo.px(p.x1) * density, geo.py(p.y1) * density).inflate(2f)
         drawIntoCanvas { it.saveLayer(box, Paint()) }

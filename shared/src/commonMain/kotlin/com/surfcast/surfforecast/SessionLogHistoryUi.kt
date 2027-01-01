@@ -90,6 +90,7 @@ fun SessionLogHistoryScreen(
                 SharesCard(monthSessions)
                 BestCard(monthSessions)
             }
+            MostSurfedCard(allSessions)
             CarteRefonte {
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable { listOpen = true; filter = "all" }.padding(horizontal = 16.dp, vertical = 16.dp),
@@ -313,6 +314,34 @@ private fun windDirectionName(cardinal: String): String = when (cardinal) {
     "N" -> tr("Nord"); "S" -> tr("Sud"); "E" -> tr("Est"); "O" -> tr("Ouest")
     "NE" -> tr("Nord-Est"); "NO" -> tr("Nord-Ouest"); "SE" -> tr("Sud-Est"); "SO" -> tr("Sud-Ouest")
     else -> SurfUnitsHelper.formatCardinalFr(cardinal)
+}
+
+/** La planche la plus surfée, toutes sessions confondues : son nom (les ex æquo ensemble), ses sessions et le total. */
+internal class MostSurfed(val names: List<String>, val count: Int, val total: Int)
+
+/** Au nombre de sessions, puis au temps dans l'eau ; null sans session avec une planche nommée. */
+internal fun mostSurfed(sessions: List<SurfSessionWithRelations>): MostSurfed? {
+    val named = sessions.filter { it.quiverBoard.model.isNotBlank() }
+    val boards = named.groupBy { it.quiverBoard.id }.values
+    val best = boards.maxWithOrNull(compareBy({ it.size }, { list -> list.sumOf { sessionMinutes(it) } })) ?: return null
+    val minutes = best.sumOf { sessionMinutes(it) }
+    val names = boards.filter { list -> list.size == best.size && list.sumOf { sessionMinutes(it) } == minutes }.map { boardName(it.first()) }
+    return MostSurfed(names.sorted(), best.size, named.size)
+}
+
+/** Une ligne discrète : un constat du carnet, pas un conseil. */
+@Composable
+private fun MostSurfedCard(sessions: List<SurfSessionWithRelations>) {
+    val most = mostSurfed(sessions) ?: return
+    CarteRefonte {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(tr("Planche la plus surfée"), fontSize = 12.5.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+            Text(
+                most.names.joinToString(", ") + " · " + tr(if (most.count > 1) "{0} sessions sur {1}" else "{0} session sur {1}", most.count, most.total),
+                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Refonte.texte()
+            )
+        }
+    }
 }
 
 /** « Tes meilleures sessions » (Bon, Très bon, Parfait) : houle, vent, moment de la marée et planche. */

@@ -8,6 +8,13 @@
 ## 1er janvier 2027 : formulaire de planche
 - Validé par le propriétaire : la maquette A, à curseurs (« Version A code »). La variante B à molettes est écartée.
 - Choix de l'assistant, à confirmer : hors fourchette, le verdict reste en blanc (seul « Dans ta fourchette » est vert, comme sur la maquette).
+
+## 1er janvier 2027 : vue Carte, pic dans l'encart Motivation, plus de suggestion de planche
+- Validé par le propriétaire (maquettes `docs/refonte-suite/vue-carte/` et `pic-encart/`, branche des documents) : « Carte » devient le troisième choix de la vue Nouveau, à côté de 2D et 3D. Vue large seule, déplaçable et zoomable, mer colorée avec les contours et leurs chiffres, point jaune sans nom, mentions en minuscule ; pas de lecture, d'échelle, de boutons ni de ligne « Pic » sur la carte ; Vent, Au bord et Marée restent.
+- Ses mots : « l'arrivée du [pic], on va le changer. Et on va le mettre là où il est normalement. Dans son onglet motivation. Les planches, on n'aura plus aucune suggestion de planche. On saura juste dans nos stats quelle planche on a le plus surfée. » Cette règle remplace tout ce qui concerne la « planche du jour ».
+- Choix de l'assistant, à confirmer : fond ESA WorldCover (comme « Où surfer ? »), la mention nomme donc ESA, Copernicus et Open-Meteo, pas IGN ; sans webcam, les boutons latéraux passent en ligne au-dessus de la carte ; toucher Vent ou Au bord ne fait rien sur la carte ; sans pic (montée de moins de 0,2 m sur 7 jours), rien à la place ; les heures de nuit comptent ; la statistique porte sur toutes les sessions ; les phrases « Sors la grosse planche ! » et « Jour de longboard ! » sont remplacées.
+- Gardé, à trancher par le propriétaire : le volume conseillé de « Mon matériel » (« Ton volume ») et les planches des pros dans « Aller plus loin ».
+
 ## 1er janvier 2027 : une petite bulle par page au lieu des visites guidées
 - Décidé par le propriétaire : plus aucune visite guidée à étapes (Nouveau et Classique) ; une seule petite bulle par page, montrée une fois, fermée en touchant n'importe où, sans « Suivant », « Passer », points ni fond assombri.
 - Demandé après les premières captures : la bulle écrit la légende des couleurs ; dans la vue Nouveau, un trait et un curseur montrent que c'est le liseré de la houle (et pas les heures) ; sur la carte d'un secteur, les icônes avec leur légende au lieu d'une phrase.

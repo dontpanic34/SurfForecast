@@ -21,37 +21,32 @@ internal fun headerConditions(hours: List<HourlyUiModel>, facing: Int?, surferLe
     return HeaderConditions(hour, calculateSlotRating(scoring, facing, surferLevel, displayedWind = hour), facing, surferLevel)
 }
 
-/** Ressemblance (0-100) à partir de laquelle des conditions passées sont « proches » : la planche se propose. */
-internal const val CLOSE_BOARD_THRESHOLD = 50.0
-
-/** Au-delà de ce rapport d'énergie (deux fois plus petit ou plus gros), ce n'est plus la même mer, quel que soit le reste. */
-private const val CLOSE_ENERGY_RATIO = 2.0
-
-/** Une planche proposée, et la ressemblance (0-100) de sa meilleure session proche. */
-data class CloseBoard(val name: String, val score: Double)
+/** La montée (en mètres) à partir de laquelle la houle remonte vraiment : en dessous, ce n'est que du bruit. */
+private const val PEAK_RISE_M = 0.2
 
 /**
- * Les planches (3 au plus, la plus proche d'abord) des sessions bien notées de [spotName] faites dans des conditions
- * proches de [hour]. [references] : les sessions bien notées. Vide sans session proche.
+ * Le pic de houle à venir : la plus grosse taille montrée, atteinte après une montée, dans les sept jours à partir de [now].
+ * Null quand la houle ne fait plus que baisser ou reste au même niveau.
  */
-internal fun closeBoards(
-    hour: HourlyUiModel, spotName: String, references: List<SurfSessionWithRelations>, boards: List<QuiverBoard>,
-    facing: Int?, tideCoeff: Int?
-): List<CloseBoard> {
-    val owned = boards.associateBy { it.id }
-    val candidate = sessionVectorFromForecast(hour, facing, tideCoeff)
-    return references.asSequence()
-        .filter { it.microSpot.parentSpotName.equals(spotName, ignoreCase = true) && it.condition.hasConditions }
-        .mapNotNull { session ->
-            val energies = listOf(session.condition.energyKj.coerceAtLeast(1), hour.energyKj.coerceAtLeast(1))
-            if (energies.max().toDouble() / energies.min() > CLOSE_ENERGY_RATIO) return@mapNotNull null
-            val board = owned[session.session.quiverId]?.takeIf { it.model.isNotBlank() } ?: return@mapNotNull null
-            board to matchScore(sessionVectorFromCondition(session.condition, facing), candidate)
-        }
-        .filter { it.second >= CLOSE_BOARD_THRESHOLD }
-        .sortedByDescending { it.second }
-        .distinctBy { it.first.id }
-        .take(3)
-        .map { CloseBoard(it.first.model, it.second) }
-        .toList()
+internal fun swellPeak(hours: List<HourlyUiModel>, now: LocalDateTime): HourlyUiModel? {
+    val last = now.date.toEpochDays() + 6
+    val coming = hours.filter { (it.rawTime.date > now.date || it.rawTime.date == now.date && it.rawTime.hour >= now.hour) && it.rawTime.date.toEpochDays() <= last }
+        .sortedBy { it.rawTime }
+    var low = coming.firstOrNull()?.shownHeight ?: return null
+    var best: HourlyUiModel? = null
+    for (h in coming) {
+        // La marge évite qu'une montée de 0,2 m tout juste soit perdue à l'arrondi.
+        if (h.shownHeight - low >= PEAK_RISE_M - 1e-6 && h.shownHeight > (best?.shownHeight ?: 0.0)) best = h
+        low = minOf(low, h.shownHeight)
+    }
+    return best
+}
+
+/** Quand tombe le pic : « dans 2 h » à moins de 3 h, sinon « auj. 19 h », « dem. 7 h », « ven. 19 h ». */
+internal fun peakWhen(at: LocalDateTime, now: LocalDateTime): String {
+    val days = (at.date.toEpochDays() - now.date.toEpochDays()).toInt()
+    val ahead = days * 24 + at.hour - now.hour
+    if (ahead < 3) return tr("dans {0} h", maxOf(1, ahead))
+    val day = when (days) { 0 -> tr("auj."); 1 -> tr("dem."); else -> frenchShortDayName(at.date) }
+    return "$day ${at.hour} h"
 }

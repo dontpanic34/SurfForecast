@@ -6,6 +6,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,11 +35,14 @@ internal fun CamRail(
 ) {
     val ink = Color.White
     val shape = RoundedCornerShape(13.dp)
-    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    // En colonne à côté de la webcam ; en rangée quand la place est plus large que haute (vue « Carte » sans webcam).
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val row = maxWidth > maxHeight
+        @Composable fun keys(key: Modifier) {
         // Quatre touches encadrées, légèrement en relief : toute la touche se presse.
-        @Composable fun ColumnScope.button(label: String, modifier: Modifier, onClick: () -> Unit, icon: @Composable () -> Unit) =
+        @Composable fun button(label: String, modifier: Modifier, onClick: () -> Unit, icon: @Composable () -> Unit) =
             Column(
-                modifier = modifier.weight(1f).fillMaxWidth().shadow(3.dp, shape).clip(shape)
+                modifier = modifier.shadow(3.dp, shape).clip(shape)
                     .background(Brush.verticalGradient(listOf(KEY_TOP, KEY_BOTTOM)))
                     .border(1.dp, Color.White.copy(alpha = 0.22f), shape)
                     .clickable(onClick = onClick),
@@ -46,21 +52,24 @@ internal fun CamRail(
                 icon()
                 Text(label, fontSize = 8.5.sp, lineHeight = 11.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1, softWrap = false)
             }
-        button(tr("Réglages"), Modifier, onSettings) {
+        button(tr("Réglages"), key, onSettings) {
             SettingsIcon(SettingsIcons.Gear, ink, ICON)
         }
-        button(tr("Où surfer"), Modifier, onWhere) {
+        button(tr("Où surfer"), key, onWhere) {
             Box {
                 SettingsIcon(SettingsIcons.Where, ink, ICON + 2.dp)
                 if (dot) Box(modifier = Modifier.align(Alignment.TopStart).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
             }
         }
-        button(tr("Carnet"), Modifier, onJournal) {
+        button(tr("Carnet"), key, onJournal) {
             SettingsIcon(SettingsIcons.Journal, ink, ICON)
         }
-        button(tr("Thème"), Modifier, onTheme) {
+        button(tr("Thème"), key, onTheme) {
             SettingsIcon(SettingsIcons.Theme, ink, ICON)
         }
+        }
+        if (row) Row(modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(4.dp)) { keys(Modifier.weight(1f).fillMaxHeight()) }
+        else Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) { keys(Modifier.weight(1f).fillMaxWidth()) }
     }
 }
 
@@ -70,6 +79,8 @@ private val ICON = 20.dp
 internal const val RAIL_MIN_DP = 150
 
 /** Posée sur la scène : sa largeur, sa hauteur (quatre touches de 40), et sa marge avec le bord. */
+/** La rangée au-dessus de la vue « Carte », quand il n'y a pas de webcam. */
+internal const val MAP_RAIL_ROW = 42
 internal const val SOLO_RAIL_W = 48
 internal const val SOLO_RAIL_H = 172
 internal const val SOLO_RAIL_PAD = 6

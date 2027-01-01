@@ -67,7 +67,6 @@ fun NowTideCard(
     pickedHour: HourlyUiModel? = null,
     onPickHour: ((HourlyUiModel) -> Unit)? = null,
     onRefresh: (() -> Unit)? = null,
-    boardOfDay: String? = null,
     // « + Session » : ouvre la saisie d'une session du journal (null = pas de bouton).
     onAddSession: (() -> Unit)? = null,
     modifier: Modifier = Modifier

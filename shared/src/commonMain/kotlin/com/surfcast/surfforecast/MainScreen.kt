@@ -115,9 +115,6 @@ fun MainScreen(
     var preferencesStartPage by remember { mutableStateOf<String?>(null) }
     var showWeatherDetail by remember { mutableStateOf(false) }
     val mainListState = rememberLazyListState()
-    // Le profil pour le choix de la planche du jour (poids, forme, niveau).
-    GearPrefs.body = viewModel.body
-    GearPrefs.levelIndex = volumeLevelIndex(viewModel.surferLevel)
     val navScope = rememberCoroutineScope()
     var showWebcamDirectoryDialog by remember { mutableStateOf(false) }
     var showForecastHistory by remember { mutableStateOf(false) }
@@ -718,7 +715,7 @@ fun MainScreen(
                                         activeIndex = viewModel.activeFavoriteIndex,
                                         showHint = !viewModel.spotHintDone,
                                         onHintShown = { viewModel.markSpotHintDone() },
-                                        onSelectIndex = { viewModel.selectFavoriteIndex(it) },
+                                        onSelectIndex = { if (it == viewModel.activeFavoriteIndex) Scene3D.recenter++; viewModel.selectFavoriteIndex(it) },
                                         onOpenSpots = { showSpotDialog = true },
                                         whereToSurfDot = (WhereToSurf.needsWhereToSurf(dailyStars) &&
                                             nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it },
@@ -1283,9 +1280,6 @@ fun DynamicCardsSection(
     // Spot affiché : sert à « Ce que ça donne au bord » dans l'encart Houle.
     spotName: String = ""
 ) {
-    // Les planches de l'encart motivation : celles des sessions bien notées du même spot, dans des conditions proches.
-    val ownedBoards by viewModel.quiverBoards.collectAsState()
-    val ratedSessions by viewModel.referenceSessions.collectAsState()
     var selectedHourlyItem by selectedHourState
 
     var draggedKey by remember { mutableStateOf<String?>(null) }
@@ -1497,7 +1491,7 @@ fun DynamicCardsSection(
                                 onToggleCollapse = { viewModel.toggleCardCollapsed(cardKey) },
                                 dragHandleModifier = Modifier,
                                 modifier = Modifier.fillMaxWidth(),
-                                boardsFor = { h -> closeBoards(h, spotName, ratedSessions, ownedBoards, idealSwellDirection, dailyTides[h.rawTime.date]?.coefficient) },
+                                mapSite = viewModel.engineConfig.site,
                                 motivationLabel = ToleranceSettings.label(viewModel.toleranceMode),
                                 onMotivationSelect = { viewModel.setTolerance(it) },
                                 shoreSpotName = spotName.takeIf { it.isNotBlank() },

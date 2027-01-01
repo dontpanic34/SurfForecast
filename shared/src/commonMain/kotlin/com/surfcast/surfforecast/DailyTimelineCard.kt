@@ -111,8 +111,8 @@ fun DailyTimelineCard(
     onMotivationSelect: (Int) -> Unit = {},
     // Affichage « Simple » : la ligne « Au bord » sous le graphique (l'encart Houle n'est pas affiché).
     shoreSpotName: String? = null,
-    // Vue Nouveau : les planches des sessions proches pour une heure ; null = pas d'affichage.
-    boardsFor: ((HourlyUiModel) -> List<CloseBoard>)? = null,
+    // Vue « Carte » : le site de prévision choisi dans les réglages (null : Surflog).
+    mapSite: ForecastSite? = null,
     // Simple : choisir un autre jour depuis la ligne des 7 jours ; null = pas de ligne.
     onSelectDate: ((LocalDate) -> Unit)? = null,
     // La dernière mesure de la bouée la plus proche : la bouée au loin de la vue du ciel.
@@ -200,14 +200,34 @@ fun DailyTimelineCard(
         val solo = if (rail != null) Scene3D.solo else null
         SceneTheme {
             Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, boardsFor?.invoke(hour).orEmpty(), motivationLabel != null, onMotivationSelect)
+                // Le pic de houle de la semaine, à droite de la phrase. Changer de jour remet d'abord son heure par défaut :
+                // l'heure voulue est reposée ensuite.
+                val clockNow = nowLocalDateTime()
+                val peak = remember(groupedByDate, clockNow.date, clockNow.hour) { swellPeak(groupedByDate.values.flatten(), clockNow) }
+                var wanted by remember { mutableStateOf<HourlyUiModel?>(null) }
+                val selectDay by rememberUpdatedState(onSelectDate)
+                val selectHour by rememberUpdatedState(onHourSelected)
+                LaunchedEffect(wanted, selectedDate, hour.rawTime) {
+                    val w = wanted ?: return@LaunchedEffect
+                    when {
+                        selectedDate != w.rawTime.date && selectDay != null -> { selectDay?.invoke(w.rawTime.date); selectHour(w) }
+                        hour.rawTime != w.rawTime -> selectHour(w)
+                        else -> wanted = null
+                    }
+                }
+                Day3DPhraseCard(
+                    hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, motivationLabel != null, onMotivationSelect,
+                    peak = peak?.let { p -> PeakLabel(p, clockNow, selected = p.rawTime == hour.rawTime) { wanted = p } }
+                )
+                // Sans webcam, la carte ne porte pas les boutons : ils passent en rangée au-dessus d'elle.
+                if (Scene3D.map && rail != null) Box(modifier = Modifier.fillMaxWidth().height(MAP_RAIL_ROW.dp)) { rail() }
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
                     spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
                     approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }, buoy = buoy,
-                    sceneDp = solo?.scene ?: Scene3D.sceneDp, rail = rail
+                    sceneDp = solo?.scene ?: Scene3D.sceneDp, rail = rail.takeIf { !Scene3D.map }, mapSite = mapSite
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {

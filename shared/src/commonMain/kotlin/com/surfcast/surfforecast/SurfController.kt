@@ -273,12 +273,11 @@ class SurfController(
     @Suppress("unused")
     private val hintsInit = PageHints.attach(prefs)
 
-    // Grille « quand tu sors quelle planche », pratique et planche du jour (voir GearPrefs).
+    // Pratique, type de planche affiché et planche principale (voir GearPrefs).
     @Suppress("unused")
     private val gearInit = run {
         GearPrefs.load(
-            prefs.getString("gear_grid", "") ?: "", prefs.getString("gear_since", "") ?: "", prefs.getString("gear_frequency", "") ?: "",
-            prefs.getString("gear_season", "") ?: "", prefs.getString("gear_board_day", "both") ?: "both"
+            prefs.getString("gear_since", "") ?: "", prefs.getString("gear_frequency", "") ?: "", prefs.getString("gear_season", "") ?: ""
         )
         GearPrefs.loadMainFamily(prefs.getString("gear_main_family", "") ?: "")
         GearPrefs.loadMainBoard(prefs.getString("gear_main_board", "") ?: "")

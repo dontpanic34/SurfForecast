@@ -32,6 +32,17 @@
 - Code : `BoardForm.kt` (nouveau), `QuiverUi.kt` ; test `BoardDraftTest`.
 - Écran étroit (360 px) : les noms des types sont un peu plus petits, « Shortboard » était coupé (`PuceRefonte` accepte une taille).
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px avec de fausses prévisions : ajout, modification, « i ». Pas vu : téléphone, curseurs glissés au doigt, clavier ouvert sur le formulaire, très grand texte, thème clair.
+
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation web réussie. Pas vu : téléphone, clavier ouvert sur le formulaire.
+
+## Vue « Carte », pic dans l'encart Motivation, planche la plus surfée (1er janvier 2027)
+- Vue Nouveau : « Carte » à côté de 2D et 3D (`SceneMap.kt`). Titre « Montalivet à 9 h », hauteur de mer colorée et contours, photos de terre embarquées, point jaune ; déplacement et zoom au doigt ; l'heure suit l'appli. Elle lit les fichiers communs de la branche `carte` (hauteur de mer totale, comme « Où surfer ? ») : aucun appel de grille depuis le téléphone. Toucher le favori ouvert recentre.
+- Encart Motivation : « Pic 4,6 m auj. 16 h » à la place des planches ; le toucher règle le jour et l'heure. Pic = la plus grosse taille au bord atteinte après une montée, sur 7 jours. Sur écran étroit ou grand texte, il passe en une ligne sous la phrase.
+- Plus aucune suggestion de planche : les trois planches de l'encart, la « Planche du jour » (calcul, carte de la semaine, carte de la marée, textes) et les deux phrases qui en parlaient.
+- Carnet : ligne « Planche la plus surfée · Xero · 12 sessions sur 20 », sur toutes les sessions.
+- Tests : `NouveauVueTest` (pic, son libellé, planche la plus surfée, cadrage de la carte) ; `BoardOfTheDayTest` supprimé avec le code qu'il testait.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px (sombre), vent et marée simulés, houle et carte réelles. Pas vu : téléphone, gestes à deux doigts, fluidité, vue 3D à côté de la carte (Android seul), thème clair, très grand texte, spot avec webcam sur la carte.
+
 ## Réglage « Modèle » : « Surflog » et une explication sous chaque nom (1er janvier 2027)
 - Demande du propriétaire : « Pour notre modèle auto c'est nul je veux Surflog petite description consensus etc , chaque autres apps on doit savoir en mini description comment c'est calculé pas plus de 2 lignes ».
 - « Auto (conseillé) » devient « Surflog », ici et dans « Sources des prévisions ». Le calcul ne change pas ; le code dit toujours Auto.
@@ -287,6 +298,7 @@
 - La note prévue était bien enregistrée avec chaque session, mais la requête qui relit les sessions oubliait cette colonne : « Prévu … · Vécu … » n'apparaissait jamais dans l'historique Android. La colonne est ajoutée à la lecture (`SessionLogDao.kt`).
 - La base ne change pas : rien à convertir, rien n'est effacé. Les sessions notées depuis que la note prévue est enregistrée la retrouvent ; les plus anciennes n'en ont pas et restent sans.
 - Un test vérifie que chaque colonne enregistrée est relue.
+
 ## 31 décembre : huit spots replacés sur leur plage
 
 État : codé, pas publié (ni APK, ni site). Compilation et tests passent. Pas vu sur téléphone. Emplacements validés par le propriétaire.

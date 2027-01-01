@@ -4,6 +4,11 @@
 - Au prochain APK, sur téléphone : barre de lecture (accueil, page webcam, plein écran), toucher l'image, glissement sur la plage de jour, passage à GoSurf quand Viewsurf est en panne.
 - À vérifier un jour : la vue « Surf club » de Lacanau montre en fait la vidéo « Plage Centrale » de Viewsurf (`?i=` 2696 ; la vue Surf Club est la 2694).
 
+## Vue « Carte » et pic (1er janvier 2027)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, colonne webcam à côté de la carte, pic avec très grand texte).
+- À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, boutons en ligne sans webcam, rien quand il n'y a pas de pic).
+- À décider : garder le volume conseillé de « Mon matériel » et les planches des pros de « Aller plus loin » ?
+
 ## Réglage « Modèle » (1er janvier 2027)
 - À voir sur téléphone à la prochaine APK (le widget aussi : il lit le même réglage, pas vu).
 - **Accord attendu : mettre GEFS en service** pour Surf-Forecast. Une tâche GitHub deux fois par jour, gratuite, 150 Mo lus chez la NOAA, aucun appel à Open-Meteo ; le téléphone lit 35 Ko. Les trois étapes sont en tête de `.github/workflows/gefs.yml`. Autre voie, sans nouvelle tâche : le relevé écrit déjà GEFS sur la branche `data` (`data/gefs/dernier.json`, 400 spots) ; `GefsFile` devrait alors lire ce format.
@@ -54,7 +59,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 
 
 ## Refonte, lot 5 (vue Nouveau) : à vérifier
-- Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, les planches de l'encart motivation, le lever et le coucher dans la bande des heures.
+- Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, le lever et le coucher dans la bande des heures.
 
 ## Refonte graphique (branche `claude/refonte`, pas d'APK)
 - Lots 1 à 6 codés, réunis et en APK (`unified`) ; le site (`web`) n'est pas publié.
@@ -127,7 +132,6 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - **Vérifier sur téléphone le journal de session refait** (14 octobre) : barre de début, durée, « + Planche », « Prévu · Vécu » en couleur, « + » central de la barre du bas, anciennes sessions (étoiles lues comme des libellés), historique des relevés (Réglages > Aide). Le glisser des encarts (appui long) et les couleurs de la carte Météo aussi.
 - **Journal de session, restes** : la photo qui remplit l'heure (idée de la maquette `journal-session-idees.html`, pas faite). Décidé le 14 octobre : pas de « Je pars surfer » ; le bandeau « Tu as surfé hier ? » existe déjà, on n'y touche pas.
 - **Loupe de spot dans l'en-tête** (maquette `entete-spot-favoris.html` : 5 en-têtes et 5 façons de placer les favoris, à valider ; la première maquette `loupe-spot.html` est abandonnée : « 1 2 3 » pas compris) : loupe à gauche du nom, ouvre le choix du spot avec recherche active, pastilles 1 2 3 par spot pour choisir la place de favori.
-- **Planche du jour, suite** : tenir compte de la marée. Décidé le 14 octobre : la planche par heure existe déjà, pas de phrase d'explication (trop long).
 - **Vérifier sur téléphone** le trait de marée (collé au graphique, mot Montante/Descendante dessous, flèches, horaires).
 - **Relecture des traductions (EN, DE, NL, ES)** : tout est traduit et relu une fois par l'assistant, pas par un humain ; certains textes composés (phrases du jour) peuvent sonner bizarre, et quelques libellés sont longs en néerlandais (ex. « Gemotiveerd » coupé). À relire par un locuteur ; tout texte français ajouté doit recevoir sa traduction.
 - **Coefficient estimé** : comparer, quand api-maree.fr revient, le coefficient calculé (marnage de Brest d'Open-Meteo ÷ 6,1 m) aux vrais coefficients sur une quinzaine de jours, et ajouter un facteur de correction si l'écart est systématique. La copie des marées est faite depuis le 14 octobre dans le KV Cloudflare (voir JOURNAL).

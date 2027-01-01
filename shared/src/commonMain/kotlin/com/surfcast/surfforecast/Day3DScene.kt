@@ -2,6 +2,7 @@ package com.surfcast.surfforecast
 
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.toInstant
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.layout.offset
@@ -54,6 +55,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -184,7 +186,7 @@ private const val LN2 = 0.6931472f
 
 /** La carte au-dessus de la 3D : Motivation, la météo de l'heure ; la phrase dans la couleur de la note ; la houle et le vent en mots, le soleil. */
 @Composable
-internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, boards: List<CloseBoard>, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit) {
+internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit, peak: PeakLabel? = null) {
     val phrase = remember(hourly, band, why, beachFacing) { scenePhrase(hourly, band, why, beachFacing, hourly.rawTime.date.toEpochDays().toInt()) }
     Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SCENE_CARD).padding(start = 10.dp, end = 10.dp, top = 5.dp, bottom = 5.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -206,48 +208,56 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
             Spacer(modifier = Modifier.width(9.dp))
             Text("UV ${hourly.uvIndex.roundToInt()}", style = st, maxLines = 1, softWrap = false)
         }
-        PhraseAndBoards(tr(phrase.feel), tr(phrase.detail), band, boards)
+        PhraseAndPeak(tr(phrase.feel), tr(phrase.detail), band, peak)
     }
 }
 
 /**
- * La phrase et son détail, avec à droite jusqu'à 3 planches : la plus proche en bleu, les autres grisées, chacune sur une jauge
- * de la largeur de son nom (la ressemblance). La phrase passe avant : on n'affiche que les planches qui tiennent à côté.
+ * La phrase et son détail, avec à droite le pic de houle de la semaine sur deux lignes. La phrase n'est jamais coupée pour lui :
+ * s'il ne tient pas à côté (petit écran, phrase longue), il passe sur une ligne au bout du détail.
  */
 @Composable
-private fun PhraseAndBoards(feel: String, detail: String, band: ScoreBand, boards: List<CloseBoard>) {
+private fun PhraseAndPeak(feel: String, detail: String, band: ScoreBand, peak: PeakLabel?) {
     val base = androidx.compose.material3.LocalTextStyle.current
     val feelStyle = base.merge(TextStyle(color = band.textColor(), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold))
     val detailStyle = base.merge(TextStyle(color = Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium))
-    val boardStyle = base.merge(TextStyle(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         fun width(t: String, st: TextStyle): Dp = with(density) { measurer.measure(t, st, maxLines = 1, softWrap = false).size.width.toDp() }
-        var room = maxWidth - maxOf(width(feel, feelStyle), width(detail, detailStyle))
-        val shown = boards.takeWhile { b ->
-            room -= width(b.name, boardStyle) + BOARD_GAP
-            room >= 0.dp
-        }
+        val title = peak?.let { tr("Pic") + " " + it.height }
+        val mark = if (peak?.selected == true) TextDecoration.Underline else TextDecoration.None
+        val titleStyle = base.merge(TextStyle(color = Refonte.Accent, fontSize = 13.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.ExtraBold))
+        val whenStyle = base.merge(TextStyle(color = Color(0xFFB7C8D1), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold))
+        val beside = peak != null && maxOf(width(feel, feelStyle), width(detail, detailStyle)) +
+            maxOf(width("$title ›", titleStyle), width(peak.time, whenStyle)) + PEAK_GAP <= maxWidth
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(feel, maxLines = 1, overflow = TextOverflow.Ellipsis, style = feelStyle)
-                Text(detail, maxLines = 1, overflow = TextOverflow.Ellipsis, style = detailStyle)
-            }
-            shown.forEachIndexed { i, board ->
-                val tint = if (i == 0) Refonte.Accent else Refonte.GriseSombre
-                Column(modifier = Modifier.padding(start = BOARD_GAP).width(IntrinsicSize.Max)) {
-                    Text(board.name, maxLines = 1, softWrap = false, color = tint, style = boardStyle)
-                    Box(modifier = Modifier.padding(top = 1.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color(0x2AFFFFFF))) {
-                        Box(modifier = Modifier.fillMaxWidth((board.score / 100.0).toFloat().coerceIn(0f, 1f)).fillMaxHeight().background(tint))
-                    }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(detail, maxLines = 1, overflow = TextOverflow.Ellipsis, style = detailStyle, modifier = Modifier.weight(1f))
+                    if (peak != null && !beside) Text(
+                        "$title ${peak.time} ›", maxLines = 1, softWrap = false,
+                        style = detailStyle.merge(TextStyle(color = Refonte.Accent, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, textDecoration = mark)),
+                        modifier = Modifier.clickable(onClick = peak.onClick).padding(start = PEAK_GAP)
+                    )
                 }
+            }
+            if (peak != null && beside) Column(modifier = Modifier.clickable(onClick = peak.onClick).padding(start = PEAK_GAP), horizontalAlignment = Alignment.End) {
+                Text("$title ›", maxLines = 1, softWrap = false, style = titleStyle.merge(TextStyle(textDecoration = mark)))
+                Text(peak.time, maxLines = 1, softWrap = false, style = whenStyle)
             }
         }
     }
 }
 
-private val BOARD_GAP = 11.dp
+private val PEAK_GAP = 11.dp
+
+/** Le pic de houle tel que l'encart l'écrit : « 4,2 m », « ven. 19 h » (ou « dans 2 h »), souligné quand l'écran y est. */
+internal class PeakLabel(val height: String, val time: String, val selected: Boolean, val onClick: () -> Unit) {
+    constructor(peak: HourlyUiModel, now: LocalDateTime, selected: Boolean, onClick: () -> Unit) :
+        this(peak.approxMark() + oneDecimal(peak.shownHeight) + " m", peakWhen(peak.rawTime, now), selected, onClick)
+}
 
 /** La scène 3D de l'heure choisie, avec le nom du spot, l'heure, la vue, et sur le sable la ligne vent, houle, marée que la personne place où elle veut. */
 @Composable
@@ -256,7 +266,9 @@ internal fun Day3DScene(
     windUnit: String, beachFacing: Int?, surferLevel: String, sunrise: Float, sunset: Float,
     spotName: String, tides: List<TideMark>, coef: Int?, approxTide: Boolean, onModels: () -> Unit, buoy: BuoyReading? = null,
     // La hauteur de la scène ; [rail] : sans webcam, la colonne de boutons posée dessus, à droite.
-    sceneDp: Float, rail: (@Composable () -> Unit)? = null
+    sceneDp: Float, rail: (@Composable () -> Unit)? = null,
+    // Vue « Carte » : le site de prévision choisi (null : Surflog).
+    mapSite: ForecastSite? = null
 ) {
     // Quitter la page ou changer d'affichage referme le réglage en cours.
     DisposableEffect(Unit) { onDispose { Scene3D.editing = null; Scene3D.rect = null } }
@@ -264,7 +276,8 @@ internal fun Day3DScene(
     val minZoom = if (town.isEmpty()) 1f else 0f
     var detail by remember { mutableStateOf(false) }
     val printHost = Print2DHost.content?.takeIf { !Print2DHost.failed }
-    val flat = printHost != null && Scene3D.flat
+    val map = Scene3D.map
+    val flat = !map && printHost != null && Scene3D.flat
     // Ce qui est dans l'angle se décale à gauche de la colonne.
     val aside = if (rail != null) (SOLO_RAIL_W + SOLO_RAIL_PAD).dp else 0.dp
     BoxWithConstraints(
@@ -288,7 +301,7 @@ internal fun Day3DScene(
                     if (raw >= 0f) Scene3D.editing?.let { Scene3D.save(it) }
                 }
             }
-            .seaGestures(minZoom, camera = !flat)
+            .then(if (map) Modifier else Modifier.seaGestures(minZoom, camera = !flat))
     ) {
         val wPx = constraints.maxWidth.toFloat()
         val density = LocalDensity.current
@@ -296,9 +309,10 @@ internal fun Day3DScene(
         val u = wPx / CARD_UNITS
         fun d(v: Float): Dp = with(density) { (v * u).toDp() }
         val host = Sea3DHost.content
-        val threeD = !flat && host != null && !Sea3DHost.failed
+        val threeD = !map && !flat && host != null && !Sea3DHost.failed
         val hh = hourly.rawTime.hour + 0.5f
-        if (flat && printHost != null) printHost(printJson, Modifier.fillMaxSize())
+        if (map) SceneMap(spotName, mapSite, hourly.rawTime, Modifier.fillMaxSize())
+        else if (flat && printHost != null) printHost(printJson, Modifier.fillMaxSize())
         else if (host != null && threeD) host(dayJson, hourly.rawTime.hour, Modifier.fillMaxSize())
         else SceneBackdrop(sceneDp.dp, hourly, beachFacing, night = hh < sunrise || hh > sunset, sunrise = sunrise, sunset = sunset, full = true)
         LaunchedEffect(minZoom, threeD) { if (threeD) Sea3DHost.zoom(max(Scene3D.zoom, minZoom)) }
@@ -310,10 +324,10 @@ internal fun Day3DScene(
         val at = Sea3DHost.buoyAt
         if (far != null && at != null) BuoyOnSea(far, at, wPx, hPx, buoyOpen) { buoyOpen = !buoyOpen }
 
-        SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, onDetail = { detail = !detail })
+        SandStats(hourly, u, wPx, hPx, windUnit, beachFacing, surferLevel, tides, coef, approxTide, pinned = map, onDetail = { detail = !detail })
 
         // Le spot, l'heure choisie, le meilleur moment et l'accord des modèles.
-        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = aside + (if (printHost != null && threeD) 146.dp else 104.dp))) {
+        Column(modifier = Modifier.align(Alignment.TopStart).padding(start = 11.dp, top = 9.dp, end = aside + (if (printHost != null) 142.dp else 110.dp))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(spotName, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.ExtraBold, shadow = inkShadow))
@@ -321,6 +335,8 @@ internal fun Day3DScene(
                 Text(" " + tr("à {0} h", hourly.rawTime.hour), fontSize = 14.sp, lineHeight = 19.sp, maxLines = 1, softWrap = false,
                     style = TextStyle(color = Color.White, fontWeight = FontWeight.SemiBold, shadow = inkShadow))
             }
+            // La carte n'a que son titre : ni meilleur moment, ni bouton « Modèles ».
+            if (!map) {
             best?.let {
                 Text(tr("Meilleur : {0} h à {1} h", it.first, it.second), maxLines = 1,
                     style = TextStyle(color = Color.White, fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, shadow = inkShadow), modifier = Modifier.padding(top = 2.dp))
@@ -336,21 +352,35 @@ internal fun Day3DScene(
                 Spacer(modifier = Modifier.width(5.dp))
                 Text(tr("Modèles"), fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
             }
-        }
-        // Dans l'angle, 2D ou 3D (là où mène le toucher) ; à sa gauche, en 3D, la vue du moment : un toucher passe à la suivante.
-        Row(modifier = Modifier.align(Alignment.TopEnd).padding(end = aside).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (threeD) ScenePill(tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()])) {
-                val now = max(Scene3D.zoom, minZoom).roundToInt()
-                Scene3D.zoom = if (now >= 2) minZoom else now + 1f
-                if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
-                Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
             }
-            if (printHost != null) ScenePill(if (flat) "3D" else "2D") { Scene3D.chooseFlat(!flat) }
+        }
+        // Dans l'angle, le choix de la vue : 2D, 3D, Carte ; dessous, en 3D, la vue du moment : un toucher passe à la suivante.
+        Column(modifier = Modifier.align(Alignment.TopEnd).padding(end = aside).padding(6.dp), horizontalAlignment = Alignment.End) {
+            ViewChoice(
+                buildList {
+                    add("2D" to (!map && (printHost == null || flat)))
+                    if (printHost != null) add("3D" to (!map && !flat))
+                    add(tr("Carte") to map)
+                }
+            ) { i ->
+                val last = if (printHost != null) 2 else 1
+                Scene3D.editing = null
+                Scene3D.chooseMap(i == last)
+                if (printHost != null && i < last) Scene3D.chooseFlat(i == 0)
+            }
+            if (threeD) Box(modifier = Modifier.padding(top = 4.dp)) {
+                ScenePill(tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()])) {
+                    val now = max(Scene3D.zoom, minZoom).roundToInt()
+                    Scene3D.zoom = if (now >= 2) minZoom else now + 1f
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
+                    Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
+                }
+            }
         }
         // Photo, relief et bâtiments de l'IGN (Licence Ouverte) : la source reste écrite sur la vue.
         if (threeD && town.isNotEmpty()) Text(
             SEA_TOWN_CREDIT, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, style = TextStyle(color = Color.White.copy(alpha = 0.9f), shadow = inkShadow),
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = 38.dp, end = 12.dp + aside)
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 66.dp, end = 12.dp + aside)
         )
         if (rail != null) Box(
             modifier = Modifier.align(Alignment.TopEnd).padding(SOLO_RAIL_PAD.dp).width(SOLO_RAIL_W.dp)
@@ -399,6 +429,23 @@ private fun BuoyOnSea(b: BuoyReading, at: Offset, wPx: Float, hPx: Float, open: 
         Text(values, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, color = Color.White, maxLines = 1)
         Text("${b.buoy.name} · ${b.distanceKm} km · ${local.hour} h ${local.minute.toString().padStart(2, '0')}",
             fontSize = 10.5.sp, lineHeight = 14.sp, color = Color(0xFF9FB0BB), maxLines = 1)
+    }
+}
+
+/** « 2D | 3D | Carte » : la vue affichée est remplie. */
+@Composable
+private fun ViewChoice(choices: List<Pair<String, Boolean>>, onPick: (Int) -> Unit) = Row(
+    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xD90A1C2A)).border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(50)).padding(2.dp),
+    horizontalArrangement = Arrangement.spacedBy(1.dp)
+) {
+    choices.forEachIndexed { i, (label, on) ->
+        Box(
+            modifier = Modifier.height(26.dp).widthIn(min = 34.dp).clip(RoundedCornerShape(50)).background(if (on) Color(0xFF27C5E8) else Color.Transparent)
+                .clickable { onPick(i) }.padding(horizontal = 8.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(label, fontSize = 12.sp, fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Bold, color = if (on) Color(0xFF04131B) else Color(0xFFC3D0D8), maxLines = 1, softWrap = false)
+        }
     }
 }
 
@@ -562,9 +609,11 @@ private fun CentredValue(left: @Composable () -> Unit, right: @Composable () -> 
 @Composable
 private fun SandStats(
     hourly: HourlyUiModel, u: Float, w: Float, h: Float, windUnit: String, beachFacing: Int?, surferLevel: String,
-    tides: List<TideMark>, coef: Int?, approxTide: Boolean, onDetail: () -> Unit
+    tides: List<TideMark>, coef: Int?, approxTide: Boolean,
+    // Sur la carte : toujours en bas, à sa taille d'origine, sans rien à toucher (le doigt déplace la carte).
+    pinned: Boolean, onDetail: () -> Unit
 ) {
-    val k = u * Scene3D.stats.pct / 100f
+    val k = u * (if (pinned) 100 else Scene3D.stats.pct) / 100f
     val density = LocalDensity.current
     fun d(v: Float): Dp = with(density) { (v * k).toDp() }
     val settings = LocalCardSettings.current
@@ -572,8 +621,7 @@ private fun SandStats(
     val tide = tideWindow(tides, hourly.rawTime.hour.toFloat())
     // Au plus la largeur de la scène : au-delà de 100 %, seuls les chiffres grandissent.
     val width = with(density) { (min(CARD_UNITS * k, w - 2f)).toDp() } - (BLOCK_PAD * 2).dp
-    SceneBlock(Scene3D.stats, w, h, home = { _, bh -> Offset(w / 2f, h - 14f * u + pad - bh / 2f) },
-        onTap = { x -> if (x < 0.25f) settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) else if (x < 0.7f) onDetail() }) {
+    val line: @Composable () -> Unit = {
         Row(modifier = Modifier.width(width).height(IntrinsicSize.Min)) {
             Box(modifier = Modifier.weight(210f), contentAlignment = Alignment.TopCenter) { SandWind(hourly, k, windUnit, beachFacing, surferLevel) }
             SandLine(k)
@@ -581,6 +629,11 @@ private fun SandStats(
             SandLine(k)
             Box(modifier = Modifier.weight(268f), contentAlignment = Alignment.TopCenter) { if (tide != null) SandTide(tide, hourly.rawTime.hour.toFloat(), coef, approxTide, k) }
         }
+    }
+    if (pinned) Box(modifier = Modifier.fillMaxSize().padding(bottom = with(density) { (14f * u).toDp() }), contentAlignment = Alignment.BottomCenter) { line() }
+    else SceneBlock(Scene3D.stats, w, h, home = { _, bh -> Offset(w / 2f, h - 14f * u + pad - bh / 2f) },
+        onTap = { x -> if (x < 0.25f) settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) else if (x < 0.7f) onDetail() }) {
+        line()
     }
 }
 
