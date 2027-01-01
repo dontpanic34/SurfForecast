@@ -20,11 +20,11 @@ cote = [(s['lat'], s['lon']) for s in spots if s['n'] not in ('La Chambrette', '
 cote += [(45.62, -1.08), (45.575, -1.088), (44.585, -1.225), (43.36, -1.79)]
 cote.sort(key=lambda p: -p[0])
 # niveau, demi-largeur en km (mer, terre), fondu en km, tronçons (latitudes) ou None, qualité
-NIV = [(8, 400, 400, 0, None, 50), (10, 45, 42, 12, None, 42), (12, 8.0, 10.0, 3, None, 40),
-       (13, 2.8, 3.2, .9, None, 45),
-       (14, 1.6, 1.8, .5, None, 36),
-       (15, .8, .85, .28, 'spots', 34),
-       (16, .55, .55, .16, [(43.73, 43.62), (43.545, 43.45)], 36)]
+NIV = [(8, 400, 400, 0, None, 50), (10, 45, 42, 12, None, 42), (12, 2.0, 19.0, 3, None, 38),
+       (13, 1.3, 6.0, .9, None, 42),
+       (14, 1.1, 3.6, .5, None, 34),
+       (15, .8, 1.7, .28, 'spots', 30),
+       (16, .55, 1.0, .16, [(43.73, 43.62), (43.545, 43.45)], 32)]
 def tuile(a):
     z, x, y = a; f = f'{D}/brut/{z}_{x}_{y}.jpg'
     if not os.path.exists(f):

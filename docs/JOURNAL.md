@@ -1003,3 +1003,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : décidé : pas de parenthèses dans les noms affichés. Maquette d'abord.
 - Maquette, E : flèche du vent devant la direction, comme dans l'appli (couleurs de `windFeelColor`, orientation réelle de chaque spot) ; en Sud Pays basque le vent inventé est le même partout, pour que seule l'orientation change la couleur. Plus aucune parenthèse dans les noms affichés. Vérifié dans Chromium. Rien dans l'appli.
 - 1er janvier : houle en tempête corrigée (claude/refonte) ; revue des sessions de la nuit une par une avec le propriétaire.
+- Maquette, E : mer unie peinte par-dessus les photos IGN (contours tirés du trait de côte IGN, `mer.py`), plus de raccords au large ; noms collés à leur point, sans traits ; photo élargie à terre (plus de flou à droite). Captures des sept zones, large et zoomé, dans Chromium. Rien dans l'appli.
