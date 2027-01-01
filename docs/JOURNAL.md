@@ -1,5 +1,6 @@
 # Journal des modifications
 
+- Modèles comparés de J à J+7, vagues et vent, chaque jour : `docs/COMPARER_MODELES.md`, bilan `bilan-modeles.md` sur `data`. Collecte réparée (passages sautés par GitHub, heures de vent manquantes, prévisions absentes aux stations). Le classement du 31 décembre avantageait MF-WAM à tort. Rien dans l'appli ni dans les poids. (branche `main`, en ligne)
 - Vue Carte, maquette 2 après ses retours : vue large seule et déplaçable, contours seuls, sans lecture, légende, boutons ni nom de spot, taille au bord. `docs/VUE_CARTE.md`. Rien dans l'appli. **En attente de son avis.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 
 

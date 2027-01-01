@@ -2,6 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Comparer les modèles de J à J+7 (1er janvier 2027) : tourne seul sur `main`
+« Alors, quel modèle ? » : lire `bilan-modeles.md` sur la branche `data` (dix lignes en tête). Protocole, pièges et quota : `docs/COMPARER_MODELES.md`. Code : `scripts/notes/` et `notes-modeles.yml` sur `main`. Rien dans l'appli ni dans les poids. Si la tâche est rouge : la panne est écrite en tête du bilan.
+
 ## Vue Carte : maquette 2 envoyée (1er janvier 2027), avis attendu
 `docs/VUE_CARTE.md` et `docs/refonte-suite/vue-carte/` (ses retours, appliqués). Aucun code dans l'appli.
 

@@ -17,8 +17,8 @@ Diagnostic dans `docs/VENT_SPOTS_VOISINS.md`. À trancher : P1 (même calcul par
 ## Taille au bord (31 décembre) : A choisie, reste un point et son « go »
 A choisie ; multiplicateur par type abandonné ; relevé WW3 ajouté sur `main`. Reste : la part partout ou WW3 en direct deux jours (réexpliqué), puis le « go » pour coder. Ensuite : recalcul des parts chaque mois (`scripts/houle/taille_bord/ajuster.py`), 20 à 30 observations pour vérifier.
 
-## Modèles (31 décembre) : reclasser fin janvier
-Premier classement dans `MODELES.md` (GWAM inutile, EWAM sans apport). Attend son accord avant de retirer ou de changer des poids. `classement.py` ne lit encore que 3 bouées et 3 mois : lui faire lire les nouveaux relevés (21 bouées, WW3, IBI).
+## Modèles (1er janvier) : le bilan se fait seul, décisions attendues
+Chaque jour sur `main`, réponse dans `bilan-modeles.md` (branche `data`), protocole dans `COMPARER_MODELES.md`. Attend son accord : changer ou non les poids de la moyenne, garder ou non GWAM et EWAM dans la fenêtre « Modèles ». Mi-février : lire la réponse pour WW3 côtier, IBI et MARC (45 jours de lectures).
 
 ## Tri des spots : sa décision attendue (31 décembre)
 

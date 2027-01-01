@@ -2,6 +2,8 @@
 
 Demande : ne pas afficher cinq modèles si quatre sont faux. Script : `scripts/houle/modeles/classement.py`.
 
+> **Remplacé le 1er janvier 2027 par `COMPARER_MODELES.md`.** Les lignes « 1 jour avant » et plus avantagent MF-WAM : son archive chez Open-Meteo a un jour de retard sur les autres, ce n'était pas corrigé ici. Trois bouées et trois mois seulement.
+
 ## Méthode, et ses limites
 - Hauteur prévue contre hauteur mesurée, 13 octobre au 29 décembre, 5 304 heures sur **3 bouées** (Cap Ferret, Saint-Jean-de-Luz, Pierres Noires).
 - Une seule saison (automne, début d'hiver). La hauteur seulement, pas la période ni la direction. La bouée mesure H1/3, les modèles donnent Hm0, un peu plus grand.
