@@ -190,3 +190,5 @@ Notre modèle s'affiche « Surflog » (le code dit toujours Auto) ; la descripti
 Webcam (06639ef3) : à essayer sur téléphone à la prochaine APK (barre sur accueil, page webcam, plein écran ; glissement de jour ; passage à GoSurf). Le secours GoSurf rediffuse parfois le même flux que Viewsurf ; le site web n'a ni barre ni détection de panne.
 
 Formulaire de planche (ajout et modification) : version A à curseurs faite sur claude/refonte (BoardForm.kt), ni en APK ni en ligne ; vu sur la version web à 412 et 360 px, reste à essayer sur téléphone. À confirmer : hors fourchette, le verdict reste en blanc.
+
+Vue Carte (SceneMap.kt) à côté de 2D/3D dans Nouveau, lit les fichiers de la branche carte ; le pic de houle remplace les planches dans l'encart Motivation ; plus aucune suggestion de planche ; planche la plus surfée dans le Carnet. Sur claude/refonte (22f71b4), à voir sur téléphone à la prochaine APK ; choix à confirmer dans DECISIONS.md (fond ESA et non IGN, boutons en ligne sans webcam, rien sans pic).
