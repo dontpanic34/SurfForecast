@@ -1,5 +1,8 @@
 # À faire
 
+## Vue Nouveau en 3D : maquette à valider
+- `docs/refonte-suite/vue-3d/` : place de « Modèles » et languette (variante C).
+
 ## Pic de houle dans l'encart : maquette à valider
 - `docs/refonte-suite/pic-encart/`. À trancher : houle en baisse (rien ou « En baisse ») ; la planche favorite doit-elle apparaître quelque part (aujourd'hui l'étoile ne guide aucun conseil) ?
 
