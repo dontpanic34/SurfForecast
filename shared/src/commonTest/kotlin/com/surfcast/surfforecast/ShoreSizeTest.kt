@@ -33,8 +33,16 @@ class ShoreSizeTest {
     }
 
     @Test
+    fun abroadOnlyTheCheckedSpots() {
+        // Recalculé à part en Python : 2 m, 10 s de période moyenne, de 310°, 13 s de pic.
+        near(1.477, ShoreSize.height("Somo", SeaState(2.0, 10.0, 310f), 13.0))
+        // Laredo, Berria : deux modèles côtiers se contredisent ; Zarautz, Mundaka, Peniche : pas de calcul assez fin.
+        listOf("Laredo", "Berria", "Zarautz", "Mundaka", "Peniche", "Taghazout").forEach { assertNull(ShoreSize.partFor(it), it) }
+    }
+
+    @Test
     fun everyShareNamesASpotOfTheApp() {
-        SHORE_PARTS.forEach { line ->
+        (SHORE_PARTS + SHORE_PARTS_ABROAD).forEach { line ->
             val name = line.substringBefore("|")
             assertNotNull(SurfDatabase.findSpotByName(name), name)
         }

@@ -1,5 +1,10 @@
 # À faire
 
+## Taille au bord hors de France (1er janvier 2027)
+- 138 spots étrangers gardent « large ». Quand RESOURCECODE (Ifremer) rouvre : demander l'accès et refaire le calcul pour l'Espagne atlantique et le Portugal. Rien en vue pour le Maroc et les îles.
+- À trancher : la licence de RESOURCECODE oblige à partager les parts aux mêmes conditions (CC BY-SA).
+- Hondarribia : le point est à l'entrée du port, pas à la plage ; à déplacer ?
+
 ## « Modèles » et languette (1er janvier 2027)
 - Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (webcam élargie, languette à sa hauteur, glissement, retour d'Android, très grand texte).
 - À confirmer : les choix notés dans `DECISIONS.md` (bulle à l'ouverture suivante).

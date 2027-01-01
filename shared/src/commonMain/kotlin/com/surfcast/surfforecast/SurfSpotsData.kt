@@ -489,7 +489,7 @@ object SurfDatabase {
                         SurfSubRegionItem("Cantabrie & Asturies", listOf(
                             SurfSpotItem("Laredo", 43.415, -3.428, 10),
                             SurfSpotItem("Berria", 43.465, -3.464, 350),
-                            SurfSpotItem("Somo", 43.456, -3.743, 20),
+                            SurfSpotItem("Somo", 43.456, -3.743, 350),
                             SurfSpotItem("Santander", 43.473, -3.785, 30),
                             SurfSpotItem("Oyambre", 43.387, -4.323, 345),
                             SurfSpotItem("Rodiles", 43.5365, -5.367, 350),

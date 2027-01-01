@@ -2,6 +2,13 @@
 
 
 
+## 1er janvier 2027, nuit : taille au bord hors de France
+- Demande du propriétaire : la houle au bord dans « Où surfer ? », pas celle du large. Même calcul que la France essayé pour les 139 spots étrangers : **1 retenu, Somo** ; 138 gardent « large » (129 hors de toute source utilisable, 9 où le modèle est trop grossier ou contredit par un second modèle). Détail : `docs/TAILLE_AU_BORD_ETRANGER.md`.
+- Somo : orientation corrigée, 350° au lieu de 20° (ESA WorldCover) ; son vent offshore et sa note changent un peu.
+- Tuile de région : elle montre le bord seulement si au moins un spot sur huit l'a (sinon Somo seul aurait résumé la Cantabrie). Aucune région de France ne change.
+- Carte, fiches et secteurs prennent Somo au bord sans autre changement ; la couleur de la mer reste celle du large.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Pas vu à l'écran.
+
 ## 1er janvier 2027, soir : « Now » sur la hauteur, courbe des heures
 - Heure choisie juste à côté de l'heure actuelle : « Now » s'écrivait sur la hauteur (capture du propriétaire). Le mot n'est plus écrit dans ce cas, le point reste. Pas encore en APK.
 
