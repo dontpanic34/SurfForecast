@@ -72,6 +72,8 @@ Il a demandé d'arrêter la suite des lots et la tâche de 12 h 41. Ne rien rela
 
 - 31 décembre : la taille selon la marée par spot est abandonnée par le propriétaire ; ne plus la proposer.
 
+- 1er janvier : essai des fonds fins arrêté par le propriétaire (non concluant), ne pas le relancer.
+
 ## Maquette carte Europe (31 décembre)
 
 - 1er janvier : encart du pays refait (sans spot choisi « Meilleur en France », avec spot de référence « Reste à X » ou « Ça vaut le déplacement »). Attend son avis.
