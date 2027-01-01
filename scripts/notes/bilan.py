@@ -116,7 +116,7 @@ def texte(J, alertes, notes, W, V, W2, V2):
             if not c["assez"]:
                 p(f"Pas encore assez de recul ({c['jours']} jours, {c['n']} cas).\n")
                 continue
-            p(f"{c['n']} cas sur {c['jours']} jours, {c['lieux']} {'bouées' if fam == 'vagues' else 'stations'}, mêmes heures pour tous." + (f" Trop peu de valeurs à cette échéance : {', '.join(N.nom(m) for m in c['ecartes'])}." if c["ecartes"] else "") + "\n")
+            p(f"{c['n']} cas sur {c['jours']} jours depuis le {date(J['depart'][fam].get(n, J['periode'][0]))}, {c['lieux']} {'bouées' if fam == 'vagues' else 'stations'}, mêmes heures pour tous." + (f" Trop peu de valeurs à cette échéance : {', '.join(N.nom(m) for m in c['ecartes'])}." if c["ecartes"] else "") + "\n")
             T.extend(N.tableau(c, fam))
             p("")
     p("## Le bon créneau\n")
@@ -165,7 +165,7 @@ def texte(J, alertes, notes, W, V, W2, V2):
                     p(f"| {N.jn(n)} | {N.nb(e[m], d)} {u} | {N.nom(b)}, {N.nb(e[b], d)} | {N.nb(e.get(N.APPLI), d)} | {qui(q)} | " + (f"{g['gain']:+.0f} %{' (sûr)' if g['sur'] else ''}".replace("-", "−") if g else "–") + " |")
                 p("")
     p("## Nos propres lectures (tous les modèles, les nouveaux compris)\n")
-    p("Chaque prévision est gardée avec l'heure où elle a été lue. C'est la seule façon de juger les modèles sans archive par échéance : WW3 côtier, IBI, Previmer.\n")
+    p("Chaque prévision est gardée avec l'heure où elle a été lue. C'est la seule façon de juger les modèles sans archive par échéance : WW3 côtier, IBI, MARC (suite de Previmer).\n")
     vu = False
     for fam, t in (("vagues", "Vagues"), ("vent", "Vent")):
         for n in ech:
@@ -194,6 +194,9 @@ def texte(J, alertes, notes, W, V, W2, V2):
 - « Persistance » : dire « comme il y a N jours ». Un modèle qui ne la bat pas ne sert à rien à cette échéance.
 - La bouée mesure au large, pas au bord. Les prévisions jugées sont la mer totale, pas la houle seule.
 - Station à terre contre prévision : sur la côte, une part de l'écart vient du relief et du sable. Biarritz (aéroport), Vendays, Lanvéoc et Sète sont hors classement.
+- Biscarrosse est sur une dune de 35 m : le vent de mer y est plus fort que partout autour. Vérifié le 1er janvier 2027 : sans elle, la moyenne de l'appli reste première, mais ARPEGE passe devant AROME HD à J+1.
+- Vent fort en Aquitaine : tous les modèles en annoncent trop peu (à J+1, environ 10 km/h de moins que la mesure à partir de 30 km/h, Biscarrosse mise à part).
+- L'archive ne donne pas les rafales d'ECMWF : à partir de J+4, la colonne « Rafales » de l'appli est pessimiste.
 - Archive d'Open-Meteo : son « J+1 » était lisible 12 à 24 h avant l'heure, son « J+3 » 60 à 72 h avant. MF-WAM y paraît un jour plus tard que les autres : c'est corrigé ici.
 - Sources : Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0), Météo-France et Shom (Licence Ouverte 2.0), Copernicus Marine.""")
     return "\n".join(T) + "\n"
@@ -211,10 +214,10 @@ def conseil(J):
         g = []
         for n, x in bons:
             if g and g[-1][1] == x["melange"]:
-                g[-1][0].append(n); g[-1][2].append(x["gain"])
+                g[-1][0].append(n); g[-1][2].append(x["gain"]); g[-1][3].append(x["appli"] - x["essai"])
             else:
-                g.append([[n], x["melange"], [x["gain"]]])
-        out.append(f"{t}, " + " ; ".join(f"{'/'.join(N.jn(n) for n in ns)} {N.nom(m)} ({sum(gs) / len(gs):.0f} % d'erreur en moins)" for ns, m, gs in g))
+                g.append([[n], x["melange"], [x["gain"]], [x["appli"] - x["essai"]]])
+        out.append(f"{t}, " + " ; ".join(f"{'/'.join(N.jn(n) for n in ns)} {N.nom(m)} ({sum(gs) / len(gs):.0f} % d'erreur en moins, soit {f'{100 * sum(es) / len(es):.0f} cm' if fam == 'vagues' else N.nb(sum(es) / len(es), 1) + ' km/h'})" for ns, m, gs, es in g))
     return " — ".join(out) + "."
 
 
@@ -237,7 +240,7 @@ def nouveaux(J, W2, V2):
     connus = set(N.R.CFG["wave_models"]) & {"MF-WAM", "ECMWF", "GFS", "DWD-EWAM", "DWD-GWAM"}
     neufs = [m for m in W2.modeles if m not in connus]
     if not neufs:
-        return "nos lectures des autres commencent."
+        return "Nos lectures des autres (WW3 côtier, IBI, MARC) commencent."
     c = J["releve"]["vagues"].get(1)
     j = c["jours"] if c else 0
     if c and c.get("assez"):

@@ -55,6 +55,21 @@ class Donnees:
                     for v, x in V.items():
                         self.pose(self.prev.setdefault(m, {}).setdefault(n, {}), v, k, x)
         self.modeles = [m for m in self.prev]
+        if piste == "archive":
+            self.meme_depart()
+
+    def meme_depart(self):
+        """L'archive d'AROME et d'ARPEGE commence en août 2026 : chaque échéance part du jour où tous ses modèles existent, sinon la moyenne de
+        l'appli serait jugée sans eux. Un modèle arrivé depuis moins de 90 jours ne raccourcit pas les autres : il est comparé à part."""
+        v, self.depart = "h" if self.fam == "vagues" else "v", {}
+        for n in ECH:
+            d = {m: np.nonzero(np.isfinite(N[n][v]).any(1))[0] for m, N in self.prev.items() if v in N.get(n, {})}
+            d = [x[0] for x in d.values() if len(x) and x[0] <= self.T - 90 * H]
+            if d:
+                self.depart[n] = self.dates[self.jour[max(d)]].isoformat()
+                for N in self.prev.values():
+                    for x in N.get(n, {}).values():
+                        x[:max(d)] = np.nan
 
     def pose(self, ou, v, k, x):
         a = ou.setdefault(v, np.full((self.T, len(self.lieux)), np.nan))
@@ -490,8 +505,10 @@ def main():
     mv = [m for m in V.modeles] + [APPLI, HIER]
     def cre(n, cs, kw, kv):
         """Avec les modèles qui ont des valeurs à cette échéance."""
-        a_ = [m for m in kw if m is None or (W.p(m, n, "h") is not None and np.isfinite(W.p(m, n, "h")).mean() > .6)]
-        b_ = [m for m in kv if m is None or (V.p(m, n, "v") is not None and np.isfinite(V.p(m, n, "v")).mean() > .6)]
+        def pleins(D, v, M):
+            c = {m: 0 if D.p(m, n, v) is None else np.isfinite(D.p(m, n, v)).sum() for m in M if m}
+            return [m for m in M if m is None or c[m] > .7 * max([c[q] for q in c if q not in (APPLI, HIER)] + [1])]
+        a_, b_ = pleins(W, "h", kw), pleins(V, "v", kv)
         duos = {nom(x or y): (x, y) for x in a_ for y in b_}
         return creneaux(W, V, n, cs, duos) if duos and "h" in W.obs and "d" in V.obs else None
     J["creneau"] = {k: {n: cre(n, cs, kw, kv) for n in ECH} for cs, nc in ((["Aquitaine"], "Aquitaine"), (cotes, "Toutes"))
@@ -525,6 +542,7 @@ def main():
     etat["alertes"], etat["bilan"] = alertes, etat.get("passage")
     json.dump(etat, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     J["periode"] = [W.jours[0], W.jours[-1]]
+    J["depart"] = {"vagues": W.depart, "vent": V.depart}
     json.dump(J, open(os.path.join(data, "notes", "detail.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     import bilan
     open(os.path.join(a.racine, "bilan-modeles.md"), "w", encoding="utf-8").write(bilan.texte(J, alertes, notes + etat.get("manques", []), W, V, W2, V2))
