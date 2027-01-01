@@ -31,6 +31,8 @@ Chaque jour sur `main`, réponse dans `bilan-modeles.md` (branche `data`), proto
 
 ## Tri des spots : sa décision attendue (31 décembre)
 
+**Réglé** (propriétaire, 1er janvier 2027 : spots, doublons et choix du spot sont déjà tranchés). Ne plus lui reposer la question ; le texte qui suit est gardé pour mémoire.
+
 Tri à quatre critères dans `docs/TRI_SPOTS.md` : 26 doublons. À trancher : retirer les 12 doublons nets, ou les garder dans la liste avec la prévision du voisin. Ensuite : refaire le tri avec les positions corrigées (7 douteux) et avec l'essai à fonds fins (7 spots de Hossegor à Hendaye).
 
 ## Houle au bord : sa décision attendue (31 décembre)
@@ -50,6 +52,8 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
 - **A2 choisie** (`docs/refonte-suite/sans-webcam/maquette-2.png` : scène nettement plus basse). **Codée** sur `claude/refonte` (`ff1a8838`), pas en APK. À vérifier sur son téléphone : « Vue large », « 2D », la marée.
 
 ## Secteurs et spots français (31 décembre)
+
+**Réglé** (propriétaire, 1er janvier 2027 : spots, doublons et choix du spot sont déjà tranchés). Ne plus lui reposer la question ; le texte qui suit est gardé pour mémoire.
 - Demandé par lui : **essais réels** ; dans un même secteur, les spots qui ont les mêmes prévisions sont regroupés en un seul (partout, Bretagne comprise).
 - Demandé par lui : sur les cartes, **pas de trait de rappel ni de surlignage** de la côte ; le trait de la vague va droit au point.
 - Fait : premier essai sur la houle (MFWAM, 7 jours) : 96 spots essayés, 42 prévisions différentes. Reste : comparer le vent (service injoignable ce jour-là), le modèle long terme, puis proposer les spots gardés. Deux spots aux prévisions identiques peuvent casser différemment : le lui dire.
@@ -61,6 +65,7 @@ Deux propositions comparées à l’actuelle dans `docs/refonte-suite/pluie/` (`
 - Vérifier toutes les informations privées présentes dans le dépôt public (fichiers, images et historique), puis s’en occuper à la fin.
 
 ## Demandé le 31 décembre : spots et refonte
+- (Spots : réglé, voir ci-dessus ; les deux lignes suivantes sont pour mémoire.)
 - **Spots relevés sur Duckrew** (France, Portugal, Espagne) : un agent les compare aux nôtres, puis on voit avec lui lesquels ajouter. Le fichier reste hors du dépôt. Sa décision : on peut ajouter des spots (nom et position) ; leurs textes ne sont pas repris.
 - **Ajout des spots** (décidé le 31 décembre) : la France, région par région. La carte d’une région se chevauche au-delà d’une vingtaine de spots : découpage en secteurs proposé, à valider.
 - **Refonte graphique de toute l'appli** autour de la vue simple (webcam, vue 3D ou 2D, houle et semaine sur une page sans défiler), pas des retouches mineures. Maquette d'abord. Retours : statistiques du carnet, il aime la version ChatGPT, avec seulement les jours surfés en couleur à la place du calendrier (visuel montré, attend son avis) ; comparaison des niveaux, il préfère la version ChatGPT, avec les niveaux voisins du sien en plus.
