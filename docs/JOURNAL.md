@@ -1,5 +1,8 @@
 # Journal des modifications
 
+## Installation neuve : vue Nouveau (1er janvier 2027)
+- Une installation neuve ouvre la vue Nouveau ; une appli déjà installée garde sa vue. Sur `claude/refonte`, pas en APK, pas en ligne. Non essayé sur téléphone.
+
 ## Webcam : barre de lecture, Viewsurf d'abord (1er janvier 2027)
 - Toucher l'image ne change plus de caméra (bouton « 1/2 › » et points seulement) ; deux touchers remettent le zoom à 1.
 - Ce qui empêchait de reculer : le cadre de l'accueil prenait tous les touchers ; le direct de Viewsurf n'a ni barre ni pause ; en plein écran, le bandeau houle couvrait la barre des vidéos.

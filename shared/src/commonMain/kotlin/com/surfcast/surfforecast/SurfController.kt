@@ -231,7 +231,13 @@ class SurfController(
         SkyGraphSettings.loadSimpleWeekSize(prefs.getInt("simple_week_size", 2))
         SkyGraphSettings.loadSimpleBg(prefs.getInt("simple_bg3", 4))
         Scene3D.load { k, d -> prefs.getInt(k, d) }
-        SkyGraphSettings.loadSimpleView(prefs.getInt("simple_view", 0))
+        // Une installation neuve ouvre la vue Nouveau (demande du propriétaire) ; l'appli déjà installée garde la sienne.
+        var savedView = prefs.getInt("simple_view", -1)
+        if (savedView < 0 && listOf("spot_chosen", "onboarding_v1_done", "onboarding_v2_done").none { prefs.getBoolean(it, false) }) {
+            savedView = 1
+            prefs.putInt("simple_view", savedView)
+        }
+        SkyGraphSettings.loadSimpleView(savedView.coerceAtLeast(0))
         SkyGraphSettings.loadCurve(prefs.getInt("graph_curve_dp", SkyGraphSettings.DEFAULT_CURVE))
         SkyGraphSettings.loadShowChop(prefs.getInt("show_chop", 1) == 1)
         SkyGraphSettings.persist = { k, v -> prefs.putInt(k, v) }
