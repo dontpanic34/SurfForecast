@@ -22,7 +22,7 @@ Points de départ : `docs/refonte/` sur `claude/refonte` (maquettes 01 à 13 val
 |---|---|
 | En-tête « Profil », retour, fermer | Gardé |
 | Encart « Pourquoi un profil » (titre, phrase) | Déplacé derrière « Comment ça marche ? » quand le niveau est connu ; reste visible sinon |
-| « Comment ça marche ? » / « Masquer » et ses quatre lignes (notes, tolérance, matériel, journal) | Gardé (déplacé dans la carte du niveau) |
+| « Comment ça marche ? » / « Masquer » et ses quatre lignes (notes, tolérance, matériel, journal) | Gardé (déplacé dans la carte du niveau ; sa version ouverte n'est pas redessinée) |
 | Nom du niveau et barre | Gardé |
 | Les cinq noms sous la barre | **Retiré** (la comparaison les redit juste dessous) |
 | Titre « Comparer les niveaux » | Gardé |
