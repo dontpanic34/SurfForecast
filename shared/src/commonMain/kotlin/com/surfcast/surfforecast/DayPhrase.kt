@@ -50,9 +50,9 @@ fun dayPhraseFor(hours: List<HourlyUiModel>, best: SlotRating?, beachFacing: Int
     val half = maxOf(sorted.size / 2, 1)
     val am = sorted.take(half)
     val pm = sorted.drop(half).ifEmpty { am }
-    val amH = am.map { it.waveHeight }.average()
-    val pmH = pm.map { it.waveHeight }.average()
-    val maxH = sorted.maxOf { it.waveHeight }
+    val amH = am.map { it.shownHeight }.average()
+    val pmH = pm.map { it.shownHeight }.average()
+    val maxH = sorted.maxOf { it.shownHeight }
     if (maxH < FLAT_BELOW) return DayPhrase("Flat, va pêcher !")
     if (maxH >= MASSIVE_FROM) return DayPhrase("Massif, sors le jet !")
 
@@ -190,9 +190,9 @@ fun nightPhrase(night: List<HourlyUiModel>, beachFacing: Int?): String? {
     val third = maxOf(night.size / 3, 1)
     val early = night.take(third)
     val late = night.takeLast(third)
-    val avgH = night.map { it.waveHeight }.average()
-    val earlyH = early.map { it.waveHeight }.average()
-    val lateH = late.map { it.waveHeight }.average()
+    val avgH = night.map { it.shownHeight }.average()
+    val earlyH = early.map { it.shownHeight }.average()
+    val lateH = late.map { it.shownHeight }.average()
     val swell = when {
         lateH - earlyH >= 0.3 -> "houle qui monte de ${meters(earlyH).removeSuffix(" m")} à ${meters(lateH)}"
         earlyH - lateH >= 0.3 -> "houle qui baisse de ${meters(earlyH).removeSuffix(" m")} à ${meters(lateH)}"

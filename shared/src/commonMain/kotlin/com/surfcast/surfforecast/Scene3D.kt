@@ -27,97 +27,147 @@ object Sea3DHost {
     var zoom: (Float) -> Unit = {}
     /** Vue du ciel : pivoter la caméra autour du bord de plage (radians). */
     var turn: (Float) -> Unit = {}
-}
-
-/** Un bloc que la personne déplace et agrandit : son centre en millièmes de la scène (-1 : sa place d'origine) et sa taille en %. */
-class SceneItem(val key: String) {
-    var x by mutableStateOf(-1)
-    var y by mutableStateOf(-1)
-    var pct by mutableStateOf(100)
+    /** La bouée au loin en vue du ciel : sa période en secondes, qui rythme son balancement ; négatif : pas de bouée. */
+    var buoy: (Double) -> Unit = {}
+    /** Où elle est dessinée, en parts de la scène (0 à 1) ; null tant qu'elle n'est pas visible. */
+    var buoyAt by mutableStateOf<androidx.compose.ui.geometry.Offset?>(null)
 }
 
 /**
- * Le fond 3D de l'affichage Simple : tailles des trois parties de l'écran (webcam, 3D, courbes) et place des blocs Houle, Vent
- * et Période. Tout est gardé d'une ouverture à l'autre.
+ * Le fond 3D de l'affichage Simple : tailles des trois parties de l'écran (webcam, 3D, courbes). Tout est gardé d'une ouverture à l'autre.
  */
 object Scene3D {
-    const val MIN_PCT = 50
-    const val MAX_PCT = 115
     const val MIN_CAM = 70f
     const val MIN_SCENE = 170f
     const val MIN_CURVES = 80f
     const val DEFAULT_CURVES = 118f
 
-    /** La ligne de chiffres posée sur le sable : vent, houle, marée. Elle se déplace et change de taille d'un bloc. */
-    val stats = SceneItem("sable")
-    private val items = listOf(stats)
-
     /** La hauteur de la caméra : 0 vue du ciel, 1 dune, 2 bord. */
     var zoom by mutableStateOf(1f)
     /** La vue 2D (l'estampe) à la place de la 3D : le choix de la personne, gardé d'une ouverture à l'autre. */
     var flat by mutableStateOf(false)
+    /** La vue « Carte » (la houle sur la carte) à la place de la 2D ou de la 3D ; gardée d'une ouverture à l'autre. */
+    var map by mutableStateOf(false)
+    /** Augmente quand la personne touche le favori affiché : la carte se recentre. */
+    var recenter by mutableStateOf(0)
     /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
     var cap = 0f
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
     var rect: androidx.compose.ui.geometry.Rect? = null
 
-    /** Le bloc en cours de réglage (appui long) ; null : la scène est au repos. */
-    var editing by mutableStateOf<SceneItem?>(null)
-
     /** Hauteur de la webcam (dp) ; 0 : la taille choisie dans l'engrenage. */
     var camDp by mutableStateOf(0f)
-    var sceneDp by mutableStateOf(300f)
+    /** Avec webcam : la hauteur à partager entre l'image, la courbe des heures et celle de la semaine, pour que tout tienne sur l'écran. */
+    var roomDp by mutableStateOf(512f)
+    internal val sizes: SoloSizes get() = fitSizes(roomDp, SoloSizes(roomDp - curvesDp - WEEK_CURVE, curvesDp, WEEK_CURVE, DEFAULT_CURVES))
     var curvesDp by mutableStateOf(DEFAULT_CURVES)
+
+    // Sans webcam, les tailles sont à part : celles de la vue avec webcam ne bougent pas.
+    /** La hauteur à partager entre la scène, la courbe des heures et celle de la semaine. */
+    var soloRoomDp by mutableStateOf(560f)
+    /** La courbe des heures choisie avec la poignée ; 0 : le partage de départ ([soloSplit]). */
+    var soloCurvesDp by mutableStateOf(0f)
+    internal val solo: SoloSizes get() = fitSizes(soloRoomDp, soloSplit(soloRoomDp, soloCurvesDp))
 
     /** Le fond 3D est affiché (page Jour de l'affichage Simple). */
     val active: Boolean get() = SkyGraphSettings.simpleView && SkyGraphSettings.simpleTab == "day" && SkyGraphSettings.simpleBg == "3"
 
     fun load(get: (String, Int) -> Int) {
-        for (i in items) {
-            i.x = get("s3d_${i.key}_x", -1).coerceIn(-1, 1000)
-            i.y = get("s3d_${i.key}_y", -1).coerceIn(-1, 1000)
-            i.pct = get("s3d_${i.key}_pct", 100).coerceIn(MIN_PCT, MAX_PCT)
-        }
-        zoom = get("s3d_zoom", 100).coerceIn(0, 200) / 100f
         flat = get("s3d_flat", 0) != 0
+        map = get("s3d_map", 0) != 0
         camDp = get("s3d_cam_dp", 0).coerceIn(0, 600).toFloat()
-        sceneDp = get("s3d_scene_dp", 300).coerceIn(MIN_SCENE.toInt(), 900).toFloat()
+        roomDp = get("s3d_room_dp", 512).coerceIn(MIN_ROOM.toInt(), MAX_ROOM.toInt()).toFloat()
+        soloRoomDp = get("s3d_solo_room_dp", 560).coerceIn(MIN_ROOM.toInt(), MAX_ROOM.toInt()).toFloat()
+        soloCurvesDp = get("s3d_solo_curves_dp", 0).coerceIn(0, 500).toFloat()
         curvesDp = get("s3d_curves2_dp", (get("s3d_curves_dp", 150) * DEFAULT_CURVES / 150f).roundToInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
     }
 
-    fun save(i: SceneItem) {
-        SkyGraphSettings.persist("s3d_${i.key}_x", i.x)
-        SkyGraphSettings.persist("s3d_${i.key}_y", i.y)
-        SkyGraphSettings.persist("s3d_${i.key}_pct", i.pct)
-    }
-
-    fun resetItems() { for (i in items) { i.x = -1; i.y = -1; i.pct = 100; save(i) } }
-
-    /** Glisser la poignée sous la webcam : ce que la webcam gagne, la 3D le perd. [shown] : la hauteur actuelle de la webcam. */
+    /** Glisser la poignée sous la webcam : ce que la webcam gagne, l'image le perd. [shown] : la hauteur actuelle de la webcam. */
     fun dragCam(shown: Float, dy: Float) {
-        val d = dy.coerceIn(min(0f, MIN_CAM - shown), max(0f, sceneDp - MIN_SCENE))
-        camDp = shown + d; sceneDp -= d
+        val d = dy.coerceIn(min(0f, MIN_CAM - shown), max(0f, sizes.scene - MIN_SCENE))
+        camDp = shown + d; roomDp -= d
     }
 
-    /** Glisser la poignée au-dessus des courbes : vers le haut, les courbes grandissent et la 3D rétrécit. */
+    /** Glisser la poignée au-dessus des courbes : vers le haut, les courbes grandissent et l'image rétrécit. */
     fun dragCurves(dy: Float) {
-        val d = dy.coerceIn(min(0f, MIN_SCENE - sceneDp), max(0f, curvesDp - MIN_CURVES))
-        curvesDp -= d; sceneDp += d
+        val s = sizes
+        curvesDp = s.curves - dy.coerceIn(min(0f, MIN_SCENE - s.scene), max(0f, s.curves - MIN_CURVES))
+    }
+
+    /** La même poignée, sans webcam. */
+    fun dragSolo(dy: Float) {
+        val s = solo
+        soloCurvesDp = s.curves - dy.coerceIn(min(0f, SOLO_SAFE - s.scene), max(0f, s.curves - MIN_CURVES))
+    }
+
+    /** La place libre sous la page ([gap], en dp, négative quand elle dépasse) revient aux trois parties. */
+    fun fill(gap: Float, noCam: Boolean) {
+        val old = if (noCam) soloRoomDp else roomDp
+        val r = (old + gap).coerceIn(MIN_ROOM, MAX_ROOM)
+        if (abs(r - old) <= 1f) return
+        if (noCam) soloRoomDp = r else roomDp = r
+        SkyGraphSettings.persist(if (noCam) "s3d_solo_room_dp" else "s3d_room_dp", r.roundToInt())
     }
 
     fun saveSizes() {
+        SkyGraphSettings.persist("s3d_solo_curves_dp", soloCurvesDp.roundToInt())
         SkyGraphSettings.persist("s3d_cam_dp", camDp.roundToInt())
         SkyGraphSettings.persist("s3d_curves2_dp", curvesDp.roundToInt())
-        saveScene()
     }
+
+    fun chooseMap(v: Boolean) { map = v; SkyGraphSettings.persist("s3d_map", if (v) 1 else 0) }
 
     fun chooseFlat(v: Boolean) { flat = v; SkyGraphSettings.persist("s3d_flat", if (v) 1 else 0) }
 
     fun saveZoom() = SkyGraphSettings.persist("s3d_zoom", (zoom * 100).roundToInt())
 
-    fun saveScene() = SkyGraphSettings.persist("s3d_scene_dp", sceneDp.roundToInt())
+    fun resetSizes() { camDp = 0f; soloCurvesDp = 0f; curvesDp = DEFAULT_CURVES; saveSizes() }
+}
 
-    fun resetSizes() { camDp = 0f; curvesDp = DEFAULT_CURVES; saveSizes() }
+/** Sans webcam (maquette A2) : les hauteurs de la scène, de la courbe des heures et de celle de la semaine, en dp. */
+internal class SoloSizes(val scene: Float, val curves: Float, val week: Float, /** La hauteur de courbe où les chiffres ont leur taille normale. */ val baseCurves: Float)
+
+internal const val WEEK_CURVE = 94f
+/** La plus petite scène où les boutons restent au-dessus de la marée. */
+internal const val SOLO_SAFE = 256f
+private const val SMALL_CURVES = 38f
+private const val SMALL_WEEK = 30f
+/** Les plus petites hauteurs, sur un écran très bas : la page ne défile jamais. */
+private const val LOW_SCENE = 70f
+private const val LOW_CURVES = 40f
+private const val LOW_WEEK = 30f
+private const val MIN_ROOM = LOW_SCENE + LOW_CURVES + LOW_WEEK
+private const val MAX_ROOM = 1600f
+
+/**
+ * Petit écran : l'image garde sa part (45 % de la place, entre [LOW_SCENE] et [Scene3D.MIN_SCENE]) en prenant aux deux courbes.
+ */
+internal fun fitSizes(room: Float, wanted: SoloSizes): SoloSizes {
+    val floor = (room * 0.45f).coerceIn(LOW_SCENE, Scene3D.MIN_SCENE)
+    if (wanted.scene >= floor) return wanted
+    val spareC = max(0f, wanted.curves - LOW_CURVES)
+    val spareW = max(0f, wanted.week - LOW_WEEK)
+    val spare = spareC + spareW
+    val take = if (spare > 0f) min(floor - wanted.scene, spare) / spare else 0f
+    val curves = wanted.curves - spareC * take
+    val week = wanted.week - spareW * take
+    return SoloSizes(max(LOW_SCENE, room - curves - week), curves, week, wanted.baseCurves)
+}
+
+/** La scène garde 69 % de la hauteur qu'elle aurait seule (275 sur 398) ; les heures prennent 45 % du reste, la semaine 55 %. */
+internal fun soloSplit(room: Float, chosenCurves: Float = 0f): SoloSizes {
+    val tall = room - Scene3D.DEFAULT_CURVES - WEEK_CURVE
+    // Petit écran : la scène prend un peu aux courbes, pour que les boutons ne couvrent pas la marée.
+    val lack = (SOLO_SAFE - tall).coerceIn(0f, SMALL_CURVES + SMALL_WEEK) / (SMALL_CURVES + SMALL_WEEK)
+    val gain = tall - max(tall * 275f / 398f, min(tall, 275f))
+    val base = Scene3D.DEFAULT_CURVES + gain * 0.45f - SMALL_CURVES * lack
+    val week = WEEK_CURVE + gain * 0.55f - SMALL_WEEK * lack
+    val low = room - base - week
+    // Les chiffres ne rapetissent que sur petit écran ou quand on tire la poignée.
+    val full = max(base, Scene3D.DEFAULT_CURVES)
+    if (chosenCurves <= 0f) return SoloSizes(low, base, week, full)
+    val curves = chosenCurves.coerceIn(Scene3D.MIN_CURVES, max(Scene3D.MIN_CURVES, room - week - min(low, SOLO_SAFE)))
+    return SoloSizes(room - week - curves, curves, week, full)
 }
 
 /** Hauteur de la vague au moment de casser : la loi de Komar et Gaughan, calée comme « Au bord » sur Montalivet (1,3 m à 14 s donne 1,6 m). */
@@ -163,7 +213,7 @@ internal fun seaDayJson(
     val safeKey = key.filter { it.isLetterOrDigit() || it == ' ' || it == '-' }
     return buildString {
         append("{\"cle\":\"").append(safeKey).append("\",\"heure\":").append(selectedHour)
-        append(",\"h\":").append(serie { it.waveHeight.coerceIn(0.05, 12.0) })
+        append(",\"h\":").append(serie { it.shownHeight.coerceIn(0.05, 12.0) })
         append(",\"p\":").append(serie { it.wavePeriod.coerceIn(4.0, 22.0) })
         append(",\"wind\":").append(serie { windFeelKmh(it).toDouble() })
         append(",\"raf\":").append(serie { it.windGustKmh.toDouble() })

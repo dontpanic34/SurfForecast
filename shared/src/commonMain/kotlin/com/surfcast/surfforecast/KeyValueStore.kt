@@ -38,11 +38,15 @@ class InMemoryKeyValueStore : KeyValueStore {
 private inline fun <reified T : Enum<T>> safeEnumValueOf(name: String?, default: T): T =
     name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() } ?: default
 
+private inline fun <reified T : Enum<T>> safeEnumValueOf(name: String?): T? =
+    name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() }
+
 /** Comme loadEngineConfigFromPrefs d'app/ : une valeur corrompue retombe sur le défaut. */
 fun loadEngineConfigFromPrefs(prefs: KeyValueStore): ForecastEngineConfig = ForecastEngineConfig(
     shortTermWeather = safeEnumValueOf(prefs.getString("short_weather", null), WeatherModel.AROME),
     shortTermWave = safeEnumValueOf(prefs.getString("short_wave", null), WaveModel.MFWAM),
     longTermWeather = safeEnumValueOf(prefs.getString("long_weather", null), WeatherModel.ECMWF_IFS),
     longTermWave = safeEnumValueOf(prefs.getString("long_wave", null), WaveModel.ECMWF_WAM),
-    consensus = prefs.getBoolean("wave_consensus", true)
+    consensus = prefs.getBoolean("wave_consensus", true),
+    site = safeEnumValueOf<ForecastSite>(prefs.getString("forecast_site", null))
 )

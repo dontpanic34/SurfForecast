@@ -44,6 +44,10 @@ private object Sea3DView {
             }
         }
 
+        @JavascriptInterface fun boueeEn(x: Float, y: Float) {
+            main.post { Sea3DHost.buoyAt = if (x < 0f) null else androidx.compose.ui.geometry.Offset(x, y) }
+        }
+
         @JavascriptInterface fun pret() { prefs.putInt(TRIES, 0) }
         @JavascriptInterface fun souci(message: String) {
             android.util.Log.w("Sea3D", message)
@@ -54,6 +58,7 @@ private object Sea3DView {
     fun drop() {
         val v = view ?: return
         view = null; loaded = false; ready = false; day = null; hour = -1
+        Sea3DHost.buoyAt = null
         Sea3DHost.failed = true
         (v.parent as? ViewGroup)?.removeView(v)
         v.destroy()
@@ -79,7 +84,7 @@ private object Sea3DView {
         v.settings.textZoom = 100
         v.addJavascriptInterface(Bridge(prefs, app), "App")
         v.webViewClient = object : WebViewClient() {
-            override fun onPageFinished(w: WebView?, url: String?) { loaded = true; push() }
+            override fun onPageFinished(w: WebView?, url: String?) { loaded = true; push(); run("bouee($buoyPeriod)") }
             // Sans cette réponse, Android ferme l'appli entière quand le moteur de la page tombe.
             override fun onRenderProcessGone(w: WebView?, detail: RenderProcessGoneDetail?): Boolean { if (w === view) drop(); return true }
         }
@@ -106,6 +111,8 @@ private object Sea3DView {
 
     /** Un ordre court pour la page (longer la côte, monter la caméra) ; sans effet tant qu'elle n'est pas prête. */
     fun run(js: String) { if (loaded) view?.evaluateJavascript(js, null) }
+    private var buoyPeriod = -1.0
+    fun buoy(p: Double) { buoyPeriod = p; run("bouee($p)") }
     private var zoom = 1f
     fun zoom(v: Float) { zoom = v; run("zoom($v)") }
 
@@ -128,6 +135,7 @@ fun Sea3D(day: String, hour: Int, modifier: Modifier = Modifier) {
         Sea3DHost.fling = { Sea3DView.run("lance($it)") }
         Sea3DHost.zoom = { Sea3DView.zoom(it) }
         Sea3DHost.turn = { Sea3DView.run("tourne($it)") }
+        Sea3DHost.buoy = { Sea3DView.buoy(it) }
         val o = LifecycleEventObserver { _, e ->
             if (e == Lifecycle.Event.ON_STOP) Sea3DView.pause() else if (e == Lifecycle.Event.ON_START) Sea3DView.resume()
         }

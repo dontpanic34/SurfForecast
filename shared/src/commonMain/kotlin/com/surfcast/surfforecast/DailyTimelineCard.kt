@@ -1,6 +1,7 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import kotlin.random.Random
 import kotlin.math.max
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
@@ -110,10 +111,14 @@ fun DailyTimelineCard(
     onMotivationSelect: (Int) -> Unit = {},
     // Affichage « Simple » : la ligne « Au bord » sous le graphique (l'encart Houle n'est pas affiché).
     shoreSpotName: String? = null,
-    // Vue Nouveau : les planches des sessions proches pour une heure ; null = pas d'affichage.
-    boardsFor: ((HourlyUiModel) -> List<CloseBoard>)? = null,
+    // Vue « Carte » : le site de prévision choisi dans les réglages (null : Surflog).
+    mapSite: ForecastSite? = null,
     // Simple : choisir un autre jour depuis la ligne des 7 jours ; null = pas de ligne.
-    onSelectDate: ((LocalDate) -> Unit)? = null
+    onSelectDate: ((LocalDate) -> Unit)? = null,
+    // La dernière mesure de la bouée la plus proche : la bouée au loin de la vue du ciel.
+    buoy: BuoyReading? = null,
+    // Pas de webcam : la colonne de boutons, posée sur la scène ; null = elle est ailleurs.
+    noCam: Boolean = false
 ) {
     if (groupedByDate.isEmpty()) return
 
@@ -160,14 +165,13 @@ fun DailyTimelineCard(
             val gapPx = DayFill.listBottomY - (c.positionInRoot().y + c.size.height) - with(fillDensity) { 4.dp.toPx() }
             // Fond 3D : c'est la scène qui prend la place restante, entre la webcam et les courbes.
             if (Scene3D.active) {
-                val s = (Scene3D.sceneDp + gapPx / fillDensity.density).coerceIn(Scene3D.MIN_SCENE, 900f)
-                if (abs(s - Scene3D.sceneDp) > 1.5f) { Scene3D.sceneDp = s; Scene3D.saveScene() }
+                Scene3D.fill(gapPx / fillDensity.density, noCam)
                 return@onGloballyPositioned
             }
             val next = (DayFill.extraDp + gapPx / fillDensity.density).coerceIn(0f, 400f)
             if (abs(next - DayFill.extraDp) > 1.5f) { DayFill.extraDp = next; SkyGraphSettings.saveDayFill(next) }
         },
-        colors = CardDefaults.cardColors(containerColor = if (Scene3D.active) SCENE_DARK else surfaceColor),
+        colors = CardDefaults.cardColors(containerColor = if (Scene3D.active) sceneTones().page else surfaceColor),
         shape = RoundedCornerShape(if (Scene3D.active) 0.dp else if (SkyGraphSettings.simpleView) 18.dp else 10.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
@@ -180,43 +184,56 @@ fun DailyTimelineCard(
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName, coef) {
             seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town, coef)
         }
-        val print = printSceneJson(shoreSpotName.orEmpty(), selectedDate, hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection)
+        // Un nouveau tirage à chaque affichage : autre heure, autre spot, passage en 2D ou retour dans l'appli.
+        var comeback by remember { mutableStateOf(0) }
+        LaunchedEffect(Unit) { AppForeground.events.collect { comeback++ } }
+        val draw = remember(shoreSpotName, selectedDate, hour.rawTime.hour, Scene3D.flat, comeback) { Random.nextInt(PRINT_DRAWS) }
+        val print = printSceneJson(hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection, draw)
         var showVoices by remember { mutableStateOf(false) }
         if (showVoices) ModelsExplorerDialog(
             groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
             idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = hour,
             onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
         )
+        val sizes = if (noCam) Scene3D.solo else Scene3D.sizes
         SceneTheme {
-            Column(modifier = Modifier.background(SCENE_DARK), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Day3DPhraseCard(hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, boardsFor?.invoke(hour).orEmpty(), motivationLabel != null, onMotivationSelect)
+            Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Day3DPhraseCard(
+                    hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, motivationLabel != null, onMotivationSelect,
+                    onModels = { showVoices = true }
+                )
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
                     spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
-                    approxTide = tides?.let { it.estimated || it.abroad } == true, onModels = { showVoices = true }
+                    approxTide = tides?.let { it.estimated || it.abroad } == true, buoy = buoy,
+                    sceneDp = sizes.scene, mapSite = mapSite
                 )
                 Box(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+                    val tones = sceneTones()
+                    val shape = RoundedCornerShape(14.dp)
+                    Column(modifier = Modifier.clip(shape).background(tones.card).then(if (tones.light) Modifier.border(1.dp, tones.border, shape) else Modifier)) {
                         // La semaine glisse sous le curseur ; sans choix du jour, la journée seule.
                         if (onSelectDate != null) DayStrip3D(
-                            groupedByDate, dailySunInfo, selectedDate, hour, windUnit, idealSwellDirection, surferLevel, onSelectDate, onHourSelected
+                            groupedByDate, dailySunInfo, selectedDate, hour, windUnit, idealSwellDirection, surferLevel, onSelectDate, onHourSelected,
+                            curvesDp = sizes.curves, baseCurves = sizes.baseCurves
                         ) else {
                             Day3DCurves(
                                 hours = curveHours, cells = cells, ratings = ratings, selectedIndex = selectedIndex, sunrise = sunrise, sunset = sunset,
-                                windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, onHourSelected = onHourSelected
+                                windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, onHourSelected = onHourSelected,
+                                curvesDp = sizes.curves, baseCurves = sizes.baseCurves
                             )
                             TimeRuler(curveHours, sun, hour, onHourSelected, Modifier.padding(horizontal = SIDE_PAD.dp, vertical = 1.dp), compact = true, tight = true)
                         }
                     }
-                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-11).dp).height(18.dp)) { dy -> Scene3D.dragCurves(dy) }
+                    SizeHandle(Modifier.align(Alignment.TopCenter).offset(y = (-11).dp).height(18.dp)) { dy -> if (noCam) Scene3D.dragSolo(dy) else Scene3D.dragCurves(dy) }
                 }
                 if (onSelectDate != null) {
                     val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
                         dayBandsByDate(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel)
                     }
-                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate)
+                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate, sizes.week)
                 }
             }
         }
@@ -485,7 +502,7 @@ private fun DailyTimelineBody(
 
                 // --- Courbe sur son fond météo ---
                 // Échelle fixe : seules les graduations changent (elles s'arrêtent à la houle la plus haute de la journée).
-                val rawMax = (hours.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(0.3)
+                val rawMax = (hours.maxOfOrNull { it.shownHeight } ?: 1.0).coerceAtLeast(0.3)
                 val gridValues = swellAxisGrid(rawMax)
                 // Part du graphique prise par l'eau, à la houle la plus haute de la journée ; au-dessus, c'est du ciel.
                 val waterF = swellAxisFraction(rawMax)
@@ -811,52 +828,54 @@ private fun dayBandsByDate(
 @Composable
 private fun WeekStrip3D(
     groupedByDate: Map<LocalDate, List<HourlyUiModel>>, dailySunInfo: Map<LocalDate, DailySunInfo>, selected: LocalDate,
-    bands: Map<LocalDate, List<ScoreBand>>, windUnit: String, beachFacing: Int?, surferLevel: String, onSelect: (LocalDate) -> Unit
+    bands: Map<LocalDate, List<ScoreBand>>, windUnit: String, beachFacing: Int?, surferLevel: String, onSelect: (LocalDate) -> Unit, curveDp: Float
 ) {
     val today = nowLocalDateTime().date
     val days = groupedByDate.keys.filter { it >= today }.sorted().take(7)
     if (days.isEmpty()) return
     // La même heure que la semaine de l'affichage Avancé : la plus grosse des heures de jour, et sa période.
-    val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.waveHeight } }
+    val peaks = days.map { d -> daylightHoursFor(d, groupedByDate, dailySunInfo).maxByOrNull { it.shownHeight } }
     val measurer = rememberTextMeasurer()
     val on = days.indexOf(selected)
-    Box(modifier = Modifier.fillMaxWidth().repere("visite_semaine").clip(RoundedCornerShape(14.dp)).background(SCENE_CARD)) {
+    val t = sceneTones()
+    val shape = RoundedCornerShape(14.dp)
+    Box(modifier = Modifier.fillMaxWidth().clip(shape).background(t.card).then(if (t.light) Modifier.border(1.dp, t.border, shape) else Modifier)) {
         // Le voile du jour choisi et les pointillés entre les jours, arrêtés avant le haut et le bas.
         Canvas(modifier = Modifier.matchParentSize()) {
             val w = size.width / days.size
-            if (on >= 0) drawRoundRect(Color(0xFF92DCFB).copy(alpha = 0.11f), Offset(w * on + 1.dp.toPx(), 0f),
+            if (on >= 0) drawRoundRect(if (t.light) t.hollow else Color(0xFF92DCFB).copy(alpha = 0.11f), Offset(w * on + 1.dp.toPx(), 0f),
                 androidx.compose.ui.geometry.Size(w - 2.dp.toPx(), size.height), androidx.compose.ui.geometry.CornerRadius(9.dp.toPx()))
             val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
-            for (i in 1 until days.size) drawLine(Color.White.copy(alpha = 0.33f), Offset(w * i, size.height * 0.14f), Offset(w * i, size.height * 0.84f), 1.dp.toPx(), pathEffect = dash)
+            for (i in 1 until days.size) drawLine(t.ink.copy(alpha = if (t.light) 0.22f else 0.33f), Offset(w * i, size.height * 0.14f), Offset(w * i, size.height * 0.84f), 1.dp.toPx(), pathEffect = dash)
         }
         Column {
-            Canvas(modifier = Modifier.fillMaxWidth().height(94.dp)) {
+            Canvas(modifier = Modifier.fillMaxWidth().height(curveDp.dp)) {
                 val w = size.width / days.size
-                val top = peaks.maxOf { it?.waveHeight ?: 0.0 }.coerceAtLeast(0.5)
+                val top = peaks.maxOf { it?.shownHeight ?: 0.0 }.coerceAtLeast(0.5)
                 // L'échelle part de zéro : on voit d'un coup d'œil la différence entre 1,8 m et 4 m.
-                val pts = peaks.indices.map { Offset(w * (it + 0.5f), 72.dp.toPx() - 52.dp.toPx() * ((peaks[it]?.waveHeight ?: 0.0) / top).toFloat()) }
+                val pts = peaks.indices.map { Offset(w * (it + 0.5f), (curveDp - 22f).dp.toPx() - (curveDp - 42f).dp.toPx() * ((peaks[it]?.shownHeight ?: 0.0) / top).toFloat()) }
                 val all = listOf(Offset(0f, pts.first().y)) + pts + Offset(size.width, pts.last().y)
                 fun Path.seg(a: Offset, b: Offset) { val m = (a.x + b.x) / 2f; cubicTo(m, a.y, m, b.y, b.x, b.y) }
                 val fill = Path().apply { moveTo(0f, size.height); lineTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]); lineTo(size.width, size.height); close() }
-                drawPath(fill, Brush.verticalGradient(listOf(Color(0x803AA9C4), Color(0x0A3AA9C4))))
+                drawPath(fill, Brush.verticalGradient(t.fill))
                 val line = Path().apply { moveTo(all[0].x, all[0].y); for (i in 1 until all.size) seg(all[i - 1], all[i]) }
-                drawPath(line, Color(0xFF8FDCFB), style = Stroke(2.dp.toPx()))
+                drawPath(line, t.curve, style = Stroke(2.dp.toPx()))
                 fun put(t: String, x: Float, y: Float, sp: Float, c: Color) {
                     val lay = measurer.measure(t, TextStyle(color = c, fontSize = sp.sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
                     drawText(lay, topLeft = Offset(x - lay.size.width / 2f, y - lay.firstBaseline))
                 }
                 peaks.forEachIndexed { i, p ->
                     if (p == null) return@forEachIndexed
-                    drawCircle(Color.White, (if (i == on) 4.5f else 2.3f).dp.toPx(), pts[i])
-                    put(formatDecimal(p.waveHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, Color.White)
-                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 15.dp.toPx(), 10f, Color(0xFFB7CCD8))
+                    drawCircle(t.ink, (if (i == on) 4.5f else 2.3f).dp.toPx(), pts[i])
+                    put(p.approxMark(today) + formatDecimal(p.shownHeight, 1, ',') + " m", pts[i].x, pts[i].y - 7.dp.toPx(), 12f, t.ink)
+                    put("${p.wavePeriod.roundToInt()} s", pts[i].x, pts[i].y + 15.dp.toPx(), 10f, if (t.light) t.grey else Color(0xFFB7CCD8))
                 }
             }
             // Le vent de chaque jour : le créneau de 13 h, comme la semaine de l'affichage Avancé avec un créneau par jour.
             Row(modifier = Modifier.fillMaxWidth().height(22.dp)) {
                 for (d in days) Row(modifier = Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     windSlots(groupedByDate[d].orEmpty(), hoursForDensity(1)).firstOrNull()?.let { h ->
-                        val color = windFeelColor(h, beachFacing, surferLevel)
+                        val color = t.wind(windFeelColor(h, beachFacing, surferLevel))
                         NavArrow(color, (SurfUnitsHelper.cardinalToDegrees(SurfUnitsHelper.formatCardinalFr(h.windDirectionStr)) + 180f) % 360f, 12.dp)
                         Spacer(modifier = Modifier.width(2.dp))
                         Text(SurfUnitsHelper.formatWindValue(windFeelKmh(h), windUnit), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1, softWrap = false)
@@ -867,12 +886,12 @@ private fun WeekStrip3D(
                 for (date in days) {
                     val here = date == selected
                     Column(
-                        modifier = Modifier.weight(1f).padding(horizontal = 1.dp).clip(RoundedCornerShape(9.dp)).background(if (here) Color(0xFF93DCFF) else Color.Transparent).padding(vertical = 4.dp),
+                        modifier = Modifier.weight(1f).padding(horizontal = 1.dp).clip(RoundedCornerShape(9.dp)).background(if (here) (if (t.light) t.blue else Color(0xFF93DCFF)) else Color.Transparent).padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(stripDayName(date, today), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, softWrap = false,
-                            color = if (here) Color(0xFF0B1F2C) else Color.White)
-                        DayBars(bands[date].orEmpty(), here)
+                            color = if (here) (if (t.light) Color.White else Color(0xFF0B1F2C)) else t.ink)
+                        DayBars(bands[date].orEmpty(), here, t)
                     }
                 }
             }
@@ -886,11 +905,12 @@ private fun WeekStrip3D(
 
 /** Matin, midi, après-midi : les mêmes traits que la semaine de l'affichage Avancé. */
 @Composable
-private fun DayBars(bars: List<ScoreBand>, selected: Boolean) {
+private fun DayBars(bars: List<ScoreBand>, selected: Boolean, tones: SceneTones? = null) {
+    val light = tones?.light == true
     if (bars.isEmpty()) return
     Row(modifier = Modifier.padding(top = 2.dp).fillMaxWidth(0.76f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (selected) Color(0xFF0B1F2C) else Color.Transparent)
-            .padding(if (selected) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(b.color()))
+        for (b in bars) Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (!selected) Color.Transparent else if (light) Color.White else Color(0xFF0B1F2C))
+            .padding(if (selected) 0.7.dp else 0.dp).clip(RoundedCornerShape(2.dp)).background(if (light) b.lightColor() else b.color()))
     }
 }
 
@@ -903,7 +923,7 @@ private fun SimpleDayRow(groupedByDate: Map<LocalDate, List<HourlyUiModel>>, sel
         for (date in days) {
             val isSel = date == selected
             val hours = groupedByDate[date].orEmpty()
-            val height = (hours.filter { it.rawTime.hour in 7..20 }.ifEmpty { hours }).maxOfOrNull { it.waveHeight }
+            val height = (hours.filter { it.rawTime.hour in 7..20 }.ifEmpty { hours }).maxOfOrNull { it.shownHeight }
             Column(
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(9.dp))
                     .background(if (isSel) Color(0xFF93DCFF) else Color.Transparent)
@@ -1020,7 +1040,7 @@ private fun DailyCurveCanvas(
             drawLine(Color.White.copy(alpha = 0.60f), Offset(0f, y), Offset(size.width, y), strokeWidth = 1.2.dp.toPx(), pathEffect = dash)
         }
 
-        val pts = hours.map { Offset(xOf(it.rawTime.hour + 0.5f), yOf(it.waveHeight)) }
+        val pts = hours.map { Offset(xOf(it.rawTime.hour + 0.5f), yOf(it.shownHeight)) }
         if (pts.size >= 2) {
             // La courbe va d'un bord à l'autre de la fenêtre (lever − 0,5 h → coucher + 0,5 h) : on prolonge à plat le premier
             // et le dernier point jusqu'aux bords.
@@ -1161,7 +1181,7 @@ private fun DailyCurveCanvas(
             // La taille est au-dessus de la courbe (sur le ciel), la période dessous (sur l'eau).
             // Simple : la taille et la période sont déjà en gros au-dessus ; écrites ici, elles passaient sous le vent de l'heure choisie.
             if (!SkyGraphSettings.simpleView) {
-                haloText(formatDecimal(hourly.waveHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
+                haloText(formatDecimal(hourly.shownHeight, 1, ',') + " m", p.x, p.y - 26.dp.toPx(), 12f, FontWeight.Bold, Color.White, weekTextHalo)
                 haloText("${hourly.wavePeriod.roundToInt()} s", p.x, p.y + 8.dp.toPx(), 11f, FontWeight.Bold, Color.White.copy(alpha = 0.92f), weekTextHalo)
             }
             if (SkyGraphSettings.simpleView) {
@@ -1412,18 +1432,19 @@ private fun SimpleHeader(
             // Houle
             Column(modifier = Modifier.weight(1f).clickable { dirOpen = !dirOpen }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(buildAnnotatedString {
-                    append(tr("Houle") + "  ")
+                    append(tr(if (hourly.shoreHeight != null) "Au bord" else "Houle") + "  ")
                     withStyle(SpanStyle(color = mute)) { append("${hourly.energyKj} kJ") }
                 }, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
                 // La flèche se pose en bas, au niveau de l'unité « m » (centrée, elle flottait plus haut que le « m »).
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(buildAnnotatedString {
-                        append(m1(hourly.waveHeight))
+                        append(m1(hourly.shownHeight))
                         withStyle(SpanStyle(fontSize = 14.sp)) { append(" m") }
                     }, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, color = sky, maxLines = 1)
                     Spacer(modifier = Modifier.width(3.dp))
                     Box(modifier = Modifier.padding(bottom = 6.dp)) { NavArrow(sky, (hourly.waveDirection.toFloat() + 180f) % 360f, 15.dp) }
                 }
+                if (hourly.shoreHeight != null) Text(tr("Large") + " " + m1(hourly.waveHeight) + " m", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = mute, maxLines = 1)
                 if (hasSecondary) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(m1(hourly.secondaryHeight) + " m", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = violet, maxLines = 1)
                     Spacer(modifier = Modifier.width(3.dp))
@@ -1492,28 +1513,31 @@ internal object SimpleDayBg {
  * puis revient à « Motivation ».
  */
 @Composable
-internal fun MotivationButton(onSelect: (Int) -> Unit) {
+internal fun MotivationButton(onSelect: (Int) -> Unit, light: Boolean = false) {
+    // [light] : sur l'encart clair de la vue Nouveau ; sinon la pastille sombre posée sur le ciel.
+    val tones = sceneTones()
+    val ink = if (light) tones.ink else Color.White
     val mode = ToleranceSettings.mode
     var flash by remember { mutableStateOf<String?>(null) }
     var tick by remember { mutableStateOf(0) }
     LaunchedEffect(tick) { if (tick > 0) { kotlinx.coroutines.delay(1100); flash = null } }
     val level = when (mode) { -1 -> 1; 1 -> 3; else -> 2 }
     Row(
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0x880B1624))
-            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(50))
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (light) tones.hollow else Color(0x880B1624))
+            .border(1.dp, if (light) tones.border else Color.White.copy(alpha = 0.14f), RoundedCornerShape(50))
             .clickable {
                 val next = when (mode) { -1 -> 0; 0 -> 1; else -> -1 }
                 onSelect(next); flash = ToleranceSettings.label(next); tick++
             }.padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(tr(flash ?: "Motivation"), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1,
+        Text(tr(flash ?: "Motivation"), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = ink, maxLines = 1,
             modifier = Modifier.widthIn(min = 62.dp))
         Spacer(modifier = Modifier.width(5.dp))
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             listOf(6, 9, 12).forEachIndexed { i, h ->
                 Box(modifier = Modifier.width(4.dp).height(h.dp).clip(RoundedCornerShape(1.dp))
-                    .background(if (i < level) Color(0xFF7CC7F0) else Color.White.copy(alpha = 0.2f)))
+                    .background(if (i < level) (if (light) tones.blue else Color(0xFF7CC7F0)) else if (light) tones.border else Color.White.copy(alpha = 0.2f)))
             }
         }
     }

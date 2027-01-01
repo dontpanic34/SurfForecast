@@ -1,46 +1,106 @@
 package com.surfcast.surfforecast
 
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
+import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class NouveauVueTest {
-    private fun hour(h: Int, height: Double = 1.5, energy: Int = 400) = HourlyUiModel(
-        timeFormatted = "$h h", rawTime = LocalDateTime(2026, 12, 31, h, 0), waveHeight = height, wavePeriod = 12.0, waveDirection = 280f,
-        energyKj = energy, windSpeedKmh = 10, windDirectionStr = "E", weatherCode = 0, temperature = 10
+    private fun hour(h: Int, height: Double = 1.5, day: Int = 1) = HourlyUiModel(
+        timeFormatted = "$h h", rawTime = LocalDateTime(2027, 1, day, h, 0), waveHeight = height, wavePeriod = 12.0, waveDirection = 280f,
+        energyKj = 400, windSpeedKmh = 10, windDirectionStr = "E", weatherCode = 0, temperature = 10
     )
 
-    private fun session(boardId: Long, energy: Int, spot: String = "Montalivet") = SurfSessionWithRelations(
-        SurfSession(id = boardId * 1000 + energy, startTime = 0, endTime = 0, microSpotId = 1, quiverId = boardId, conditionId = 1, rating = 5),
-        MicroSpot(1, spot, "Plage"),
-        QuiverBoard(boardId, "ancien nom", "fish", "", ""),
+    @Test
+    fun lesFavorisMontrentLHeureEnCours() {
+        val hours = (0..23).map { hour(it) }
+        assertEquals(9, currentHourOf(hours, LocalDateTime(2027, 1, 1, 9, 40))?.rawTime?.hour)
+        assertEquals(22, currentHourOf(hours, LocalDateTime(2027, 1, 1, 22, 0))?.rawTime?.hour)
+        assertEquals(null, currentHourOf(hours, LocalDateTime(2027, 1, 2, 9, 0)))
+    }
+
+    private fun session(board: Long, minutes: Int) = SurfSessionWithRelations(
+        SurfSession(id = board * 1000 + minutes, startTime = 0, endTime = minutes * 60_000L, microSpotId = 1, quiverId = board, conditionId = 1, rating = 3),
+        MicroSpot(1, "Montalivet", "Plage"),
+        QuiverBoard(board, "p$board", "fish", "", ""),
         ConditionSnapshot(
-            energyKj = energy, waveHeight = 1.5, wavePeriod = 12.0, waveDirection = 280, windSpeedKmh = 10, windDirection = 90,
+            energyKj = 400, waveHeight = 1.5, wavePeriod = 12.0, waveDirection = 280, windSpeedKmh = 10, windDirection = 90,
             tideCoeff = null, isNearHighTide = false
         )
     )
 
-    private val boards = (1L..4L).map { QuiverBoard(it, "p$it", "fish", "", "") }
-
     @Test
-    fun lesPlanchesProchesDuMemeSpotLaPlusProcheDAbord() {
-        val refs = listOf(session(1, 560), session(2, 400), session(3, 450), session(4, 400, spot = "Hossegor"), session(2, 4000))
-        val found = closeBoards(hour(12), "Montalivet", refs, boards, 270, null)
-        assertEquals(listOf("p2", "p3", "p1"), found.map { it.name })
-        assertTrue(found.zipWithNext().all { (a, b) -> a.score >= b.score })
+    fun laPlancheLaPlusSurfee() {
+        val most = mostSurfed(listOf(session(1, 60), session(2, 30), session(2, 30), session(3, 200)))!!
+        assertEquals(listOf("P2"), most.names)
+        assertEquals(2, most.count)
+        assertEquals(4, most.total)
+        // À égalité de sessions, le temps dans l'eau ; à égalité de tout, les deux.
+        assertEquals(listOf("P3"), mostSurfed(listOf(session(1, 60), session(3, 200)))!!.names)
+        assertEquals(listOf("P1", "P2"), mostSurfed(listOf(session(1, 60), session(2, 60)))!!.names)
+        assertEquals(null, mostSurfed(emptyList()))
     }
 
     @Test
-    fun sansSessionProcheRien() {
-        assertTrue(closeBoards(hour(12), "Montalivet", listOf(session(1, 4000)), boards, 270, null).isEmpty())
+    fun laCarteDeLEncart() {
+        val (w, h) = 398f to 420f
+        val start = startSceneMap(45.38, -1.15, w, h)
+        val geo = MapFrameGeo(start, w, h)
+        // 34 degrés de large, le spot vers les sept dixièmes, le large à sa gauche.
+        assertTrue(abs(geo.lon(w) - geo.lon(0f) - 34.0) < 0.01)
+        assertTrue(abs(geo.px(mercatorX(-1.15)) / w - 0.7f) < 0.01f)
+        // Le zoom va de la vue large à quatre fois, et la vue reste dans les photos.
+        assertEquals(start.z, clampSceneMap(start.copy(z = 0.0), w, h).z)
+        assertEquals(start.z + 2, clampSceneMap(start.copy(z = 12.0), w, h).z)
+        val west = MapFrameGeo(clampSceneMap(start.copy(x = 0.0), w, h), w, h)
+        assertTrue(abs(west.lon(0f) + 44.0) < 0.01)
     }
 
     @Test
-    fun ceSoirEstVingtHeuresOuPlusTard() {
+    fun laProchaineMareeEtLesDeuxSuivantes() {
+        val day = listOf(TideMark(7.2f, true), TideMark(1f, false), TideMark(13.4f, false), TideMark(19.6f, true))
+        assertEquals(listOf(13.4f, 19.6f), nextTides(day, 9f).take(2).map { it.hour })
+        // Après la dernière connue : environ 6 h 12 plus tard, haute et basse en alternance.
+        val late = nextTides(day, 20f)
+        assertEquals(3, late.size)
+        assertEquals(listOf(false, true, false), late.map { it.high })
+        assertTrue(abs(late.first().hour - 25.81f) < 0.01f)
+        assertEquals(emptyList(), nextTides(emptyList(), 9f))
+    }
+
+    @Test
+    fun leLeverTombeASaMinuteDansLaCaseDeSonHeure() {
         val hours = (0..23).map { hour(it) }
-        assertEquals(20, eveningHour(hours, LocalDateTime(2026, 12, 31, 9, 0))?.rawTime?.hour)
-        assertEquals(22, eveningHour(hours, LocalDateTime(2026, 12, 31, 22, 0))?.rawTime?.hour)
-        assertEquals(null, eveningHour(hours, LocalDateTime(2027, 1, 1, 9, 0)))
+        val cells = hours.indices.map { TimeCell(it, it, false) }
+        // « 9 h » est au milieu de sa case : 8 h 43 y tombe un peu après le début (8 h 30).
+        assertTrue(abs(midFraction(cells, hours, 9.0) * 24 - 9.5f) < 0.001f)
+        assertTrue(abs(midFraction(cells, hours, 8 + 43 / 60.0) * 24 - (9 + 13 / 60f)) < 0.001f)
+        assertTrue(abs(midFraction(cells, hours, 17.5) * 24 - 18f) < 0.001f)
     }
+
+
+    @Test
+    fun laPageTientSurUnPetitEcran() {
+        // Grand écran : rien ne change.
+        val large = SoloSizes(300f, 118f, 94f, 118f)
+        assertEquals(large, fitSizes(512f, large))
+        // Écran bas : les courbes rendent de la place à l'image, et la somme reste celle de l'écran.
+        val low = fitSizes(250f, SoloSizes(250f - 118f - 94f, 118f, 94f, 118f))
+        assertTrue(low.scene >= 100f && low.curves < 118f && low.week < 94f)
+        assertTrue(abs(low.scene + low.curves + low.week - 250f) < 0.5f)
+    }
+
+    @Test
+    fun laPastilleDeLaBouee() {
+        val b = BuoyReading(Buoy("03302", "Cap Ferret", 44.65, -1.45), 43, 1.92, 2.8, 11.2, 280, LocalDateTime(2027, 1, 1, 13, 0))
+        val now = LocalDateTime(2027, 1, 1, 14, 30).toInstant(TimeZone.UTC)
+        val chip = buoyChip(b, now, TimeZone.UTC)!!
+        assertTrue(chip.first.contains("Cap Ferret"))
+        assertEquals(" · 1,9 m 11 s · 13 h", chip.second)
+        assertEquals(null, buoyChip(b, LocalDateTime(2027, 1, 2, 2, 0).toInstant(TimeZone.UTC), TimeZone.UTC))
+    }
+
 }

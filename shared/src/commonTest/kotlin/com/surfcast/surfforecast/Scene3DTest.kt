@@ -18,7 +18,7 @@ class Scene3DTest {
         energyKj = 400, windSpeedKmh = 8, windDirectionStr = wind, weatherCode = 0, temperature = 12
     )
 
-    @AfterTest fun remise() { Scene3D.camDp = 0f; Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES }
+    @AfterTest fun remise() { Scene3D.camDp = 0f; Scene3D.roomDp = 512f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES; Scene3D.soloRoomDp = 560f; Scene3D.soloCurvesDp = 0f }
 
     @Test fun la_periode_compte_dans_la_taille_au_deferlement() {
         assertEquals(1.6, breakingHeight(1.3, 14.0), 0.01)
@@ -45,16 +45,35 @@ class Scene3DTest {
         assertNull(bestWindow(hours, hours.map { ScoreBand.POOR }, 8f, 18f))
     }
 
+    @Test fun sans_webcam_la_scene_est_plus_basse_et_rend_sa_place() {
+        // La maquette A2 : 398 dp de scène deviennent 275, les heures et la semaine se partagent le reste.
+        val s = soloSplit(398f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
+        assertEquals(275f, s.scene, 0.1f); assertEquals(173.35f, s.curves, 0.1f); assertEquals(161.65f, s.week, 0.1f)
+        // Petit écran : la scène prend un peu aux courbes, la hauteur totale ne change pas.
+        val small = soloSplit(240f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
+        assertEquals(SOLO_SAFE, small.scene, 0.1f)
+        assertEquals(240f + Scene3D.DEFAULT_CURVES + WEEK_CURVE, small.scene + small.curves + small.week, 0.1f)
+        val tiny = soloSplit(170f + Scene3D.DEFAULT_CURVES + WEEK_CURVE)
+        assertEquals(Scene3D.MIN_CURVES, tiny.curves, 0.1f); assertEquals(64f, tiny.week, 0.1f)
+        Scene3D.soloRoomDp = 610f
+        Scene3D.dragSolo(-9999f)
+        assertEquals(SOLO_SAFE, Scene3D.solo.scene, 0.1f)
+        Scene3D.dragSolo(9999f)
+        assertEquals(Scene3D.MIN_CURVES, Scene3D.solo.curves, 0.1f)
+        // La vue avec webcam n'a pas bougé.
+        assertEquals(300f, Scene3D.sizes.scene); assertEquals(Scene3D.DEFAULT_CURVES, Scene3D.curvesDp)
+    }
+
     @Test fun les_poignees_gardent_la_hauteur_totale_et_les_minimums() {
-        Scene3D.sceneDp = 300f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES
+        Scene3D.roomDp = 512f; Scene3D.curvesDp = Scene3D.DEFAULT_CURVES
         Scene3D.dragCam(200f, 50f)
-        assertEquals(250f, Scene3D.camDp); assertEquals(250f, Scene3D.sceneDp)
+        assertEquals(250f, Scene3D.camDp); assertEquals(250f, Scene3D.sizes.scene)
         Scene3D.dragCam(250f, 500f)
-        assertEquals(Scene3D.MIN_SCENE, Scene3D.sceneDp); assertEquals(330f, Scene3D.camDp)
+        assertEquals(Scene3D.MIN_SCENE, Scene3D.sizes.scene); assertEquals(330f, Scene3D.camDp)
         Scene3D.dragCurves(-40f)
-        assertEquals(Scene3D.MIN_SCENE, Scene3D.sceneDp)
+        assertEquals(Scene3D.MIN_SCENE, Scene3D.sizes.scene)
         Scene3D.dragCurves(999f)
         assertEquals(Scene3D.MIN_CURVES, Scene3D.curvesDp)
-        assertTrue(Scene3D.sceneDp + Scene3D.curvesDp + Scene3D.camDp == 500f + Scene3D.DEFAULT_CURVES)
+        assertTrue(Scene3D.sizes.scene + Scene3D.curvesDp + Scene3D.camDp == 500f + Scene3D.DEFAULT_CURVES)
     }
 }

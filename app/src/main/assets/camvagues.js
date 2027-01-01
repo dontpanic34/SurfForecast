@@ -99,7 +99,7 @@
    * Glisser sur l'image : aller à l'instant où la caméra filmait l'endroit voulu (`vise`), le plus proche de l'instant montré.
    * Un endroit est entre deux lectures si elles sont de part et d'autre : on coupe entre les deux. Sinon on sonde plus loin.
    */
-  var vise = null, depart = 0, pose = null, suivi = null, essais = 0, attente = 0;
+  var tenu = false, vise = null, depart = 0, pose = null, suivi = null, essais = 0, attente = 0;
   function borne(p) {                                  // l'endroit voulu reste dans la zone gardée et là où la caméra peut aller
     var v = vue(), c = (v[0] + v[1]) / 2 * IMG, l = (v[1] - v[0]) / 2 * IMG, a = S.a * total + l - c, b = S.b * total - l - c;
     if (a > b) a = b = (a + b) / 2;
@@ -192,7 +192,7 @@
       i.src = src;
     },
     regle: function (on, a, b, z, dx, lire) {
-      var avant = S.on;
+      var avant = S.on; if (on !== avant) tenu = false;
       S = { on: on, a: a, b: b, z: z || 1, dx: dx || 0, lire: lire };
       H.forEach(function (h) { if (V) h.ok = dans(h.p); });
       if (on !== avant) { dehors = 1; vise = null; pose = null; phase = 'direct'; if (video()) { cache(false); direct(); if (!on) phase = 'direct'; } }
@@ -201,7 +201,7 @@
     glisse: function (d) {
       if (!S.on || !R || !video() || x === null || phase === 'perdu') return;
       ecoute();
-      if (phase !== 'main') { if (phase === 'cherche' || phase === 'avance') return; phase = 'main'; depart = x; V.pause(); }
+      if (phase !== 'main' || tenu) { tenu = false; if (phase === 'cherche' || phase === 'avance') return; phase = 'main'; depart = x; V.pause(); }
       var r = V.getBoundingClientRect(), w = Math.min(r.width, r.height * V.videoWidth / V.videoHeight);
       vise = borne(depart - d * innerWidth / S.z / w * IMG); essais = 0; attente = Date.now(); suis();
     },
@@ -212,6 +212,9 @@
       phase = fin() - V.currentTime > DIRECT + 12 ? 'rejoue' : 'direct';
       var p = V.play(); if (p && p.catch) p.catch(function () {});
     },
+    /** La barre de lecture prend la main : plus aucun saut automatique jusqu'à `rends` (ou un glissement). */
+    prends: function () { if (!S.on) return; cache(false); vise = null; pose = null; tenu = true; phase = 'main'; },
+    rends: function () { if (!tenu) return; tenu = false; phase = 'direct'; dehors = 0; reprises = 0; },
     etat: function () {
       if (!video()) return '';
       return phase + ';' + Math.round(Math.max(0, fin() - V.currentTime)) + ';' + (x === null ? '' : ((x + (vue()[0] + vue()[1]) / 2 * IMG) / total).toFixed(3));

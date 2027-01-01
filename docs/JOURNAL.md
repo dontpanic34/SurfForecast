@@ -1,5 +1,236 @@
 # Journal des modifications
 
+## Tout sur un écran, bande plus basse, bouée sur la webcam (1er janvier 2027)
+- La bande vent, houle, marée descend à environ 79 dp, sans rien retirer.
+- Vue Nouveau : la page tient sur un écran sans défiler ; l'image prend la place restante, et sur un écran bas les courbes et la webcam rapetissent (`fitSizes` dans `Scene3D.kt`).
+- Bouée la plus proche en pastille en haut à droite de la webcam (nom, hauteur, période, heure du relevé), avant le numéro de caméra ; rien sans bouée ou si le relevé a plus de 12 heures ; sans webcam, elle n'est mise nulle part. Le point de bouée de la 3D reste.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis (heure de la bouée corrigée pour la compilation Android) ; mesuré sur la version web à 412x870, 412x720 et 360x640, avec une webcam factice et sans, sombre et clair, 2D et Carte. Pas vu : la pastille sur la vraie webcam (Android seul), téléphone, 3D, très grand texte.
+
+## Bande vent, houle, marée sous l'image ; pic retiré (1er janvier 2027)
+- Vue Nouveau : vent, houle et marée sortent de l'image et vont dans une bande à trois colonnes (`SceneBand.kt`), sous la 2D, la 3D et la Carte. Toucher le vent change d'unité, toucher la houle ouvre le détail sur l'image. Les blocs qu'on déplaçait sur la scène n'existent plus (ni « Remettre en place »).
+- Houle secondaire sans « 2nd », en violet, seulement quand elle compte. Marée : coefficient en pastille, chevron à côté de l'heure (haut : pleine mer, bas : basse mer), « dans 4 h 26 », les deux marées suivantes.
+- Lever et coucher : seule la part de jour de la case est dorée, et l'heure du soleil est écrite à sa place (chaque heure au milieu de sa case, comme le curseur).
+- Le pic de houle est retiré de l'encart Motivation ; les planches ne reviennent pas.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis ; vu sur la version web à 412 et 360 px avec vent, rafales et houle secondaire simulés. Pas vu : téléphone, 3D, très grand texte.
+
+## Bretagne : MF-WAM seul pour la houle jusqu'à J+3 (1er janvier 2027)
+- Accord du propriétaire (« Oui intègre »). Aux spots des côtes bretonnes (`isBrittanyCoast` : 113 spots), Surflog prend MF-WAM seul jusqu'à J+3, puis revient à la moyenne ordinaire sur un jour. Même calcul sur la page du spot, les listes et la carte. Ailleurs, le vent et un modèle choisi à la main ne changent pas.
+- Mesure (décembre 2025 à décembre 2026, 4 bouées au large) : erreur à J+1 de 23 cm contre 27, à J+3 de 27 contre 29. Par grosse mer à J+2 et J+3, la moyenne faisait un peu mieux (environ 5 cm).
+- Non vérifié : les bouées sont au large. Dans quelques criques (Trestraou, baie d'Audierne…), MF-WAM annonce jusqu'à 45 % de moins qu'ECMWF par grosse houle (60 jours comparés) ; abri réel ou case de terre, on ne sait pas.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
+## « Modèles » à côté de « Motivation », boutons derrière une languette (1er janvier 2027)
+- Vue Nouveau : « Modèles » passe dans l'encart, à côté de « Motivation » ; la scène 2D et 3D n'a plus que le titre et le meilleur moment.
+- La colonne Réglages / Où surfer / Carnet / Thème disparaît (`CamRail.kt` supprimé). Une languette au bord droit ouvre un encart qui glisse (`ToolDrawer.kt`) ; la webcam gagne la place ; même chose sans webcam. Petite bulle montrée une fois.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis ; vu sur la version web à 412 et 360 px, sombre et clair, spot sans webcam (le site n'affiche pas la webcam sur l'accueil). Pas vu : téléphone, la webcam élargie et la languette à sa hauteur (Android seul), retour d'Android, très grand texte, vue 3D.
+
+## Réglages : les sous-pages dans le style de la refonte (1er janvier 2027)
+- Sources des prévisions (Surflog en résumés, texte au toucher ; « Choisir moi-même » en deux onglets d'échéance), Historique des relevés (retour vers les réglages, fermer), Langue (drapeau et nom), Widget, Application, Comprendre (pages pleines, la flèche remonte d'un cran, le retour de l'accueil revient aux réglages).
+- Textes corrigés d'après le code : AROME HD compte dans le vent ; nuages d'ECMWF ; fiches GFS et GFS Wave (médiane, « Surflog » au lieu d'« Auto ») ; l'historique est gardé 14 jours, un relevé par jour et par spot (la page disait 2 jours).
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
+## Vue Nouveau en thème clair, variante A (1er janvier 2027)
+- Avant : seuls le fond et les favoris étaient clairs, tous les encarts restaient sombres (la scène forçait les couleurs du thème sombre).
+- Maintenant : Motivation (avec le pic), courbe des heures, semaine, boutons latéraux, pastilles et choix de vue suivent la maquette A ; couleurs de note et de vent assombries, légende de la petite bulle comprise. Le thème sombre ne change pas.
+- Couleurs réunies dans `SceneTones.kt`.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue, d78934bc). Vu sur la version web à 412 px (2D et Carte) et 360 px, avec la houle réelle, **vent et ciel simulés**. Pas vu : téléphone, webcam avec sa colonne de boutons, 3D, autres écrans que la vue Nouveau.
+
+## Profil : comparer les niveaux, version A (1er janvier 2027)
+- Codée d'après la maquette validée (choix et retraits : `DECISIONS.md`). `ProfilePage` (`SurferProfileUi.kt`), `LevelLadder` et `LevelPictures` (`LevelQuestionnaireUi.kt`) ; le bouton du questionnaire est fixé en bas par `PreferencesDialog.kt`.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests et compilation (Android, web) réussis (intégration continue sur 5c7eba3) ; vu sur la version web à 412 et 360 px (sombre) avec des prévisions simulées. Pas vu : téléphone, thème clair, grand texte, autres langues.
+
+## Installation neuve : vue Nouveau (1er janvier 2027)
+- Une installation neuve ouvre la vue Nouveau ; une appli déjà installée garde sa vue. Sur `claude/refonte`, pas en APK, pas en ligne. Non essayé sur téléphone.
+
+## Webcam : barre de lecture, Viewsurf d'abord (1er janvier 2027)
+- Toucher l'image ne change plus de caméra (bouton « 1/2 › » et points seulement) ; deux touchers remettent le zoom à 1.
+- Ce qui empêchait de reculer : le cadre de l'accueil prenait tous les touchers ; le direct de Viewsurf n'a ni barre ni pause ; en plein écran, le bandeau houle couvrait la barre des vidéos.
+- Ce que Viewsurf permet (vérifié sur le vrai lecteur, Montalivet) : direct, environ 2 minutes en arrière ; vidéos enregistrées, 60 s, avec l'heure de tournage. Pas plus loin.
+- « Glisse pour regarder la plage » : seulement quand l'endroit filmé est reconnu et que la vidéo suit. La barre prend la main sur « Vagues seulement » jusqu'à « Direct ».
+- « Montalivet Nord » retirée.
+- GoSurf en secours seulement. GoSurf avait renuméroté ses pages : beaucoup montraient une autre plage ou répondaient 404. Adresses corrigées (liste gosurf.fr/list, titres contrôlés). Sans page GoSurf : Messanges, La Torche (plus de webcam), Tarnos (reste Viewsurf). Ajoutés en secours : Seignosse, Saint-Jean-de-Luz, Les Sables-d'Olonne.
+- GoSurf rediffuse souvent les mêmes flux que Viewsurf (même identifiant à Montalivet et à Hossegor) : le secours peut tomber en même temps. Biarritz et Bidart : maintenance chez GoSurf ce jour.
+- En maintenance ou périmés chez Viewsurf ce jour : Biscarrosse Nord et Sud, Morgat, Golf de Moliets (10 novembre), Plage du Rocher à Longeville.
+- Doublons ailleurs : aucun constaté (vues distinctes dans les pages Viewsurf de Mimizan, Saint-Jean-de-Luz, Longeville, Les Sables) ; rien retiré.
+- Site : le bouton ouvre la page Viewsurf elle-même (pas de barre de l'appli, et le site ne sait pas détecter une panne) ; la liste des webcams ne montre GoSurf que sans Viewsurf.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis ; commandes essayées sur le vrai lecteur dans un navigateur d'ordinateur ; barre vue rendue à part. Pas vu : les écrans Android, un téléphone, le passage automatique à GoSurf.
+
+## Surflog : GFS Wave n'est plus lu sur la terre (1er janvier 2027)
+- Accord du propriétaire : « Oui corrige ». Aux 30 spots où la case GFS de 16 km est sur la terre, ou à moitié (`SeaPoints.kt`), Surflog lit maintenant la case voisine, vers le large, comme les sites : page du spot, listes, fenêtre « Modèles », modèles choisis à la main et leur période.
+- Effet mesuré sur la vraie prévision du 1er janvier (taille affichée) : rien pendant 36 h, GFS n'y compte pas ; ensuite, le plus souvent vers le haut. Montalivet +0,06 m en moyenne, +0,10 au plus (2,06 à 2,16 m) ; Le Gurp +0,24 au plus ; Pontaillac et La Grande Côte +0,36 au plus (1,10 à 1,46 m ; 1,21 à 1,57 m) ; Farinole +0,39 au plus ; Urville-Nacqueville +0,41 au plus. Deux baissent par moments : Sines -0,22, Grisgione -0,21.
+- Les 502 autres spots ne changent pas : les valeurs figées d'`AutoInchangeTest` n'ont pas bougé. Nouveau test : la page et les listes de Montalivet donnent ce que donnerait une bonne case.
+- Une demande de plus par relevé de liste qui contient un de ces spots ; aucune sur la page du spot.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
+## Bug de l'audit 1029 : deux fenêtres superposées (1er janvier 2027)
+- En vue Classique, écran défilé, « Modèles » n'affichait rien puis surgissait sur les Réglages. Corrigé (`MainScreen.kt`), sur `claude/refonte`, pas en APK, pas en ligne.
+
+## Formulaire de planche, version A à curseurs (1er janvier 2027)
+- Ajout et modification, d'après la planche A de `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, section 2 du LISEZMOI) : champs au style de la refonte, huit types en deux rangées de quatre (deux par rangée en très grand texte), les trois curseurs dans une carte, volume et verdict fixés au-dessus de « Annuler » et « Ajouter » / « Enregistrer ».
+- Mêmes champs, mêmes calculs. La phrase « Saisis-le tel qu'il est inscrit sur la planche… » passe derrière le « i ». Le champ du volume ouvre le clavier à chiffres.
+- Code : `BoardForm.kt` (nouveau), `QuiverUi.kt` ; test `BoardDraftTest`.
+- Écran étroit (360 px) : les noms des types sont un peu plus petits, « Shortboard » était coupé (`PuceRefonte` accepte une taille).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Intégration continue réussie (9f126ed). Vu sur la version web à 412 et 360 px avec de fausses prévisions : ajout, modification, « i ». Pas vu : téléphone, curseurs glissés au doigt, clavier ouvert sur le formulaire, très grand texte, thème clair.
+
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation web réussie. Pas vu : téléphone, clavier ouvert sur le formulaire.
+
+## Vue « Carte », pic dans l'encart Motivation, planche la plus surfée (1er janvier 2027)
+- Vue Nouveau : « Carte » à côté de 2D et 3D (`SceneMap.kt`). Titre « Montalivet à 9 h », hauteur de mer colorée et contours, photos de terre embarquées, point jaune ; déplacement et zoom au doigt ; l'heure suit l'appli. Elle lit les fichiers communs de la branche `carte` (hauteur de mer totale, comme « Où surfer ? ») : aucun appel de grille depuis le téléphone. Toucher le favori ouvert recentre.
+- Encart Motivation : « Pic 4,6 m auj. 16 h » à la place des planches ; le toucher règle le jour et l'heure. Pic = la plus grosse taille au bord atteinte après une montée, sur 7 jours. Sur écran étroit ou grand texte, il passe en une ligne sous la phrase.
+- Plus aucune suggestion de planche : les trois planches de l'encart, la « Planche du jour » (calcul, carte de la semaine, carte de la marée, textes) et les deux phrases qui en parlaient.
+- Carnet : ligne « Planche la plus surfée · Xero · 12 sessions sur 20 », sur toutes les sessions.
+- Tests : `NouveauVueTest` (pic, son libellé, planche la plus surfée, cadrage de la carte) ; `BoardOfTheDayTest` supprimé avec le code qu'il testait.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px (sombre), vent et marée simulés, houle et carte réelles. Compilation Android et web et tests réussis (`build-kmp.yml`). Pas vu : téléphone, gestes à deux doigts, fluidité, vue 3D à côté de la carte (Android seul), thème clair, très grand texte, spot avec webcam sur la carte.
+
+## Réglage « Modèle » : « Surflog » et une explication sous chaque nom (1er janvier 2027)
+- Demande du propriétaire : « Pour notre modèle auto c'est nul je veux Surflog petite description consensus etc , chaque autres apps on doit savoir en mini description comment c'est calculé pas plus de 2 lignes ».
+- « Auto (conseillé) » devient « Surflog », ici et dans « Sources des prévisions ». Le calcul ne change pas ; le code dit toujours Auto.
+- Sous chaque nom, deux lignes au plus : ce que le site fait, seulement ce qui est établi (`docs/MODELES_PAR_SITE.md`, branche `claude/elegant-franklin-gjwm1y`). Surf-Forecast : « pas confirmé ». Surf-report : ne dit rien pour ses fiches de spot.
+- L'encart du bas garde Houle et Vent, et la phrase quand l'appli lit autre chose que le site. Yadusurf : Previmer a fermé en 2016, sa suite MARC (Ifremer) est en panne ; il affiche GFS Wave, l'appli aussi.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 360 et 412 px. Pas vu : téléphone, très grand texte.
+
+## Réglage « Modèle » : l'appli suit le site qu'on consulte d'habitude (1er janvier 2027)
+- Réglages, Plus de réglages, « Modèle » : « Auto (conseillé) » en tête et par défaut, puis huit sites (Surfline, Surf-Forecast, Yadusurf, Windguru, Windy, Allosurf, Surf-report, Lacanau Surf Info). Logo et nom dans la liste ; en bas, l'encart du choix : houle, vent, une phrase. Référence : `docs/refonte-suite/modeles-habitude/maquette-validee.html` (branche `claude/elegant-franklin-gjwm1y`).
+- Le choix s'applique en quittant la page (un seul rechargement) et partout : page du spot, favoris, listes, secteurs, « Où surfer ? » et sa carte, note, étoiles, widget. La taille au bord garde son calcul.
+- Fonctionnement (`ForecastSites.kt`) : Auto est calculé comme avant, puis la houle et le vent du site passent par-dessus, heure par heure. Un modèle absent, troué ou fini laisse la place au suivant, puis à Auto, avec un fondu de 12 h (houle) et 6 h (vent).
+- Nouveau : vent d'un seul modèle (rafales du même modèle, ressenti comme avant), période du même modèle, trois vents à la suite pour Yadusurf, ECMWF 9 km (`ecmwf_ifs`), GFS Wave 25 km (`ncep_gfswave025`).
+- Point de mer (`SeaPoints.kt`, `scripts/modeles/points_de_mer.py`) : près de la côte, la case de GFS Wave est parfois sur la terre, ou à moitié (Montalivet, tempête du 1er janvier : 2,1 m contre 6,3 m dans la case voisine ; Lacanau en 25 km : zéro). Pour 30 spots (16 km) et 168 spots (25 km) sur 532, un site lit la case voisine, vers le large. Auto n'est pas touché.
+- Un changement de modèle vide les relevés gardés en mémoire, et un relevé parti avec l'ancien choix n'est plus enregistré.
+- GEFS (Surf-Forecast) : chez Open-Meteo, les 31 séries de `ncep_gefswave025` sont **vides**. Fichier commun préparé à la place (`scripts/gefs/gefs.py`, `.github/workflows/gefs.yml`, `GefsFile.kt`), **non activé**. En attendant : GFS Wave 25 km, et l'encart le dit.
+- Previmer (Yadusurf) : pas de source trouvée. En attendant : WaveWatch III, et l'encart le dit. À brancher dans `ForecastSite.YADUSURF` et `SurfRepository.fetchSiteWave`.
+- Logos embarqués (`composeResources/drawable/logo_*.png`, 29 Ko en tout) : en retirer un laisse le nom seul.
+- Tests : `AutoInchangeTest` (chiffres et demandes d'Auto figés sur le code d'avant : identiques), `ModeleSiteTest` (liste = page du spot pour les huit sites, modèle absent, troué ou arrêté, lecture du fichier GEFS).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. 382 tests réussis. Vu sur la version web à 412 px (sombre) avec la houle réelle et le vent réel des mêmes modèles, lu dans les fichiers publics d'Open-Meteo (quota du jour épuisé) ; icônes du ciel déduites des nuages, marées estimées. Montalivet à 15 h : Auto 4,5 m et 77 km/h, Windguru 4,7 m et 66, Windy 4,8 m et 61 ; même taille dans l'en-tête. Pas vu : téléphone, widget, thème clair, listes des secteurs.
+
+## Petites bulles refaites : légende des couleurs, trait et curseur (1er janvier 2027)
+- Vue Nouveau : un trait part de la légende et pose un curseur sur le liseré de la houle. Vue Classique : la visite en trois bulles disparaît, remplacée par la même bulle, curseur sur le trait de couleur du jour. Carte d'un secteur : icônes « Top » et « Favori », puis la légende.
+- Ce qui disparaît en plus : les bulles « Étoiles et couleurs », « Régler, plier, déplacer » et « Noter une session » de la vue Classique (`CoachMarks.kt` ne garde que les astuces du journal).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 px (sombre, clair, très grand texte), vent et ciel simulés. Pas vu : téléphone, lecteur d'écran.
+
+## « Où surfer ? » : vraie houle et heure du relevé (1er janvier 2027)
+- La tâche « Carte de houle » tourne sur `main` (quatre fois par jour) ; l'appli lit la branche `carte`. L'exemple embarqué et son script sont retirés.
+- Au-dessus des boutons : « Update : 9h47 » (« hier » devant si le relevé date de la veille).
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
+## Petites bulles à la place de la visite guidée (1er janvier 2027)
+- Composant commun `PageHint.kt` : `Modifier.hintAnchor(page)` sur l'élément expliqué, `PageHint(page, texte, ready)` en dernier dans le Box de la page. Une fois par page (`hint_<page>_v1`), 600 ms après le chargement, fermée au premier toucher, annoncée au lecteur d'écran, même habillage que les anciennes bulles.
+- Vue Nouveau : « Les couleurs suivent ton niveau. », près de la bande de la semaine.
+- Ce qui disparaît : la visite en cinq bulles (« Tes spots », « La webcam », « La scène », « La semaine », « Le carnet »), avec le fond assombri, « Passer », les points et « Suivant » ; le bouton « Visite guidée » des Réglages (les deux affichages). La visite de la vue Classique reste à la première venue, mais ne se relance plus. Les explications de Réglages, Aide, ne changent pas.
+- Les trois pages ont leur bulle (secteur et « Où surfer ? » ajoutées par leurs sessions). À savoir : une installation neuve ouvre l'affichage Classique, qui garde sa visite en trois bulles ; la bulle de la vue Nouveau ne se voit qu'en passant sur Nouveau.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Intégration continue réussie (4d0db098). Vu sur la version web à 412 px (sombre, clair, très grand texte) avec la houle réelle, vent et ciel simulés. Pas vu : téléphone, lecteur d'écran.
+
+## Carte des secteurs : le choix du spot, dessin E (1er janvier 2027)
+- Validée par le propriétaire (« je valide le où surfer ainsi que le choix du spot »). Référence : `docs/refonte-suite/carte-regions/` (branche `claude/elegant-franklin-gjwm1y`, commit 1a2b6cd).
+- Gironde, Landes, Pays basque : la tuile ouvre la carte d'un des sept secteurs (Nord-Médoc, Sud-Médoc, Le Bassin, Nord-Landes, Sud-Landes, Le BAB, Sud Pays basque). Les autres régions gardent leur carte.
+- Carte IGN en direct, mer unie (`scripts/carte/contours_mer.py` → `mer.bin`, 78 Ko), points à la couleur de la note, losange (meilleur du secteur), étoile (favori), anneau (choisi), groupes à moins de 25 dp en vue large, noms collés aux points dès le niveau 12, toucher un spot zoome à 13,3.
+- Feuille à trois hauteurs, « Dans le secteur … », Tous / Top / Favoris, une ligne par spot ; la carte suit la liste qu'on fait défiler. Second toucher sur un spot (liste ou carte) : ses prévisions, directement. Chevron : fiche (taille, note, vent, « Voir les prévisions », favori).
+- Petite bulle à la première ouverture (`PageHint`, sur la feuille) : « Losange : le meilleur. Étoile : ton favori. Les couleurs suivent ton niveau. » Vue sur la version web à 412 px ; tests web repassés.
+- Fichiers : `SurfSectors.kt` (secteurs, `openSector(id)`), `SpotNames.kt` (`spotLabel`), `SectorMap*.kt`, `SectorPage.kt`, `SectorSea.kt`, `SectorMapTest.kt`.
+- Plus de parenthèses dans les noms affichés (favoris et carnet compris) ; les noms enregistrés ne changent pas.
+- Ce qui disparaît pour ces trois régions : la longue carte à faire glisser avec, pour chaque spot, nom, vent, vague dessinée et hauteur ; l'étoile à toucher sur la carte (elle est dans la fiche) ; l'en-tête avec le nom de la région et le retour ; l'ouverture d'un spot en un seul toucher (toucher choisit et zoome, puis second toucher), premier lancement compris.
+- Appels Open-Meteo : seuls le secteur ouvert et les favoris (2 jours, gardés 30 min ; un secteur seulement traversé en glissant n'est pas demandé). Poids estimé, favoris en plus (environ 6 chacun au plus) : Nord-Médoc 42, Sud-Médoc 36, Le Bassin 53, Nord-Landes 69, Sud-Landes 103, Le BAB 82, Sud Pays basque 75. La page « Spots » garde son relevé de 4 spots par tuile.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue) ; vu sur la version web à 412 et 360 px avec la houle réelle, **vent et ciel simulés** (quota Open-Meteo de la machine épuisé). Pas vu : téléphone, geste à deux doigts, glissement au doigt de la liste, thème clair, jour avec un meilleur spot (losange).
+
+## « Où surfer ? » devient une carte de houle (1er janvier 2027)
+- Nouvel écran (`WhereMap*.kt`, `SeaGrid.kt`) à la place de `WhereToSurfDialog` et `WhereToSurfMap`, retirés. Ce qui disparaît et les choix : `DECISIONS.md`.
+- Le chevron d'un secteur d'Aquitaine ouvre la carte du secteur (`openSector`) ; ailleurs, le zoom x3.
+- Spots : mêmes chiffres, étoiles et vent que le reste de l'appli, chargés selon ce qui est à l'écran (30 minutes de cache), avec le vent ICON en plus pour le choix du modèle (hors de la moyenne).
+- Fichiers de houle : `scripts/carte/carte.py` et `carte-houle.yml`, écrits, **pas activés** ; l'appli lit un exemple embarqué. Poids ajouté à l’appli : environ 4,3 Mo (photos et exemple).
+- Retiré avec l'ancien écran : le code mort de la page Semaine (`weekExtras`, `weekStarsHolder`).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 et 360 px avec de fausses prévisions. Pas vu : téléphone, pincement au doigt.
+- `carte.py` essayé en entier le 1er janvier avec la vraie mer et un vent simulé (quota du jour épuisé) : huit fichiers de 93 à 139 Ko (41 à 55 Ko une fois compressés), relus par l'appli.
+- Petite bulle d'aide à la première ouverture (`PageHint`).
+- Arrivée de la houle dans l'encart d'une zone de mer (`SwellArrival.kt`), pour les houles affichées à 12 s et plus. Comparée aux modèles sur 7 points du large et 5 spots (15 novembre au 8 janvier, ECMWF et MF-WAM) : sur 164 pics de houle, 57 % à moins de 6 h et 87 % à moins de 12 h du pic prévu à la côte. Le 1er janvier, deux cas vus dans l'appli pour Lacanau : annoncé mer. 9 h, palier de hauteur prévu mer. de 6 à 18 h ; annoncé sam. 0 h, période au plus haut ven. 21 h mais hauteur dès 15 à 18 h. Même état que la ligne suivante.
+- En-tête réduit à une ligne (modèle et ce qu'il est) à la place du nom du lieu : 28 points de hauteur rendus à la carte. Sur `claude/refonte`, pas en APK, pas en ligne ; vu sur la version web à 412 et 360 px.
+- Fluidité : calcul d'une heure de houle en 3 ms environ sur ordinateur. La lecture tourne à 17 images par seconde dans le navigateur d'essai, sans carte graphique : à juger sur téléphone.
+
+## Favoris en haut : les conditions de maintenant (1er janvier 2027)
+- Sous le nom de chaque favori, l'heure en cours remplace « ce soir » (20 h), à la demande du propriétaire.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
+## La même taille au bord partout (1er janvier 2027)
+- Taille au bord sur : favoris en haut, page Spots (lignes, pics, gestion des favoris), tuiles et carte de région, « Où surfer ? », carnet (liste, bilan, saisie, comparaison), historique des prévisions, « Tu as surfé ? », phrases du jour et de la nuit, explorateur des modèles, page des sources, ligne horaire, bande webcam, encart « Maintenant », « Ce que ça donne au bord », widget Android. Aucune notification ne montre de taille.
+- « Large X m » : seulement sur la page de la vue, sous la taille au bord (Nouveau et Classique, dont l'encart « Maintenant »).
+- Spot sans part sûre : chiffre du large avec le petit mot « large ». Une tuile de région ne mélange jamais les deux sortes. Widget : pas de mot « large ».
+- Carnet : colonne `shoreHeight` en plus (base en version 7), vide pour les anciennes sessions, qui gardent leur chiffre marqué « large ». La valeur du large ne change pas.
+- Pour que le chiffre soit le même, les listes et « Où surfer ? » demandent maintenant les mêmes modèles de houle que l'accueil, et chaque spot a sa propre houle. Open-Meteo : nombre d'appels inchangé, aucun champ nouveau ; mais l'appel de houle des listes pèse environ trois fois plus (trois modèles), et des spots à moins de 3 km comptent chacun comme un point.
+- Restent sur la houle du large : les notes, les fiches du banc.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 px (Nouveau et Classique). Pas vu : widget, migration de la base sur un appareil, téléphone.
+
+## Tempête : la mer totale quand la houle seule s'effondre (1er janvier 2027)
+- Défaut : le modèle de Météo-France range presque toute la mer de tempête en « mer du vent ». Montalivet, 1er janvier, 12 h UTC : houle 0,72 m pour 4,76 m de mer ; « Large » et les notes s'effondraient. Corrigé dans la prévision, le jour passé, la carte, la page Spots et « Où surfer ? » (règle : `DECISIONS.md`).
+- Ce jour-là, MF-WAM passe à 3,44 m à 6 h (au lieu de 2,68), 4,76 à 12 h (au lieu de 0,72) ; 18 h ne change pas (4,74). À l'écran, c'est la moyenne avec ECMWF, qui donnait déjà la mer totale (6,7 m à 12 h) : 5,7 m au lieu de 3,7.
+- Mesuré sur MF-WAM, d'octobre 2025 au 3 janvier 2027, 12 spots, 132 480 heures : 3 376 changent de plus de 10 cm (2,5 %), dont 95 % avec au moins 3 m de mer totale ; écart médian 0,86 m. **Zéro changement sur les 108 324 heures sous 2 m.** Surtout La Torche (883 h), Lacanau (755), Crozon (481), Hossegor (401), Quiberon (368), Biarritz (242), Montalivet (196) ; Siouville 14, Leucate 21, Palavas 15, Marseille et Cannes 0 (mer courte).
+- Bouées, du 11 octobre au 29 décembre, heures corrigées seulement, écart moyen avec la hauteur mesurée : Cap Ferret 1,07 → 0,55 m (126 h), Pierres Noires 0,98 → 0,56 m (226 h), Saint-Jean-de-Luz 0,29 → 0,34 m (28 h, un peu moins bon). Aux deux premières, on passe d'une sous-estimation à une légère surestimation (+0,2 et +0,4 m).
+- À savoir : la montée d'une tempête se voit maintenant, donc plus d'heures varient de plus de 0,7 m (42 → 99 sur les 12 spots). Il reste 71 heures de mer de 3 m et plus, à houle inférieure à la moitié, corrigées de moins de moitié (mer du vent courte).
+- GFS Wave écrit 0° quand il ne voit pas de houle (21 % des heures) : ce faux plein nord ne compte plus, on prend la direction de la mer totale. Cela peut changer un peu la direction moyenne au-delà de 36 h, même un jour ordinaire ; les hauteurs ne bougent pas.
+- Taille au bord : calcul inchangé, mais il lit la période affichée ; sur les heures corrigées elle bouge de 0 à 3 % en général (18 % au pire).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests avec les valeurs du 1er janvier et un jour de clapot ; compilation (Android, web) et tests réussis (intégration continue). Notes non mesurées sur les archives, rien vu à l'écran.
+
+## Vent de la carte, de la page Spots et de « Où surfer ? » (1er janvier 2027)
+- Même calcul que l'accueil : médiane des cinq modèles, chiffre « ressenti ». Pour les favoris, la région ouverte, « Mes pics » et « Où surfer ? » (une demande de plus par lot de 25 points).
+- Les tuiles des régions et la recherche gardent un seul modèle (quota d'Open-Meteo) : leur chiffre peut différer. La sous-estimation par fort vent de mer n'est pas traitée.
+- Page des sources : le texte périmé « Moyenne de ECMWF et de GFS » est corrigé.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis ; vu sur la version web avec les vraies prévisions (carte de Gironde : Montalivet 45 km/h, comme l'accueil).
+
+## Taille au bord, spot par spot (1er janvier 2027)
+- Maquette A : « Au bord » en grand, « Large X m » en petit. Chaque spot a sa part de la houle du large, calée sur WAVEWATCH III (Météo-France, Shom), la même toute la semaine. Plus de multiplicateur par type de spot.
+- 265 spots concernés ; les spots à part incertaine gardent l'affichage d'avant. Spots derrière une digue : « Abri du port non compté ». À partir de J+4 : « ≈ ».
+- Les notes et leurs seuils ne changent pas (houle du large).
+- Pas encore alignés, ils montrent toujours la houle du large : tuiles et carte des régions, lignes de la page Spots et favoris, « Où surfer ? », explorateur des modèles, carnet et historique, phrase « houle qui baisse de … à … » de l'accueil.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation et tests réussis ; vu sur la version web à Montalivet (3,6 m au bord, 4,0 m au large). Pas vu à l'écran : « ≈ », note de digue, vue Nouveau, téléphone.
+
+## Dix doublons retirés (31 décembre 2026)
+- France : 403 → 393 spots. Retirés, avec l'accord du propriétaire : Lacanau Sud, La Garonne, L'Horizon, Biscarrosse Plage Nord, Biscarrosse Plage Sud, Cap de l'Homy, La Lette Blanche, Soustons Plage, Les Allassins, Les Conches. Voisin gardé pour chacun : `docs/SPOTS_AJOUTES.md`.
+- Tous dataient du jour même, jamais publiés. Un favori sur un de ces noms n'est plus trouvé : l'appli montre alors le premier spot de la liste (code relu, test ajouté pour la recherche du nom).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue).
+
+## Positions et orientations des spots de France corrigées (31 décembre 2026)
+- Demande du propriétaire. Les 403 spots mesurés sur le trait de côte de l'IGN et regardés sur la photo aérienne : 98 déplacés, 109 orientations changées. Angles recoupés avec les mesures de la session du tri (`expositions.csv`). Tableaux, méthode et cas incertains : `docs/SPOTS_AJOUTES.md` ; mesure à relancer avec `scripts/spots/mesure.py`.
+- La Sud : 288 m plus au sud-ouest, sur la plage face à la Fédération française de surf, au nord de la digue ; 285° → 290°. Notre Dame : entre La Sud et la digue, 270° → 290°. Capbreton : sur le sable (203 m), 300° → 285° (mesuré 287°).
+- Plus gros déplacements : Les Dunes (6,2 km, à Brétignolles), Hourtin (4,3 km, à Hourtin-Plage), Siouville (2,6 km), Sainte-Barbe (Morbihan), Tronoën, Dieppe, L'Amélie. Plus gros angles : La Napoule, Pors Théolen, Lesconil, La Mine, Kersiguénou, Dieppe, Wimereux, Renécros.
+- Vues du ciel en 3D : 17 photos refaites pour suivre le nouvel angle (Le Verdon, Soulac, L'Amélie, Le Gurp, Hourtin, Le Cap Ferret, La Salie, Moliets, Seignosse, Capbreton, Biarritz, Hendaye, Jard-sur-Mer, La Tranche-sur-Mer, Gâvres, Morgat, Porspoder), avec l'IGN seul (`ign_seul.py`). Porspoder montre toujours le bourg.
+- Inchangé : noms, nombre de spots, favoris, webcams, sessions, et l'orientation réglée à la main, qui passe toujours avant celle du catalogue. Les marées, la prévision et « Où surfer ? » suivent la nouvelle position ; un pic personnel suit l'angle du spot du catalogue le plus proche.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Photos 3D contrôlées à plat, pas dans l'appli.
+
+## Spot sans webcam, vue Nouveau (31 décembre 2026)
+- Maquette A2 (`docs/refonte-suite/sans-webcam/maquette-2.png`, branche des documents) : les quatre boutons (Réglages, Où surfer, Carnet, Thème) sont posés à droite sur la scène, plus dans l'en-tête ; « Vue large », « 2D » et « © IGN » se décalent à leur gauche.
+- La scène est nettement plus basse (69 % de sa hauteur, 275 au lieu de 398 sur la maquette) ; la courbe des heures prend 45 % de la place gagnée, celle de la semaine 55 %. Les chiffres gardent leur taille.
+- La poignée au-dessus des heures marche toujours ; sa position est gardée à part de celle de la vue avec webcam, qui ne change pas. Vaut aussi quand la webcam est masquée dans les réglages.
+- Petit écran : la scène prend un peu de place aux deux courbes, et la poignée s'arrête avant que les boutons couvrent la marée.
+- Gardé comme avant, la maquette étant une illustration : l'échelle de la courbe de la semaine (elle part de zéro) et le contenu des encarts.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue), pour les trois points du jour. Vu sur la version web avec des prévisions factices : sombre, clair, poignée tirée, petit écran, bouton Thème ; la vue avec webcam et les boutons « Vue » et « 2D » sur des fonds simulés. Pas vu : téléphone, vraie 3D et vraie webcam dans l'appli.
+- Vu au passage, pas touché (existait avant) : quand le curseur est sur l'heure en cours et que la houle est haute, « Now » et la hauteur s'écrivent l'un sur l'autre.
+
+## Parapluie en 2D et nouveau tirage à chaque affichage (31 décembre 2026)
+- Vue 2D : dès qu'il pleut (même si ça surfe), quelqu'un sous un parapluie, une des six poses au hasard, à la place de l'ancienne image. Seule la tempête (rafales de 90 km/h et plus) laisse la plage vide.
+- Les personnages, les nuages et la pose sont retirés au sort à chaque affichage : autre heure, autre spot, passage en 2D, retour dans l'appli.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Parapluie et pluie « Fine » vus ensemble dans un navigateur, pas sur téléphone.
+
+## Pluie « Fine », en 3D et en 2D (31 décembre 2026)
+- Gouttes rares, pâles et lentes, qui s'effacent vers la plage, à la place des averses rapides et denses (maquettes validées par le propriétaire).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu dans un navigateur, pas sur téléphone.
+
+## Maquette : carte de région compacte (31 décembre 2026)
+- `docs/maquettes/carte-compacte.html` (image `carte-compacte.png`), sur les Landes : pastilles « hauteur (couleur de la note) + nom » des deux côtés de la côte, pics serrés groupés en une pastille qui zoome, vent écrit une fois en haut, appui long pour le favori. Chiffres inventés.
+- État : maquette en attente du « go », rien dans l'appli.
+
+## Toute la liste des spots de France (31 décembre 2026)
+- 276 spots ajoutés (France : 127 → 403). Aucun spot retiré, renommé ni déplacé ; favoris, sessions et réglages gardés. Détail par région, orientations douteuses et doublons non ajoutés : `docs/SPOTS_AJOUTES.md`.
+- Tuiles : « Finistère » devient Sud et Nord ; « Normandie & Nord » devient Normandie et Hauts-de-France ; « Méditerranée » devient Languedoc-Roussillon, Provence, Côte d'Azur et Corse ; nouvelle : Ille-et-Vilaine.
+- Quota des prévisions : la page « Spots » ne demande plus tous les spots du pays. Une tuile lit 4 spots répartis (ses vagues mini et maxi et son vent viennent de ceux-là), la carte d'une région charge les siens à son ouverture, la recherche 40 au plus, et les spots à moins de 3 km partagent le même appel.
+- Ne suit pas : la carte d'une région chargée se lit comme une liste, pas comme une carte. L'échelle se cale sur le nom le plus long, les points tiennent dans environ 40 points de large et les traits se rejoignent (Landes 39, Finistère Sud 36, Pays basque 35, Corse 30). À redessiner sur maquette.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Rien vu dans l'appli : la mise en page des cartes a été contrôlée sur une simulation.
+
+## Tous les spots français disponibles (31 décembre 2026)
+- 86 spots ajoutés (France : 41 → 127) : les 70 de la liste qui avaient une position, plus 16 des 49 situés sur un objet IGN. 33 restent sans position. Aucun spot retiré, renommé ni déplacé ; « Capbreton » inchangé ; favoris, sessions et réglages gardés (retrouvés par le nom). Détail, positions approchées et orientations à vérifier : `docs/SPOTS_AJOUTES.md`.
+- Orientations : limite terre-mer de l'IGN (1,2 km et 2,5 km), contrôlées sur la photo aérienne ; 18 lues sur la photo.
+- Tuiles : la « Bretagne » devient Morbihan et Finistère ; nouvelles : Charente-Maritime, Loire-Atlantique, Côtes-d'Armor, Manche, Normandie & Nord, Méditerranée.
+- Pour tenir avec ce nombre : carte d'une région qui s'allonge et glisse quand les noms ne tiennent pas ; page « Spots » chargée par lots de 25 ; « Où surfer ? » ne garde que des spots à 4 km au moins les uns des autres ; les pics de Hossegor, Seignosse, Anglet, Capbreton et Tarnos ont le type « bancs marqués » comme leur ville.
+- Sans rien pour les nouveaux spots : webcam, vue du ciel en 3D (pas de photo).
+- La vérification lancée à la main compile l'appli Android sans fabriquer d'APK.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis (intégration continue). Rien vu à l'écran (ni la carte des Landes allongée) : téléchargement de la version web refusé par le réseau de la session.
+
 ## Refonte graphique : lots 4, 5 et 6 réunis (31 décembre 2026)
 - En-tête : les 3 favoris avec les conditions de ce soir (lot 5) et un « + » par place libre (lot 4). Seuls les 3 premiers favoris sont lus : les 4e et 5e gardés en mémoire n'y remontent pas.
 - La vérification lancée à la main (`build-kmp.yml`) ne fabrique plus d'APK signée : elle ne le fait que sur `web` et `unified`.
@@ -106,6 +337,7 @@
 - La note prévue était bien enregistrée avec chaque session, mais la requête qui relit les sessions oubliait cette colonne : « Prévu … · Vécu … » n'apparaissait jamais dans l'historique Android. La colonne est ajoutée à la lecture (`SessionLogDao.kt`).
 - La base ne change pas : rien à convertir, rien n'est effacé. Les sessions notées depuis que la note prévue est enregistrée la retrouvent ; les plus anciennes n'en ont pas et restent sans.
 - Un test vérifie que chaque colonne enregistrée est relue.
+
 ## 31 décembre : huit spots replacés sur leur plage
 
 État : codé, pas publié (ni APK, ni site). Compilation et tests passent. Pas vu sur téléphone. Emplacements validés par le propriétaire.
@@ -920,4 +1152,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - La 2D est une **image fixe**, sans animation ni réseau (`app/src/main/assets/estampe`, `Print2DView.kt`, 5,4 Mo) ; la même heure du même spot donne toujours la même image. L'encart étant plus haut que le dessin, du sable est ajouté dessous (les chiffres s'y posent) et le reste en ciel. Une seule personne par côté du pic.
 - Règles dans `PrintScene.kt` (testées, `PrintSceneTest`) : taille au déferlement par demi-mètre, plate sous 0,4 m de houle comme la phrase ; plan d'eau d'après le vent ressenti et l'orientation (fort à partir de 25 km/h offshore, 28 km/h sinon ; sous 5 km/h, mer lisse) ; ciel d'après la météo, le lever et le coucher (soleil dans la mer seulement pour une plage tournée vers l'ouest) ; personnage d'après la note, donc le niveau et la motivation : à l'eau dès « Correct », filme si trop gros, cerf-volant si trop de vent, balade sinon, parapluie s'il pleut, étoiles la nuit, personne en tempête (rafales de 90 km/h). Baigneurs : plat, beau, moins de 20 km/h et eau à 18 °C ou plus (température inconnue : personne).
 - La neige n'a pas de dessin : ciel couvert. Reste à recevoir : le parapluie sans planche. Images fabriquées par `docs/maquettes/estampe/outils/appli.py` (branche des documents).
-- 1er janvier 2027 : APK demandé par le propriétaire avec la vue actuelle et seulement les nouveaux spots (France 393, positions et orientations corrigées sur l'IGN). Branche unified ; rien d'autre de claude/refonte (bouée, pluie, parapluie, spot sans webcam restent à part).
+- Bouée la plus proche dans la vue du ciel (validée par le propriétaire) : codée, compilée et testée. Pas en APK.

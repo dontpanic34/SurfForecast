@@ -21,6 +21,9 @@ data class CamWaves(val on: Boolean = false, val from: Float = 0.10f, val to: Fl
             return CamWaves(p[0] == "1", from, to)
         }
 
+        /** Vrai quand glisser sur l'image promène vraiment sur la plage : l'endroit filmé est reconnu et la vidéo suit. */
+        fun canSlide(phase: String, position: String): Boolean = position.isNotEmpty() && phase in listOf("direct", "rejoue", "verifie", "main")
+
         /** Ce que répond `CamVagues.etat()` : phase, retard en secondes, endroit filmé. */
         fun label(phase: String, delaySeconds: Int): String = when (phase) {
             "rejoue", "main" -> "Vagues · il y a $delaySeconds s"

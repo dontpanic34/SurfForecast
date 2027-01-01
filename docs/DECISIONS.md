@@ -1,5 +1,93 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : tout sur un écran, bouée sur la webcam
+- La vue Nouveau tient sur un écran, sans défiler, en 2D, 3D et Carte ; c'est l'image qui prend la place restante.
+- La bouée la plus proche s'écrit en pastille sur la webcam.
+- Choix de l'assistant, à confirmer : relevé de plus de 12 heures masqué ; sans webcam, pas de pastille ; sur un écran bas, webcam et courbes rapetissent aussi.
+
+## 1er janvier 2027 : bande sous l'image, plus de pic
+- Le pic de houle est retiré (« Donc oui, on continue de retirer, le pic. ») ; cela remplace ce qui a été décidé le même jour sur le pic dans Motivation. Les planches ne reviennent pas.
+- Bande sous l'image d'après `docs/refonte-suite/bande-sous-image/` (branche des documents), chevron de marée à côté de l'heure (« Oui code avec le chevron à côté »).
+- Choix de l'assistant, à confirmer : la bande est sous la Carte comme sous la 2D et la 3D ; quand la taille au bord est connue, la colonne s'intitule « Au bord » et garde la taille au large ; le détail de la houle s'ouvre toujours sur l'image.
+
+## 1er janvier 2027 : « Modèles » dans l'encart, les boutons derrière une languette
+- Validé par le propriétaire (maquettes `docs/refonte-suite/vue-3d/` et `encart-boutons/`, variante C, branche des documents) : « Oui code les deux ». « Modèles » est à côté de « Motivation » et n'est plus sur la scène ; Réglages, Où surfer, Carnet et Thème sont dans un encart qui glisse depuis le bord droit, ouvert par une languette à la hauteur de la webcam, au même endroit sans webcam ; la webcam prend la largeur libérée ; toucher ailleurs referme ; bulle montrée une fois : « Tout est ici : réglages, où surfer, carnet et thème. »
+- Choix de l'assistant, à confirmer : la bulle des outils arrive à l'ouverture qui suit celle des couleurs (une seule bulle à la fois) ; le retour d'Android referme l'encart ; le point orange de « Où surfer » se voit aussi sur la languette ; en thème clair, l'encart prend les couleurs claires.
+
+## 1er janvier 2027 : sous-pages des réglages, variante B pour les sources
+- Validé par le propriétaire : « Oui code avec les résumés ». Maquette : `claude/nuit-ecrans`, `docs/refonte-suite/ecrans-restants/` (section 3 du LISEZMOI).
+- Sources, Surflog : un résumé par ligne, le texte entier au toucher. Le titre « Sources des prévisions » reprend le nom de la ligne qui y mène.
+- Pages pleines pour Langue, Widget, Application, Historique des relevés et Comprendre ; le titre de section répété est retiré (Widget, Application).
+- Deux résumés de la maquette étaient faux et ont été corrigés : AROME HD n'est pas « en coulisses » (son vent entre dans la médiane aujourd'hui et demain) ; les nuages viennent d'ECMWF, pas de Météo-France.
+
+## 1er janvier 2027 : vue Nouveau en thème clair
+- Validé par le propriétaire (« Theme A ») : la variante A « Brume marine » de `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`, capture `clair-a`). La variante B (blanc et bleu pâle) est écartée.
+- Les chiffres posés sur l'image restent blancs avec une ombre ; les couleurs de note et de vent sont assombries.
+- Choix de l'assistant, à confirmer : cinq verts et rouges distincts sont gardés pour la légende (la maquette n'en montrait que quatre) ; le vent garde ses trois couleurs (jaune, orange, rouge), assombries, sans le vert dessiné sur la maquette ; le choix « 2D / 3D / Carte » et la pastille « Modèles » sont blancs sur l'image ; la carte et les petites bulles posées sur l'image (bouée, détail de la houle) restent sombres.
+
+## 1er janvier 2027 : profil, comparaison des niveaux (version A)
+- Validé par le propriétaire : « Version A code , les vagues faudra plutôt mettre un surfeur sur une vague on met ça a la todo tout a la fin ! ». Maquette : `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`), version A et « profil jamais renseigné ». Les autres écrans de cette maquette ne sont pas validés.
+- Ton niveau et ses voisins en grand l'un sous l'autre, les autres en vignettes. Bouton du questionnaire fixé en bas.
+- Retiré : les cinq noms sous la barre de niveau, sur cette page (le résultat du questionnaire les garde). L'encart « Pourquoi un profil » passe derrière « Comment ça marche ? » quand le niveau est connu.
+- Images : les vagues de l'appli, provisoires, sans étiquette « photo ». Les photos d'un surfeur sur une vague viendront tout à la fin.
+- Choix de l'assistant, à confirmer : toucher un voisin déplie « À travailler » et « Pour la marche d'après » ; toucher une vignette l'ouvre en entier, la retoucher la referme ; sur un profil jamais renseigné, les cinq images ne se touchent pas.
+
+## 1er janvier 2027 : webcam, Viewsurf d'abord et une vraie barre de lecture
+- Demande du propriétaire : toucher l'image ne change plus de caméra ; on doit pouvoir revenir en arrière pour revoir une vague ; priorité à Viewsurf ; GoSurf seulement quand Viewsurf ne marche pas ; la vue « Montalivet Nord » (même caméra) retirée.
+- Choisi par la session : barre de l'appli sous l'image (pause, −10 s, curseur, retour au direct), la même sur les deux écrans. Elle pilote la vidéo du lecteur officiel, dans ce qu'il garde déjà en mémoire : rien n'est enregistré, ni téléchargé en plus, le logo et le lecteur restent.
+- « Viewsurf ne marche pas » : lecteur en maintenance, vue disparue, page introuvable, dernière vidéo de plus de 24 h, ou aucune image 25 s après l'ouverture. Hors ligne : on ne conclut rien de la page. « Actualiser » redonne sa chance à Viewsurf.
+
+## 1er janvier 2027 : formulaire de planche
+- Validé par le propriétaire : la maquette A, à curseurs (« Version A code »). La variante B à molettes est écartée.
+- Choix de l'assistant, à confirmer : hors fourchette, le verdict reste en blanc (seul « Dans ta fourchette » est vert, comme sur la maquette).
+
+## 1er janvier 2027 : vue Carte, pic dans l'encart Motivation, plus de suggestion de planche
+- Validé par le propriétaire (maquettes `docs/refonte-suite/vue-carte/` et `pic-encart/`, branche des documents) : « Carte » devient le troisième choix de la vue Nouveau, à côté de 2D et 3D. Vue large seule, déplaçable et zoomable, mer colorée avec les contours et leurs chiffres, point jaune sans nom, mentions en minuscule ; pas de lecture, d'échelle, de boutons ni de ligne « Pic » sur la carte ; Vent, Au bord et Marée restent.
+- Ses mots : « l'arrivée du [pic], on va le changer. Et on va le mettre là où il est normalement. Dans son onglet motivation. Les planches, on n'aura plus aucune suggestion de planche. On saura juste dans nos stats quelle planche on a le plus surfée. » Cette règle remplace tout ce qui concerne la « planche du jour ».
+- Choix de l'assistant, à confirmer : fond ESA WorldCover (comme « Où surfer ? »), la mention nomme donc ESA, Copernicus et Open-Meteo, pas IGN ; toucher Vent ou Au bord ne fait rien sur la carte ; sans pic (montée de moins de 0,2 m sur 7 jours), rien à la place ; les heures de nuit comptent ; la statistique porte sur toutes les sessions ; les phrases « Sors la grosse planche ! » et « Jour de longboard ! » sont remplacées.
+- Gardé, à trancher par le propriétaire : le volume conseillé de « Mon matériel » (« Ton volume ») et les planches des pros dans « Aller plus loin ».
+
+## 1er janvier 2027 : une petite bulle par page au lieu des visites guidées
+- Décidé par le propriétaire : plus aucune visite guidée à étapes (Nouveau et Classique) ; une seule petite bulle par page, montrée une fois, fermée en touchant n'importe où, sans « Suivant », « Passer », points ni fond assombri.
+- Demandé après les premières captures : la bulle écrit la légende des couleurs ; dans la vue Nouveau, un trait et un curseur montrent que c'est le liseré de la houle (et pas les heures) ; sur la carte d'un secteur, les icônes avec leur légende au lieu d'une phrase.
+- Légende : Parfait, Très bon, Bon, Correct, Taille limite (orange), Médiocre ou venté, Mauvais. Carte d'un secteur : losange « Top », étoile « Favori », puis les couleurs. « Où surfer ? » garde « Touche la côte ou la mer : la zone s'allume avec ses infos. »
+- Choix de l'assistant, à confirmer : « Taille limite » pour l'orange (petit jour, gros jour, challengeant) ; en Classique le curseur vise le trait du jour sous les étoiles, avec « ★ : les mêmes pour tous » ; le toucher qui ferme la bulle agit aussi sur la page, sauf sur la bulle elle-même.
+
+## 1er janvier 2027 : carte des secteurs (choix du spot)
+- Décision du propriétaire (rapportée par la session principale) : « Oui au 2e toucher ». Le second toucher sur un spot (liste ou carte) ouvre directement ses prévisions ; le chevron garde la fiche, seul accès à l'ajout et au retrait d'un favori sur cette page.
+- Validé par le propriétaire : le dessin E (points et feuille) pour la Gironde, les Landes et le Pays basque, en sept secteurs ; les autres régions gardent leur carte.
+- Plus aucune parenthèse dans les noms affichés ; les noms enregistrés ne changent pas.
+- Choix de l'assistant, à confirmer : « meilleur » = le meilleur du secteur ouvert (aucun quand tout est trop gros ou sans note) ; points gris pour les spots des secteurs non chargés ; une croix sous la flèche de droite pour fermer (absente de la maquette) ; en feuille plein écran, toucher une ligne redescend à la moitié pour voir le zoom ; la fiche ne dit pas « offshore / onshore ».
+
+## 1er janvier 2027 : « Où surfer ? », la carte de houle
+- Maquette `docs/refonte-suite/europe/` (branche des documents) validée par le propriétaire, avec le choix du spot : x0,5 Atlantique, x1 Europe, x2 façade, x3 secteur ; houle, période ou vent. Un toucher renseigne, il ne zoome pas. La carte se rouvre où on l'avait laissée.
+- Décisions du propriétaire : les chiffres des spots viennent de `shownHeight`, comme partout (« large » écrit quand la part au bord n'est pas sûre) ; la carte s'ouvre sur la moyenne des modèles, les modèles seuls restent au choix.
+- Aucun téléphone ne télécharge la grille point par point : huit petits fichiers communs, refaits quatre fois par jour, sur une branche `carte` à un seul commit. Activé le 1er janvier 2027 (accord du propriétaire) ; la carte écrit l'heure du dernier relevé : « Update : 9h47 » (ses mots).
+- Retour du propriétaire le même jour : « les titres en haut europe atlantique etc ca prend bcp trop de place ». Le nom du lieu disparaît ; une seule ligne dit le modèle et ce qu'il est (« ECMWF · modèle européen »), la toucher en change. Choix de l'assistant : la ligne est à gauche, à côté du retour, et la liste des modèles porte les mêmes explications.
+- Arrivée de la houle (accord du propriétaire : « oui ajoute l'arrivée de la houle ») : toucher une zone de houle au large ajoute « Chez toi (Lacanau) vers dim. 15 h », pour le spot ouvert dans l'appli (son nom seul s'il n'est pas en favori), arrondi à 3 h. Rien si la houle ne va pas vers le spot (30° près) ou si une terre les sépare.
+- Mesuré avant de coder : avec la période moyenne des fichiers, l'heure tombait 5 h trop tard ; on prend la période du pic (1,2 x moyenne ; GFS la donne déjà). La ligne se tait sous 12 s de période moyenne environ (estimation sans valeur) et au-delà de 48 h de trajet.
+- Photos : ESA WorldCover 2021 (Sentinel-2), licence CC BY 4.0, embarquées, mention affichée. Les photos IGN ne sont demandées qu'en France, au x3.
+- GFS donne 0 m sur ses cases de terre : on prend la case de mer voisine.
+- Choix de l'assistant : spot de référence = celui ouvert dans l'appli, s'il est dans le pays affiché ; Hossegor remplace Capbreton parmi les repères ; au x3, tous les spots du secteur, et ceux trop serrés attendent un zoom plus fort ; toucher un spot ouvre un encart qui mène à sa prévision ; un fichier de plus de 36 h est refusé ; sans fichier, la carte le dit et garde photos et spots.
+- Disparaît de l'ancien écran : rayons 50 à 500 km et ligne « Depuis… », carte NASA avec cercle et maison, réponse du jour, pastilles des 7 jours avec étoiles ici et ailleurs, « Pas la peine de bouger », distance et temps de route, meilleure heure et raison détaillée, ligne « chez toi », avertissement de fiabilité à 3-4 jours. Restent : le point orange et ses seuils, le classement (top 5), le conseil du coin en plus court.
+
+## 1er janvier 2027 : tempête, mer totale au large
+- Accordé par le propriétaire (« oui corrige ») : quand la houle seule s'effondre parce que le modèle range la mer en « mer du vent », « Large » et la note prennent la mer totale (hauteur, période et direction ensemble).
+- Règle choisie par l'assistant (`OffshoreSea.kt`, `totalSeaShare`), la même partout où la houle est lue, modèle par modèle, avant la moyenne. Part de mer totale = trois rampes multipliées : mer totale de 2 à 3 m ; mer totale x période moyenne de la mer du vent de 16 à 24 ; mer du vent / mer totale de 25 à 50 %.
+- Sous 2 m de mer totale, rien ne change jamais. Un passage progressif plutôt qu'un seuil : un seuil ajoutait des sauts d'une heure à l'autre.
+- Le clapot reste affiché et compté dans la note ; la houle secondaire, déjà dans la mer totale, n'est pas ajoutée une seconde fois.
+- La règle « la houle reste la donnée brute » tient toujours : on choisit entre deux valeurs du modèle, on n'en invente pas.
+
+## 1er janvier 2027 : taille au bord et vent
+- Maquette A validée ; chaque spot a sa part (calée sur WAVEWATCH III), la même toute la semaine ; plus de multiplicateur par type de spot. Notes inchangées.
+- Vent de la carte, de la page Spots et de « Où surfer ? » : même calcul que l'écran principal.
+
+## 1er janvier 2027 : la même taille partout
+- Ses mots : « On affiche partout la même taille pour que ça soit crédible mais on met la taille au large visible seulement sur la page vue (sous la taille au bord) sinon ça va trop chargé de tout avoir partout ».
+- La taille au bord est la taille montrée sur tous les écrans. La taille au large ne s'écrit que sur la page de la vue (Nouveau et Classique), en petit dessous.
+- Spot sans part sûre : on n'invente rien, il garde le chiffre du large, avec un petit mot « large » dans les listes.
+- Notes et couleurs inchangées (houle du large). Carnet : la valeur du large reste enregistrée telle quelle ; la taille au bord s'ajoute à côté pour les nouvelles sessions, les anciennes gardent leur chiffre.
+
 ## Comment travailler avec le propriétaire
 - **Maquette d'abord** (HTML), puis validation du propriétaire, puis code. On ne code pas avant le « go » sur la maquette.
 - **Rien n'est mis en ligne sans « go » explicite.** « En ligne » veut dire le site ET l'appli (APK).
@@ -14,6 +102,9 @@
 ## Règles de produit déjà tranchées
 - **Spots nommés par leur pic** (2 décembre 2026) : la liste montre directement les pics (La Piste, Les Océanides, Santocha, Le Prévent, La Gravière…), comme Il y a du surf, sans passer par un nom de ville ni par un niveau « commune → pics ». Un pic n'entre dans la liste que s'il a sa **vraie** prévision (coefficients SWAN calculés avec la carte des fonds pour sa plage), jamais une copie de la prévision du voisin.
 - **Pluie** : on garde le dessin actuel, seulement plus visible, avec des fondus d'apparition et de disparition. Pas de gouttes ni de traînées.
+- **Pluie en 3D et 2D** (31 décembre 2026, remplace la ligne du dessus pour ces deux vues) : version « Fine » (gouttes rares, pâles, lentes, qui s'effacent vers la plage).
+- **Parapluie en 2D** (31 décembre 2026) : dès qu'il pleut, une des six poses au hasard ; personnages retirés au sort à chaque affichage.
+- **Spot sans webcam** (31 décembre 2026) : maquette A2, scène nettement plus basse, les quatre boutons (dont « Où surfer ») à droite sur la scène, jamais dans l'en-tête.
 - **Vent** : toujours heure par heure, aucune option de pas. Même flèche (pointe fine du déroulé, agrandie) dans le déroulé et la semaine. L'heure choisie descend un peu et est soulignée.
 - **Échelle de houle** : fixe (2 m à une hauteur fixe, resserrée au-delà), jamais ajustée à la houle du jour ; les graduations s'arrêtent à la houle atteinte.
 - **Marée** : une ligne sous la jauge avec le coefficient et les deux marées qui correspondent le mieux aux heures d'ensoleillement ; repères sur la ligne des heures.
@@ -117,7 +208,6 @@ Débutant, Intermédiaire, Confirmé, **Avancé** (nouveau), Expert. Définition
 - **Maintenant (17 octobre)** : version C validée (une ligne avec COEF en gras entre le vent et la marée, puis flèche et heure).
 - **Résultat du questionnaire** : l'encart « Pour passer à… » dit une chose différente pour chacune des huit tranches (de Débutant à Avancé +) ; au sommet (Expert) il n'y en a pas. Pour un « + », on ajoute le seul point qui retient.
 
-
 ## Réponses du 13 octobre au soir (maquettes v3)
 - **Marées** : solution A (toutes les marées entre lever et coucher). Pas d'horaires lever/coucher en plus (déjà dans le déroulé). COEF et heures de marée sur la même ligne.
 - **Icônes par jour** : solution B à l'essai (le chiffre 1/2/3 règle aussi les segments) ; à juger à l'usage, à retirer si l'écran est trop chargé.
@@ -153,17 +243,14 @@ Débutant, Intermédiaire, Confirmé, **Avancé** (nouveau), Expert. Définition
 
 - **Vocabulaire de la marée** (13 octobre 2026, nuit) : partout dans l'appli, on dit « Montant » et « Descendant » (le vocabulaire du surf), avec une majuscule, comme les noms de planche (Xero, Grace). Pas « montante » ni « descendante ».
 
-
 ## Statistiques anonymes (14 octobre 2026)
 Le niveau n'est pas une donnée sensible pour le propriétaire : envoi automatique, sans case à accepter, d'un identifiant aléatoire + version + langue + niveau + réponses au questionnaire. Aucune position, aucune identité. La page de statistiques n'est accessible qu'avec une clé secrète (`STATS_KEY`, dans Cloudflare uniquement).
 
 ## Taille au déferlement (14 octobre 2026)
 Pas de taille « estimée au déferlement » affichée, ni de leçon chiffrée, ni de champ « taille observée » dans le journal. La formule théorique de Komar et Gaughan donne des tailles bien trop hautes sur nos côtes (1,3 m à 14 s ≈ 2,2 m, démenti par l'expérience du propriétaire : plutôt 1,6 m). La période compte déjà dans la note via l'énergie (hauteur² × période²).
 
-
 ## Où surfer ? et mode surf trip (19 octobre 2026)
 Tendance sur 7 jours : option B de la maquette `ou-surfer-tendance.html` (une ligne par jour, étoiles ici, « → zone » quand ça vaut le déplacement, détail heure par heure au toucher). Rayons 50, 100, 300, 500 km ; fond de carte libre de droit (NASA Blue Marble). L'entrée « Où surfer ? » n'apparaît d'elle-même (sous la vue semaine et sous le nom du spot) que si la semaine est mauvaise ici (règle proposée : au moins 3 jours sur 7 à moins de 2 étoiles, à valider) ; la ligne des réglages est toujours là. Le mode surf trip complet (décision monter / attendre / changer, météo du séjour, conseils de van) se développe dans `docs/CAHIER_SURF_TRIP.md`.
-
 
 ## Vent : consensus de tous les modèles (21 octobre 2026)
 Le vent affiché est la **médiane des vitesses** de tous les modèles qui ont l'heure (ECMWF, GFS, AROME HD, AROME, ARPEGE), la direction est la moyenne pondérée par la vitesse, et les **rafales** sont la moyenne des deux plus fortes annoncées. Raison : le 20 octobre, ECMWF et GFS donnaient 50 km/h de rafales à Montalivet contre 70 à 87 pour l'AROME HD et les sites de prévision ; la moyenne des deux modèles mondiaux (règle du 12 octobre) était trop faible ce jour-là. Hors de France et au-delà de quatre jours, il ne reste souvent que deux modèles (leur moyenne). Les notes baissent les jours de rafales fortes, voulu (remarque d'un ami sur le poids du vent).
@@ -192,3 +279,27 @@ Décidé par le propriétaire après le bilan du 14 novembre, sans attendre la f
 - Trois vues : vue du ciel, dune, bord. Pas de vue « vague ».
 - Le travail demandé est confié à d'autres agents pour que le propriétaire puisse continuer à discuter.
 - Les trois traits des jours reprennent le code de la vue avancée (`dayBandsInTimeOrder`).
+- **Favoris en haut** (1er janvier 2027) : sous chaque nom, les conditions de maintenant (l'heure en cours), et non celles de ce soir.
+
+## Réglage « Modèle » (1er janvier 2027)
+Décidé par le propriétaire : la maquette (une ligne « Modèle », la liste des sites), les huit sites, les logos, GEFS et Previmer à ajouter.
+
+Choix de l'assistant, à confirmer :
+- Auto reste le réglage par défaut et ne change pas d'un chiffre. Un site passe par-dessus Auto, qui finit la semaine quand le modèle du site s'arrête.
+- Fondu de 12 h pour la houle et 6 h pour le vent entre deux modèles : pas de saut.
+- Jamais le nom d'une source qui n'est pas lue : Surf-Forecast affiche « GFS Wave 25 km » et Yadusurf « GFS Wave (WaveWatch III) » tant que GEFS et Previmer ne sont pas branchés, avec une phrase qui le dit. La maquette écrivait « GEFS » et « Previmer, puis WaveWatch III ».
+- Choisir un site, ou Auto, repart des modèles conseillés : un choix fait à la main dans « Sources des prévisions » est remplacé. L'inverse est vrai aussi.
+- ECMWF ne donne que la mer totale : pour Windy, la houle affichée est la mer totale, et le clapot reste celui d'Auto.
+- Yadusurf : AROME s'arrête à la fin de demain, comme ailleurs dans l'appli, puis ARPEGE, puis GFS.
+- Un seul modèle affiché : pas de fourchette de périodes ni de vent. La fenêtre « Modèles » montre toujours ce que dit chaque modèle.
+- « Où surfer ? » : la ligne « Moyenne » porte le nom du site ; la couleur de la mer prend le fichier commun le plus proche (ECMWF pour Windy, GFS pour les autres).
+- Les jours passés ne suivent pas le réglage : ce sont des relevés, pas des prévisions.
+- GEFS : la moyenne publiée par la NOAA, contrôlée contre les 31 calculs (hauteur et période égales). Sa direction est fausse près du nord (350 et 10 donnent 180) : au-delà de 40 degrés d'écart, on garde celle du calcul de contrôle.
+- Point de mer : quand la case de GFS Wave donne moins de 70 % de la mer d'Auto par grosse houle, un site lit la case voisine, vers le large. Sans cela, « Windguru » montrait 2,2 m un jour à 4,7 m.
+- Coût : un site ajoute une ou deux demandes à Open-Meteo par écran (vent d'ECMWF 9 km, modèle de houle en plus, point de mer). Surflog n'en ajoute aucune, sauf une par relevé de liste qui contient un spot de `SeaPoints.kt`.
+- Notre modèle s'appelle « Surflog » (et non « Auto »), et chaque choix dit en deux lignes au plus comment il est calculé (**décidé par le propriétaire**). « Sources des prévisions » suit le même nom (choix de l'assistant).
+- Le point de mer vaut aussi pour Surflog (**décidé par le propriétaire** : « Oui corrige »). Seuls 30 spots changent, au-delà de 36 h.
+
+## Houle en Bretagne (1er janvier 2027)
+Décidé par le propriétaire : MF-WAM seul en Bretagne jusqu'à J+3 (« Oui intègre ») ; la moyenne ailleurs, où elle est meilleure.
+Choix de l'assistant, à confirmer : zone géographique (Loire au Mont-Saint-Michel, Vendée et Normandie exclues) ; retour à la moyenne en un jour après J+3 ; une phrase ajoutée dans « Sources des prévisions ».

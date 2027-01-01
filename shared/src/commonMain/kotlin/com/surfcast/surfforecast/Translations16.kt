@@ -76,5 +76,34 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
     "Côte d'Azur" to t("French Riviera", "Côte d'Azur", "Côte d'Azur", "Costa Azul"),
     "Corse" to t("Corsica", "Korsika", "Corsica", "Córcega"),
     "Normandie & Nord" to t("Normandy & North", "Normandie & Norden", "Normandië & Noorden", "Normandía y Norte"),
-    "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo")
+    "Méditerranée" to t("Mediterranean", "Mittelmeer", "Middellandse Zee", "Mediterráneo"),
+    "Au bord" to t("At the beach", "Am Strand", "Aan het strand", "En la orilla"),
+    "Large" to t("Offshore", "Draußen", "Op zee", "Mar adentro"),
+    "Chez toi" to t("Your spot", "Dein Spot", "Jouw spot", "Tu spot"),
+    "vers" to t("around", "gegen", "rond", "hacia el"),
+    "nos modèles réunis" to t("our models combined", "unsere Modelle vereint", "onze modellen samen", "nuestros modelos juntos"),
+    "modèle européen" to t("European model", "europäisches Modell", "Europees model", "modelo europeo"),
+    "modèle américain" to t("American model", "amerikanisches Modell", "Amerikaans model", "modelo estadounidense"),
+    "modèle allemand" to t("German model", "deutsches Modell", "Duits model", "modelo alemán"),
+    "large" to t("offshore", "draußen", "op zee", "mar adentro"),
+    "Abri du port non compté" to t("Harbour shelter not counted", "Hafenschutz nicht berücksichtigt", "Beschutting haven niet meegerekend", "Abrigo del puerto no incluido"),
+    "La taille des séries devant la plage, spot par spot, apprise sur le modèle côtier WAVEWATCH III de Météo-France et du Shom. Une estimation : compter à peu près 20 % d'écart. Les notes restent calculées sur la houle du large." to
+        t("Set size at the beach, spot by spot, learned from the Météo-France and Shom coastal WAVEWATCH III model. An estimate: expect about 20% error. Ratings are still computed on the offshore swell.",
+          "Setgröße am Strand, Spot für Spot, gelernt aus dem Küstenmodell WAVEWATCH III von Météo-France und Shom. Eine Schätzung: etwa 20 % Abweichung. Die Noten beruhen weiter auf der Dünung draußen.",
+          "Sethoogte aan het strand, per spot, geleerd van het kustmodel WAVEWATCH III van Météo-France en Shom. Een schatting: reken op ongeveer 20 % afwijking. De scores blijven op de deining op zee gebaseerd.",
+          "Tamaño de las series en la orilla, spot por spot, aprendido del modelo costero WAVEWATCH III de Météo-France y Shom. Una estimación: cuenta con un 20 % de error. Las notas siguen calculadas con el oleaje de mar adentro."),
+    // Formulaire de planche : le « i » du volume précis.
+    "Explication" to t("Explanation", "Erklärung", "Uitleg", "Explicación"),
+    "Carte" to t("Map", "Karte", "Kaart", "Mapa"),
+    "Carte indisponible" to t("Map unavailable", "Karte nicht verfügbar", "Kaart niet beschikbaar", "Mapa no disponible"),
+    "Bouée {0}" to t("{0} buoy", "Boje {0}", "Boei {0}", "Boya {0}"),
+    "dans {0}" to t("in {0}", "in {0}", "over {0}", "en {0}"),
+    "Planche la plus surfée" to t("Most surfed board", "Meistgesurftes Brett", "Meest gesurfte board", "Tabla más surfeada"),
+    "{0} session sur {1}" to t("{0} session of {1}", "{0} Session von {1}", "{0} sessie van {1}", "{0} sesión de {1}"),
+    "{0} sessions sur {1}" to t("{0} sessions of {1}", "{0} Sessions von {1}", "{0} sessies van {1}", "{0} sesiones de {1}"),
+    "Petit jour, à jauger sur place" to t("Small day, check it out on site", "Kleiner Tag, vor Ort prüfen", "Kleine dag, ter plekke bekijken", "Día pequeño, míralo en el sitio"),
+    "Petit jour, profite de la glisse !" to t("Small day, enjoy the glide!", "Kleiner Tag, genieß das Gleiten!", "Kleine dag, geniet van het glijden!", "Día pequeño, ¡disfruta deslizando!"),
+    // Vue Nouveau : la languette des outils.
+    "Réglages, où surfer, carnet, thème" to t("Settings, where to surf, logbook, theme", "Einstellungen, wo surfen, Logbuch, Design", "Instellingen, waar surfen, logboek, thema", "Ajustes, dónde surfear, diario, tema"),
+    "Tout est ici : réglages, où surfer, carnet et thème." to t("It's all here: settings, where to surf, logbook and theme.", "Alles hier: Einstellungen, wo surfen, Logbuch und Design.", "Alles staat hier: instellingen, waar surfen, logboek en thema.", "Todo está aquí: ajustes, dónde surfear, diario y tema.")
 )

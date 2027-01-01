@@ -90,6 +90,7 @@ fun SessionLogHistoryScreen(
                 SharesCard(monthSessions)
                 BestCard(monthSessions)
             }
+            MostSurfedCard(allSessions)
             CarteRefonte {
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable { listOpen = true; filter = "all" }.padding(horizontal = 16.dp, vertical = 16.dp),
@@ -315,12 +316,42 @@ private fun windDirectionName(cardinal: String): String = when (cardinal) {
     else -> SurfUnitsHelper.formatCardinalFr(cardinal)
 }
 
+/** La planche la plus surfée, toutes sessions confondues : son nom (les ex æquo ensemble), ses sessions et le total. */
+internal class MostSurfed(val names: List<String>, val count: Int, val total: Int)
+
+/** Au nombre de sessions, puis au temps dans l'eau ; null sans session avec une planche nommée. */
+internal fun mostSurfed(sessions: List<SurfSessionWithRelations>): MostSurfed? {
+    val named = sessions.filter { it.quiverBoard.model.isNotBlank() }
+    val boards = named.groupBy { it.quiverBoard.id }.values
+    val best = boards.maxWithOrNull(compareBy({ it.size }, { list -> list.sumOf { sessionMinutes(it) } })) ?: return null
+    val minutes = best.sumOf { sessionMinutes(it) }
+    val names = boards.filter { list -> list.size == best.size && list.sumOf { sessionMinutes(it) } == minutes }.map { boardName(it.first()) }
+    return MostSurfed(names.sorted(), best.size, named.size)
+}
+
+/** Une ligne discrète : un constat du carnet, pas un conseil. */
+@Composable
+private fun MostSurfedCard(sessions: List<SurfSessionWithRelations>) {
+    val most = mostSurfed(sessions) ?: return
+    CarteRefonte {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(tr("Planche la plus surfée"), fontSize = 12.5.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+            Text(
+                most.names.joinToString(", ") + " · " + tr(if (most.count > 1) "{0} sessions sur {1}" else "{0} session sur {1}", most.count, most.total),
+                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Refonte.texte()
+            )
+        }
+    }
+}
+
 /** « Tes meilleures sessions » (Bon, Très bon, Parfait) : houle, vent, moment de la marée et planche. */
 @Composable
 private fun BestCard(sessions: List<SurfSessionWithRelations>) {
     val good = sessions.filter { feelIndexOf(it.session.rating) in 3..5 && it.condition.hasConditions }
     if (good.isEmpty()) return
-    val heights = good.map { it.condition.waveHeight }
+    // Au bord seulement si toutes ces sessions l'ont : on ne mélange pas les deux mesures dans un même écart.
+    val allShore = good.all { it.condition.shoreHeight != null }
+    val heights = good.map { if (allShore) it.condition.shownHeight else it.condition.waveHeight }
     val periods = good.map { it.condition.wavePeriod.roundToInt() }
     val windDir = good.groupingBy { getCardinalDirection(it.condition.windDirection.toDouble()) }.eachCount().maxByOrNull { it.value }?.key
     val windAvg = good.map { it.condition.windSpeedKmh }.average().roundToInt()
@@ -334,6 +365,7 @@ private fun BestCard(sessions: List<SurfSessionWithRelations>) {
                 StatColumn(tr("Houle"), Modifier.weight(1f)) {
                     val low = dec(heights.min()); val high = dec(heights.max())
                     BigValue(if (low == high) low else "$low–$high", "m", 32)
+                    if (!allShore) Text(tr("large"), fontSize = 11.sp, color = Refonte.grise())
                     Text(
                         if (periods.min() == periods.max()) "${periods.min()} s" else "${periods.min()} " + tr("à") + " ${periods.max()} s",
                         fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte()
@@ -407,7 +439,7 @@ private fun SessionRecapCard(session: SurfSessionWithRelations, onEdit: () -> Un
             } else {
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     val swellDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.waveDirection.toDouble()))
-                    RecapColumn(dec(c.waveHeight) + " m", "${c.wavePeriod.roundToInt()} s", "$swellDir ${c.waveDirection}° · ${c.energyKj} kJ", Modifier.weight(1.12f))
+                    RecapColumn(dec(c.shownHeight) + " m", (if (c.shoreHeight == null) tr("large") + " · " else "") + "${c.wavePeriod.roundToInt()} s", "$swellDir ${c.waveDirection}° · ${c.energyKj} kJ", Modifier.weight(1.12f))
                     ColumnDivider(36)
                     val windDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.windDirection.toDouble()))
                     RecapColumn("$windDir ${c.windSpeedKmh}", "km/h", tr("vent"), Modifier.weight(0.9f))

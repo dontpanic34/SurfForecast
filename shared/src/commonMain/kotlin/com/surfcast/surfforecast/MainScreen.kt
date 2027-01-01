@@ -1,6 +1,9 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import androidx.compose.ui.unit.min
+import androidx.compose.ui.unit.max
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -35,6 +38,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.boundsInRoot
@@ -97,17 +101,13 @@ fun MainScreen(
     }
     val today = nowLocalDateTime().date
 
-    // Positions à l'écran des éléments éclairés par la visite guidée.
-    val coachTargets = remember { mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
-
     val uiState by viewModel.uiState.collectAsState()
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
     var showSpotDialog by remember { mutableStateOf(false) }
     var showPreferencesDialog by remember { mutableStateOf(false) }
     var showSessionLogDialog by remember { mutableStateOf(false) }
-    // « Où surfer ? » : l'écran ouvert, et les étoiles de la vue semaine d'ici (posées à chaque dessin, lues à l'ouverture).
+    // « Où surfer ? » : la carte est ouverte.
     var showWhereToSurf by remember { mutableStateOf(false) }
-    val weekStarsHolder = remember { arrayOf<Map<LocalDate, Float?>>(emptyMap()) }
     // Le point orange de « Où surfer ? » (calculé avec la semaine), repris dans le choix du spot.
     val whereDotHolder = remember { booleanArrayOf(false) }
     var showAddPeak by remember { mutableStateOf(false) }
@@ -115,13 +115,10 @@ fun MainScreen(
     // Jour proposé à l'ouverture de la saisie : 1 quand on répond « Noter ma session » à « Tu as surfé ? » (hier).
     var entryInitialOffset by remember { mutableStateOf(0) }
     var showQuiverDialog by remember { mutableStateOf(false) }
-    // Page des Paramètres à ouvrir directement (« profile » depuis la visite guidée).
+    // Page des Paramètres à ouvrir directement (« profile » depuis la carte d'invitation).
     var preferencesStartPage by remember { mutableStateOf<String?>(null) }
     var showWeatherDetail by remember { mutableStateOf(false) }
     val mainListState = rememberLazyListState()
-    // Le profil pour le choix de la planche du jour (poids, forme, niveau).
-    GearPrefs.body = viewModel.body
-    GearPrefs.levelIndex = volumeLevelIndex(viewModel.surferLevel)
     val navScope = rememberCoroutineScope()
     var showWebcamDirectoryDialog by remember { mutableStateOf(false) }
     var showForecastHistory by remember { mutableStateOf(false) }
@@ -168,7 +165,7 @@ fun MainScreen(
             onChosen = { viewModel.chooseFirstSpot(it) }
         )
     } else if (viewModel.showOnboarding && uiState !is SurfUiState.Loading) {
-        // Après le choix du spot : directement le questionnaire de niveau, puis la visite guidée de l'accueil.
+        // Après le choix du spot : directement le questionnaire de niveau, puis la petite bulle de la page.
         androidx.compose.ui.window.Dialog(
             onDismissRequest = {},
             properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
@@ -231,26 +228,40 @@ fun MainScreen(
         )
     }
 
-    if (showWhereToSurf) {
-        val whereName = (uiState as? SurfUiState.Success)?.spotName
-        val whereHome = whereName?.let { SurfDatabase.findSpotByName(it) }
-        if (whereName == null || whereHome == null) {
-            showWhereToSurf = false
-        } else {
-            LaunchedEffect(whereName) { viewModel.loadWhereToSurf(viewModel.whereRadius, whereName, weekStarsHolder[0]) }
-            WhereToSurfDialog(
-                homeName = whereName, homeLat = whereHome.latitude, homeLon = whereHome.longitude,
-                radiusKm = viewModel.whereRadius, state = viewModel.whereState,
-                onRadius = { viewModel.loadWhereToSurf(it, whereName, weekStarsHolder[0]) },
-                onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, whereName, weekStarsHolder[0]) },
-                onPickSpot = { viewModel.openSpot(it); showWhereToSurf = false },
-                onDismiss = { showWhereToSurf = false }
-            )
-        }
-    }
+    if (showWhereToSurf) WhereMapPage(
+        prefs = viewModel.settings,
+        homeSpot = (uiState as? SurfUiState.Success)?.spotName,
+        favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull(),
+        windUnit = viewModel.windUnit,
+        site = viewModel.engineConfig.site,
+        hoursOf = viewModel::mapHours,
+        facingOf = viewModel::facingFor,
+        spotsFailed = viewModel.mapScansFailed,
+        onLoadSpots = viewModel::loadMapSpots,
+        onOpenSpot = { viewModel.openSpot(it); showWhereToSurf = false },
+        onSearch = { showWhereToSurf = false; showSpotDialog = true },
+        onClose = { showWhereToSurf = false }
+    )
+
+    // La carte d'un secteur ouverte par openSector (depuis « Où surfer ? » par exemple), par-dessus le reste.
+    SectorRequestHost(
+        currentFavorites = viewModel.favoriteSpots,
+        spotNow = viewModel::spotNow,
+        onLoadSpots = viewModel::loadSpotsNow,
+        windUnit = viewModel.windUnit,
+        onOpenSpot = { showSpotDialog = false; showWhereToSurf = false; viewModel.openSpot(it) },
+        onToggleFavorite = { viewModel.toggleFavorite(it) },
+        onReplaceFavorite = { name, slot -> viewModel.replaceFavorite(name, slot) }
+    )
+
 
     // La section « Comprendre » s'ouvre de partout (accueil, ⚙ des encarts, Réglages) par ComprendreState.open.
-    ComprendreState.request?.let { start -> ComprendreDialog(startLesson = start, onDismiss = { ComprendreState.close() }) }
+    ComprendreState.request?.let { start ->
+        ComprendreDialog(
+            startLesson = start, onDismiss = { ComprendreState.close() },
+            onCloseAll = { ComprendreState.close(); showPreferencesDialog = false; preferencesStartPage = null }
+        )
+    }
 
     if (showPreferencesDialog) {
         SurfPreferencesDialog(
@@ -297,23 +308,12 @@ fun MainScreen(
             levelQuiz = LevelQuizHost(viewModel.levelAnswers, viewModel.levelShift, viewModel.tolerance, viewModel.levelResult) { a, shift, tol -> viewModel.saveLevelQuestionnaire(a, shift, tol) },
             engineConfig = viewModel.engineConfig,
             onEngineConfigChanged = { viewModel.updateEngineConfig(it) },
-            onViewLogs = {
-                showPreferencesDialog = false
-                showForecastHistory = true
-            },
+            // Les Réglages restent ouverts dessous : le retour de l'historique y ramène.
+            onViewLogs = { showForecastHistory = true },
             spotName = (uiState as? SurfUiState.Success)?.spotName ?: "",
             beachFacing = (uiState as? SurfUiState.Success)?.spotName?.let { viewModel.facingFor(it) },
             defaultBeachFacing = (uiState as? SurfUiState.Success)?.spotName?.let { viewModel.defaultFacingFor(it) },
             onBeachFacingChanged = (uiState as? SurfUiState.Success)?.spotName?.let { name -> { deg: Int? -> viewModel.setFacing(name, deg) } },
-            onShowTour = {
-                showPreferencesDialog = false
-                if (SkyGraphSettings.simpleView) {
-                    // La visite de Nouveau montre la page Jour, depuis le haut.
-                    SkyGraphSettings.simpleTab = "day"
-                    navScope.launch { mainListState.scrollToItem(0) }
-                    viewModel.showNewTourAgain()
-                } else viewModel.showHomeTourAgain()
-            },
             onDismiss = { showPreferencesDialog = false; preferencesStartPage = null },
             onPinWidget = onPinWidget,
             install = install,
@@ -327,7 +327,8 @@ fun MainScreen(
         ForecastHistoryScreen(
             snapshots = snapshots,
             currentSpotName = (uiState as? SurfUiState.Success)?.spotName,
-            onDismiss = { showForecastHistory = false }
+            onBack = { showForecastHistory = false },
+            onClose = { showForecastHistory = false; showPreferencesDialog = false; preferencesStartPage = null }
         )
     }
 
@@ -352,7 +353,7 @@ fun MainScreen(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
-                                spotEntry.cameras.forEach { cam ->
+                                SurfWebcamHelper.visibleCameras(spotEntry.cameras).forEach { cam ->
                                     Surface(
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -532,13 +533,13 @@ fun MainScreen(
                                             hrs.maxOf { calculateSlotRating(it, idealSwellDirection, viewModel.surferLevel).let { r -> if (r.tooBig) -1 else r.score } }
                                         }
                                         if (slot >= 0 && !alreadyLogged && viewModel.surfedAskDismissed != target.toString() && bestTarget != null && bestTarget >= 40) {
-                                            val top = past!!.first.maxByOrNull { it.waveHeight }!!
+                                            val top = past!!.first.maxByOrNull { it.shownHeight }!!
                                             Column(
                                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)
                                                     .clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface).padding(12.dp),
                                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                                             ) {
-                                                Text((if (evening) tr("Aujourd'hui") else tr("Hier")) + ", ${state.spotName} · ${formatDecimal(top.waveHeight, 1).replace('.', ',')} m", fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.65f))
+                                                Text((if (evening) tr("Aujourd'hui") else tr("Hier")) + ", ${state.spotName} · ${formatDecimal(top.shownHeight, 1).replace('.', ',')} m", fontSize = 12.sp, color = onSurfaceColor.copy(alpha = 0.65f))
                                                 Text("Tu as surfé ?", fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor)
                                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     Text(
@@ -618,12 +619,12 @@ fun MainScreen(
 
                         val dailyPeriods = availableDates.map { date ->
                             val dailyData = daylightHoursFor(date, groupedByDate, state.dailySunInfo)
-                            dailyData.maxByOrNull { it.waveHeight }?.wavePeriod?.roundToInt() ?: 10
+                            dailyData.maxByOrNull { it.shownHeight }?.wavePeriod?.roundToInt() ?: 10
                         }
 
                         val dailyHeights = availableDates.map { date ->
                             val dailyData = daylightHoursFor(date, groupedByDate, state.dailySunInfo)
-                            dailyData.maxByOrNull { it.waveHeight }?.waveHeight ?: 0.0
+                            dailyData.maxByOrNull { it.shownHeight }?.shownHeight ?: 0.0
                         }
 
                         // Notation avec la mémoire du vent (la mer garde le vent qui vient de souffler).
@@ -652,7 +653,6 @@ fun MainScreen(
                             )?.let { sc -> starsForScore(sc, 0) }
                         }
 
-                        weekStarsHolder[0] = availableDates.zip(dailyStars).toMap()
 
                         // Libellé du jour : celui de la note du jour. Les cas à part (trop gros, trop petit, challengeant, trop de
                         // vent) gardent leur nom quand c'est le cas de la meilleure heure.
@@ -682,6 +682,8 @@ fun MainScreen(
                                 .systemBarsPadding()
                         ) {
                             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            // Le haut de la liste sous les favoris : là où commence la webcam.
+                            var headerPx by remember { mutableStateOf(0) }
                             Column(modifier = Modifier.fillMaxSize()) {
                             // La roue ne s'affiche que si l'utilisateur a tiré la liste : les rechargements automatiques (changement de
                             // spot, retour sur l'appli) restent silencieux, sinon la roue recouvrait le titre du jour sous l'en-tête.
@@ -701,29 +703,29 @@ fun MainScreen(
                                     // L'icône montre le thème vers lequel on bascule : un soleil en thème sombre, une lune en thème clair.
                                     val darkTop = isDarkSurfaceTheme()
                                     val topInk = if (overlay) Color.White else onSurfaceColor
-                                    // Vue Nouveau : sous chaque favori, les conditions de ce soir.
+                                    // Vue Nouveau : sous chaque favori, les conditions de maintenant.
                                     val headerSpots = (viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull().take(HEADER_FAVORITES) + state.spotName).distinct()
-                                    val headerHours by produceState(emptyMap<String, List<HourlyUiModel>>(), headerSpots, state.lastUpdatedTime, Scene3D.active) {
+                                    val headerHours by produceState(emptyMap<String, List<HourlyUiModel>>(), headerSpots, viewModel.forecastVersion, Scene3D.active) {
                                         if (!Scene3D.active) return@produceState
                                         headerSpots.forEach { name -> viewModel.headerHoursFor(name)?.let { value = value + (name to it) } }
                                     }
                                     val facings = headerSpots.map { viewModel.facingFor(it) }
-                                    val evening = remember(headerHours, facings, viewModel.surferLevel, clock) {
+                                    val conditions = remember(headerHours, facings, viewModel.surferLevel, clock) {
                                         headerSpots.mapIndexedNotNull { i, name ->
-                                            headerHours[name]?.let { eveningConditions(it, facings[i], viewModel.surferLevel, clock) }?.let { name to it }
+                                            headerHours[name]?.let { headerConditions(it, facings[i], viewModel.surferLevel, clock) }?.let { name to it }
                                         }.toMap()
                                     }
-                                    Box(modifier = Modifier.repere("visite_spots")) { SpotHeader(
-                                        evening = evening,
+                                    Box { SpotHeader(
+                                        conditions = conditions,
                                         windUnit = viewModel.windUnit,
                                         overlay = overlay,
-                                        rail = Scene3D.active && hasInlineCam(state.spotName),
+                                        rail = Scene3D.active,
                                         spotName = state.spotName,
                                         favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS),
                                         activeIndex = viewModel.activeFavoriteIndex,
                                         showHint = !viewModel.spotHintDone,
                                         onHintShown = { viewModel.markSpotHintDone() },
-                                        onSelectIndex = { viewModel.selectFavoriteIndex(it) },
+                                        onSelectIndex = { if (it == viewModel.activeFavoriteIndex) Scene3D.recenter++; viewModel.selectFavoriteIndex(it) },
                                         onOpenSpots = { showSpotDialog = true },
                                         whereToSurfDot = (WhereToSurf.needsWhereToSurf(dailyStars) &&
                                             nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it },
@@ -734,7 +736,7 @@ fun MainScreen(
                                           Row(verticalAlignment = Alignment.CenterVertically) {
                                             // Simple : plus de menu en bas, le journal est ici.
                                             if (SkyGraphSettings.simpleView) Box(
-                                                modifier = Modifier.coachTarget("add", coachTargets).repere("visite_carnet").clip(RoundedCornerShape(10.dp))
+                                                modifier = Modifier.clip(RoundedCornerShape(10.dp))
                                                     .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 7.dp, vertical = 5.dp)
                                             ) { SettingsIcon(SettingsIcons.Journal, topInk, 20.dp) }
                                             Column(
@@ -747,13 +749,26 @@ fun MainScreen(
                                             }
                                             if (SkyGraphSettings.simpleView) {
                                                 Box(
-                                                    modifier = Modifier.coachTarget("settings", coachTargets).clip(RoundedCornerShape(10.dp))
+                                                    modifier = Modifier.clip(RoundedCornerShape(10.dp))
                                                         .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 7.dp, vertical = 5.dp)
                                                 ) { SettingsIcon(SettingsIcons.Gear, topInk, 20.dp) }
                                             }
                                           }
                                         }
                                     ) }
+                            }
+                            // Hors de la liste : dans un élément défilé hors champ, la fenêtre ne s'ouvrait pas, puis surgissait
+                            // plus tard par-dessus une autre (les Réglages).
+                            if (showModels) {
+                                val now = nowLocalDateTime()
+                                ModelsExplorerDialog(
+                                    groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
+                                    windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
+                                    // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
+                                    initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
+                                    onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
+                                    onDismiss = { showModels = false }
+                                )
                             }
                             LazyColumn(
                                 state = mainListState,
@@ -764,7 +779,7 @@ fun MainScreen(
                                 // Quand le tiroir de réglages d'un encart est ouvert, la liste s'allonge d'autant : l'encart peut monter au-dessus.
                                 contentPadding = PaddingValues(bottom = 16.dp + CardGear.sheetHeightDp.dp)
                             ) {
-                                stickyHeader { spotBar(false) }
+                                stickyHeader { Box(Modifier.onSizeChanged { headerPx = it.height }) { spotBar(false) } }
                                 item {
                                     Spacer(modifier = Modifier.height(4.dp))
 
@@ -780,18 +795,6 @@ fun MainScreen(
                                             onUpdateSession = { viewModel.updateSession(it) },
                                             onDeleteSession = { viewModel.deleteSession(it) },
                                             backup = backup
-                                        )
-                                    }
-
-                                    if (showModels) {
-                                        val now = nowLocalDateTime()
-                                        ModelsExplorerDialog(
-                                            groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
-                                            windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
-                                            // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
-                                            initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
-                                            onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
-                                            onDismiss = { showModels = false }
                                         )
                                     }
 
@@ -942,58 +945,14 @@ fun MainScreen(
                                                 weeklyDensity = viewModel.weeklyDensity, onWeeklyDensity = { viewModel.changeWeeklyDensity(it) }
                                             )
                                         ) {
+                                        // Lu ici : dans la scène, toujours sombre, on ne saurait plus quel thème est en place.
+                                        val darkNow = isDarkSurfaceTheme()
                                         DynamicCardsSection(
-                                            camRail = {
-                                                CamRail(
-                                                    dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                                        nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
-                                                    coachTargets = coachTargets,
-                                                    onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
-                                                    onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
-                                                    onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
-                                                    onTheme = { dark -> viewModel.changeThemeMode(if (dark) "light" else "dark") }
-                                                )
-                                            },
                                             listState = mainListState,
                                             selectedHourState = pickedHourState,
                                             spotName = state.spotName,
                                             onOpenProfile = { preferencesStartPage = "profileQuiz"; showPreferencesDialog = true },
                                             onOpenModelSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
-                                            onOpenWhereToSurf = { showWhereToSurf = true },
-                                            weekExtras = {
-                                                val home = SurfDatabase.findSpotByName(state.spotName)
-                                                if (home != null) {
-                                                    LaunchedEffect(state.spotName) { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) }
-                                                    Surface(
-                                                        color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(16.dp),
-                                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                                                    ) {
-                                                        Box(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-                                                            WhereToSurfPanel(
-                                                                homeName = state.spotName, homeLat = home.latitude, homeLon = home.longitude,
-                                                                radiusKm = viewModel.whereRadius, state = viewModel.whereState,
-                                                                onRadius = { viewModel.loadWhereToSurf(it, state.spotName, weekStarsHolder[0]) },
-                                                                onRetry = { viewModel.loadWhereToSurf(viewModel.whereRadius, state.spotName, weekStarsHolder[0]) },
-                                                                onPickSpot = { viewModel.openSpot(it); SkyGraphSettings.simpleTab = "day" },
-                                                                onDismiss = null,
-                                                                title = "Où surfer cette semaine ?",
-                                                                extra = {
-                                                                    // La vue satellite du spot, depuis la page Semaine.
-                                                                    Row(
-                                                                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
-                                                                            .clickable { showSatellite = true }.padding(horizontal = 10.dp, vertical = 6.dp),
-                                                                        verticalAlignment = Alignment.CenterVertically
-                                                                    ) {
-                                                                        SatelliteIcon(color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(16.dp))
-                                                                        Spacer(Modifier.width(6.dp))
-                                                                        Text(tr("Satellite"), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                                                                    }
-                                                                }
-                                                            )
-                                                        }
-                                                    }
-                                                }
-                                            },
                                             afterTimeline = bestInfo,
                                             hoursForSelectedDay = hoursForSelectedDay,
                                             dailyTideInfo = dailyTide,
@@ -1020,7 +979,6 @@ fun MainScreen(
                                             onSurfaceColor = onSurfaceColor,
                                             idealSwellDirection = idealSwellDirection,
                                             surferLevel = viewModel.surferLevel,
-                                            coachTargets = coachTargets,
                                             onOpenWeatherDetail = { navScope.launch { mainListState.scrollToItem(0); showWeatherDetail = true } }
                                         )
                                         }
@@ -1083,6 +1041,18 @@ fun MainScreen(
                             ) {
                                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) { CardSettingsSheet() }
                             }
+                            if (Scene3D.active && headerPx > 0 && CardGear.open == null) {
+                                val darkNow = isDarkSurfaceTheme()
+                                ToolDrawer(
+                                    top = with(LocalDensity.current) { headerPx.toDp() } + 8.dp,
+                                    dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
+                                        nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
+                                    onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
+                                    onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
+                                    onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
+                                    onTheme = { viewModel.changeThemeMode(if (darkNow) "light" else "dark") }
+                                )
+                            }
                             }
 
                             // Barre du bas : Prévisions, Journal, Météo, Réglages (toujours visible, à portée de pouce).
@@ -1096,8 +1066,7 @@ fun MainScreen(
                                 hasWebcam = SurfWebcamHelper.hasCamera(state.spotName),
                                 onWebcam = { if (SurfWebcamHelper.hasCamera(state.spotName)) openLiveCam(state.spotName) else showNoWebcam = true },
                                 onSatellite = { showSatellite = true },
-                                onModels = { showModels = true },
-                                coachTargets = coachTargets
+                                onModels = { showModels = true }
                             )
                         }
                     }
@@ -1131,27 +1100,22 @@ fun MainScreen(
                 )
             )
         }
-        // Visite guidée de la première utilisation (une fois l'écran de bienvenue fermé).
+        // Une seule petite bulle par affichage : la légende des couleurs, reliée à ce qu'elle explique.
+        val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding &&
+            !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
+            !showSatellite && !showLiveCam && !showModels
+        // La bulle des outils attend l'ouverture qui suit celle des couleurs : une seule à la fois.
+        val colorsSeenBefore = remember { PageHints.seen(PageHints.NOUVEAU) }
         if (SkyGraphSettings.simpleView) {
-            if (viewModel.showNewTour && viewModel.spotChosen && !viewModel.showOnboarding) {
-                VisiteNouveau(onFinish = { viewModel.dismissNewTour() })
+            PageHint(PageHints.NOUVEAU, ready = hintReady && SkyGraphSettings.simpleTab == "day", pointer = true) { ColorLegend() }
+            if (colorsSeenBefore) PageHint(PageHints.OUTILS, ready = hintReady && Scene3D.active, beside = true) {
+                HintText("Tout est ici : réglages, où surfer, carnet et thème.")
             }
-        } else if (viewModel.showHomeTour && !viewModel.showOnboarding) {
-            CoachMarkOverlay(
-                steps = listOf(
-                    CoachStep(
-                        "weekCard", "Étoiles et couleurs",
-                        "Les étoiles sont les mêmes pour tous. Les segments suivent ton profil. Touche le ⚙ d'un encart : réglages et explications."
-                    ),
-                    CoachStep(
-                        "cardHeader", "Régler, plier, déplacer",
-                        "Le ⚙ d'un encart ouvre ses réglages et ses explications. Le chevron le plie ou le déplie. Garde le doigt appuyé sur son titre pour le déplacer."
-                    ),
-                    CoachStep("add", "Noter une session", "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
-                ),
-                targets = coachTargets,
-                onFinish = { viewModel.dismissHomeTour() }
-            )
+        } else {
+            PageHint(PageHints.CLASSIQUE, ready = hintReady, pointer = true) {
+                ColorLegend()
+                HintText("★ : les mêmes pour tous")
+            }
         }
     }
 }
@@ -1300,10 +1264,7 @@ fun DynamicCardsSection(
     afterTimeline: @Composable () -> Unit,
     onOpenProfile: () -> Unit = {},
     onOpenModelSettings: () -> Unit = {},
-    onOpenWhereToSurf: (() -> Unit)? = null,
-    weekExtras: @Composable () -> Unit = {},
-    // La colonne de boutons à droite de la webcam (accueil en 3D).
-    camRail: @Composable () -> Unit = {},
+    // La colonne de boutons (accueil en 3D) : à droite de la webcam, sinon sur la scène.
     hoursForSelectedDay: List<HourlyUiModel>,
     dailyTideInfo: DailyTideInfo?,
     isToday: Boolean,
@@ -1329,16 +1290,12 @@ fun DynamicCardsSection(
     idealSwellDirection: Int?,
     surferLevel: String,
     currentHour: Int = nowLocalDateTime().hour,
-    coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>? = null,
     onOpenWeatherDetail: (() -> Unit)? = null,
     listState: androidx.compose.foundation.lazy.LazyListState? = null,
     selectedHourState: androidx.compose.runtime.MutableState<HourlyUiModel?>,
     // Spot affiché : sert à « Ce que ça donne au bord » dans l'encart Houle.
     spotName: String = ""
 ) {
-    // Les planches de l'encart motivation : celles des sessions bien notées du même spot, dans des conditions proches.
-    val ownedBoards by viewModel.quiverBoards.collectAsState()
-    val ratedSessions by viewModel.referenceSessions.collectAsState()
     var selectedHourlyItem by selectedHourState
 
     var draggedKey by remember { mutableStateOf<String?>(null) }
@@ -1457,22 +1414,25 @@ fun DynamicCardsSection(
                 val ratio = when (SkyGraphSettings.simpleCamSize) { 1 -> 16f / 6f; 3 -> 4f / 3f; else -> 16f / 9f }
                 // En haut de l'écran, la webcam garde la taille choisie dans l'engrenage (la journée est dessous).
                 BoxWithConstraints(modifier = Modifier.padding(top = 4.dp).padding(horizontal = if (Scene3D.active) 0.dp else 4.dp).fillMaxWidth()) {
-                    // Fond 3D : webcam réduite, avec les boutons à sa droite, tant que la personne n'a pas tiré la poignée.
+                    // Fond 3D : webcam réduite tant que la personne n'a pas tiré la poignée.
                     // La place des conditions sous les favoris est prise ici.
                     val natural = if (!Scene3D.active) maxWidth / ratio
-                        else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - EVENING_HEADER_EXTRA_DP.dp
-                    val h = if (Scene3D.active && Scene3D.camDp > 0f) Scene3D.camDp.dp else natural
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Box(modifier = Modifier.weight(1f).repere("visite_webcam")) {
+                        else (maxWidth - 57.dp) * when (SkyGraphSettings.simpleCamSize) { 1 -> 0.33f; 3 -> 0.6f; else -> 0.46f } - CONDITIONS_HEADER_EXTRA_DP.dp
+                    // La page tient sur un écran : sur un écran bas, la webcam se fait plus petite.
+                    val screen = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+                    val h = if (!Scene3D.active) natural
+                        else if (Scene3D.camDp > 0f) min(Scene3D.camDp.dp, max(Scene3D.MIN_CAM.dp, screen * 0.28f))
+                        else min(natural, max(84.dp, screen * 0.165f))
+                    val buoy = viewModel.buoyReading
+                    SideEffect { InlineCamHost.buoy = if (Scene3D.active) buoy else null }
+                    // La languette des outils se loge à sa droite.
+                    Box(modifier = Modifier.fillMaxWidth().padding(end = if (Scene3D.active) TOOL_TAB_ROOM.dp else 0.dp)) {
                             SideEffect { InlineCamHost.topInset = 0f }
                             cam(spotName, { InlineCamHost.openFull(spotName) },
                                 Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))
                                     .onGloballyPositioned { AppZoom.camRect = it.boundsInRoot() })
                             if (Scene3D.active) SizeHandle(Modifier.align(Alignment.BottomCenter).offset(y = 11.dp).height(18.dp)) { dy -> Scene3D.dragCam(if (Scene3D.camDp > 0f) Scene3D.camDp else natural.value, dy) }
                         }
-                        // La colonne a la hauteur de la webcam (au moins la place de ses quatre touches).
-                        if (Scene3D.active) Box(modifier = Modifier.width(52.dp).height(h.coerceAtLeast(RAIL_MIN_DP.dp))) { camRail() }
-                    }
                 }
                 if (Scene3D.active) Spacer(modifier = Modifier.height(1.dp))
             }
@@ -1487,7 +1447,6 @@ fun DynamicCardsSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onGloballyPositioned { cardCoords[cardKey] = it }
-                    .then(if (coachTargets != null && cardKey == orderedKeys.firstOrNull { it != "weekly" }) Modifier.coachTarget("cardHeader", coachTargets) else Modifier)
                     .then(dragMod)
                     .zIndex(if (isDragging) 1f else 0f)
                     .offset { IntOffset(0, (if (isDragging) dragOffsetY else 0f).roundToInt()) }
@@ -1528,15 +1487,15 @@ fun DynamicCardsSection(
                                 isCollapsed = isCollapsed,
                                 onToggleCollapse = { viewModel.toggleCardCollapsed(cardKey) },
                                 dragHandleModifier = Modifier,
-                                modifier = if (coachTargets != null) Modifier.fillMaxWidth().coachTarget("weekCard", coachTargets) else Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth(),
                                 toleranceLabel = null
                             )
                             // Simple, page Semaine : « Où surfer cette semaine ? » sous la semaine (il n'y a pas de webcam, il y a la place).
-                            if (SkyGraphSettings.simpleView) weekExtras()
                         }
                         "dailyTimeline" -> {
                             Spacer(modifier = Modifier.height(4.dp))
                             DailyTimelineCard(
+                                noCam = Scene3D.active && !hasInlineCam(spotName),
                                 onOpenModelSettings = onOpenModelSettings,
                                 selectedDate = selectedDate ?: availableDates.firstOrNull() ?: nowLocalDateTime().date,
                                 groupedByDate = groupedByDate,
@@ -1551,11 +1510,12 @@ fun DynamicCardsSection(
                                 onToggleCollapse = { viewModel.toggleCardCollapsed(cardKey) },
                                 dragHandleModifier = Modifier,
                                 modifier = Modifier.fillMaxWidth(),
-                                boardsFor = { h -> closeBoards(h, spotName, ratedSessions, ownedBoards, idealSwellDirection, dailyTides[h.rawTime.date]?.coefficient) },
+                                mapSite = viewModel.engineConfig.site,
                                 motivationLabel = ToleranceSettings.label(viewModel.toleranceMode),
                                 onMotivationSelect = { viewModel.setTolerance(it) },
                                 shoreSpotName = spotName.takeIf { it.isNotBlank() },
-                                onSelectDate = onSelectDate
+                                onSelectDate = onSelectDate,
+                                buoy = viewModel.buoyReading
                             )
                         }
                         "surf" -> {
@@ -1667,7 +1627,7 @@ fun DynamicCardsSection(
                         ProfileNudgeCard(
                             onOpen = onOpenProfile,
                             onLater = { viewModel.hideProfileNudge() },
-                            modifier = (if (coachTargets != null) Modifier.coachTarget("bestSlot", coachTargets) else Modifier).padding(horizontal = 6.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp)
                         )
                     }
                     if (cardKey == afterKey) afterTimeline()
@@ -1692,7 +1652,6 @@ private fun BottomNavBar(
     onWebcam: () -> Unit,
     onSatellite: (() -> Unit)? = null,
     onModels: (() -> Unit)? = null,
-    coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.surface, modifier = Modifier.fillMaxWidth()) {
@@ -1729,16 +1688,16 @@ private fun BottomNavBar(
                 // Le « + » : une nouvelle session.
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     Box(
-                        modifier = Modifier.coachTarget("add", coachTargets).size(42.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onAddSession),
+                        modifier = Modifier.size(42.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onAddSession),
                         contentAlignment = Alignment.Center
                     ) { Text("+", fontSize = 26.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
                 }
                 // « Modèles » : ce que dit chaque modèle, à l'heure qu'on veut (bouton fixe, demandé le 14 décembre).
                 if (onModels != null) Item(tr("Modèles"), false, onModels) { ModelsIcon(color = colors.onSurface, modifier = Modifier.size(20.dp)) }
-                Item(tr("Journal"), false, onJournal, Modifier.coachTarget("journal", coachTargets)) {
+                Item(tr("Journal"), false, onJournal) {
                     JournalIcon(color = colors.onSurface, modifier = Modifier.size(20.dp))
                 }
-                Item(tr("Réglages"), false, onSettings, Modifier.coachTarget("settings", coachTargets)) {
+                Item(tr("Réglages"), false, onSettings) {
                     Icon(imageVector = SurfIcons.Settings, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
                 }
             }

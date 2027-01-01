@@ -110,8 +110,7 @@ fun WeeklyForecastCard(
     modifier: Modifier = Modifier,
     // Tolérance du jour (« Normal » / « Prudent » / « Motivé »), un tap la change.
     toleranceLabel: String? = null,
-    onToleranceClick: () -> Unit = {},
-    boardOfDay: String? = null
+    onToleranceClick: () -> Unit = {}
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -126,7 +125,7 @@ fun WeeklyForecastCard(
                 }
             }
             if (phrase != null) {
-                DayPhraseHeader(phrase, toleranceLabel, onToleranceClick, boardOfDay, isCollapsed, onToggleCollapse)
+                DayPhraseHeader(phrase, toleranceLabel, onToleranceClick, isCollapsed, onToggleCollapse)
             } else {
                 CardControlsRow(
                     title = "Prévisions de la semaine",
@@ -198,7 +197,8 @@ fun WeeklyForecastCard(
                                     ) {
                                         val stars = dailyStars[index]
                                         if (stars == null) {
-                                            Text("Gros jour", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = ScoreBand.TOO_BIG.color(), maxLines = 1)
+                                            Text("Gros jour", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = ScoreBand.TOO_BIG.color(), maxLines = 1,
+                                                modifier = if (index == 0) Modifier.hintAnchor(PageHints.CLASSIQUE) else Modifier)
                                         } else {
                                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                 // Une seule étoile avec la note (3,5), puis le libellé en une ligne, puis une barre par créneau.
@@ -211,7 +211,8 @@ fun WeeklyForecastCard(
                                                 val bars = dailyBands.getOrNull(index).orEmpty()
                                                 if (bars.isNotEmpty()) {
                                                     Row(
-                                                        modifier = Modifier.padding(top = 1.dp).fillMaxWidth(0.72f),
+                                                        modifier = Modifier.padding(top = 1.dp).fillMaxWidth(0.72f)
+                                                            .then(if (index == 0) Modifier.hintAnchor(PageHints.CLASSIQUE) else Modifier),
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                                                     ) {
                                                         bars.forEach { b ->
@@ -312,7 +313,7 @@ fun WeeklyForecastCard(
 
 /** Le jour choisi en trois lignes, à la place du titre fixe de la semaine. */
 @Composable
-private fun DayPhraseHeader(phrase: DayPhrase, toleranceLabel: String? = null, onToleranceClick: () -> Unit = {}, boardOfDay: String? = null, isCollapsed: Boolean = false, onToggleCollapse: () -> Unit = {}) {
+private fun DayPhraseHeader(phrase: DayPhrase, toleranceLabel: String? = null, onToleranceClick: () -> Unit = {}, isCollapsed: Boolean = false, onToggleCollapse: () -> Unit = {}) {
     val onSurface = MaterialTheme.colorScheme.onSurface
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(verticalAlignment = Alignment.Top) {
@@ -329,7 +330,6 @@ private fun DayPhraseHeader(phrase: DayPhrase, toleranceLabel: String? = null, o
             CollapseChevron(isCollapsed, onToggleCollapse)
         }
         if (phrase.line.isNotBlank()) Text(phrase.line, fontSize = 13.sp, color = onSurface, maxLines = 2)
-        if (boardOfDay != null) Text("Planche du jour : $boardOfDay", fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, maxLines = 1)
     }
 }
 
@@ -398,7 +398,7 @@ internal fun WeekAxisCanvas(allHourlyData: List<HourlyUiModel>, modifier: Modifi
     Canvas(modifier = modifier) {
         val padTop = 16.dp.toPx()
         val usableH = size.height - padTop - 16.dp.toPx()
-        val rawMax = (allHourlyData.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(0.3)
+        val rawMax = (allHourlyData.maxOfOrNull { it.shownHeight } ?: 1.0).coerceAtLeast(0.3)
         swellAxisGrid(rawMax).forEach { value ->
             val y = padTop + usableH * (1f - swellAxisFraction(value, SkyGraphSettings.waterWeekFraction))
             // Graduations DANS la courbe, collées à gauche : mêmes marges à gauche et à droite, comme le déroulé.
@@ -453,7 +453,7 @@ fun ContinuousWaveCanvas(
         val baseY = padTop + usableH
 
         // Échelle fixe : seules les graduations changent, elles s'arrêtent à la houle la plus haute de la semaine.
-        val rawMax = (allHourlyData.maxOfOrNull { it.waveHeight } ?: 1.0).coerceAtLeast(0.3)
+        val rawMax = (allHourlyData.maxOfOrNull { it.shownHeight } ?: 1.0).coerceAtLeast(0.3)
         val gridValues = swellAxisGrid(rawMax)
         gridValues.forEach { value ->
             val y = padTop + usableH * (1f - swellAxisFraction(value, SkyGraphSettings.waterWeekFraction))
@@ -480,7 +480,7 @@ fun ContinuousWaveCanvas(
 
         val stepX = plotW / (allHourlyData.size - 1).coerceAtLeast(1).toFloat()
         val points = allHourlyData.mapIndexed { index, item ->
-            Offset(plotLeft + index * stepX, padTop + usableH * (1f - swellAxisFraction(item.waveHeight, SkyGraphSettings.waterWeekFraction)))
+            Offset(plotLeft + index * stepX, padTop + usableH * (1f - swellAxisFraction(item.shownHeight, SkyGraphSettings.waterWeekFraction)))
         }
 
         val fillPath = Path().apply {
@@ -877,7 +877,7 @@ internal fun weekSkyScene(
     // Les nuages sont étalés sur le ciel, au-dessus de la houle la plus haute de la semaine.
     val padTop = 16f * density
     val usableH = size.height - 32f * density
-    val weekMaxWave = dates.flatMap { daylightHoursFor(it, groupedByDate, sunInfo) }.maxOfOrNull { it.waveHeight } ?: 1.0
+    val weekMaxWave = dates.flatMap { daylightHoursFor(it, groupedByDate, sunInfo) }.maxOfOrNull { it.shownHeight } ?: 1.0
     val waterline = padTop + usableH * (1f - swellAxisFraction(weekMaxWave.coerceAtLeast(0.3), SkyGraphSettings.waterWeekFraction))
     return SkyScene(
         left = 0f, right = size.width, top = top, bottom = bottom,

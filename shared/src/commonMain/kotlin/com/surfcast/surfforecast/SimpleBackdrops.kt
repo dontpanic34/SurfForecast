@@ -133,7 +133,7 @@ internal fun SceneBackdrop(height: Dp, hour: HourlyUiModel, beachFacing: Int?, n
         kind == 1 -> Res.drawable.bg_surface_ridee; else -> Res.drawable.bg_surface_lisse })
     // Où tombe l'horizon dans l'image du plan d'eau (la lisse a été faite avec un horizon plus bas).
     val horizonShare = if (!stormy && kind == 0) 0.314f else 0.17f
-    val hm = hour.waveHeight
+    val hm = hour.shownHeight
     val wave = if (hm < 0.3) null else imageResource(when {
         hm < 1.2 -> when (kind) { 0 -> Res.drawable.bg_vague_petite_off; 1 -> Res.drawable.bg_vague_petite_side; else -> Res.drawable.bg_vague_petite_on }
         hm < 2.5 -> when (kind) { 0 -> Res.drawable.bg_vague_grosse_off; 1 -> Res.drawable.bg_vague_grosse_side; else -> Res.drawable.bg_vague_grosse_on }

@@ -26,7 +26,7 @@ internal const val SESSION_WITH_RELATIONS_SELECT = """
         c.id AS cond_id, c.energyKj AS cond_energyKj, c.waveHeight AS cond_waveHeight, c.wavePeriod AS cond_wavePeriod,
         c.waveDirection AS cond_waveDirection, c.windSpeedKmh AS cond_windSpeedKmh, c.windDirection AS cond_windDirection,
         c.tideCoeff AS cond_tideCoeff, c.isNearHighTide AS cond_isNearHighTide, c.tidePhase AS cond_tidePhase,
-        c.forecastScore AS cond_forecastScore, c.tideNextHigh AS cond_tideNextHigh, c.tideNextMin AS cond_tideNextMin
+        c.forecastScore AS cond_forecastScore, c.tideNextHigh AS cond_tideNextHigh, c.tideNextMin AS cond_tideNextMin, c.shoreHeight AS cond_shoreHeight
     FROM sessions s
     INNER JOIN micro_spots m ON m.id = s.microSpotId
     INNER JOIN quiver q ON q.id = s.quiverId

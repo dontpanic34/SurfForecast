@@ -59,7 +59,7 @@ fun SpotSelectionDialog(
     currentFavorites: List<String?>,
     currentSpot: String?,
     spotNow: (String) -> SpotNow?,
-    onLoadSpots: (List<String>) -> Unit,
+    onLoadSpots: (List<String>, Boolean) -> Unit,
     windUnit: String,
     onDismiss: () -> Unit,
     onSpotSelected: (String) -> Unit = {},
@@ -82,6 +82,8 @@ fun SpotSelectionDialog(
         )
     }
     var region by remember { mutableStateOf<SurfSubRegionItem?>(null) }
+    // Gironde, Landes et Pays basque ouvrent la carte d'un secteur ; les autres régions gardent leur carte.
+    var sectorPage by remember { mutableStateOf<SectorPageState?>(null) }
     var managing by remember { mutableStateOf(false) }
     // Le spot à mettre en favori quand les 3 places sont prises.
     var replacing by remember { mutableStateOf<String?>(null) }
@@ -94,14 +96,18 @@ fun SpotSelectionDialog(
     }
     // Une tuile ne lit que quelques spots répartis dans sa région ; la carte d'une région charge tous les siens.
     val samples = remember(countryName) { regions.associate { it.name to tileSample(it.spots) } }
-    LaunchedEffect(countryName, favorites) { onLoadSpots(favorites + samples.values.flatten()) }
-    LaunchedEffect(region) { region?.let { r -> onLoadSpots(r.spots.map { it.name }) } }
+    LaunchedEffect(countryName, favorites) {
+        // Favoris et région ouverte : le vent des cinq modèles ; les tuiles et la recherche : un seul (quota d'Open-Meteo).
+        onLoadSpots(favorites, true)
+        onLoadSpots(samples.values.flatten(), false)
+    }
+    LaunchedEffect(region) { region?.let { r -> onLoadSpots(r.spots.map { it.name }, true) } }
     val found = remember(query, MyPeaks.items.size) {
         if (query.isBlank()) emptyList() else (MyPeaks.items.map { it.name } + SurfDatabase.getAllSpots().map { it.name })
             .filter { it.contains(query.trim(), ignoreCase = true) }.distinct().take(SEARCH_LIMIT)
     }
     // La recherche attend la fin de la frappe avant de demander les prévisions.
-    LaunchedEffect(found) { if (found.isNotEmpty()) { delay(400); onLoadSpots(found) } }
+    LaunchedEffect(found) { if (found.isNotEmpty()) { delay(400); onLoadSpots(found, false) } }
 
     fun open(name: String) {
         if (mandatory) onChosen?.invoke(name) else onSpotSelected(name)
@@ -114,6 +120,7 @@ fun SpotSelectionDialog(
         when {
             replacing != null -> replacing = null
             managing -> managing = false
+            sectorPage != null -> { if (sectorPage?.back() == false) sectorPage = null }
             region != null -> region = null
             !mandatory -> onDismiss()
         }
@@ -123,7 +130,13 @@ fun SpotSelectionDialog(
         Surface(modifier = Modifier.fillMaxSize(), color = Refonte.fond(), contentColor = Refonte.texte()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 val shownRegion = region
-                if (shownRegion != null) {
+                val page = sectorPage
+                if (page != null) {
+                    SectorPage(
+                        page, favorites, spotNow, onLoadSpots, windUnit, stars = !mandatory,
+                        onChoose = ::open, onStar = ::star, onClose = { sectorPage = null }
+                    )
+                } else if (shownRegion != null) {
                     RegionMapPage(
                         region = shownRegion, favorites = favorites, spotNow = spotNow, windUnit = windUnit, stars = !mandatory,
                         onSpot = ::open, onStar = ::star, onBack = { region = null }, onClose = if (mandatory) null else onDismiss
@@ -169,7 +182,10 @@ fun SpotSelectionDialog(
                                             RegionTile(
                                                 r.name, samples[r.name].orEmpty().mapNotNull { spotNow(it) }, windUnit,
                                                 chosen = r.spots.any { it.name == currentSpot }, modifier = Modifier.weight(1f)
-                                            ) { region = r }
+                                            ) {
+                                                val sector = sectorForSubRegion(r.name, currentSpot, favorites)
+                                                if (sector != null) sectorPage = SectorPageState(sector) else region = r
+                                            }
                                         }
                                         if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
                                     }
@@ -182,7 +198,7 @@ fun SpotSelectionDialog(
                                             PeakRow(peak, peak.name in favorites, spotNow(peak.name), { star(peak.name) }, onDeletePeak) { open(peak.name) }
                                         }
                                     }
-                                    LaunchedEffect(MyPeaks.items.size) { onLoadSpots(MyPeaks.items.map { it.name }) }
+                                    LaunchedEffect(MyPeaks.items.size) { onLoadSpots(MyPeaks.items.map { it.name }, true) }
                                 }
                             }
                         }
@@ -261,6 +277,15 @@ internal fun SpotStar(favorite: Boolean, onClick: () -> Unit, size: Dp = 20.dp, 
 
 internal fun heightText(heightM: Double): String = formatDecimal(heightM, 1).replace('.', ',')
 
+/** La taille d'un spot dans une liste ; « large » en petit quand c'est la houle du large (spot sans part sûre). */
+@Composable
+private fun ListHeight(now: SpotNow, modifier: Modifier = Modifier) {
+    Row(modifier = modifier) {
+        Text(heightText(now.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.alignByBaseline())
+        if (now.offshore) Text(" " + tr("large"), fontSize = 11.sp, color = Refonte.grise(), modifier = Modifier.alignByBaseline())
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SpotRow(name: String, favorite: Boolean, now: SpotNow?, onStar: (() -> Unit)?, onOpen: () -> Unit, onLong: (() -> Unit)? = null) {
@@ -269,8 +294,8 @@ private fun SpotRow(name: String, favorite: Boolean, now: SpotNow?, onStar: (() 
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onStar != null) SpotStar(favorite, onStar) else Spacer(modifier = Modifier.width(8.dp))
-        Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
-        if (now != null) Text(heightText(now.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.padding(horizontal = 8.dp))
+        Text(spotLabel(name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
+        if (now != null) ListHeight(now, Modifier.padding(horizontal = 8.dp))
         ChevronTrait(SettingsIcons.Chevron, Refonte.grise(), 16.dp)
     }
 }
@@ -286,15 +311,15 @@ private fun PeakRow(peak: MyPeak, favorite: Boolean, now: SpotNow?, onStar: () -
     ) {
         SpotStar(favorite, onStar)
         Column(modifier = Modifier.weight(1f).padding(start = 5.dp)) {
-            Text(peak.name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(spotLabel(peak.name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                if (info.computed) tr("près de") + " " + info.reference.name + " · " +
+                if (info.computed) tr("près de") + " " + spotLabel(info.reference.name) + " · " +
                     MyPeaks.formatFactor(MyPeaks.factor(info, 290.0, 12.0, 1.5)) + " " + tr("par houle d'ouest-nord-ouest")
-                else tr("prévision de") + " " + info.reference.name + " · " + tr("hors de la zone calculée"),
+                else tr("prévision de") + " " + spotLabel(info.reference.name) + " · " + tr("hors de la zone calculée"),
                 fontSize = 12.sp, color = Refonte.grise()
             )
         }
-        if (now != null) Text(heightText(now.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.padding(start = 8.dp))
+        if (now != null) ListHeight(now, Modifier.padding(start = 8.dp))
         Box {
             IconeAction(SettingsIcons.Bin, tr("Supprimer ce pic"), Refonte.grise()) { menu = true }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -316,8 +341,8 @@ private fun ManageFavorites(favorites: List<String>, spotNow: (String) -> SpotNo
                 if (i > 0) SeparateurCarte()
                 Row(modifier = Modifier.fillMaxWidth().height(62.dp).padding(start = 3.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     SpotStar(true, { onStar(name) }, size = 24.dp)
-                    Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
-                    spotNow(name)?.let { Text(heightText(it.heightM) + " m", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.accent()) }
+                    Text(spotLabel(name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
+                    spotNow(name)?.let { ListHeight(it) }
                     Canvas(
                         modifier = Modifier.padding(start = 6.dp).size(40.dp).pointerInput(name) {
                             var moved = 0f
@@ -344,7 +369,7 @@ private fun ManageFavorites(favorites: List<String>, spotNow: (String) -> SpotNo
 
 /** « Remplacer lequel ? » : les 3 favoris, posés en bas de la page assombrie. */
 @Composable
-private fun BoxScope.ReplaceSheet(favorites: List<String>, onCancel: () -> Unit, onPick: (String) -> Unit) {
+internal fun BoxScope.ReplaceSheet(favorites: List<String>, onCancel: () -> Unit, onPick: (String) -> Unit) {
     Box(modifier = Modifier.matchParentSize().background(Color(0xCC02080D)).clickable(onClick = onCancel))
     Column(modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 520.dp).padding(horizontal = 6.dp, vertical = 12.dp)) {
         CarteRefonte(modifier = Modifier.border(BorderStroke(1.dp, Color(0xFF4FB8CC)), RoundedCornerShape(16.dp))) {
@@ -353,7 +378,7 @@ private fun BoxScope.ReplaceSheet(favorites: List<String>, onCancel: () -> Unit,
                 SeparateurCarte()
                 Row(modifier = Modifier.fillMaxWidth().clickable { onPick(name) }.height(52.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     SettingsIcon(SettingsIcons.StarFull, Refonte.Favori, 20.dp)
-                    Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
+                    Text(spotLabel(name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
                 }
             }
             Text(
@@ -388,6 +413,7 @@ private fun CountryTabs(names: List<String>, selected: String, onSelect: (String
 private fun RegionTile(name: String, spots: List<SpotNow>, windUnit: String, chosen: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val wind = regionWind(spots)
     val waves = regionWaves(spots)
+    val offshore = regionPool(spots).any { it.offshore }
     Box(
         modifier = modifier.height(128.dp).fondCarte()
             .then(if (chosen) Modifier.border(BorderStroke(1.dp, Refonte.accent()), RoundedCornerShape(16.dp)) else Modifier)
@@ -417,6 +443,7 @@ private fun RegionTile(name: String, spots: List<SpotNow>, windUnit: String, cho
                     Row(modifier = Modifier.padding(top = 2.dp)) {
                         Text(heightText(height), fontSize = if (single) 30.sp else 24.sp, lineHeight = if (single) 32.sp else 26.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.alignByBaseline())
                         Text(if (single) " " + tr("m en moy.") else " m", fontSize = 13.sp, color = Refonte.grise(), modifier = Modifier.alignByBaseline())
+                        if (offshore) Text(" " + tr("large"), fontSize = 10.sp, color = Refonte.grise(), maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline())
                     }
                 }
             }

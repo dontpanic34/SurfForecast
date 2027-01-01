@@ -40,38 +40,6 @@ internal fun ScorePreviewList(surferLevel: String) {
     }
 }
 
-/** Pourquoi renseigner son profil : une phrase, et « Comment ça marche ? » pour le détail. */
-@Composable
-fun ProfileBenefitsCard() {
-    val colors = MaterialTheme.colorScheme
-    var open by remember { mutableStateOf(false) }
-    SettingsSection("Pourquoi un profil") {
-        Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Tes notes, à ta mesure", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
-            Text(
-                "Dis-nous quelle vague tu cherches : les notes et le « trop gros » deviennent les tiens. Ça prend une minute.",
-                fontSize = 12.5.sp, lineHeight = 17.sp, color = colors.onSurfaceVariant
-            )
-            Text(
-                if (open) "Masquer" else "Comment ça marche ?", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary,
-                modifier = Modifier.clip(RoundedCornerShape(50)).clickable { open = !open }.padding(vertical = 4.dp)
-            )
-            if (open) {
-                Text(
-                    "Deux surfeurs ne cherchent pas la même vague. Une journée à 1,4 m et 10 s peut être parfaite pour l'un et trop grosse pour l'autre.",
-                    fontSize = 12.5.sp, lineHeight = 17.sp, color = colors.onSurfaceVariant
-                )
-            }
-        }
-        if (open) {
-            SettingsRow("Des notes faites pour toi", "La taille qui te convient, et « trop gros » (orange) quand ça dépasse ton niveau, sans que ce soit « mauvais ».", SettingsIcons.Tune)
-            SettingsRow("Ta tolérance", "Vent, rafales, clapot et houles courtes : les notes et les étoiles en tiennent compte.", SettingsIcons.Wind)
-            SettingsRow("Ton matériel", "Tes planches avec leur volume et leur ratio litres par kilo.", SettingsIcons.Board)
-            SettingsRow("Le journal de bord", "Tu choisis ta planche en un geste, et l'appli retient avec quoi tu surfes le mieux.", SettingsIcons.Book)
-        }
-    }
-}
-
 /** Message qui remplace le « Meilleur créneau » tant que le profil n'est pas renseigné : toute la carte est cliquable. */
 @Composable
 fun ProfileNudgeCard(onOpen: () -> Unit, onLater: () -> Unit, modifier: Modifier = Modifier) {
@@ -105,35 +73,93 @@ fun ProfileNudgeCard(onOpen: () -> Unit, onLater: () -> Unit, modifier: Modifier
 }
 
 /**
- * Page « Mon profil » : le questionnaire de niveau (« Trouver mon niveau ») et son résultat. Rien d'autre sur le niveau.
+ * Page « Profil » (maquette « écrans restants », niveaux version A) : ton niveau et la comparaison des niveaux, ou,
+ * tant que le questionnaire n'a pas donné de niveau, pourquoi un profil et les cinq niveaux en images.
+ * Le bouton du questionnaire est fixé en bas par l'écran parent ([ProfileQuizButton]).
  */
 @Composable
-fun ProfilePage(
-    surferLevel: String,
-    onInfo: () -> Unit,
-    levelQuiz: LevelQuizHost? = null,
-    // Ouvre directement le questionnaire (depuis « Renseigner mon profil »).
-    startQuiz: Boolean = false,
-    // Vrai quand le questionnaire occupe la page : l'écran parent masque alors le reste (Mon matériel).
-    onFocusMode: (Boolean) -> Unit = {}
-) {
-    var mode by remember { mutableStateOf(if (startQuiz && levelQuiz != null) "quiz" else "overview") }
-    LaunchedEffect(mode) { onFocusMode(mode == "quiz") }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (mode == "quiz" && levelQuiz != null) {
-            LevelQuestionnaire(
-                initial = levelQuiz.answers, initialShift = levelQuiz.shift, initialTolerance = levelQuiz.tolerance,
-                onDone = { a, shift, tol -> levelQuiz.onSave(a, shift, tol); mode = "overview" },
-                onClose = { mode = "overview" }
-            )
+fun ProfilePage(surferLevel: String, levelQuiz: LevelQuizHost?, quiz: Boolean, onQuizChange: (Boolean) -> Unit) {
+    if (quiz && levelQuiz != null) {
+        LevelQuestionnaire(
+            initial = levelQuiz.answers, initialShift = levelQuiz.shift, initialTolerance = levelQuiz.tolerance,
+            onDone = { a, shift, tol -> levelQuiz.onSave(a, shift, tol); onQuizChange(false) },
+            onClose = { onQuizChange(false) }
+        )
+        return
+    }
+    val result = levelQuiz?.result?.takeIf { it.levelKey == surferLevel }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (result != null) {
+            MyLevelCard(result)
+            LevelLadder(result)
         } else {
-            ProfileBenefitsCard()
-            val result = levelQuiz?.result?.takeIf { it.levelKey == surferLevel }
-            if (result != null) {
-                LevelCard(result)
-                LevelLadder(result)
+            CarteRefonte {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { WhyProfile() }
             }
-            if (levelQuiz != null) SettingsButton(if (levelQuiz.result == null) "Trouver mon niveau" else "Refaire le questionnaire") { mode = "quiz" }
+            CarteRefonte {
+                var open by remember { mutableStateOf(false) }
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { open = !open }.defaultMinSize(minHeight = 44.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Comment ça marche ?", fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    ChevronTrait(if (open) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, Refonte.grise(), 18.dp)
+                }
+                if (open) HowItWorks()
+            }
+            LevelPictures()
         }
     }
+}
+
+/** « Trouver mon niveau » ou « Refaire le questionnaire ». */
+@Composable
+fun ProfileQuizButton(levelQuiz: LevelQuizHost, onClick: () -> Unit) {
+    BoutonRefonte(tr(if (levelQuiz.result == null) "Trouver mon niveau" else "Refaire le questionnaire"), principal = true, hauteur = 50.dp, onClick = onClick)
+}
+
+/** Ton niveau : le nom, la barre, et « Comment ça marche ? » qui déplie pourquoi un profil et ce qu'il change. */
+@Composable
+private fun MyLevelCard(result: LevelResult) {
+    var open by remember { mutableStateOf(false) }
+    CarteRefonte {
+        Column(modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 5.dp)) {
+            Text("Ton niveau", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise())
+            Text(result.name, fontSize = 34.sp, lineHeight = 39.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(bottom = 6.dp))
+            LevelXpBar(result.score, height = 9)
+            Row(
+                modifier = Modifier.padding(top = 3.dp).clip(RoundedCornerShape(50)).clickable { open = !open }.padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(if (open) "Masquer" else "Comment ça marche ?", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.padding(end = 4.dp))
+                ChevronTrait(if (open) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, Refonte.accent(), 16.dp)
+            }
+        }
+        if (open) {
+            Column(modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { WhyProfile() }
+            HowItWorks()
+        }
+    }
+}
+
+/** Pourquoi renseigner son profil : un titre et une phrase. */
+@Composable
+private fun WhyProfile() {
+    Text("Tes notes, à ta mesure", fontSize = 19.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold)
+    Text(
+        "Dis-nous quelle vague tu cherches : les notes et le « trop gros » deviennent les tiens. Ça prend une minute.",
+        fontSize = 15.sp, lineHeight = 20.sp, color = Refonte.grise()
+    )
+}
+
+@Composable
+private fun HowItWorks() {
+    Text(
+        "Deux surfeurs ne cherchent pas la même vague. Une journée à 1,4 m et 10 s peut être parfaite pour l'un et trop grosse pour l'autre.",
+        fontSize = 13.sp, lineHeight = 18.sp, color = Refonte.grise(), modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 10.dp)
+    )
+    SettingsRow("Des notes faites pour toi", "La taille qui te convient, et « trop gros » (orange) quand ça dépasse ton niveau, sans que ce soit « mauvais ».", SettingsIcons.Tune)
+    SettingsRow("Ta tolérance", "Vent, rafales, clapot et houles courtes : les notes et les étoiles en tiennent compte.", SettingsIcons.Wind)
+    SettingsRow("Ton matériel", "Tes planches avec leur volume et leur ratio litres par kilo.", SettingsIcons.Board)
+    SettingsRow("Le journal de bord", "Tu choisis ta planche en un geste, et l'appli retient avec quoi tu surfes le mieux.", SettingsIcons.Book)
 }
