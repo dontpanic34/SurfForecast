@@ -47,3 +47,16 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - 1er janvier : retirés les traits animés dans l'eau et le texte « Ven 1 · 10 h » ; zooms et choix Houle / Période / Vent (replié, s'ouvre vers le haut) rentrés dans la barre du bas (demandé par le propriétaire, fait dans la maquette, à valider).
 - 1er janvier : contours des zones de houle (ligne et hauteur tous les mètres) avec flèches fixes de direction, à x0,5 et x1 : priorité du propriétaire, fait dans la maquette, à valider. La carte Pression viendra ensuite, en 4e choix.
 - 1er janvier : pastilles de houle au large retirées de la carte Houle (les contours donnent la hauteur) ; gardées sur Période et Vent.
+
+## En attente du « top » du propriétaire (1er janvier) : ne rien faire avant
+1. Passage automatique en vue x0,5 quand on se déplace au bord.
+2. Chiffres des contours sur la ligne, en haut de chaque zone, un peu plus petits.
+3. L'heure à côté du jour ouvert.
+4. Contours aussi sur Période et Vent.
+5. Plus de chiffres au large.
+6. Bulle (houle, période, direction, vent) en touchant le chiffre d'une zone.
+7. Plus de pastilles : texte seul, ou fond très transparent sans contour.
+8. Retour à « maintenant » ; journée en boucle aux vues rapprochées ; carte rouverte là où on l'avait laissée.
+9. Bouton modèle en haut, avec son nom.
+10. Quatre niveaux de zoom au lieu de cinq : x0,5 Atlantique, x1 Europe, x2 façade avec couleurs et contours, x3 secteur avec ses spots (validé).
+Couleur de qualité sur le point du spot : à part, pas pour le moment.
