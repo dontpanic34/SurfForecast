@@ -256,3 +256,4 @@ Noms validés par le propriétaire (retour relayé par la conversation principal
 - Niveaux du profil : version A validée (1er janvier), en code.
 - Formulaire de planche : version A (curseurs) validée (1er janvier), en code.
 - Sous-pages des réglages : maquette validée avec les résumés (B) pour les sources (1er janvier), en code.
+- Thème clair : variante A « Brume marine » choisie (1er janvier).
