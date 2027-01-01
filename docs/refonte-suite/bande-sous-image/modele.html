@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surf Log : bande sous l'image</title>
+<style>
+/*POLICES*/
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050d12;color:#dbe9ef;font-family:B,sans-serif}
+#app{position:relative;max-width:412px;margin:0 auto;background:#08141c;overflow:hidden;padding-bottom:10px}
+svg{display:block;fill:none;stroke:none}
+header{display:flex;height:69px;padding-top:16px;align-items:center}
+.search{width:58px;display:flex;justify-content:center}
+.spot{flex:1;text-align:center;min-width:0;white-space:nowrap}.spot+.spot{border-left:1px solid #23404f}
+.spot b{display:inline-block;font-size:16px;line-height:20px;font-weight:500;color:#9fb0bb;border-bottom:2px solid transparent}
+.spot.on b{color:#fff;font-weight:800;border-color:#27c5e8}
+.spot div{font-size:11.5px;font-weight:500;color:#c3d2da;margin-top:3px}.spot em{font-style:normal;font-weight:800;color:#2ad07a}
+#cam{position:relative;margin:1px 6px 0;height:152px;border-radius:14px;overflow:hidden;background:#000}#cam>img{width:100%;height:100%;object-fit:cover}
+.direct{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:13px;background:#0b1119cc;border:1px solid #ffffff44;font-size:12.5px;font-weight:700;color:#fff}
+.direct i{width:8px;height:8px;border-radius:4px;background:#ff3b30}
+.count{position:absolute;right:20px;top:8px;height:22px;line-height:22px;padding:0 7px;border-radius:8px;background:#0b111999;font-size:12px;font-weight:700;color:#8FD8FF}
+.handle{width:44px;height:4px;margin:2px auto 0;border-radius:3px;background:#8c9ea9}
+#tab{position:absolute;right:0;top:82px;width:14px;height:52px;display:flex;align-items:center;justify-content:center;background:#123447;border:1px solid #4fb8cc;border-right:0;border-radius:11px 0 0 11px;box-shadow:-2px 2px 6px #0009}
+.mot{margin:5px 6px 0;height:57px;border-radius:14px;background:#0e2330;padding:5px 9px 0;position:relative;white-space:nowrap;overflow:hidden}
+.pill,.mod{display:inline-flex;align-items:center;gap:7px;height:17px;border:1px solid #ffffff44;border-radius:9px;padding:0 8px;font-size:12px;font-weight:700;color:#fff;vertical-align:top}
+.mod{margin-left:5px;gap:5px;padding:0 7px}.mod i{width:7px;height:7px;border-radius:4px;background:#ff9a1f}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:4px;background:#5bb8e8;height:6px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:11px;background:#50646f}
+.meteo{position:absolute;right:9px;top:5px;font-size:12.5px;font-weight:700;color:#fff;display:flex;gap:9px}
+.a{font-size:14.5px;font-weight:800;color:#2ad07a;line-height:17px;margin-top:1px}.c{font-size:10.5px;font-weight:500;color:#b7c8d1;line-height:14px}
+#scene{position:relative;margin:4px 6px 0;border-radius:14px;overflow:hidden}#scene img{display:block;width:100%}
+.title{position:absolute;left:11px;top:9px;text-shadow:0 1px 3px #000;color:#fff;font-size:15px;font-weight:800}.title span{font-size:14px;font-weight:500}
+.best{position:absolute;left:11px;top:30px;font-size:10.5px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000}
+.vues{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.vues span{height:23px;line-height:21px;padding:0 11px;border-radius:12px;background:#08141fcc;border:1px solid #ffffff38;font-size:11px;font-weight:700;color:#fff}
+.ign{position:absolute;right:12px;bottom:6px;font-size:10px;color:#ffffffe6;text-shadow:0 1px 3px #000}
+
+.bande{display:grid;grid-template-columns:1fr 1.5fr 1.14fr;margin:5px 6px 0;padding:7px 0 8px;border-radius:14px;background:#10222d;text-align:center;white-space:nowrap;color:#fff}
+.col{min-width:0;display:flex;flex-direction:column;align-items:center}.col+.col{border-left:1px solid #2b4655}
+h3{font-size:10.5px;font-weight:800;color:#8fa6b3;letter-spacing:1px;text-transform:uppercase;height:15px}
+.l{display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px}
+.big{font-size:26px;font-weight:800;line-height:28px}.u{font-size:11.5px;font-weight:700;color:#c3d2da;text-align:left;line-height:13px}
+.p{font-size:12px;font-weight:700;color:#c3d2da;line-height:17px}
+.h1{font-size:19px;font-weight:800}.h2{font-size:14px;font-weight:700;color:#C9B3FF}
+.dir{font-size:10.5px;font-weight:800;line-height:11.5px;text-align:left}
+.sec{color:#C9B3FF;margin-top:3px}
+.next{font-size:20px;font-weight:800;color:#FFD873;line-height:27px}.next small{font-size:12px;margin-right:3px}
+.reste{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;line-height:18px}
+.autres{font-size:10.5px;font-weight:700;color:#8fa6b3;line-height:13.5px;margin-top:4px}
+.coef{display:inline-block;margin-left:5px;padding:0 5px;border-radius:7px;background:#ffffff1c;color:#dbe9ef;letter-spacing:0;font-size:10.5px;line-height:14px;vertical-align:top}
+.jauge{position:relative;width:calc(100% - 14px);height:17px;margin:2px 0 3px;border-radius:9px;background:#0a1922;overflow:hidden;font-size:11px;font-weight:800;line-height:17px}
+.jauge i{position:absolute;left:0;top:0;bottom:0;background:#2188d0}.jauge b{position:relative}
+.bouts{display:flex;justify-content:space-between;align-items:baseline;width:calc(100% - 14px);font-size:11.5px;font-weight:700;color:#8fa6b3}
+.bouts em{font-style:normal;font-size:17px;font-weight:800;color:#FFD873}
+@media(max-width:380px){.big{font-size:23px}.h1{font-size:16px}.h2{font-size:12px}.dir{font-size:9.5px}.next{font-size:18px}.reste{font-size:12px}.autres{font-size:9.5px}.l{gap:3px}.bouts{font-size:10px;width:calc(100% - 10px)}.bouts em{font-size:15px}
+ .pill{gap:5px;padding:0 6px}.pill,.mod{font-size:11px}.mod{padding:0 6px;margin-left:4px}.meteo{font-size:11.5px;gap:5px}}
+.strip{margin:5px 6px 0;border-radius:14px;background:#10222d}
+</style></head><body>
+<div id="app">
+<header><div class="search"><svg width="24" height="24" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:1.6"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg></div>
+<div class="spot on"><b>Montalivet</b><div><em>1,8 m ➤</em> NNO 9</div></div><div class="spot"><b>Hourtin</b><div><em>1,8 m ➤</em> NNO 10</div></div><div class="spot"><b>Hossegor</b><div><em>1,5 m ➤</em> N 8</div></div></header>
+<div id="cam"><img src="__CAM__" alt="webcam"><div class="direct"><i></i>Direct ⌄</div><div class="count">1/3 ›</div></div><div class="handle"></div>
+<div id="tab"><svg width="12" height="14" viewBox="0 0 12 14" style="stroke:#fff;stroke-width:2.4"><path d="M8 2 3 7l5 5"/></svg></div>
+<div class="mot"><span class="pill">Motivation <span class="bars"><i></i><i></i><i></i></span></span><span class="mod"><i></i>Modèles</span>
+<div class="meteo"><span>9°</span><span>Eau 12°</span><span>0 mm</span><span>UV 1</span></div><div class="a">Beau créneau, mer propre</div><div class="c">Houle longue · Vent faible de terre</div></div>
+<div id="scene"><img src="__SCENE__" alt="scène 3D"><div class="title">Montalivet <span>à 14 h</span></div><div class="best">Meilleur : 9 h à 18 h</div><div class="vues"><span>Vue large</span><span>2D</span></div><div class="ign">© IGN</div></div>
+<div class="bande" id="bande"></div>
+<svg class="strip" id="heures"></svg>
+<svg class="strip" id="semaine" viewBox="0 0 776 289" style="width:calc(100% - 12px)"></svg>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const fl=(c,a,s=15)=>`<svg width="${s}" height="${s}" viewBox="-12 -12 24 24" style="flex:none"><path d="M-9-8 11 0-9 8-4 0Z" fill="${c}" transform="rotate(${a})"/></svg>`;
+const VENT=`<div class="col"><h3>Vent</h3><div class="l">${fl('#ff4b44',67,19)}<span class="big">9</span><span class="u">km/h<br>NNO</span></div><div class="p" style="margin-top:6px">Rafales 16 km/h</div></div>`;
+const HOULE=`<div class="col"><h3>Houle</h3><div class="l"><span class="h1">1,8 m · 10 s</span>${fl('#fff',16)}<span class="dir">ONO<br>286°</span></div><div class="p">701 kJ</div>
+<div class="l sec"><span class="h2">1,1 m · 14 s</span>${fl('#C9B3FF',45,13)}<span class="dir">NO<br>315°</span></div></div>`;
+const bas=c=>`<svg width="10" height="9" viewBox="0 0 10 9"><path d="M1 1.5 5 7.500 9 1.500" style="stroke:${c};stroke-width:2.4;fill:none"/></svg>`;
+const MAREE={
+ A:`<div class="col"><h3>Marée<span class="coef">46</span></h3><div class="next"><small>BM</small>20:02</div><div class="reste">${bas('#8FD8FF')}dans 3 h 38</div><div class="autres">PM 01:50 · 14:19<br>BM 07:36</div></div>`,
+ B:`<div class="col"><h3>Marée<span class="coef">46</span></h3><div class="bouts" style="margin-top:3px"><span>14:19</span><em>20:02</em></div><div class="jauge"><i style="width:36%"></i><b>3 h 38</b></div><div class="bouts" style="font-size:10.5px"><span>PM</span><span style="color:#FFD873">BM</span></div><div class="autres">Avant : 01:50 · 07:36</div></div>`,
+ C:`<div class="col"><h3>Marée<span class="coef">46</span></h3><div class="next" style="margin-top:4px"><small>BM</small>20:02</div><div class="reste" style="margin-top:3px">${bas('#8FD8FF')}dans 3 h 38</div></div>`};
+const bande=v=>VENT+HOULE+MAREE[v];
+
+/* Les heures : la géométrie de l'appli (DayStrip3D). 16 cases : 3 blocs de nuit, 8 h à 18 h heure par heure, 2 blocs. */
+const LEVER=8+43/60, COUCHER=17+33/60;
+const CASES=[[0,2,1],[3,5,1],[6,7,1]].concat([...Array(11)].map((_,i)=>[i+8,i+8,0]),[[19,21,1],[22,23,1]]);
+const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const or_=l=>mix('463E2D','FFC452',l), NUIT='#1b2f3b';
+const lum=h=>Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(h-LEVER)/(COUCHER-LEVER)))));
+const T=(x,y,s,t,f='#fff',w=700,a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}" text-anchor="${a}" font-family="B">${t}</text>`;
+const larg=(t,s,w)=>{const c=document.createElement('canvas').getContext('2d');c.font=`${w} ${s}px B`;return c.measureText(t).width};
+function cases(W,mode,y){const cw=W/16;let s='';
+ CASES.forEach(([a,b,bloc],k)=>{const x=k*cw+1,w=cw-2;let fond=NUIT;
+  if(mode=='avant'){if(!bloc&&a+.5>LEVER&&a-.5<COUCHER)fond=or_(lum(a));s+=`<rect x="${x}" y="${y}" width="${w}" height="12" rx="3" fill="${fond}"/>`;return}
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="12" rx="3" fill="${fond}"/>`;if(bloc)return;
+  const de=Math.max(a-.5,LEVER),à=Math.min(a+.5,COUCHER);if(à<=de)return;
+  /* la case va de h - 30 min à h + 30 min : seule la part de jour est dorée, avec un or plancher pour la voir */
+  s+=`<clipPath id="c${W|0}${k}"><rect x="${x}" y="${y}" width="${w}" height="12" rx="3"/></clipPath><rect clip-path="url(#c${W|0}${k})" x="${k*cw+(de-a+.5)*cw}" y="${y}" width="${(à-de)*cw}" height="12" fill="${or_(.35+.65*lum((de+à)/2))}"/>`});
+ return s}
+/* où tombe l'heure t : « avant », la case commence à h ; « après », h est au milieu de la case, comme le curseur et « 9 h » */
+function place(W,t,mode){const cw=W/16,h=Math.floor(mode=='avant'?t:t+.5),k=CASES.findIndex(c=>h>=c[0]&&h<=c[1]);return (k+(mode=='avant'?0:.5)+t-h)*cw}
+function sous(W,mode,y){const cw=W/16,sel=cw*(3+6+.5),pris=[[sel-18,sel+18]];let s='';
+ const pose=(t,x,taille,coul,poids)=>{const l=larg(t,taille,poids),g=Math.min(Math.max(x-l/2,0),W-l);if(pris.some(([a,b])=>g<b+3&&g+l>a-3))return;pris.push([g,g+l]);s+=T(g,y+25,taille,t,coul,poids,'start')};
+ pose('8 h 43',place(W,LEVER,mode),11.500,'#FFC857',800);pose('17 h 33',place(W,COUCHER,mode),11.500,'#FFC857',800);
+ CASES.forEach(([a,b],k)=>{for(let h=a;h<=b;h++)if(h%3==0){pose(h+' h',(k+.5)*cw,10.500,'#9fb0bb',700);break}});
+ return s+`<rect x="${sel-cw/2+1}" y="${y}" width="${cw-2}" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="${sel-18}" y="${y+14}" width="36" height="16" rx="6" fill="#93dcff"/>`+T(sel,y+26,11.500,'14 h','#08141c',800)}
+const soleil=(x,y,nuage)=>`<g transform="translate(${x} ${y})"><circle r="4" fill="#ffc83d" cx="${nuage?-2:0}" cy="${nuage?-2:0}"/>${nuage?'<path d="M-5 5a3.500 3.500 0 0 1 2-6 4 4 0 0 1 7 1 2.600 2.600 0 0 1 0 5Z" fill="#dfe9ee"/>':'<path d="M0-8v2M0 6v2M-8 0h2M6 0h2M-5.600-5.600 -4.200-4.200M4.200 4.200 5.600 5.600M-5.600 5.600-4.200 4.200M4.200-4.200 5.600-5.600" stroke="#ffc83d" stroke-width="1.400"/>'}</g>`;
+function heures(){const e=$('#heures'),W=$('#app').clientWidth-12,cw=W/16,x=k=>(k+.5)*cw,cour=100;e.setAttribute('width',W);e.setAttribute('height',cour+50);
+ const H=[1.5,1.5,1.55,1.6,1.65,1.7,1.72,1.75,1.8,1.8,1.8,1.75,1.7,1.65,1.6,1.55],y=h=>cour-4-h*22;
+ let d=`M0 ${y(H[0])}`,px=0,py=y(H[0]);H.forEach((h,k)=>{const m=(px+x(k))/2;d+=`C${m} ${py} ${m} ${y(h)} ${x(k)} ${y(h)}`;px=x(k);py=y(h)});d+=`L${W} ${py}`;
+ let s=`<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".8"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient><path d="${d}V${cour}H0Z" fill="url(#g2)"/><path d="${d}" fill="none" stroke="#2ad07a" stroke-width="2.800"/>`;
+ [[0,6],[2,7],[4,6],[6,8],[11,11],[13,12],[15,12]].forEach(([k,v])=>s+=`<path d="M-4-3 5 0-4 3-2 0Z" fill="#ff4b44" transform="translate(${x(k)} 10) rotate(67)"/>`+T(x(k),26,10.500,v,'#dbe7ee'));
+ s+=`<path d="M-5-4 6 0-5 4-2 0Z" fill="#ff4b44" transform="translate(${x(9)} 10) rotate(67)"/>`+T(x(9),26,9.500,'NNO','#ff6a63',800)+T(x(9),38,12,'9','#fff',800);
+ s+=`<circle cx="${x(9)}" cy="${y(H[9])}" r="5" fill="#fff" stroke="#0b1820" stroke-width="2"/>`+T(x(9),y(H[9])-9,12.500,'1,8','#fff',800);
+ s+=soleil(x(4),cour+8,1)+soleil(x(9),cour+8,0)+soleil(x(12),cour+8,1);
+ e.innerHTML=s+cases(W,'apres',cour+17)+sous(W,'apres',cour+17)}
+function semaine(){const h=[1.8,2.1,3.0,2.6,2.0,1.6,1.9],p=[10,11,13,12,11,10,11],J=['Auj. 1','Dem. 2','dim. 3','lun. 4','mar. 5','mer. 6','jeu. 7'],y=v=>135-v*22;
+ let d=`M0 ${y(h[0])}L55 ${y(h[0])}`;for(let i=1;i<7;i++)d+=`C${i*111} ${y(h[i-1])} ${i*111} ${y(h[i])} ${55+i*111} ${y(h[i])}`;d+=`L776 ${y(h[6])}`;
+ let s=`<rect x="1" y="1" width="108" height="287" rx="16" fill="#ffffff14"/><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27758a" stop-opacity=".75"/><stop offset="1" stop-color="#27758a" stop-opacity="0"/></linearGradient><path d="${d}V182H0Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#8fd8ff" stroke-width="3.500"/>`;
+ h.forEach((v,i)=>{const x=55+i*111,c=v>=2.3?'#ff9a1f':'#2ad07a';if(i)s+=`<path d="M${i*111} 45V275" stroke="#ffffff33" stroke-width="2.500" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  s+=`<circle cx="${x}" cy="${y(v)}" r="${i?4.500:8}" fill="#fff"/>`+T(x,y(v)-14,23,String(v.toFixed(1)).replace('.',',')+' m','#fff',800)+T(x,y(v)+29,19,p[i]+' s','#b7c8d1');
+  s+=`<path d="M-9-7 11 0-9 7-4 0Z" fill="#ff4b44" transform="translate(${x-19} 206) rotate(${67+i*14})"/>`+T(x+10,214,23,[9,14,22,18,14,12,16][i],'#ff6a63');
+  if(!i)s+=`<rect x="${x-48}" y="226" width="106" height="55" rx="18" fill="#93dcff"/>`;s+=T(x+4,255,22,J[i],i?'#fff':'#08141c',800);
+  for(let k=0;k<3;k++)s+=`<rect x="${x-36+k*28}" y="266" width="23" height="7" rx="3.500" fill="${c}"/>`});
+ $('#semaine').innerHTML=s}
+/* Planches : ?p=maree et ?p=heures */
+function planche(p){const app=$('#app'),W=app.clientWidth;
+ const titre=(t,s='')=>`<div style="padding:12px 10px 4px;font-size:15px;font-weight:800;color:#fff">${t}</div><div style="padding:0 10px;font-size:11.500px;line-height:15px;color:#9fb0bb">${s}</div>`;
+ if(p=='maree'){const col=(W-12)*1.14/3.64;
+  app.innerHTML=titre('La marée, trois façons','Chaque colonne est à sa largeur réelle dans la bande.')+`<div style="display:flex;justify-content:space-between;padding:8px 6px 0;text-align:center;white-space:nowrap;color:#fff">`+['A','B','C'].map(v=>`<div style="width:${col}px"><div style="font-size:14px;font-weight:800;color:#93dcff;margin-bottom:5px">${v}${v=='A'?' (ma préférence)':''}</div><div style="background:#10222d;border-radius:14px;padding:7px 0 8px;height:104px">${MAREE[v]}</div></div>`).join('')+'</div>'+
+  ['A','B','C'].map(v=>titre('La bande avec '+v)+`<div class="bande">${bande(v)}</div>`).join('');return}
+ const cw=(W-12)/16,w=W-12;
+ const bloc=m=>`<svg class="strip" width="${w}" height="44" viewBox="0 -5 ${w} 44">${cases(w,m,0)}${sous(w,m,0)}</svg>`;
+ /* gros plan : les cases autour du lever et du coucher, avec l'heure de chaque bord */
+ const Z=(m,t,k0)=>{const L=(W-26)/2,z=L/3;let s='';
+  [0,1,2].forEach(i=>{const h=k0+i,x=i*z+2,la=z-4;s+=`<rect x="${x}" y="16" width="${la}" height="26" rx="6" fill="${NUIT}"/>`;
+   if(m=='avant'){if(h+.5>LEVER&&h-.5<COUCHER)s+=`<rect x="${x}" y="16" width="${la}" height="26" rx="6" fill="${or_(Math.max(.12,lum(h)))}"/>`}
+   else{const de=Math.max(h-.5,LEVER),à=Math.min(h+.5,COUCHER);if(à>de)s+=`<rect x="${i*z+(de-h+.5)*z}" y="16" width="${Math.max((à-de)*z-2,2)}" height="26" rx="3" fill="${or_(.35+.65*lum((de+à)/2))}"/>`}
+   s+=T((i+.5)*z,56,11,h+' h','#9fb0bb')});
+  /* repère : la vraie minute, sur l'échelle où « 9 h » est au milieu de sa case */
+  const X=(t-k0+.5)*z;s+=`<path d="M${X} 10V46" stroke="#fff" stroke-width="1.500" stroke-dasharray="3 3"/>`+T(X,9,11,t==LEVER?'8 h 43':'17 h 33','#FFC857',800);
+  return `<svg width="${L}" height="60">${s}</svg>`};
+ const gros=m=>`<div style="display:flex;justify-content:space-between;padding:6px 10px 0">${Z(m,LEVER,8)}${Z(m,COUCHER,17)}</div>`;
+ app.innerHTML=titre('Lever et coucher : aujourd’hui','Une case est toute dorée ou toute noire. L’or commence à la case de 9 h (lu 8 h 30) et va jusqu’au bout de celle de 18 h (lu 18 h 30). « 8 h 43 » est écrit sous une case noire.')+bloc('avant')+gros('avant')+
+  titre('Proposition','La case de 9 h n’est dorée qu’à partir de 8 h 43, celle de 18 h seulement ses 3 premières minutes. L’heure en ambre est écrite à ce bord.')+bloc('apres')+gros('apres')}
+document.fonts.load('800 14px B').then(()=>Promise.all([400,500,700].map(w=>document.fonts.load(w+' 14px B')))).then(()=>{const p=new URLSearchParams(location.search).get('p');
+ if(p)planche(p);else{$('#bande').innerHTML=bande('A');heures();semaine()}document.body.dataset.pret=1});
+</script></body></html>

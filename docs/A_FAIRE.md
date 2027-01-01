@@ -1,5 +1,8 @@
 # À faire
 
+## Bande sous l'image : son avis sur la maquette (1er janvier 2027)
+`docs/refonte-suite/bande-sous-image/`. À trancher : marée A, B ou C ; garder le coefficient sans le mot ; corriger les cases du lever et du coucher. Aucun code avant son « go ».
+
 ## Vue Nouveau en 3D : maquette à valider
 - `docs/refonte-suite/vue-3d/` : place de « Modèles » et languette (variante C).
 

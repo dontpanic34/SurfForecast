@@ -1,5 +1,6 @@
 # Journal des modifications
 
+- Maquette bande sous l'image après ses retours : sans pic ni colonne de boutons, degrés de la houle secondaire, marée allégée (3 variantes), lever et coucher colorés à la minute (défaut trouvé dans les cases : environ une demi-heure d'écart au lever, une heure au coucher). `docs/refonte-suite/bande-sous-image/`. Rien dans l'appli. **En attente de son avis.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Bretagne : MF-WAM seul pour les vagues jusqu'à J+3, à sa demande. Codé, compilé et testé, en attente de son « go ». (branche `claude/bretagne-mfwam`, pas en ligne)
 - Modèles comparés de J à J+7, vagues et vent, chaque jour : `docs/COMPARER_MODELES.md`, bilan `bilan-modeles.md` sur `data`. Collecte réparée (passages sautés par GitHub, heures de vent manquantes, prévisions absentes aux stations). Le classement du 31 décembre avantageait MF-WAM à tort. Rien dans l'appli ni dans les poids. (branche `main`, en ligne)
 - Vue Carte, maquette 2 après ses retours : vue large seule et déplaçable, contours seuls, sans lecture, légende, boutons ni nom de spot, taille au bord. `docs/VUE_CARTE.md`. Rien dans l'appli. **En attente de son avis.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
