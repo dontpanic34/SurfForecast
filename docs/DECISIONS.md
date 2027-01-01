@@ -254,3 +254,4 @@ Noms validés par le propriétaire (retour relayé par la conversation principal
 - Validé (« Oui code les deux ») : « Modèles » à côté de « Motivation » ; Réglages, Où surfer, Carnet, Thème dans un encart ouvert par une languette au bord droit (variante C). En code, pas d'APK.
 - Bob (jeu de surf) : en pause, on y revient quand tout le reste sera fini (1er janvier).
 - Niveaux du profil : version A validée (1er janvier), en code.
+- Formulaire de planche : version A (curseurs) validée (1er janvier), en code.
