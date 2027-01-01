@@ -4,7 +4,7 @@ Troisième vue de l'encart d'accueil, après 2D et 3D. **Étude et maquette seul
 
 - Maquette : `docs/refonte-suite/vue-carte/vue-carte.html` (à ouvrir dans un navigateur ; toucher les heures, les jours, la lecture).
 - Captures : `docs/refonte-suite/vue-carte/captures/`.
-- Reconstruire : `python3 -I data.py` (prévisions), puis `node build.js`, puis `node captures.js`.
+- Reconstruire : `python3 -I data.py` puis `python3 -I spots.py` (prévisions), puis `node build.js`, puis `node captures.js`.
 
 ## En bref (proposé)
 
@@ -22,8 +22,8 @@ Troisième vue de l'encart d'accueil, après 2D et 3D. **Étude et maquette seul
 | Points demandés | 459 | 336 | 795 |
 | Points en mer | 323 | 282 | 605 |
 
-- Appels à Open-Meteo pour fabriquer le fichier : **8 requêtes HTTP** (100 points chacune), soit **795 appels au sens du quota** si un point compte pour un appel (hypothèse prudente, voir plus bas).
-- Réponses d'Open-Meteo (pour la machine qui fabrique) : environ 4,8 Mo, 0,4 Mo compressées (chiffres de l'essai, qui comptaient aussi 2 petites requêtes pour le spot).
+- Appels à Open-Meteo pour fabriquer le fichier : **9 requêtes HTTP** (100 points au plus chacune), soit **795 appels au sens du quota** si un point compte pour un appel (hypothèse prudente, voir plus bas).
+- Réponses d'Open-Meteo (pour la machine qui fabrique) : environ 4,8 Mo, 0,4 Mo compressées (chiffres de l'essai, qui comptaient aussi une petite requête pour le spot).
 - **Fichier pour le téléphone** (3 octets par point de mer et par pas : hauteur, direction, période) : **102 ko, 62 ko compressés** pour les deux cadrages et 7 jours. Près seul : environ la moitié.
 - Fond de carte : des images à embarquer une fois dans l'appli (quelques centaines de ko), rien à télécharger ensuite.
 - Le fichier JSON de la maquette (315 ko) est moins compact que le fichier proposé pour l'appli.
@@ -53,6 +53,18 @@ Le direct depuis le téléphone est donc écarté. Avec le fichier préparé, re
 | Copernicus Marine IBI | environ 3 km | fichiers, compte gratuit | « free, open » (texte non lu) | Trop fin et lourd pour cette vue |
 | WW3 côtier Météo-France / Shom | 200 m à 1 km à la côte | NetCDF, environ 200 Mo par façade, 3 jours | Licence Ouverte 2.0 | Utile pour la taille au bord, pas pour voir arriver du large |
 | MF-WAM sur data.gouv.fr | 0,025 à 0,5° | GRIB | Licence Ouverte 2.0 | Même modèle que par Open-Meteo, plus de travail |
+
+## Constat à trancher : la houle seule en pleine tempête
+
+Montalivet, 1er janvier 2027 (Open-Meteo, un modèle) :
+
+| Heure | Mer totale | Houle seule | Mer du vent |
+|---|---|---|---|
+| 9 h | 4,4 m | 2,6 m | 3,5 m |
+| 13 h | 5,5 m | **0,8 m** | 5,4 m |
+| 19 h | 5,5 m | 5,3 m | 0,7 m |
+
+À 13 h le modèle range presque toute la mer dans le « vent » : la carte (et, avec un seul modèle, le chiffre de l'appli, qui prend `swell_wave_height`) affiche 0,8 m alors que la mer est démontée. Trois choix : **garder la houle seule** (cohérent avec l'appli, fait dans la maquette) ; **colorer la mer totale** et garder le chiffre de l'appli au spot ; un bouton Houle / Mer totale. Les deux derniers ajoutent une variable au fichier (environ un tiers de plus).
 
 ## La maquette
 

@@ -1,5 +1,6 @@
 # Journal des modifications
 
+- Vue « Carte » (troisième vue d’accueil, après 2D et 3D) : étude des données (`docs/VUE_CARTE.md`, fichier préparé de 62 ko compressés) et maquette à toucher (`docs/refonte-suite/vue-carte/`), variantes A mer colorée et B crêtes colorées. Rien dans l’appli. **En attente de son avis.** (branche `claude/nuit-carte-houle`, pas en ligne)
 
 - Vent différent entre spots voisins : diagnostic, `docs/VENT_SPOTS_VOISINS.md`. La carte utilise un seul modèle (vent moyen), l'écran principal la médiane de 5 (ressenti) ; le modèle de la carte saute entre cases de mer et de terre. Rien dans l'appli. **En attente de sa décision.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Relevé élargi : WW3 côtier, 21 bouées, les 5 modèles à leur emplacement, IBI chaque jour. (branche `main`, en ligne)

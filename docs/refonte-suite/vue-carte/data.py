@@ -3,7 +3,6 @@
 import json, subprocess, time, gzip
 
 GRILLES = {"pres": (-12, 1, 42, 50, 0.5), "large": (-36, 4, 30, 60, 2)}
-SPOT = (45.38, -1.30)  # Montalivet, point en mer
 VARS = "swell_wave_height,swell_wave_direction,swell_wave_period"
 stats = {"points": 0, "requetes": 0, "octets": 0, "octets_gz": 0}
 
@@ -41,9 +40,7 @@ for nom, (o0, o1, a0, a1, d) in GRILLES.items():
     out[nom] = {"lons": lons, "lats": lats, "g": g}
     print(nom, len(pts), "points,", sum(x is not None for x in g), "en mer")
 
-r = get([SPOT])[0]
-out["spot"] = serie(r["hourly"], 1)
-out["start"] = r["hourly"]["time"][0]
+out["start"] = get([(45.38, -1.25)])[0]["hourly"]["time"][0]
 json.dump(out, open("data.json", "w"), separators=(",", ":"))
 
 # poids du fichier compact qu'on servirait à l'appli : 3 octets par point de mer et par pas de temps

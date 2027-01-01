@@ -2,6 +2,10 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Vue « Carte » de l’accueil (1er janvier 2027) : maquette faite, avis attendu
+
+`docs/VUE_CARTE.md` et `docs/refonte-suite/vue-carte/` (branche `claude/nuit-carte-houle`). Recommandé : variante A, fichier de grille préparé par GitHub Actions. À trancher : houle seule ou mer totale (le 1er janvier à 13 h : 0,8 m contre 5,5 m à Montalivet). Aucun code d’appli, pas de « go ».
+
 ## Essai « fonds fins » (1er janvier 2027) : fini, décision attendue
 
 `docs/ESSAI_FONDS_FINS.md`, scripts `scripts/houle_fine/`, cartes `docs/maquettes/fonds/fins/`. Aucun code dans l'appli, pas d'APK. SWAN avec Litto3D et les digues, trois zones (Hossegor à Labenne, Anglet à Ilbarritz, Hendaye). **Contrôle principal raté** (La Gravière > La Piste dans 18 cas sur 54) ; La Sud freinée par le gouffre, pas par le port (chiffres refaits à la position confirmée, 43,65847 / -1,44353 ; rien de déplacé dans l'appli). Proposé : ne pas étendre aux autres ports. Attendre sa décision.
