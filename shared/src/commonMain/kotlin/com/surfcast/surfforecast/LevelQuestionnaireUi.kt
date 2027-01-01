@@ -2,6 +2,8 @@
 package com.surfcast.surfforecast
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -11,11 +13,24 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.surfcast.surfforecast.resources.Res
+import com.surfcast.surfforecast.resources.bg_vague_grosse_off
+import com.surfcast.surfforecast.resources.bg_vague_massive_off
+import com.surfcast.surfforecast.resources.bg_vague_petite_off
+import com.surfcast.surfforecast.resources.bg_vague_petite_on
+import com.surfcast.surfforecast.resources.bg_vague_petite_side
+import org.jetbrains.compose.resources.painterResource
+import kotlin.math.abs
 
 // Questionnaire de niveau : une question à la fois, comme un prof de surf (maquette docs/maquettes/profil-questions.html).
 
@@ -251,33 +266,122 @@ fun LevelQuestionnaire(
     }
 }
 
+/** Une vague par niveau : images provisoires, en attendant des photos de surfeurs. */
+private val LEVEL_PICTURES = listOf(
+    Res.drawable.bg_vague_petite_on, Res.drawable.bg_vague_petite_side, Res.drawable.bg_vague_petite_off,
+    Res.drawable.bg_vague_grosse_off, Res.drawable.bg_vague_massive_off
+)
+
+@Composable
+private fun LevelPicture(level: Int, modifier: Modifier) {
+    Box(modifier = modifier.background(Color(0xFF5B93AB))) {
+        Image(
+            painterResource(LEVEL_PICTURES[level]), contentDescription = null, modifier = Modifier.matchParentSize(),
+            contentScale = ContentScale.Crop, alignment = Alignment.BottomCenter
+        )
+    }
+}
+
+/** Le nom du niveau posé sur sa vague, et « Ton niveau » sur le tien. */
+@Composable
+private fun LevelBanner(level: Int, height: Dp, mine: Boolean = false) {
+    Box(modifier = Modifier.fillMaxWidth().height(height)) {
+        LevelPicture(level, Modifier.matchParentSize())
+        Row(modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 12.dp, end = 8.dp, bottom = 5.dp), verticalAlignment = Alignment.Bottom) {
+            Text(
+                LEVEL_NAMES[level], color = Color.White, maxLines = 1, modifier = Modifier.weight(1f),
+                style = LocalTextStyle.current.copy(fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, shadow = Shadow(Color(0xCC000000), Offset(0f, 2f), 8f))
+            )
+            if (mine) Text(
+                "Ton niveau", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xE6062235))
+                    .border(1.dp, Color(0xFF4FB8CC), RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 2.dp)
+            )
+        }
+    }
+}
+
+/** Les cinq niveaux en images, tant qu'on ne connaît pas le tien. */
+@Composable
+internal fun LevelPictures() {
+    Text("Les niveaux", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise(), modifier = Modifier.padding(horizontal = 2.dp))
+    LEVEL_NAMES.indices.forEach { CarteRefonte { LevelBanner(it, 84.dp) } }
+}
+
 /**
- * Comparer les niveaux : une échelle de cinq marches (Débutant à Expert) et, dessous, le détail de la marche touchée.
- * Ce qui est acquis (ta marche et celles d'en dessous) est écrit en gras et plus grand ; ce qui reste à venir en petit.
+ * Comparer les niveaux : le tien et ses voisins en grand, l'un sous l'autre ; les autres en vignettes qui s'ouvrent au
+ * toucher. Toucher un voisin montre ce qu'on y travaille. Ce qui est acquis est en gras, ce qui reste à venir en petit.
  */
 @Composable
 fun LevelLadder(result: LevelResult, modifier: Modifier = Modifier) {
-    val colors = MaterialTheme.colorScheme
     val mine = result.bandIndex / 2
-    var selected by remember(mine) { mutableStateOf(mine) }
+    var touched by remember(mine) { mutableStateOf(emptySet<Int>()) }
+    fun toggle(i: Int) { touched = if (i in touched) touched - i else touched + i }
+    fun full(i: Int) = abs(i - mine) <= 1 || i in touched
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("COMPARER LES NIVEAUX", fontSize = 11.5.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.sp, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
-        SettingsSegments(LEVEL_NAMES.mapIndexed { i, n -> i.toString() to (if (i == mine) "$n ●" else n) }, selected.toString()) { selected = it.toInt() }
-        val step = LADDER[selected]
-        val acquired = selected <= mine
-        SettingsSection {
-            Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(LEVEL_NAMES[selected] + if (selected == mine) " · ton niveau" else if (acquired) " · acquis" else " · à venir",
-                    fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = colors.primary)
-                // Ce qui définit la marche : en gras et plus grand quand c'est acquis, petit quand ça reste à venir.
-                step.have.forEach {
-                    Text(it, fontSize = if (acquired) 14.sp else 12.5.sp, fontWeight = if (acquired) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (acquired) colors.onSurface else colors.onSurfaceVariant)
+        Text("Comparer les niveaux", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise(), modifier = Modifier.padding(horizontal = 2.dp))
+        var i = 0
+        while (i < LEVEL_NAMES.size) {
+            if (full(i)) {
+                val level = i
+                LevelStepCard(level, mine, details = level == mine || level in touched, onClick = if (level == mine) null else ({ toggle(level) }))
+                i += 1
+            } else {
+                // Deux vignettes par ligne.
+                val row = if (i + 1 < LEVEL_NAMES.size && !full(i + 1)) listOf(i, i + 1) else listOf(i)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { level -> LevelTile(level, Modifier.weight(1f)) { toggle(level) } }
                 }
-                Text("À travailler : " + step.work.joinToString(" · "), fontSize = 12.5.sp, color = colors.onSurfaceVariant)
-                step.next?.let { Text("Pour la marche d'après : $it", fontSize = 12.5.sp, color = colors.onSurfaceVariant) }
+                i += row.size
             }
         }
+    }
+}
+
+@Composable
+private fun LevelTile(level: Int, modifier: Modifier, onClick: () -> Unit) {
+    CarteRefonte(modifier) {
+        Row(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 46.dp).height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+            LevelPicture(level, Modifier.width(40.dp).fillMaxHeight())
+            Text(
+                LEVEL_NAMES[level], fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(horizontal = 7.dp)
+            )
+            ChevronTrait(SettingsIcons.ChevronDown, Refonte.grise(), 16.dp, Modifier.padding(end = 5.dp))
+        }
+    }
+}
+
+@Composable
+private fun LevelStepCard(level: Int, mine: Int, details: Boolean, onClick: (() -> Unit)?) {
+    val step = LADDER[level]
+    val acquired = level <= mine
+    val frame = if (level == mine) Modifier.border(2.dp, Color(0xFF4FB8CC), RoundedCornerShape(16.dp)) else Modifier
+    CarteRefonte(frame) {
+        Column(modifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier) {
+            LevelBanner(level, if (level == mine) 62.dp else if (acquired) 52.dp else 46.dp, mine = level == mine)
+            Column(modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                step.have.forEach {
+                    Text(
+                        it, fontSize = if (acquired) 15.sp else 13.sp, lineHeight = if (acquired) 19.sp else 17.sp,
+                        fontWeight = if (acquired) FontWeight.Bold else FontWeight.Medium, color = if (acquired) Refonte.texte() else Refonte.grise()
+                    )
+                }
+                if (details) {
+                    LevelDetail("À travailler", step.work.map { tr(it) }.joinToString(" · "))
+                    step.next?.let { LevelDetail("Pour la marche d'après", tr(it)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LevelDetail(title: String, text: String) {
+    Box(Modifier.padding(top = 5.dp)) { SeparateurCarte() }
+    Column(modifier = Modifier.padding(top = 2.dp)) {
+        Text(title, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, color = Refonte.accent())
+        Text(text, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium)
     }
 }
 

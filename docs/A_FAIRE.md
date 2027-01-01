@@ -1,5 +1,9 @@
 # À faire
 
+## Profil, niveaux (1er janvier 2027)
+- **Tout à la fin** (demande du propriétaire) : remplacer les vagues provisoires par des photos d'un surfeur sur une vague, une par niveau (`LEVEL_PICTURES`, `LevelQuestionnaireUi.kt`).
+- À voir sur téléphone à la prochaine APK.
+
 ## Webcam (1er janvier 2027)
 - Au prochain APK, sur téléphone : barre de lecture (accueil, page webcam, plein écran), toucher l'image, glissement sur la plage de jour, passage à GoSurf quand Viewsurf est en panne.
 - À vérifier un jour : la vue « Surf club » de Lacanau montre en fait la vidéo « Plage Centrale » de Viewsurf (`?i=` 2696 ; la vue Surf Club est la 2694).

@@ -1,5 +1,12 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : profil, comparaison des niveaux (version A)
+- Validé par le propriétaire : « Version A code , les vagues faudra plutôt mettre un surfeur sur une vague on met ça a la todo tout a la fin ! ». Maquette : `docs/refonte-suite/ecrans-restants/` (branche `claude/nuit-ecrans`), version A et « profil jamais renseigné ». Les autres écrans de cette maquette ne sont pas validés.
+- Ton niveau et ses voisins en grand l'un sous l'autre, les autres en vignettes. Bouton du questionnaire fixé en bas.
+- Retiré : les cinq noms sous la barre de niveau, sur cette page (le résultat du questionnaire les garde). L'encart « Pourquoi un profil » passe derrière « Comment ça marche ? » quand le niveau est connu.
+- Images : les vagues de l'appli, provisoires, sans étiquette « photo ». Les photos d'un surfeur sur une vague viendront tout à la fin.
+- Choix de l'assistant, à confirmer : toucher un voisin déplie « À travailler » et « Pour la marche d'après » ; toucher une vignette l'ouvre en entier, la retoucher la referme ; sur un profil jamais renseigné, les cinq images ne se touchent pas.
+
 ## 1er janvier 2027 : webcam, Viewsurf d'abord et une vraie barre de lecture
 - Demande du propriétaire : toucher l'image ne change plus de caméra ; on doit pouvoir revenir en arrière pour revoir une vague ; priorité à Viewsurf ; GoSurf seulement quand Viewsurf ne marche pas ; la vue « Montalivet Nord » (même caméra) retirée.
 - Choisi par la session : barre de l'appli sous l'image (pause, −10 s, curseur, retour au direct), la même sur les deux écrans. Elle pilote la vidéo du lecteur officiel, dans ce qu'il garde déjà en mémoire : rien n'est enregistré, ni téléchargé en plus, le logo et le lecteur restent.

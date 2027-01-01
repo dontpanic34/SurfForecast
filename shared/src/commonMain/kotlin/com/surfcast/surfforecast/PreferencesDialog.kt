@@ -318,7 +318,9 @@ fun SurfPreferencesDialog(
                 // Colonne défilante simple (et non LazyColumn) : le contenu est court, et la hauteur de la
                 // carte APK (image chargée après coup) ne doit pas décaler le défilement.
                 val scrollState = rememberScrollState()
-                LaunchedEffect(page) { scrollState.scrollTo(0) }
+                // Le questionnaire de niveau : ouvert d'emblée depuis « Renseigner mon profil ».
+                var quiz by remember(page) { mutableStateOf(page == "profile" && startPage == "profileQuiz" && levelQuiz != null) }
+                LaunchedEffect(page, quiz) { scrollState.scrollTo(0) }
                 // Le widget sur Android ; sur le site, l'installation sur téléphone (rien à installer ailleurs).
                 val installable = install != null && (install.platform == "android" || (install.platform == "ios" && !install.isInstalled()))
                 val pageAppli = onPinWidget != null || installable
@@ -411,14 +413,7 @@ fun SurfPreferencesDialog(
                         }
                     }
 
-                    if (page == "profile") Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        ProfilePage(
-                            surferLevel = surferLevel,
-                            onInfo = { showScoreInfo = true },
-                            levelQuiz = levelQuiz,
-                            startQuiz = startPage == "profileQuiz",
-                        )
-                    }
+                    if (page == "profile") ProfilePage(surferLevel = surferLevel, levelQuiz = levelQuiz, quiz = quiz, onQuizChange = { quiz = it })
 
                     // Épinglage du widget : Android seulement (rien à afficher sur le site).
                     if (page == "app" && onPinWidget != null) {
@@ -516,6 +511,10 @@ fun SurfPreferencesDialog(
                     }
                 }
 
+                }
+
+                if (page == "profile" && levelQuiz != null && !quiz) {
+                    Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { ProfileQuizButton(levelQuiz) { quiz = true } }
                 }
 
                 if (page == "modele") {

@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Profil : comparer les niveaux, version A (1er janvier 2027)
+- Codée d'après la maquette validée (choix et retraits : `DECISIONS.md`). `ProfilePage` (`SurferProfileUi.kt`), `LevelLadder` et `LevelPictures` (`LevelQuestionnaireUi.kt`) ; le bouton du questionnaire est fixé en bas par `PreferencesDialog.kt`.
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests et compilation (Android, web) réussis ; vu sur la version web à 412 et 360 px (sombre) avec des prévisions simulées. Pas vu : téléphone, thème clair, grand texte, autres langues.
+
 ## Installation neuve : vue Nouveau (1er janvier 2027)
 - Une installation neuve ouvre la vue Nouveau ; une appli déjà installée garde sa vue. Sur `claude/refonte`, pas en APK, pas en ligne. Non essayé sur téléphone.
 
