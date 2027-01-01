@@ -45,3 +45,4 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - Disparus : dessins de vague colorés selon la qualité, vent sous chaque spot à x4 (visible en mode Vent), bouton « Houle » en bas, loupe en bas.
 - Pastilles jugées trop grosses : réduites et rendues plus transparentes (1er janvier, à valider).
 - 1er janvier : retirés les traits animés dans l'eau et le texte « Ven 1 · 10 h » ; zooms et choix Houle / Période / Vent (replié, s'ouvre vers le haut) rentrés dans la barre du bas (demandé par le propriétaire, fait dans la maquette, à valider).
+- 1er janvier : contours des zones de houle (ligne et hauteur tous les mètres) avec flèches fixes de direction, à x0,5 et x1 : priorité du propriétaire, fait dans la maquette, à valider. La carte Pression viendra ensuite, en 4e choix.

@@ -983,3 +983,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : maquette carte Europe : pastilles réduites. Rien en ligne.
 - 1er janvier : ajouté à la liste : une option pour cacher des spots.
 - 1er janvier : maquette carte Europe : plus de traits animés ; zooms et choix de carte dans la barre du bas. Rien en ligne.
+- 1er janvier : maquette carte Europe : contours des zones de houle et direction. Rien en ligne.
