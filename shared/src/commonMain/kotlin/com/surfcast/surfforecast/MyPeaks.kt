@@ -151,7 +151,8 @@ object MyPeaks {
  * « La », « Les », « L' » ; sinon les premiers mots entiers (sans finir sur « de », « du », « l' »…) ; sinon le début du premier mot
  * et un point, au moins 3 lettres.
  */
-fun shortSpotLabel(name: String, fits: (String) -> Boolean): String {
+fun shortSpotLabel(fullName: String, fits: (String) -> Boolean): String {
+    val name = spotLabel(fullName)
     if (fits(name)) return name
     var sans = name.replaceFirst(Regex("^(Les |Le |La |L'|L’)"), "")
     sans = sans.replaceFirstChar { it.uppercaseChar() }

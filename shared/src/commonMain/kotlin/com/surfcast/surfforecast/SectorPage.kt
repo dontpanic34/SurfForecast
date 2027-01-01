@@ -33,6 +33,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -192,10 +194,12 @@ internal fun SectorPage(
         val animated by animateFloatAsState(heights[page.detent], if (drag != null) snap() else tween(220))
         val sheet = drag ?: animated
         // Quand le doigt fait défiler la liste, la carte va en douceur sur les spots affichés.
+        // Seuls le doigt et la molette : le défilement que la liste fait toute seule (ligne touchée ramenée à l'écran) ne compte pas.
+        val gesture = remember { booleanArrayOf(false) }
         val follow = remember(map, list) {
             object : NestedScrollConnection {
                 override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                    if (source == NestedScrollSource.UserInput && page.detent < 2 && abs(available.y) > 0f) {
+                    if (gesture[0] && source == NestedScrollSource.UserInput && page.detent < 2 && abs(available.y) > 0f) {
                         byFinger = false
                         map.follow(target = {
                             val info = list.layoutInfo
@@ -264,7 +268,21 @@ internal fun SectorPage(
                     }
                 }
             }
-            LazyColumn(state = list, modifier = Modifier.weight(1f).fillMaxWidth().nestedScroll(follow)) {
+            val watch = Modifier.pointerInput(Unit) {
+                awaitPointerEventScope {
+                    var from = Offset.Zero
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val at = event.changes.firstOrNull()?.position ?: continue
+                        when (event.type) {
+                            PointerEventType.Press -> { from = at; gesture[0] = false }
+                            PointerEventType.Move -> if (event.changes.any { it.pressed } && (at - from).getDistance() > viewConfiguration.touchSlop) gesture[0] = true
+                            PointerEventType.Scroll -> gesture[0] = true
+                        }
+                    }
+                }
+            }
+            LazyColumn(state = list, modifier = Modifier.weight(1f).fillMaxWidth().nestedScroll(follow).then(watch)) {
                 items(rows, key = { it.name }) { spot ->
                     SectorRow(
                         spot.name, spotNow(spot.name), windUnit, favorite = spot.name in favorites, best = spot.name == best,

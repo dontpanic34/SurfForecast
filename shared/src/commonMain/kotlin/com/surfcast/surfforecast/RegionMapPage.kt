@@ -104,7 +104,7 @@ internal fun RegionMapPage(
         // Toutes les étiquettes sont à gauche de leur point : un nom trop long est coupé, et l'échelle laisse à chacun sa place.
         val fixed = (if (stars) 29f else 0f) + 92f + 116f
         val nameMax = (right - fixed - 24f).coerceAtLeast(60f)
-        val needs = spots.map { minOf(with(density) { measurer.measure(it.name, nameStyle, maxLines = 1, softWrap = false).size.width.toDp().value }, nameMax) + fixed }
+        val needs = spots.map { minOf(with(density) { measurer.measure(spotLabel(it.name), nameStyle, maxLines = 1, softWrap = false).size.width.toDp().value }, nameMax) + fixed }
         // Côte d'est en ouest : les étiquettes s'alignent en colonne à gauche du point le plus à l'ouest, et des traits les relient.
         val column = spanX > spanY
         // Taille du monde en dp : les spots tiennent dans le cadre, sans agrandir plus qu'environ 0,6° de large.
@@ -189,7 +189,7 @@ internal fun RegionMapPage(
                 ) {
                     if (stars) SpotStar(favorite, { onStar(spot.name) }, size = 15.dp, outline = Color.White)
                     Text(
-                        spot.name, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = nameMax.dp),
+                        spotLabel(spot.name), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = nameMax.dp),
                         style = ink.merge(TextStyle(fontSize = 13.sp, fontWeight = if (favorite) FontWeight.ExtraBold else FontWeight.Medium, color = if (favorite) Refonte.Favori else Color.White))
                     )
                     if (now != null) {

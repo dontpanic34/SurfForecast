@@ -294,7 +294,7 @@ private fun SpotRow(name: String, favorite: Boolean, now: SpotNow?, onStar: (() 
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onStar != null) SpotStar(favorite, onStar) else Spacer(modifier = Modifier.width(8.dp))
-        Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
+        Text(spotLabel(name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
         if (now != null) ListHeight(now, Modifier.padding(horizontal = 8.dp))
         ChevronTrait(SettingsIcons.Chevron, Refonte.grise(), 16.dp)
     }
@@ -311,11 +311,11 @@ private fun PeakRow(peak: MyPeak, favorite: Boolean, now: SpotNow?, onStar: () -
     ) {
         SpotStar(favorite, onStar)
         Column(modifier = Modifier.weight(1f).padding(start = 5.dp)) {
-            Text(peak.name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(spotLabel(peak.name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                if (info.computed) tr("près de") + " " + info.reference.name + " · " +
+                if (info.computed) tr("près de") + " " + spotLabel(info.reference.name) + " · " +
                     MyPeaks.formatFactor(MyPeaks.factor(info, 290.0, 12.0, 1.5)) + " " + tr("par houle d'ouest-nord-ouest")
-                else tr("prévision de") + " " + info.reference.name + " · " + tr("hors de la zone calculée"),
+                else tr("prévision de") + " " + spotLabel(info.reference.name) + " · " + tr("hors de la zone calculée"),
                 fontSize = 12.sp, color = Refonte.grise()
             )
         }
@@ -341,7 +341,7 @@ private fun ManageFavorites(favorites: List<String>, spotNow: (String) -> SpotNo
                 if (i > 0) SeparateurCarte()
                 Row(modifier = Modifier.fillMaxWidth().height(62.dp).padding(start = 3.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     SpotStar(true, { onStar(name) }, size = 24.dp)
-                    Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
+                    Text(spotLabel(name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 5.dp))
                     spotNow(name)?.let { ListHeight(it) }
                     Canvas(
                         modifier = Modifier.padding(start = 6.dp).size(40.dp).pointerInput(name) {
@@ -378,7 +378,7 @@ internal fun BoxScope.ReplaceSheet(favorites: List<String>, onCancel: () -> Unit
                 SeparateurCarte()
                 Row(modifier = Modifier.fillMaxWidth().clickable { onPick(name) }.height(52.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     SettingsIcon(SettingsIcons.StarFull, Refonte.Favori, 20.dp)
-                    Text(name, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
+                    Text(spotLabel(name), fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 12.dp))
                 }
             }
             Text(
