@@ -113,10 +113,13 @@ fun WhereMapPage(
                 val images = rememberMapImages(s)
                 MapLoads(s, onLoadSpots)
                 Box(Modifier.fillMaxSize().mapGestures(s, images)) { WhereMapCanvas(s, images) }
+                // La partie tactile sous l'en-tête : la petite bulle s'y pose, sans cacher le titre ni le modèle.
+                Box(Modifier.fillMaxSize().padding(top = 72.dp).hintAnchor(PageHints.OU_SURFER))
                 MapTop(s, onSearch, onClose)
                 MapLegend(s)
                 MapBottom(s, images, spotsFailed, onOpenSpot)
                 if (s.sheetOpen) CountrySheet(s, Modifier.align(Alignment.BottomCenter))
+                PageHint(PageHints.OU_SURFER, "Touche la côte ou la mer : la zone s'allume avec ses infos.", ready = images.fieldCount > 0 && !s.sheetOpen)
             }
         }
     }
