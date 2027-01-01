@@ -1,8 +1,5 @@
 # À faire
 
-## Test instable (vu le 1er janvier 2027)
-- `AutoInchangeTest.aCellOnLandNoLongerPullsAutoDown` échoue par moments en intégration continue (même commit 9b764b0 : un passage réussi, un échec ; aussi sur 573ba13), et réussit sur la machine de travail. À corriger.
-
 ## Sous-pages des réglages (1er janvier 2027)
 - À voir sur téléphone à la prochaine APK (très grand texte compris).
 - À trancher par le propriétaire : « Modèle » et « Sources des prévisions » se recoupent (deux endroits pour choisir les modèles). Rien de retiré.
