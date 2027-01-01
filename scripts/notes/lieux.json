@@ -1,0 +1,388 @@
+{
+ "bouees": {
+  "03302": {
+   "nom": "Cap Ferret",
+   "lat": 44.6525,
+   "lon": -1.4467,
+   "cote": "Aquitaine",
+   "fond": 54
+  },
+  "06402": {
+   "nom": "Anglet",
+   "lat": 43.5322,
+   "lon": -1.615,
+   "cote": "Aquitaine",
+   "fond": 50
+  },
+  "06403": {
+   "nom": "Saint-Jean-de-Luz",
+   "lat": 43.4083,
+   "lon": -1.6817,
+   "cote": "Aquitaine",
+   "fond": 20
+  },
+  "08505": {
+   "nom": "Noirmoutier",
+   "lat": 46.9238,
+   "lon": -2.4679,
+   "cote": "Vendée-Charente",
+   "fond": 18
+  },
+  "08504": {
+   "nom": "Île d'Yeu Nord",
+   "lat": 46.8332,
+   "lon": -2.295,
+   "cote": "Vendée-Charente",
+   "fond": 9
+  },
+  "02911": {
+   "nom": "Les Pierres Noires",
+   "lat": 48.2903,
+   "lon": -4.9683,
+   "cote": "Bretagne",
+   "fond": 60
+  },
+  "02922": {
+   "nom": "Île de Batz",
+   "lat": 48.7283,
+   "lon": -4.0717,
+   "cote": "Bretagne",
+   "fond": 30
+  },
+  "05602": {
+   "nom": "Belle-Île",
+   "lat": 47.285,
+   "lon": -3.285,
+   "cote": "Bretagne",
+   "fond": 45
+  },
+  "04403": {
+   "nom": "Plateau du Four",
+   "lat": 47.2398,
+   "lon": -2.7805,
+   "cote": "Bretagne",
+   "fond": 30
+  },
+  "05008": {
+   "nom": "Cherbourg",
+   "lat": 49.6941,
+   "lon": -1.6214,
+   "cote": "Manche",
+   "fond": 25
+  },
+  "07609": {
+   "nom": "Le Havre",
+   "lat": 49.475,
+   "lon": 0.0842,
+   "cote": "Manche",
+   "fond": 8
+  },
+  "08002": {
+   "nom": "Baie de Somme",
+   "lat": 50.25,
+   "lon": 1.3353,
+   "cote": "Manche",
+   "fond": 15
+  },
+  "01101": {
+   "nom": "Leucate",
+   "lat": 42.9167,
+   "lon": 3.125,
+   "cote": "Méditerranée",
+   "fond": 40
+  },
+  "03404": {
+   "nom": "Sète",
+   "lat": 43.3713,
+   "lon": 3.7771,
+   "cote": "Méditerranée",
+   "fond": 30
+  },
+  "03001": {
+   "nom": "Espiguette",
+   "lat": 43.411,
+   "lon": 4.1625,
+   "cote": "Méditerranée",
+   "fond": 32
+  },
+  "01305": {
+   "nom": "Le Planier",
+   "lat": 43.2083,
+   "lon": 5.23,
+   "cote": "Méditerranée",
+   "fond": 70
+  },
+  "08302": {
+   "nom": "Porquerolles",
+   "lat": 42.9667,
+   "lon": 6.2048,
+   "cote": "Méditerranée",
+   "fond": 98
+  },
+  "02A01": {
+   "nom": "Bonifacio",
+   "lat": 41.3226,
+   "lon": 8.8775,
+   "cote": "Méditerranée",
+   "fond": 150
+  }
+ },
+ "stations": {
+  "40046001": {
+   "nom": "Biscarrosse",
+   "lat": 44.431667,
+   "lon": -1.2475,
+   "cote": "Aquitaine",
+   "dep": "40",
+   "face": 277,
+   "site": "plage"
+  },
+  "33236002": {
+   "nom": "Cap Ferret",
+   "lat": 44.6305,
+   "lon": -1.251667,
+   "cote": "Aquitaine",
+   "dep": "33",
+   "face": 275,
+   "site": "pointe"
+  },
+  "40065002": {
+   "nom": "Capbreton",
+   "lat": 43.627333,
+   "lon": -1.453333,
+   "cote": "Aquitaine",
+   "dep": "40",
+   "face": 287,
+   "site": "plage"
+  },
+  "64024001": {
+   "nom": "Biarritz (aéroport)",
+   "lat": 43.469333,
+   "lon": -1.534333,
+   "cote": "Aquitaine",
+   "dep": "64",
+   "face": 320,
+   "site": "2 km dans les terres"
+  },
+  "64189001": {
+   "nom": "Socoa",
+   "lat": 43.3945,
+   "lon": -1.6865,
+   "cote": "Aquitaine",
+   "dep": "64",
+   "face": 340,
+   "site": "pointe"
+  },
+  "33540001": {
+   "nom": "Vendays-Montalivet",
+   "lat": 45.378667,
+   "lon": -1.119167,
+   "cote": "Aquitaine",
+   "dep": "33",
+   "face": 268,
+   "site": "4 km dans les terres"
+  },
+  "17323001": {
+   "nom": "Chassiron",
+   "lat": 46.046833,
+   "lon": -1.411667,
+   "cote": "Vendée-Charente",
+   "dep": "17",
+   "face": 246,
+   "site": "pointe"
+  },
+  "17318001": {
+   "nom": "Les Baleines",
+   "lat": 46.243,
+   "lon": -1.561667,
+   "cote": "Vendée-Charente",
+   "dep": "17",
+   "face": 250,
+   "site": "pointe"
+  },
+  "85113004": {
+   "nom": "Île d'Yeu",
+   "lat": 46.718167,
+   "lon": -2.388667,
+   "cote": "Vendée-Charente",
+   "dep": "85",
+   "face": 230,
+   "site": "île"
+  },
+  "29158001": {
+   "nom": "Penmarc'h",
+   "lat": 47.7975,
+   "lon": -4.374833,
+   "cote": "Bretagne",
+   "dep": "29",
+   "face": 265,
+   "site": "pointe"
+  },
+  "29190001": {
+   "nom": "Plougonvelin",
+   "lat": 48.33,
+   "lon": -4.771667,
+   "cote": "Bretagne",
+   "dep": "29",
+   "face": 265,
+   "site": "pointe"
+  },
+  "29120001": {
+   "nom": "Lanvéoc",
+   "lat": 48.279333,
+   "lon": -4.439333,
+   "cote": "Bretagne",
+   "dep": "29",
+   "face": 265,
+   "site": "rade, 81 m de haut"
+  },
+  "29021001": {
+   "nom": "Brignogan",
+   "lat": 48.6765,
+   "lon": -4.331,
+   "cote": "Bretagne",
+   "dep": "29",
+   "face": 340,
+   "site": "plage"
+  },
+  "56009001": {
+   "nom": "Belle-Île (Le Talut)",
+   "lat": 47.294333,
+   "lon": -3.218333,
+   "cote": "Bretagne",
+   "dep": "56",
+   "face": 250,
+   "site": "pointe"
+  },
+  "50020001": {
+   "nom": "La Hague",
+   "lat": 49.725167,
+   "lon": -1.939833,
+   "cote": "Manche",
+   "dep": "50",
+   "face": 285,
+   "site": "pointe"
+  },
+  "50215002": {
+   "nom": "Gouville",
+   "lat": 49.1075,
+   "lon": -1.606833,
+   "cote": "Manche",
+   "dep": "50",
+   "face": 270,
+   "site": "plage"
+  },
+  "50196001": {
+   "nom": "Gatteville",
+   "lat": 49.697,
+   "lon": -1.265333,
+   "cote": "Manche",
+   "dep": "50",
+   "face": 45,
+   "site": "pointe"
+  },
+  "76217001": {
+   "nom": "Dieppe",
+   "lat": 49.932833,
+   "lon": 1.09,
+   "cote": "Manche",
+   "dep": "76",
+   "face": 355,
+   "site": "falaise"
+  },
+  "80182003": {
+   "nom": "Cayeux",
+   "lat": 50.187167,
+   "lon": 1.521167,
+   "cote": "Manche",
+   "dep": "80",
+   "face": 290,
+   "site": "plage"
+  },
+  "11202001": {
+   "nom": "Leucate",
+   "lat": 42.917333,
+   "lon": 3.059667,
+   "cote": "Méditerranée",
+   "dep": "11",
+   "face": 102,
+   "site": "cap"
+  },
+  "34301002": {
+   "nom": "Sète",
+   "lat": 43.397333,
+   "lon": 3.692167,
+   "cote": "Méditerranée",
+   "dep": "34",
+   "face": 160,
+   "site": "colline, 75 m"
+  },
+  "13056002": {
+   "nom": "Cap Couronne",
+   "lat": 43.331667,
+   "lon": 5.053333,
+   "cote": "Méditerranée",
+   "dep": "13",
+   "face": 170,
+   "site": "cap"
+  },
+  "83069001": {
+   "nom": "Hyères",
+   "lat": 43.1005,
+   "lon": 6.147,
+   "cote": "Méditerranée",
+   "dep": "83",
+   "face": 220,
+   "site": "plage"
+  }
+ },
+ "sites": [
+  [
+   "Médoc et Landes",
+   "03302",
+   "40046001"
+  ],
+  [
+   "Hossegor et Anglet",
+   "06402",
+   "40065002"
+  ],
+  [
+   "Pays basque",
+   "06403",
+   "64189001"
+  ],
+  [
+   "Yeu et Noirmoutier",
+   "08505",
+   "85113004"
+  ],
+  [
+   "Pointe de Crozon",
+   "02911",
+   "29190001"
+  ],
+  [
+   "Belle-Île",
+   "05602",
+   "56009001"
+  ],
+  [
+   "Leucate",
+   "01101",
+   "11202001"
+  ],
+  [
+   "Sète",
+   "03404",
+   "34301002"
+  ]
+ ],
+ "cotes": [
+  "Aquitaine",
+  "Vendée-Charente",
+  "Bretagne",
+  "Manche",
+  "Méditerranée"
+ ]
+}

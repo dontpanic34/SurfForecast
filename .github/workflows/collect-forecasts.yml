@@ -3,9 +3,15 @@ name: Collecte des prévisions et des bouées
 # Relève, quatre fois par jour, les prévisions de chaque modèle et la mesure des bouées, pour comparer ensuite le prévu et le réel.
 # Les relevés sont rangés dans la branche `data` (data/runs/AAAA-MM-JJ/HHZ.json.gz), à part du code.
 # Sources : Météo-France / Shom (WW3 côtier), Copernicus Marine (IBI), Open-Meteo (CC BY 4.0), Candhis, Cerema (Etalab 2.0) et les stations Météo-France (licence ouverte, clé dans le secret METEOFRANCE_API_KEY).
+#
+# GitHub retarde souvent les tâches planifiées (jusqu'à 7 h) et en saute : avec 4 horaires, il n'y avait que 1 à 4 relevés par jour.
+# On se présente donc toutes les 2 heures, et après la carte de houle ; l'étape « garde » ne laisse passer qu'un relevé par quart de journée (0-6 h, 6-12 h, 12-18 h, 18-24 h UTC).
 on:
   schedule:
-    - cron: "17 2,8,14,20 * * *"
+    - cron: "17 */2 * * *"
+  workflow_run:
+    workflows: ["Carte de houle"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
@@ -37,10 +43,31 @@ jobs:
             printf '# Relevés de prévisions et de bouées\n\nFichiers data/runs/AAAA-MM-JJ/HHZ.json.gz (heures UTC). Sources : Open-Meteo (CC BY 4.0), Candhis / Cerema (Etalab 2.0).\n' > README.md
           fi
 
+      - name: Garde (un relevé par quart de journée)
+        id: garde
+        run: |
+          faire=oui
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            h=$(date -u +%-H); debut=$((h / 6 * 6))
+            for k in 0 1 2 3 4 5; do
+              f=$(printf '../data-wt/data/runs/%s/%02dZ.json.gz' "$(date -u +%F)" $((debut + k)))
+              if [ -f "$f" ]; then faire=non; echo "déjà relevé dans ce quart de journée : $f"; fi
+            done
+          fi
+          echo "faire=$faire" >> "$GITHUB_OUTPUT"
+
       - name: Relever
+        if: steps.garde.outputs.faire == 'oui'
         run: python3 scripts/collect/collect.py ../data-wt/data
 
+      - name: Relever le vent annoncé aux stations Météo-France
+        if: steps.garde.outputs.faire == 'oui'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/notes/vent_stations.py ../data-wt/data
+
       - name: Relever les mesures des stations Météo-France
+        if: steps.garde.outputs.faire == 'oui'
         # La clé est le secret METEOFRANCE_API_KEY (réglages du dépôt) ; sans clé, l'étape ne fait rien.
         env:
           METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
@@ -48,6 +75,7 @@ jobs:
         run: python3 scripts/collect/observations.py ../data-wt/data
 
       - name: Relever la houle côtière WW3 (Météo-France / Shom, Licence Ouverte 2.0)
+        if: steps.garde.outputs.faire == 'oui'
         # Un échec ici ou à IBI ne doit pas empêcher d'enregistrer le reste.
         continue-on-error: true
         timeout-minutes: 8
@@ -56,6 +84,7 @@ jobs:
           python3 scripts/collect/ww3.py ../data-wt/data
 
       - name: Relever IBI (Copernicus Marine), prévision du jour
+        if: steps.garde.outputs.faire == 'oui'
         continue-on-error: true
         timeout-minutes: 30
         env:
@@ -69,6 +98,7 @@ jobs:
           python3 scripts/collect/ibi.py ../data-wt/data "$jour" "$fin"
 
       - name: Enregistrer
+        if: steps.garde.outputs.faire == 'oui'
         run: |
           cd ../data-wt
           git add -A

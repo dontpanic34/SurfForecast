@@ -6,7 +6,7 @@ variable d'environnement METEOFRANCE_API_KEY (secret GitHub) et n'est jamais éc
 Les données gardées 24 h côté Météo-France sont recopiées chaque jour dans data/obs/AAAA-MM-JJ/HHZ.json.gz.
 Usage : observations.py [dossier de sortie]
 """
-import csv, datetime as dt, gzip, io, json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, datetime as dt, glob, gzip, io, json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "spots.json"), encoding="utf-8"))
@@ -125,7 +125,7 @@ def main():
     for sid in chosen:
         latest[sid] = hourly(sid)
         time.sleep(0.8)  # reste sous la limite d'appels par minute
-    # Pour chaque spot : les deux stations les plus proches qui mesurent le vent. On remonte ensuite les 8 dernières heures.
+    # Pour chaque spot : les deux stations les plus proches qui mesurent le vent. On remonte ensuite les dernières heures.
     keep = {}
     for spot in CFG["spots"]:
         cands = sorted(((info["spots"][spot["id"]], sid) for sid, info in chosen.items() if spot["id"] in info["spots"]))
@@ -133,9 +133,13 @@ def main():
         print(spot["id"], "stations avec vent :", good or "aucune")
         for sid in good:
             keep[sid] = chosen[sid]
+    # On remonte jusqu'au dernier relevé enregistré (8 h au moins, 23 h au plus : Météo-France ne garde que 24 h), pour qu'un passage manqué ne fasse pas de trou.
+    faits = sorted(glob.glob(os.path.join(out_dir, "obs", "*", "*.json.gz")))[-1:]
+    dernier = dt.datetime.strptime(faits[0].replace(os.sep, "/")[-22:-9], "%Y-%m-%d/%H").replace(tzinfo=dt.timezone.utc) if faits else None
+    heures = min(23, max(8, int((now - dernier).total_seconds() // 3600) + 2)) if dernier else 23
     for sid, info in keep.items():
         series = {r["validity_time"]: r for r in (latest.get(sid) or []) if "validity_time" in r}
-        for back in range(1, 9):
+        for back in range(1, heures + 1):
             when = (now - dt.timedelta(hours=back)).replace(minute=0, second=0, microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
             for r in hourly(sid, when) or []:
                 if "validity_time" in r:

@@ -10,6 +10,7 @@ import base64, concurrent.futures as cf, datetime as dt, gzip, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "spots.json"), encoding="utf-8"))
 DAYS = 5
+DAYS_BUOYS = 8                   # aux bouées : jusqu'à J+7, pour noter les modèles (scripts/notes)
 WAVE_VARS = ["wave_height", "wave_period", "wave_direction", "swell_wave_height", "swell_wave_period", "secondary_swell_wave_height", "secondary_swell_wave_period"]
 WX_VARS = ["wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_2m", "precipitation", "cloud_cover", "weather_code"]
 ROUND = {"wave_height": 2, "swell_wave_height": 2, "secondary_swell_wave_height": 2, "wave_period": 1, "swell_wave_period": 1,
@@ -61,7 +62,7 @@ def collect_buoy_models():
     """Les mêmes modèles de vagues à l'emplacement de chaque bouée : pour les classer contre la mesure. Une seule demande pour toutes."""
     codes, models = list(CFG["buoys"]), CFG["wave_models"]
     url = ("https://marine-api.open-meteo.com/v1/marine?latitude=%s&longitude=%s&hourly=wave_height,wave_period,wave_direction&models=%s&forecast_days=%d&timezone=GMT"
-           % (",".join(str(CFG["buoys"][c]["lat"]) for c in codes), ",".join(str(CFG["buoys"][c]["lon"]) for c in codes), ",".join(models.values()), DAYS))
+           % (",".join(str(CFG["buoys"][c]["lat"]) for c in codes), ",".join(str(CFG["buoys"][c]["lon"]) for c in codes), ",".join(models.values()), DAYS_BUOYS))
     out = {}
     for code, r in zip(codes, get(url)):
         h = r["hourly"]

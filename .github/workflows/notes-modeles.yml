@@ -1,0 +1,91 @@
+name: Notes des modèles
+
+# Compare chaque jour ce que les modèles annonçaient (J à J+7) à ce que les bouées et les stations ont mesuré, et tient le bilan :
+# branche data, fichiers bilan-modeles.md (à lire) et data/notes/ (données cumulées). Aucune clé, rien ne change dans l'appli.
+#
+# Trois horaires, car GitHub en saute : si le bilan a déjà été refait depuis moins de 20 h sans rien manquer, le passage s'arrête tout de suite.
+# Les 12 derniers jours sont refaits à chaque fois : un passage manqué se rattrape seul.
+# La tâche finit en rouge (GitHub prévient par mail) quand une collecte est cassée ; le détail est en tête du bilan.
+# À la main : « debut » et « fin » pour rattraper une longue période, « quoi » parmi mesures, releve, vagues, vent.
+on:
+  schedule:
+    - cron: "41 5,11,17 * * *"
+  workflow_dispatch:
+    inputs:
+      debut: { description: "Rattrapage : date de début (AAAA-MM-JJ)", required: false, default: "" }
+      fin: { description: "Rattrapage : date de fin", required: false, default: "" }
+      quoi: { description: "mesures,releve,vagues,vent", required: false, default: "mesures,releve,vagues,vent" }
+      archive_bouees: { description: "Lire l'archive officielle des bouées (oui / non)", required: false, default: "non" }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notes-modeles-${{ inputs.debut || 'jour' }}
+  cancel-in-progress: false
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Branche data
+        run: |
+          git config user.name "surflog-collecte"
+          git config user.email "collecte@users.noreply.github.com"
+          git fetch origin data
+          git worktree add ../data-wt origin/data
+          cd ../data-wt && git checkout -B data
+      - name: Garde (un bilan par jour)
+        id: garde
+        run: |
+          faire=oui
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            faire=$(python3 scripts/notes/garde.py ../data-wt/data)
+          fi
+          echo "faire=$faire" | tee -a "$GITHUB_OUTPUT"
+      - name: Réunir prévisions et mesures
+        if: steps.garde.outputs.faire == 'oui'
+        env:
+          DEBUT: ${{ inputs.debut }}
+          FIN: ${{ inputs.fin }}
+          QUOI: ${{ inputs.quoi || 'mesures,releve,vagues,vent' }}
+          ARCHIVE: ${{ inputs.archive_bouees }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          args=(../data-wt/data --quoi "$QUOI")
+          [ -n "$DEBUT" ] && args+=(--debut "$DEBUT")
+          [ -n "$FIN" ] && args+=(--fin "$FIN")
+          [ "$ARCHIVE" = "oui" ] && args+=(--bouees-archive)
+          python3 scripts/notes/relever.py "${args[@]}"
+      - name: Archive officielle des bouées (deux fois par mois)
+        # Candhis publie le mois écoulé vers le 20 : hauteur Hm0, périodes et direction, plus justes que le direct.
+        if: steps.garde.outputs.faire == 'oui' && inputs.debut == ''
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          [ "$(python3 scripts/notes/garde.py ../data-wt/data --archive)" = oui ] || { echo "pas aujourd'hui"; exit 0; }
+          python3 scripts/notes/relever.py ../data-wt/data --debut "$(date -u -d '-85 days' +%F)" --fin "$(date -u -d '-14 days' +%F)" --quoi bouees
+      - name: Noter et écrire le bilan
+        # Pas pendant un rattrapage : il ne fait qu'ajouter des données.
+        if: steps.garde.outputs.faire == 'oui' && inputs.debut == ''
+        run: |
+          pip install -q numpy
+          python3 scripts/notes/noter.py ../data-wt
+      - name: Enregistrer
+        if: steps.garde.outputs.faire == 'oui' && !cancelled()
+        run: |
+          cd ../data-wt
+          git add -A
+          if git diff --cached --quiet; then echo "rien à enregistrer"; exit 0; fi
+          git commit -qm "Bilan des modèles $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:data && exit 0
+            git pull --rebase origin data || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1
+      - name: Collecte cassée ?
+        if: steps.garde.outputs.faire == 'oui' && inputs.debut == ''
+        run: python3 scripts/notes/garde.py ../data-wt/data --alerte
