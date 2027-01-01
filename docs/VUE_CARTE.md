@@ -11,7 +11,7 @@ Troisième vue de l'encart d'accueil, après 2D et 3D. **Maquette seulement, auc
 
 - Version A (mer colorée). Ni lecture ni animation, ni échelle, ni crêtes : contours et leurs chiffres seulement.
 - Vue large seule, déplaçable au doigt, pincement jusqu'à 4 fois. Toucher le favori recentre.
-- Sur la carte : l'heure, Modèles, « Pic … », 2D / 3D / Carte, le point jaune, « © IGN · Open-Meteo » en tout petit en bas à droite.
+- Sur la carte : « Montalivet à 9 h » en haut à gauche, « Pic … » (pas de bouton Modèles : il l'a fait retirer de cette vue), 2D / 3D / Carte, le point jaune, « © IGN · Open-Meteo » en tout petit en bas à droite.
 - Taille au bord (maquette A de `TAILLE_AU_BORD.md`) en grand dans l'encart (large en petit), et à la place du large dans les favoris, la courbe et la semaine. La carte et ses contours restent la houle du large. Hossegor devient La Gravière.
 
 ## Données de la maquette
