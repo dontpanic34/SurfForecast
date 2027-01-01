@@ -1,5 +1,7 @@
 # Journal des modifications
 
+- Vue Carte, maquette 2 après ses retours : vue large seule et déplaçable, contours seuls, sans lecture, légende, boutons ni nom de spot, taille au bord. `docs/VUE_CARTE.md`. Rien dans l'appli. **En attente de son avis.** (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
+
 
 - Maquette carte Europe : photos nettes au x3 dans tous les pays, toucher une zone de houle ou un secteur de côte l'allume et ouvre un encart, sans zoomer. Licence des photos hors de France à confirmer avant l'appli. Maquette seulement, à valider. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)
 - Maquette carte Europe : contours et flèches sur Houle, Période et Vent, bulle en touchant un chiffre, textes sans pastille, choix du modèle, quatre zooms, « maintenant », passage automatique à l'Atlantique au bord. Maquette seulement, à valider. (branche `claude/elegant-franklin-gjwm1y`, pas en ligne)

@@ -1,5 +1,8 @@
 # À faire
 
+## Vue Carte : son avis sur la maquette 2 (1er janvier 2027)
+`docs/VUE_CARTE.md`. Garder ou non la ligne « Pic … » ; aucun code avant son « go ».
+
 ## Boutons dans un encart dépliable : à valider
 - Maquette `docs/refonte-suite/encart-boutons/` : valider la variante C (languette au bord droit, demandée ; A et B en réserve), le texte de la bulle et son ordre avec la bulle des couleurs.
 

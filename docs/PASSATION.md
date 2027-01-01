@@ -2,6 +2,9 @@
 
 À lire en premier. **Le propriétaire n'a rien à fournir** : tout est dans le dépôt. Ne lui redemande ni maquette, ni capture, ni outil.
 
+## Vue Carte : maquette 2 envoyée (1er janvier 2027), avis attendu
+`docs/VUE_CARTE.md` et `docs/refonte-suite/vue-carte/` (ses retours, appliqués). Aucun code dans l'appli.
+
 ## Taille au bord et vent : codés sur claude/refonte (1er janvier 2027)
 - App : `ShoreSize.kt` + `ShoreSizeData.kt` (généré par `scripts/houle/taille_bord/vers_kotlin.py` depuis `parts.json`). Vent : `fetchRegionScan(allWindModels)`. Détail et écrans pas encore alignés : `docs/JOURNAL.md` de `claude/refonte`.
 - Ni APK ni site. En attente du propriétaire : aligner les autres écrans ? mettre les nouvelles positions dans `ww3_points.json` de `main` (le relevé utilise encore les anciennes) ?
