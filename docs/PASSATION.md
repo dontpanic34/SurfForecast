@@ -188,3 +188,5 @@ Réglage « Modèle » (1er janvier 2027, claude/refonte, pas en APK, pas en lig
 Notre modèle s'affiche « Surflog » (le code dit toujours Auto) ; la description de chaque site est le champ `how` de `ForecastSites.kt`, celle de Surflog est `SURFLOG_HOW` dans `ModelePage.kt`.
 
 Webcam (06639ef3) : à essayer sur téléphone à la prochaine APK (barre sur accueil, page webcam, plein écran ; glissement de jour ; passage à GoSurf). Le secours GoSurf rediffuse parfois le même flux que Viewsurf ; le site web n'a ni barre ni détection de panne.
+
+Formulaire de planche (ajout et modification) : version A à curseurs faite sur claude/refonte (BoardForm.kt), ni en APK ni en ligne ; vu sur la version web à 412 et 360 px, reste à essayer sur téléphone. À confirmer : hors fourchette, le verdict reste en blanc.
