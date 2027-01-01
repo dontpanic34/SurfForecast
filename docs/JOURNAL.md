@@ -1015,3 +1015,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : « Où surfer » et le choix du spot (mode E) validés ; deux sessions codent sur claude/refonte.
 - 1er janvier : favoris en haut, conditions de maintenant au lieu de ce soir (codé sur claude/refonte).
 - 1er janvier : visites guidées remplacées par une bulle par page, en cours de code sur claude/refonte.
+- 1er janvier : GEFS (NOAA, moyenne et écart des 31 calculs) et MARC (Ifremer, suite de Previmer arrêté en 2016) ajoutés au relevé des bouées sur `main` (`scripts/collect/modeles_plus.py`), lancé et vérifié sur `data`. MARC est en panne chez Ifremer depuis le 25 décembre : il entrera seul à son retour. Première comparaison faite : poids 0 conseillé pour les deux pour l'instant (`docs/MODELES_PAR_SITE.md`). Rien dans l'appli.

@@ -33,3 +33,7 @@ Rien n'est changé dans l'appli : retirer un modèle de la fenêtre « Modèles 
 
 ## Pour trancher (en place sur `main` depuis le 31 décembre)
 À chaque relevé (quatre par jour) : la mesure de 21 bouées, les cinq modèles à leur emplacement, WW3 côtier sur ces bouées (3 jours de prévision) et, une fois par jour, IBI (Copernicus, 3 km). Refaire le classement fin janvier puis au printemps.
+
+## GEFS et MARC (ex-Previmer) ajoutés le 1er janvier 2027
+Tableau complet par échéance et par taille de mer : `docs/MODELES_PAR_SITE.md`. En bref : GEFS 0,50 m d'erreur à J+1 contre 0,36 pour MF-WAM et ECMWF (20 bouées, 303 heures) ; MARC 0,33 m le jour même contre 0,40, mais en panne depuis le 25 décembre.
+Attention au premier tableau de cette page : dans l'archive d'Open-Meteo, MF-WAM est décalé d'un jour. Ses chiffres y sont trop flatteurs ; une fois corrigé, il est à égalité avec ECMWF.

@@ -83,7 +83,74 @@ Constaté à la lecture de `SurfRepository.kt`, sans rien changer :
 
 ## Suite du 1er janvier 2027
 - Lacanau Surf Info : sa page de prévisions affiche le tableau de Windguru (réglage m=3, mw=84, soit GFS 13 km et GFS-Wave 16 km). Lu dans sa page.
-- GEFS vagues : disponible chez Open-Meteo, `ncep_gefswave025` (31 calculs, la moyenne est à faire). Essayé le 1er janvier.
+- GEFS vagues : Open-Meteo accepte le nom `ncep_gefswave025` mais ne renvoie que des valeurs **vides** (corrigé l'après-midi du 1er janvier, voir plus bas). Il se lit chez la NOAA.
 - Windfinder et Windy.app retirés (vent seulement). Huit sites restent.
 - Décidé par le propriétaire : ajouter GEFS et Previmer aux sources, et les suivre comme les autres modèles.
 - Maquette à jour : `docs/refonte-suite/modeles-habitude/maquette-validee.html`.
+
+## GEFS et Previmer : ce qui existe, et première comparaison (1er janvier 2027, après-midi)
+
+### Previmer n'existe plus ; sa suite est MARC (Ifremer), en panne aujourd'hui
+- **Arrêt** : « Arrêt du site web et de la diffusion des données PREVIMER au 15 décembre 2016 » ([previmer.org](https://www.previmer.org/actualites/fin_du_projet_previmer_phase_ii), lu). La même page nomme la suite : les modèles **opérationnels** du Shom (WW3) sur data.shom.fr, et les modèles **de recherche** de Previmer, WW3 compris, sur **MARC** (Ifremer / LOPS).
+- **Lien prouvé** : c'est la même série. Le fichier MARC du golfe de Gascogne et de la Manche va du 1er janvier 2008 au 31 décembre 2026 sans coupure en 2016 (lu).
+- **Toujours calculé ?** Oui, mais à l'arrêt : dernier calcul du 25 décembre 12 h UTC, fin des prévisions le 31 décembre 11 h. Ifremer annonce « des arrêts de production erratiques » jusqu'en février 2027, pendant un changement de machines ([annonce du 20 octobre 2026](https://marc.ifremer.fr/actualites/perturbations_et_absence_de_produits), lue).
+- **Accès** : libre, sans compte ni clé, serveur `tds1.ifremer.fr` (OPeNDAP), lisible aussi depuis un navigateur ou un téléphone. Mailles de 200 m à la côte, ou grille régulière d'environ 3,7 km ; une valeur par heure, 6 jours ; vent ECMWF.
+- **Licence** : « Licence ouverte » sur la [fiche du modèle](https://sextant.ifremer.fr/record/0873e969-6c97-4405-a040-fd4599f5c936/), « No restrictions » dans les fichiers. Les mentions du site MARC réservent, elles, « les informations et photographies présentées sur ce site » à un usage personnel : nous lisons les fichiers, pas le site. Un mot à marc@listes.ifremer.fr lèverait le doute.
+- **Nom à afficher** : « MARC (Ifremer), ex-Previmer ». Jamais « Previmer » seul. L'autre descendant, WW3 Météo-France / Shom, opérationnel et déjà relevé, ne doit pas non plus s'appeler Previmer.
+
+### Yadusurf aujourd'hui (données de sa page, Les Estagnots, lues le 1er janvier à 14 h UTC)
+- Toute la houle affichée, du 31 décembre au 8 janvier, vient de sa source n° 3. Elle suit GFS-Wave de très près (corrélation 0,99, contre 0,96 pour ECMWF et MF-WAM) : c'est donc presque sûrement la NOAA.
+- Sa source n° 5 a pour dernier calcul le **25 décembre 12 h**, exactement comme MARC. Déduction (Yadusurf ne nomme pas ses sources) : c'est le « Previmer » de sa notice, mis de côté parce qu'il est périmé.
+- Donc « comme Yadusurf » = GFS-Wave aujourd'hui, et MARC sur les premiers jours quand il tourne.
+
+### GEFS : lu chez la NOAA
+- Dépôt ouvert `noaa-gefs-pds`, moyenne et écart des 31 calculs déjà faits, 25 km, toutes les 3 h. Quota Open-Meteo utilisé : **zéro**. (La demande à Open-Meteo aurait compté pour 195 appels par relevé, pour des cases vides.)
+- Hauteur et période : égales à notre propre moyenne des 31 calculs (vérifié). Direction : la NOAA fait une moyenne arithmétique, fausse autour du nord. On ne la garde que si l'écart entre calculs est sous 40° (erreur de 9° au plus, vérifié sur deux échéances) ; sinon, vide.
+- Pour l'appli : `https://raw.githubusercontent.com/dontpanic34/surfforecast/data/data/gefs/dernier.json` (34 Ko compressé, 400 spots, 8 jours).
+
+### Ajouté au relevé (`main`, `scripts/collect/modeles_plus.py`)
+Aux mêmes 22 bouées et aux mêmes heures que les autres. 38 secondes de plus, un échec laisse le reste intact. Lancé à la main et vérifié sur `data` : GEFS présent aux 22 bouées ; MARC absent, avec la raison écrite dans le fichier. Il entrera seul quand Ifremer relancera ses calculs (essayé sur les heures du 25 au 31 décembre : 20 bouées, pas la Corse). Le bilan quotidien (`scripts/notes/`) prend tout modèle nouveau sans réglage.
+
+### Première comparaison, du 13 octobre au 31 décembre 2026
+303 heures différentes, 20 bouées, environ 2 180 mesures par échéance, les mêmes pour tous. Trois bouées couvrent toute la période (Cap Ferret, Saint-Jean-de-Luz, Pierres Noires) ; les autres surtout octobre. Mesures : archive officielle Candhis en octobre, direct ensuite (H1/3 × 1,065). MF-WAM est lu un jour plus tôt dans l'archive, comme dans `scripts/notes/`.
+
+**Hauteur : erreur moyenne (quadratique) et biais, en mètres**
+| Échéance | MF-WAM | ECMWF | GFS | DWD-GWAM | GEFS |
+|---|---|---|---|---|---|
+| J | 0,35 / +0,03 | 0,35 / +0,08 | 0,40 / -0,08 | 0,51 / +0,18 | 0,50 / +0,20 |
+| J+1 | 0,36 / +0,02 | 0,36 / +0,08 | 0,40 / -0,09 | 0,54 / +0,16 | 0,50 / +0,19 |
+| J+2 | 0,38 / +0,01 | 0,39 / +0,08 | 0,42 / -0,09 | 0,54 / +0,13 | 0,50 / +0,18 |
+| J+3 | 0,40 / -0,01 | 0,40 / +0,06 | 0,46 / -0,10 | 0,56 / +0,11 | 0,51 / +0,17 |
+| J+4 | 0,48 / -0,04 | 0,48 / +0,05 | 0,52 / -0,13 | 0,62 / +0,08 | 0,55 / +0,14 |
+| J+5 | 0,51 / -0,05 | 0,51 / +0,05 | 0,62 / -0,13 | 0,69 / +0,02 | 0,62 / +0,10 |
+
+**Par taille de mer, à J+3**
+| Hauteur mesurée | MF-WAM | ECMWF | GFS | DWD-GWAM | GEFS |
+|---|---|---|---|---|---|
+| moins de 1 m | 0,23 | 0,24 | 0,26 | 0,45 | 0,42 |
+| 1 à 2 m | 0,34 | 0,36 | 0,38 | 0,47 | 0,48 |
+| 2 à 3 m | 0,46 | 0,47 | 0,51 | 0,52 | 0,51 |
+| plus de 3 m | 0,72 | 0,66 | 0,84 | 0,93 | 0,74 |
+
+**MARC**, calcul le plus récent seulement (le serveur ne garde pas les prévisions plus anciennes), contre les autres le jour même, avant le 25 décembre : Atlantique et Manche, 1 344 mesures, 280 heures.
+| | MARC | MF-WAM | ECMWF | GFS | GEFS |
+|---|---|---|---|---|---|
+| toutes tailles | **0,33** / -0,03 | 0,40 / +0,06 | 0,40 / +0,11 | 0,45 / -0,13 | 0,57 / +0,28 |
+| moins de 1 m | **0,19** | 0,25 | 0,26 | 0,24 | 0,49 |
+| 1 à 2 m | **0,21** | 0,32 | 0,34 | 0,33 | 0,51 |
+| 2 à 3 m | **0,32** | 0,40 | 0,41 | 0,44 | 0,54 |
+| plus de 3 m | **0,55** / -0,26 | 0,61 | 0,58 | 0,73 | 0,75 |
+
+Son avance vient surtout des bouées abritées et de la Manche ; à Cap Ferret, MF-WAM et ECMWF font mieux (0,28 et 0,27 contre 0,35). En Méditerranée (417 mesures), il est à égalité avec eux (0,21 contre 0,22). Sa vraie prévision à plusieurs jours n'est pas jugée : on n'a que celle du 25 décembre, plutôt moins bonne que les autres à J+2 et J+3 (trop basse d'environ 0,4 m), un seul cas.
+
+**Période** (houle de plus de 0,5 m)
+- Période moyenne, octobre à décembre, contre la bouée (Tm02) : MARC se trompe de 1,0 s (biais -0,6). Les autres ne donnent pas la même sorte de période, donc leur écart brut ne se compare pas ; une fois l'écart constant retiré : MARC 0,7 s, ECMWF 0,9, MF-WAM 1,1, GFS 1,5.
+- Période de pic, octobre, J+1 : GFS 2,2 s (biais 0), GEFS 2,5 s (biais +0,4). GEFS n'apporte rien.
+
+### Recommandation (rien n'est changé dans l'appli ni dans les poids)
+1. **GEFS : poids 0 dans la moyenne.** Près de nos côtes il voit trop gros (maille de 25 km). Lui donner 15 % ne change rien jusqu'à J+3 (0,000 à 0,004 m) et gagne 0,01 m à J+4, 0,005 m à J+5 : trop peu. L'offrir seulement pour « comme Surf-Forecast ».
+2. **Écart entre calculs** : utilisable comme confiance, avec prudence. À J+5, quand il est faible (moins de 0,22 m), notre moyenne se trompe de 0,24 m ; quand il est fort (plus de 0,40 m), de 0,63 m. Mais la hauteur prévue annonce l'erreur presque aussi bien (corrélation 0,41 contre 0,43).
+3. **MARC : poids 0 tant qu'il est en panne**, puis à étudier sérieusement : 25 % dans la moyenne du jour même ferait passer l'erreur de 0,37 à 0,33 m, 40 % à 0,32 m.
+4. **Quand trancher** : il faut 45 jours de relevés. GEFS : vers le 15 février 2027. MARC : 45 jours après son retour, donc mi-avril s'il revient début mars.
+
+Scripts : `scripts/houle/modeles/gefs_marc/`.
