@@ -37,6 +37,6 @@ un second toucher ouvre la fiche ; toucher un point fait défiler la liste.
 ## Dessin E
 Essai d'une proposition de Gemini apportée par le propriétaire. Sur la carte, des points colorés selon la note, sans nom ni
 trait ; regroupés seulement à moins de 25 px (favoris et meilleur spot jamais). En bas, une feuille à trois hauteurs
-(aperçu, moitié, plein écran) avec la liste de la zone, une ligne par spot (hauteur, vitesse et direction du vent, inventées) et les filtres Tous, Favoris, Top (les cinq meilleurs). Faire défiler la liste déplace la carte, en douceur, sur les spots affichés (cinq au moins). À partir du zoom 12 (un spot ou
+(aperçu, moitié, plein écran) avec la liste de la zone, une ligne par spot (hauteur, vitesse et direction du vent, inventées) et les filtres Tous, Top (les cinq meilleurs) et Favoris, sur le secteur affiché, nommé au-dessus. Faire défiler la liste déplace la carte, en douceur, sur les spots affichés (cinq au moins). À partir du zoom 12 (un spot ou
 un point touché, ou le défilement), plus de groupes : les noms seuls à côté des points, le spot choisi en avant.
 Non repris : le « Deux côtés » limité aux favoris.

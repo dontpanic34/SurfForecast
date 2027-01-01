@@ -992,3 +992,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Choix E, après son essai (1er janvier) : la carte suit la liste qu'on fait défiler ; à zoom serré, les noms seuls s'écrivent à côté des points, le spot choisi en avant. Vérifié dans Chromium (Sud-Landes, BAB, Sud Pays basque). Rien dans l'appli, en attente de son avis.
 - Maquette, E retenu (1er janvier) : elle s'ouvre sur E ; en haut, la date et l'heure du téléphone à la place du vent ; sur chaque ligne de la liste, vitesse et direction du vent (inventées, un peu différentes d'un spot à l'autre). A à D restent, sans nouvelle amélioration. Vérifié dans Chromium.
 - 1er janvier : ajouté à la liste : visites guidées du choix du spot, de la vue et de « Où surfer ».
+- Maquette, E : boutons dans l'ordre Tous, Top, Favoris, qui portent sur le secteur affiché, nommé au-dessus (« Dans le secteur Sud-Landes ») ; une ligne dit quand le secteur n'a pas de favori. Vérifié dans Chromium.
