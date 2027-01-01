@@ -91,7 +91,7 @@ private class Source(val icone: ImageVector, val titre: String, val resume: Stri
 private val CE_QUE_FAIT_SURFLOG by lazy {
     listOf(
         Source(SettingsIcons.Wave, "Houle", "3 modèles de vagues",
-            "Consensus de MF-WAM, ECMWF Wave et GFS Wave : la hauteur et la période viennent du même calcul. Les modèles fins pèsent plus aujourd'hui et demain, GFS Wave s'y ajoute ensuite pour une petite part."),
+            "Consensus de MF-WAM, ECMWF Wave et GFS Wave : la hauteur et la période viennent du même calcul. Les modèles fins pèsent plus aujourd'hui et demain, GFS Wave s'y ajoute ensuite pour une petite part. En Bretagne, MF-WAM seul jusqu'à J+3."),
         Source(SettingsIcons.Wave, "Au bord", "WAVEWATCH III côtier, ± 20 %",
             "La taille des séries devant la plage, spot par spot, apprise sur le modèle côtier WAVEWATCH III de Météo-France et du Shom. Une estimation : compter à peu près 20 % d'écart. Les notes restent calculées sur la houle du large."),
         Source(SettingsIcons.Wind, "Vent", "Ressenti, rafales comprises",

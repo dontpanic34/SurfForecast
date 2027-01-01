@@ -285,3 +285,7 @@ Choix de l'assistant, à confirmer :
 - Coût : un site ajoute une ou deux demandes à Open-Meteo par écran (vent d'ECMWF 9 km, modèle de houle en plus, point de mer). Surflog n'en ajoute aucune, sauf une par relevé de liste qui contient un spot de `SeaPoints.kt`.
 - Notre modèle s'appelle « Surflog » (et non « Auto »), et chaque choix dit en deux lignes au plus comment il est calculé (**décidé par le propriétaire**). « Sources des prévisions » suit le même nom (choix de l'assistant).
 - Le point de mer vaut aussi pour Surflog (**décidé par le propriétaire** : « Oui corrige »). Seuls 30 spots changent, au-delà de 36 h.
+
+## Houle en Bretagne (1er janvier 2027)
+Décidé par le propriétaire : MF-WAM seul en Bretagne jusqu'à J+3 (« Oui intègre ») ; la moyenne ailleurs, où elle est meilleure.
+Choix de l'assistant, à confirmer : zone géographique (Loire au Mont-Saint-Michel, Vendée et Normandie exclues) ; retour à la moyenne en un jour après J+3 ; une phrase ajoutée dans « Sources des prévisions ».

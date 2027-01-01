@@ -507,7 +507,7 @@ class SurfRepository(
      * Consensus des trois modèles de vagues, heure par heure : la hauteur, la période et la direction viennent du même
      * calcul. Court terme (jusqu'à 36 h) : MF-WAM et ECMWF à parts égales, GFS Wave écarté (il surestimait la période
      * de près de 2 s sur la bouée de Cap Ferret). Long terme (dès 60 h) : GFS Wave pour un sixième, les deux autres à parts égales. Entre les deux,
-     * un fondu, pour ne pas voir un saut. Clapot et houle secondaire : du modèle le plus pesant qui les donne.
+     * un fondu, pour ne pas voir un saut. En Bretagne, MF-WAM seul jusqu'à J+3 (voir [waveConsensusWeights]). Clapot et houle secondaire : du modèle le plus pesant qui les donne.
      */
     private suspend fun fetchConsensusBlocks(lat: Double, lon: Double): List<RawMarineHourly?> = coroutineScope {
         // Les trois premiers font le consensus ; EWAM et GWAM (DWD) sont seulement montrés dans la fenêtre « Modèles ».
@@ -546,7 +546,7 @@ class SurfRepository(
      * Le calcul du consensus, le même pour l'écran principal et pour les relevés des listes et de la carte. [blocks] : MF-WAM,
      * ECMWF, GFS Wave, puis s'ils sont là EWAM et GWAM ; null = modèle absent.
      */
-    private fun consensusOf(blocks: List<RawMarineHourly?>, today: LocalDate): RawMarineHourly {
+    private fun consensusOf(blocks: List<RawMarineHourly?>, today: LocalDate, brittany: Boolean): RawMarineHourly {
         val consensusCount = 3
         val models = blocks
         val ok = (0 until consensusCount).filter { blocks[it] != null }
@@ -564,7 +564,9 @@ class SurfRepository(
         val seas = ArrayList<SeaState?>()
         for (t in times) {
             val leadHours = ((t.date.toEpochDays() - today.toEpochDays()) * 24L + t.hour).toDouble()
-            val weights = waveConsensusWeights(leadHours)
+            // La règle bretonne ne vaut que si MF-WAM a cette heure ; sinon, la moyenne ordinaire.
+            val mfwamHere = maps[0]?.get(t)?.let { (blocks[0]?.waveHeights?.getOrNull(it) ?: 0.0) > 0.0 } == true
+            val weights = waveConsensusWeights(leadHours, brittany && mfwamHere)
             var sw = 0.0; var hSum = 0.0; var pSum = 0.0; var pw = 0.0; var vx = 0.0; var vy = 0.0
             var hMin = Double.MAX_VALUE; var hMax = 0.0; var hCount = 0; var hMean = 0.0
             var pMin = Double.MAX_VALUE; var pMax = 0.0; var pCount = 0
@@ -614,7 +616,7 @@ class SurfRepository(
             periods += if (pw > 0.0) pSum / pw else 0.0
             dirs += ((atan2(vy, vx) * 180.0 / PI + 360.0) % 360.0).toFloat()
             // Clapot et houle secondaire : du modèle le plus pesant (à égalité, MF-WAM en court terme, ECMWF ensuite).
-            val order = (if (leadHours < 48) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
+            val order = (if (leadHours < 48 || weights[0] > weights[1]) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
             // Tempête : la houle secondaire est déjà dans la mer totale, on ne va pas la reprendre à un autre modèle.
             val storm = order.firstOrNull { k -> (blocks[k]!!.totalShares.getOrNull(maps[k]!![t]!!) ?: 0.0) > 0.0 }
             val src = storm ?: order.firstOrNull { k -> (maps[k]!![t]!!).let { i -> (blocks[k]!!.secHeights.getOrNull(i) ?: 0.0) > 0.0 } } ?: order.firstOrNull() ?: best
@@ -862,7 +864,7 @@ class SurfRepository(
             // Court terme (J0-J1) : AROME + MFWAM, plus précis sur la côte française.
             // Long terme : ECMWF prend le relais. Les 4 appels partent en parallèle.
             val blocksDeferred = if (config.consensus) async { fetchConsensusBlocks(lat, lon) } else null
-            val consensusDeferred = blocksDeferred?.let { async { consensusOf(it.await(), today) } }
+            val consensusDeferred = blocksDeferred?.let { async { consensusOf(it.await(), today, isBrittanyCoast(lat, lon)) } }
             val shortMarineDeferred = async { consensusDeferred?.await() ?: fetchMarineBlock(lat, lon, config.shortTermWave, 2) }
             val longMarineDeferred = async { consensusDeferred?.await() ?: fetchMarineBlock(lat, lon, config.longTermWave, 7) }
             // AROME ne couvre que la France et ses abords : ailleurs (Portugal, Maroc…) Open-Meteo répond « pas de données » ; on se rabat alors sur le modèle long terme.
@@ -1280,7 +1282,8 @@ class SurfRepository(
                     if (marine != null && wx != null) result[index] = runCatching {
                         // Les modèles lus ailleurs qu'au spot, et leur réponse (null : elle a manqué, le modèle est alors absent).
                         val elsewhere = seaModels.mapNotNull { m -> seaPoints.getValue(m)[index]?.let { m to (seaRoots[m]?.get(it)?.get("hourly") as? JsonObject) } }.toMap()
-                        val hours = scanHours(marine, wx, models, config, today, several = asked.size > 1, elsewhere = elsewhere)
+                        val brittany = points[index].let { (lat, lon) -> isBrittanyCoast(lat, lon) }
+                        val hours = scanHours(marine, wx, models, config, today, several = asked.size > 1, elsewhere = elsewhere, brittany = brittany)
                         val auto = if (wind != null) withWindConsensus(hours, wind, today, extraWind) else hours
                         if (site == null) auto else {
                             val (lat, lon) = points[index]
@@ -1310,14 +1313,15 @@ class SurfRepository(
         marine: JsonObject, wx: JsonObject, models: List<WaveModel>, config: ForecastEngineConfig, today: LocalDate,
         // Vrai quand l'appel demandait plusieurs modèles : leurs noms suivent ceux des variables.
         several: Boolean = models.size > 1,
-        elsewhere: Map<WaveModel, JsonObject?> = emptyMap()
+        elsewhere: Map<WaveModel, JsonObject?> = emptyMap(),
+        brittany: Boolean = false
     ): List<HourlyUiModel> {
         val blocks = models.map { m -> runCatching { scanBlock(marine, m, several, elsewhere) }.getOrNull() }
         fun block(m: WaveModel) = blocks.getOrNull(models.indexOf(m))
         val short: RawMarineHourly
         val long: RawMarineHourly
         if (config.consensus) {
-            short = consensusOf(blocks, today)
+            short = consensusOf(blocks, today, brittany)
             long = short
         } else {
             short = block(config.shortTermWave) ?: return emptyList()

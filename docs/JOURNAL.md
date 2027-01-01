@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Bretagne : MF-WAM seul pour la houle jusqu'à J+3 (1er janvier 2027)
+- Accord du propriétaire (« Oui intègre »). Aux spots des côtes bretonnes (`isBrittanyCoast` : 113 spots), Surflog prend MF-WAM seul jusqu'à J+3, puis revient à la moyenne ordinaire sur un jour. Même calcul sur la page du spot, les listes et la carte. Ailleurs, le vent et un modèle choisi à la main ne changent pas.
+- Mesure (décembre 2025 à décembre 2026, 4 bouées au large) : erreur à J+1 de 23 cm contre 27, à J+3 de 27 contre 29. Par grosse mer à J+2 et J+3, la moyenne faisait un peu mieux (environ 5 cm).
+- Non vérifié : les bouées sont au large. Dans quelques criques (Trestraou, baie d'Audierne…), MF-WAM annonce jusqu'à 45 % de moins qu'ECMWF par grosse houle (60 jours comparés) ; abri réel ou case de terre, on ne sait pas.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Réglages : les sous-pages dans le style de la refonte (1er janvier 2027)
 - Sources des prévisions (Surflog en résumés, texte au toucher ; « Choisir moi-même » en deux onglets d'échéance), Historique des relevés (retour vers les réglages, fermer), Langue (drapeau et nom), Widget, Application, Comprendre (pages pleines, la flèche remonte d'un cran, le retour de l'accueil revient aux réglages).
 - Textes corrigés d'après le code : AROME HD compte dans le vent ; nuages d'ECMWF ; fiches GFS et GFS Wave (médiane, « Surflog » au lieu d'« Auto ») ; l'historique est gardé 14 jours, un relevé par jour et par spot (la page disait 2 jours).
