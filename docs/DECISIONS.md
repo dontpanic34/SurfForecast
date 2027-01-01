@@ -1,5 +1,12 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : tempête, mer totale au large
+- Accordé par le propriétaire (« oui corrige ») : quand la houle seule s'effondre parce que le modèle range la mer en « mer du vent », « Large » et la note prennent la mer totale (hauteur, période et direction ensemble).
+- Règle choisie par l'assistant (`OffshoreSea.kt`, `totalSeaShare`), la même partout où la houle est lue, modèle par modèle, avant la moyenne. Part de mer totale = trois rampes multipliées : mer totale de 2 à 3 m ; mer totale x période moyenne de la mer du vent de 16 à 24 ; mer du vent / mer totale de 25 à 50 %.
+- Sous 2 m de mer totale, rien ne change jamais. Un passage progressif plutôt qu'un seuil : un seuil ajoutait des sauts d'une heure à l'autre.
+- Le clapot reste affiché et compté dans la note ; la houle secondaire, déjà dans la mer totale, n'est pas ajoutée une seconde fois.
+- La règle « la houle reste la donnée brute » tient toujours : on choisit entre deux valeurs du modèle, on n'en invente pas.
+
 ## 1er janvier 2027 : taille au bord et vent
 - Maquette A validée ; chaque spot a sa part (calée sur WAVEWATCH III), la même toute la semaine ; plus de multiplicateur par type de spot. Notes inchangées.
 - Vent de la carte, de la page Spots et de « Où surfer ? » : même calcul que l'écran principal.

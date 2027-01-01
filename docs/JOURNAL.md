@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## Tempête : la mer totale quand la houle seule s'effondre (1er janvier 2027)
+- Défaut : le modèle de Météo-France range presque toute la mer de tempête en « mer du vent ». Montalivet, 1er janvier, 12 h UTC : houle 0,72 m pour 4,76 m de mer ; « Large » et les notes s'effondraient. Corrigé dans la prévision, le jour passé, la carte, la page Spots et « Où surfer ? » (règle : `DECISIONS.md`).
+- Ce jour-là, MF-WAM passe à 3,44 m à 6 h (au lieu de 2,68), 4,76 à 12 h (au lieu de 0,72) ; 18 h ne change pas (4,74). À l'écran, c'est la moyenne avec ECMWF, qui donnait déjà la mer totale (6,7 m à 12 h) : 5,7 m au lieu de 3,7.
+- Mesuré sur MF-WAM, d'octobre 2025 au 3 janvier 2027, 12 spots, 132 480 heures : 3 376 changent de plus de 10 cm (2,5 %), dont 95 % avec au moins 3 m de mer totale ; écart médian 0,86 m. **Zéro changement sur les 108 324 heures sous 2 m.** Surtout La Torche (883 h), Lacanau (755), Crozon (481), Hossegor (401), Quiberon (368), Biarritz (242), Montalivet (196) ; Siouville 14, Leucate 21, Palavas 15, Marseille et Cannes 0 (mer courte).
+- Bouées, du 11 octobre au 29 décembre, heures corrigées seulement, écart moyen avec la hauteur mesurée : Cap Ferret 1,07 → 0,55 m (126 h), Pierres Noires 0,98 → 0,56 m (226 h), Saint-Jean-de-Luz 0,29 → 0,34 m (28 h, un peu moins bon). Aux deux premières, on passe d'une sous-estimation à une légère surestimation (+0,2 et +0,4 m).
+- À savoir : la montée d'une tempête se voit maintenant, donc plus d'heures varient de plus de 0,7 m (42 → 99 sur les 12 spots). Il reste 71 heures de mer de 3 m et plus, à houle inférieure à la moitié, corrigées de moins de moitié (mer du vent courte).
+- GFS Wave écrit 0° quand il ne voit pas de houle (21 % des heures) : ce faux plein nord ne compte plus, on prend la direction de la mer totale. Cela peut changer un peu la direction moyenne au-delà de 36 h, même un jour ordinaire ; les hauteurs ne bougent pas.
+- Taille au bord : calcul inchangé, mais il lit la période affichée ; sur les heures corrigées elle bouge de 0 à 3 % en général (18 % au pire).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests avec les valeurs du 1er janvier et un jour de clapot ; compilation et tests en cours (intégration continue). Notes non mesurées sur les archives, rien vu à l'écran.
+
 ## Vent de la carte, de la page Spots et de « Où surfer ? » (1er janvier 2027)
 - Même calcul que l'accueil : médiane des cinq modèles, chiffre « ressenti ». Pour les favoris, la région ouverte, « Mes pics » et « Où surfer ? » (une demande de plus par lot de 25 points).
 - Les tuiles des régions et la recherche gardent un seul modèle (quota d'Open-Meteo) : leur chiffre peut différer. La sous-estimation par fort vent de mer n'est pas traitée.

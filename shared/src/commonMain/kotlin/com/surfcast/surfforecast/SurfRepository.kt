@@ -235,7 +235,9 @@ class SurfRepository(
         // Ce que dit chaque modèle pour chaque heure (consensus) ; vide hors consensus.
         val voices: List<List<ModelVoice>> = emptyList(),
         // La mer totale (hauteur, période moyenne, direction) par heure, pour la taille au bord.
-        val sea: List<SeaState?> = emptyList()
+        val sea: List<SeaState?> = emptyList(),
+        // Part de mer totale déjà mise dans la hauteur (voir [totalSeaShare]) : 0 = houle seule.
+        val totalShares: List<Double> = emptyList()
     )
 
     private class RawWeatherHourly(
@@ -292,9 +294,9 @@ class SurfRepository(
         val secPeriods = mutableListOf<Double>()
         val secDirs = mutableListOf<Float>()
         val sea = mutableListOf<SeaState?>()
+        val totalShares = mutableListOf<Double>()
 
         for (i in timeArr.indices) {
-            secHeights.add(secHArr.doubleAt(i) ?: 0.0)
             // Moyenne comme celle de la houle principale : même conversion en période de pic.
             secPeriods.add((secPArr.doubleAt(i) ?: 0.0) * meanToPeak)
             secDirs.add(secDArr.doubleAt(i)?.toFloat() ?: 0f)
@@ -325,18 +327,30 @@ class SurfRepository(
                 !swellP.isNaN() && swellP > 0.0 -> swellP * meanToPeak
                 else -> totalP * meanToPeak
             }
-            val finalD = if (!swellD.isNaN()) swellD else totalD
+            // GFS Wave écrit 0 m, 0 s et 0° quand il ne voit pas de houle : ce 0° n'est pas un plein nord.
+            val noSwell = swellH == 0.0 && swellP == 0.0
+            val finalD = if (!swellD.isNaN() && !noSwell) swellD else totalD
 
             // GFS Wave donne une période de pic là où les autres donnent la moyenne.
             val meanP = if (waveModel == WaveModel.GFS_WAVE) totalP / MEAN_TO_PEAK_PERIOD else totalP
             sea.add(if (totalH > 0.0 && meanP > 0.0) SeaState(totalH, meanP, totalD) else null)
-            waveHeights.add(finalH)
-            wavePeriods.add(finalP)
-            waveDirs.add(finalD)
+            // Tempête : la houle seule s'effondre, on montre la mer totale (voir [totalSeaShare]).
+            val windMeanP = windMeanPArr.doubleAt(i) ?: Double.NaN
+            val share = if (totalP > 0.0) totalSeaShare(
+                swellH, totalH, windWaveHArr.doubleAt(i) ?: 0.0,
+                if (waveModel == WaveModel.GFS_WAVE) windMeanP / MEAN_TO_PEAK_PERIOD else windMeanP
+            ) else 0.0
+            val totalPeriod = if (!totalPeak.isNaN() && totalPeak > 0.0) totalPeak else totalP * meanToPeak
+            val offshore = blendWithTotalSea(OffshoreSwell(finalH, finalP, finalD), OffshoreSwell(totalH, totalPeriod, totalD), share)
+            totalShares.add(share)
+            waveHeights.add(offshore.height)
+            wavePeriods.add(offshore.period)
+            waveDirs.add(offshore.direction)
+            // La houle secondaire est déjà dans la mer totale : on ne la compte pas deux fois.
+            secHeights.add((secHArr.doubleAt(i) ?: 0.0) * (1.0 - share))
 
             windWaveHeights.add(windWaveHArr.doubleAt(i) ?: 0.0)
             // Période du clapot : pic, sinon moyenne, sinon 0 = inconnue (affichée "—").
-            val windMeanP = windMeanPArr.doubleAt(i) ?: Double.NaN
             windWavePeriods.add(
                 when {
                     !windPeak.isNaN() && windPeak > 0.0 -> windPeak
@@ -347,7 +361,7 @@ class SurfRepository(
             windWaveDirs.add(windWaveDArr.doubleAt(i)?.toFloat() ?: 0f)
         }
 
-        return RawMarineHourly(times, waveHeights, wavePeriods, waveDirs, windWaveHeights, windWavePeriods, windWaveDirs, secHeights, secPeriods, secDirs, sea = sea)
+        return RawMarineHourly(times, waveHeights, wavePeriods, waveDirs, windWaveHeights, windWavePeriods, windWaveDirs, secHeights, secPeriods, secDirs, sea = sea, totalShares = totalShares)
     }
 
     /**
@@ -526,7 +540,9 @@ class SurfRepository(
             dirs += ((atan2(vy, vx) * 180.0 / PI + 360.0) % 360.0).toFloat()
             // Clapot et houle secondaire : du modèle le plus pesant (à égalité, MF-WAM en court terme, ECMWF ensuite).
             val order = (if (leadHours < 48) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
-            val src = order.firstOrNull { k -> (maps[k]!![t]!!).let { i -> (blocks[k]!!.secHeights.getOrNull(i) ?: 0.0) > 0.0 } } ?: order.firstOrNull() ?: best
+            // Tempête : la houle secondaire est déjà dans la mer totale, on ne va pas la reprendre à un autre modèle.
+            val storm = order.firstOrNull { k -> (blocks[k]!!.totalShares.getOrNull(maps[k]!![t]!!) ?: 0.0) > 0.0 }
+            val src = storm ?: order.firstOrNull { k -> (maps[k]!![t]!!).let { i -> (blocks[k]!!.secHeights.getOrNull(i) ?: 0.0) > 0.0 } } ?: order.firstOrNull() ?: best
             val bs = blocks[src]!!; val si = maps[src]!![t]!!
             val wsrc = blocks[order.firstOrNull() ?: best]!!; val wi = maps[order.firstOrNull() ?: best]!![t]!!
             wwH += wsrc.windWaveHeights.getOrNull(wi) ?: 0.0; wwP += wsrc.windWavePeriods.getOrNull(wi) ?: 0.0; wwD += wsrc.windWaveDirections.getOrNull(wi) ?: 0f
@@ -989,7 +1005,7 @@ class SurfRepository(
                 val marine = httpGet(
                     "https://marine-api.open-meteo.com/v1/marine?latitude=$lat&longitude=$lon" +
                         "&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction," +
-                        "wave_peak_period,wind_wave_height,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
+                        "wave_peak_period,wind_wave_height,wind_wave_period,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
                         "&start_date=$d&end_date=$d&timezone=auto"
                 ).getValue("hourly").jsonObject
                 val wx = httpGet(
@@ -1010,25 +1026,34 @@ class SurfRepository(
         fun arr(o: JsonObject, k: String) = o.optArray(k)
         val swellH = arr(marine, "swell_wave_height").doubleAt(i)
         val totalH = arr(marine, "wave_height").doubleAt(i) ?: return null
-        val h = if (swellH != null && swellH > 0.0) swellH else totalH
         val swellPeak = arr(marine, "swell_wave_peak_period").doubleAt(i)
         val totalPeak = arr(marine, "wave_peak_period").doubleAt(i)
         val swellP = arr(marine, "swell_wave_period").doubleAt(i)
         val totalP = arr(marine, "wave_period").doubleAt(i) ?: 0.0
         // Même règle que les prévisions : la période de pic, sinon la moyenne convertie en pic.
-        val p = when {
+        val swellPeriod = when {
             swellPeak != null && swellPeak > 0.0 -> swellPeak
             totalPeak != null && totalPeak > 0.0 -> maxOf(totalPeak, swellP ?: 0.0)
             swellP != null && swellP > 0.0 -> swellP * MEAN_TO_PEAK_PERIOD
             else -> totalP * MEAN_TO_PEAK_PERIOD
         }
-        val dir = arr(marine, "swell_wave_direction").doubleAt(i)?.toFloat() ?: arr(marine, "wave_direction").doubleAt(i)?.toFloat() ?: 0f
+        val totalDir = arr(marine, "wave_direction").doubleAt(i)?.toFloat() ?: 0f
+        val noSwell = swellH == 0.0 && swellP == 0.0
+        val swellDir = arr(marine, "swell_wave_direction").doubleAt(i)?.toFloat()?.takeIf { !noSwell } ?: totalDir
+        // Tempête : la houle seule s'effondre, on montre la mer totale, comme les prévisions (voir [totalSeaShare]).
+        val windWaveH = arr(marine, "wind_wave_height").doubleAt(i) ?: 0.0
+        val share = if (totalP > 0.0) totalSeaShare(swellH ?: 0.0, totalH, windWaveH, arr(marine, "wind_wave_period").doubleAt(i) ?: 0.0) else 0.0
+        val (h, p, dir) = blendWithTotalSea(
+            OffshoreSwell(if (swellH != null && swellH > 0.0) swellH else totalH, swellPeriod, swellDir),
+            OffshoreSwell(totalH, if (totalPeak != null && totalPeak > 0.0) totalPeak else totalP * MEAN_TO_PEAK_PERIOD, totalDir),
+            share
+        )
         val speed = arr(wx, "wind_speed_10m").doubleAt(i) ?: 0.0
         val gust = arr(wx, "wind_gusts_10m").doubleAt(i) ?: speed
         return HourlyUiModel(
             timeFormatted = formatHour(t), rawTime = t, waveHeight = h, wavePeriod = p, waveDirection = dir,
-            windWaveHeight = arr(marine, "wind_wave_height").doubleAt(i) ?: 0.0,
-            secondaryHeight = arr(marine, "secondary_swell_wave_height").doubleAt(i) ?: 0.0,
+            windWaveHeight = windWaveH,
+            secondaryHeight = (arr(marine, "secondary_swell_wave_height").doubleAt(i) ?: 0.0) * (1.0 - share),
             secondaryPeriod = (arr(marine, "secondary_swell_wave_period").doubleAt(i) ?: 0.0) * MEAN_TO_PEAK_PERIOD,
             secondaryDirection = arr(marine, "secondary_swell_wave_direction").doubleAt(i)?.toFloat() ?: 0f,
             energyKj = calculateWaveEnergyReal(h, p),
@@ -1083,7 +1108,7 @@ class SurfRepository(
                     scanGet(
                         "https://marine-api.open-meteo.com/v1/marine?latitude=$lats&longitude=$lons" +
                             "&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction," +
-                            "wave_peak_period,wind_wave_height,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
+                            "wave_peak_period,wind_wave_height,wind_wave_period,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
                             "&forecast_days=$days&timezone=auto"
                     )
                 }
