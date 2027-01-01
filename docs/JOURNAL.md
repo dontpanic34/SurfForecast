@@ -984,3 +984,5 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : ajouté à la liste : une option pour cacher des spots.
 - 1er janvier : maquette carte Europe : plus de traits animés ; zooms et choix de carte dans la barre du bas. Rien en ligne.
 - 1er janvier : maquette carte Europe : contours des zones de houle et direction. Rien en ligne.
+- Choix E ajouté à la maquette (1er janvier), essai d'une proposition de Gemini apportée par le propriétaire : points colorés sur la carte, groupes à moins de 25 px, feuille à trois hauteurs avec liste compacte et filtres. Constat : en Sud-Landes et au BAB, la plupart des points finissent dans des groupes au zoom d'ouverture. Vérifié dans Chromium. Rien dans l'appli, en attente de son avis.
+- Maquette : bouton plein écran (en haut à droite) qui masque le bandeau des outils, pour l'essayer comme dans l'appli.

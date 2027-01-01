@@ -45,10 +45,26 @@ nav button{height:54px;min-width:48px;display:flex;align-items:center;justify-co
 #ld .n small{display:block;font-size:12px;color:#9fb0bb;font-weight:500}#ld .n small svg{margin-right:4px;vertical-align:-1px;color:#fff}
 #ld .e{flex:none;width:42px;display:grid;place-items:center;color:#5f7a89}#ld .e.o{color:#FFD21F}#ld .e.o svg{fill:currentColor}
 #ld .fin{height:60%}
+#se{position:absolute;left:0;right:0;bottom:106px;display:none;flex-direction:column;background:#0a1c2a;border-top:1px solid #2f6a7a;border-radius:16px 16px 0 0;transition:height .22s ease-out}
+#se.o{display:flex}#se.tire{transition:none}
+#se-h{flex:none;touch-action:none;cursor:grab;padding:0 10px 8px}
+#se-h>i{display:block;width:40px;height:4px;border-radius:2px;background:#5f7a89;margin:8px auto 8px}
+#se-f{display:flex;gap:6px}#se-f button{flex:1;height:34px;border-radius:17px;background:#102a3a;border:1px solid #2a5566;font-weight:700;font-size:13.5px}#se-f [aria-pressed=true]{background:#8FD8FF;border-color:#8FD8FF;color:#08141c}
+#se-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#se-l .r{display:flex;align-items:stretch;min-height:44px;border-top:1px solid #ffffff14}
+#se-l .r.ch{background:#12455a}
+#se-l .r>i{flex:none;width:4px;margin:7px 0 7px 8px;border-radius:2px}
+#se-l .n{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:4px 0 4px 10px;text-align:left;font-weight:700;font-size:14.5px}
+#se-l .n svg{color:#fff}#se-l .n .et{color:#FFD21F;fill:currentColor}#se-l .n em{font-style:normal;color:#9fb0bb;font-weight:500;font-size:13px;white-space:nowrap}#se-l .n em b{color:#fff;font-weight:800;font-size:14.5px}
+#se-l .c{flex:none;width:44px;display:grid;place-items:center;color:#9fb0bb}
+#se-l p{margin:14px;color:#9fb0bb;font-size:14px}
+body.e #ign{bottom:auto;top:98px}
+#plein{position:absolute;right:8px;top:56px;width:34px;height:32px;display:grid;place-items:center;border-radius:8px;color:#9fb0bb}
+body.plein #outils{display:none}body.plein #ld,body.plein #se{bottom:0}body.plein:not(.e) #ign{bottom:6px}
 #ign{position:absolute;right:8px;bottom:112px;font-size:11px;text-shadow:0 0 3px #000,0 1px 4px #000;pointer-events:none}
 /* Outils de la maquette : volontairement différents du style de l'appli */
 #outils{position:absolute;left:0;right:0;bottom:0;height:106px;flex-wrap:wrap;align-content:center;row-gap:8px;background:#e9e6df;color:#1c1b19;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px}
-#outils>div{flex:1}#outils>#dessin{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#dessin button{flex:auto;height:34px;border-radius:8px;font-weight:700;font-size:13px;white-space:nowrap}#dessin [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
+#outils>div{flex:1}#outils>#dessin{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#dessin button{flex:auto;height:34px;border-radius:8px;font-weight:700;font-size:12.5px;white-space:nowrap}#dessin [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
 #etat{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gris{height:44px;padding:0 14px;border-radius:8px;background:#1c1b19;color:#fff;font-weight:700;white-space:nowrap}
 .clair{background:#cfcac0;color:#1c1b19}
@@ -77,9 +93,10 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}dt{color:#9
 </style></head><body>
 <div id="carte" role="application" aria-label="Carte des spots" tabindex="0"><canvas id="fond"></canvas><canvas id="traits"></canvas><div id="pastilles"></div></div>
 <div id="ld" role="list" aria-label="Spots du nord au sud"></div>
-<header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent">Vendredi 10 h · vent <b>12</b> km/h E, offshore</div></header>
+<section id="se" aria-label="Liste de la zone"><div id="se-h"><i></i><div id="se-f" role="group" aria-label="Filtre"><button data-f="tous" aria-pressed="true">Tous</button><button data-f="fav" aria-pressed="false">Favoris</button><button data-f="top" aria-pressed="false">Top</button></div></div><div id="se-l"></div></section>
+<header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent">Vendredi 10 h · vent <b>12</b> km/h E, offshore</div><button id="plein" aria-label="Plein écran" aria-pressed="false"><svg class="t" width="19" height="19" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></header>
 <div id="ign">© IGN</div>
-<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Vague</button><button data-d="C" aria-pressed="false">C. Deux côtés</button><button data-d="D" aria-pressed="false">D. Liste</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
+<div id="outils"><div id="dessin" role="group" aria-label="Dessin des spots"><button data-d="A" aria-pressed="true">A. Pastilles</button><button data-d="B" aria-pressed="false">B. Vague</button><button data-d="C" aria-pressed="false">C. Côtés</button><button data-d="D" aria-pressed="false">D. Liste</button><button data-d="E" aria-pressed="false">E. Feuille</button></div><div><span id="etat"></span><small>Outils de la maquette<br>Hauteurs et notes inventées</small></div><button class="gris" id="garder">Mémoriser</button></div>
 <section class="tiroir" id="fiche" aria-label="Fiche du spot"><h2></h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="h"><b></b><span></span></div><dl></dl>
 <button id="bfav"><svg class="t" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span></span></button>
@@ -104,7 +121,7 @@ const TIRE=15;       // au-delà de ce décalage entre un spot et sa pastille, l
 const TENUE=.03;     // marge de zoom entre ouverture et fermeture d'un groupe (pas de clignotement)
 const DUREE=210;     // ms pour ouvrir ou fermer un groupe
 const ECART=24, MARGE=6, ZMAX=16.5;
-const HAUT=92, BAS=106;
+const HAUT=92; let BAS=106;   // hauteur du bandeau de la maquette, nulle en plein écran
 const ZONES=[['Nord-Médoc',s=>s.c=='Gironde'&&s.lat>=45.37],['Sud-Médoc',s=>s.c=='Gironde'&&s.lat<45.37&&s.lat>=44.95],['Le Bassin',s=>s.c=='Gironde'&&s.lat<44.95],
  ['Nord-Landes',s=>s.c=='Landes'&&s.lat>=43.75],['Sud-Landes',s=>s.c=='Landes'&&s.lat<43.75],['Le BAB',s=>s.c=='Pays basque'&&s.lat>=43.464],['Sud Pays basque',s=>s.c=='Pays basque'&&s.lat<43.464]];
 
@@ -136,7 +153,7 @@ function tenir(v){
   v.z=borne(v.z,ZMIN,ZMAX); const e=ech(v.z); let m=1e9,qx,qy;
   for(let i=0;i<COTE.length-1;i++){const a=COTE[i],b=COTE[i+1],dx=b.x-a.x,dy=b.y-a.y,t=borne(((v.x-a.x)*dx+(v.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),px=a.x+t*dx,py=a.y+t*dy,d=Math.hypot(v.x-px,v.y-py);if(d<m){m=d;qx=px;qy=py}}
   const r=Math.min(W,700)*(DESSIN=='B'?.55:.28)/e; if(m>r){v.x=qx+(v.x-qx)*r/m;v.y=qy+(v.y-qy)*r/m}
-  const a=(H-HAUT-BAS)*.15/e; v.y=borne(v.y,COTE[0].y+a,COTE.at(-1).y-a); return v;
+  const a=DESSIN=='E'?-(H-HAUT-BAS)*.35/e:(H-HAUT-BAS)*.15/e; v.y=borne(v.y,COTE[0].y+a,COTE.at(-1).y-a); return v;
 }
 function cadre(l,mx=70,my=34){
   const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
@@ -393,6 +410,7 @@ function peindre(t,dt){
 function tracer(){
   ct.setTransform(R,0,0,R,0,0); ct.clearRect(0,0,W,H); const e=ech(V.z),pt=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()];
   if(DESSIN=='D')return tracerD(pt);
+  if(DESSIN=='E')return tracerE(pt);
   ct.lineCap=ct.lineJoin='round';
   for(const p of P.values()){
     if(p.n.m.length>1&&p.but){ct.globalAlpha=.42*p.h;ct.strokeStyle='#8FD8FF';ct.lineWidth=13;ct.beginPath();p.n.m.forEach((s,i)=>i?ct.lineTo(...pt(s)):ct.moveTo(...pt(s)));ct.stroke()}
@@ -459,6 +477,78 @@ function toucherBande(x,y){
   if(q)choisirD(q,true);
 }
 
+/* ---------- Dessin E (suggestion de Gemini) : des points colorés sur la carte, la liste dans une feuille qu'on tire ---------- */
+const se=$('#se'), sel=$('#se-l'); let cran=1, filtre='tous', zoneE=4, faitE='', amas=[];
+const VENT=12, hautFeuille=()=>{const a=H-HAUT-BAS;return [Math.max(108,a*.15),a*.5,a][cran]};
+const centreE=()=>(HAUT+H-BAS-Math.min(hautFeuille(),(H-HAUT-BAS)*.5))/2;   // milieu de la carte restée visible
+const RANG={tb:0,bon:1,moy:2,gros:3,faible:4};
+function listeE(){
+  let l=S.filter(s=>s.zone==zoneE);
+  if(filtre=='fav')l=l.filter(s=>favoris.includes(s.n));
+  if(filtre=='top')l=[...l].sort((a,b)=>(b.n==MEILLEUR)-(a.n==MEILLEUR)||RANG[a.note]-RANG[b.note]||b.h-a.h).slice(0,5);
+  return l;
+}
+function remplirE(force){
+  const k=zoneE+filtre+favoris.join(); if(!force&&k==faitE)return; const meme=faitE.startsWith(zoneE+filtre),t=sel.scrollTop; faitE=k;
+  sel.innerHTML=listeE().map(s=>{const f=favoris.includes(s.n),m=s.n==MEILLEUR;
+    return `<div class="r${s===choisi?' ch':''}" data-i="${s.i}"><i style="background:${LIGNE[s.note]}" title="${NOTES[s.note][2]}"></i><button class="n" aria-label="${s.n}, ${fr(s.h)} m, ${NOTES[s.note][2]}${f?', favori':''}">${f?`<svg class="t et" width="14" height="14" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg>`:''}${m?SVG(COUPE,14):''}<span>${s.n}</span><em>· <b>${fr(s.h)} m</b></em>${Math.abs(s.v-VENT)>=2?`<em>· ${s.v} km/h</em>`:''}</button><button class="c" aria-label="Fiche : ${s.n}">${SVG('M9 5l7 7-7 7',16)}</button></div>`}).join('')||`<p>Aucun favori dans cette zone.</p>`;
+  sel.scrollTop=meme?t:0;
+}
+function poserCran(c,recadrer=true){cran=c;se.style.height=hautFeuille()+'px';if(recadrer&&c<2)aller(vueZone(zoneE),350);reveiller()}
+function choisirE(s){
+  choisi=s; sel.querySelectorAll('.r').forEach(e=>e.classList.toggle('ch',S[e.dataset.i]===s));reveiller();
+}
+$('#se-f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;filtre=b.dataset.f;document.querySelectorAll('#se-f button').forEach(q=>q.setAttribute('aria-pressed',q===b));remplirE();reveiller()};
+sel.onclick=ev=>{const l=ev.target.closest('.r');if(!l)return;const s=S[l.dataset.i];
+  if(ev.target.closest('.c')||s===choisi){choisirE(s);fiche(s);return}
+  choisirE(s);
+  // le spot choisi vient au milieu de la carte visible, assez près pour sortir de son groupe
+  const z=Math.max(V.z,12.5); aller({z,x:s.x,y:s.y+(milieu()-centreE())/ech(z)},450);
+};
+// La feuille se tire par sa poignée et se cale sur le cran le plus proche ; un toucher passe au cran suivant.
+let tirage=null;
+$('#se-h').addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))return;fermer();tirage={y:ev.clientY,h:se.offsetHeight,d:0};se.classList.add('tire');$('#se-h').setPointerCapture(ev.pointerId)});
+$('#se-h').addEventListener('pointermove',ev=>{if(!tirage)return;tirage.d=tirage.y-ev.clientY;se.style.height=borne(tirage.h+tirage.d,80,H-HAUT-BAS)+'px'});
+const lacher=()=>{if(!tirage)return;const d=tirage.d,h=tirage.h+d;tirage=null;se.classList.remove('tire');
+  if(Math.abs(d)<8){poserCran((cran+1)%3);return}
+  const a=H-HAUT-BAS,c=[Math.max(108,a*.15),a*.5,a],p=c.map((v,i)=>[Math.abs(v-h),i]).sort((x,y)=>x[0]-y[0])[0][1];
+  poserCran(p==cran?borne(cran+Math.sign(d),0,2):p)};
+$('#se-h').addEventListener('pointerup',lacher);$('#se-h').addEventListener('pointercancel',lacher);
+// On ne réunit que les points à moins de 25 px ; les favoris et le meilleur spot restent seuls.
+function tracerE(pt){
+  const e=ech(V.z); amas=[];
+  for(const s of S){const [x,y]=pt(s); if(x<-10||x>W+10||y<HAUT-10||y>H-BAS+10)continue;
+    const a=!garde(s)&&amas.find(a=>!a.seul&&Math.hypot(a.x-x,a.y-y)<25);
+    if(a){a.m.push(s);const n=a.m.length;a.x+=(x-a.x)/n;a.y+=(y-a.y)/n}else amas.push({x,y,m:[s],seul:garde(s)})}
+  // un groupe ne passe pas sous un favori ou sous le meilleur spot : il s'en écarte
+  for(const a of amas)if(!a.seul&&a.m.length>1)for(const q of amas)if(q.seul){const d=Math.hypot(a.x-q.x,a.y-q.y)||1;if(d<24){a.x=q.x+(a.x-q.x)/d*24;a.y=q.y+(a.y-q.y)/d*24}}
+  ct.lineWidth=1.8;
+  for(const a of [...amas].sort((p,q)=>p.seul-q.seul)){const s=a.m[0];
+    if(a.m.length>1){ct.fillStyle='#fff';ct.strokeStyle=LIGNE[a.m.reduce((p,q)=>RANG[q.note]<RANG[p.note]?q:p).note];ct.lineWidth=4;ct.beginPath();ct.arc(a.x,a.y,12,0,7);ct.fill();ct.stroke();
+      ct.fillStyle='#06202c';ct.font='800 13px Barlow';ct.textAlign='center';ct.textBaseline='middle';ct.fillText(a.m.length,a.x,a.y+.5);continue}
+    const f=favoris.includes(s.n),m=s.n==MEILLEUR; ct.fillStyle=LIGNE[s.note];ct.strokeStyle='#fff';ct.lineWidth=1.8;ct.beginPath();
+    if(f)for(let i=0;i<10;i++){const q=i%2?5:11,g=i*Math.PI/5;ct[i?'lineTo':'moveTo'](a.x+q*Math.sin(g),a.y-q*Math.cos(g))}
+    else if(m){ct.moveTo(a.x,a.y-10);ct.lineTo(a.x+9,a.y);ct.lineTo(a.x,a.y+10);ct.lineTo(a.x-9,a.y);}
+    else ct.arc(a.x,a.y,6.5,0,7);
+    ct.closePath();ct.fill();ct.stroke()}
+  if(choisi){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=3;ct.beginPath();ct.arc(x,y,15,0,7);ct.stroke()}
+  return amas.reduce((n,a)=>n+(a.y>=HAUT&&a.y<=H-BAS-hautFeuille()?a.m.length:0),0);
+}
+function toucherE(x,y){
+  let m=24,a=null;for(const q of amas){const d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;a=q}}
+  if(!a)return false;
+  if(a.m.length>1){const c=cadre(a.m,90,90);c.z=borne(Math.max(c.z,V.z+1.2),V.z+.5,ZMAX);c.y+=(milieu()-centreE())/ech(c.z);aller(c,550);return true}
+  const s=a.m[0]; if(s===choisi){fiche(s);return true}
+  zoneE=s.zone; if(!listeE().includes(s))$('#se-f [data-f=tous]').click(); remplirE(); choisirE(s); if(cran==0){cran=1;se.style.height=hautFeuille()+'px'}
+  const el=sel.querySelector(`.r[data-i="${s.i}"]`); if(el)sel.scrollTop=el.offsetTop-sel.offsetTop-(sel.clientHeight-el.offsetHeight)/2;
+  return true;
+}
+function suivreE(){
+  if(vol?.c!=null)zoneE=vol.c;
+  else if(doigts.size||elan){const e=ech(V.z),y=V.y-(milieu()-centreE())/e;let m=1e9;for(const s of COTE){const d=Math.hypot(s.x-V.x,s.y-y);if(d<m){m=d;zoneE=s.zone}}}
+  remplirE();
+}
+
 /* ---------- Boucle : ne tourne que si quelque chose bouge ---------- */
 let actif=false,avant=0,vol=null,elan=null,compte={};
 function reveiller(){if(!actif){actif=true;avant=0;requestAnimationFrame(image1)}}
@@ -468,12 +558,16 @@ function image1(t){
     const f=Math.abs(c.z-a.z)<.01?1-k:(2**-z-2**-c.z)/(2**-a.z-2**-c.z); V={z,x:c.x+(a.x-c.x)*f,y:c.y+(a.y-c.y)*f}; b=true; if(q==1){V={...c};vol=null}}
   else if(elan){const e=ech(V.z);V.x-=elan.x*dt/e;V.y-=elan.y*dt/e;const f=Math.exp(-dt/300);elan.x*=f;elan.y*=f;tenir(V);b=true;if(Math.hypot(elan.x,elan.y)<.02)elan=null}
   if(DESSIN=='D'){vol=elan=null;b=suivreD(dt)}
-  b=peindre(t,dt)|b; if(DESSIN!='D')b=poser(dt)|b; const n=tracer(); etat(n);
+  if(DESSIN=='E')suivreE();
+  b=peindre(t,dt)|b; if(DESSIN!='D'&&DESSIN!='E')b=poser(dt)|b; const n=tracer(); etat(n);
   if(b||doigts.size)requestAnimationFrame(image1); else actif=false;
 }
 function aller(c,d=650){elan=null; c=tenir({...c}); if(calme)V=c; else vol={a:{...V},b:c,d}; reveiller()}
 function zoneCourante(){let m=1e9,z;for(const s of COTE){const d=Math.hypot(s.x-V.x,s.y-V.y);if(d<m){m=d;z=s.zone}}return z}
 function etat(n){
+  if(DESSIN=='E'){const g=amas.filter(a=>a.m.length>1).length;compte={n,noms:listeE().length,grp:g,c:zoneE};
+    const t=cran==2?'Liste en plein écran':`${n} spots sur la carte, ${g} groupe${g>1?'s':''}`; if($('#etat').textContent!=t)$('#etat').textContent=t;
+    const e=$('#zone span'); if(e.textContent!=ZONES[zoneE][0])e.textContent=ZONES[zoneE][0]; return}
   if(DESSIN=='D'){compte={n:vusD.length,noms:vusD.length,grp:0,c:vusD[0]?.zone??4};
     const t=`${vusD.length} spots dans la liste`; if($('#etat').textContent!=t)$('#etat').textContent=t;
     const e=$('#zone span'); if(e.textContent!=ZONES[compte.c][0])e.textContent=ZONES[compte.c][0]; return}
@@ -502,7 +596,8 @@ addEventListener('pointermove',ev=>{
 const fin=ev=>{
   if(!doigts.delete(ev.pointerId))return; clearTimeout(long); const deux=doigts.size==1; reprise();
   if(appui&&ev.type=='pointerup'){const a=appui;appui=null; const n=a.el&&P.get(a.el.dataset.pid)?.n;
-    if(n){if(a.star&&n.m.length==1)basculer(n.m[0]);else toucher(n);tape=null}
+    if(DESSIN=='E'&&toucherE(a.x,a.y)){tape=null}
+    else if(n){if(a.star&&n.m.length==1)basculer(n.m[0]);else toucher(n);tape=null}
     else if(tape&&ev.timeStamp-tape.t<330&&Math.hypot(tape.x-a.x,tape.y-a.y)<40){tape=null;aller(autour(V.z+1,a.x,a.y),300)}
     else tape={t:ev.timeStamp,x:a.x,y:a.y}}
   else if(!doigts.size&&trace.length>1&&trace.every(p=>p.n==1)){const l=trace.filter(p=>ev.timeStamp-p.t<90);
@@ -528,7 +623,7 @@ function fiche(s){
   const o=s.o??275,a=Math.abs((90-o+540)%360-180),v=a>135?'offshore':a>100?'side-off':a>80?'vent de travers':a>45?'side-on':'onshore';
   f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h E, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
   majFav(); $('#reglages').classList.remove('o'); f.classList.add('o');
-  const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(DESSIN!='D'&&y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
+  const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(DESSIN!='D'&&DESSIN!='E'&&y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
 }
 function majFav(){const o=favoris.includes(ouverte.n);$('#bfav').classList.toggle('o',o);$('#bfav span').textContent=o?'Retirer des favoris':'Ajouter aux favoris'}
 function fermer(){document.querySelectorAll('.tiroir').forEach(t=>t.classList.remove('o'));ouverte=null}
@@ -538,14 +633,26 @@ function basculer(s){
   if(favoris.includes(s.n)){favoris=favoris.filter(n=>n!=s.n);dire(s.n+' retiré des favoris')}
   else if(favoris.length>2){dire('Déjà 3 favoris : retires-en un');return}
   else{favoris.push(s.n);dire(s.n+' en favori')}
-  ecrire('carte-favoris',favoris); if(DESSIN=='D'){const t=ld.scrollTop;remplirD();ld.scrollTop=t} grouper(); for(const p of P.values())p.n={...p.n}; if(ouverte)majFav(); reveiller();
+  ecrire('carte-favoris',favoris); if(DESSIN=='E')remplirE(); if(DESSIN=='D'){const t=ld.scrollTop;remplirD();ld.scrollTop=t} grouper(); for(const p of P.values())p.n={...p.n}; if(ouverte)majFav(); reveiller();
 }
 $('#bfav').onclick=()=>basculer(ouverte);
+
+/* ---------- Outil de la maquette : plein écran, pour essayer la carte comme dans l'appli ---------- */
+$('#plein').onclick=()=>{
+  // si la carte est restée au cadrage d'une zone, on la recadre sur la nouvelle hauteur
+  const c=compte.c??4, cadree=DESSIN!='D'&&Math.abs(V.z-vueZone(c).z)<.06;
+  const p=document.body.classList.toggle('plein'), b=$('#plein'); BAS=p?0:106; fermer();
+  b.setAttribute('aria-pressed',p); b.setAttribute('aria-label',p?'Quitter le plein écran':'Plein écran');
+  b.querySelector('path').setAttribute('d',p?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
+  // cache aussi les barres du téléphone quand le navigateur le permet
+  try{(p?document.documentElement.requestFullscreen?.():document.fullscreenElement&&document.exitFullscreen())?.catch(()=>{})}catch{}
+  plan=null; if(DESSIN=='E')se.style.height=hautFeuille()+'px'; if(cadree){vol=elan=null;V=tenir(vueZone(c))} else if(DESSIN!='D')tenir(V); reveiller();
+};
 
 /* ---------- Outil de la maquette : mémoriser un réglage ---------- */
 let gardes=lire('carte-reglages-v2',[]);
 const latlon=v=>[Math.atan(Math.sinh(Math.PI*(1-2*v.y)))*180/Math.PI,v.x*360-180];
-const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':g.d=='C'?'C (deux côtés de la côte)':g.d=='D'?'D (liste et trait de côte)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
+const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':g.d=='C'?'C (deux côtés de la côte)':g.d=='D'?'D (liste et trait de côte)':g.d=='E'?'E (points et feuille)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
 function listeReglages(){
   $('#liste').innerHTML=gardes.map((g,i)=>`<li><div>${texte(g)}</div><span class="a"><button class="gris" data-f="copier" data-i="${i}">Copier</button><button class="gris clair" data-f="revoir" data-i="${i}">Revoir</button><button class="gris clair" data-f="oter" data-i="${i}">Supprimer</button></span></li>`).join('')||'<li>Aucun réglage mémorisé.</li>';
 }
@@ -560,7 +667,9 @@ $('#liste').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;
 /* ---------- Départ ---------- */
 // Chaque zone s'ouvre au zoom qui la fait tenir. En B, la côte est à droite et les lignes à gauche, comme dans l'appli.
 function vueZone(i){
-  const l=S.filter(s=>s.zone==i&&s.n!='Belharra'); if(DESSIN=='A')return cadre(l,56,30);
+  const l=S.filter(s=>s.zone==i&&s.n!='Belharra'); if(DESSIN=='E'){const h=2*(centreE()-HAUT),xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+    const z=Math.min(ZMAX,Math.log2(Math.min((Math.min(W,700)-56)/(b-a||1e-9),(h-36)/(d-c||1e-9))/256));return {z,x:(a+b)/2,y:(c+d)/2+(milieu()-centreE())/ech(z)}}
+  if(DESSIN=='A')return cadre(l,56,30);
   if(DESSIN=='C'){const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),lw=Math.min(W,700);
     const z=Math.min(ZMAX,Math.log2(Math.min(lw*.55/(b-a||1e-9),(H-HAUT-BAS-44)/(d-c||1e-9))/256));return {z,x:(a+b)/2,y:(c+d)/2}}
   const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
@@ -574,15 +683,16 @@ $('#zones ul').innerHTML=ZONES.map((z,i)=>`<li><button data-z="${i}"><span>${z[0
 $('#zone').onclick=()=>{fermer();document.querySelectorAll('#zones [data-z]').forEach(b=>b.setAttribute('aria-current',b.dataset.z==compte.c));$('#zones').classList.add('o')};
 $('#zones ul').onclick=ev=>{const b=ev.target.closest('button');if(b)ouvrir(+b.dataset.z)};
 function dessiner(d){
-  if(d==DESSIN)return; const avantD=DESSIN=='D', z=compte.c??4; DESSIN=d;
-  ld.classList.toggle('o',d=='D'); if(d=='D'){remplirD();allerZoneD(z,false);bande=null} PAS=d=='B'?31:29; plan=null; ecrire('carte-dessin',d);
+  if(d==DESSIN)return; const avantD=DESSIN=='D', z=compte.c??4;
+  const cadree=!avantD&&Math.abs(V.z-vueZone(z).z)<.06; DESSIN=d;
+  ld.classList.toggle('o',d=='D'); se.classList.toggle('o',d=='E'); document.body.classList.toggle('e',d=='E'); const avantE=faitE; faitE=''; if(d=='D'){remplirD();allerZoneD(z,false);bande=null} PAS=d=='B'?31:29; plan=null; ecrire('carte-dessin',d);
   document.querySelectorAll('#dessin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d));
-  for(const p of P.values())p.el.remove(); P.clear(); grouper(); if(avantD){vol=elan=null;V=tenir(vueZone(z))} reveiller();
+  for(const p of P.values())p.el.remove(); P.clear(); grouper(); if(d=='E'){zoneE=z;cran=1;se.style.height=hautFeuille()+'px';vol=elan=null;V=tenir(vueZone(z));remplirE()} else if(avantD||avantE||cadree){vol=elan=null;V=tenir(vueZone(z))} reveiller();
 }
 $('#dessin').onclick=ev=>{const b=ev.target.closest('button');if(b){fermer();dessiner(b.dataset.d)}};
 function taille(){
   const r=carte.getBoundingClientRect(); if(!r.width||!r.height)return; W=r.width;H=r.height;R=borne(devicePixelRatio||1,1,2);
-  for(const c of ['#fond','#traits']){$(c).width=W*R;$(c).height=H*R} ZMIN=cadre(COTE,40,24).z; tenir(V); reveiller();
+  for(const c of ['#fond','#traits']){$(c).width=W*R;$(c).height=H*R} ZMIN=cadre(COTE,40,24).z; if(DESSIN=='E')se.style.height=hautFeuille()+'px'; tenir(V); reveiller();
 }
 new ResizeObserver(taille).observe(carte);
 Promise.all(['700 13px Barlow','800 13px Barlow'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{

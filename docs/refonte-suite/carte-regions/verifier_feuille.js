@@ -1,0 +1,17 @@
+// Vérifie le dessin E (points et feuille). Usage : node verifier_feuille.js page.html dossier_captures
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),err=[];const out=process.argv[3];
+for(const [w,h] of [[412,608],[390,780],[360,640]]){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));
+await p.goto('file://'+process.argv[2]);await p.waitForSelector('body[data-pret]');await p.tap('[data-d=E]');const calme=async()=>{await p.waitForTimeout(700);await p.waitForFunction(()=>!maquette.actif)};
+const etat=async n=>console.log(w,n,'|',await p.textContent('#zone'),'|',await p.textContent('#etat'),'|',await p.locator('#se-l .r').count(),'lignes | feuille',await p.locator('#se').evaluate(e=>e.offsetHeight),'| débordement',await p.evaluate(()=>['#dessin','#se-f'].map(q=>{const e=document.querySelector(q);return e.scrollWidth-e.clientWidth}).join('/')));
+for(let z=0;z<7;z++){await p.evaluate(z=>maquette.ouvrir(z),z);await calme();await p.screenshot({path:`${out}/E${w}-${z}.png`});await etat(z)}
+await p.evaluate(()=>maquette.ouvrir(4));await calme();
+const cdp=await c.newCDPSession(p),t=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))});
+const tirer=async dy=>{const r=await p.locator('#se-h>i').boundingBox(),x=r.x+20,y=r.y+2;await t('touchStart',[[x,y]]);for(let i=1;i<=8;i++){await t('touchMove',[[x,y+dy*i/8]]);await p.waitForTimeout(16)}await t('touchEnd',[]);await calme()};
+await tirer(-220);await etat('tirée en haut');await p.screenshot({path:`${out}/E${w}-plein.png`});await tirer(260);await etat('tirée au milieu');await tirer(200);await etat('aperçu');await p.screenshot({path:`${out}/E${w}-apercu.png`});await p.tap('#se-h>i');await calme();await etat('toucher la poignée');
+for(const f of ['fav','top','tous']){await p.tap(`#se-f [data-f=${f}]`);await calme();console.log(w,'filtre',f,(await p.locator('#se-l .r .n>span').allTextContents()).slice(0,6).join(', '))}
+const pt=await p.evaluate(()=>{const M=maquette,s=M.S.find(s=>s.n=='La Gravière'),e=256*2**M.V.z;return {x:(s.x-M.V.x)*e+innerWidth/2,y:(s.y-M.V.y)*e+(92+innerHeight-106)/2}});await p.touchscreen.tap(pt.x,pt.y);await calme();console.log(w,'point touché ->',await p.evaluate(()=>maquette.choisi?.n),await p.locator('#se-l .r.ch').count(),'ligne allumée');await p.screenshot({path:`${out}/E${w}-choisi.png`});
+await p.locator('#se-l .r.ch .c').tap();await p.waitForTimeout(500);console.log(w,'chevron : fiche',await p.locator('#fiche.o').count(),await p.textContent('#fiche h2'));await p.tap('#fiche .x');await p.waitForTimeout(500);
+await p.evaluate(()=>maquette.ouvrir(6));await calme();const z0=await p.evaluate(()=>maquette.V.z);const g=await p.evaluate(()=>{const M=maquette,e=256*2**M.V.z,l=M.S.filter(s=>s.zone==6).map(s=>[(s.x-M.V.x)*e+innerWidth/2,(s.y-M.V.y)*e+(92+innerHeight-106)/2]);for(const [x,y] of l)if(l.filter(q=>Math.hypot(q[0]-x,q[1]-y)<12).length>2)return [x,y]});
+if(g){await p.touchscreen.tap(...g);await calme();console.log(w,'groupe touché, zoom',z0.toFixed(2),'->',(await p.evaluate(()=>maquette.V.z)).toFixed(2))}
+for(const d of ['D','C','A']){await p.tap(`[data-d=${d}]`);await calme()}console.log(w,'retour A',await p.textContent('#etat'),await p.locator('#se.o').count());await c.close()}
+console.log('erreurs',err);await b.close()})();
