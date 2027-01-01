@@ -1,0 +1,79 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surf Log : visites guidées (maquette)</title>
+<style>/*POLICES*/
+*{box-sizing:border-box;margin:0;padding:0;font-family:Barlow,sans-serif}
+body{background:#08141c;color:#fff;min-height:100vh}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+button:focus-visible{outline:2px solid #8FD8FF;outline-offset:2px}
+#menu{max-width:390px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:24px;font-weight:800;text-align:center}
+#menu p{color:#9fb0bb;font-size:15px;line-height:20px;text-align:center;margin:6px 0 18px}
+.choix{display:block;width:100%;text-align:left;padding:14px 16px;margin-top:12px;border-radius:16px;border:1px solid #2f6a7a66;background:linear-gradient(160deg,#0a2a3acc,#0a1c2af2),url(/*EAU*/) center/cover}
+.choix b{display:block;font-size:19px;font-weight:800}.choix span{display:block;font-size:15px;color:#dbe9ef;margin-top:2px}
+h2{font-size:15px;font-weight:700;color:#8FD8FF;margin:22px 0 0}
+#scene{display:none;position:fixed;inset:0;background:#02080d}
+#tel{position:absolute;left:50%;top:50%;width:390px;height:844px;overflow:hidden}
+#fond{display:block;width:390px;height:844px}
+#trou{position:absolute;border-radius:14px;border:2px solid #4fb8cc;box-shadow:0 0 0 2000px #02080dcc;pointer-events:none;transition:all .25s}
+#tel{clip-path:inset(0)}
+#bulle{position:absolute;left:19px;width:352px;padding:16px;border-radius:18px;border:1px solid #4fb8cc88;background:linear-gradient(160deg,#0a2a3af2,#0a1c2afa),url(/*EAU*/) center/cover;box-shadow:0 8px 24px #000a}
+#titre{font-size:21px;font-weight:800}#texte{font-size:16px;font-weight:500;line-height:21px;margin-top:4px;color:#dbe9ef}
+#pied{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+#passer{font-size:15px;font-weight:700;color:#9fb0bb;min-height:44px;min-width:92px;text-align:left}
+#points{display:flex;gap:6px}#points i{width:7px;height:7px;border-radius:4px;background:#ffffff44}#points i.on{width:18px;background:#8FD8FF}
+#suite{min-width:92px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #4fb8cc;background:linear-gradient(#0e6f8266,#06223599),url(/*EAU*/) center 35%/cover;font-weight:700;font-size:15px}
+#mot{position:absolute;left:24px;right:24px;bottom:16px;padding:10px 14px;border-radius:12px;background:#0a1c2af2;border:1px solid #2f6a7a;font-size:14px;text-align:center;display:none}
+@media (prefers-reduced-motion:reduce){#trou{transition:none}}
+</style></head><body>
+<main id="menu"><h1>Visites guidées</h1><p>Maquette. Une visite par nouveauté, qui s’ouvre à la première venue sur la page. « Passer » la ferme à tout moment.</p>
+<h2>Vue Nouveau (accueil)</h2>
+<button class="choix" data-v="nouveau-a"><b>A. La visite validée</b><span>5 bulles, les textes déjà acceptés</span></button>
+<button class="choix" data-v="nouveau-b"><b>B. Mise à jour proposée</b><span>5 bulles, 3 textes changés pour ce qui est nouveau</span></button>
+<h2>Choix du spot (mode E)</h2>
+<button class="choix" data-v="spot"><b>La carte d’une région</b><span>4 bulles</span></button>
+<h2>Où surfer</h2>
+<button class="choix" data-v="ou"><b>La carte de la houle</b><span>4 bulles</span></button>
+</main>
+<div id="scene"><div id="tel"><img id="fond" alt=""><div id="trou"></div>
+<div id="bulle" role="dialog" aria-live="polite" aria-labelledby="titre"><div id="titre"></div><div id="texte"></div>
+<div id="pied"><button id="passer">Passer</button><span id="points"></span><button id="suite"></button></div></div><div id="mot" role="status">Pour revoir la visite : Réglages, puis Visite guidée.</div></div></div>
+<script>
+const F=/*FONDS*/,Z=/*ZONES*/;
+Object.assign(Z,{entete:[4,12,382,54],webcam:[6,66,324,145],motivation:[6,222,378,53],scene:[6,280,378,232],semaine:[6,658,378,141],carnet:[337,142,45,33],carte:[6,98,378,366]});
+// [fond, zone éclairée, titre, texte]
+const A=[["nouveau","entete","Tes spots","Touche un nom. La loupe pour en chercher un."],
+["nouveau","webcam","La webcam","Le spot en direct."],
+["nouveau","scene","La scène","Vent, houle et marée à l’heure choisie. Le bouton en haut change 2D / 3D."],
+["nouveau","semaine","La semaine","Touche un jour pour voir ses heures."],
+["nouveau","carnet","Le carnet","Note ta session : l’appli garde les conditions."]];
+const B=A.map(s=>s.slice());
+B[0][3]="Sous chaque nom, la houle et le vent de ce soir. Touche un nom pour l’ouvrir.";
+B[3][3]="Les traits de couleur suivent ton niveau. Touche un jour pour voir ses heures.";
+B[4][3]="Note ta session : l’appli te proposera la planche qui a marché.";
+const V={"nouveau-a":A,"nouveau-b":B,
+spot:[["spot","carte","Les spots","Un point par spot, coloré selon ton niveau ; un chiffre en réunit plusieurs. Losange : le meilleur. Étoile : favori."],
+["spot","liste","La liste","Tire-la vers le haut, la carte la suit. « Top » garde les cinq meilleurs."],
+["spot","secteur","Le secteur","Les flèches passent au voisin. Touche le nom pour choisir."],
+["fiche","favori","Tes favoris","Le chevron d’un spot ouvre sa fiche. Garde jusqu’à 3 favoris."]],
+ou:[["europe",null,"La houle","La couleur de la mer donne la hauteur, les flèches la direction."],
+["europe","temps","Le moment","Choisis un jour, puis glisse sur les heures."],
+["europe","reglages","La carte","Lance l’animation, zoome, ou affiche la période ou le vent."],
+["france","meilleur","Le meilleur spot","Touche pour le classement. Les étoiles sont les mêmes pour tous."]]};
+const $=id=>document.getElementById(id);let v=null,i=0,t=0;
+function cadrer(){const s=Math.min(innerWidth/390,innerHeight/844);$('tel').style.transform=`translate(-50%,-50%) scale(${s})`}
+function montrer(){const S=V[v],[f,z,titre,texte]=S[i];$('fond').src=F[f];
+$('titre').textContent=titre;$('texte').textContent=texte;$('suite').textContent=i==S.length-1?'C’est parti':'Suivant';
+$('points').innerHTML=S.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('');
+// Sans zone : la carte entière reste visible, la bulle se pose en bas.
+const r=z?Z[z]:[0,0,390,844],tr=$('trou').style,b=$('bulle');tr.left=r[0]+'px';tr.top=r[1]+'px';tr.width=r[2]+'px';tr.height=r[3]+'px';
+tr.borderColor=z?'#4fb8cc':'transparent';tr.boxShadow=z?'':'0 0 0 2000px #02080d00';
+const h=b.offsetHeight,bas=r[1]+r[3];b.style.top=(!z?844-h-130:bas+12+h<=832?bas+12:Math.max(12,r[1]-h-12))+'px';
+$('suite').focus({preventScroll:true})}
+function ouvrir(x,k=0){clearTimeout(t);v=x;i=k;$('menu').style.display='none';$('scene').style.display='block';$('bulle').style.display='';$('trou').style.display='';$('mot').style.display='none';cadrer();montrer()}
+function menu(){v=null;$('scene').style.display='none';$('menu').style.display='';history.replaceState(null,'',location.pathname)}
+function passer(){$('bulle').style.display='none';$('trou').style.display='none';$('mot').style.display='block';v=null;t=setTimeout(menu,1800)}
+document.querySelectorAll('.choix').forEach(c=>c.onclick=()=>ouvrir(c.dataset.v));
+$('passer').onclick=passer;$('suite').onclick=()=>{if(++i<V[v].length)montrer();else menu()};
+addEventListener('resize',cadrer);addEventListener('keydown',e=>{if(!v)return;if(e.key=='Escape')passer();if(e.key=='ArrowLeft'&&i){i--;montrer()}if(e.key=='ArrowRight')$('suite').click()});
+function ancre(){const[x,k]=location.hash.slice(1).split('/');if(V[x])document.fonts.ready.then(()=>ouvrir(x,(+k||1)-1))}
+addEventListener('hashchange',ancre);ancre();
+</script></body></html>
