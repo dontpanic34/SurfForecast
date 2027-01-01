@@ -16,6 +16,13 @@
 - Site : le bouton ouvre la page Viewsurf elle-même (pas de barre de l'appli, et le site ne sait pas détecter une panne) ; la liste des webcams ne montre GoSurf que sans Viewsurf.
 - État : sur `claude/refonte`, pas en APK, pas en ligne. Compilation (Android, web) et tests réussis ; commandes essayées sur le vrai lecteur dans un navigateur d'ordinateur ; barre vue rendue à part. Pas vu : les écrans Android, un téléphone, le passage automatique à GoSurf.
 
+## Surflog : GFS Wave n'est plus lu sur la terre (1er janvier 2027)
+- Accord du propriétaire : « Oui corrige ». Aux 30 spots où la case GFS de 16 km est sur la terre, ou à moitié (`SeaPoints.kt`), Surflog lit maintenant la case voisine, vers le large, comme les sites : page du spot, listes, fenêtre « Modèles », modèles choisis à la main et leur période.
+- Effet mesuré sur la vraie prévision du 1er janvier (taille affichée) : rien pendant 36 h, GFS n'y compte pas ; ensuite, le plus souvent vers le haut. Montalivet +0,06 m en moyenne, +0,10 au plus (2,06 à 2,16 m) ; Le Gurp +0,24 au plus ; Pontaillac et La Grande Côte +0,36 au plus (1,10 à 1,46 m ; 1,21 à 1,57 m) ; Farinole +0,39 au plus ; Urville-Nacqueville +0,41 au plus. Deux baissent par moments : Sines -0,22, Grisgione -0,21.
+- Les 502 autres spots ne changent pas : les valeurs figées d'`AutoInchangeTest` n'ont pas bougé. Nouveau test : la page et les listes de Montalivet donnent ce que donnerait une bonne case.
+- Une demande de plus par relevé de liste qui contient un de ces spots ; aucune sur la page du spot.
+- État : sur `claude/refonte`, pas en APK, pas en ligne.
+
 ## Bug de l'audit 1029 : deux fenêtres superposées (1er janvier 2027)
 - En vue Classique, écran défilé, « Modèles » n'affichait rien puis surgissait sur les Réglages. Corrigé (`MainScreen.kt`), sur `claude/refonte`, pas en APK, pas en ligne.
 

@@ -8,6 +8,7 @@ import kotlin.test.assertEquals
 /**
  * Auto ne change aucun chiffre. Les valeurs figées ci-dessous ont été relevées sur le code d'avant le réglage « Modèle »
  * (commit 162055eb), avec ce même fichier de test. Si elles changent, c'est qu'Auto a changé : ne les refaire que si c'est voulu.
+ * Le point de test (45, -1) est loin de tout spot corrigé : ces valeurs n'ont pas bougé avec le point de mer.
  */
 class AutoInchangeTest {
     private fun n(v: Double?) = v?.let { (it * 1000).roundToInt().toString() } ?: "-"
@@ -45,6 +46,28 @@ class AutoInchangeTest {
     fun modelsPickedByHandKeepEveryNumberToo() = runTest {
         val config = ForecastEngineConfig(WeatherModel.ARPEGE, WaveModel.GFS_WAVE, WeatherModel.GFS, WaveModel.ECMWF_WAM, consensus = false)
         check("à la main", ShoreSize.apply("Montalivet", FauxOpenMeteo().page(config)), MANUAL)
+    }
+
+    /**
+     * Seul changement voulu dans Auto (accord du propriétaire, 1er janvier 2027) : aux spots de [SEA_POINTS], GFS Wave n'est plus lu
+     * sur sa case de terre. Le résultat est celui qu'on aurait si la case était bonne, sur la page comme dans les listes.
+     */
+    @Test
+    fun aCellOnLandNoLongerPullsAutoDown() = runTest {
+        val spot = SurfDatabase.findSpotByName("Montalivet")!!
+        val at = spot.latitude to spot.longitude
+        for (config in listOf(ForecastEngineConfig(), ForecastEngineConfig(WeatherModel.ARPEGE, WaveModel.GFS_WAVE, WeatherModel.GFS, WaveModel.GFS_WAVE, consensus = false))) {
+            val land = FauxOpenMeteo(landAt = mapOf("ncep_gfswave016" to at))
+            val page = land.repository.getHybridForecast(at.first, at.second, config, land.today).hourly
+            val pageRequests = land.requests.sorted()
+            val sound = FauxOpenMeteo()
+            val right = sound.repository.getHybridForecast(at.first, at.second, config, sound.today).hourly
+            assertEquals(right.map(::line), page.map(::line))
+            val list = land.repository.fetchRegionScan(listOf(at), today = land.today, config = config).single()!!
+            page.zip(list).forEach { (a, b) -> assertEquals(a.waveHeight, b.waveHeight, 1e-9); assertEquals(a.wavePeriod, b.wavePeriod, 1e-9) }
+            // La page ne fait pas une demande de plus.
+            assertEquals(sound.requests.sorted(), pageRequests)
+        }
     }
 
     private companion object {

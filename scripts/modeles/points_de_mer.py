@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pour chaque spot, le point où lire GFS Wave quand on choisit un site qui l'affiche seul (réglage « Modèle »).
+"""Pour chaque spot, le point où lire GFS Wave (Surflog, et les sites du réglage « Modèle »).
 
 Les cases de GFS Wave font 16 et 25 km : près de la côte, la plus proche est parfois à moitié sur la terre (le 1er janvier 2027 à
 Montalivet, 2,1 m contre 6,3 m dans la case voisine), ou tout à fait (zéro vague). On compare à Auto (moyenne de MF-WAM et d'ECMWF lus au spot), pendant le quart des heures le plus gros de 13 jours : c'est par grosse mer que la
@@ -72,7 +72,7 @@ def main(catalogue, sortie):
 
 /**
  * Où lire GFS Wave quand la case la plus proche du spot est sur la terre, ou à moitié : « spot;point à 16 km;point à 25 km ». Un champ vide :
- * le spot lui-même convient. Table faite par `scripts/modeles/points_de_mer.py` ; ne sert qu'au réglage « Modèle », jamais à Auto.
+ * le spot lui-même convient. Table faite par `scripts/modeles/points_de_mer.py` ; sert à Surflog (16 km) et aux sites du réglage « Modèle ».
  */
 internal const val SEA_POINTS = """
 %s

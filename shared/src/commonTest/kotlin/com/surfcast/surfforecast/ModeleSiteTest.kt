@@ -139,10 +139,6 @@ class ModeleSiteTest {
             val lists = meteo().repository.fetchRegionScan(listOf(other.latitude to other.longitude, at), days = 2, today = meteo.today, config = config(site))
             page.zip(lists[1]!!).forEach { (a, b) -> assertSameNumbers(a, b, "$site ${a.rawTime}") }
         }
-        // Auto garde son point.
-        val auto = meteo()
-        auto.repository.getHybridForecast(at.first, at.second, ForecastEngineConfig(), auto.today)
-        assertEquals(1, auto.requests.count { it.startsWith("marine-api.open-meteo.com ncep_gfswave016") })
     }
 
     @Test

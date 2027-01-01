@@ -284,8 +284,10 @@ class SurfRepository(
     )
 
     private suspend fun fetchMarineBlock(lat: Double, lon: Double, waveModel: WaveModel, days: Int, essential: Boolean = true): RawMarineHourly {
+        // Près de la terre, GFS Wave se lit un peu au large (voir [seaPointFor]).
+        val (seaLat, seaLon) = seaPointFor(waveModel, lat, lon) ?: (lat to lon)
         val url = "https://marine-api.open-meteo.com/v1/marine?" +
-            "latitude=$lat&longitude=$lon" +
+            "latitude=$seaLat&longitude=$seaLon" +
             "&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction,swell_wave_peak_period,wave_peak_period,wind_wave_height,wind_wave_direction,wind_wave_peak_period,wind_wave_period,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
             "&models=${waveModel.apiParam}" +
             "&forecast_days=$days" +
@@ -534,12 +536,9 @@ class SurfRepository(
      * (Auto prend alors la place). C'est ici que se lit une source qui ne vient pas d'Open-Meteo : GEFS, et Previmer plus tard.
      */
     private suspend fun fetchSiteWave(lat: Double, lon: Double, model: WaveModel, consensus: List<RawMarineHourly?>, utcOffsetS: Int): Map<LocalDateTime, SiteSea> {
-        // Près de la terre, GFS Wave se lit un peu au large : Auto garde son point, le site prend le sien.
-        val sea = seaPointFor(model, lat, lon)
-        val (seaLat, seaLon) = sea ?: (lat to lon)
-        if (model == WaveModel.GEFS_WAVE) return gefsFile()?.at(seaLat, seaLon, utcOffsetS).orEmpty()
-        val block = consensus.getOrNull(CONSENSUS_BLOCKS.indexOf(model)).takeIf { sea == null }
-            ?: try { fetchMarineBlock(seaLat, seaLon, model, 7, essential = false) } catch (e: CancellationException) { throw e } catch (e: Throwable) { null }
+        if (model == WaveModel.GEFS_WAVE) return (seaPointFor(model, lat, lon) ?: (lat to lon)).let { gefsFile()?.at(it.first, it.second, utcOffsetS) }.orEmpty()
+        val block = consensus.getOrNull(CONSENSUS_BLOCKS.indexOf(model))
+            ?: try { fetchMarineBlock(lat, lon, model, 7, essential = false) } catch (e: CancellationException) { throw e } catch (e: Throwable) { null }
         return block?.siteSeas(model).orEmpty()
     }
 
@@ -672,8 +671,9 @@ class SurfRepository(
      * (Open-Meteo ne fournit pas de période de pic pour ce modèle : `wave_period` EST la valeur de Windguru.)
      */
     private suspend fun fetchReferencePeriods(lat: Double, lon: Double, days: Int): Map<LocalDateTime, Double> = runCatching {
+        val (seaLat, seaLon) = seaPointFor(WaveModel.GFS_WAVE, lat, lon) ?: (lat to lon)
         val url = "https://marine-api.open-meteo.com/v1/marine?" +
-            "latitude=$lat&longitude=$lon&hourly=wave_period&models=$REFERENCE_WAVE_MODEL" +
+            "latitude=$seaLat&longitude=$seaLon&hourly=wave_period&models=$REFERENCE_WAVE_MODEL" +
             "&forecast_days=$days&timezone=auto"
         val hourly = httpGet(url).getValue("hourly").jsonObject
         val timeArr = hourly.getValue("time").jsonArray
@@ -1225,7 +1225,7 @@ class SurfRepository(
         val asked = models + site?.waves.orEmpty().filter { it !in models && it != WaveModel.GEFS_WAVE }
         val windModels = (SCAN_WIND_MODELS + extraWind).map { it.second }.let { ids -> ids + site?.winds.orEmpty().map { it.apiParam }.filter { it !in ids } }
         // Près de la terre, GFS Wave se lit un peu au large (voir [seaPointFor]), comme sur la page du spot : une demande de plus pour ces spots.
-        val seaModels = site?.waves.orEmpty().filter { it != WaveModel.GEFS_WAVE }
+        val seaModels = asked.filter { it == WaveModel.GFS_WAVE || it == WaveModel.GFS_WAVE_25 }
         val seaPoints = seaModels.associateWith { m -> points.map { (lat, lon) -> seaPointFor(m, lat, lon) } }
         val result = arrayOfNulls<List<HourlyUiModel>>(points.size)
         groups.chunked(SCAN_BATCH).forEach { batch ->
@@ -1278,17 +1278,17 @@ class SurfRepository(
                     val root = marineList?.getOrNull(position++)
                     val marine = root?.get("hourly") as? JsonObject
                     if (marine != null && wx != null) result[index] = runCatching {
-                        val hours = scanHours(marine, wx, models, config, today, several = asked.size > 1)
+                        // Les modèles lus ailleurs qu'au spot, et leur réponse (null : elle a manqué, le modèle est alors absent).
+                        val elsewhere = seaModels.mapNotNull { m -> seaPoints.getValue(m)[index]?.let { m to (seaRoots[m]?.get(it)?.get("hourly") as? JsonObject) } }.toMap()
+                        val hours = scanHours(marine, wx, models, config, today, several = asked.size > 1, elsewhere = elsewhere)
                         val auto = if (wind != null) withWindConsensus(hours, wind, today, extraWind) else hours
                         if (site == null) auto else {
                             val (lat, lon) = points[index]
                             val waves = site.waves.map { m ->
-                                val sea = seaPoints[m]?.get(index)
                                 Stage(
                                     if (m == WaveModel.GEFS_WAVE) (seaPointFor(m, lat, lon) ?: (lat to lon)).let { gefs?.at(it.first, it.second, root?.utcOffset() ?: 0) }.orEmpty()
                                     else runCatching {
-                                        if (sea == null) parseMarine(marine, m, if (asked.size > 1) "_${m.apiParam}" else "").siteSeas(m)
-                                        else parseMarine(seaRoots.getValue(m).getValue(sea).getValue("hourly").jsonObject, m).siteSeas(m)
+                                        scanBlock(marine, m, several = asked.size > 1, elsewhere)?.siteSeas(m).orEmpty()
                                     }.getOrDefault(emptyMap())
                                 )
                             }
@@ -1301,13 +1301,18 @@ class SurfRepository(
         result.toList()
     }
 
+    /** Le bloc d'un modèle dans un relevé : dans la réponse commune [marine], ou dans la sienne s'il est lu un peu au large. */
+    private fun scanBlock(marine: JsonObject, m: WaveModel, several: Boolean, elsewhere: Map<WaveModel, JsonObject?>): RawMarineHourly? =
+        if (m in elsewhere) elsewhere[m]?.let { parseMarine(it, m) } else parseMarine(marine, m, if (several) "_${m.apiParam}" else "")
+
     /** Les heures d'un point relevé : houle assemblée comme à l'écran principal, vent et ciel du modèle par défaut d'Open-Meteo. */
     internal fun scanHours(
         marine: JsonObject, wx: JsonObject, models: List<WaveModel>, config: ForecastEngineConfig, today: LocalDate,
         // Vrai quand l'appel demandait plusieurs modèles : leurs noms suivent ceux des variables.
-        several: Boolean = models.size > 1
+        several: Boolean = models.size > 1,
+        elsewhere: Map<WaveModel, JsonObject?> = emptyMap()
     ): List<HourlyUiModel> {
-        val blocks = models.map { m -> runCatching { parseMarine(marine, m, if (several) "_${m.apiParam}" else "") }.getOrNull() }
+        val blocks = models.map { m -> runCatching { scanBlock(marine, m, several, elsewhere) }.getOrNull() }
         fun block(m: WaveModel) = blocks.getOrNull(models.indexOf(m))
         val short: RawMarineHourly
         val long: RawMarineHourly

@@ -2,7 +2,7 @@ package com.surfcast.surfforecast
 
 /**
  * Où lire GFS Wave quand la case la plus proche du spot est sur la terre, ou à moitié : « spot;point à 16 km;point à 25 km ». Un champ vide :
- * le spot lui-même convient. Table faite par `scripts/modeles/points_de_mer.py` ; ne sert qu'au réglage « Modèle », jamais à Auto.
+ * le spot lui-même convient. Table faite par `scripts/modeles/points_de_mer.py` ; sert à Surflog (16 km) et aux sites du réglage « Modèle ».
  */
 internal const val SEA_POINTS = """
 Al Hoceima;;35.41,-3.90
