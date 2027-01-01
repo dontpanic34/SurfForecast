@@ -398,3 +398,4 @@ La houle secondaire ne fait qu'ajouter de l'énergie, même quand elle croise la
 - Carte Europe : avis du propriétaire attendu sur les dix points du 1er janvier (maquette) ; modèle par défaut à trancher (ECMWF ou le consensus de l'appli).
 - Carte Europe : revoir avec lui les secteurs hors Aquitaine ; relancer `modeles.py` pour le vent des six spots ajoutés ; avant l'appli, choisir des photos à licence sûre hors de France (Sentinel-2).
 - Carte Europe : plus tard, 4e choix « Pression » (lignes, D et A, flèches), après les contours de houle.
+- À décider : une installation neuve ouvre la vue Classique (avec sa visite en 3 bulles) ; faut-il ouvrir la vue Nouveau ?
