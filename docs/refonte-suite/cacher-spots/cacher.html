@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cacher des spots, maquette</title>
+<meta name="claude:search" content="Maquette : cacher des spots de surf, les retrouver et les réafficher. Hauteurs et notes inventées.">
+<style>
+/*POLICES*/
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#08141c;color:#fff;color-scheme:dark;font:500 15px/1.35 Barlow,sans-serif}
+body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #8FD8FF;outline-offset:2px}
+svg.t{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#carte{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#carte canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:absolute;left:0;right:0;top:0;height:92px;background:#08141ceb;text-align:center}
+nav{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 6px}
+nav button{height:54px;min-width:48px;display:flex;align-items:center;justify-content:center;gap:7px}
+#zone{font-size:20px;font-weight:800;padding-top:4px}#zone span{padding-bottom:3px;border-bottom:3px solid #27c5e8;white-space:nowrap}#zone svg{color:#9fb0bb}
+#zones{background:linear-gradient(#0d3244,#0a1c2a);border-top:1px solid #2f6a7a;max-height:80%;overflow:auto}
+#zones ul{list-style:none;margin:10px 0 0;padding:0}#zones li button{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #ffffff1a;text-align:left;font-size:17px;font-weight:700}
+#zones small{font-size:13px;color:#9fb0bb;font-weight:500;white-space:nowrap}#zones [aria-current=true]{color:#8FD8FF}
+/* Dessin B : le trait avec la vague, comme dans l'appli */
+.l{position:absolute;left:0;top:0;height:30px;display:flex;align-items:center;white-space:nowrap;font-size:13px;font-weight:500;text-shadow:0 2px 5px #000,0 0 3px #000;will-change:transform,opacity;touch-action:none;transform-origin:0 0}
+.l i{font-style:normal;font-weight:inherit}.l .et{width:29px;height:30px;display:grid;place-items:center}.l .et svg{width:15px;height:15px}.l.fv{color:#FFD21F;font-weight:800}
+.l .nom{overflow:hidden;text-overflow:ellipsis}.l .v{color:#fff;font-weight:800;margin-left:6px}.l .u{color:#fff;font-size:10px;margin-left:3px}.l .c{color:#fff;font-size:11px;font-weight:800}.l .f{margin:0 3px}
+.l .tr{position:relative;width:104px;height:30px;margin-left:5px}.l .tr svg{position:absolute;left:0;top:0;overflow:visible}.l .tr b{position:absolute;left:1px;top:-2px;color:#fff;font-size:13.5px;line-height:14px;font-weight:800}
+.l .t{margin-right:4px;color:#fff}
+#vent{font-size:13px;color:#9fb0bb;margin-top:4px}#vent b{color:#fff;font-weight:800;font-size:15px}
+/* Pastilles */
+.p{position:absolute;left:0;top:0;height:26px;display:flex;align-items:center;border-radius:13px;background:#0a2130f2;box-shadow:inset 0 0 0 1px #4fb8cc73;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:700;will-change:transform,opacity;touch-action:none;transform-origin:0 0}
+.p b{align-self:stretch;display:flex;align-items:center;padding:0 6px 0 9px;font-weight:800;margin-right:7px}
+.p span{padding-right:10px}.p svg{margin:0 8px 0 -5px}
+.grp b{background:#0e6f82;color:#fff}.grp::after,.fav::after,.top::after{content:"";position:absolute;inset:0;border-radius:13px;border:1.5px solid #8FD8FF}
+.top::after{border:2px solid #fff}.top svg{margin:0 5px 0 0}
+.fav{color:#FFD21F}.fav::after{border:2px solid #FFD21F}
+#ld{position:absolute;left:0;top:92px;bottom:106px;width:70%;max-width:420px;overflow-y:auto;overscroll-behavior:contain;background:#08141c;border-right:1px solid #2f6a7a;touch-action:pan-y;display:none}
+#ld.o{display:block}
+#ld .zh{position:sticky;top:0;z-index:1;height:26px;padding:4px 12px;background:#0d3244;color:#8FD8FF;font-size:13px;font-weight:800}
+#ld .r{display:flex;align-items:stretch;min-height:52px;border-top:1px solid #ffffff14}
+#ld .r.ch{background:#12455a;box-shadow:inset 4px 0 0 #8FD8FF}
+#ld .r .n{flex:1;display:flex;align-items:center;gap:9px;padding:5px 0 5px 9px;text-align:left}
+#ld .n b{flex:none;width:52px;text-align:center;border-radius:8px;padding:3px 0;font-weight:800;font-size:14px}
+#ld .n span{display:block;font-weight:700;font-size:14.5px;line-height:1.2}
+#ld .n small{display:block;font-size:12px;color:#9fb0bb;font-weight:500}#ld .n small svg{margin-right:4px;vertical-align:-1px;color:#fff}
+#ld .e{flex:none;width:42px;display:grid;place-items:center;color:#5f7a89}#ld .e.o{color:#FFD21F}#ld .e.o svg{fill:currentColor}
+#ld .fin{height:60%}
+#se{position:absolute;left:0;right:0;bottom:106px;display:none;flex-direction:column;background:#0a1c2a;border-top:1px solid #2f6a7a;border-radius:16px 16px 0 0;transition:height .22s ease-out}
+#se.o{display:flex}#se.tire{transition:none}
+#se-h{flex:none;touch-action:none;cursor:grab;padding:0 10px 8px}
+#se-h>i{display:block;width:40px;height:4px;border-radius:2px;background:#5f7a89;margin:8px auto 8px}
+#se-s{margin:0 2px 6px;font-size:13px;line-height:16px;color:#9fb0bb;font-weight:700}
+#se-f{display:flex;gap:6px}#se-f button{flex:1;height:34px;border-radius:17px;background:#102a3a;border:1px solid #2a5566;font-weight:700;font-size:13.5px}#se-f [aria-pressed=true]{background:#8FD8FF;border-color:#8FD8FF;color:#08141c}
+#se-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#se-l .r{display:flex;align-items:stretch;min-height:44px;border-top:1px solid #ffffff14}
+#se-l .r.ch{background:#12455a}
+#se-l .r>i{flex:none;width:4px;margin:7px 0 7px 8px;border-radius:2px}
+#se-l .n{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:4px 0 4px 10px;text-align:left;font-weight:700;font-size:14.5px}
+#se-l .n svg{color:#fff}.vf{vertical-align:-1px;margin:0 1px}#se-l .n .et{color:#FFD21F;fill:currentColor}#se-l .n em{font-style:normal;color:#9fb0bb;font-weight:500;font-size:13px;white-space:nowrap}#se-l .n em b{color:#fff;font-weight:800;font-size:14.5px}
+#se-l .c{flex:none;width:44px;display:grid;place-items:center;color:#9fb0bb}
+#se-l .r{position:relative;overflow:hidden;flex:none}
+#se-l .g{flex:1;display:flex;align-items:stretch;transition:transform .18s ease-out}#se-l .g>i{flex:none;width:4px;margin:7px 0 7px 8px;border-radius:2px}
+#se-l .k{position:absolute;right:0;top:0;bottom:0;width:88px;display:flex;align-items:center;justify-content:center;gap:6px;background:#B3362F;font-weight:800;font-size:13.5px;visibility:hidden}
+#se-l .r.ouvert .g{transform:translateX(-88px)}#se-l .r.ouvert .k,#se-l .r.tire .k{visibility:visible}#se-l .r.tire .g{transition:none}
+#se-l .voir{width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-top:1px solid #ffffff14;color:#9fb0bb;font-weight:700;font-size:14px;text-align:left}
+#se-l .voir b{margin-left:auto;color:#8FD8FF;font-weight:700}
+#se-l .r.cac{background:#0d1317}#se-l .r.cac .n{color:#9fb0bb}#se-l .r.cac .g>i{background:#5f7a89}
+.re{flex:none;align-self:center;height:32px;margin-right:10px;padding:0 12px;border-radius:16px;border:1px solid #8FD8FF;color:#8FD8FF;font-weight:700;font-size:13px}
+#se-f [hidden]{display:none}
+#se-l p{margin:14px;color:#9fb0bb;font-size:14px}
+body.e #ign{bottom:auto;top:98px}
+#plein{position:absolute;right:8px;top:56px;width:34px;height:32px;display:grid;place-items:center;border-radius:8px;color:#9fb0bb}
+body.plein #outils{display:none}body.plein #ld,body.plein #se{bottom:0}body.plein:not(.e) #ign{bottom:6px}
+#ign{position:absolute;right:8px;bottom:112px;font-size:11px;text-shadow:0 0 3px #000,0 1px 4px #000;pointer-events:none}
+/* Outils de la maquette : volontairement différents du style de l'appli */
+#outils{position:absolute;left:0;right:0;bottom:0;height:106px;flex-wrap:wrap;align-content:center;row-gap:8px;background:#e9e6df;color:#1c1b19;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px}
+#outils>div{flex:1}#outils>#var{flex:none;width:100%;display:flex;gap:4px;padding:3px;border-radius:10px;background:#cfcac0}#var button{flex:auto;height:34px;border-radius:8px;font-weight:700;font-size:12.5px;white-space:nowrap}#var [aria-pressed=true]{background:#1c1b19;color:#fff}#outils small{display:block;font-size:12px;color:#5b5750;line-height:1.25}
+#etat{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gris{height:44px;padding:0 14px;border-radius:8px;background:#1c1b19;color:#fff;font-weight:700;white-space:nowrap}
+.clair{background:#cfcac0;color:#1c1b19}
+/* Tiroirs */
+.tiroir{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:auto;padding:16px 16px 18px;border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .24s ease-out,visibility 0s .24s;visibility:hidden}
+.tiroir.o{transform:none;visibility:visible;transition:transform .24s ease-out}
+.tiroir h2{margin:0;font-size:20px;font-weight:800;line-height:1.2;padding-right:44px}
+.x{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center}
+#fiche{background:linear-gradient(#0d3244,#0a1c2a);border-top:1px solid #2f6a7a;touch-action:none}
+#fiche .h{display:flex;align-items:center;gap:12px;margin:12px 0}
+#fiche .h b{white-space:nowrap;flex:none;font-size:26px;font-weight:800;border-radius:12px;padding:3px 12px}
+#fiche .h span{font-size:17px;font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}dt{color:#9fb0bb}dd{margin:0;font-weight:700}
+#bfav{margin-top:14px;height:44px;width:100%;border-radius:12px;background:#102a3a;border:1px solid #2a5566;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
+#bfav.o{color:#FFD21F;border-color:#FFD21F}#bfav.o svg{fill:currentColor}#bfav[hidden]{display:none}
+#bcache{margin-top:10px;height:44px;width:100%;border-radius:12px;background:#102a3a;border:1px solid #2a5566;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
+#conf,#caches{z-index:3;background:linear-gradient(#0d3244,#0a1c2a);border-top:1px solid #2f6a7a}#caches{max-height:80%;overflow:auto}
+#conf p{margin:8px 0 14px;color:#cfdde5}#conf .d{display:flex;gap:10px}#conf .d button,#tout{flex:1;height:44px;border-radius:12px;background:#102a3a;border:1px solid #2a5566;font-weight:700}#conf .d button.fort{background:#8FD8FF;border-color:#8FD8FF;color:#08141c}
+#caches ul{list-style:none;margin:10px 0;padding:0}#caches li{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid #ffffff1a}#caches li span{flex:1;font-weight:700;font-size:16px}#caches li small{display:block;color:#9fb0bb;font-weight:500;font-size:12.5px}#caches .re{margin:0}#tout{width:100%}
+#ou{position:absolute;left:0;right:0;top:0;bottom:106px;background:#08141c;overflow:auto;padding:16px;display:none;z-index:2}#ou.o{display:block}body.plein #ou{bottom:0}
+#ou h2{margin:0;font-size:24px;font-weight:800}#ou>p{margin:2px 0 12px;color:#9fb0bb;font-weight:700;font-size:14px}
+#ou ol{list-style:none;margin:0;padding:0}#ou li{display:flex;align-items:center;gap:12px;min-height:58px;border-top:1px solid #ffffff1a}
+#ou li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-weight:800}#ou li span{flex:1;font-weight:700;font-size:16px}#ou li small{display:block;color:#9fb0bb;font-weight:500;font-size:12.5px}#ou li>b{font-size:18px;font-weight:800}
+#ou #ou-c{margin-top:6px;width:100%;min-height:48px;border-top:1px solid #ffffff1a;display:flex;align-items:center;gap:8px;color:#9fb0bb;font-weight:700;font-size:14px;text-align:left}#ou-c b{margin-left:auto;color:#8FD8FF}#ou #ou-c[hidden]{display:none}
+#boussole{position:absolute;left:8px;top:56px;width:34px;height:32px;display:grid;place-items:center;color:#9fb0bb}
+.inv{font-size:12px;color:#9fb0bb;margin:10px 0 0}
+#reglages{background:#e9e6df;color:#1c1b19;max-height:78%;overflow:auto}
+#reglages p{margin:4px 0 0;color:#5b5750;font-size:14px}
+#liste{list-style:none;margin:12px 0;padding:0}
+#liste li{padding:10px 0;border-top:1px solid #c3beb3}
+#liste div{-webkit-user-select:text;user-select:text;font-size:15px}
+#liste .a{display:flex;gap:8px;margin-top:8px}#liste .a button{height:40px;flex:1;padding:0 4px}
+#dit{position:absolute;z-index:3;display:flex;align-items:center;gap:14px;left:50%;top:104px;transform:translateX(-50%);background:#fff;color:#08141c;font-weight:700;font-size:14px;padding:7px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#dit.o{opacity:1}#dit.a{pointer-events:auto;padding:0 0 0 14px}#dit button{min-height:42px;padding:0 14px;color:#0b5d73;font-weight:800;border-left:1px solid #08141c26}
+@media(prefers-reduced-motion:reduce){.tiroir,.tiroir.o,#dit{transition:none}}
+</style></head><body>
+<div id="carte" role="application" aria-label="Carte des spots" tabindex="0"><canvas id="fond"></canvas><canvas id="traits"></canvas><div id="pastilles"></div></div>
+<div id="ld" role="list" aria-label="Spots du nord au sud"></div>
+<section id="se" aria-label="Liste de la zone"><div id="se-h"><i></i><div id="se-s"></div><div id="se-f" role="group" aria-label="Filtre"><button data-f="tous" aria-pressed="true">Tous</button><button data-f="top" aria-pressed="false">Top</button><button data-f="fav" aria-pressed="false">Favoris</button><button data-f="cac" aria-pressed="false" hidden>Cachés</button></div></div><div id="se-l"></div></section>
+<header><nav><button id="avant" aria-label="Zone précédente"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="zone" aria-haspopup="true"><span></span><svg class="t" width="16" height="16" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><button id="apres" aria-label="Zone suivante"><svg class="t" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav><div id="vent"></div><button id="boussole" aria-label="Où surfer ?"><svg class="t" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg></button><button id="plein" aria-label="Plein écran" aria-pressed="false"><svg class="t" width="19" height="19" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></header>
+<div id="ign">© IGN</div>
+<div id="outils"><div id="var" role="group" aria-label="Variante : retrouver un spot caché"><button data-v="A" aria-pressed="true">A. Ligne en bas de liste</button><button data-v="B" aria-pressed="false">B. Bouton Cachés</button></div><div><span id="etat"></span><small>Cacher : glisser une ligne vers la gauche,<br>ou ouvrir la fiche. Chiffres inventés.</small></div><button class="gris" id="garder">Recommencer</button></div>
+<section id="ou" aria-label="Où surfer ?"><h2>Où surfer ?</h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><p>Les meilleurs aujourd'hui</p><ol></ol><button id="ou-c"></button></section>
+<section class="tiroir" id="fiche" aria-label="Fiche du spot"><h2></h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="h"><b></b><span></span></div><dl></dl>
+<button id="bfav"><svg class="t" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/></svg><span></span></button>
+<button id="bcache"><svg class="t" width="18" height="18" viewBox="0 0 24 24"></svg><span></span></button>
+<p class="inv">Fiche fictive : chiffres inventés pour la maquette.</p></section>
+<section class="tiroir" id="zones" aria-label="Zones"><h2>Zones</h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><ul></ul></section>
+<section class="tiroir" id="reglages" aria-label="Réglages mémorisés"><h2>Réglages mémorisés</h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<p>Outil de la maquette : copie ton préféré et colle-le dans la conversation.</p><ul id="liste"></ul></section>
+<section class="tiroir" id="conf" aria-label="Cacher un favori"><h2></h2><p>Ce spot est un favori. Il quitte tes favoris tant qu'il est caché, et y revient quand tu le réaffiches.</p><div class="d"><button id="non">Annuler</button><button id="oui" class="fort">Cacher</button></div></section>
+<section class="tiroir" id="caches" aria-label="Spots cachés"><h2>Spots cachés</h2><button class="x" aria-label="Fermer"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><ul></ul><button id="tout">Tout réafficher</button></section>
+<div id="dit" role="status"></div>
+<script type="application/json" id="spots">/*SPOTS*/</script>
+<script type="application/json" id="images">/*IMAGES*/</script>
+<script>
+{
+const $=s=>document.querySelector(s), SVG=(d,w=12)=>`<svg class="t" width="${w}" height="${w}" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const COUPE='M7 4h10v5a5 5 0 0 1-10 0zM7 5H4c0 4 1.500 5 3.500 5M17 5h3c0 4-1.500 5-3.500 5M12 14v5M8 20h8';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const borne=(v,a,b)=>Math.max(a,Math.min(b,v)), fr=(v,n=1)=>v.toFixed(n).replace('.',',');
+const doux=t=>t*t*(3-2*t);
+
+/* ---------- Réglages du dessin, les mêmes à tous les zooms ---------- */
+let DESSIN='A', PAS=29; // hauteur d'une ligne : deux étiquettes ne partagent jamais une ligne
+const TIRE=15;       // au-delà de ce décalage entre un spot et sa pastille, les voisins se regroupent
+const TENUE=.03;     // marge de zoom entre ouverture et fermeture d'un groupe (pas de clignotement)
+const DUREE=210;     // ms pour ouvrir ou fermer un groupe
+const ECART=24, MARGE=6, ZMAX=16.5;
+const HAUT=92; let BAS=106;   // hauteur du bandeau de la maquette, nulle en plein écran
+const ZONES=[['Nord-Médoc',s=>s.c=='Gironde'&&s.lat>=45.37],['Sud-Médoc',s=>s.c=='Gironde'&&s.lat<45.37&&s.lat>=44.95],['Le Bassin',s=>s.c=='Gironde'&&s.lat<44.95],
+ ['Nord-Landes',s=>s.c=='Landes'&&s.lat>=43.75],['Sud-Landes',s=>s.c=='Landes'&&s.lat<43.75],['Le BAB',s=>s.c=='Pays basque'&&s.lat>=43.464],['Sud Pays basque',s=>s.c=='Pays basque'&&s.lat<43.464]];
+
+/* ---------- Spots, chiffres inventés ---------- */
+const NOTES={bon:['#1A9C82','#fff','Bon'],tb:['#2BD47A','#061018','Très bon'],moy:['#FFD21F','#061018','Moyen'],gros:['#FF9A1F','#061018','Gros'],faible:['#E53935','#fff','Faible']};
+const EXC={'La Chambrette':[.3,'faible'],'La Pointe du Cap Ferret':[.7,'faible'],'Le Verdon':[1.1,'moy'],'Soulac':[1.4,'moy'],'Saint-Jean-de-Luz':[.6,'faible'],'Erromardie':[1.2,'moy'],
+ 'Sainte-Barbe (Saint-Jean-de-Luz)':[1.6,'moy'],'Hendaye':[1.2,'bon'],'Les Deux Jumeaux':[1.3,'bon'],'Belharra':[2.4,'faible'],'Parlementia':[2.3,'gros'],'Les Alcyons':[2.2,'gros'],'Les Estagnots':[2.2,'tb'],'La Gravière':[2.4,'gros'],
+ 'Capbreton':[1.6,'bon'],'Santosha':[1.8,'bon'],'Miramar':[1.6,'bon']};
+let MEILLEUR='Les Estagnots';
+const S=JSON.parse($('#spots').textContent).map((s,i)=>{
+  const base={Gironde:1.7,Landes:1.950,'Pays basque':1.6}[s.c], h=EXC[s.n]?EXC[s.n][0]:+(base+.22*Math.sin(i*.61)+.1*Math.sin(i*2.3)).toFixed(1);
+  const note=EXC[s.n]?EXC[s.n][1]:['bon','bon','tb','moy','bon','bon','moy'][Math.floor(i/3)%7];
+  const r=Math.sin(s.lat*Math.PI/180);
+  return {...s,i,h,note,v:0,zone:ZONES.findIndex(z=>z[1](s)),x:(s.lon+180)/360,y:.5-Math.log((1+r)/(1-r))/4/Math.PI};
+}).sort((a,b)=>a.y-b.y);
+const nu=n=>n.replace(/\s*\([^)]*\)/g,''); S.forEach(s=>s.n=nu(s.n));
+const ABR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+S.forEach((s,i)=>{s.i=i; s.v=Math.round(11+3.4*Math.sin(i*.23)+1.8*Math.sin(i*1.7));
+  s.vd=Math.round(90+34*Math.sin(i*.14)+14*Math.sin(i*.9));
+  // Sud Pays basque : même vent d'est partout, pour que seule l'orientation de chaque plage change la couleur de la flèche.
+  if(s.zone==6)s.vd=90; s.dv=ABR[Math.round(s.vd/22.5)%16]});
+// Un nom trop long perd sa parenthèse sur la carte ; la fiche garde le nom entier.
+const court=n=>n.length>26?n.replace(/ \(.*\)/,''):n;
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let masques=lire('cacher-caches',{}), variante=lire('cacher-variante','A'), montrer=false, fantomes=[];
+let favoris=lire('cacher-favoris',['Montalivet','La Gravière','La Côte des Basques']).map(n=>n.replace(/\s*\([^)]*\)/g,'')).filter(n=>S.some(s=>s.n==n));
+// Écart à l'offshore du spot : 45° au plus jaune, 100° au plus orange, au-delà selon la force (moins de 8, 15 au plus).
+const ecartTerre=s=>{const dir=Math.round(s.vd/22.5)%16*22.5;return Math.abs((dir-((s.o??270)+180)+900)%360-180)};
+const couleurFleche=s=>{const d=ecartTerre(s);return d<=45?'#FDD835':d<=100?'#FF9800':s.v<8?'#FDD835':s.v<=15?'#FF9800':'#E53935'};
+const motVent=s=>{const d=ecartTerre(s);return d<=22.5?'offshore':d<=45?'side-off':d<=100?'vent de travers':d<=157.5?'side-on':'onshore'};
+const fleche=(s,t=11)=>`<svg class="vf" width="${t}" height="${t}" viewBox="0 0 24 24" role="img" aria-label="${motVent(s)}"><path d="M2 3L23 12L2 21L7 12Z" fill="${couleurFleche(s)}" transform="rotate(${s.vd+90} 12 12)"/></svg>`;
+const garde=s=>s.n==MEILLEUR||favoris.includes(s.n);   // toujours visibles, jamais avalés par un groupe
+
+/* ---------- Vue ---------- */
+let W=390,H=800,R=2,V={x:0,y:0,z:9},ZMIN=8;
+const ech=z=>256*2**z, milieu=()=>(HAUT+H-BAS)/2;
+const COTE=S.filter(s=>!['La Chambrette','Belharra'].includes(s.n));
+// La carte suit la côte : le centre ne s'en éloigne jamais de plus de 28 % de la largeur.
+function tenir(v){
+  if(DESSIN=='D')return v;
+  v.z=borne(v.z,ZMIN,ZMAX); const e=ech(v.z); let m=1e9,qx,qy;
+  for(let i=0;i<COTE.length-1;i++){const a=COTE[i],b=COTE[i+1],dx=b.x-a.x,dy=b.y-a.y,t=borne(((v.x-a.x)*dx+(v.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1),px=a.x+t*dx,py=a.y+t*dy,d=Math.hypot(v.x-px,v.y-py);if(d<m){m=d;qx=px;qy=py}}
+  const r=Math.min(W,700)*(DESSIN=='B'?.55:.28)/e; if(m>r){v.x=qx+(v.x-qx)*r/m;v.y=qy+(v.y-qy)*r/m}
+  const a=DESSIN=='E'?-(H-HAUT-BAS)*.35/e:(H-HAUT-BAS)*.15/e; v.y=borne(v.y,COTE[0].y+a,COTE.at(-1).y-a); return v;
+}
+function cadre(l,mx=70,my=34){
+  const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  return {x:(a+b)/2,y:(c+d)/2,z:Math.min(ZMAX,Math.log2(Math.min((Math.min(W,900)-2*mx)/(b-a||1e-9),(H-HAUT-BAS-2*my)/(d-c||1e-9))/256))};
+}
+
+/* ---------- Regroupement : une seule règle, calculée à partir des positions ----------
+   On part du zoom maximal et on recule. Les pastilles sont rangées du nord au sud, une par ligne ;
+   dès qu'il faudrait en écarter une de plus de TIRE px de son spot, les deux voisins les plus
+   proches se réunissent. Les favoris et le meilleur spot prennent leur ligne mais ne se réunissent jamais. */
+function ranger(p,h){ // positions voulues p, hauteurs h -> positions sans aucun contact, au plus près
+  const n=p.length,y=[],bl=[]; let c=0;
+  const cum=p.map((_,i)=>i?c+=(h[i-1]+h[i])/2:0);
+  for(let i=0;i<n;i++){let b={s:(p[i]-cum[i])*(h[i]+.01),w:h[i]+.01,a:i,b:i};
+    while(bl.length&&bl.at(-1).s/bl.at(-1).w>b.s/b.w){const q=bl.pop();b={s:q.s+b.s,w:q.w+b.w,a:q.a,b:b.b}} bl.push(b)}
+  for(const b of bl)for(let i=b.a;i<=b.b;i++)y[i]=b.s/b.w+cum[i];
+  return {y,bl};
+}
+let racines=[];
+const moy=(l,k)=>l.reduce((a,s)=>a+s[k],0)/l.length;
+function unir(a,b,z){
+  const m=[...a.m,...b.m].sort((p,q)=>p.i-q.i),g=a.m.length>=b.m.length?a:b;
+  // Le plus gros groupe garde sa pastille : elle ne fait que changer de nombre.
+  const pid=g.m.length>1?g.pid:'g'+m[0].i+'-'+m.at(-1).i, cle=g.m.length>1?g.cle:(a.m[0].i+b.m[0].i)/2;
+  return {m,a,b,z,pid,cle,x:moy(m,'x'),y:moy(m,'y'),ouvert:false};
+}
+function grouper(){
+  plan=null;gabarit.clear();
+  let u=S.map(s=>({m:[s],pid:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:garde(s)}));
+  for(let z=ZMAX;z>7;z-=.02){const e=ech(z);
+    for(;;){
+      const p=u.map(n=>n.y*e),{y,bl}=ranger(p,u.map(()=>PAS)); let best=null;
+      for(const b of bl){ if(b.a==b.b)continue; let pire=0; for(let i=b.a;i<=b.b;i++)pire=Math.max(pire,Math.abs(y[i]-p[i]));
+        if(pire<=TIRE)continue; let av=-1;
+        for(let i=b.a;i<=b.b;i++){if(u[i].g)continue; if(av>=0){const d=u[i].m[0].y-u[av].m.at(-1).y;if(!best||d<best.d)best={i:av,j:i,d}} av=i}
+      }
+      if(!best)break; const n=unir(u[best.i],u[best.j],z); u=u.filter((_,k)=>k!=best.i&&k!=best.j); u.push(n); u.sort((a,b)=>a.cle-b.cle);
+    }}
+  racines=u;
+}
+/* ---------- Dessin C : une pastille par spot, n'importe où il y a de la place (mer comme terre), jamais de groupe ----------
+   Trait de longueur et d'angle libres jusqu'au point. Aucune pastille n'en touche une autre ni ne cache un point. Les traits
+   évitent de se croiser tant que c'est possible. Écran plein : des points restent sans nom, jamais les favoris ni le meilleur
+   spot. Au recalcul, chaque pastille préfère rester où elle était ; entre deux recalculs, elle suit la carte. */
+let plan=null; const gabarit=new Map();
+function largeurC(n){
+  const k=n.pid+(favoris.includes(n.m[0].n)?'f':''); let w=gabarit.get(k);
+  if(!w){const p={el:document.createElement('button')};p.el.style.visibility='hidden';boite.append(p.el);habiller(p,n);w=p.w;p.el.remove();gabarit.set(k,w)}
+  return w;
+}
+// Bout du trait sur la pastille (centre x..x+w, y) la plus proche du point (ax, ay).
+function attache(ax,ay,x,y,w){
+  if(ax<x)return [x,y]; if(ax>x+w)return [x+w,y];
+  return [borne(ax,x+13,x+w-13),ay<y?y-13:y+13];
+}
+// Sans rien allouer : ces deux tests sont appelés des millions de fois.
+function coupe(a,b,c,d,e,f,g,h){
+  const x=c-a,y=d-b,X=g-e,Y=h-f;
+  return (x*(f-b)-y*(e-a))*(x*(h-b)-y*(g-a))<0&&(X*(b-f)-Y*(a-e))*(X*(d-f)-Y*(c-e))<0;
+}
+function traverse(g,q){ // le trait g passe-t-il dans la pastille q
+  const x0=q.x-1,x1=q.x+q.w+1,y0=q.y-14,y1=q.y+14,ax=g[0],ay=g[1],dx=g[2]-ax,dy=g[3]-ay;
+  if((ax<x0&&g[2]<x0)||(ax>x1&&g[2]>x1)||(ay<y0&&g[3]<y0)||(ay>y1&&g[3]>y1))return false;
+  // Les quatre coins du même côté de la droite : le trait passe à côté.
+  const a=dx*(y0-ay)-dy*(x0-ax),b=dx*(y0-ay)-dy*(x1-ax),c=dx*(y1-ay)-dy*(x0-ax),d=dx*(y1-ay)-dy*(x1-ax);
+  return !((a>0&&b>0&&c>0&&d>0)||(a<0&&b<0&&c<0&&d<0));
+}
+// Bord de la plage (mercator) sur la hauteur d'une pastille : sens -1, le point le plus à l'ouest ; 1, le plus à l'est.
+function bord(y0,y1,sens){
+  let m=null; const voir=x=>{if(m==null||(x-m)*sens>0)m=x};
+  for(let i=0;i<COTE.length-1;i++){const a=COTE[i],b=COTE[i+1];if(b.y<y0||a.y>y1)continue;
+    for(const y of [Math.max(a.y,y0),Math.min(b.y,y1)])voir(a.x+(b.x-a.x)*(b.y==a.y?0:(y-a.y)/(b.y-a.y)))}
+  return m;
+}
+// À une hauteur donnée, à gauche (mer) ou à droite (terre), la pastille se met au plus près de la côte ou plus loin ; à défaut de place, contre le bord de l'écran, sans jamais cacher un point. Sans côte à cette hauteur,
+// elle est libre et se place près de son point.
+const tient=(n,x,y,ctx)=>x>=6&&x<=W-6-n.w&&y>=HAUT+16&&y<=H-BAS-16&&!(x+n.w>W-62&&y>H-BAS-32)&&!ctx.pts.some(([px,py])=>px>x-4&&px<x+n.w+4&&Math.abs(py-y)<15.5);
+function poserX(n,y,c,ctx){
+  const w=n.w,xm=W-6-w,libre=x=>tient(n,x,y,ctx);
+  const ym=V.y+(y-milieu())/ech(V.z),dy=15/ech(V.z),b=bord(ym-dy,ym+dy,c),bx=b==null?null:(b-V.x)*ech(V.z)+W/2;
+  const vise=bx==null?n.ecran[0]+(c<0?-22-w:22):c<0?bx-14-w:bx+14, xs=[];
+  // près de la côte d'abord, puis de plus en plus loin jusqu'au bord de l'écran
+  for(const x of [vise,vise+c*36,vise+c*80,vise+c*135,c<0?n.ecran[0]-14-w:n.ecran[0]+14,c<0?6:xm]){const k=borne(x,6,xm);if(libre(k)&&!xs.some(o=>Math.abs(o-k)<12))xs.push(k)}
+  return xs;
+}
+// Toutes les places possibles d'une pastille : une hauteur tous les 7 px, à gauche (mer) et à droite (terre).
+function places(n,ctx){
+  const [ax,ay]=n.ecran, l=[];
+  const ajouter=(x,y)=>{const [bx,by]=attache(ax,ay,x,y,n.w),d=Math.hypot(bx-ax,by-ay); if(d<10)return;
+    l.push({q:{x,y,w:n.w},g:[ax,ay,bx,by],base:d+d*d/400+((x+n.w/2<ax?-1:1)!=n.prefere?25:0)+(n.avant?1.5*Math.hypot(x-n.avant[0],y-n.avant[1]):0),
+      bb:[Math.min(x,bx,ax)-3,Math.max(x+n.w,bx,ax)+3,Math.min(y-14,ay,by),Math.max(y+14,ay,by)]});};
+  for(let y=HAUT+16;y<=H-BAS-16;y+=7)for(const c of [-1,1])for(const x of poserX(n,y,c,ctx))ajouter(x,y);
+  if(n.avant){const [x,y]=n.avant;if(tient(n,x,y,ctx))ajouter(x,y)}           // rester exactement où elle était
+  return l.sort((a,b)=>a.base-b.base);
+}
+// Gêne entre deux pastilles : recouvrement, traits croisés, trait sur une pastille.
+const gene=(a,b)=>a.bb[0]>b.bb[1]||b.bb[0]>a.bb[1]||a.bb[2]>b.bb[3]||b.bb[2]>a.bb[3]?0:(a.q.x<b.q.x+b.q.w+3&&b.q.x<a.q.x+a.q.w+3&&Math.abs(a.q.y-b.q.y)<27?3:0)+(coupe(...a.g,...b.g)?1:0)+(traverse(a.g,b.q)?1:0)+(traverse(b.g,a.q)?1:0);
+// Deux pastilles l'une sur l'autre : la seule gêne jamais tolérée.
+const dessus=(a,b)=>a.q.x<b.q.x+b.q.w+3&&b.q.x<a.q.x+a.q.w+3&&Math.abs(a.q.y-b.q.y)<27;
+// Recherche : chaque pastille gênée prend la place la moins gênée ; une gêne qui dure pèse de plus en plus lourd.
+// Sans « souple », ni contact ni trait croisé. Avec, un trait peut en croiser un autre : mieux vaut nommer le spot.
+// Reproductible (pas de hasard libre). Renvoie les places trouvées et les pastilles encore gênées.
+function chercher(u,P,ctx,souple){
+  const N=u.length, poids=u.map(()=>Array(N).fill(300)), pos=Array(N).fill(null);
+  let g=1; const alea=()=>(g=g*16807%2147483647)/2147483647, t0=performance.now();
+  const dur=souple?(a,b)=>dessus(a,b)?3:0:gene, mou=souple?(a,b)=>70*gene(a,b):()=>0;
+  const choisir=i=>{let best=null,bv=Infinity;
+    for(const k of P[i]){if(k.base>=bv)break; let v=k.base*(1+alea()*.15);
+      for(let o=0;o<N&&v<bv;o++)if(o!==i&&pos[o]){const t=dur(k,pos[o]);v+=t?t*poids[i][o]:mou(k,pos[o])}
+      if(v<bv){bv=v;best=k}}
+    pos[i]=best};
+  const ordre=u.map((n,i)=>i).sort((a,b)=>u[b].g-u[a].g||u[a].ecran[1]-u[b].ecran[1]);
+  ordre.forEach(choisir);
+  let fautifs=[];
+  for(let tour=0;tour<ctx.tours&&(tour<6||performance.now()-t0<ctx.delai);tour++){
+    const f=new Set();
+    for(let i=0;i<N;i++)for(let o=i+1;o<N;o++)if(dur(pos[i],pos[o])){f.add(i);f.add(o);poids[i][o]=poids[o][i]=poids[i][o]+250}
+    fautifs=[...f]; if(!f.size)break;
+    for(const i of fautifs.sort(()=>alea()-.5))choisir(i);
+  }
+  // Raccourcir les traits sans rien gêner de plus.
+  if(!fautifs.length)for(let tour=0;tour<2;tour++)for(const i of ordre){for(const k of P[i]){if(k.base>=pos[i].base)break;
+    let libre=true;for(let o=0;o<N&&libre;o++)if(o!==i&&(dur(k,pos[o])||mou(k,pos[o])>mou(pos[i],pos[o])))libre=false; if(libre){pos[i]=k;break}}}
+  return {pos,fautifs};
+}
+// Les pastilles (dans l'ordre de priorité) qu'on arrive à poser ; les autres restent de simples points.
+function disposer(u,ctx){
+  u=u.filter(n=>{n.places=places(n,ctx);return n.places.length});
+  if(!u.length)return u;
+  const P=u.map(n=>n.places); let res=u.length<30?chercher(u,P,ctx,false):null;
+  if(!res||res.fautifs.length)res=chercher(u,P,ctx,true);
+  const reste=u.map((n,i)=>i);
+  for(;;){                                   // encore des contacts : on retire la moins prioritaire des plus gênées
+    let pire=-1,score=0;
+    for(const i of reste){let t=0;for(const o of reste)if(o!==i&&dessus(res.pos[i],res.pos[o]))t++;
+      if(!t)continue; const v=(u[i].g?0:1000)+t*100+i; if(v>score){score=v;pire=i}}
+    if(pire<0)break; reste.splice(reste.indexOf(pire),1);
+  }
+  return reste.map(i=>{const n=u[i],[ax,ay]=n.ecran,q=res.pos[i].q;n.dx=q.x-ax;n.dy=q.y-ay;n.cote=q.x+q.w/2<ax?-1:1;return n});
+}
+function unite(m){const s=m[0];return {m,pid:'s'+s.i,cle:s.i,x:s.x,y:s.y,g:m.some(garde),z:V.z}}
+function calculerC(){
+  const e=ech(V.z), ecran=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()], pts=[], zone=vol?.c??zoneCourante(), vus=[];
+  for(const s of S){const [x,y]=ecran(s); if(x<-4||x>W+4||y<HAUT-4||y>H-BAS+4)continue; pts.push([x,y]);
+    if(x>4&&x<W-4&&y>HAUT+14&&y<H-BAS-14)vus.push(s)}
+  // Au zoom d'une zone : ses spots, plus les favoris et le meilleur spot. Plus large : tous les spots visibles,
+  // les favoris et le meilleur d'abord, puis ceux de la zone, puis les autres répartis le long de la côte.
+  const large=V.z<vueZone(zone).z-.35, rang=s=>garde(s)?0:s.zone==zone?1:2;
+  const u=vus.filter(s=>large||rang(s)<2).sort((a,b)=>rang(a)-rang(b)||a.i*13%31-b.i*13%31).slice(0,34).map(s=>unite([s]));
+  const vite=doigts.size||vol||elan, ctx={pts,delai:vite?25:500,tours:vite?10:120};
+  u.forEach((n,i)=>{n.ecran=ecran(n);n.w=largeurC(n);const a=plan?.places.get(n.pid);n.avant=a?[n.ecran[0]+a[0],n.ecran[1]+a[1]]:null;n.prefere=n.cle%2?1:-1});
+  return disposer(u,ctx).sort((a,b)=>a.cle-b.cle);
+}
+let dernier=0;
+function visiblesC(){
+  const repos=!doigts.size&&!vol&&!elan, t=performance.now();
+  const bouge=plan&&(Math.abs(V.z-plan.z)>.12||Math.hypot(V.x-plan.x,V.y-plan.y)*ech(V.z)>60||plan.w!=W||plan.h!=H);
+  if(!plan||(bouge&&t-dernier>150)||(repos&&(plan.vite||plan.x!=V.x||plan.y!=V.y||plan.z!=V.z||plan.w!=W||plan.h!=H))){
+    if(plan?.enVol&&repos)plan=null;                   // après un raccourci, on repart d'une feuille blanche
+    const u=calculerC(); plan={enVol:!!vol,vite:!repos,x:V.x,y:V.y,z:V.z,w:W,h:H,u,places:new Map(u.map(n=>[n.pid,[n.dx,n.dy]]))}; dernier=performance.now();
+  }
+  return plan.u;
+}
+function visibles(z){const l=[];const f=n=>{if(n.a){if(z>n.z+TENUE)n.ouvert=true;else if(z<n.z-TENUE)n.ouvert=false; if(n.ouvert){f(n.a);f(n.b);return}} l.push(n)};racines.forEach(f);return l}
+
+/* ---------- Pastilles ---------- */
+const boite=$('#pastilles'), P=new Map();
+function habiller(p,n){
+  const s=n.m[0]; p.n=n; p.el.setAttribute('data-pid',n.pid);
+  if(DESSIN=='B'){habillerB(p,n);p.w=p.el.offsetWidth;return}
+  if(n.m.length>1){const hs=n.m.map(s=>s.h),a=Math.min(...hs),b=Math.max(...hs);p.el.className='p grp';
+    p.el.innerHTML=`<b>${a==b?fr(a):fr(a)+' à '+fr(b)} m</b><span>${n.m.length} spots</span>${SVG('M9 5l7 7-7 7')}`}
+  else{const c=NOTES[s.note],f=favoris.includes(s.n),t=s.n==MEILLEUR; p.el.className='p'+(f?' fav':t?' top':'');
+    p.el.innerHTML=`<b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b>${t?SVG(COUPE,14):''}<span>${DESSIN=='C'&&s.n.length>18?s.n.replace(/ \(.*\)/,''):court(s.n)}</span>`;
+    p.el.setAttribute('aria-label',`${s.n}, ${fr(s.h)} m, ${c[2]}${f?', favori':''}${t?', meilleur spot du moment':''}`)}
+  p.w=p.el.offsetWidth;
+}
+// Dessin de l'appli (RegionMapPage) : étoile, nom, vent, flèche, lettres, trait avec la vague, hauteur au-dessus.
+const ETOILE='M12 3l2.7 5.6 6 .8-4.4 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.3 9.4l6-.8z', VAGUE='C14 0 20 -18 34 -19C42 -20 48 -14 45 -9C43 -13 36 -13 36 -8C36 -3 41 0 48 0';
+const couleurVent=k=>k<20?'#22c55e':k<35?'#f59e0b':'#ef4444', LIGNE={bon:'#1A9C82',tb:'#2BD47A',moy:'#FFD21F',gros:'#FF9A1F',faible:'#E53935'};
+function trait(h,c){const k=h<1.5?.55:h<2.8?.75:.95,w=48*k;
+  return `<svg width="104" height="30"><g transform="translate(${102-w},15) scale(${k})"><path d="M0 0${VAGUE}Z" fill="${c}" fill-opacity=".32"/><path d="M0 0${VAGUE}" fill="none" stroke="${c}" stroke-width="${1.8/k}" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M1 15H104" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`}
+function habillerB(p,n){
+  const s=n.m[0];
+  if(n.m.length>1){const hs=n.m.map(q=>q.h),a=Math.min(...hs),b=Math.max(...hs);p.el.className='l grp2';
+    p.el.innerHTML=`<i class="nom" style="margin-left:6px;font-weight:800">${n.m.length} spots</i>${SVG('M9 5l7 7-7 7',12)}<i class="tr">${trait((a+b)/2,'#8FD8FF')}<b>${a==b?fr(a):fr(a)+' à '+fr(b)} m</b></i>`;return}
+  const f=favoris.includes(s.n),t=s.n==MEILLEUR; p.el.className='l'+(f?' fv':'');
+  p.el.innerHTML=`<i class="et" data-star><svg viewBox="0 0 24 24" fill="${f?'#FFD21F':'none'}" stroke="${f?'#FFD21F':'#fff'}" stroke-width="1.7" stroke-linejoin="round"><path d="${ETOILE}"/></svg></i>${t?`<i class="t">${SVG(COUPE,13)}</i>`:''}<i class="nom" style="max-width:${Math.max(122,W-248)}px">${court(s.n)}</i><i class="v">${s.v}</i><i class="u">km/h</i><svg class="f" width="9" height="9" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M2 3l21 9-21 9 5-9z" fill="${couleurVent(s.v)}"/></svg><i class="c">${s.dv}</i><i class="tr">${trait(s.h,LIGNE[s.note])}<b>${fr(s.h)} m</b></i>`;
+  p.el.setAttribute('aria-label',`${s.n}, ${fr(s.h)} m, vent ${s.v} km/h${f?', favori':''}${t?', meilleur spot du moment':''}`);
+}
+function poser(dt){
+  let bouge=false; const e=ech(V.z), cx=W/2, cy=milieu(), vus=DESSIN=='C'?visiblesC():visibles(V.z), pas=calme?1:dt/DUREE;
+  for(const p of P.values())p.but=0;
+  for(const n of vus){let p=P.get(n.pid);
+    if(!p){p={el:document.createElement('button'),h:0,x:n.x,y:n.y,o:0,cote:n.cle%2<1?-1:1,cle:n.cle};p.pref=p.cote;boite.append(p.el);P.set(n.pid,p);p.neuf=true}
+    if(p.n!==n){if(DESSIN=='C'){p.cle=n.cle}habiller(p,n)}
+    if(DESSIN=='C'){p.cote=n.cote;if(p.dy==null||p.h<.05){p.dx=n.dx;p.dy=n.dy;p.neuf=false}p.x=n.x;p.y=n.y} p.but=1}
+  const demi=DESSIN=='A'?13:15, l=[...P.values()].sort((a,b)=>a.cle-b.cle);
+  const k=calme?1:1-Math.exp(-dt/70);
+  for(const p of l){
+    if(p.h!=p.but){p.h=p.but?Math.min(1,p.h+pas):Math.max(0,p.h-pas);bouge=true}
+    if(p.but){const dx=p.n.x-p.x,dy=p.n.y-p.y;if(Math.hypot(dx,dy)*e>.3){p.x+=dx*k;p.y+=dy*k;bouge=true}else{p.x=p.n.x;p.y=p.n.y}}
+  }
+  const hs=l.map(p=>doux(p.h)), y=DESSIN=='C'?l.map(p=>{const n=p.n;if(Math.hypot(n.dx-p.dx,n.dy-p.dy)>45){p.dx=n.dx;p.dy=n.dy;p.h=Math.min(p.h,.05);bouge=true}const dx=n.dx-p.dx,dy=n.dy-p.dy;if(Math.hypot(dx,dy)>.4){p.dx+=dx*k;p.dy+=dy*k;bouge=true}else{p.dx=n.dx;p.dy=n.dy}return (p.y-V.y)*e+cy+p.dy}):ranger(l.map(p=>(p.y-V.y)*e+cy),hs.map(h=>h*PAS)).y;
+  l.forEach((p,i)=>{
+    const s=hs[i], ax=(p.x-V.x)*e+cx, ay=(p.y-V.y)*e+cy; p.ax=ax;p.ay=ay;p.py=y[i];
+    if(p.h==0&&!p.but){p.el.remove();P.delete(p.n.pid);return}
+    const place=c=>c<0?ax-12-p.w-MARGE:W-MARGE-p.w-12-ax;             // place restante de ce côté
+    if(DESSIN=='B')p.cote=-1; else if(DESSIN=='C'){} else if(place(p.cote)<0&&place(-p.cote)>place(p.cote))p.cote=-p.cote; else if(p.cote!=p.pref&&place(p.pref)>ECART)p.cote=p.pref;
+    let x;
+    if(DESSIN=='C')x=ax+p.dx;
+    else{
+    const vx=borne(DESSIN=='B'?ax-7-p.w:p.cote<0?ax-ECART-p.w:ax+ECART,MARGE,W-MARGE-p.w)-ax;
+    if(p.neuf||p.dx==null||p.h<.05){p.dx=vx;p.neuf=false}else if(Math.abs(vx-p.dx)>.4){p.dx+=(vx-p.dx)*k;bouge=true}else p.dx=vx;
+    x=borne(ax+p.dx,MARGE,W-MARGE-p.w);
+    }
+    // Jamais de pastille coupée : elle s'efface avant de toucher l'en-tête, les outils ou le bord.
+    const lib=DESSIN=='C'?Math.min(y[i]-demi-HAUT,H-BAS-demi-y[i],ax-2,W-2-ax,x,W-x-p.w)+8:Math.min(y[i]-demi-HAUT-2,H-BAS-2-demi-y[i],ax-2,W-2-ax,99), but=lib>(p.vu?3:7)?1:0; p.vu=!!but;
+    if(p.o!=but){p.o=calme?but:borne(p.o+(but?dt:-dt)/130,0,1);bouge=true}
+    const o=Math.min(p.o,borne(lib/6,0,1)); p.op=o*Math.min(1,p.h*1.600);
+    const sx=p.cote<0?x+p.w*(1-s):x; p.px=sx;p.s=s;
+    p.el.style.transform=`translate3d(${sx.toFixed(2)}px,${(y[i]-demi*s).toFixed(2)}px,0) scale(${s.toFixed(3)})`;
+    p.el.style.opacity=p.op; p.el.style.visibility=p.op<.02?'hidden':'visible';
+  });
+  return bouge;
+}
+
+/* ---------- Photos IGN embarquées ---------- */
+const IMG=JSON.parse($('#images').textContent), CLES=new Set(Object.keys(IMG)), NIV=[...new Set([...CLES].map(k=>+k.split('_')[0]))].sort((a,b)=>a-b);
+const cache=new Map(), force={}; let enCours=0;
+function image(k){
+  let c=cache.get(k); if(c){cache.delete(k);cache.set(k,c);return c}
+  if(enCours>5)return null; c={t:0,b:null};cache.set(k,c);enCours++;
+  const o=Uint8Array.from(atob(IMG[k]),c=>c.charCodeAt(0)),blob=new Blob([o],{type:'image/webp'});
+  const parImg=()=>new Promise((ok,ko)=>{const i=new Image,u=URL.createObjectURL(blob);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=ko;i.src=u});
+  (self.createImageBitmap?createImageBitmap(blob).catch(parImg):parImg()).then(b=>{c.b=b;c.t=performance.now()}).catch(()=>{}).finally(()=>{enCours--;reveiller()});
+  if(cache.size>130)for(const [q,v] of cache){if(cache.size<=110)break;if(v.b&&!/^(8|10)_/.test(q)&&q!=k){v.b.close?.();cache.delete(q)}}
+  return c;
+}
+const cf=$('#fond').getContext('2d'), ct=$('#traits').getContext('2d');
+function peindre(t,dt){
+  let bouge=false; const e=ech(V.z)*R, cx=W/2*R, cy=milieu()*R; cf.globalAlpha=1; cf.fillStyle='#0d4054'; cf.fillRect(0,0,W*R,H*R);
+  const voulu=NIV.find(n=>n>=V.z+Math.log2(R)-.5)??NIV.at(-1);
+  for(const n of NIV){
+    const but=n<=voulu?1:0; force[n]??=but; if(force[n]!=but){force[n]=calme?but:borne(force[n]+(but?dt:-dt)/260,0,1);bouge=true} if(!force[n])continue;
+    const N=2**(n-1), c=e/N, x0=Math.floor((V.x*e-cx)/c),x1=Math.floor((V.x*e+W*R-cx)/c),y0=Math.floor((V.y*e-cy)/c),y1=Math.floor((V.y*e+H*R-cy)/c);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=n+'_'+x+'_'+y; if(!CLES.has(k))continue;
+      const i=image(k); if(!i||!i.b){continue} const a=calme||!i.t?1:Math.min(1,(t-i.t)/220); if(a<1)bouge=true;
+      const X=Math.round(x*c-V.x*e+cx),Y=Math.round(y*c-V.y*e+cy); cf.globalAlpha=a*force[n];
+      cf.drawImage(i.b,X,Y,Math.round((x+1)*c-V.x*e+cx)-X,Math.round((y+1)*c-V.y*e+cy)-Y)}
+  }
+  cf.globalAlpha=1; if(DESSIN=='B'){const g=cf.createLinearGradient(0,0,W*R,0);g.addColorStop(0,'rgba(6,34,53,.6)');g.addColorStop(.6,'rgba(6,34,53,.2)');g.addColorStop(1,'rgba(6,34,53,0)');cf.fillStyle=g}else cf.fillStyle='rgba(6,34,53,.2)'; cf.fillRect(0,0,W*R,H*R); return bouge;
+}
+function tracer(){
+  ct.setTransform(R,0,0,R,0,0); ct.clearRect(0,0,W,H); const e=ech(V.z),pt=s=>[(s.x-V.x)*e+W/2,(s.y-V.y)*e+milieu()];
+  if(DESSIN=='D')return tracerD(pt);
+  if(DESSIN=='E')return tracerE(pt);
+  ct.lineCap=ct.lineJoin='round';
+  for(const p of P.values()){
+    if(p.n.m.length>1&&p.but){ct.globalAlpha=.42*p.h;ct.strokeStyle='#8FD8FF';ct.lineWidth=13;ct.beginPath();p.n.m.forEach((s,i)=>i?ct.lineTo(...pt(s)):ct.moveTo(...pt(s)));ct.stroke()}
+  }
+  for(const p of P.values()){ if(!p.op)continue; ct.globalAlpha=p.op; ct.strokeStyle='#ffffffb0';ct.lineWidth=1.200;ct.beginPath();
+    const x=p.px+p.w*p.s, bx=p.ax>x?x:p.ax<p.px?p.px:null; if(DESSIN=='C'){ct.moveTo(p.ax,p.ay);ct.lineTo(...attache(p.ax,p.ay,p.px,p.py,p.w*p.s));ct.stroke()}else if(bx!=null){ct.moveTo(p.ax,p.ay);ct.lineTo(bx,p.py);ct.stroke()} }
+  const r=DESSIN=='B'?4.5:borne(2.3+(V.z-8)*.45,2.3,3.6); let n=0; ct.globalAlpha=1; ct.strokeStyle='#06202c';ct.lineWidth=1.200;
+  for(const g of [0,1])for(const s of S){ if(garde(s)!=!!g)continue; const [x,y]=pt(s); if(x<0||x>W||y<HAUT||y>H-BAS)continue; n++;
+    ct.fillStyle=favoris.includes(s.n)?'#FFD21F':'#fff';ct.beginPath();ct.arc(x,y,g?r+1.3:r,0,7);ct.fill();ct.stroke()}
+  return n;
+}
+
+/* ---------- Dessin D : la liste du nord au sud, et à droite le trait de côte qui suit la partie affichée ---------- */
+const ld=$('#ld'); let choisi=null, bande=null, vusD=[];
+function ligneD(s){
+  const c=NOTES[s.note],f=favoris.includes(s.n),t=s.n==MEILLEUR;
+  return `<div class="r${s===choisi?' ch':''}" role="listitem" data-i="${s.i}"><button class="n"><b style="background:${c[0]};color:${c[1]}">${fr(s.h)} m</b><span><span>${s.n}</span><small>${t?SVG(COUPE,13):''}${s.v} km/h ${s.dv}${t?' · meilleur spot':''}</small></span></button><button class="e${f?' o':''}" aria-label="${f?'Retirer des favoris':'Ajouter aux favoris'} : ${s.n}"><svg class="t" width="20" height="20" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg></button></div>`;
+}
+function remplirD(){ld.innerHTML=ZONES.map((z,i)=>`<div class="zh" data-zh="${i}">${z[0]}</div>`+S.filter(s=>s.zone==i).map(ligneD).join('')).join('')+'<div class="fin"></div>'}
+function allerZoneD(i,doux_=true){const l=S.find(s=>s.zone==i),el=ld.querySelector(`.r[data-i="${l.i}"]`);ld.scrollTo({top:el.offsetTop-26,behavior:doux_&&!calme?'smooth':'auto'});reveiller()}
+function marquerD(){ld.querySelectorAll('.r').forEach(e=>e.classList.toggle('ch',S[e.dataset.i]===choisi));reveiller()}
+function choisirD(s,defiler){
+  choisi=s; marquerD();
+  if(defiler){const el=ld.querySelector(`.r[data-i="${s.i}"]`);ld.scrollTo({top:el.offsetTop-(ld.clientHeight-el.offsetHeight)/2,behavior:calme?'auto':'smooth'})}
+}
+// Vue voulue : le bout de côte des spots affichés dans la liste, cadré dans la bande de droite.
+function vueD(){
+  const h=ld.clientHeight,t=ld.scrollTop;
+  vusD=[...ld.querySelectorAll('.r')].filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>t+26&&m<t+h-4}).map(e=>S[e.dataset.i]);
+  if(!vusD.length)return null;
+  const l=vusD.filter(s=>s.n!='Belharra'), q=l.length?l:vusD, xs=q.map(s=>s.x),ys=q.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  const bw=W-ld.offsetWidth;
+  return {x:(a+b)/2,y:(c+d)/2,z:Math.min(13.8,Math.log2(Math.min((bw-22)/(b-a||1e-9),(h-36)/(d-c||1e-9))/256))};
+}
+function suivreD(dt){
+  const c=vueD(); if(!c)return false;
+  const k=calme||!bande?1:1-Math.exp(-dt/170); bande??={...c};
+  bande.x+=(c.x-bande.x)*k;bande.y+=(c.y-bande.y)*k;bande.z+=(c.z-bande.z)*k;
+  const reste=Math.abs(c.z-bande.z)+Math.hypot(c.x-bande.x,c.y-bande.y)*ech(c.z)/100;
+  V={z:bande.z,x:bande.x-(ld.offsetWidth+(W-ld.offsetWidth)/2-W/2)/ech(bande.z),y:bande.y};
+  return reste>.005;
+}
+// Trois formes distinctes : losange pour le meilleur spot, étoile pour un favori, anneau pour le spot choisi.
+function tracerD(pt){
+  const forme=(x,y,pts,fond)=>{ct.beginPath();pts.forEach(([a,b],i)=>i?ct.lineTo(x+a,y+b):ct.moveTo(x+a,y+b));ct.closePath();ct.fillStyle=fond;ct.fill();ct.stroke()};
+  const etoile=Array.from({length:10},(_,i)=>{const r=i%2?3.6:8.5,a=i*Math.PI/5;return [r*Math.sin(a),-r*Math.cos(a)]});
+  ct.strokeStyle='#06202c';ct.lineWidth=1.2;let n=0;
+  for(const s of vusD){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue; n++;   // seulement les spots lisibles dans la liste
+    ct.fillStyle='#ffffffe0';ct.beginPath();ct.arc(x,y,2.6,0,7);ct.fill();ct.stroke()}
+  for(const s of vusD){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue;
+    if(favoris.includes(s.n))forme(x,y,etoile,'#FFD21F');
+    if(s.n==MEILLEUR)forme(x,y,[[0,-8],[7,0],[0,8],[-7,0]],'#fff')}
+  if(vusD.includes(choisi)){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=2.5;ct.beginPath();ct.arc(x,y,12,0,7);ct.stroke();ct.beginPath();ct.moveTo(x-12,y);ct.lineTo(x-24,y);ct.stroke();
+    if(!favoris.includes(choisi.n)&&choisi.n!=MEILLEUR){ct.fillStyle='#8FD8FF';ct.beginPath();ct.arc(x,y,4.5,0,7);ct.fill()}}
+  return n;
+}
+ld.addEventListener('scroll',()=>reveiller(),{passive:true});
+ld.addEventListener('pointerdown',()=>fermer());
+ld.onclick=ev=>{const l=ev.target.closest('.r');if(!l)return;const s=S[l.dataset.i];
+  if(ev.target.closest('.e'))basculer(s); else if(s===choisi)fiche(s); else choisirD(s)};
+// Toucher la bande : le point le plus proche, et la liste défile jusqu'à lui.
+function toucherBande(x,y){
+  const e=ech(V.z);let m=30,q=null;for(const s of vusD){const d=Math.hypot((s.x-V.x)*e+W/2-x,(s.y-V.y)*e+milieu()-y);if(d<m){m=d;q=s}}
+  if(q)choisirD(q,true);
+}
+
+/* ---------- Dessin E (suggestion de Gemini) : des points colorés sur la carte, la liste dans une feuille qu'on tire ---------- */
+const se=$('#se'), sel=$('#se-l'); let cran=1, filtre='tous', zoneE=4, faitE='', amas=[];
+const hautFeuille=()=>{const a=H-HAUT-BAS;return [Math.max(130,a*.15),a*.5,a][cran]};
+const centreE=()=>(HAUT+H-BAS-Math.min(hautFeuille(),(H-HAUT-BAS)*.5))/2;   // milieu de la carte restée visible
+const RANG={tb:0,bon:1,moy:2,gros:3,faible:4};
+const OEIL='M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM12 9.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 0 0 0-5', BARRE=OEIL+'M4 4l16 16';
+const nb=(n,m)=>n+' '+m+(n>1?'s':'');
+function listeE(){
+  let l=S.filter(s=>s.zone==zoneE);
+  if(filtre=='cac')return l.filter(s=>masques[s.n]);
+  l=l.filter(s=>!masques[s.n]);
+  if(filtre=='fav')l=l.filter(s=>favoris.includes(s.n));
+  if(filtre=='top')l=[...l].sort((a,b)=>(b.n==MEILLEUR)-(a.n==MEILLEUR)||RANG[a.note]-RANG[b.note]||b.h-a.h).slice(0,5);
+  return l;
+}
+const ligneCachee=s=>`<div class="r cac" data-i="${s.i}"><div class="g"><i></i><button class="n"><span>${s.n}</span>${masques[s.n].fav?'<em>· favori</em>':''}</button><button class="re" aria-label="Réafficher ${s.n}">Réafficher</button></div></div>`;
+const ligne=s=>{const f=favoris.includes(s.n),m=s.n==MEILLEUR;
+  return `<div class="r${s===choisi?' ch':''}" data-i="${s.i}"><div class="g"><i style="background:${LIGNE[s.note]}" title="${NOTES[s.note][2]}"></i><button class="n" aria-label="${s.n}, ${fr(s.h)} m, ${NOTES[s.note][2]}${f?', favori':''}">${f?`<svg class="t et" width="14" height="14" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg>`:''}${m?SVG(COUPE,14):''}<span>${s.n}</span><em>· <b>${fr(s.h)} m</b></em><em>· ${s.v} km/h ${fleche(s)} ${s.dv}</em></button><button class="c" aria-label="Fiche : ${s.n}">${SVG('M9 5l7 7-7 7',16)}</button></div><button class="k" aria-label="Cacher ${s.n}">${SVG(BARRE,16)}Cacher</button></div>`};
+function remplirE(force){
+  const caches=S.filter(s=>s.zone==zoneE&&masques[s.n]);
+  if(filtre=='cac'&&(variante!='B'||!caches.length))filtre='tous';
+  const b=$('#se-f [data-f=cac]'); b.hidden=variante!='B'||!caches.length; b.textContent='Cachés '+caches.length;
+  document.querySelectorAll('#se-f button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.f==filtre));
+  const k=[zoneE,filtre,variante,montrer,favoris.join(),Object.keys(masques).join()].join('|'); if(!force&&k==faitE)return;
+  const meme=faitE.startsWith(zoneE+'|'+filtre),t=sel.scrollTop; faitE=k;
+  $('#se-s').textContent='Dans le secteur '+ZONES[zoneE][0].replace(/^Le /,'du ');
+  const l=listeE(); let h=filtre=='cac'?l.map(ligneCachee).join(''):l.map(ligne).join('');
+  if(!h)h=`<p>${filtre=='fav'?'Aucun favori dans ce secteur.':'Tous les spots de ce secteur sont cachés.'}</p>`;
+  // Variante A : une ligne en bas de liste, seulement s'il y a un spot caché ici.
+  const q=filtre=='fav'?caches.filter(s=>masques[s.n].fav):caches;
+  if(variante=='A'&&filtre!='top'&&q.length)h+=`<button class="voir" aria-expanded="${montrer}">${SVG(BARRE,16)}${filtre=='fav'?nb(q.length,'favori')+' '+(q.length>1?'cachés':'caché'):nb(q.length,'spot')+' '+(q.length>1?'cachés':'caché')} ici<b>${montrer?'Replier':'Voir'}</b></button>`+(montrer?q.map(ligneCachee).join(''):'');
+  sel.innerHTML=h; sel.scrollTop=meme?t:0;
+}
+function poserCran(c,recadrer=true){cran=c;se.style.height=hautFeuille()+'px';if(recadrer&&c<2)aller(vueZone(zoneE),350);reveiller()}
+function choisirE(s){
+  suivi=false; glisse=null;
+  choisi=s; sel.querySelectorAll('.r').forEach(e=>e.classList.toggle('ch',S[e.dataset.i]===s));reveiller();
+}
+$('#se-f').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;suivi=false;filtre=b.dataset.f;remplirE();reveiller()};
+let gl=null, glissee=false;
+sel.addEventListener('pointerdown',ev=>{glissee=false; const l=ev.target.closest('.r:not(.cac)');
+  sel.querySelectorAll('.r.ouvert').forEach(e=>{if(e!==l){e.classList.remove('ouvert')}});
+  gl=l&&!ev.target.closest('.k')?{l,x:ev.clientX,y:ev.clientY,base:l.classList.contains('ouvert')?-88:0,v:0,h:false}:null});
+sel.addEventListener('pointermove',ev=>{if(!gl)return;const dx=ev.clientX-gl.x,dy=ev.clientY-gl.y;
+  if(!gl.h){if(Math.abs(dy)>10){gl=null;return} if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.300)return; gl.h=true;suivi=false;gl.l.classList.add('tire');sel.setPointerCapture(ev.pointerId)}
+  gl.v=borne(gl.base+dx,-88,0); gl.l.querySelector('.g').style.transform=`translateX(${gl.v}px)`});
+const lache=()=>{if(gl?.h){gl.l.classList.remove('tire');gl.l.querySelector('.g').style.transform='';gl.l.classList.toggle('ouvert',gl.v<-44);glissee=true}gl=null};
+sel.addEventListener('pointerup',lache);sel.addEventListener('pointercancel',lache);
+sel.onclick=ev=>{
+  if(glissee){glissee=false;return}
+  if(ev.target.closest('.voir')){montrer=!montrer;suivi=false;remplirE();if(montrer)sel.scrollTop=sel.scrollHeight;reveiller();return}
+  const l=ev.target.closest('.r');if(!l)return;const s=S[l.dataset.i];
+  if(ev.target.closest('.k')){cacher(s);return}
+  if(ev.target.closest('.re')){remettre(s);return}
+  if(l.classList.contains('cac')){fiche(s);return}
+  if(l.classList.contains('ouvert')){l.classList.remove('ouvert');return}
+  if(ev.target.closest('.c')||s===choisi){choisirE(s);fiche(s);return}
+  choisirE(s);
+  approcher(s);
+};
+// Le spot choisi vient au milieu de la carte visible, assez près pour lire les noms autour de lui.
+function approcher(s){suivi=false;const z=Math.max(V.z,12.6);aller({z,x:s.x,y:s.y+(milieu()-centreE())/ech(z)},450)}
+// Quand le doigt fait défiler la liste, la carte va en douceur sur les spots affichés.
+let suivi=false, glisse=null;
+for(const t of ['touchstart','pointerdown','wheel'])sel.addEventListener(t,()=>{suivi=true;fermer()},{passive:true});
+sel.addEventListener('scroll',()=>reveiller(),{passive:true});
+function vueListe(){
+  const haut=sel.offsetTop+sel.scrollTop, l=[...sel.querySelectorAll(filtre=='cac'?'.r':'.r:not(.cac)')];
+  let i=l.findIndex(e=>e.offsetTop+e.offsetHeight/2>haut); if(i<0)return null;
+  let n=l.filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>haut&&m<haut+sel.clientHeight}).length;
+  n=Math.max(n,5); i=Math.max(0,Math.min(i,l.length-n));      // au moins cinq spots, pour ne pas plonger sur un seul
+  const q=l.slice(i,i+n).map(e=>S[e.dataset.i]).filter((s,k,t)=>s.n!='Belharra'||t.length==1);
+  if(!q.length)return null;
+  const xs=q.map(s=>s.x),ys=q.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  const h=H-HAUT-BAS-hautFeuille(), z=Math.max(ZMIN,Math.min(13.6,Math.log2(Math.min((W-150)/(b-a||1e-9),(h-40)/(d-c||1e-9))/256)));
+  return {x:(a+b)/2,y:(c+d)/2,z};
+}
+// La feuille se tire par sa poignée et se cale sur le cran le plus proche ; un toucher passe au cran suivant.
+let tirage=null;
+$('#se-h').addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))return;fermer();tirage={y:ev.clientY,h:se.offsetHeight,d:0};se.classList.add('tire');$('#se-h').setPointerCapture(ev.pointerId)});
+$('#se-h').addEventListener('pointermove',ev=>{if(!tirage)return;tirage.d=tirage.y-ev.clientY;se.style.height=borne(tirage.h+tirage.d,80,H-HAUT-BAS)+'px'});
+const lacher=()=>{if(!tirage)return;const d=tirage.d,h=tirage.h+d;tirage=null;se.classList.remove('tire');
+  if(Math.abs(d)<8){poserCran((cran+1)%3);return}
+  const a=H-HAUT-BAS,c=[Math.max(130,a*.15),a*.5,a],p=c.map((v,i)=>[Math.abs(v-h),i]).sort((x,y)=>x[0]-y[0])[0][1];
+  poserCran(p==cran?borne(cran+Math.sign(d),0,2):p)};
+$('#se-h').addEventListener('pointerup',lacher);$('#se-h').addEventListener('pointercancel',lacher);
+// Carte serrée : les noms seuls à côté des points (la liste donne le reste). Aucun nom n'en touche un autre ni ne cache
+// un point ; celui qui n'a pas de place attend qu'on zoome. Le spot choisi passe d'abord, sur fond clair.
+const NOMMER=12; let noms=[]; const placeNom=new Map();
+function nommer(l){
+  noms=[]; const bas=H-BAS-hautFeuille()-4, rects=[], pris=(x,y,w,h)=>rects.some(r=>x<r[0]+r[2]&&r[0]<x+w&&y<r[1]+r[3]&&r[1]<y+h);
+  for(const q of l)rects.push([q.x-7,q.y-7,14,14]);
+  rects.push([W-60,HAUT,60,22]);
+  const vues=new Set([...sel.querySelectorAll('.r')].filter(e=>e.offsetTop+e.offsetHeight>sel.offsetTop+sel.scrollTop&&e.offsetTop<sel.offsetTop+sel.scrollTop+sel.clientHeight).map(e=>+e.dataset.i));
+  const rang=q=>q.s===choisi?0:garde(q.s)?1:vues.has(q.s.i)?2:q.s.zone==zoneE?3:4;
+  ct.textAlign='left';ct.textBaseline='middle';ct.lineJoin='round';
+  for(const q of [...l].sort((a,b)=>rang(a)-rang(b)||a.s.i-b.s.i)){
+    const s=q.s, c=s===choisi, nom=s.n.length>20?s.n.replace(/ \(.*\)/,''):s.n;
+    ct.font=`${c||garde(s)?800:700} ${c?15:13}px Barlow`; const w=ct.measureText(nom).width+(c?14:6), h=c?24:17;
+    const places=[]; for(const dy of [0,-17,17,-34,34])for(const dx of [1,-1])places.push([dx,dy]);
+    const avant=placeNom.get(s.i); const ordre=avant==null?places.map((_,i)=>i):[avant,...places.map((_,i)=>i).filter(i=>i!=avant)];
+    for(const i of ordre){const [cote,dy]=places[i], ecart=dy?16:10, x=cote>0?q.x+ecart:q.x-ecart-w, y=q.y+dy-h/2;
+      if(x<3||x+w>W-3||y<HAUT+2||y+h>bas||pris(x,y,w,h))continue;
+      rects.push([x,y,w,h]); placeNom.set(s.i,i); noms.push({s,x,y,w,h});
+      if(dy){ct.strokeStyle='#ffffffb0';ct.lineWidth=1.2;ct.beginPath();ct.moveTo(q.x,q.y);ct.lineTo(cote>0?x:x+w,q.y+dy);ct.stroke()}
+      if(c){ct.fillStyle='#8FD8FF';ct.beginPath();ct.roundRect?ct.roundRect(x,y,w,h,12):ct.rect(x,y,w,h);ct.fill();ct.fillStyle='#06202c';ct.fillText(nom,x+7,y+h/2+.5)}
+      else{ct.strokeStyle='#04141cd9';ct.lineWidth=3.5;ct.strokeText(nom,x+3,y+h/2+.5);ct.fillStyle=favoris.includes(s.n)?'#FFD21F':'#fff';ct.fillText(nom,x+3,y+h/2+.5)}
+      break}
+  }
+}
+// On ne réunit que les points à moins de 25 px (carte large) ; les favoris et le meilleur spot restent seuls.
+function tracerE(pt){
+  const e=ech(V.z), pres=V.z>=NOMMER; amas=[]; noms=[];
+  for(const s of S){if(masques[s.n])continue;const [x,y]=pt(s); if(x<-10||x>W+10||y<HAUT-10||y>H-BAS+10)continue;
+    const a=!pres&&!garde(s)&&amas.find(a=>!a.seul&&Math.hypot(a.x-x,a.y-y)<25);
+    if(a){a.m.push(s);const n=a.m.length;a.x+=(x-a.x)/n;a.y+=(y-a.y)/n}else amas.push({x,y,m:[s],seul:garde(s)})}
+  // un groupe ne passe pas sous un favori ou sous le meilleur spot : il s'en écarte
+  for(const a of amas)if(!a.seul&&a.m.length>1)for(const q of amas)if(q.seul){const d=Math.hypot(a.x-q.x,a.y-q.y)||1;if(d<24){a.x=q.x+(a.x-q.x)/d*24;a.y=q.y+(a.y-q.y)/d*24}}
+  ct.lineWidth=1.8;
+  for(const a of [...amas].sort((p,q)=>p.seul-q.seul)){const s=a.m[0];
+    if(a.m.length>1){ct.fillStyle='#fff';ct.strokeStyle=LIGNE[a.m.reduce((p,q)=>RANG[q.note]<RANG[p.note]?q:p).note];ct.lineWidth=4;ct.beginPath();ct.arc(a.x,a.y,12,0,7);ct.fill();ct.stroke();
+      ct.fillStyle='#06202c';ct.font='800 13px Barlow';ct.textAlign='center';ct.textBaseline='middle';ct.fillText(a.m.length,a.x,a.y+.5);continue}
+    const f=favoris.includes(s.n),m=s.n==MEILLEUR; ct.fillStyle=LIGNE[s.note];ct.strokeStyle='#fff';ct.lineWidth=1.8;ct.beginPath();
+    if(f)for(let i=0;i<10;i++){const q=i%2?5:11,g=i*Math.PI/5;ct[i?'lineTo':'moveTo'](a.x+q*Math.sin(g),a.y-q*Math.cos(g))}
+    else if(m){ct.moveTo(a.x,a.y-10);ct.lineTo(a.x+9,a.y);ct.lineTo(a.x,a.y+10);ct.lineTo(a.x-9,a.y);}
+    else ct.arc(a.x,a.y,pres?5.5:6.5,0,7);
+    ct.closePath();ct.fill();ct.stroke()}
+  // Spots cachés : seulement quand on les regarde, en rond vide et gris.
+  fantomes=[];
+  if(filtre=='cac'||(variante=='A'&&montrer&&filtre!='top'))for(const s of S){if(!masques[s.n])continue;const [x,y]=pt(s);fantomes.push({x,y,s});
+    ct.beginPath();ct.arc(x,y,7,0,7);ct.fillStyle='#06202c99';ct.fill();ct.strokeStyle='#cfdde5';ct.lineWidth=2;ct.setLineDash([3,2.500]);ct.stroke();ct.setLineDash([]);
+    if(pres){ct.font='700 12px Barlow';ct.textAlign='left';ct.textBaseline='middle';ct.strokeStyle='#04141cd9';ct.lineWidth=3.500;const w=ct.measureText(s.n).width,X=x+12+w<W-3?x+12:x-12-w;ct.strokeText(s.n,X,y);ct.fillStyle='#cfdde5';ct.fillText(s.n,X,y)}}
+  if(choisi){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=pres?2.5:3;ct.beginPath();ct.arc(x,y,pres?10:15,0,7);ct.stroke()}
+  if(pres)nommer(amas.map(a=>({x:a.x,y:a.y,s:a.m[0]})));
+  return amas.reduce((n,a)=>n+(a.y>=HAUT&&a.y<=H-BAS-hautFeuille()?a.m.length:0),0);
+}
+function toucherE(x,y){
+  const fa=fantomes.find(q=>Math.hypot(q.x-x,q.y-y)<18); if(fa){fiche(fa.s);return true}
+  let m=24,a=null;for(const q of amas){const d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;a=q}}
+  const nom=noms.find(q=>x>=q.x-3&&x<=q.x+q.w+3&&y>=q.y-4&&y<=q.y+q.h+4);
+  if(nom&&(!a||m>12))a={m:[nom.s]};
+  if(!a)return false;
+  if(a.m.length>1){const c=cadre(a.m,90,90);c.z=borne(Math.max(c.z,V.z+1.2),V.z+.5,ZMAX);c.y+=(milieu()-centreE())/ech(c.z);aller(c,550);return true}
+  const s=a.m[0]; if(s===choisi){fiche(s);return true}
+  zoneE=s.zone; if(!listeE().includes(s))$('#se-f [data-f=tous]').click(); remplirE(); choisirE(s); if(cran==0){cran=1;se.style.height=hautFeuille()+'px'}
+  const el=sel.querySelector(`.r[data-i="${s.i}"]`); if(el)sel.scrollTop=el.offsetTop-sel.offsetTop-(sel.clientHeight-el.offsetHeight)/2;
+  if(V.z<NOMMER+.5)approcher(s);
+  return true;
+}
+function suivreE(dt){
+  let bouge=false;
+  if(suivi&&cran<2&&!vol&&!doigts.size){
+    const c=vueListe();
+    if(c){const e=ech(V.z), dec=h=>(milieu()-(HAUT+H-BAS-hautFeuille())/2)/h;
+      glisse??={x:V.x,y:V.y-dec(e),z:V.z};
+      const k=calme?1:1-Math.exp(-dt/200); glisse.x+=(c.x-glisse.x)*k;glisse.y+=(c.y-glisse.y)*k;glisse.z+=(c.z-glisse.z)*k;
+      V={z:glisse.z,x:glisse.x,y:glisse.y+dec(ech(glisse.z))};
+      bouge=Math.abs(c.z-glisse.z)+Math.hypot(c.x-glisse.x,c.y-glisse.y)*ech(c.z)/100>.004}
+  }
+  if(!bouge)glisse=null;
+  if(vol?.c!=null)zoneE=vol.c;
+  else if(doigts.size||elan){const e=ech(V.z),y=V.y-(milieu()-centreE())/e;let m=1e9;for(const s of COTE){const d=Math.hypot(s.x-V.x,s.y-y);if(d<m){m=d;zoneE=s.zone}}}
+  remplirE(); return bouge;
+}
+
+/* ---------- Boucle : ne tourne que si quelque chose bouge ---------- */
+let actif=false,avant=0,vol=null,elan=null,compte={};
+function reveiller(){if(!actif){actif=true;avant=0;requestAnimationFrame(image1)}}
+function image1(t){
+  const dt=avant?Math.min(50,t-avant):16; avant=t; let b=false;
+  if(vol){vol.t0??=t; const q=Math.min(1,(t-vol.t0)/vol.d),k=q<.5?4*q**3:1-(2-2*q)**3/2,{a,b:c}=vol,z=a.z+(c.z-a.z)*k;
+    const f=Math.abs(c.z-a.z)<.01?1-k:(2**-z-2**-c.z)/(2**-a.z-2**-c.z); V={z,x:c.x+(a.x-c.x)*f,y:c.y+(a.y-c.y)*f}; b=true; if(q==1){V={...c};vol=null}}
+  else if(elan){const e=ech(V.z);V.x-=elan.x*dt/e;V.y-=elan.y*dt/e;const f=Math.exp(-dt/300);elan.x*=f;elan.y*=f;tenir(V);b=true;if(Math.hypot(elan.x,elan.y)<.02)elan=null}
+  if(DESSIN=='D'){vol=elan=null;b=suivreD(dt)}
+  if(DESSIN=='E')b=suivreE(dt)|b;
+  b=peindre(t,dt)|b; if(DESSIN!='D'&&DESSIN!='E')b=poser(dt)|b; const n=tracer(); etat(n);
+  if(b||doigts.size)requestAnimationFrame(image1); else actif=false;
+}
+function aller(c,d=650){elan=null; c=tenir({...c}); if(calme)V=c; else vol={a:{...V},b:c,d}; reveiller()}
+function zoneCourante(){let m=1e9,z;for(const s of COTE){const d=Math.hypot(s.x-V.x,s.y-V.y);if(d<m){m=d;z=s.zone}}return z}
+function etat(n){
+  if(DESSIN=='E'){const g=amas.filter(a=>a.m.length>1).length;compte={n,noms:listeE().length,grp:g,c:zoneE};
+    const t=cran==2?'Liste en plein écran':`${n} spots sur la carte, ${g} groupe${g>1?'s':''}`; if($('#etat').textContent!=t)$('#etat').textContent=t;
+    const e=$('#zone span'); if(e.textContent!=ZONES[zoneE][0])e.textContent=ZONES[zoneE][0]; return}
+  if(DESSIN=='D'){compte={n:vusD.length,noms:vusD.length,grp:0,c:vusD[0]?.zone??4};
+    const t=`${vusD.length} spots dans la liste`; if($('#etat').textContent!=t)$('#etat').textContent=t;
+    const e=$('#zone span'); if(e.textContent!=ZONES[compte.c][0])e.textContent=ZONES[compte.c][0]; return}
+  const l=[...P.values()].filter(p=>p.but&&p.vu), noms=l.filter(p=>p.n.m.length==1).length;
+  compte={n,noms,grp:l.length-noms,c:vol?.c??zoneCourante()}; const t=`Zoom ${fr(V.z)} · ${n} spot${n>1?'s':''}, ${noms} nom${noms>1?'s':''}`; if($('#etat').textContent!=t)$('#etat').textContent=t;
+  const e=$('#zone span'); if(e.textContent!=ZONES[compte.c][0])e.textContent=ZONES[compte.c][0];
+}
+
+/* ---------- Gestes ---------- */
+const carte=$('#carte'), doigts=new Map(); let base=null,trace=[],appui=null,tape=null,long=0;
+const autour=(z,px,py,v=V)=>{z=borne(z,ZMIN,ZMAX);const f=1/ech(v.z)-1/ech(z);return{z,x:v.x+(px-W/2)*f,y:v.y+(py-milieu())*f}};
+const point=()=>{const l=[...doigts.values()];return l.length<2?{x:l[0].x,y:l[0].y,d:0}:{x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2,d:Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)}};
+const reprise=()=>{base=doigts.size?{...point(),v:{...V}}:null};
+carte.addEventListener('pointerdown',ev=>{
+  if(ev.button)return; suivi=false; fermer(); if(DESSIN=='D'){toucherBande(ev.clientX,ev.clientY);return} const enVol=vol||elan; vol=elan=null; doigts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); reprise(); trace=[];
+  if(doigts.size==1){appui={x:ev.clientX,y:ev.clientY,t:ev.timeStamp,el:ev.target.closest('[data-pid]'),star:!!ev.target.closest('[data-star]')};
+    clearTimeout(long); long=setTimeout(()=>{const n=appui?.el&&P.get(appui.el.dataset.pid)?.n;if(n&&n.m.length==1){appui=null;basculer(n.m[0])}},520)}
+  else{appui=null;clearTimeout(long)} reveiller()});
+addEventListener('pointermove',ev=>{
+  const d=doigts.get(ev.pointerId); if(!d)return; d.x=ev.clientX;d.y=ev.clientY;
+  if(appui){if(Math.hypot(d.x-appui.x,d.y-appui.y)<9)return; appui=null;clearTimeout(long);reprise()}
+  const p=point(); let v={...base.v}; if(p.d&&base.d)v=autour(v.z+Math.log2(p.d/base.d),base.x,base.y,v);
+  const e=ech(v.z); v.x-=(p.x-base.x)/e; v.y-=(p.y-base.y)/e; const w={...v}; V=tenir(v);
+  if(Math.hypot(w.x-V.x,w.y-V.y)*e>1)reprise();           // au bord de la zone, le doigt repart de là
+  trace.push({t:ev.timeStamp,x:p.x,y:p.y,n:doigts.size}); if(trace.length>12)trace.shift(); reveiller()});
+const fin=ev=>{
+  if(!doigts.delete(ev.pointerId))return; clearTimeout(long); const deux=doigts.size==1; reprise();
+  if(appui&&ev.type=='pointerup'){const a=appui;appui=null; const n=a.el&&P.get(a.el.dataset.pid)?.n;
+    if(DESSIN=='E'&&toucherE(a.x,a.y)){tape=null}
+    else if(n){if(a.star&&n.m.length==1)basculer(n.m[0]);else toucher(n);tape=null}
+    else if(tape&&ev.timeStamp-tape.t<330&&Math.hypot(tape.x-a.x,tape.y-a.y)<40){tape=null;aller(autour(V.z+1,a.x,a.y),300)}
+    else tape={t:ev.timeStamp,x:a.x,y:a.y}}
+  else if(!doigts.size&&trace.length>1&&trace.every(p=>p.n==1)){const l=trace.filter(p=>ev.timeStamp-p.t<90);
+    if(l.length>1){const a=l[0],b=l.at(-1),d=Math.max(8,b.t-a.t),x=(b.x-a.x)/d,y=(b.y-a.y)/d;if(Math.hypot(x,y)>.12&&!calme)elan={x:borne(x,-3,3),y:borne(y,-3,3)}}}
+  if(deux)trace=[]; appui=null; reveiller()};
+addEventListener('pointerup',fin); addEventListener('pointercancel',fin);
+carte.addEventListener('wheel',ev=>{ev.preventDefault();if(DESSIN=='D')return;vol=elan=null;V=tenir(autour(V.z-borne(ev.deltaY*(ev.deltaMode?16:1),-160,160)*(ev.ctrlKey?.012:.0035),ev.clientX,ev.clientY));reveiller()},{passive:false});
+for(const t of ['gesturestart','gesturechange','contextmenu','dblclick'])document.addEventListener(t,ev=>{if(!ev.target.closest?.('#reglages'))ev.preventDefault()});
+carte.addEventListener('click',ev=>{const el=ev.target.closest('[data-pid]');if(el&&ev.detail===0)toucher(P.get(el.dataset.pid).n)}); // clavier
+carte.addEventListener('keydown',ev=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[ev.key],e=ech(V.z);
+  if(DESSIN=='D')return;
+  if(d)aller({z:V.z,x:V.x+d[0]*120/e,y:V.y+d[1]*120/e},200);else if('+='.includes(ev.key))aller({...V,z:V.z+.5},200);else if(ev.key=='-')aller({...V,z:V.z-.5},200)});
+
+/* ---------- Toucher une pastille ---------- */
+function toucher(n){
+  if(n.m.length>1){const c=cadre(n.m,90,50);c.z=borne(Math.max(c.z,n.z+.35),V.z+.4,ZMAX);aller(c,620);return}
+  fiche(n.m[0]);
+}
+let ouverte=null; const NOMS=['au nord','au nord-nord-est','au nord-est',"à l'est-nord-est","à l'est","à l'est-sud-est",'au sud-est','au sud-sud-est','au sud','au sud-sud-ouest','au sud-ouest',"à l'ouest-sud-ouest","à l'ouest","à l'ouest-nord-ouest",'au nord-ouest','au nord-nord-ouest'],face=d=>NOMS[Math.round(d/22.5)%16];
+function fiche(s){
+  ouverte=s; const f=$('#fiche'),c=NOTES[s.note]; f.querySelector('h2').textContent=s.n; const b=f.querySelector('.h b'); b.textContent=fr(s.h)+' m'; b.style.background=c[0]; b.style.color=c[1];
+  f.querySelector('.h span').textContent=c[2]+(masques[s.n]?', spot caché':s.n==MEILLEUR?', le meilleur spot du moment':'');
+  const o=s.o??275,v=motVent(s);
+  f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h ${fleche(s,12)} ${s.dv}, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
+  majFav(); $('#reglages').classList.remove('o'); f.classList.add('o');
+  const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(DESSIN!='D'&&DESSIN!='E'&&y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
+}
+function majFav(){const m=!!masques[ouverte.n];$('#bfav').hidden=m;$('#bcache span').textContent=m?'Réafficher ce spot':'Cacher ce spot';$('#bcache svg').innerHTML=`<path d="${m?OEIL:BARRE}"/>`;const o=favoris.includes(ouverte.n);$('#bfav').classList.toggle('o',o);$('#bfav span').textContent=o?'Retirer des favoris':'Ajouter aux favoris'}
+function fermer(){document.querySelectorAll('.tiroir').forEach(t=>t.classList.remove('o'));ouverte=null}
+document.querySelectorAll('.tiroir .x').forEach(b=>b.onclick=fermer);
+let muet; function dire(t,annuler){const d=$('#dit');d.textContent=t;d.classList.add('o');d.classList.toggle('a',!!annuler);clearTimeout(muet);
+  const oter=()=>d.classList.remove('o','a'); if(annuler){const b=document.createElement('button');b.textContent='Annuler';b.onclick=()=>{oter();annuler()};d.append(b)} muet=setTimeout(oter,annuler?6000:1900)}
+let enAttente=null;
+function cacher(s){if(favoris.includes(s.n)){fermer();enAttente=s;$('#conf h2').textContent=`Cacher ${s.n} ?`;$('#conf').classList.add('o')}else masquer(s)}
+function masquer(s){
+  const i=favoris.indexOf(s.n); masques[s.n]={fav:i>=0,i}; if(i>=0)favoris.splice(i,1); if(choisi===s)choisi=null; suivi=false; fermer(); apresCache();
+  dire(s.n+' caché',()=>{remettre(s,true)});
+}
+function remettre(s,muette){
+  const m=masques[s.n]; if(!m)return; delete masques[s.n]; suivi=false; let plein=false;
+  if(m.fav&&!favoris.includes(s.n)){if(favoris.length<5)favoris.splice(m.i,0,s.n);else plein=true}
+  apresCache(); if(!muette)dire(plein?`${s.n} réaffiché. Déjà 5 favoris`:m.fav?`${s.n} réaffiché, de nouveau favori`:`${s.n} réaffiché`);
+}
+// Le losange du meilleur spot passe au suivant si on le cache.
+function meilleur(){const l=S.filter(s=>!masques[s.n]);MEILLEUR=l.find(s=>s.n=='Les Estagnots')?.n??[...l].sort((a,b)=>RANG[a.note]-RANG[b.note]||b.h-a.h)[0]?.n}
+function apresCache(){
+  ecrire('cacher-caches',masques);ecrire('cacher-favoris',favoris); meilleur(); remplirE(); remplirZones(); remplirCaches(); remplirOu(); if(ouverte)majFav(); reveiller();
+}
+function remplirZones(){
+  const n=Object.keys(masques).length;
+  $('#zones ul').innerHTML=ZONES.map((z,i)=>{const t=S.filter(s=>s.zone==i),c=t.filter(s=>masques[s.n]).length;return `<li><button data-z="${i}"><span>${z[0]}</span><small>${nb(t.length-c,'spot')}${c?` · ${nb(c,'caché')}`:''}</small></button></li>`}).join('')
+    +(n?`<li><button data-caches><span>Spots cachés</span><small>${n}</small></button></li>`:'');
+}
+function remplirCaches(){
+  const l=S.filter(s=>masques[s.n]);
+  $('#caches ul').innerHTML=l.map(s=>`<li data-i="${s.i}"><span>${s.n}<small>${ZONES[s.zone][0]}${masques[s.n].fav?' · favori':''}</small></span><button class="re" aria-label="Réafficher ${s.n}">Réafficher</button></li>`).join('')||'<li><span>Aucun spot caché.</span></li>';
+  $('#tout').hidden=!l.length;
+}
+function voirCaches(){fermer();remplirCaches();$('#caches').classList.add('o')}
+function remplirOu(){
+  const l=S.filter(s=>!masques[s.n]&&s.n!='Belharra').sort((a,b)=>(b.n==MEILLEUR)-(a.n==MEILLEUR)||RANG[a.note]-RANG[b.note]||b.h-a.h).slice(0,5), n=Object.keys(masques).length;
+  $('#ou ol').innerHTML=l.map((s,k)=>`<li><i style="background:${NOTES[s.note][0]};color:${NOTES[s.note][1]}">${k+1}</i><span>${s.n}<small>${ZONES[s.zone][0]} · ${s.v} km/h ${fleche(s)} ${s.dv}</small></span><b>${fr(s.h)} m</b></li>`).join('');
+  $('#ou-c').hidden=!n; $('#ou-c').innerHTML=`${SVG(BARRE,16)}${nb(n,'spot')} ${n>1?'cachés, non proposés':'caché, non proposé'}<b>Voir</b>`;
+}
+$('#bcache').onclick=()=>{const s=ouverte;if(masques[s.n]){fermer();remettre(s)}else cacher(s)};
+$('#oui').onclick=()=>masquer(enAttente); $('#non').onclick=()=>fermer();
+$('#caches ul').onclick=ev=>{const b=ev.target.closest('.re');if(b)remettre(S[b.closest('li').dataset.i])};
+$('#tout').onclick=()=>{for(const s of S)if(masques[s.n])remettre(s,true);dire('Tous les spots sont réaffichés')};
+$('#boussole').onclick=()=>{fermer();remplirOu();$('#ou').classList.add('o')};
+$('#ou .x').onclick=()=>$('#ou').classList.remove('o');
+$('#ou-c').onclick=voirCaches;
+$('#var').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;variante=b.dataset.v;ecrire('cacher-variante',variante);montrer=false;filtre='tous';document.querySelectorAll('#var button').forEach(q=>q.setAttribute('aria-pressed',q===b));fermer();remplirE();reveiller()};
+function basculer(s){
+  if(favoris.includes(s.n)){favoris=favoris.filter(n=>n!=s.n);dire(s.n+' retiré des favoris')}
+  else if(favoris.length>4){dire('Déjà 5 favoris : retires-en un');return}
+  else{favoris.push(s.n);dire(s.n+' en favori')}
+  ecrire('cacher-favoris',favoris); if(DESSIN=='E')remplirE(); if(DESSIN=='D'){const t=ld.scrollTop;remplirD();ld.scrollTop=t} grouper(); for(const p of P.values())p.n={...p.n}; if(ouverte)majFav(); reveiller();
+}
+$('#bfav').onclick=()=>basculer(ouverte);
+
+/* ---------- Outil de la maquette : plein écran, pour essayer la carte comme dans l'appli ---------- */
+$('#plein').onclick=()=>{
+  // si la carte est restée au cadrage d'une zone, on la recadre sur la nouvelle hauteur
+  const c=compte.c??4, cadree=DESSIN!='D'&&Math.abs(V.z-vueZone(c).z)<.06;
+  const p=document.body.classList.toggle('plein'), b=$('#plein'); BAS=p?0:106; fermer();
+  b.setAttribute('aria-pressed',p); b.setAttribute('aria-label',p?'Quitter le plein écran':'Plein écran');
+  b.querySelector('path').setAttribute('d',p?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
+  // cache aussi les barres du téléphone quand le navigateur le permet
+  try{(p?document.documentElement.requestFullscreen?.():document.fullscreenElement&&document.exitFullscreen())?.catch(()=>{})}catch{}
+  plan=null; if(DESSIN=='E')se.style.height=hautFeuille()+'px'; if(cadree){vol=elan=null;V=tenir(vueZone(c))} else if(DESSIN!='D')tenir(V); reveiller();
+};
+
+/* ---------- Outil de la maquette : mémoriser un réglage ---------- */
+let gardes=lire('carte-reglages-v2',[]);
+const latlon=v=>[Math.atan(Math.sinh(Math.PI*(1-2*v.y)))*180/Math.PI,v.x*360-180];
+const texte=g=>`Carte des spots, réglage choisi : ${g.zone}, dessin ${g.d=='B'?'B (trait et vague)':g.d=='C'?'C (deux côtés de la côte)':g.d=='D'?'D (liste et trait de côte)':g.d=='E'?'E (points et feuille)':'A (pastilles)'}, zoom ${fr(g.z,2)}, centre ${fr(g.lat,4)} / ${fr(g.lon,4)}, ${g.km} km de côte à l'écran, ${g.n} spots visibles (${g.noms} avec leur nom, ${g.grp} groupe${g.grp>1?'s':''}), écran ${g.w} × ${g.h}.`;
+function listeReglages(){
+  $('#liste').innerHTML=gardes.map((g,i)=>`<li><div>${texte(g)}</div><span class="a"><button class="gris" data-f="copier" data-i="${i}">Copier</button><button class="gris clair" data-f="revoir" data-i="${i}">Revoir</button><button class="gris clair" data-f="oter" data-i="${i}">Supprimer</button></span></li>`).join('')||'<li>Aucun réglage mémorisé.</li>';
+}
+$('#garder').onclick=()=>{try{localStorage.removeItem('cacher-caches');localStorage.removeItem('cacher-favoris')}catch{}location.reload()};
+$('#liste').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const g=gardes[b.dataset.i];
+  if(b.dataset.f=='oter'){gardes.splice(b.dataset.i,1);ecrire('carte-reglages-v2',gardes);listeReglages()}
+  else if(b.dataset.f=='revoir'){fermer();dessiner(g.d||'A');if(g.d=='D')allerZoneD(g.c);else aller({x:g.x,y:g.y,z:g.z})}
+  else{const d=b.closest('li').querySelector('div');let ok=false;try{await navigator.clipboard.writeText(d.textContent);ok=true}catch{const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+    b.textContent=ok?'Copié':'Texte sélectionné'}};
+
+/* ---------- Départ ---------- */
+// Chaque zone s'ouvre au zoom qui la fait tenir. En B, la côte est à droite et les lignes à gauche, comme dans l'appli.
+function vueZone(i){
+  let l=S.filter(s=>s.zone==i&&s.n!='Belharra'&&!masques[s.n]); if(!l.length)l=S.filter(s=>s.zone==i&&s.n!='Belharra'); if(DESSIN=='E'){const h=2*(centreE()-HAUT),xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+    const z=Math.min(ZMAX,Math.log2(Math.min((Math.min(W,700)-56)/(b-a||1e-9),(h-36)/(d-c||1e-9))/256));return {z,x:(a+b)/2,y:(c+d)/2+(milieu()-centreE())/ech(z)}}
+  if(DESSIN=='A')return cadre(l,56,30);
+  if(DESSIN=='C'){const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),lw=Math.min(W,700);
+    const z=Math.min(ZMAX,Math.log2(Math.min(lw*.55/(b-a||1e-9),(H-HAUT-BAS-44)/(d-c||1e-9))/256));return {z,x:(a+b)/2,y:(c+d)/2}}
+  const xs=l.map(s=>s.x),ys=l.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  const z=Math.min(ZMAX,Math.log2(Math.min(70/(b-a||1e-9),(H-HAUT-BAS-60)/(d-c||1e-9))/256));
+  return {z,x:b-(Math.min(W,700)/2-14+Math.max(0,W-700)/2)/ech(z),y:(c+d)/2};
+}
+function ouvrir(i,d=750){fermer();suivi=false;if(DESSIN=='D'){allerZoneD(i);return}aller(vueZone(i),d);if(vol)vol.c=i}
+const voisine=k=>ouvrir((compte.c+k+ZONES.length)%ZONES.length);
+$('#avant').onclick=()=>voisine(-1); $('#apres').onclick=()=>voisine(1);
+$('#zone').onclick=()=>{fermer();document.querySelectorAll('#zones [data-z]').forEach(b=>b.setAttribute('aria-current',b.dataset.z==compte.c));$('#zones').classList.add('o')};
+$('#zones ul').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.z==null)voirCaches();else ouvrir(+b.dataset.z)};
+function dessiner(d){
+  if(d==DESSIN)return; const avantD=DESSIN=='D', z=compte.c??4;
+  const cadree=!avantD&&Math.abs(V.z-vueZone(z).z)<.06; DESSIN=d;
+  ld.classList.toggle('o',d=='D'); se.classList.toggle('o',d=='E'); document.body.classList.toggle('e',d=='E'); const avantE=faitE; faitE=''; if(d=='D'){remplirD();allerZoneD(z,false);bande=null} PAS=d=='B'?31:29; plan=null; ecrire('carte-dessin',d);
+  document.querySelectorAll('#dessin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d));
+  for(const p of P.values())p.el.remove(); P.clear(); grouper(); if(d=='E'){zoneE=z;cran=1;se.style.height=hautFeuille()+'px';vol=elan=null;V=tenir(vueZone(z));remplirE()} else if(avantD||avantE||cadree){vol=elan=null;V=tenir(vueZone(z))} reveiller();
+}
+function taille(){
+  const r=carte.getBoundingClientRect(); if(!r.width||!r.height)return; W=r.width;H=r.height;R=borne(devicePixelRatio||1,1,2);
+  for(const c of ['#fond','#traits']){$(c).width=W*R;$(c).height=H*R} ZMIN=cadre(COTE,40,24).z; if(DESSIN=='E')se.style.height=hautFeuille()+'px'; tenir(V); reveiller();
+}
+new ResizeObserver(taille).observe(carte);
+{const d=new Date(),j=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/ 1 /,' 1er ');$('#vent').textContent=`${j[0].toUpperCase()+j.slice(1)} · ${d.getHours()} h`}
+Promise.all(['700 13px Barlow','800 13px Barlow'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{
+  document.querySelectorAll('#var button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v==variante)); meilleur(); remplirZones(); grouper(); taille(); V=tenir(vueZone(4)); dessiner('E'); reveiller(); document.body.dataset.pret=1});
+window.maquette={get masques(){return masques},get favoris(){return favoris},get V(){return V},get P(){return P},aller,vueZone,ouvrir,dessiner,calculerC,S,get actif(){return actif},get choisi(){return choisi},get compte(){return compte}}; // pour les vérifications
+}
+</script></body></html>
