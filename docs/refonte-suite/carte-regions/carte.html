@@ -34,7 +34,7 @@ nav button{height:54px;min-width:48px;display:flex;align-items:center;justify-co
 .grp b{background:#0e6f82;color:#fff}.grp::after,.fav::after,.top::after{content:"";position:absolute;inset:0;border-radius:13px;border:1.5px solid #8FD8FF}
 .top::after{border:2px solid #fff}.top svg{margin:0 5px 0 0}
 .fav{color:#FFD21F}.fav::after{border:2px solid #FFD21F}
-#ld{position:absolute;left:0;top:92px;bottom:106px;width:74%;max-width:420px;overflow-y:auto;overscroll-behavior:contain;background:#08141c;border-right:1px solid #2f6a7a;touch-action:pan-y;display:none}
+#ld{position:absolute;left:0;top:92px;bottom:106px;width:70%;max-width:420px;overflow-y:auto;overscroll-behavior:contain;background:#08141c;border-right:1px solid #2f6a7a;touch-action:pan-y;display:none}
 #ld.o{display:block}
 #ld .zh{position:sticky;top:0;z-index:1;height:26px;padding:4px 12px;background:#0d3244;color:#8FD8FF;font-size:13px;font-weight:800}
 #ld .r{display:flex;align-items:stretch;min-height:52px;border-top:1px solid #ffffff14}
@@ -421,11 +421,11 @@ function choisirD(s,defiler){
 // Vue voulue : le bout de côte des spots affichés dans la liste, cadré dans la bande de droite.
 function vueD(){
   const h=ld.clientHeight,t=ld.scrollTop;
-  vusD=[...ld.querySelectorAll('.r')].filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>t+26&&m<t+h}).map(e=>S[e.dataset.i]);
+  vusD=[...ld.querySelectorAll('.r')].filter(e=>{const m=e.offsetTop+e.offsetHeight/2;return m>t+26&&m<t+h-4}).map(e=>S[e.dataset.i]);
   if(!vusD.length)return null;
   const l=vusD.filter(s=>s.n!='Belharra'), q=l.length?l:vusD, xs=q.map(s=>s.x),ys=q.map(s=>s.y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
   const bw=W-ld.offsetWidth;
-  return {x:(a+b)/2,y:(c+d)/2,z:Math.min(13.8,Math.log2(Math.min((bw-28)/(b-a||1e-9),(h-48)/(d-c||1e-9))/256))};
+  return {x:(a+b)/2,y:(c+d)/2,z:Math.min(13.8,Math.log2(Math.min((bw-22)/(b-a||1e-9),(h-36)/(d-c||1e-9))/256))};
 }
 function suivreD(dt){
   const c=vueD(); if(!c)return false;
@@ -440,12 +440,12 @@ function tracerD(pt){
   const forme=(x,y,pts,fond)=>{ct.beginPath();pts.forEach(([a,b],i)=>i?ct.lineTo(x+a,y+b):ct.moveTo(x+a,y+b));ct.closePath();ct.fillStyle=fond;ct.fill();ct.stroke()};
   const etoile=Array.from({length:10},(_,i)=>{const r=i%2?3.6:8.5,a=i*Math.PI/5;return [r*Math.sin(a),-r*Math.cos(a)]});
   ct.strokeStyle='#06202c';ct.lineWidth=1.2;let n=0;
-  for(const s of S){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue; n++;
+  for(const s of vusD){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue; n++;   // seulement les spots lisibles dans la liste
     ct.fillStyle='#ffffffe0';ct.beginPath();ct.arc(x,y,2.6,0,7);ct.fill();ct.stroke()}
-  for(const s of S){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue;
+  for(const s of vusD){const [x,y]=pt(s); if(y<HAUT||y>H-BAS)continue;
     if(favoris.includes(s.n))forme(x,y,etoile,'#FFD21F');
     if(s.n==MEILLEUR)forme(x,y,[[0,-8],[7,0],[0,8],[-7,0]],'#fff')}
-  if(choisi){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=2.5;ct.beginPath();ct.arc(x,y,12,0,7);ct.stroke();ct.beginPath();ct.moveTo(x-12,y);ct.lineTo(x-24,y);ct.stroke();
+  if(vusD.includes(choisi)){const [x,y]=pt(choisi);ct.strokeStyle='#8FD8FF';ct.lineWidth=2.5;ct.beginPath();ct.arc(x,y,12,0,7);ct.stroke();ct.beginPath();ct.moveTo(x-12,y);ct.lineTo(x-24,y);ct.stroke();
     if(!favoris.includes(choisi.n)&&choisi.n!=MEILLEUR){ct.fillStyle='#8FD8FF';ct.beginPath();ct.arc(x,y,4.5,0,7);ct.fill()}}
   return n;
 }
@@ -455,7 +455,7 @@ ld.onclick=ev=>{const l=ev.target.closest('.r');if(!l)return;const s=S[l.dataset
   if(ev.target.closest('.e'))basculer(s); else if(s===choisi)fiche(s); else choisirD(s)};
 // Toucher la bande : le point le plus proche, et la liste défile jusqu'à lui.
 function toucherBande(x,y){
-  const e=ech(V.z);let m=30,q=null;for(const s of S){const d=Math.hypot((s.x-V.x)*e+W/2-x,(s.y-V.y)*e+milieu()-y);if(d<m){m=d;q=s}}
+  const e=ech(V.z);let m=30,q=null;for(const s of vusD){const d=Math.hypot((s.x-V.x)*e+W/2-x,(s.y-V.y)*e+milieu()-y);if(d<m){m=d;q=s}}
   if(q)choisirD(q,true);
 }
 

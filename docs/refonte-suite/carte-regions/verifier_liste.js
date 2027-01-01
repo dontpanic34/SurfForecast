@@ -1,6 +1,6 @@
 // Vérifie le dessin D (liste et trait de côte). Usage : node verifier_liste.js page.html dossier_captures
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),err=[];const out=process.argv[3];
-for(const [w,h] of [[390,780],[360,640]]){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));
+for(const [w,h] of [[412,608],[390,780],[360,640]]){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:true,hasTouch:true,offline:true}),p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()=='error'&&err.push(m.text()));
 await p.goto('file://'+process.argv[2]);await p.waitForSelector('body[data-pret]');await p.tap('[data-d=D]');const calme=async()=>{await p.waitForTimeout(900);await p.waitForFunction(()=>!maquette.actif)};
 for(let z=0;z<7;z++){await p.evaluate(z=>maquette.ouvrir(z),z);await calme();await p.screenshot({path:`${out}/D${w}-${z}.png`});console.log(w,z,await p.textContent('#zone'),await p.textContent('#etat'),'zoom',await p.evaluate(()=>maquette.V.z.toFixed(2)),await p.evaluate(()=>[...document.querySelectorAll('#ld .r .n>span>span')].filter(e=>e.scrollWidth>e.clientWidth+1).length),'coupés',await p.evaluate(()=>{const d=document.querySelector('#dessin');return d.scrollWidth-d.clientWidth}))}
  // gestes : toucher une ligne, second toucher = fiche, toucher un point, étoile

@@ -27,5 +27,5 @@ pastille préfère rester où elle était ; si sa place change beaucoup, elle r�
 
 ## Dessin D
 Liste continue du nord au sud (environ 3/4 de la largeur) avec un titre par zone ; à droite, la carte cadre le bout de côte
-des spots affichés. Losange : meilleur spot ; étoile : favori ; anneau : spot choisi. Toucher une ligne allume son point,
+des spots affichés, avec les points de ces spots seulement. Losange : meilleur spot ; étoile : favori ; anneau : spot choisi. Toucher une ligne allume son point,
 un second toucher ouvre la fiche ; toucher un point fait défiler la liste.
