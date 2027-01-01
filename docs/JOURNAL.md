@@ -1005,3 +1005,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : houle en tempête corrigée (claude/refonte) ; revue des sessions de la nuit une par une avec le propriétaire.
 - Maquette, E : mer unie peinte par-dessus les photos IGN (contours tirés du trait de côte IGN, `mer.py`), plus de raccords au large ; noms collés à leur point, sans traits ; photo élargie à terre (plus de flou à droite). Captures des sept zones, large et zoomé, dans Chromium. Rien dans l'appli.
 - Maquette, E : cadrage serré plus près ; noms collés au point, petit trait en dernier recours, aucun nom masqué (vérifié en touchant chacun des spots, dans Chromium).
+- 1er janvier : taille au bord partout codée (claude/refonte, 77c1b43) ; reportée dans PASSATION.
