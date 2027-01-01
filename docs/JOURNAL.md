@@ -1007,3 +1007,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - Maquette, E : cadrage serré plus près ; noms collés au point, petit trait en dernier recours, aucun nom masqué (vérifié en touchant chacun des spots, dans Chromium).
 - 1er janvier : taille au bord partout codée (claude/refonte, 77c1b43) ; reportée dans PASSATION.
 - 1er janvier : « Où surfer » et le choix du spot (mode E) validés ; deux sessions codent sur claude/refonte.
+- 1er janvier : favoris en haut, conditions de maintenant au lieu de ce soir (codé sur claude/refonte).
