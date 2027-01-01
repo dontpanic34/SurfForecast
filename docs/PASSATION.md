@@ -162,3 +162,5 @@ Envoyer à la session todo list (`session_01Rm26fysCQKfYwT7fDaH7du`) ce qu'il de
 
 Le SDK Android n'est pas fourni : il faut le réinstaller, puis
 `bash gradlew --max-workers=2 --console=plain --continue :app:compileReleaseKotlin :shared:testAndroidHostTest :shared:compileKotlinWasmJs`
+
+- 1er janvier 2027 : houle en tempête corrigée sur claude/refonte (7d08458d, OffshoreSea.kt : passage progressif de la houle seule à la mer totale) ; pas en APK, pas vu à l'écran. « Taille au bord partout, large seulement sur la vue » : décidé, en cours de code sur claude/refonte.
