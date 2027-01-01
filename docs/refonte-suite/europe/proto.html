@@ -47,9 +47,11 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #row.eu #tools{position:absolute;right:0;bottom:50px}
 #row.eu #mode{margin-left:auto}
 #speed{font-size:14px;font-weight:800;width:30px;height:34px;flex:none;margin:0 -4px}
-#worth{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;text-align:left;width:100%}
-#worth small{display:block;font-size:13px;font-weight:700;color:#2BD47A}
-#worth strong{font-size:19px}
+#worth{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;text-align:left;width:100%}
+#worth span{display:flex;align-items:baseline;gap:8px}
+#worth small{font-size:13px;font-weight:700;color:#9fb0bb}
+#worth strong{font-size:15px}
+#ref{align-self:flex-start;font-size:11px;font-weight:700;color:#FFD21F;background:#06202ccc;border:1px dashed #FFD21F88;border-radius:8px;padding:3px 8px}
 #time{display:flex;flex-direction:column;gap:8px;padding:8px}
 #head{display:flex;align-items:center;gap:10px}
 #play{width:34px;height:34px;border-radius:17px;border:1px solid #4fb8cc!important;flex:none}
@@ -67,7 +69,7 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 <button id="legbtn" class="panel">Légende</button><div id="legend"></div>
 <div id="bottom">
 <div id="row"><div id="tools"></div><div id="mode"><div id="modes" class="panel"></div><button id="modebtn" class="panel" aria-haspopup="true"></button></div></div>
-<button id="worth" class="panel"></button>
+<button id="ref"></button><button id="worth" class="panel"></button>
 <div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div id="when"></div></div><div id="days"></div></div>
 </div>
 <div id="sheet"></div>
@@ -194,7 +196,7 @@ g.font="800 13.5px X";let nx=rx,ny=ly+5;if(rx-g.measureText(s[0]).width<6){nx=x-
 const ranking=t=>SPOTS.map(s=>({s,c:cond(s,t)})).filter(o=>o.s[5]==country()).sort((a,b)=>b.c.stars-a.c.stars||b.c.h-a.c.h);
 function nearest(){let best,bd=1e9;for(const s of SPOTS){const d=(wx(s[2])-view.x)**2+(wy(s[1])-view.y)**2;if(d<bd){bd=d;best=s}}return best}
 const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in CENTERS){const c=CENTERS[n],d=(wx(c[1])-view.x)**2+(wy(c[0])-view.y)**2;if(d<bd){bd=d;k=n}}return k};
-let last=performance.now(),uiKey="";
+let last=performance.now(),uiKey="",avecRef=false;
 const step=()=>view.z<5.6?1:view.z<7.3?2:view.z<8.6?3:4;
 // acces direct a un niveau : 0 Atlantique, 1 Europe, 2 pays, 3 zone, 4 secteur
 function zoomTo(n){$("sheet").style.display="none";if(n==0)return OCEAN();if(n==1)return HOME();
@@ -208,7 +210,10 @@ $("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible"
 [...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
 $("when").textContent=DAYS[day]+" · "+hr+" h";
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
-const w=$("worth");w.style.display=lv==1?"flex":"none";if(lv==1){const b=ranking(t)[0],good=b.c.stars>=3.5;w.innerHTML=`<span><small style="color:${good?"#2BD47A":"#9fb0bb"}">${good?"Ça vaut le déplacement":"Pas la peine de bouger"}</small><strong>${b.s[0]}</strong></span><span style="font-size:19px;font-weight:800">${fr(b.c.stars)} <span style="color:#FFD21F">★</span> <span style="color:#9fb0bb;margin-left:8px">›</span></span>`}
+const w=$("worth");w.style.display=lv==1?"flex":"none";$("ref").style.display=lv==1?"block":"none";$("ref").textContent=avecRef?"Maquette : spot de référence Montalivet (toucher pour retirer)":"Maquette : aucun spot choisi (toucher pour essayer avec Montalivet)";
+if(lv==1){const l=ranking(t),b=l[0],r=avecRef&&l.find(o=>o.s[0]=="Montalivet"),go=r&&b.c.stars>=3&&b.c.stars-r.c.stars>=1.5,o=r&&!go?r:b;
+const titre=r?(go?"Ça vaut le déplacement":"Reste à"):"Meilleur en "+country()+" :";
+w.innerHTML=`<span><small style="color:${go?"#2BD47A":"#9fb0bb"}">${titre}</small><strong>${o.s[0]}</strong></span><span style="font-size:15px;font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span> <span style="color:#9fb0bb">›</span></span>`}
 if($("sheet").style.display=="block")sheet()}
 function rangee(){const eu=level()==0;$("row").classList.toggle("eu",eu);$("legbtn").style.display=eu&&!legOuverte?"block":"none";$("legend").style.display=eu&&legOuverte?"flex":"none"}
 function sheet(){const t=day*24+hour,l=ranking(t).slice(0,5),b=l[0],el=$("sheet");el.style.display="block";
@@ -233,6 +238,7 @@ const CENTERS={France:[46,-2.7,6.7],Espagne:[40.2,-5.3,6],Portugal:[39.3,-9.3,6.
 $("back").onclick=()=>{$("sheet").style.display="none";if(level()==2){const c=CENTERS[country()];fly(wx(c[1]),wy(c[0]),c[2])}else if(level()==1)HOME();else OCEAN()};
 $("close").onclick=()=>{$("sheet").style.display="none";HOME()};
 $("worth").onclick=sheet;
+$("ref").onclick=()=>{avecRef=!avecRef;uiKey="";ui()};
 $("play").onclick=()=>{playing=!playing};
 $("speed").onclick=()=>{speed=speed==4?1:speed*2;$("speed").textContent=speed+"x"};
 for(const k in MODES){const b=document.createElement("button");b.textContent=MODES[k].name;b.dataset.m=k;b.onclick=()=>{mode=k;$("modes").style.display="none";legend()};$("modes").appendChild(b)}
