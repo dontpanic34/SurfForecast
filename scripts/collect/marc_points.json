@@ -1,0 +1,29 @@
+{
+ "source": "Ifremer / LOPS, projet MARC (ex-Previmer), WAVEWATCH III, Licence Ouverte ; numéros des nœuds les plus proches des bouées (moins de 1 km). Corse : hors des mailles à 200 m.",
+ "jeux": {
+  "MARC-MANCHEGASCOGNENORD-WW3_NORGAS_UG-FOR_FULL_TIME_SERIE": {
+   "03302": 4151,
+   "06403": 1428,
+   "06402": 1668,
+   "02911": 47039,
+   "02922": 51351,
+   "05602": 30256,
+   "04403": 31223,
+   "08505": 25408,
+   "08504": 23423,
+   "01705": 11875,
+   "08002": 84468,
+   "05008": 72355,
+   "07609": 77764
+  },
+  "MARC-MENOR-WW3_MENOR_UG-FOR_FULL_TIME_SERIE": {
+   "03001": 15492,
+   "03404": 49713,
+   "01305": 37273,
+   "01102": 14277,
+   "08302": 18334,
+   "01101": 49308,
+   "06601": 35813
+  }
+ }
+}

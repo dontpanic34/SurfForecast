@@ -2,7 +2,7 @@ name: Collecte des prévisions et des bouées
 
 # Relève, quatre fois par jour, les prévisions de chaque modèle et la mesure des bouées, pour comparer ensuite le prévu et le réel.
 # Les relevés sont rangés dans la branche `data` (data/runs/AAAA-MM-JJ/HHZ.json.gz), à part du code.
-# Sources : Météo-France / Shom (WW3 côtier), Copernicus Marine (IBI), Open-Meteo (CC BY 4.0), Candhis, Cerema (Etalab 2.0) et les stations Météo-France (licence ouverte, clé dans le secret METEOFRANCE_API_KEY).
+# Sources : NOAA (GEFS-Wave), Ifremer (MARC, WW3, Licence Ouverte), Météo-France / Shom (WW3 côtier), Copernicus Marine (IBI), Open-Meteo (CC BY 4.0), Candhis, Cerema (Etalab 2.0) et les stations Météo-France (licence ouverte, clé dans le secret METEOFRANCE_API_KEY).
 #
 # GitHub retarde souvent les tâches planifiées (jusqu'à 7 h) et en saute : avec 4 horaires, il n'y avait que 1 à 4 relevés par jour.
 # On se présente donc toutes les 2 heures, et après la carte de houle ; l'étape « garde » ne laisse passer qu'un relevé par quart de journée (0-6 h, 6-12 h, 12-18 h, 18-24 h UTC).
@@ -59,6 +59,15 @@ jobs:
       - name: Relever
         if: steps.garde.outputs.faire == 'oui'
         run: python3 scripts/collect/collect.py ../data-wt/data
+
+      - name: Ajouter GEFS (NOAA) et MARC (Ifremer, ex-Previmer) aux bouées
+        if: steps.garde.outputs.faire == 'oui'
+        # Complète le relevé qui vient d'être écrit ; un échec ici laisse le reste intact.
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          pip install -q numpy eccodes
+          python3 scripts/collect/modeles_plus.py ../data-wt/data
 
       - name: Relever le vent annoncé aux stations Météo-France
         if: steps.garde.outputs.faire == 'oui'
