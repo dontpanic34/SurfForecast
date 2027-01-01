@@ -56,7 +56,7 @@ nav button{height:54px;min-width:48px;display:flex;align-items:center;justify-co
 #se-l .r.ch{background:#12455a}
 #se-l .r>i{flex:none;width:4px;margin:7px 0 7px 8px;border-radius:2px}
 #se-l .n{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:4px 0 4px 10px;text-align:left;font-weight:700;font-size:14.5px}
-#se-l .n svg{color:#fff}#se-l .n .et{color:#FFD21F;fill:currentColor}#se-l .n em{font-style:normal;color:#9fb0bb;font-weight:500;font-size:13px;white-space:nowrap}#se-l .n em b{color:#fff;font-weight:800;font-size:14.5px}
+#se-l .n svg{color:#fff}.vf{vertical-align:-1px;margin:0 1px}#se-l .n .et{color:#FFD21F;fill:currentColor}#se-l .n em{font-style:normal;color:#9fb0bb;font-weight:500;font-size:13px;white-space:nowrap}#se-l .n em b{color:#fff;font-weight:800;font-size:14.5px}
 #se-l .c{flex:none;width:44px;display:grid;place-items:center;color:#9fb0bb}
 #se-l p{margin:14px;color:#9fb0bb;font-size:14px}
 body.e #ign{bottom:auto;top:98px}
@@ -138,13 +138,21 @@ const S=JSON.parse($('#spots').textContent).map((s,i)=>{
   const r=Math.sin(s.lat*Math.PI/180);
   return {...s,i,h,note,v:0,zone:ZONES.findIndex(z=>z[1](s)),x:(s.lon+180)/360,y:.5-Math.log((1+r)/(1-r))/4/Math.PI};
 }).sort((a,b)=>a.y-b.y);
+const nu=n=>n.replace(/\s*\([^)]*\)/g,''); S.forEach(s=>s.n=nu(s.n));
 const ABR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
 S.forEach((s,i)=>{s.i=i; s.v=Math.round(11+3.4*Math.sin(i*.23)+1.8*Math.sin(i*1.7));
-  s.vd=Math.round(90+34*Math.sin(i*.14)+14*Math.sin(i*.9)); s.dv=ABR[Math.round(s.vd/22.5)%16]});
+  s.vd=Math.round(90+34*Math.sin(i*.14)+14*Math.sin(i*.9));
+  // Sud Pays basque : même vent d'est partout, pour que seule l'orientation de chaque plage change la couleur de la flèche.
+  if(s.zone==6)s.vd=90; s.dv=ABR[Math.round(s.vd/22.5)%16]});
 // Un nom trop long perd sa parenthèse sur la carte ; la fiche garde le nom entier.
 const court=n=>n.length>26?n.replace(/ \(.*\)/,''):n;
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let favoris=lire('carte-favoris',['Montalivet','La Gravière','La Côte des Basques']).filter(n=>S.some(s=>s.n==n));
+let favoris=lire('carte-favoris',['Montalivet','La Gravière','La Côte des Basques']).map(n=>n.replace(/\s*\([^)]*\)/g,'')).filter(n=>S.some(s=>s.n==n));
+// Écart à l'offshore du spot : 45° au plus jaune, 100° au plus orange, au-delà selon la force (moins de 8, 15 au plus).
+const ecartTerre=s=>{const dir=Math.round(s.vd/22.5)%16*22.5;return Math.abs((dir-((s.o??270)+180)+900)%360-180)};
+const couleurFleche=s=>{const d=ecartTerre(s);return d<=45?'#FDD835':d<=100?'#FF9800':s.v<8?'#FDD835':s.v<=15?'#FF9800':'#E53935'};
+const motVent=s=>{const d=ecartTerre(s);return d<=22.5?'offshore':d<=45?'side-off':d<=100?'vent de travers':d<=157.5?'side-on':'onshore'};
+const fleche=(s,t=11)=>`<svg class="vf" width="${t}" height="${t}" viewBox="0 0 24 24" role="img" aria-label="${motVent(s)}"><path d="M2 3L23 12L2 21L7 12Z" fill="${couleurFleche(s)}" transform="rotate(${s.vd+90} 12 12)"/></svg>`;
 const garde=s=>s.n==MEILLEUR||favoris.includes(s.n);   // toujours visibles, jamais avalés par un groupe
 
 /* ---------- Vue ---------- */
@@ -496,7 +504,7 @@ function remplirE(force){
   const k=zoneE+filtre+favoris.join(); if(!force&&k==faitE)return; const meme=faitE.startsWith(zoneE+filtre),t=sel.scrollTop; faitE=k;
   $('#se-s').textContent='Dans le secteur '+ZONES[zoneE][0].replace(/^Le /,'du ');
   sel.innerHTML=listeE().map(s=>{const f=favoris.includes(s.n),m=s.n==MEILLEUR;
-    return `<div class="r${s===choisi?' ch':''}" data-i="${s.i}"><i style="background:${LIGNE[s.note]}" title="${NOTES[s.note][2]}"></i><button class="n" aria-label="${s.n}, ${fr(s.h)} m, ${NOTES[s.note][2]}${f?', favori':''}">${f?`<svg class="t et" width="14" height="14" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg>`:''}${m?SVG(COUPE,14):''}<span>${s.n}</span><em>· <b>${fr(s.h)} m</b></em><em>· ${s.v} km/h ${s.dv}</em></button><button class="c" aria-label="Fiche : ${s.n}">${SVG('M9 5l7 7-7 7',16)}</button></div>`}).join('')||`<p>Aucun favori dans ce secteur.</p>`;
+    return `<div class="r${s===choisi?' ch':''}" data-i="${s.i}"><i style="background:${LIGNE[s.note]}" title="${NOTES[s.note][2]}"></i><button class="n" aria-label="${s.n}, ${fr(s.h)} m, ${NOTES[s.note][2]}${f?', favori':''}">${f?`<svg class="t et" width="14" height="14" viewBox="0 0 24 24"><path d="${ETOILE}"/></svg>`:''}${m?SVG(COUPE,14):''}<span>${s.n}</span><em>· <b>${fr(s.h)} m</b></em><em>· ${s.v} km/h ${fleche(s)} ${s.dv}</em></button><button class="c" aria-label="Fiche : ${s.n}">${SVG('M9 5l7 7-7 7',16)}</button></div>`}).join('')||`<p>Aucun favori dans ce secteur.</p>`;
   sel.scrollTop=meme?t:0;
 }
 function poserCran(c,recadrer=true){cran=c;se.style.height=hautFeuille()+'px';if(recadrer&&c<2)aller(vueZone(zoneE),350);reveiller()}
@@ -680,8 +688,8 @@ let ouverte=null; const NOMS=['au nord','au nord-nord-est','au nord-est',"à l'e
 function fiche(s){
   ouverte=s; const f=$('#fiche'),c=NOTES[s.note]; f.querySelector('h2').textContent=s.n; const b=f.querySelector('.h b'); b.textContent=fr(s.h)+' m'; b.style.background=c[0]; b.style.color=c[1];
   f.querySelector('.h span').textContent=c[2]+(s.n==MEILLEUR?', le meilleur spot du moment':'');
-  const o=s.o??275,a=Math.abs((s.vd-o+540)%360-180),v=a>135?'offshore':a>100?'side-off':a>80?'vent de travers':a>45?'side-on':'onshore';
-  f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h ${s.dv}, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
+  const o=s.o??275,v=motVent(s);
+  f.querySelector('dl').innerHTML=`<dt>Houle</dt><dd>${fr(s.h*.86)} m, 12 s, ONO 290°</dd><dt>Vent</dt><dd>${s.v} km/h ${fleche(s,12)} ${s.dv}, ${v}</dd><dt>Marée</dt><dd>montante, haute à 12 h 40</dd><dt>Plage</dt><dd>face ${face(o)} (${o}°)</dd>`;
   majFav(); $('#reglages').classList.remove('o'); f.classList.add('o');
   const y=(s.y-V.y)*ech(V.z)+milieu(),lim=H-f.offsetHeight-30; if(DESSIN!='D'&&DESSIN!='E'&&y>lim)aller({...V,y:V.y+(y-lim+20)/ech(V.z)},350);
 }

@@ -995,3 +995,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : ajouté à la liste : visites guidées du choix du spot, de la vue et de « Où surfer ».
 - Maquette, E : boutons dans l'ordre Tous, Top, Favoris, qui portent sur le secteur affiché, nommé au-dessus (« Dans le secteur Sud-Landes ») ; une ligne dit quand le secteur n'a pas de favori. Vérifié dans Chromium.
 - 1er janvier : décidé : pas de parenthèses dans les noms affichés. Maquette d'abord.
+- Maquette, E : flèche du vent devant la direction, comme dans l'appli (couleurs de `windFeelColor`, orientation réelle de chaque spot) ; en Sud Pays basque le vent inventé est le même partout, pour que seule l'orientation change la couleur. Plus aucune parenthèse dans les noms affichés. Vérifié dans Chromium. Rien dans l'appli.
