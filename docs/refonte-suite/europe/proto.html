@@ -34,9 +34,11 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #row>*{pointer-events:auto}
 #tools{display:flex;flex-direction:column;gap:8px}
 #tools button{width:42px;height:42px;border-radius:21px;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
-#modes{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:4px}
-#modes button{width:52px;height:44px;border-radius:12px;background:#0a1c2ae6;border:1px solid #2a5566;font-size:10.5px;font-weight:700;color:#9fb0bb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-#modes button.on{background:#0e6f82;border-color:#8FD8FF;color:#fff}
+#choix{position:relative;flex:none}
+#modebtn,#modes button{width:50px;height:46px;border-radius:12px;background:#0a1c2af5;border:1px solid #2a5566;font-size:10px;font-weight:700;color:#9fb0bb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#modebtn{background:#0e6f82;border-color:#8FD8FF;color:#fff}
+#modes{position:absolute;right:0;bottom:calc(100% + 14px);display:none;flex-direction:column;gap:4px}
+#modes button.on{display:none}
 #legbtn{position:absolute;left:0;top:64px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 5px;font-size:12px;font-weight:700;border-radius:10px 0 0 10px}
 #legend{position:absolute;left:8px;top:64px;display:none;flex-direction:column;align-items:flex-start;gap:3px;font-size:11px;font-weight:800;text-shadow:0 1px 3px #000,0 0 4px #000}
 #legend button{width:28px;height:24px;border-radius:8px;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
@@ -44,10 +46,9 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #legend i{width:7px;border-radius:4px;border:1px solid #ffffff55}
 #legend .n{display:flex;flex-direction:column}
 #legend .n span{height:17px;line-height:17px}
-#zoom{display:flex;justify-content:center;align-items:center;gap:7px;height:46px;pointer-events:none}
-#bottom>#zoom{pointer-events:none}
-#zoom button{pointer-events:auto;width:36px;height:36px;border-radius:50%;background:#0a1c2ae6;border:1px solid #2a5566;color:#8c9ea9;font-size:12px;font-weight:700}
-#zoom button.on{width:46px;height:46px;font-size:15px;font-weight:800;color:#fff;background:#0e6f82;border:2px solid #8FD8FF}
+#zoom{flex:1;display:flex;justify-content:center;align-items:center;gap:3px}
+#zoom button{flex:none;width:30px;height:30px;border-radius:50%;background:#102a3a;border:1px solid #2a5566;color:#8c9ea9;font-size:10.5px;font-weight:700}
+#zoom button.on{width:38px;height:38px;font-size:13px;font-weight:800;color:#fff;background:#0e6f82;border:2px solid #8FD8FF}
 #speed{font-size:14px;font-weight:800;width:30px;height:34px;flex:none;margin:0 -4px}
 #worth{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;text-align:left;width:100%}
 #worth span{display:flex;align-items:baseline;gap:8px}
@@ -55,9 +56,8 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #worth strong{font-size:15px}
 #ref{align-self:flex-start;font-size:11px;font-weight:700;color:#FFD21F;background:#06202ccc;border:1px dashed #FFD21F88;border-radius:8px;padding:3px 8px}
 #time{display:flex;flex-direction:column;gap:8px;padding:8px}
-#head{display:flex;align-items:center;gap:10px}
+#head{display:flex;align-items:center;gap:7px}
 #play{width:34px;height:34px;border-radius:17px;border:1px solid #4fb8cc!important;flex:none}
-#when{flex:1;font-size:15px;font-weight:800;color:#8FD8FF;text-align:center;padding-right:66px}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow:auto;background:#0a1c2a;border-top:1px solid #4fb8cc;border-radius:18px 18px 0 0;padding:8px 12px 16px;display:none}
 #sheet header{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:6px 2px}
 .r{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid #ffffff14;width:100%;text-align:left}
@@ -69,10 +69,8 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 <div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><span id="droite"><button id="loupe" aria-label="Rechercher"></button><button id="close" aria-label="Revenir à l'Europe">✕</button></span></div></div>
 <button id="legbtn" class="panel">Légende</button><div id="legend"></div>
 <div id="bottom">
-<div id="modes" role="group" aria-label="Carte affichée"></div>
 <button id="ref"></button><button id="worth" class="panel"></button>
-<div id="zoom" role="group" aria-label="Zoom"></div>
-<div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div id="when"></div></div><div id="days"></div></div>
+<div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div id="zoom" role="group" aria-label="Zoom"></div><div id="choix"><div id="modes" role="group" aria-label="Carte affichée"></div><button id="modebtn" aria-haspopup="true"></button></div></div><div id="days"></div></div>
 </div>
 <div id="sheet"></div>
 </div>
@@ -138,7 +136,8 @@ function tone(v){const{stops:s,rgb:c}=MODES[mode];let i=0;while(i<s.length-1&&v>
 function legend(vis){if(!vis)vues="";const m=MODES[mode],v=vis&&vis.length?vis:m.stops.map((_,i)=>i),a=Math.min(...v),b=Math.max(...v),
 idx=[];for(let i=b;i>=a;i--)idx.push(i);const n=idx.length;
 $("legend").innerHTML=`<button aria-label="Cacher la légende" onclick="voirLegende(false)"><svg width=13 height=13 viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="barre"><i style="background:linear-gradient(${n>1?idx.map((i,k)=>"#"+m.cols[i]+" "+((k+.5)/n*100)+"%").join():"#"+m.cols[a]+",#"+m.cols[a]})"></i><div class="n">${idx.map(i=>`<span>${String(m.stops[i]).replace(".",",")}</span>`).join("")}</div></div><span>${m.unit}</span>`;
-[...$("modes").children].forEach(b=>b.classList.toggle("on",b.dataset.m==mode))}
+[...$("modes").children].forEach(b=>b.classList.toggle("on",b.dataset.m==mode));
+const actif=[...$("modes").children].find(b=>b.dataset.m==mode);if(actif)$("modebtn").innerHTML=actif.innerHTML}
 function cond(s,t){const face=s[3],d=DATA.s[s[0]],i=Math.max(0,Math.min(NT-1,Math.round(t))),h=d[0][i]??0,w=Math.round(d[1][i]),wd=Math.round(d[2][i]),
 off=Math.abs(((wd-face+540)%360)-180)/180;
 let stars=4.8-Math.abs(h-1.6)*1.3-(w/11)*(1-off*.9);stars=Math.round(Math.max(1,Math.min(5,stars))*2)/2;
@@ -163,17 +162,10 @@ const scale=()=>256*2**view.z;
 const toScreen=(lat,lon)=>[(wx(lon)-view.x)*scale()+W/2,(wy(lat)-view.y)*scale()+H/2];
 const level=()=>view.z<5.8?0:view.z<8.6?1:2;
 function drawTiles(z){const n=2**z,s=scale()/n;for(const t of imgs[z]){const px=(t.x/n-view.x)*scale()+W/2,py=(t.y/n-view.y)*scale()+H/2;if(px>W||py>H||px+s<0||py+s<0||!t.i.complete)continue;g.drawImage(t.i,px,py,s+.7,s+.7)}}
-const parts=[];for(let i=0;i<170;i++)parts.push({lat:24+Math.random()*34,lon:-30+Math.random()*30,age:Math.random()*90});
-function drawSwell(t,alpha,dt){const cell=5,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell);small.width=gw;small.height=gh;const s=small.getContext("2d"),d=s.createImageData(gw,gh);
+function drawSwell(t,alpha){const cell=5,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell);small.width=gw;small.height=gh;const s=small.getContext("2d"),d=s.createImageData(gw,gh);
 for(let y=0;y<gh;y++){const lat=latOf(view.y+(y*cell-H/2)/scale());for(let x=0;x<gw;x++){const lon=lonOf(view.x+(x*cell-W/2)/scale()),c=tone(MODES[mode].val(lat,lon,t)),k=(y*gw+x)*4,hors=atl()&&lat<ATL.lats[0];d.data[k]=c[0];d.data[k+1]=c[1];d.data[k+2]=c[2];d.data[k+3]=hors?0:240}}s.putImageData(d,0,0);
 sw.width=W;sw.height=H;const q=sw.getContext("2d");q.imageSmoothingEnabled=true;q.drawImage(small,0,0,gw*cell,gh*cell);
 q.globalCompositeOperation="destination-in";const Z=atl()?3:5,M=MASKS[Z],n=2**Z;q.drawImage(M.canvas,(M.x0/n-view.x)*scale()+W/2,(M.y0/n-view.y)*scale()+H/2,M.mw/256/n*scale(),M.mh/256/n*scale());
-// traits de houle
-q.globalCompositeOperation="source-atop";q.lineCap="round";q.lineWidth=1.4;
-for(const p of parts){const wind=mode=="vent",A=atl(),v=wind?MODES.vent.val(p.lat,p.lon,t):A?ocean(AH,swell,p.lat,p.lon,t):swell(p.lat,p.lon,t),an=wind?(A?Math.atan2(-atlS(AWV,p.lat,p.lon,t),atlS(AWU,p.lat,p.lon,t)):Math.atan2(-sample(WV,p.lat,p.lon,t),sample(WU,p.lat,p.lon,t))):A?Math.atan2(-atlS(AV,p.lat,p.lon,t),atlS(AU,p.lat,p.lon,t)):heading(p.lat,p.lon,t),sp=(wind?v:(A?atlS(AP,p.lat,p.lon,t)*1.6:sample(PG,p.lat,p.lon,t)*3))*(playing?1.6:1)*dt;p.age+=dt*30;
-let[x,y]=toScreen(p.lat,p.lon);x+=Math.cos(an)*sp;y+=Math.sin(an)*sp;p.lon=lonOf(view.x+(x-W/2)/scale());p.lat=latOf(view.y+(y-H/2)/scale());
-if(p.age>90||x<-20||y<-20||x>W+20||y>H+20){p.age=Math.random()*20;p.lon=lonOf(view.x+(Math.random()-.5)*W/scale());p.lat=latOf(view.y+(Math.random()-.5)*H/scale());continue}
-const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos(an),cy=Math.sin(an);q.strokeStyle=`rgba(255,255,255,${a})`;q.beginPath();if(wind){const n=4+Math.min(v,60)/5;q.moveTo(x-cx*n,y-cy*n);q.lineTo(x,y)}else{q.moveTo(x-cy*l,y+cx*l);q.quadraticCurveTo(x+cx*l*.55,y+cy*l*.55,x+cy*l,y-cx*l)}q.stroke()}
 g.globalAlpha=alpha;g.drawImage(sw,0,0);g.globalAlpha=1}
 function text(t,x,y,size,weight,color,align){g.font=`${weight} ${size}px X`;g.textAlign=align||"left";g.lineWidth=3.5;g.strokeStyle="#06202ccc";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=color||"#fff";g.fillText(t,x,y);return g.measureText(t).width}
 const WAVE=new Path2D("M0 0 C14 0 20 -18 34 -19 C42 -20 48 -14 45 -9 C43 -13 36 -13 36 -8 C36 -3 41 0 48 0");
@@ -182,8 +174,8 @@ let pris=[];
 const touche=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const libre=r=>r[0]>=3&&r[2]<=W-3&&!pris.some(q=>touche(r,q));
 function obstacles(){const app=$("app").getBoundingClientRect(),vu=id=>{const e=$(id);if(getComputedStyle(e).display=="none")return null;const r=e.getBoundingClientRect();return[r.left-app.left-3,r.top-app.top-3,r.right-app.left+3,r.bottom-app.top+3]};
-pris=[[0,0,W,66],...["modes","legend","legbtn","ref","worth","zoom","time"].map(vu).filter(Boolean)]}
-const basCarte=()=>Math.min(...["ref","worth","zoom","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
+pris=[[0,0,W,66],...["modes","legend","legbtn","ref","worth","time"].map(vu).filter(Boolean)]}
+const basCarte=()=>Math.min(...["ref","worth","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
 const PH=17,HS=25,F=(w,s)=>`${w} ${s}px X`;
 function largeur(parts){let w=9;for(const p of parts){g.font=F(p[1],10.5);w+=p[0]==null?8:g.measureText(p[0]).width}return Math.ceil(w)}
 // parties : [texte, graisse, couleur] ; texte null = repère bleu, "→" dessiné avec l'angle donné
@@ -239,7 +231,6 @@ function ui(){const niveau=atl()?0:step();[...$("zoom").children].forEach((b,i)=
 const key=[lv,title,day,hr,playing,niveau].join();if(key==uiKey)return;uiKey=key;
 $("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";
 [...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
-$("when").textContent=DAYS[day]+" · "+hr+" h";
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
 const w=$("worth");w.style.display=lv==1?"flex":"none";$("ref").style.display=lv==1?"block":"none";$("ref").textContent=avecRef?"Maquette : retirer Montalivet":"Maquette : essayer avec Montalivet";
 if(lv==1){const l=ranking(t),b=l[0],r=avecRef&&l.find(o=>o.s[0]=="Montalivet"),go=r&&b.c.stars>=3&&b.c.stars-r.c.stars>=1.5,o=r&&!go?r:b;
@@ -258,7 +249,7 @@ $("days").children[day].style.setProperty("--p",hour/24*100+"%");
 if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.to;view.z=a.z+(b.z-a.z)*e;
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.6)drawTiles(3);if(view.z>=4.2)drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
-const a=Math.max(0,Math.min(1,(6-view.z)/.5));if(a>0)drawSwell(t,a,dt);
+const a=Math.max(0,Math.min(1,(6-view.z)/.5));if(a>0)drawSwell(t,a);
 ui();rangee();hits=[];caches=[];obstacles();if(lv)drawSpots(t,lv);else if(!atl()){reperes(t);zones(t)}window.__pose={pris,caches};
 if(!lv&&legOuverte&&tick++%12==0)couleursVisibles(t);
 requestAnimationFrame(frame)}
@@ -266,8 +257,8 @@ function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
 // cadre les latitudes nord..sud entre le haut (titre, choix de carte) et les barres du bas
 function cadre(lon,nord,sud,zmax,zmin,bas){const haut=118,h=H-bas-haut,d=wy(sud)-wy(nord),z=Math.max(zmin,Math.min(zmax,Math.log2(h/(d*256))));
 return fly(wx(lon),(wy(nord)+wy(sud))/2+(H/2-haut-h/2)/(256*2**z),z)}
-const HOME=()=>cadre(-9,47.84,30.54,4.6,4.25,184);
-function pays(n){const c=CENTERS[n],l=SPOTS.filter(s=>s[5]==n&&s[4]==1).map(s=>s[1]);cadre(c[1],Math.max(...l),Math.min(...l),c[2],5.85,n=="France"?262:250)}
+const HOME=()=>cadre(-9,47.84,30.54,4.6,4.25,132);
+function pays(n){const c=CENTERS[n],l=SPOTS.filter(s=>s[5]==n&&s[4]==1).map(s=>s[1]);cadre(c[1],Math.max(...l),Math.min(...l),c[2],5.85,n=="France"?212:200)}
 const OCEAN=()=>fly(wx(-37),wy(35),2.85);
 const CENTERS={France:[46,-2.7,6.7],Espagne:[40.2,-5.3,6],Portugal:[39.3,-9.3,6.7],Maroc:[32.5,-8.4,6.3]};
 $("back").onclick=()=>{$("sheet").style.display="none";if(level()==2)pays(country());else if(level()==1)HOME();else OCEAN()};
@@ -277,7 +268,8 @@ $("ref").onclick=()=>{avecRef=!avecRef;uiKey="";ui()};
 $("play").onclick=()=>{playing=!playing};
 $("speed").onclick=()=>{speed=speed==4?1:speed*2;$("speed").textContent=speed+"x"};
 const ICONES={houle:'<path d="M3 15c3 0 4-7 9-7 3 0 4 2 3 4-1-1-3-1-3 1s2 3 4 3h5"/><path d="M3 19h18"/>',periode:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',vent:'<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/>'};
-for(const k in MODES){const b=document.createElement("button");b.innerHTML=`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg>${MODES[k].name}`;b.dataset.m=k;b.onclick=()=>{mode=k;legend()};$("modes").appendChild(b)}
+for(const k in MODES){const b=document.createElement("button");b.innerHTML=`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg>${MODES[k].name}`;b.dataset.m=k;b.onclick=()=>{mode=k;$("modes").style.display="none";legend()};$("modes").appendChild(b)}
+$("modebtn").onclick=()=>{const m=$("modes");m.style.display=m.style.display=="flex"?"none":"flex"};
 legend();
 $("legbtn").onclick=()=>voirLegende(true);
 DAYS.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML=`<u></u><s></s><span>${d}</span><b style="left:25%">6 h</b><b style="left:50%">12 h</b><b style="left:75%">18 h</b>`;if(i>4)b.className="far";$("days").appendChild(b)});
@@ -295,7 +287,7 @@ const pts=new Map;let moved=0,pinch=null;
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function zoomAt(px,py,z){z=Math.max(2.85,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
 function clamp(){view.x=Math.max(wx(atl()?-55:-20),Math.min(wx(6),view.x));view.y=Math.max(wy(56),Math.min(wy(28),view.y))}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display="none"};
 cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const old=pts.get(e.pointerId),p=rel(e);pts.set(e.pointerId,p);
 if(pts.size==1){const dx=p[0]-old[0],dy=p[1]-old[1];moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/scale();view.y-=dy/scale();clamp()}
 else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;moved=99;if(pinch){view.x-=(mx-pinch.mx)/scale();view.y-=(my-pinch.my)/scale();zoomAt(mx,my,view.z+Math.log2(d/pinch.d))}pinch={d,mx,my}}};

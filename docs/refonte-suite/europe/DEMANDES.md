@@ -44,3 +44,4 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - Aucune étiquette coupée ni superposée, vérifié à 390 × 780 et 360 × 640. À x3 et x4, les points glissent un peu le long de la côte pour tenir sans traits. Vues x1 et x2 recadrées selon la hauteur de l'écran.
 - Disparus : dessins de vague colorés selon la qualité, vent sous chaque spot à x4 (visible en mode Vent), bouton « Houle » en bas, loupe en bas.
 - Pastilles jugées trop grosses : réduites et rendues plus transparentes (1er janvier, à valider).
+- 1er janvier : retirés les traits animés dans l'eau et le texte « Ven 1 · 10 h » ; zooms et choix Houle / Période / Vent (replié, s'ouvre vers le haut) rentrés dans la barre du bas (demandé par le propriétaire, fait dans la maquette, à valider).
