@@ -191,15 +191,7 @@ class SurfController(
         prefs.putBoolean("onboarding_v2_done", true)
     }
 
-    // Visite guidée de la vue Classique et astuces du journal : une seule fois.
-    var showHomeTour by mutableStateOf(!prefs.getBoolean("coach_home_v2_done", false))
-        private set
-
-    fun dismissHomeTour() {
-        showHomeTour = false
-        prefs.putBoolean("coach_home_v2_done", true)
-    }
-
+    // Astuces du journal : une seule fois.
     var showJournalTips by mutableStateOf(!prefs.getBoolean("coach_journal_v1_done", false))
         private set
 

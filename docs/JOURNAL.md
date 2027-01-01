@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Petites bulles refaites : légende des couleurs, trait et curseur (1er janvier 2027)
+- Vue Nouveau : un trait part de la légende et pose un curseur sur le liseré de la houle. Vue Classique : la visite en trois bulles disparaît, remplacée par la même bulle, curseur sur le trait de couleur du jour. Carte d'un secteur : icônes « Top » et « Favori », puis la légende.
+- Ce qui disparaît en plus : les bulles « Étoiles et couleurs », « Régler, plier, déplacer » et « Noter une session » de la vue Classique (`CoachMarks.kt` ne garde que les astuces du journal).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Vu sur la version web à 412 px (sombre, clair, très grand texte), vent et ciel simulés. Pas vu : téléphone, lecteur d'écran.
+
 ## « Où surfer ? » : vraie houle et heure du relevé (1er janvier 2027)
 - La tâche « Carte de houle » tourne sur `main` (quatre fois par jour) ; l'appli lit la branche `carte`. L'exemple embarqué et son script sont retirés.
 - Au-dessus des boutons : « Update : 9h47 » (« hier » devant si le relevé date de la veille).

@@ -97,9 +97,6 @@ fun MainScreen(
     }
     val today = nowLocalDateTime().date
 
-    // Positions à l'écran des éléments éclairés par la visite guidée (vue Classique).
-    val coachTargets = remember { mutableStateMapOf<String, androidx.compose.ui.geometry.Rect>() }
-
     val uiState by viewModel.uiState.collectAsState()
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
     var showSpotDialog by remember { mutableStateOf(false) }
@@ -731,7 +728,7 @@ fun MainScreen(
                                           Row(verticalAlignment = Alignment.CenterVertically) {
                                             // Simple : plus de menu en bas, le journal est ici.
                                             if (SkyGraphSettings.simpleView) Box(
-                                                modifier = Modifier.coachTarget("add", coachTargets).clip(RoundedCornerShape(10.dp))
+                                                modifier = Modifier.clip(RoundedCornerShape(10.dp))
                                                     .clickable { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } }.padding(horizontal = 7.dp, vertical = 5.dp)
                                             ) { SettingsIcon(SettingsIcons.Journal, topInk, 20.dp) }
                                             Column(
@@ -744,7 +741,7 @@ fun MainScreen(
                                             }
                                             if (SkyGraphSettings.simpleView) {
                                                 Box(
-                                                    modifier = Modifier.coachTarget("settings", coachTargets).clip(RoundedCornerShape(10.dp))
+                                                    modifier = Modifier.clip(RoundedCornerShape(10.dp))
                                                         .clickable { preferencesStartPage = null; showPreferencesDialog = true }.padding(horizontal = 7.dp, vertical = 5.dp)
                                                 ) { SettingsIcon(SettingsIcons.Gear, topInk, 20.dp) }
                                             }
@@ -946,7 +943,6 @@ fun MainScreen(
                                                 CamRail(
                                                     dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
                                                         nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
-                                                    coachTargets = coachTargets,
                                                     onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
                                                     onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
                                                     onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
@@ -984,7 +980,6 @@ fun MainScreen(
                                             onSurfaceColor = onSurfaceColor,
                                             idealSwellDirection = idealSwellDirection,
                                             surferLevel = viewModel.surferLevel,
-                                            coachTargets = coachTargets,
                                             onOpenWeatherDetail = { navScope.launch { mainListState.scrollToItem(0); showWeatherDetail = true } }
                                         )
                                         }
@@ -1060,8 +1055,7 @@ fun MainScreen(
                                 hasWebcam = SurfWebcamHelper.hasCamera(state.spotName),
                                 onWebcam = { if (SurfWebcamHelper.hasCamera(state.spotName)) openLiveCam(state.spotName) else showNoWebcam = true },
                                 onSatellite = { showSatellite = true },
-                                onModels = { showModels = true },
-                                coachTargets = coachTargets
+                                onModels = { showModels = true }
                             )
                         }
                     }
@@ -1095,32 +1089,17 @@ fun MainScreen(
                 )
             )
         }
-        // Vue Nouveau : une seule petite bulle près de la semaine. Vue Classique : sa visite guidée, à la première venue.
+        // Une seule petite bulle par affichage : la légende des couleurs, reliée à ce qu'elle explique.
+        val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding &&
+            !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
+            !showSatellite && !showLiveCam && !showModels
         if (SkyGraphSettings.simpleView) {
-            PageHint(
-                PageHints.NOUVEAU, "Les couleurs suivent ton niveau.",
-                // Au-dessus de la bande colorée des heures, qui borde la semaine.
-                gap = 66.dp,
-                ready = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding && SkyGraphSettings.simpleTab == "day" &&
-                    !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
-                    !showSatellite && !showLiveCam && !showModels
-            )
-        } else if (viewModel.showHomeTour && !viewModel.showOnboarding) {
-            CoachMarkOverlay(
-                steps = listOf(
-                    CoachStep(
-                        "weekCard", "Étoiles et couleurs",
-                        "Les étoiles sont les mêmes pour tous. Les segments suivent ton profil. Touche le ⚙ d'un encart : réglages et explications."
-                    ),
-                    CoachStep(
-                        "cardHeader", "Régler, plier, déplacer",
-                        "Le ⚙ d'un encart ouvre ses réglages et ses explications. Le chevron le plie ou le déplie. Garde le doigt appuyé sur son titre pour le déplacer."
-                    ),
-                    CoachStep("add", "Noter une session", "Appuie sur le + pour noter une session en dix secondes : l'appli garde les conditions. Retrouve-les ensuite dans l'onglet Journal.")
-                ),
-                targets = coachTargets,
-                onFinish = { viewModel.dismissHomeTour() }
-            )
+            PageHint(PageHints.NOUVEAU, ready = hintReady && SkyGraphSettings.simpleTab == "day", pointer = true) { ColorLegend() }
+        } else {
+            PageHint(PageHints.CLASSIQUE, ready = hintReady, pointer = true) {
+                ColorLegend()
+                HintText("★ : les mêmes pour tous")
+            }
         }
     }
 }
@@ -1296,7 +1275,6 @@ fun DynamicCardsSection(
     idealSwellDirection: Int?,
     surferLevel: String,
     currentHour: Int = nowLocalDateTime().hour,
-    coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>? = null,
     onOpenWeatherDetail: (() -> Unit)? = null,
     listState: androidx.compose.foundation.lazy.LazyListState? = null,
     selectedHourState: androidx.compose.runtime.MutableState<HourlyUiModel?>,
@@ -1454,7 +1432,6 @@ fun DynamicCardsSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onGloballyPositioned { cardCoords[cardKey] = it }
-                    .then(if (coachTargets != null && cardKey == orderedKeys.firstOrNull { it != "weekly" }) Modifier.coachTarget("cardHeader", coachTargets) else Modifier)
                     .then(dragMod)
                     .zIndex(if (isDragging) 1f else 0f)
                     .offset { IntOffset(0, (if (isDragging) dragOffsetY else 0f).roundToInt()) }
@@ -1495,7 +1472,7 @@ fun DynamicCardsSection(
                                 isCollapsed = isCollapsed,
                                 onToggleCollapse = { viewModel.toggleCardCollapsed(cardKey) },
                                 dragHandleModifier = Modifier,
-                                modifier = if (coachTargets != null) Modifier.fillMaxWidth().coachTarget("weekCard", coachTargets) else Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth(),
                                 toleranceLabel = null
                             )
                             // Simple, page Semaine : « Où surfer cette semaine ? » sous la semaine (il n'y a pas de webcam, il y a la place).
@@ -1635,7 +1612,7 @@ fun DynamicCardsSection(
                         ProfileNudgeCard(
                             onOpen = onOpenProfile,
                             onLater = { viewModel.hideProfileNudge() },
-                            modifier = (if (coachTargets != null) Modifier.coachTarget("bestSlot", coachTargets) else Modifier).padding(horizontal = 6.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp)
                         )
                     }
                     if (cardKey == afterKey) afterTimeline()
@@ -1660,7 +1637,6 @@ private fun BottomNavBar(
     onWebcam: () -> Unit,
     onSatellite: (() -> Unit)? = null,
     onModels: (() -> Unit)? = null,
-    coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.surface, modifier = Modifier.fillMaxWidth()) {
@@ -1697,16 +1673,16 @@ private fun BottomNavBar(
                 // Le « + » : une nouvelle session.
                 Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     Box(
-                        modifier = Modifier.coachTarget("add", coachTargets).size(42.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onAddSession),
+                        modifier = Modifier.size(42.dp).clip(CircleShape).background(colors.primary).clickable(onClick = onAddSession),
                         contentAlignment = Alignment.Center
                     ) { Text("+", fontSize = 26.sp, color = colors.onPrimary, fontWeight = FontWeight.Light) }
                 }
                 // « Modèles » : ce que dit chaque modèle, à l'heure qu'on veut (bouton fixe, demandé le 14 décembre).
                 if (onModels != null) Item(tr("Modèles"), false, onModels) { ModelsIcon(color = colors.onSurface, modifier = Modifier.size(20.dp)) }
-                Item(tr("Journal"), false, onJournal, Modifier.coachTarget("journal", coachTargets)) {
+                Item(tr("Journal"), false, onJournal) {
                     JournalIcon(color = colors.onSurface, modifier = Modifier.size(20.dp))
                 }
-                Item(tr("Réglages"), false, onSettings, Modifier.coachTarget("settings", coachTargets)) {
+                Item(tr("Réglages"), false, onSettings) {
                     Icon(imageVector = SurfIcons.Settings, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(20.dp))
                 }
             }

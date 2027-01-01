@@ -198,7 +198,8 @@ fun WeeklyForecastCard(
                                     ) {
                                         val stars = dailyStars[index]
                                         if (stars == null) {
-                                            Text("Gros jour", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = ScoreBand.TOO_BIG.color(), maxLines = 1)
+                                            Text("Gros jour", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = ScoreBand.TOO_BIG.color(), maxLines = 1,
+                                                modifier = if (index == 0) Modifier.hintAnchor(PageHints.CLASSIQUE) else Modifier)
                                         } else {
                                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                 // Une seule étoile avec la note (3,5), puis le libellé en une ligne, puis une barre par créneau.
@@ -211,7 +212,8 @@ fun WeeklyForecastCard(
                                                 val bars = dailyBands.getOrNull(index).orEmpty()
                                                 if (bars.isNotEmpty()) {
                                                     Row(
-                                                        modifier = Modifier.padding(top = 1.dp).fillMaxWidth(0.72f),
+                                                        modifier = Modifier.padding(top = 1.dp).fillMaxWidth(0.72f)
+                                                            .then(if (index == 0) Modifier.hintAnchor(PageHints.CLASSIQUE) else Modifier),
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                                                     ) {
                                                         bars.forEach { b ->

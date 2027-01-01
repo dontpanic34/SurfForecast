@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.sp
 /** La colonne de boutons : à droite de la webcam, ou posée sur la scène quand il n'y a pas de webcam. */
 @Composable
 internal fun CamRail(
-    dot: Boolean, coachTargets: MutableMap<String, androidx.compose.ui.geometry.Rect>?,
+    dot: Boolean,
     onSettings: () -> Unit, onWhere: () -> Unit, onJournal: () -> Unit, onTheme: () -> Unit
 ) {
     val ink = Color.White
@@ -46,7 +46,7 @@ internal fun CamRail(
                 icon()
                 Text(label, fontSize = 8.5.sp, lineHeight = 11.sp, fontWeight = FontWeight.SemiBold, color = ink, maxLines = 1, softWrap = false)
             }
-        button(tr("Réglages"), if (coachTargets != null) Modifier.coachTarget("settings", coachTargets) else Modifier, onSettings) {
+        button(tr("Réglages"), Modifier, onSettings) {
             SettingsIcon(SettingsIcons.Gear, ink, ICON)
         }
         button(tr("Où surfer"), Modifier, onWhere) {
@@ -55,7 +55,7 @@ internal fun CamRail(
                 if (dot) Box(modifier = Modifier.align(Alignment.TopStart).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
             }
         }
-        button(tr("Carnet"), if (coachTargets != null) Modifier.coachTarget("add", coachTargets) else Modifier, onJournal) {
+        button(tr("Carnet"), Modifier, onJournal) {
             SettingsIcon(SettingsIcons.Journal, ink, ICON)
         }
         button(tr("Thème"), Modifier, onTheme) {

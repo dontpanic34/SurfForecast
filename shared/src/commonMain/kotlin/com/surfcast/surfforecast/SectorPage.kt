@@ -352,9 +352,12 @@ internal fun SectorPage(
 
         // La petite bulle de la page, une seule fois : carte et notes du secteur là, rien d'ouvert par-dessus.
         PageHint(
-            PageHints.SECTEUR, "Losange : le meilleur. Étoile : ton favori. Les couleurs suivent ton niveau.",
+            PageHints.SECTEUR,
             ready = map.view != null && page.sector.spots.any { spotNow(it.name) != null } && !page.menu && page.card == null && page.detent < 2
-        )
+        ) {
+            SpotMarkLegend()
+            ColorLegend()
+        }
     }
 }
 
