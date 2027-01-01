@@ -64,8 +64,7 @@ class MainActivity : ComponentActivity() {
                         context = applicationContext,
                         spotName = success.spotName,
                         forecast = success.hourlyForecast,
-                        allTideExtrema = tides.rawByDate,
-                        windUnit = prefs.getString("wind_unit", "kmh") ?: "kmh"
+                        tides = tides.dailyByDate
                     )
                 },
                 inlineCam = { spot, onFull, mod -> InlineSpotCam(spot, onFull, mod) },

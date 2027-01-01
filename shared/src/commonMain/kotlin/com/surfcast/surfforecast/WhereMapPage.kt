@@ -306,10 +306,25 @@ private fun MapLegend(s: WhereMapState) {
 @Composable
 private fun BoxScope.MapBottom(s: WhereMapState, images: MapImages, spotsFailed: Boolean, onOpenSpot: (String) -> Unit) {
     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PlayControls(s)
         MapNotes(s, images, spotsFailed)
         if (s.view.level == 2 && s.touched == null) CountryCard(s)
         s.touched?.let { TouchedCard(s, it, images, onOpenSpot) }
         TimePanel(s)
+    }
+}
+
+/** Sur la carte, juste au-dessus de l'heure du relevé : lecture ou pause, et la vitesse (x1, x2, x4) en pastille. */
+@Composable
+private fun PlayControls(s: WhereMapState) {
+    Row(Modifier.mapPanel(s, "lecture"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        RoundButton(if (s.playing) PauseIcon else PlayIcon, tr("Lecture"), 42.dp, 17.dp, Refonte.Accent,
+            Modifier.clip(CircleShape).background(Color(0xD60A202E)).border(1.dp, Color(0xFF4FB8CC), CircleShape)) { s.playing = !s.playing }
+        Box(
+            Modifier.height(42.dp).widthIn(min = 52.dp).clip(RoundedCornerShape(50)).background(Color(0xD60A202E)).border(1.dp, Color(0xFF4FB8CC), RoundedCornerShape(50))
+                .clickable(onClickLabel = tr("Vitesse de lecture")) { s.speed = if (s.speed == 4) 1 else s.speed * 2 }.padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center
+        ) { Text("x${s.speed}", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1) }
     }
 }
 
@@ -406,15 +421,11 @@ private fun TouchedCard(s: WhereMapState, touched: Touched, images: MapImages, o
     }
 }
 
-/** La barre du bas : lecture, vitesse, maintenant, zooms, ce que montre la carte, puis les jours et l'heure. */
+/** La barre du bas : maintenant, zooms, ce que montre la carte, puis les jours et l'heure. */
 @Composable
 private fun TimePanel(s: WhereMapState) {
     Column(Modifier.fillMaxWidth().mapPanel(s, "temps").panelLook().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            RoundButton(if (s.playing) PauseIcon else PlayIcon, tr("Lecture"), 36.dp, 16.dp, Refonte.Accent, Modifier.border(1.dp, Color(0xFF4FB8CC), CircleShape)) { s.playing = !s.playing }
-            Box(Modifier.size(30.dp, 36.dp).clickable(onClickLabel = tr("Vitesse de lecture")) { s.speed = if (s.speed == 4) 1 else s.speed * 2 }, contentAlignment = Alignment.Center) {
-                Text("${s.speed}x", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-            }
             RoundButton(NowIcon, tr("Revenir à maintenant"), 36.dp, 17.dp, if (s.isNow) Color(0xFF56707D) else Refonte.Accent, Modifier.border(1.dp, PANEL_EDGE, CircleShape)) { s.goNow() }
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
                 listOf("x0,5", "x1", "x2", "x3").forEachIndexed { i, t ->

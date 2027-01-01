@@ -181,6 +181,10 @@ fun DailyTimelineCard(
         val cells = remember(curveHours, sun) { buildTimeCells(curveHours, sun, tight = true) }
         val town = seaTown(shoreSpotName.orEmpty())
         val coef = tides?.coefficient?.takeIf { !tides.abroad }
+        // Les vraies marées des jours suivants (pas une estimation), et le coefficient du jour de la prochaine : comme le widget.
+        val series = remember(dailyTides, selectedDate) { tideSeries(dailyTides, selectedDate) }
+        val bandCoef = nextTides(series, hour.rawTime.hour.toFloat()).firstOrNull()
+            ?.let { dailyTides[tideDay(selectedDate, it)] }?.let { info -> info.coefficient?.takeIf { !info.abroad } }
         val json = remember(curveHours, sun, idealSwellDirection, tideCurve.size, shoreSpotName, coef) {
             seaDayJson(seaDayKey(shoreSpotName.orEmpty(), selectedDate), curveHours, hour.rawTime.hour, sunrise, sunset, idealSwellDirection, tideCurve, town, coef)
         }
@@ -200,13 +204,13 @@ fun DailyTimelineCard(
             Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Day3DPhraseCard(
                     hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, motivationLabel != null, onMotivationSelect,
-                    onModels = { showVoices = true }
+                    onModels = { showVoices = true }, buoy = buoy
                 )
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,
                     best = bestWindow(curveHours.map { it.rawTime.hour }, ratings.map { conditionBand(it) }, sunrise, sunset),
                     windUnit = windUnit, beachFacing = idealSwellDirection, surferLevel = surferLevel, sunrise = sunrise, sunset = sunset,
-                    spotName = shoreSpotName.orEmpty(), tides = tideMarks(dayTides, 0f, 24f), coef = coef,
+                    spotName = shoreSpotName.orEmpty(), tides = series, coef = bandCoef,
                     approxTide = tides?.let { it.estimated || it.abroad } == true, buoy = buoy,
                     sceneDp = sizes.scene, mapSite = mapSite
                 )

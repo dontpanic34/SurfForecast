@@ -156,7 +156,7 @@ private fun Modifier.seaGestures(minZoom: Float, camera: Boolean): Modifier = po
                 if (turning == true) { Scene3D.cap -= a; Sea3DHost.turn(a) }
                 else if (turning == false && z > 0f && z != 1f) {
                     Scene3D.zoom = (max(Scene3D.zoom, minZoom) + ln(z) / LN2 * 0.9f).coerceIn(minZoom, 2f); Sea3DHost.zoom(Scene3D.zoom)
-                    if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = Scene3D.SKY_TURN
                 }
                 ev.changes.forEach { it.consume() }
                 continue
@@ -182,7 +182,7 @@ private const val LN2 = 0.6931472f
 /** La carte au-dessus de la 3D : Motivation, la météo de l'heure ; la phrase dans la couleur de la note ; la houle et le vent en mots, le soleil. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit, onModels: () -> Unit) {
+internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String, beachFacing: Int?, showMotivation: Boolean, onMotivationSelect: (Int) -> Unit, onModels: () -> Unit, buoy: BuoyReading? = null) {
     val phrase = remember(hourly, band, why, beachFacing) { scenePhrase(hourly, band, why, beachFacing, hourly.rawTime.date.toEpochDays().toInt()) }
     val t = sceneTones()
     val shape = RoundedCornerShape(14.dp)
@@ -216,7 +216,18 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
                 }
             }
         }
-        Phrase(tr(phrase.feel), tr(phrase.detail), band)
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // La bouée la plus proche, en bas à droite : ce que la mer mesure en ce moment.
+            Box(Modifier.weight(1f)) { Phrase(tr(phrase.feel), tr(phrase.detail), band, lines = if (buoy != null) 2 else 1) }
+            if (buoy != null) {
+                val (name, values) = buoyCorner(buoy, kotlin.time.Clock.System.now())
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(name, fontSize = 10.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold, color = if (t.light) t.grey else Color(0xFF8FD8FF), maxLines = 1,
+                        overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 130.dp))
+                    Text(values, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.ExtraBold, color = t.ink, maxLines = 1, softWrap = false)
+                }
+            }
+        }
     }
 }
 
@@ -238,11 +249,11 @@ private fun ModelsPill(spread: Double, t: SceneTones, onClick: () -> Unit) {
 
 /** La phrase dans la couleur de la note, et son détail. */
 @Composable
-private fun Phrase(feel: String, detail: String, band: ScoreBand) {
+private fun Phrase(feel: String, detail: String, band: ScoreBand, lines: Int = 1) {
     val base = androidx.compose.material3.LocalTextStyle.current
     val t = sceneTones()
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text(feel, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(feel, maxLines = lines, overflow = TextOverflow.Ellipsis,
             style = base.merge(TextStyle(color = t.bandText(band), fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.ExtraBold)))
         Text(detail, maxLines = 1, overflow = TextOverflow.Ellipsis,
             style = base.merge(TextStyle(color = if (t.light) t.grey else Color(0xFFB9C8D2), fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium)))
@@ -324,7 +335,7 @@ internal fun Day3DScene(
                 ScenePill(tr(listOf("Vue large", "Vue Dune", "Vue Bord")[max(Scene3D.zoom, minZoom).roundToInt()])) {
                     val now = max(Scene3D.zoom, minZoom).roundToInt()
                     Scene3D.zoom = if (now >= 2) minZoom else now + 1f
-                    if (Scene3D.zoom > 0.5f) Scene3D.cap = 0f
+                    if (Scene3D.zoom > 0.5f) Scene3D.cap = Scene3D.SKY_TURN
                     Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
                 }
             }

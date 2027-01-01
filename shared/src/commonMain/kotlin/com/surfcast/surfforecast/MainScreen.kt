@@ -1423,8 +1423,6 @@ fun DynamicCardsSection(
                     val h = if (!Scene3D.active) natural
                         else if (Scene3D.camDp > 0f) min(Scene3D.camDp.dp, max(Scene3D.MIN_CAM.dp, screen * 0.28f))
                         else min(natural, max(84.dp, screen * 0.165f))
-                    val buoy = viewModel.buoyReading
-                    SideEffect { InlineCamHost.buoy = if (Scene3D.active) buoy else null }
                     // La languette des outils se loge à sa droite.
                     Box(modifier = Modifier.fillMaxWidth().padding(end = if (Scene3D.active) TOOL_TAB_ROOM.dp else 0.dp)) {
                             SideEffect { InlineCamHost.topInset = 0f }

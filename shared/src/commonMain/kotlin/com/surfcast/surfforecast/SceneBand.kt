@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,13 +63,13 @@ internal fun SceneBand(
         ) {
             val rule: @Composable () -> Unit = { Box(Modifier.width(1.dp).fillMaxHeight().background(if (t.light) t.border else Color(0xFF2B4655))) }
             Column(
-                modifier = Modifier.weight(1f).clickable { settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) },
+                modifier = Modifier.weight(1f).fillMaxHeight().clickable { settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) },
                 horizontalAlignment = Alignment.CenterHorizontally
             ) { BandWind(hourly, windUnit, beachFacing, surferLevel, t, k) }
             rule()
-            Column(modifier = Modifier.weight(1.5f).clickable(onClick = onSwell), horizontalAlignment = Alignment.CenterHorizontally) { BandSwell(hourly, t, k) }
+            Column(modifier = Modifier.weight(1.5f).fillMaxHeight().clickable(onClick = onSwell), horizontalAlignment = Alignment.CenterHorizontally) { BandSwell(hourly, t, k) }
             rule()
-            Column(modifier = Modifier.weight(1.14f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(modifier = Modifier.weight(1.14f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
                 BandTide(tides, hourly.rawTime.hour.toFloat(), coef, approxTide, t, k)
             }
         }
@@ -98,6 +99,13 @@ private fun BandArrow(size: Dp, color: Color, angle: Float) = Canvas(Modifier.si
     }
 }
 
+/** La dernière ligne des trois colonnes (rafales, large, marées suivantes) : même hauteur, sur la même ligne. */
+@Composable
+private fun BottomLine(k: Float, content: @Composable RowScope.() -> Unit) = Row(
+    modifier = Modifier.padding(top = 2.dp).height((14 * k * LocalDensity.current.fontScale).dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp), content = content
+)
+
 @Composable
 private fun ColumnScope.BandWind(hourly: HourlyUiModel, windUnit: String, beachFacing: Int?, surferLevel: String, t: SceneTones, k: Float) {
     val dir = SurfUnitsHelper.formatCardinalFr(hourly.windDirectionStr)
@@ -105,6 +113,8 @@ private fun ColumnScope.BandWind(hourly: HourlyUiModel, windUnit: String, beachF
     val unit = SurfUnitsHelper.getWindUnitSymbol(windUnit)
     val value = SurfUnitsHelper.formatWindValue(windFeelKmh(hourly), windUnit)
     Title(tr("Vent"), t, k)
+    // La valeur du vent au milieu de la hauteur libre, au-dessus des rafales.
+    Spacer(Modifier.weight(1f))
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         BandArrow((17 * k).dp, t.wind(feel), (SurfUnitsHelper.cardinalToDegrees(dir) + 180f) % 360f)
         BandText(value, if (value.length > 2) 20f else 23f, k, t.ink, FontWeight.ExtraBold, line = 22f)
@@ -113,22 +123,12 @@ private fun ColumnScope.BandWind(hourly: HourlyUiModel, windUnit: String, beachF
             BandText(dir, 10.5f, k, t.grey, line = 11f)
         }
     }
-    if (hourly.windGustKmh > hourly.windSpeedKmh) BandText(
-        tr("rafales").replaceFirstChar { it.uppercase() } + " " + SurfUnitsHelper.formatWindValue(hourly.windGustKmh, windUnit) + " " + unit,
-        11f, k, t.grey, line = 14f, modifier = Modifier.padding(top = 2.dp)
-    )
-}
-
-/** « 1,8 m · 10 s », la flèche, puis la direction et les degrés l'un sous l'autre. */
-@Composable
-private fun SwellLine(height: String, period: Double, dir: Float, size: Float, color: Color, k: Float) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        BandText("$height m · ${period.roundToInt()} s", size, k, color, FontWeight.ExtraBold)
-        BandArrow((size * 0.85f * k).dp, color, (dir + 180f) % 360f)
-        Column {
-            BandText(rose16(dir), 9.5f, k, color, FontWeight.ExtraBold, line = 10f)
-            BandText("${dir.roundToInt()}°", 9.5f, k, color, FontWeight.ExtraBold, line = 10f)
-        }
+    Spacer(Modifier.weight(1f))
+    BottomLine(k) {
+        if (hourly.windGustKmh > hourly.windSpeedKmh) BandText(
+            tr("rafales").replaceFirstChar { it.uppercase() } + " " + SurfUnitsHelper.formatWindValue(hourly.windGustKmh, windUnit) + " " + unit,
+            11f, k, t.grey, line = 14f
+        )
     }
 }
 
@@ -136,13 +136,36 @@ private fun SwellLine(height: String, period: Double, dir: Float, size: Float, c
 private fun ColumnScope.BandSwell(hourly: HourlyUiModel, t: SceneTones, k: Float) {
     val one = { v: Double -> formatDecimal(v, 1).replace('.', ',') }
     val shore = hourly.shoreHeight
+    val dir = hourly.waveDirection
     Title(if (shore != null) tr("Au bord") else tr("Houle"), t, k)
-    SwellLine(if (shore != null) hourly.approxMark() + one(shore) else one(hourly.waveHeight), hourly.wavePeriod, hourly.waveDirection, 17.5f, t.ink, k)
-    BandText((if (shore != null) tr("Large") + " " + one(hourly.waveHeight) + " m · " else "") + "${hourly.energyKj} kJ", 11f, k, t.grey, line = 14f)
+    // « 1,8 m · 10 s » et l'énergie à côté, sur une ligne.
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        BandText((if (shore != null) hourly.approxMark() + one(shore) else one(hourly.waveHeight)) + " m · ${hourly.wavePeriod.roundToInt()} s", 17.5f, k, t.ink, FontWeight.ExtraBold, line = 22f)
+        BandText("${hourly.energyKj} kJ", 10.5f, k, t.grey, line = 14f)
+    }
+    // La houle secondaire, seulement quand elle compte ; sa place reste, pour que la bande garde la même hauteur.
+    val violet = if (t.light) Color(0xFF5B3FA8) else SECOND_SWELL
+    Row(
+        modifier = Modifier.height((20 * k * LocalDensity.current.fontScale).dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        if (secondSwellBothers(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, hourly.waveHeight, hourly.waveDirection)) {
+            val d = hourly.secondaryDirection
+            BandText("${one(hourly.secondaryHeight)} m · ${hourly.secondaryPeriod.roundToInt()} s", 13f, k, violet, FontWeight.ExtraBold)
+            BandArrow((11 * k).dp, violet, (d + 180f) % 360f)
+            Column {
+                BandText(rose16(d), 9.5f, k, violet, FontWeight.ExtraBold, line = 10f)
+                BandText("${d.roundToInt()}°", 9.5f, k, violet, FontWeight.ExtraBold, line = 10f)
+            }
+        }
+    }
     if (hourly.shoreDike) BandText(tr("Abri du port non compté"), 9.5f, k, t.grey, line = 11f)
-    // La houle secondaire, seulement quand elle compte ; sinon rien à sa place.
-    if (secondSwellBothers(hourly.secondaryHeight, hourly.secondaryPeriod, hourly.secondaryDirection, hourly.waveHeight, hourly.waveDirection)) {
-        SwellLine(one(hourly.secondaryHeight), hourly.secondaryPeriod, hourly.secondaryDirection, 13f, if (t.light) Color(0xFF5B3FA8) else SECOND_SWELL, k)
+    Spacer(Modifier.weight(1f))
+    // En bas : la taille au large quand « Au bord » est connu, et d'où vient la houle.
+    BottomLine(k) {
+        if (shore != null) BandText(tr("Large") + " " + one(hourly.waveHeight) + " m", 11f, k, t.grey, line = 14f)
+        BandArrow((10 * k).dp, t.ink, (dir + 180f) % 360f)
+        BandText("${rose16(dir)} ${dir.roundToInt()}°", 11f, k, t.grey, line = 14f)
     }
 }
 
@@ -185,7 +208,8 @@ private fun ColumnScope.BandTide(tides: List<TideMark>, q: Float, coef: Int?, ap
     }
     val left = max(0, ((next.hour - q) * 60).roundToInt())
     BandText(tr("dans {0}", if (left < 60) "$left min" else "${left / 60} h ${(left % 60).toString().padStart(2, '0')}"), 12f, k, t.ink, line = 14f)
-    Row(modifier = Modifier.padding(top = 3.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+    Spacer(Modifier.weight(1f))
+    Row(modifier = Modifier.padding(top = 2.dp).height((14 * k * LocalDensity.current.fontScale).dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
         for (m in marks.drop(1)) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             Chevron(m.high, t.grey, (9 * k).dp)
             BandText(clock(m), 11.5f, k, t.grey, line = 13f)

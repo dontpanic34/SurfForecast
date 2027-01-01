@@ -168,18 +168,19 @@ internal fun chopColor(h: Double): Color = when {
 }
 
 
-/** Un relevé de plus de 12 heures n'est plus montré sur la webcam. */
-private const val BUOY_CHIP_HOURS = 12
+/** Un relevé de plus de 12 heures n'est plus une mesure du moment. */
+private const val BUOY_OLD_HOURS = 12
 
-/** La pastille de la webcam, en deux morceaux (le nom peut se couper, pas les chiffres) : « Bouée Cap Ferret » et « · 1,9 m 11 s · 14 h ». */
-internal fun buoyChip(b: BuoyReading, now: Instant, zone: TimeZone = TimeZone.currentSystemDefault()): Pair<String, String>? {
+/** La bouée dans l'encart Motivation, sur deux lignes : « Bouée Cap Ferret » puis « 1,9 m · 11 s · 14 h ». */
+internal fun buoyCorner(b: BuoyReading, now: Instant, zone: TimeZone = TimeZone.currentSystemDefault()): Pair<String, String> {
+    val name = tr("Bouée {0}", b.buoy.name)
     val at = b.timeUtc.toInstant(TimeZone.UTC)
-    if ((now - at).inWholeHours >= BUOY_CHIP_HOURS) return null
+    if ((now - at).inWholeHours >= BUOY_OLD_HOURS) return name to tr("pas de relevé")
     val local = at.toLocalDateTime(zone)
     val h = formatDecimal(b.significantHeight, 1).replace('.', ',')
-    val period = b.period?.let { " ${it.roundToInt()} s" }.orEmpty()
+    val period = b.period?.let { " · ${it.roundToInt()} s" }.orEmpty()
     val minutes = if (local.minute == 0) "" else " " + local.minute.toString().padStart(2, '0')
-    return tr("Bouée {0}", b.buoy.name) to " · $h m$period · ${local.hour} h$minutes"
+    return name to "$h m$period · ${local.hour} h$minutes"
 }
 
 /** « Bouée Cap Ferret, à 43 km : 1,7 m · 9,8 s · mesuré à 09 h 30 » (heure locale). */

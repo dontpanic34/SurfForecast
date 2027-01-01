@@ -38,6 +38,8 @@ object Sea3DHost {
  */
 object Scene3D {
     const val MIN_CAM = 70f
+    /** L'angle de départ de la vue du ciel (radians), le même que dans mer3d.html : la côte file vers le haut à gauche. */
+    const val SKY_TURN = 1.4f
     const val MIN_SCENE = 170f
     const val MIN_CURVES = 80f
     const val DEFAULT_CURVES = 118f
@@ -51,7 +53,7 @@ object Scene3D {
     /** Augmente quand la personne touche le favori affiché : la carte se recentre. */
     var recenter by mutableStateOf(0)
     /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
-    var cap = 0f
+    var cap = SKY_TURN
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
     var rect: androidx.compose.ui.geometry.Rect? = null
 

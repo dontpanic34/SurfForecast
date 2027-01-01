@@ -308,7 +308,7 @@ internal fun WhereMapCanvas(s: WhereMapState, images: MapImages) {
             made.second, dstSize = IntSize((made.second.width * MapField.COLOR_CELL).dp.roundToPx(), (made.second.height * MapField.COLOR_CELL).dp.roundToPx()), alpha = alpha
         )
         // Places : les spots d'abord, puis les chiffres des lignes, puis les flèches.
-        val bottom = listOf("pays", "fiche", "temps", "note", "credit").mapNotNull { s.panels[it]?.t }.minOrNull() ?: s.h
+        val bottom = listOf("pays", "fiche", "temps", "note", "credit", "lecture").mapNotNull { s.panels[it]?.t }.minOrNull() ?: s.h
         val room = MapRoom(s.w, listOf(Box4(0f, 0f, s.w, MAP_TOP_H.toFloat())) + s.panels.values)
         val spots = placeSpots(s, geo, room, texts, bottom)
         s.hits = spots.map { SpotHit(it.spot, minOf(it.box.l, it.x - 8), maxOf(it.box.r, it.x + 8), (it.box.t + it.box.b) / 2) }
