@@ -34,6 +34,10 @@ Liste continue du nord au sud (environ 3/4 de la largeur) avec un titre par zone
 des spots affichés, avec les points de ces spots seulement. Losange : meilleur spot ; étoile : favori ; anneau : spot choisi. Toucher une ligne allume son point,
 un second toucher ouvre la fiche ; toucher un point fait défiler la liste.
 
+## Vent et noms
+Flèche du vent comme dans l'appli (forme, sens vers lequel il souffle, couleurs de `windFeelColor`), calculée avec
+l'orientation de chaque spot lue dans `SurfSpotsData.kt` ; vents inventés, sans rafales. Aucune parenthèse dans les noms.
+
 ## Dessin E
 Essai d'une proposition de Gemini apportée par le propriétaire. Sur la carte, des points colorés selon la note, sans nom ni
 trait ; regroupés seulement à moins de 25 px (favoris et meilleur spot jamais). En bas, une feuille à trois hauteurs
