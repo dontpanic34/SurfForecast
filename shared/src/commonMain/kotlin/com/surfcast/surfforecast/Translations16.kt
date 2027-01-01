@@ -91,5 +91,7 @@ internal val TR_PART_16: Map<String, List<String>> = mapOf(
         t("Set size at the beach, spot by spot, learned from the Météo-France and Shom coastal WAVEWATCH III model. An estimate: expect about 20% error. Ratings are still computed on the offshore swell.",
           "Setgröße am Strand, Spot für Spot, gelernt aus dem Küstenmodell WAVEWATCH III von Météo-France und Shom. Eine Schätzung: etwa 20 % Abweichung. Die Noten beruhen weiter auf der Dünung draußen.",
           "Sethoogte aan het strand, per spot, geleerd van het kustmodel WAVEWATCH III van Météo-France en Shom. Een schatting: reken op ongeveer 20 % afwijking. De scores blijven op de deining op zee gebaseerd.",
-          "Tamaño de las series en la orilla, spot por spot, aprendido del modelo costero WAVEWATCH III de Météo-France y Shom. Una estimación: cuenta con un 20 % de error. Las notas siguen calculadas con el oleaje de mar adentro.")
+          "Tamaño de las series en la orilla, spot por spot, aprendido del modelo costero WAVEWATCH III de Météo-France y Shom. Una estimación: cuenta con un 20 % de error. Las notas siguen calculadas con el oleaje de mar adentro."),
+    // Formulaire de planche : le « i » du volume précis.
+    "Explication" to t("Explanation", "Erklärung", "Uitleg", "Explicación")
 )

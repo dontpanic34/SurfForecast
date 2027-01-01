@@ -1,5 +1,8 @@
 # Décisions et règles de travail
 
+## 1er janvier 2027 : formulaire de planche
+- Validé par le propriétaire : la maquette A, à curseurs (« Version A code »). La variante B à molettes est écartée.
+- Choix de l'assistant, à confirmer : hors fourchette, le verdict reste en blanc (seul « Dans ta fourchette » est vert, comme sur la maquette).
 ## 1er janvier 2027 : une petite bulle par page au lieu des visites guidées
 - Décidé par le propriétaire : plus aucune visite guidée à étapes (Nouveau et Classique) ; une seule petite bulle par page, montrée une fois, fermée en touchant n'importe où, sans « Suivant », « Passer », points ni fond assombri.
 - Demandé après les premières captures : la bulle écrit la légende des couleurs ; dans la vue Nouveau, un trait et un curseur montrent que c'est le liseré de la houle (et pas les heures) ; sur la carte d'un secteur, les icônes avec leur légende au lieu d'une phrase.

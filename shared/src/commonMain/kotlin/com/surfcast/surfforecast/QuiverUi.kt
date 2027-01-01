@@ -70,19 +70,6 @@ fun QuiverIcon(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun FamilySelector(selectedFamily: String?, onSelect: (String) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        BOARD_FAMILIES.forEach { (id, label) -> PuceRefonte(label, id == selectedFamily) { onSelect(id) } }
-    }
-}
-
-@Composable
-private fun GearLabel(text: String) {
-    Text(text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.grise())
-}
-
 /** Pastilles à choix unique, sur plusieurs lignes si besoin : tout reste visible, rien ne se cache hors de l'écran. */
 @Composable
 internal fun PillRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
@@ -120,37 +107,6 @@ internal fun PillRow(options: List<String>, selected: Int, onSelect: (Int) -> Un
     }
 }
 
-/** Curseur de cote à la Alltroc : la valeur en grand (fraction, comme sur la planche), sa traduction décimale dessous. */
-@Composable
-private fun DimensionSlider(
-    title: String,
-    big: String,
-    decimal: String,
-    value: Int,
-    range: IntRange,
-    minLabel: String,
-    maxLabel: String,
-    onChange: (Int) -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface.copy(alpha = 0.7f))
-        Text(big, fontSize = 24.sp, color = colors.onSurface)
-        Text(decimal, fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.65f))
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { onChange(it.roundToInt().coerceIn(range.first, range.last)) },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            steps = range.last - range.first - 1,
-            colors = SliderDefaults.colors(thumbColor = colors.primary, activeTrackColor = colors.primary, inactiveTrackColor = colors.outlineVariant, activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent)
-        )
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(minLabel, fontSize = 10.5.sp, color = colors.onSurface.copy(alpha = 0.55f))
-            Text(maxLabel, fontSize = 10.5.sp, color = colors.onSurface.copy(alpha = 0.55f))
-        }
-    }
-}
-
 /** Barre de la fourchette recommandée sur une échelle de 15 à 90 litres. */
 @Composable
 private fun VolumeGauge(range: ClosedFloatingPointRange<Double>) {
@@ -164,7 +120,7 @@ private fun VolumeGauge(range: ClosedFloatingPointRange<Double>) {
     }
 }
 
-private fun volumeVerdict(volumeL: Double, range: ClosedFloatingPointRange<Double>): String = when {
+internal fun volumeVerdict(volumeL: Double, range: ClosedFloatingPointRange<Double>): String = when {
     volumeL in range -> "Dans ta fourchette"
     volumeL > range.endInclusive -> "${formatFr(percentFromRecommended(volumeL, range.endInclusive), 0)} % au-dessus de ta fourchette"
     else -> "${formatFr(-percentFromRecommended(volumeL, range.start), 0)} % en dessous de ta fourchette"
@@ -189,7 +145,6 @@ fun QuiverScreen(
     // « ✕ » : ferme aussi le carnet quand la page en vient ; « ‹ » ([onDismiss]) y revient.
     onClose: () -> Unit = onDismiss
 ) {
-    val colors = MaterialTheme.colorScheme
     val levelIdx = volumeLevelIndex(surferLevel)
     fun rangeFamily(f: String?): String = when (f) {
         null, "mousse", "autre" -> "shortboard"
@@ -206,35 +161,25 @@ fun QuiverScreen(
     var showMore by remember { mutableStateOf(false) }
 
     var showAddForm by remember { mutableStateOf(false) }
-    var model by remember { mutableStateOf("") }
-    var family by remember { mutableStateOf("shortboard") }
-    var lengthIn by remember { mutableStateOf(68) }
-    var widthEighths by remember { mutableStateOf(163) }
-    var thicknessSixteenths by remember { mutableStateOf(40) }
-    var exactText by remember { mutableStateOf("") }
-    var finSetup by remember { mutableStateOf("") }
+    val draft = remember { BoardDraft() }
     var boardPendingDelete by remember { mutableStateOf<QuiverBoard?>(null) }
     var editingBoard by remember { mutableStateOf<QuiverBoard?>(null) }
     // Poids ou âge en cours de saisie : « weight », « age » ou null.
     var editingBody by remember { mutableStateOf<String?>(null) }
 
-    fun resetForm() {
-        model = ""; family = "shortboard"; lengthIn = 68; widthEighths = 163; thicknessSixteenths = 40; exactText = ""; finSetup = ""
-        showAddForm = false; editingBoard = null
-    }
+    fun resetForm() { draft.reset(); showAddForm = false }
 
-    // Ouvre le formulaire rempli avec une planche déjà renseignée (cotes relues dans « 5'8 x 20 3/8 x 2 1/2 »).
-    fun startEdit(b: QuiverBoard) {
-        model = b.model; family = b.family; finSetup = b.finSetup
-        val parts = b.lengthLitrage.split(" x ").map { it.trim() }
-        parts.getOrNull(0)?.let { l ->
-            val m = Regex("(\\d+)'(\\d+)").find(l)
-            if (m != null) lengthIn = (m.groupValues[1].toInt() * 12 + m.groupValues[2].toInt()).coerceIn(60, 119)
+    // Ouvre le formulaire rempli avec une planche déjà renseignée.
+    fun startEdit(b: QuiverBoard) { draft.load(b); showAddForm = true }
+
+    fun confirmForm() {
+        val editing = draft.editing
+        if (editing != null) {
+            onUpdateBoard(editing.copy(model = draft.model.trim(), family = draft.family, lengthLitrage = draft.dimensions, finSetup = draft.finSetup.trim(), volumeL = draft.volumeL, volumeEstimated = draft.volumeEstimated))
+        } else {
+            onAddBoard(draft.model.trim(), draft.family, draft.dimensions, draft.finSetup.trim(), draft.volumeL, draft.volumeEstimated)
         }
-        parts.getOrNull(1)?.let { w -> parseInches(w)?.takeIf { it > 0.0 }?.let { widthEighths = (it * 8).roundToInt().coerceIn(136, 192) } }
-        parts.getOrNull(2)?.let { t -> parseInches(t)?.takeIf { it > 0.0 }?.let { thicknessSixteenths = (it * 16).roundToInt().coerceIn(32, 64) } }
-        exactText = if (b.volumeL != null && !b.volumeEstimated) formatFr(b.volumeL) else ""
-        editingBoard = b; showAddForm = true
+        resetForm()
     }
 
     // Le formulaire a son propre défilement : il s'ouvre en haut, et la page retrouve sa place ensuite.
@@ -247,89 +192,13 @@ fun QuiverScreen(
         onDismissRequest = back,
         entete = { EnTetePage(tr("Mon matériel"), back, onClose) },
         defilement = if (showAddForm) formScroll else pageScroll,
-        bas = if (showAddForm) null else ({
-            BoutonRefonte("+ " + tr("Ajouter une planche"), principal = true, hauteur = 52.dp) { showAddForm = true }
-        })
+        bas = {
+            if (showAddForm) BoardFormBottom(draft, recommendedVolumeRange(body, levelIdx, draft.family), ::resetForm, ::confirmForm)
+            else BoutonRefonte("+ " + tr("Ajouter une planche"), principal = true, hauteur = 52.dp) { showAddForm = true }
+        }
     ) {
         if (showAddForm) {
-            CarteRefonte {
-                Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Nom vide : l'utilisateur écrit le nom de sa planche.
-                OutlinedTextField(
-                    value = model, onValueChange = { model = it },
-                    placeholder = { Text("Nom de la planche (ex. Xero Gravity)", fontSize = 13.sp) },
-                    singleLine = true, modifier = Modifier.fillMaxWidth()
-                )
-                GearLabel("Type de planche")
-                FamilySelector(selectedFamily = family, onSelect = { family = it })
-
-                val widthIn = widthEighths / 8.0
-                val thicknessIn = thicknessSixteenths / 16.0
-                DimensionSlider(
-                    "Longueur", formatLengthFeet(lengthIn) + "\"",
-                    "= ${formatFr(lengthIn * 2.54, 1)} cm · $lengthIn pouces", lengthIn, 60..119, "5'0\"", "9'11\""
-                ) { lengthIn = it }
-                DimensionSlider(
-                    "Largeur", formatInchesFraction(widthEighths, 8) + "\"",
-                    "= ${formatFr(widthIn, 3)} po · ${formatFr(widthIn * 2.54, 1)} cm", widthEighths, 136..192, "17\"", "24\""
-                ) { widthEighths = it }
-                DimensionSlider(
-                    "Épaisseur", formatInchesFraction(thicknessSixteenths, 16) + "\"",
-                    "= ${formatFr(thicknessIn, 3)} po · ${formatFr(thicknessIn * 2.54, 2)} cm", thicknessSixteenths, 32..64, "2\"", "4\""
-                ) { thicknessSixteenths = it }
-
-                GearLabel("Je connais le volume précis de ma planche")
-                val typedExact = parseInches(exactText)
-                OutlinedTextField(
-                    value = exactText, onValueChange = { exactText = it },
-                    placeholder = { Text("Ex. 31,5", fontSize = 12.sp) }, suffix = { Text("Litres") },
-                    singleLine = true, isError = typedExact == null, modifier = Modifier.fillMaxWidth()
-                )
-                Text(
-                    "Saisis-le tel qu'il est inscrit sur la planche : il remplace le calcul. Sinon, laisse vide : l'appli le calcule à partir des cotes.",
-                    fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.6f)
-                )
-
-                val exact = typedExact?.takeIf { it > 0.0 }
-                val estimated = estimateVolumeL(0.0, lengthIn.toDouble(), widthIn, thicknessIn, fillFactorFor(family))
-                val volumeL = exact ?: estimated
-                val isEstimated = exact == null
-                volumeL?.let { v ->
-                    val boardRange = recommendedVolumeRange(body, levelIdx, family)
-                    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text((if (isEstimated) "≈ " else "") + formatFr(v) + " L", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-                        Text(
-                            if (isEstimated) "Calculé à partir des cotes (± 5 %)" else "Volume précis saisi par toi",
-                            fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.65f)
-                        )
-                        if (boardRange != null) {
-                            Text(volumeVerdict(v, boardRange) + ".", fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.75f))
-                        }
-                    }
-                }
-
-                GearLabel("Ailerons")
-                OutlinedTextField(
-                    value = finSetup, onValueChange = { finSetup = it },
-                    placeholder = { Text("Twin, Thruster, Quad...", fontSize = 12.sp) },
-                    singleLine = true, modifier = Modifier.fillMaxWidth()
-                )
-
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        BoutonRefonte("Annuler", Modifier.weight(1f)) { resetForm() }
-                        BoutonRefonte(if (editingBoard != null) "Enregistrer" else "Ajouter", Modifier.weight(1f), principal = true, actif = model.isNotBlank()) {
-                            val dims = formatSliderDimensions(lengthIn, widthEighths, thicknessSixteenths)
-                            val editing = editingBoard
-                            if (editing != null) {
-                                onUpdateBoard(editing.copy(model = model.trim(), family = family, lengthLitrage = dims, finSetup = finSetup.trim(), volumeL = volumeL, volumeEstimated = isEstimated && volumeL != null))
-                            } else {
-                                onAddBoard(model.trim(), family, dims, finSetup.trim(), volumeL, isEstimated && volumeL != null)
-                            }
-                            resetForm()
-                        }
-                    }
-                }
-            }
+            BoardFormFields(draft)
         } else {
             // --- Mon volume : un seul chiffre en gros ---
             CarteRefonte {
