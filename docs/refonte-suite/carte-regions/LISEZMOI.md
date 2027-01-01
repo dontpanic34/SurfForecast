@@ -2,7 +2,7 @@
 
 Maquette seulement : aucun code dans l'appli. Une page HTML autonome, à essayer au doigt sur téléphone,
 de la pointe de Grave à Hendaye en sept zones, pour choisir le zoom de départ et le dessin des spots
-(A : pastilles ; B : trait avec la vague, repris de `RegionMapPage.kt` ; C : des deux côtés de la côte ; D : liste du nord au sud et trait de côte à droite). Hauteurs et notes inventées.
+(A : pastilles ; B : trait avec la vague, repris de `RegionMapPage.kt` ; C : des deux côtés de la côte ; D : liste du nord au sud et trait de côte à droite ; E : points et feuille qu'on tire, idée d'une autre IA). Hauteurs et notes inventées.
 
 ## Fabriquer la page
 Depuis ce dossier (Python avec Pillow, numpy, scipy, fonttools, brotli ; branche `claude/refonte` récupérée) :
@@ -12,6 +12,7 @@ Depuis ce dossier (Python avec Pillow, numpy, scipy, fonttools, brotli ; branche
     python3 construire.py /tmp/travail carte.out.html
     node verifier.js $PWD/carte.out.html /tmp/captures vues    # puis vuesB, vuesC, lent, gestes (dossier à créer)
     node verifier_liste.js $PWD/carte.out.html /tmp/captures   # dessin D
+    node verifier_feuille.js $PWD/carte.out.html /tmp/captures  # dessin E
 
 ## Règle de regroupement
 Une pastille par ligne, rangées du nord au sud. Dès qu'il faudrait écarter une pastille de plus de 15 px de son
@@ -25,7 +26,16 @@ seul moyen de nommer les spots. Au zoom d'une zone : ses spots, plus les favoris
 tous les spots visibles, 34 pastilles au plus ; les points restants prennent un nom en zoomant. Au recalcul, chaque
 pastille préfère rester où elle était ; si sa place change beaucoup, elle réapparaît à la nouvelle.
 
+## Plein écran
+Bouton en haut à droite : masque le bandeau des outils pour essayer la carte comme dans l'appli ; le même bouton le fait revenir.
+
 ## Dessin D
 Liste continue du nord au sud (environ 3/4 de la largeur) avec un titre par zone ; à droite, la carte cadre le bout de côte
 des spots affichés, avec les points de ces spots seulement. Losange : meilleur spot ; étoile : favori ; anneau : spot choisi. Toucher une ligne allume son point,
 un second toucher ouvre la fiche ; toucher un point fait défiler la liste.
+
+## Dessin E
+Essai d'une proposition de Gemini apportée par le propriétaire. Sur la carte, des points colorés selon la note, sans nom ni
+trait ; regroupés seulement à moins de 25 px (favoris et meilleur spot jamais). En bas, une feuille à trois hauteurs
+(aperçu, moitié, plein écran) avec la liste de la zone, une ligne par spot (vent affiché s'il diffère de 2 km/h ou plus de
+celui de la zone) et les filtres Tous, Favoris, Top (les cinq meilleurs). Non repris : le « Deux côtés » limité aux favoris.
