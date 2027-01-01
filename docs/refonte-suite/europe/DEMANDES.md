@@ -35,3 +35,11 @@ Les trois demandes de « Demandé » sont appliquées dans la maquette (31 déce
 - Les 5 niveaux de zoom visibles sous les jours, celui en cours plus gros et coloré, les autres grisés, accès direct (fait dans la maquette, à valider). Vue Atlantique validée sur le principe.
 - Jours et barre horaire fusionnés en une seule barre en bas (fait dans la maquette, à valider). Loupe, favoris et « + » : le propriétaire n’en voit pas l’intérêt, réponse attendue avant de retirer. Le tutoyer.
 - « + » et étoile retirés de la maquette, loupe gardée (demandé par le propriétaire).
+
+## Refonte sur image du propriétaire (1er janvier, relayée par une autre session ; faite dans la maquette, à valider)
+- En-tête : retour, titre, loupe ronde, croix. Houle / Période / Vent en trois boutons à icônes, toujours visibles, en haut à gauche.
+- Spots en pastille sombre sur une ligne (repère bleu, nom, hauteur, période ; en mode Vent : vent et direction). Au large : pastille hauteur et période avec flèche. Favoris gardés en jaune.
+- Légende : fine barre en dégradé à gauche, ouverte, repliable ; couleurs visibles seulement ; affichée aux vues x0,5 et x1.
+- En bas : zooms juste au-dessus de la barre du temps (jours et heures fusionnés). Encart du pays conservé.
+- Aucune étiquette coupée ni superposée, vérifié à 390 × 780 et 360 × 640. À x3 et x4, les points glissent un peu le long de la côte pour tenir sans traits. Vues x1 et x2 recadrées selon la hauteur de l'écran.
+- Disparus : dessins de vague colorés selon la qualité, vent sous chaque spot à x4 (visible en mode Vent), bouton « Houle » en bas, loupe en bas.

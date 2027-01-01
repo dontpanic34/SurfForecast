@@ -979,3 +979,4 @@ Voir l'historique Git. Résumé : déroulé du jour refait (fenêtre lever-couch
 - 1er janvier : maquette « Où surfer » : encart du pays plus fin ; sans spot choisi « Meilleur en France : X », avec un spot de référence « Reste à X » ou « Ça vaut le déplacement » (règle de l'appli : 3 étoiles et 1,5 de plus). Bouton d'essai réservé à la maquette. Rien dans l'appli.
 - 1er janvier : maquette carte Europe : vrai vent sur la mer (Europe et Atlantique), « Vent » disponible aux deux vues. Rien en ligne.
 - 1er janvier : essai des fonds fins (Hossegor à Hendaye) arrêté par le propriétaire, non concluant. Ne pas l'étendre ni le relancer ; ESSAI_FONDS_FINS.md reste comme archive. La taille au bord s'appuie sur WW3.
+- 1er janvier : maquette carte Europe refaite sur l'image du propriétaire (pastilles, boutons Houle / Période / Vent, légende en barre, zooms en bas). Rien en ligne.

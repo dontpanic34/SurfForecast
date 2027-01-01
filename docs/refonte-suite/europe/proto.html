@@ -10,8 +10,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 button{background:none;border:0;color:inherit;cursor:pointer}
 #top{position:absolute;left:0;right:0;top:0;padding:10px 6px 22px;background:linear-gradient(#08141cf5 70%,#08141c00);pointer-events:none}
 #top button{pointer-events:auto}
-#bar{display:flex;justify-content:space-between;align-items:center;padding:0 8px;height:40px}
+#bar{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;justify-items:center;padding:0 4px;height:40px}
 #bar button{width:36px;height:36px;font-size:24px;font-weight:700}
+#back{justify-self:start}
+#droite{display:flex;gap:10px;justify-self:end}
+#bar #loupe{border-radius:50%;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
 #title{font-size:20px;font-weight:700;border-bottom:3px solid #27c5e8;padding-bottom:3px}
 #days{display:flex;gap:3px;touch-action:none}
 #days button{flex:1;min-width:0;height:46px;padding:0;position:relative;overflow:hidden;border-radius:10px;border:1px solid #2a5566;background:#102a3ae6;font-size:11.5px;font-weight:700;white-space:nowrap}
@@ -31,21 +34,20 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 #row>*{pointer-events:auto}
 #tools{display:flex;flex-direction:column;gap:8px}
 #tools button{width:42px;height:42px;border-radius:21px;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
-#legbtn{position:absolute;left:0;top:150px;writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 7px;font-size:13px;font-weight:700;border-radius:12px 0 0 12px}
-#legend{position:absolute;left:0;top:150px;width:34px;border-radius:0 12px 12px 0;overflow:hidden;display:none;flex-direction:column;font-size:12px;font-weight:700;text-align:center;background:#0a1c2af0}
-#legend span{height:19px;line-height:19px}
-#legend button{height:30px;display:flex;align-items:center;justify-content:center}
-#mode{position:relative;align-self:flex-end}
-#modebtn{height:42px;padding:0 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
-#modes{position:absolute;bottom:50px;left:0;right:0;display:none;flex-direction:column;overflow:hidden}
-#modes button{height:40px;font-size:14px;font-weight:700}
-#modes button.on{background:linear-gradient(#0e6f82cc,#062235)}
-#zoom{position:absolute;left:0;right:0;top:56px;height:46px;display:flex;justify-content:center;align-items:center;gap:7px;pointer-events:none}
-#zoom button{pointer-events:auto;width:36px;height:36px;border-radius:50%;background:#0a1c2acc;border:1px solid #2a5566;color:#8c9ea9;font-size:12px;font-weight:700}
+#modes{position:absolute;left:8px;top:56px;display:flex;gap:4px}
+#modes button{width:58px;height:44px;border-radius:12px;background:#0a1c2ae6;border:1px solid #2a5566;font-size:10.5px;font-weight:700;color:#9fb0bb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#modes button.on{background:#0e6f82;border-color:#8FD8FF;color:#fff}
+#legbtn{position:absolute;left:0;top:112px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 5px;font-size:12px;font-weight:700;border-radius:10px 0 0 10px}
+#legend{position:absolute;left:8px;top:112px;display:none;flex-direction:column;align-items:flex-start;gap:3px;font-size:11px;font-weight:800;text-shadow:0 1px 3px #000,0 0 4px #000}
+#legend button{width:28px;height:24px;border-radius:8px;background:#0a1c2ae6;border:1px solid #2a5566;display:flex;align-items:center;justify-content:center}
+#legend .barre{display:flex;gap:4px;align-items:stretch}
+#legend i{width:7px;border-radius:4px;border:1px solid #ffffff55}
+#legend .n{display:flex;flex-direction:column}
+#legend .n span{height:17px;line-height:17px}
+#zoom{display:flex;justify-content:center;align-items:center;gap:7px;height:46px;pointer-events:none}
+#bottom>#zoom{pointer-events:none}
+#zoom button{pointer-events:auto;width:36px;height:36px;border-radius:50%;background:#0a1c2ae6;border:1px solid #2a5566;color:#8c9ea9;font-size:12px;font-weight:700}
 #zoom button.on{width:46px;height:46px;font-size:15px;font-weight:800;color:#fff;background:#0e6f82;border:2px solid #8FD8FF}
-#row{position:relative}
-#row.eu #tools{position:absolute;right:0;bottom:50px}
-#row.eu #mode{margin-left:auto}
 #speed{font-size:14px;font-weight:800;width:30px;height:34px;flex:none;margin:0 -4px}
 #worth{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;text-align:left;width:100%}
 #worth span{display:flex;align-items:baseline;gap:8px}
@@ -64,12 +66,12 @@ button{background:none;border:0;color:inherit;cursor:pointer}
 .r>b{font-size:18px}
 </style></head><body><div id="app">
 <canvas id="c"></canvas>
-<div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><button id="close" aria-label="Revenir à l'Europe">✕</button></div></div>
-<div id="zoom" role="group" aria-label="Zoom"></div>
+<div id="top"><div id="bar"><button id="back" aria-label="Retour">‹</button><span id="title">Europe</span><span id="droite"><button id="loupe" aria-label="Rechercher"></button><button id="close" aria-label="Revenir à l'Europe">✕</button></span></div></div>
+<div id="modes" role="group" aria-label="Carte affichée"></div>
 <button id="legbtn" class="panel">Légende</button><div id="legend"></div>
 <div id="bottom">
-<div id="row"><div id="tools"></div><div id="mode"><div id="modes" class="panel"></div><button id="modebtn" class="panel" aria-haspopup="true"></button></div></div>
 <button id="ref"></button><button id="worth" class="panel"></button>
+<div id="zoom" role="group" aria-label="Zoom"></div>
 <div id="time" class="panel"><div id="head"><button id="play" aria-label="Lecture"></button><button id="speed" aria-label="Vitesse de lecture">1x</button><div id="when"></div></div><div id="days"></div></div>
 </div>
 <div id="sheet"></div>
@@ -119,14 +121,6 @@ const q=G=>{const r=[];for(let m=-1;m<3;m++){const J=Math.max(0,Math.min(NY-1,j+
 const heading=(lat,lon,t)=>Math.atan2(-sample(VG,lat,lon,t),sample(UG,lat,lon,t));
 // chiffres au large, à une place fixe : nom, lat, lon
 const ZONES=[["Irlande",52.5,-15],["Gascogne",45.6,-5.8],["Large Galice",45,-13],["Large Portugal",39,-15],["Large Maroc",33,-15],["Méditerranée",37.6,1.2]];
-function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<112||y>H-112||(x<45&&legOuverte)||(x>W-60&&y>H-300))continue;text(MODES[mode].fmt(MODES[mode].val(lat,lon,t)),x,y+5,15,800,"#fff","center")}}
-// spots repères de la vue Europe : nom, lat, lon, décalage (x, y), alignement, spot dont on lit les prévisions si différent
-const REPERES=[
-["La Torche",47.84,-4.35,8,0,"left"],["Lacanau",45.0,-1.2,8,0,"left"],["Zarautz",43.29,-2.17,0,14,"center"],
-["Pantín",43.53,-8.09,0,14,"center"],["Peniche",39.34,-9.36,8,0,"left"],["Sagres",37.01,-8.94,8,0,"left"],["Taghazout",30.54,-9.71,8,0,"left"]];
-function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));for(const[n,lat,lon,dx,dy,al,src]of REPERES){const[x,y]=toScreen(lat,lon);if(x<0||x>W||y<112||y>H-112)continue;g.fillStyle="#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.5,0,7);g.fill();g.stroke();
-const d=DATA.s[src||n],v=MODES[mode].fmt(mode=="houle"?d[0][i]:mode=="vent"?d[1][i]:sample(PG,lat,lon,t));
-if(al=="center"){text(n,x+dx,y+dy+4,12,700,"#fff",al);text(v,x+dx,y+dy+18,14,800,"#fff",al)}else{const w=text(n,x+dx,y+dy+4,12,700);g.font="800 14px X";if(x+dx+w+4+g.measureText(v).width>W-4)text(v,x+dx,y+dy+18,14,800);else text(v,x+dx+w+4,y+dy+4,14,800)}}}
 const MODES={
 houle:{name:"Houle",unit:"m",fmt:v=>fr(v)+" m",val:(la,lo,t)=>atl()?ocean(AH,swell,la,lo,t):swell(la,lo,t),
 stops:[0,.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7,3,4.6,6.1,7.6,9.1,10.7,12.2,13.7],
@@ -138,12 +132,12 @@ vent:{name:"Vent",unit:"km/h",fmt:v=>Math.round(v)+" km/h",val:(la,lo,t)=>atl()?
 stops:[5,8,13,21,31,39,50,61,72,87,103,119],
 cols:"454545 489494 36dddd 2cd14b e4e417 eaac11 ed702a d32126 f600f5 9c1baf 64166f 320232"}};
 for(const k in MODES){const m=MODES[k];m.cols=m.cols.split(" ");m.rgb=m.cols.map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)))}
-let mode="houle",speed=1,legOuverte=false;
+let mode="houle",speed=1,legOuverte=true;
 function voirLegende(o){legOuverte=o}
 function tone(v){const{stops:s,rgb:c}=MODES[mode];let i=0;while(i<s.length-1&&v>=s[i+1])i++;if(i==s.length-1)return c[i];const f=Math.max(0,(v-s[i])/(s[i+1]-s[i]));return[0,1,2].map(j=>c[i][j]+(c[i+1][j]-c[i][j])*f)}
-function legend(vis){if(!vis)vues="";const m=MODES[mode],light=r=>r[0]*.3+r[1]*.6+r[2]*.1>140;
-$("legend").innerHTML=`<button aria-label="Cacher la légende" onclick="voirLegende(false)"><svg width=14 height=14 viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>`+m.stops.map((s,i)=>vis&&!vis.includes(i)?"":`<span style="background:#${m.cols[i]};color:${light(m.rgb[i])?"#06121a":"#fff"}">${String(s).replace(".",",")}</span>`).reverse().join("")+`<span>${m.unit}</span>`;
-$("modebtn").innerHTML=m.name+'<svg width=14 height=14 viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
+function legend(vis){if(!vis)vues="";const m=MODES[mode],v=vis&&vis.length?vis:m.stops.map((_,i)=>i),a=Math.min(...v),b=Math.max(...v),
+idx=[];for(let i=b;i>=a;i--)idx.push(i);const n=idx.length;
+$("legend").innerHTML=`<button aria-label="Cacher la légende" onclick="voirLegende(false)"><svg width=13 height=13 viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="barre"><i style="background:linear-gradient(${n>1?idx.map((i,k)=>"#"+m.cols[i]+" "+((k+.5)/n*100)+"%").join():"#"+m.cols[a]+",#"+m.cols[a]})"></i><div class="n">${idx.map(i=>`<span>${String(m.stops[i]).replace(".",",")}</span>`).join("")}</div></div><span>${m.unit}</span>`;
 [...$("modes").children].forEach(b=>b.classList.toggle("on",b.dataset.m==mode))}
 function cond(s,t){const face=s[3],d=DATA.s[s[0]],i=Math.max(0,Math.min(NT-1,Math.round(t))),h=d[0][i]??0,w=Math.round(d[1][i]),wd=Math.round(d[2][i]),
 off=Math.abs(((wd-face+540)%360)-180)/180;
@@ -183,14 +177,49 @@ const a=Math.sin(Math.PI*Math.min(p.age,90)/90)*.5,l=3+Math.min(v,6),cx=Math.cos
 g.globalAlpha=alpha;g.drawImage(sw,0,0);g.globalAlpha=1}
 function text(t,x,y,size,weight,color,align){g.font=`${weight} ${size}px X`;g.textAlign=align||"left";g.lineWidth=3.5;g.strokeStyle="#06202ccc";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=color||"#fff";g.fillText(t,x,y);return g.measureText(t).width}
 const WAVE=new Path2D("M0 0 C14 0 20 -18 34 -19 C42 -20 48 -14 45 -9 C43 -13 36 -13 36 -8 C36 -3 41 0 48 0");
-function drawSpots(t,lv){const list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>({s,p:toScreen(s[1],s[2])})).filter(o=>o.p[0]>-20&&o.p[0]<W+90&&o.p[1]>120&&o.p[1]<H-115).sort((a,b)=>lv==2?a.p[1]-b.p[1]:(b.s[7]|0)-(a.s[7]|0)||a.s[4]-b.s[4]||a.p[1]-b.p[1]);
-let prev=-99;const posés=[];for(const{s,p}of list){const[x,y]=p,fav=s[7];let ly=y;if(lv==2){if(y-prev<29)ly=prev+29;prev=ly}else{if(posés.some(q=>Math.abs(q[0]-x)<135&&Math.abs(q[1]-y)<31))continue;posés.push([x,y])}const c=cond(s,t),k=c.h<1.5?.55:c.h<2.8?.75:.95,x1=x-79;
-if(ly-y>5){g.strokeStyle="#fff9";g.lineWidth=1;g.beginPath();g.moveTo(x-8,ly);g.lineTo(x,y);g.stroke()}
-g.save();g.translate(x-11-48*k,ly);g.scale(k,k);g.globalAlpha=.35;g.fillStyle=c.col;g.fill(WAVE);g.globalAlpha=1;g.strokeStyle=c.col;g.lineWidth=2/k;g.lineCap="round";g.stroke(WAVE);g.restore();
-g.strokeStyle=c.col;g.lineWidth=2;g.beginPath();g.moveTo(x1,ly);g.lineTo(x-9,ly);g.stroke();text(fr(c.h)+" m",x1+1,ly-6,14,800);
-g.fillStyle=fav?"#FFD21F":"#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,fav?6:4.5,0,7);g.fill();g.stroke();
-let rx=x1-6;if(lv==2){rx-=text(DIR[Math.round(c.wd/22.5)%16],rx,ly+5,11,800,"#fff","right")+5;g.save();g.translate(rx-4,ly+1);g.rotate((c.wd+90)*Math.PI/180);g.fillStyle=c.col;g.beginPath();g.moveTo(5,0);g.lineTo(-5,-4.5);g.lineTo(-2,0);g.lineTo(-5,4.5);g.fill();g.restore();rx-=13;rx-=text("km/h",rx,ly+5,10,500,"#fff","right")+2;rx-=text(String(c.w),rx,ly+5,13,800,"#fff","right")+7}
-g.font="800 13.5px X";let nx=rx,ny=ly+5;if(rx-g.measureText(s[0]).width<6){nx=x-8;ny=ly+17}const nw=text(s[0],nx,ny,13.5,fav?800:700,fav?"#FFD21F":"#fff","right");hits.push({s,x0:Math.min(x1,nx-nw)-6,x1:x+12,y:ly})}}
+// places prises : barres de l'écran, points des spots, pastilles déjà posées
+let pris=[];
+const touche=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+const libre=r=>r[0]>=3&&r[2]<=W-3&&!pris.some(q=>touche(r,q));
+function obstacles(){const app=$("app").getBoundingClientRect(),vu=id=>{const e=$(id);if(getComputedStyle(e).display=="none")return null;const r=e.getBoundingClientRect();return[r.left-app.left-3,r.top-app.top-3,r.right-app.left+3,r.bottom-app.top+3]};
+pris=[[0,0,W,54],...["modes","legend","legbtn","ref","worth","zoom","time"].map(vu).filter(Boolean)]}
+const basCarte=()=>Math.min(...["ref","worth","zoom","time"].map(id=>{const e=$(id);return getComputedStyle(e).display=="none"?1e9:e.getBoundingClientRect().top-$("app").getBoundingClientRect().top}));
+const PH=22,F=(w,s)=>`${w} ${s}px X`;
+function largeur(parts){let w=14;for(const p of parts){g.font=F(p[1],12);w+=p[0]==null?11:g.measureText(p[0]).width}return Math.ceil(w)}
+// parties : [texte, graisse, couleur] ; texte null = repère bleu, "→" dessiné avec l'angle donné
+function pastille(x,y,w,parts){g.beginPath();g.roundRect(x,y,w,PH,11);g.fillStyle="#08141ce6";g.fill();g.strokeStyle="#2a5566";g.lineWidth=1;g.stroke();
+let cx=x+7;g.textAlign="left";for(const[t,poids,col,ang]of parts){if(t==null){if(ang==null){g.fillStyle="#27c5e8";g.beginPath();g.arc(cx+3,y+PH/2,3.5,0,7);g.fill()}else{g.save();g.translate(cx+4,y+PH/2);g.rotate(ang);g.fillStyle="#8FD8FF";g.beginPath();g.moveTo(5,0);g.lineTo(-5,-4.5);g.lineTo(-2,0);g.lineTo(-5,4.5);g.fill();g.restore()}cx+=11}else{g.font=F(poids,12);g.fillStyle=col||"#fff";g.fillText(t,cx,y+PH/2+4.3);cx+=g.measureText(t).width}}}
+// essaie les côtés dans l'ordre ; la pastille n'est posée que si elle tient entière sans rien recouvrir
+function poser(px,py,w,cotes){const borne=x=>Math.max(4,Math.min(W-4-w,x)),h=PH,
+P={g:[px-9-w,py-h/2],d:[px+9,py-h/2],h:[borne(px-w/2),py-h-7],b:[borne(px-w/2),py+7],hg:[borne(px-w+10),py-h-6],bg:[borne(px-w+10),py+6],hd:[borne(px-10),py-h-6],bd:[borne(px-10),py+6],hh:[borne(px-w/2),py-2*h-9],bb:[borne(px-w/2),py+h+9]};
+for(const c of cotes){const[x,y]=P[c],r=[x,y,x+w,y+h];if(libre(r)){pris.push([x-2,y-2,x+w+2,y+h+2]);return[x,y]}}return null}
+const SEP=[" • ",500,"#7f95a3"];
+function infos(nom,fav,c,lat,lon,t){const tete=[[null],[nom,fav?800:700,fav?"#FFD21F":"#fff"],SEP];
+return mode=="vent"?[...tete,[Math.round(c.w)+" km/h "+DIR[Math.round(c.wd/22.5)%16],800]]:[...tete,[fr(c.h)+" m",800],SEP,[Math.round(sample(PG,lat,lon,t))+" s",800]]}
+const point=(x,y,fav,r)=>{g.fillStyle=fav?"#FFD21F":"#fff";g.strokeStyle="#06202c";g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke()};
+// écarte des hauteurs d'au moins min entre lo et hi (comme au choix du spot)
+const ecarte=(ys,min,lo,hi)=>{const o=[...ys];o[0]=Math.max(o[0],lo);for(let i=1;i<o.length;i++)o[i]=Math.max(o[i],o[i-1]+min);if(o[o.length-1]>hi){o[o.length-1]=hi;for(let i=o.length-2;i>=0;i--)o[i]=Math.min(o[i],o[i+1]-min)}return o};
+let caches=[];
+function etiquettes(liste,cotes,t,rayon){const pts=liste.filter(o=>o.x>4&&o.x<W-4&&o.y>60&&o.y<basCarte()-4&&!pris.some(q=>o.x>q[0]&&o.x<q[2]&&o.y>q[1]&&o.y<q[3]));
+for(const o of pts)pris.push([o.x-rayon-1,o.y-rayon-1,o.x+rayon+1,o.y+rayon+1]);
+for(const o of pts){const parts=infos(o.nom,o.fav,o.c,o.lat,o.lon,t),w=largeur(parts),p=poser(o.x,o.y,w,o.cotes||cotes);
+if(!p){caches.push(o.nom);continue}
+point(o.x,o.y,o.fav,rayon);pastille(p[0],p[1],w,parts);if(o.s)hits.push({s:o.s,x0:p[0],x1:Math.max(p[0]+w,o.x+8),y:p[1]+PH/2})}}
+function drawSpots(t,lv){let list=SPOTS.filter(s=>lv==2||s[4]==1||view.z>=7.3).map(s=>{const[x,y]=toScreen(s[1],s[2]);return{s,nom:s[0],lat:s[1],lon:s[2],fav:s[7],c:cond(s,t),x,y}});
+if(view.z>=7.3){const bas=basCarte()-16,serre=list.filter(o=>o.s[3]>=240&&o.s[3]<=320&&o.y>50&&o.y<bas+70&&o.x>0&&o.x<W).sort((a,b)=>a.y-b.y);
+if(serre.length>1){const cote=serre.map(o=>[o.x,o.y]),xa=y=>{let i=cote.findIndex(p=>p[1]>=y);if(i<0)i=cote.length-1;i=Math.max(1,i);const[a,b]=[cote[i-1],cote[i]];return a[0]+(b[0]-a[0])*Math.max(0,Math.min(1,(y-a[1])/(b[1]-a[1]||1)))};
+ecarte(serre.map(o=>o.y),26,116,bas).forEach((y,i)=>{serre[i].x=xa(y);serre[i].y=y;serre[i].cotes=["g","d"]})}}
+list.sort((a,b)=>(b.fav|0)-(a.fav|0)||a.s[4]-b.s[4]||a.y-b.y);
+etiquettes(list,["g","d","hg","bg","h","b","hd","bd","hh","bb"],t,lv==2?4:4.5)}
+// spots repères de la vue Europe : nom, lat, lon
+const REPERES=[["La Torche",47.84,-4.35],["Lacanau",45.0,-1.2],["Zarautz",43.29,-2.17],["Pantín",43.53,-8.09],["Peniche",39.34,-9.36],["Sagres",37.01,-8.94],["Taghazout",30.54,-9.71]];
+function reperes(t){const i=Math.max(0,Math.min(NT-1,Math.round(t)));
+etiquettes(REPERES.map(([nom,lat,lon])=>{const d=DATA.s[nom],[x,y]=toScreen(lat,lon);return{nom,lat,lon,x,y,c:{h:d[0][i]??0,w:d[1][i],wd:d[2][i]}}}),["d","bd","hd","b","h","bg","hg","g","bb","hh"],t,3.5)}
+// au large : hauteur et période (ou vent), avec la flèche de direction
+function zones(t){for(const[,lat,lon]of ZONES){const[x,y]=toScreen(lat,lon);
+const vent=mode=="vent",an=vent?Math.atan2(-sample(WV,lat,lon,t),sample(WU,lat,lon,t)):heading(lat,lon,t),
+parts=[[null,0,0,an],...(vent?[[Math.round(sample(WS,lat,lon,t))+" km/h",800]]:[[fr(swell(lat,lon,t))+" m",800],[" · ",500,"#7f95a3"],[Math.round(sample(PG,lat,lon,t))+" s",800]])],w=largeur(parts),r=[x-w/2,y-PH/2,x+w/2,y+PH/2];
+if(y<60||y>basCarte()-PH||!libre(r))continue;pris.push(r);pastille(r[0],r[1],w,parts)}}
 const ranking=t=>SPOTS.map(s=>({s,c:cond(s,t)})).filter(o=>o.s[5]==country()).sort((a,b)=>b.c.stars-a.c.stars||b.c.h-a.c.h);
 function nearest(){let best,bd=1e9;for(const s of SPOTS){const d=(wx(s[2])-view.x)**2+(wy(s[1])-view.y)**2;if(d<bd){bd=d;best=s}}return best}
 const country=()=>{if(level()==2)return nearest()[5];let k,bd=1e9;for(const n in CENTERS){const c=CENTERS[n],d=(wx(c[1])-view.x)**2+(wy(c[0])-view.y)**2;if(d<bd){bd=d;k=n}}return k};
@@ -200,11 +229,11 @@ const step=()=>view.z<5.6?1:view.z<7.3?2:view.z<8.6?3:4;
 function zoomTo(n){$("sheet").style.display="none";if(n==0)return OCEAN();if(n==1)return HOME();
 const loin=atl()||step()==1,favs=SPOTS.filter(o=>o[7]&&(loin||(([x,y])=>x>0&&x<W&&y>0&&y<H)(toScreen(o[1],o[2])))).sort((a,b)=>Math.hypot(wx(a[2])-view.x,wy(a[1])-view.y)-Math.hypot(wx(b[2])-view.x,wy(b[1])-view.y)),
 s=loin?SPOTS.find(o=>o[7]):favs[0]||nearest();
-if(n==2){const c=CENTERS[loin?s[5]:country()];return fly(wx(c[1]),wy(c[0]),c[2])}
+if(n==2)return pays(loin?s[5]:country());
 if(n==4)return goRegion(s);fly(wx(s[2])-60/(256*2**7.8),wy(s[1]),7.8)}
 function ui(){const niveau=atl()?0:step();[...$("zoom").children].forEach((b,i)=>b.classList.toggle("on",i==niveau));const lv=level(),t=day*24+hour,title=atl()?"Atlantique":lv==0?"Europe":lv==1?country():nearest()[6],hr=Math.floor(hour);
 const key=[lv,title,day,hr,playing,niveau].join();if(key==uiKey)return;uiKey=key;
-$("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";$("mode").style.visibility=lv?"hidden":"visible";if(lv)$("modes").style.display="none";
+$("title").textContent=title;$("back").style.visibility=atl()?"hidden":"visible";
 [...$("days").children].forEach((b,i)=>b.classList.toggle("on",i==day));
 $("when").textContent=DAYS[day]+" · "+hr+" h";
 $("play").innerHTML=playing?'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg width=16 height=16 viewBox="0 0 24 24" fill="#8FD8FF"><path d="M7 4l13 8-13 8z"/></svg>';
@@ -213,7 +242,7 @@ if(lv==1){const l=ranking(t),b=l[0],r=avecRef&&l.find(o=>o.s[0]=="Montalivet"),g
 const titre=r?(go?"Ça vaut le déplacement":"Reste à"):"Meilleur en "+country()+" :";
 w.innerHTML=`<span><small style="color:${go?"#2BD47A":"#9fb0bb"}">${titre}</small><strong>${o.s[0]}</strong></span><span style="font-size:15px;font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span> <span style="color:#9fb0bb">›</span></span>`}
 if($("sheet").style.display=="block")sheet()}
-function rangee(){const eu=level()==0;$("row").classList.toggle("eu",eu);$("legbtn").style.display=eu&&!legOuverte?"block":"none";$("legend").style.display=eu&&legOuverte?"flex":"none"}
+function rangee(){const eu=level()==0;$("legbtn").style.display=eu&&!legOuverte?"block":"none";$("legend").style.display=eu&&legOuverte?"flex":"none"}
 function sheet(){const t=day*24+hour,l=ranking(t).slice(0,5),b=l[0],el=$("sheet");el.style.display="block";
 el.innerHTML=`<header><span>${DAYS[day]} · ${Math.floor(hour)} h · ${country()}</span><button id="x" style="font-size:20px;width:36px;height:36px">✕</button></header>`+
 l.map((o,i)=>`<button class="r" data-n="${o.s[0]}"><em>${i+1}</em><div><b>${o.s[0]}</b><span>${o.c.kind} ${o.c.w} km/h · ${o.s[6]}</span></div><b>${fr(o.c.h)} m</b><span style="font-weight:800">${fr(o.c.stars)} <span style="color:#FFD21F">★</span></span></button>`).join("")+
@@ -226,21 +255,25 @@ if(anim){const p=Math.min(1,(now-anim.t)/650),e=p*p*(3-2*p),a=anim.from,b=anim.t
 const f=Math.abs(b.z-a.z)<.01?e:(1-2**-(view.z-a.z))/(1-2**-(b.z-a.z));view.x=a.x+(b.x-a.x)*f;view.y=a.y+(b.y-a.y)*f;if(p==1)anim=null}
 const t=day*24+hour,lv=level();g.fillStyle="#0b2233";g.fillRect(0,0,W,H);if(view.z<4.6)drawTiles(3);if(view.z>=4.2)drawTiles(5);if(view.z>6.1)drawTiles(7);if(view.z>8.7)drawTiles(10);
 const a=Math.max(0,Math.min(1,(6-view.z)/.5));if(a>0)drawSwell(t,a,dt);
-hits=[];if(lv)drawSpots(t,lv);else if(!atl()){zones(t);reperes(t)}
+ui();rangee();hits=[];caches=[];obstacles();if(lv)drawSpots(t,lv);else if(!atl()){reperes(t);zones(t)}window.__pose={pris,caches};
 if(!lv&&legOuverte&&tick++%12==0)couleursVisibles(t);
-ui();rangee();requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
 function fly(x,y,z){anim={t:performance.now(),from:{...view},to:{x,y,z}}}
-const HOME=()=>fly(wx(-9),wy(42),4.6);
+// cadre les latitudes nord..sud entre le haut (titre, choix de carte) et les barres du bas
+function cadre(lon,nord,sud,zmax,zmin,bas){const haut=118,h=H-bas-haut,d=wy(sud)-wy(nord),z=Math.max(zmin,Math.min(zmax,Math.log2(h/(d*256))));
+return fly(wx(lon),(wy(nord)+wy(sud))/2+(H/2-haut-h/2)/(256*2**z),z)}
+const HOME=()=>cadre(-9,47.84,30.54,4.6,4.25,184);
+function pays(n){const c=CENTERS[n],l=SPOTS.filter(s=>s[5]==n&&s[4]==1).map(s=>s[1]);cadre(c[1],Math.max(...l),Math.min(...l),c[2],5.85,n=="France"?262:250)}
 const OCEAN=()=>fly(wx(-37),wy(35),2.85);
 const CENTERS={France:[46,-2.7,6.7],Espagne:[40.2,-5.3,6],Portugal:[39.3,-9.3,6.7],Maroc:[32.5,-8.4,6.3]};
-$("back").onclick=()=>{$("sheet").style.display="none";if(level()==2){const c=CENTERS[country()];fly(wx(c[1]),wy(c[0]),c[2])}else if(level()==1)HOME();else OCEAN()};
+$("back").onclick=()=>{$("sheet").style.display="none";if(level()==2)pays(country());else if(level()==1)HOME();else OCEAN()};
 $("close").onclick=()=>{$("sheet").style.display="none";HOME()};
 $("worth").onclick=sheet;
 $("ref").onclick=()=>{avecRef=!avecRef;uiKey="";ui()};
 $("play").onclick=()=>{playing=!playing};
 $("speed").onclick=()=>{speed=speed==4?1:speed*2;$("speed").textContent=speed+"x"};
-for(const k in MODES){const b=document.createElement("button");b.textContent=MODES[k].name;b.dataset.m=k;b.onclick=()=>{mode=k;$("modes").style.display="none";legend()};$("modes").appendChild(b)}
-$("modebtn").onclick=()=>{const m=$("modes");m.style.display=m.style.display=="flex"?"none":"flex"};
+const ICONES={houle:'<path d="M3 15c3 0 4-7 9-7 3 0 4 2 3 4-1-1-3-1-3 1s2 3 4 3h5"/><path d="M3 19h18"/>',periode:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',vent:'<path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/>'};
+for(const k in MODES){const b=document.createElement("button");b.innerHTML=`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[k]}</svg>${MODES[k].name}`;b.dataset.m=k;b.onclick=()=>{mode=k;legend()};$("modes").appendChild(b)}
 legend();
 $("legbtn").onclick=()=>voirLegende(true);
 DAYS.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML=`<u></u><s></s><span>${d}</span><b style="left:25%">6 h</b><b style="left:50%">12 h</b><b style="left:75%">18 h</b>`;if(i>4)b.className="far";$("days").appendChild(b)});
@@ -251,28 +284,28 @@ $("days").onpointerdown=e=>{const i=[...$("days").children].indexOf(e.target.clo
 $("days").onpointermove=e=>{if(e.pointerId===prise)heureDe(e)};
 $("days").onpointerup=$("days").onpointercancel=()=>{prise=null};
 const icon=(p,c)=>`<svg width=20 height=20 viewBox="0 0 24 24" fill="none" stroke="${c||"#fff"}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-$("tools").innerHTML=`<button aria-label="Rechercher">${icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>')}</button>`;
+$("loupe").innerHTML=icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>');
 ["x0,5","x1","x2","x3","x4"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>zoomTo(i);$("zoom").appendChild(b)});
 // glisser, pincer, toucher, molette
 const pts=new Map;let moved=0,pinch=null;
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function zoomAt(px,py,z){z=Math.max(2.85,Math.min(11,z));const s=scale(),ax=view.x+(px-W/2)/s,ay=view.y+(py-H/2)/s;view.z=z;view.x=ax-(px-W/2)/scale();view.y=ay-(py-H/2)/scale();clamp()}
 function clamp(){view.x=Math.max(wx(atl()?-55:-20),Math.min(wx(6),view.x));view.y=Math.max(wy(56),Math.min(wy(28),view.y))}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null;$("modes").style.display="none"};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));if(pts.size==1)moved=0;anim=null;pinch=null};
 cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const old=pts.get(e.pointerId),p=rel(e);pts.set(e.pointerId,p);
 if(pts.size==1){const dx=p[0]-old[0],dy=p[1]-old[1];moved+=Math.abs(dx)+Math.abs(dy);view.x-=dx/scale();view.y-=dy/scale();clamp()}
 else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;moved=99;if(pinch){view.x-=(mx-pinch.mx)/scale();view.y-=(my-pinch.my)/scale();zoomAt(mx,my,view.z+Math.log2(d/pinch.d))}pinch={d,mx,my}}};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);pinch=null;if(e.type!="pointerup"||pts.size||moved>8)return;
 if($("sheet").style.display=="block"){$("sheet").style.display="none";return}
-const[x,y]=rel(e),lv=level(),h=hits.find(h=>x>=h.x0&&x<=h.x1&&Math.abs(y-h.y)<15);
+const[x,y]=rel(e),lv=level(),h=hits.find(h=>x>=h.x0&&x<=h.x1&&Math.abs(y-h.y)<13);
 if(atl())return HOME();if(lv==2)return;const sc=scale(),px=view.x+(x-W/2)/sc,py=view.y+(y-H/2)/sc;
 const sp=h?h.s:SPOTS.reduce((m,s)=>(wx(s[2])-px)**2+(wy(s[1])-py)**2<(wx(m[2])-px)**2+(wy(m[1])-py)**2?s:m);
-if(lv==0){const c=CENTERS[sp[5]];fly(wx(c[1]),wy(c[0]),c[2])}else goRegion(sp)};
+if(lv==0)pays(sp[5]);else goRegion(sp)};
 function goRegion(sp){const l=SPOTS.filter(s=>s[5]==sp[5]&&s[6]==sp[6]),lat=l.map(s=>s[1]),lon=l.map(s=>s[2]),la=(Math.min(...lat)+Math.max(...lat))/2,lo=(Math.min(...lon)+Math.max(...lon))/2;
 const span=Math.max(.25,wy(Math.min(...lat))-wy(Math.max(...lat))>0?(wy(Math.min(...lat))-wy(Math.max(...lat)))*256:0);
-const z=Math.max(8.8,Math.min(9.7,Math.log2((H-390)/span)));fly(wx(lo)-90/(256*2**z),wy(la),z)}
+const z=Math.max(8.8,Math.min(9.7,Math.log2((H-390)/span)));fly(wx(lo)-90/(256*2**z),wy(la)+30/(256*2**z),z)}
 cv.onwheel=e=>{e.preventDefault();anim=null;const[x,y]=rel(e);zoomAt(x,y,view.z-e.deltaY*.004)};
 function size(){const r=$("app").getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.round(r.width);H=Math.round(r.height);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
 addEventListener("resize",size);size();
-Promise.all([buildMask(5),buildMask(3),document.fonts.load("800 14px X"),document.fonts.load("700 14px X")]).then(()=>requestAnimationFrame(frame));
+Promise.all([buildMask(5),buildMask(3),document.fonts.load("800 14px X"),document.fonts.load("700 14px X")]).then(()=>{HOME();anim.t=-1e9;requestAnimationFrame(frame)});
 </script></body></html>
