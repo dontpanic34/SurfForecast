@@ -284,8 +284,8 @@ internal fun DayStrip3D(
                 val y = curveY(x)
                 val nowColor = if (t.light) t.blue else NOW_COLOR
                 drawCircle(if (t.light) Color.White else Color(0xFF0B1820), 4.6f * dp, Offset(x, y)); drawCircle(nowColor, 3.2f * dp, Offset(x, y))
-                // « Now » au-dessus du point ; dessous quand le curseur est tout près.
-                put("Now", x.coerceIn(14 * dp, w - 14 * dp), if (abs(x - selX) < 34 * dp) y + 16 * dp else y - 8 * dp, style(11f, nowColor, FontWeight.ExtraBold))
+                // « Now » au-dessus du point ; rien d'écrit quand le curseur est tout près : il tomberait sur la hauteur de l'heure choisie.
+                if (abs(x - selX) >= 34 * dp) put("Now", x.coerceIn(14 * dp, w - 14 * dp), y - 8 * dp, style(11f, nowColor, FontWeight.ExtraBold))
             }
             for ((i, c) in day.cells.withIndex()) {
                 val x = xOf(i.toFloat())

@@ -1,6 +1,10 @@
 # Journal des modifications
 
 
+
+## 1er janvier 2027, soir : « Now » sur la hauteur, courbe des heures
+- Heure choisie juste à côté de l'heure actuelle : « Now » s'écrivait sur la hauteur (capture du propriétaire). Le mot n'est plus écrit dans ce cas, le point reste. Pas encore en APK.
+
 ## 1er janvier 2027, soir : étiquettes de la carte « Où surfer ? » illisibles sur Android
 - Les hauteurs (« 3 m ») et la ligne sous chaque spot sortaient en pâtés blancs (capture du propriétaire, APK 1.0.1032) : le remplissage gardait le trait épais du contour. Corrigé dans `WhereMapCanvas.kt` (`drawStyle = Fill`), comme `SectorMap.kt` le faisait déjà.
 - À vérifier sur téléphone : le défaut n'existe que sur Android.
