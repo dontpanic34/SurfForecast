@@ -73,7 +73,7 @@ def collect_buoy_models():
 def collect_buoy(code):
     """Candhis n'a pas d'API : les mesures sont dans la page de la station (heures en UTC)."""
     token = base64.b64encode(f"camp={code}".encode()).decode()
-    html = get(f"https://candhis.cerema.fr/_public_/campagne.php?{token}", binary=True).decode("utf-8", "replace")
+    html = get(f"https://candhis.cerema.fr/_public_/campagne.php?{token}", binary=True, tries=2, timeout=30).decode("utf-8", "replace")
     names = {0: "hs", 1: "th", 2: "dir", 3: "spread", 4: "temp"}
     res = {}
     for m in re.finditer(r"arrDataPHP\[(\d)\]\s*=\s*eval\('(\[\[.*?\]\])'\);", html):
@@ -107,25 +107,33 @@ def main():
             print(f"! {spot['id']} : {e}", file=sys.stderr)
             return spot["id"], None
 
-    def one_buoy(code):
-        try:
-            return code, collect_buoy(code)
-        except Exception as e:
-            print(f"! bouée {code} : {e}", file=sys.stderr)
-            return code, None
+    def buoys():
+        """Une bouée à la fois, les trois des spots d'abord. Candhis ralentit ou ne répond plus quand on insiste :
+        après trois échecs de suite, ou au bout de 6 minutes, on s'arrête là (chaque page garde les derniers jours)."""
+        first = sorted({s["buoy"] for s in CFG["spots"]})
+        stop, failed = time.monotonic() + 360, 0
+        for code in first + sorted(set(CFG["buoys"]) - set(first)):   # toutes les bouées, pour juger les modèles
+            if failed >= 3 or time.monotonic() > stop:
+                print(f"! bouées : arrêt avant {code}", file=sys.stderr)
+                return
+            try:
+                v = collect_buoy(code)
+                failed = 0
+                if v:
+                    run["buoys"][code] = v
+            except Exception as e:
+                failed += 1
+                print(f"! bouée {code} : {e}", file=sys.stderr)
+            time.sleep(1)
 
-    codes = sorted({s["buoy"] for s in CFG["spots"]} | set(CFG["buoys"]))   # toutes les bouées, pour juger les modèles
     with cf.ThreadPoolExecutor(max_workers=6) as pool:
         spot_jobs = [pool.submit(one_spot, s) for s in CFG["spots"]]
-        buoy_jobs = [pool.submit(one_buoy, c) for c in codes]
+        buoy_job = pool.submit(buoys)
         for j in spot_jobs:
             k, v = j.result()
             if v:
                 run["spots"][k] = v
-        for j in buoy_jobs:
-            k, v = j.result()
-            if v:
-                run["buoys"][k] = v
+        buoy_job.result()
     try:
         run["buoy_models"] = collect_buoy_models()
     except Exception as e:
