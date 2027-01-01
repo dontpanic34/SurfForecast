@@ -148,11 +148,14 @@ internal fun SectorPage(
             byFinger = false
             map.view?.let { map.fly(spotView(spot, it, map.frame), 450) }
         }
-        fun tapRow(name: String) {
-            if (page.chosen == name) { page.card = name; return }
+        // Premier toucher : choisir le spot et zoomer. Second toucher : ses prévisions.
+        fun choose(name: String) {
             page.chosen = name
             if (page.detent == 2) { page.detent = 1; map.frame = MapFrame(w, h, heights[1]) }
             approach(name)
+        }
+        fun tapRow(name: String) {
+            if (page.chosen == name) onChoose(name) else choose(name)
         }
         fun tapMap(names: List<String>) {
             val v = map.view ?: return
@@ -169,7 +172,7 @@ internal fun SectorPage(
                 return
             }
             val name = names.firstOrNull() ?: return
-            if (page.chosen == name) { page.card = name; return }
+            if (page.chosen == name) { onChoose(name); return }
             sectorOf(name)?.let { if (it != page.sector) page.sector = it }
             if (page.filter != SectorFilter.TOUS && sectorList(page.sector.spots, page.filter, favorites, spotNow).none { it.name == name }) page.filter = SectorFilter.TOUS
             page.chosen = name
@@ -287,7 +290,7 @@ internal fun SectorPage(
                     SectorRow(
                         spot.name, spotNow(spot.name), windUnit, favorite = spot.name in favorites, best = spot.name == best,
                         chosen = spot.name == page.chosen, onClick = { tapRow(spot.name) },
-                        onCard = { tapRow(spot.name); page.card = spot.name }
+                        onCard = { if (page.chosen != spot.name) choose(spot.name); page.card = spot.name }
                     )
                 }
                 if (rows.isEmpty()) item {
