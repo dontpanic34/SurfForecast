@@ -102,11 +102,13 @@ fun WhereMapPage(
     onLoadSpots: (List<String>) -> Unit,
     onOpenSpot: (String) -> Unit,
     onSearch: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    from: HomeMapRequest? = null
 ) {
     val scope = rememberCoroutineScope()
     val conditions = remember { SpotConditions(hoursOf, facingOf) }
     val s = remember { WhereMapState(prefs, scope, conditions) }
+    s.from = from
     s.home = homeSpot?.let { mapSpotNamed(it) }
     s.favorites = favorites.mapNotNull { mapSpotNamed(it) }
     s.windUnit = windUnit
@@ -314,17 +316,25 @@ private fun BoxScope.MapBottom(s: WhereMapState, images: MapImages, spotsFailed:
     }
 }
 
-/** Sur la carte, juste au-dessus de l'heure du relevé : lecture ou pause, et la vitesse (x1, x2, x4) en pastille. */
+/** Sur la carte, juste au-dessus de l'heure du relevé : lecture ou pause, et les vitesses x1, x2, x4. */
 @Composable
 private fun PlayControls(s: WhereMapState) {
-    Row(Modifier.mapPanel(s, "lecture"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        RoundButton(if (s.playing) PauseIcon else PlayIcon, tr("Lecture"), 42.dp, 17.dp, Refonte.Accent,
+    Row(Modifier.mapPanel(s, "lecture"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        RoundButton(if (s.playing) PauseIcon else PlayIcon, tr("Lecture"), 38.dp, 15.dp, Refonte.Accent,
             Modifier.clip(CircleShape).background(Color(0xD60A202E)).border(1.dp, Color(0xFF4FB8CC), CircleShape)) { s.playing = !s.playing }
-        Box(
-            Modifier.height(42.dp).widthIn(min = 52.dp).clip(RoundedCornerShape(50)).background(Color(0xD60A202E)).border(1.dp, Color(0xFF4FB8CC), RoundedCornerShape(50))
-                .clickable(onClickLabel = tr("Vitesse de lecture")) { s.speed = if (s.speed == 4) 1 else s.speed * 2 }.padding(horizontal = 12.dp),
-            contentAlignment = Alignment.Center
-        ) { Text("x${s.speed}", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, maxLines = 1) }
+        Row(
+            Modifier.height(30.dp).clip(RoundedCornerShape(50)).background(Color(0xD60A202E)).border(1.dp, Color(0xFF4FB8CC), RoundedCornerShape(50)).padding(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            for (n in listOf(1, 2, 4)) {
+                val on = s.speed == n
+                Box(
+                    Modifier.width(30.dp).fillMaxHeight().clip(RoundedCornerShape(50)).background(if (on) Refonte.Accent else Color.Transparent)
+                        .clickable(onClickLabel = tr("Vitesse de lecture")) { s.speed = n },
+                    contentAlignment = Alignment.Center
+                ) { Text("x$n", fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = if (on) Color(0xFF06202C) else Color.White, maxLines = 1) }
+            }
+        }
     }
 }
 

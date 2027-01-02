@@ -50,14 +50,32 @@ class NouveauVueTest {
         val (w, h) = 398f to 420f
         val start = startSceneMap(45.38, -1.15, w, h)
         val geo = MapFrameGeo(start, w, h)
-        // 34 degrés de large, le spot vers les sept dixièmes, le large à sa gauche.
-        assertTrue(abs(geo.lon(w) - geo.lon(0f) - 34.0) < 0.01)
-        assertTrue(abs(geo.px(mercatorX(-1.15)) / w - 0.7f) < 0.01f)
-        // Le zoom va de la vue large à quatre fois, et la vue reste dans les photos.
-        assertEquals(start.z, clampSceneMap(start.copy(z = 0.0), w, h).z)
-        assertEquals(start.z + 2, clampSceneMap(start.copy(z = 12.0), w, h).z)
+        // 23 degrés de large, le spot près du bord droit, le large à sa gauche.
+        assertTrue(abs(geo.lon(w) - geo.lon(0f) - 23.0) < 0.01)
+        assertTrue(abs(geo.px(mercatorX(-1.15)) / w - 0.88f) < 0.01f)
+        // La vue reste dans les photos.
         val west = MapFrameGeo(clampSceneMap(start.copy(x = 0.0), w, h), w, h)
         assertTrue(abs(west.lon(0f) + 44.0) < 0.01)
+    }
+
+    @Test
+    fun laVueNouveauPourTousUneSeuleFois() {
+        val kept = HashMap<String, Any>()
+        val store = object : KeyValueStore {
+            override fun getString(key: String, default: String?) = kept[key] as? String ?: default
+            override fun putString(key: String, value: String?) { if (value != null) kept[key] = value }
+            override fun getInt(key: String, default: Int) = kept[key] as? Int ?: default
+            override fun putInt(key: String, value: Int) { kept[key] = value }
+            override fun getBoolean(key: String, default: Boolean) = kept[key] as? Boolean ?: default
+            override fun putBoolean(key: String, value: Boolean) { kept[key] = value }
+            override fun contains(key: String) = key in kept
+            override fun remove(key: String) { kept.remove(key) }
+        }
+        // Une appli installée en vue Classique passe à Nouveau ; le retour à Classique est ensuite gardé.
+        store.putInt("simple_view", 0)
+        assertEquals(1, startView(store))
+        store.putInt("simple_view", 0)
+        assertEquals(0, startView(store))
     }
 
     @Test
@@ -134,6 +152,13 @@ class NouveauVueTest {
         assertEquals(45, shown.first().coef)
         assertEquals("1,5 m · 12 s", model.swell)
         assertEquals(model, WidgetModel.decode(model.encode()))
+    }
+
+
+    @Test
+    fun lHeureLaPlusProcheNeChangePasDeJour() {
+        assertEquals(LocalDateTime(2027, 1, 1, 11, 0), nearestHour(LocalDateTime(2027, 1, 1, 10, 44)))
+        assertEquals(LocalDateTime(2027, 1, 1, 23, 0), nearestHour(LocalDateTime(2027, 1, 1, 23, 40)))
     }
 
 }

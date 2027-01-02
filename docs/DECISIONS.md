@@ -1,5 +1,11 @@
 # Décisions et règles de travail
 
+## 2 janvier 2027 : carte fixe et vue Nouveau pour tous
+- « carte fixe, code tout et lance sur apk et sur le site ! On met par défaut la vue nouvelle pour tous même les anciens ».
+- La carte de l'accueil ne se déplace plus : la toucher ouvre « Où surfer ? ». La vue Nouveau est imposée une seule fois ; on peut revenir à Classique dans les réglages.
+- Le modèle « Moyenne » s'appelle « Surflog ».
+- Choix de l'assistant, à confirmer : « Où surfer ? » s'ouvre toujours à x0,5, sans reprendre la dernière position.
+
 ## 1er janvier 2027 : bouée dans Motivation, webcam nue, widget en trois colonnes
 - La bouée quitte la webcam pour l'encart Motivation. La barre de lecture de la webcam ne se montre qu'au toucher.
 - Le widget se présente comme la bande, sans fond ni emoji, en une seule taille, et donne les mêmes marées que l'appli.

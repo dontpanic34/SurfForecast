@@ -228,7 +228,9 @@ fun MainScreen(
         )
     }
 
-    if (showWhereToSurf) WhereMapPage(
+    val homeMap = HomeMapOpen.request
+    val closeMap = { showWhereToSurf = false; HomeMapOpen.request = null }
+    if (showWhereToSurf || homeMap != null) WhereMapPage(
         prefs = viewModel.settings,
         homeSpot = (uiState as? SurfUiState.Success)?.spotName,
         favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull(),
@@ -238,9 +240,10 @@ fun MainScreen(
         facingOf = viewModel::facingFor,
         spotsFailed = viewModel.mapScansFailed,
         onLoadSpots = viewModel::loadMapSpots,
-        onOpenSpot = { viewModel.openSpot(it); showWhereToSurf = false },
-        onSearch = { showWhereToSurf = false; showSpotDialog = true },
-        onClose = { showWhereToSurf = false }
+        onOpenSpot = { viewModel.openSpot(it); closeMap() },
+        onSearch = { closeMap(); showSpotDialog = true },
+        onClose = closeMap,
+        from = homeMap
     )
 
     // La carte d'un secteur ouverte par openSector (depuis « Où surfer ? » par exemple), par-dessus le reste.
@@ -249,7 +252,7 @@ fun MainScreen(
         spotNow = viewModel::spotNow,
         onLoadSpots = viewModel::loadSpotsNow,
         windUnit = viewModel.windUnit,
-        onOpenSpot = { showSpotDialog = false; showWhereToSurf = false; viewModel.openSpot(it) },
+        onOpenSpot = { showSpotDialog = false; closeMap(); viewModel.openSpot(it) },
         onToggleFavorite = { viewModel.toggleFavorite(it) },
         onReplaceFavorite = { name, slot -> viewModel.replaceFavorite(name, slot) }
     )
@@ -1102,7 +1105,7 @@ fun MainScreen(
         }
         // Une seule petite bulle par affichage : la légende des couleurs, reliée à ce qu'elle explique.
         val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding &&
-            !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
+            !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf && HomeMapOpen.request == null &&
             !showSatellite && !showLiveCam && !showModels
         // La bulle des outils attend l'ouverture qui suit celle des couleurs : une seule à la fois.
         val colorsSeenBefore = remember { PageHints.seen(PageHints.NOUVEAU) }
@@ -1423,8 +1426,8 @@ fun DynamicCardsSection(
                     val h = if (!Scene3D.active) natural
                         else if (Scene3D.camDp > 0f) min(Scene3D.camDp.dp, max(Scene3D.MIN_CAM.dp, screen * 0.28f))
                         else min(natural, max(84.dp, screen * 0.165f))
-                    // La languette des outils se loge à sa droite.
-                    Box(modifier = Modifier.fillMaxWidth().padding(end = if (Scene3D.active) TOOL_TAB_ROOM.dp else 0.dp)) {
+                    // Toute la largeur : la languette des outils chevauche l'image.
+                    Box(modifier = Modifier.fillMaxWidth()) {
                             SideEffect { InlineCamHost.topInset = 0f }
                             cam(spotName, { InlineCamHost.openFull(spotName) },
                                 Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))

@@ -51,9 +51,6 @@ import kotlin.math.roundToInt
 @Composable
 internal expect fun PlatformBack(enabled: Boolean, onBack: () -> Unit)
 
-/** La marge à droite de la webcam : la languette s'y loge. */
-internal const val TOOL_TAB_ROOM = 9
-
 /**
  * Réglages, Où surfer, Carnet et Thème, dans un encart qui glisse depuis le bord droit (vue Nouveau). Une languette au
  * bord de l'écran l'ouvre ; toucher ailleurs le referme. [top] : le haut de la webcam, le même avec ou sans webcam.

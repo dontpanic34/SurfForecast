@@ -3,6 +3,14 @@
 
 
 
+## 2 janvier 2027 : carte fixe, « Où surfer ? », webcam, vue Nouveau pour tous
+- Accueil, vue Carte : carte fixe à l'heure choisie, 23° de longitude, spot à 88 % de la largeur. La toucher ouvre « Où surfer ? » zoomé x3 sur la côte du spot, à la même heure ; « retour » revient à l'accueil.
+- « Où surfer ? » : s'ouvre à x0,5 (le mode et les modèles choisis sont gardés, plus la position) ; étiquettes sur deux lignes (nom, puis « 4,0 m · 13 s ») ; vitesses x1, x2, x4 toutes visibles, l'active remplie ; « Moyenne » s'appelle « Surflog ».
+- Webcam sur toute la largeur, la languette des outils la chevauche.
+- Courbe des heures : « Now » ne se pose plus sur aucun chiffre ; la hauteur reste entière au bord droit. À partir de 23 h 30, l'appli restait sur 0 h du matin même : elle reste à 23 h.
+- Vue « Nouveau » mise une fois pour tout le monde ; retour dans Réglages, « Affichage », « Classique ».
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis, captures web à 412 px. Pas vu sur téléphone : la languette sur la webcam, le toucher de la carte.
+
 ## 1er janvier 2027, nuit : l'angle de la vue du ciel, Montalivet seulement
 - L'APK 1.0.1033 l'applique à tous les spots, contre la consigne du propriétaire (« La vue ciel concerne juste Montalivet »). Et l'angle était à l'envers (erreur dans la consigne). Corrigés dans `mer3d.html`, `app.py` et l'appli (`Scene3D.kt`) : les autres spots retrouvent leur vue, Montalivet a la vue choisie (village à gauche, forêt derrière). Pas encore en APK.
 

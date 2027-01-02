@@ -231,13 +231,7 @@ class SurfController(
         SkyGraphSettings.loadSimpleWeekSize(prefs.getInt("simple_week_size", 2))
         SkyGraphSettings.loadSimpleBg(prefs.getInt("simple_bg3", 4))
         Scene3D.load { k, d -> prefs.getInt(k, d) }
-        // Une installation neuve ouvre la vue Nouveau (demande du propriétaire) ; l'appli déjà installée garde la sienne.
-        var savedView = prefs.getInt("simple_view", -1)
-        if (savedView < 0 && listOf("spot_chosen", "onboarding_v1_done", "onboarding_v2_done").none { prefs.getBoolean(it, false) }) {
-            savedView = 1
-            prefs.putInt("simple_view", savedView)
-        }
-        SkyGraphSettings.loadSimpleView(savedView.coerceAtLeast(0))
+        SkyGraphSettings.loadSimpleView(startView(prefs))
         SkyGraphSettings.loadCurve(prefs.getInt("graph_curve_dp", SkyGraphSettings.DEFAULT_CURVE))
         SkyGraphSettings.loadShowChop(prefs.getInt("show_chop", 1) == 1)
         SkyGraphSettings.persist = { k, v -> prefs.putInt(k, v) }
@@ -686,7 +680,8 @@ class SurfController(
     ): LiveConditions? {
         val today = now.date
         // Heure pleine la plus proche (10h44 -> 11h), comme le bandeau de l'écran principal.
-        val nearestHour = if (now.minute >= 30) (now.hour + 1) % 24 else now.hour
+        // À 23 h 30 passées on reste à 23 h : 0 h serait celui du matin même, déjà passé.
+        val nearestHour = if (now.minute >= 30) minOf(now.hour + 1, 23) else now.hour
         val hour = hours.filter { it.rawTime.date == today }
             .minByOrNull { kotlin.math.abs(it.rawTime.hour - nearestHour) }
             ?: hours.firstOrNull()
@@ -1227,4 +1222,16 @@ class SurfController(
         const val DEFAULT_COLLAPSED_CARDS = "surf,wind,weather,hourly"
         val DEFAULT_CARDS_ORDER = listOf("weekly", "dailyTimeline", "surf", "wind", "weather", "hourly")
     }
+}
+
+/**
+ * La vue à l'ouverture (1 : Nouveau, 0 : Classique). La vue Nouveau est mise une fois pour tout le monde, installations
+ * anciennes comprises (demande du propriétaire) ; ensuite le choix fait dans les réglages est gardé.
+ */
+internal fun startView(prefs: KeyValueStore): Int {
+    if (!prefs.getBoolean("new_view_for_all", false)) {
+        prefs.putInt("simple_view", 1)
+        prefs.putBoolean("new_view_for_all", true)
+    }
+    return prefs.getInt("simple_view", 1)
 }

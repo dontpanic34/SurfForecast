@@ -272,7 +272,7 @@ fun InlineSpotCam(spotName: String, onFullscreen: () -> Unit, modifier: Modifier
                     .clip(RoundedCornerShape(50)).background(if (i == index) Color.White else Color(0x80FFFFFF)))
             }
             Text("${index + 1}/${cams.size} ›", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF7CC7F0),
-                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).then(chip).clickable { index = (index + 1) % cams.size })
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 20.dp).then(chip).clickable { index = (index + 1) % cams.size })
         }
     }
     }

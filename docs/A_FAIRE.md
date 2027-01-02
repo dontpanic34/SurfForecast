@@ -1,5 +1,9 @@
 # À faire
 
+## 2 janvier 2027
+- Encart « Nouveautés » montré une seule fois : attend le texte et la maquette validés.
+- Sur téléphone : languette des outils sur la webcam, toucher de la carte de l'accueil, étiquettes de « Où surfer ? ».
+
 ## Taille au bord hors de France (1er janvier 2027)
 - 138 spots étrangers gardent « large ». Quand RESOURCECODE (Ifremer) rouvre : demander l'accès et refaire le calcul pour l'Espagne atlantique et le Portugal. Rien en vue pour le Maroc et les îles.
 - À trancher : la licence de RESOURCECODE oblige à partager les parts aux mêmes conditions (CC BY-SA).
