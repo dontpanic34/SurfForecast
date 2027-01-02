@@ -3,6 +3,13 @@
 
 
 
+## 2 janvier 2027 : plein écran, volet en icônes, page « Spots » en lignes, icône Surflog
+- Carte de l'accueil : bouton « plein écran » en bas à droite, qui ouvre la carte en grand (le toucher marche toujours).
+- Volet de droite : une colonne d'icônes de 40 dp, sans libellés (gardés pour le lecteur d'écran).
+- Page « Spots » : une ligne par région (vignette de nos fonds avec la zone encadrée, nom, houle mini à maxi, vent). France en 10 lignes, du Pays basque à la Méditerranée Est ; une ligne qui réunit plusieurs régions ouvre sa carte avec le choix en haut. Autres pays : mêmes lignes, régions inchangées. Les noms ne se coupent plus au milieu d'un mot.
+- Page « Modèle » : l'icône de l'appli devant « Surflog ».
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Captures web à 360 et 412 px.
+
 ## 2 janvier 2027 : carte fixe, « Où surfer ? », webcam, vue Nouveau pour tous
 - Accueil, vue Carte : carte fixe à l'heure choisie, 23° de longitude, spot à 88 % de la largeur. La toucher ouvre « Où surfer ? » zoomé x3 sur la côte du spot, à la même heure ; « retour » revient à l'accueil.
 - « Où surfer ? » : s'ouvre à x0,5 (le mode et les modèles choisis sont gardés, plus la position) ; étiquettes sur deux lignes (nom, puis « 4,0 m · 13 s ») ; vitesses x1, x2, x4 toutes visibles, l'active remplie ; « Moyenne » s'appelle « Surflog ».

@@ -7,11 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,10 +16,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,11 +35,9 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 /** Le retour d'Android referme ce qui est ouvert par-dessus la page ; sur le web, rien à faire. */
@@ -64,7 +57,7 @@ internal fun ToolDrawer(
     var open by remember { mutableStateOf(false) }
     val p by animateFloatAsState(if (open) 1f else 0f, tween(220))
     val density = LocalDensity.current
-    var width by remember { mutableStateOf(with(density) { 158.dp.roundToPx() }) }
+    var width by remember { mutableStateOf(with(density) { 48.dp.roundToPx() }) }
     PlatformBack(open) { open = false }
     // Les couleurs des encarts de la vue : sombres, ou la « Brume marine » en thème clair.
     val t = sceneTones()
@@ -82,18 +75,17 @@ internal fun ToolDrawer(
                 .background(Brush.verticalGradient(if (t.light) listOf(t.card, t.card) else listOf(Color(0xF70A2A3A), Color(0xFA0A1C2A))))
                 .border(1.dp, edge, shape)
                 .pointerInput(Unit) { detectTapGestures { } }
-                .padding(5.dp).width(IntrinsicSize.Max).widthIn(min = 148.dp)
+                .padding(4.dp).width(40.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Des icônes seules, pour que le volet ouvert ne cache presque rien ; le nom reste pour le lecteur d'écran.
             @Composable fun line(label: String, first: Boolean, onClick: () -> Unit, icon: @Composable () -> Unit) {
-                if (!first) Box(Modifier.fillMaxWidth().height(1.dp).background(rule))
-                Row(
-                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(11.dp)).clickable { open = false; onClick() }
-                        .padding(horizontal = 10.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    icon()
-                    Text(label, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, softWrap = false)
-                }
+                if (!first) Box(Modifier.width(28.dp).height(1.dp).background(rule))
+                Box(
+                    modifier = Modifier.size(40.dp, 42.dp).clip(RoundedCornerShape(11.dp)).clickable { open = false; onClick() }
+                        .semantics { contentDescription = label },
+                    contentAlignment = Alignment.Center
+                ) { icon() }
             }
             line(tr("Réglages"), true, onSettings) { SettingsIcon(SettingsIcons.Gear, ink, 22.dp) }
             line(tr("Où surfer"), false, onWhere) {

@@ -1,5 +1,8 @@
 package com.surfcast.surfforecast
 
+import com.surfcast.surfforecast.resources.ic_launcher_foreground
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,8 +61,18 @@ private val LOGOS: Map<ForecastSite, DrawableResource> = mapOf(
 
 @Composable
 private fun LogoSite(site: ForecastSite?, modifier: Modifier = Modifier) {
+    if (site == null) return LogoSurflog(modifier)
     val logo = LOGOS[site] ?: return
     Image(painterResource(logo), contentDescription = null, contentScale = ContentScale.Fit, modifier = modifier.size(28.dp).clip(RoundedCornerShape(7.dp)))
+}
+
+/** L'icône de l'appli, comme au lanceur : le dessin est agrandi, le lanceur n'en montrant que le milieu (72 sur 108). */
+@Composable
+private fun LogoSurflog(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.size(28.dp).clip(RoundedCornerShape(7.dp)).background(Brush.linearGradient(listOf(Color(0xFF0B1E2E), Color(0xFF123044)))),
+        contentAlignment = Alignment.Center
+    ) { Image(painterResource(Res.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.requiredSize(36.dp)) }
 }
 
 /** La liste du réglage « Modèle » : Surflog en tête, puis les sites. */
@@ -107,7 +120,7 @@ internal fun EncartModele(site: ForecastSite?, manuel: Boolean) {
     CarteRefonte {
         Column(modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 108.dp).padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-                LogoSite(site)
+                if (site != null || !manuel) LogoSite(site)
                 Text(site?.label ?: (if (manuel) tr("Manuel") else SURFLOG), fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte())
             }
             Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -1,5 +1,10 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -177,6 +182,14 @@ internal fun SceneMap(spotName: String, site: ForecastSite?, time: LocalDateTime
             tr("Carte indisponible"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White,
             style = TextStyle(shadow = Shadow(Color.Black, Offset(0f, 2f), 6f)), modifier = Modifier.align(Alignment.Center)
         )
+        // « Plein écran », comme sur la webcam : la même carte en grand, avec ses prévisions.
+        val full = tr("Plein écran")
+        Box(
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 14.dp).size(34.dp)
+                .clip(RoundedCornerShape(50)).background(Color(0xB80A0D12))
+                .clickable(onClickLabel = full) { HomeMapOpen.request = HomeMapRequest(spotName, time) },
+            contentAlignment = Alignment.Center
+        ) { Icon(SettingsIcons.FullScreen, contentDescription = full, tint = Color.White, modifier = Modifier.size(20.dp)) }
         // Les sources, en tout petit, là où elles ne gênent pas.
         Text(
             "© ESA WorldCover, Copernicus Sentinel · Open-Meteo", fontSize = 6.5.sp, lineHeight = 8.sp, maxLines = 1, color = Color.White.copy(alpha = .55f),

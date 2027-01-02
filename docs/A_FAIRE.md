@@ -1,5 +1,8 @@
 # À faire
 
+## 2 janvier 2027 (soir)
+- Carte d'une région très fournie (Finistère Sud) : beaucoup de traits entre les noms et les points, défaut déjà là avant les lignes. À revoir si ça gêne.
+
 ## 2 janvier 2027
 - Encart « Nouveautés » montré une seule fois : attend le texte et la maquette validés.
 - Sur téléphone : languette des outils sur la webcam, toucher de la carte de l'accueil, étiquettes de « Où surfer ? ».

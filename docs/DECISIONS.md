@@ -1,5 +1,10 @@
 # Décisions et règles de travail
 
+## 2 janvier 2027 : « Spots » en lignes, volet en icônes
+- « Bcp trop gros mdr remet la vue icône, comme ça même déplié ça gêne pas ».
+- « je veux d'abord voir pays basque puis landes puis gironde puis bretagne et après le reste ». Puis validé (« Oui ») : 10 lignes pour la France, avec une petite carte satellite faite avec nos fonds, rien repris d'une autre appli.
+- « pour la carte je veux un icône qui montre le plein écran ».
+
 ## 2 janvier 2027 : carte fixe et vue Nouveau pour tous
 - « carte fixe, code tout et lance sur apk et sur le site ! On met par défaut la vue nouvelle pour tous même les anciens ».
 - La carte de l'accueil ne se déplace plus : la toucher ouvre « Où surfer ? ». La vue Nouveau est imposée une seule fois ; on peut revenir à Classique dans les réglages.

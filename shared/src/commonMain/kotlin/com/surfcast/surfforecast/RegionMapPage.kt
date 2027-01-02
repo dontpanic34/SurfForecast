@@ -83,19 +83,23 @@ internal fun RegionMapPage(
     onSpot: (String) -> Unit,
     onStar: (String) -> Unit,
     onBack: () -> Unit,
-    onClose: (() -> Unit)?
+    onClose: (() -> Unit)?,
+    /** Les régions réunies sous la même ligne de « Spots » (Finistère Sud, Morbihan) : on passe de l'une à l'autre. */
+    parts: List<String> = emptyList(),
+    onPart: (String) -> Unit = {}
 ) {
     BoxWithConstraints(modifier = Modifier.widthIn(max = 520.dp).fillMaxSize().background(MAP_BACK).clipToBounds()) {
         val w = maxWidth.value
         val density = LocalDensity.current
         val spots = region.spots.sortedByDescending { it.latitude }
         // Trop de spots pour l'écran (Landes) : la carte s'allonge et on la fait glisser, les noms ne se chevauchent pas.
-        val h = maxOf(maxHeight.value, 96f + 34f + (spots.size - 1) * 31f)
+        val head = if (parts.size > 1) 44f else 0f
+        val h = maxOf(maxHeight.value, 96f + head + 34f + (spots.size - 1) * 31f)
         val xs = spots.map { mercatorX(it.longitude) }
         val ys = spots.map { mercatorY(it.latitude) }
         val spanX = xs.max() - xs.min()
         val spanY = ys.max() - ys.min()
-        val top = 96f
+        val top = 96f + head
         val bottom = h - 34f
         val right = w - 12f
         val measurer = rememberTextMeasurer()
@@ -212,9 +216,12 @@ internal fun RegionMapPage(
           }
         }
 
-        Box(modifier = Modifier.fillMaxWidth().background(Refonte.fond().copy(alpha = 0.9f)).padding(horizontal = 6.dp, vertical = 8.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().background(Refonte.fond().copy(alpha = 0.9f)).padding(horizontal = 6.dp, vertical = 8.dp)) {
             if (onClose != null) EnTetePage(tr(region.name), onBack = onBack, onClose = onClose)
             else EnTetePage(tr(region.name), onBack = onBack, onClose = onBack)
+            if (parts.size > 1) Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                parts.forEach { name -> PuceRefonte(tr(name), name == region.name, Modifier.weight(1f), taille = 13.sp) { onPart(name) } }
+            }
         }
         if (keys.any { it in tiles }) Text("© IGN", fontSize = 11.sp, style = ink, modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp))
     }

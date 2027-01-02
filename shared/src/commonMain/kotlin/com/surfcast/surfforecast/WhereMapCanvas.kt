@@ -91,6 +91,12 @@ internal open class MapPhotos(protected val scope: CoroutineScope) {
         return null
     }
 
+    /** La photo la plus nette qui couvre tout un rectangle : les vignettes de « Spots ». Coordonnées Mercator. */
+    fun photoOver(x0: Double, x1: Double, y0: Double, y1: Double): MapPhoto? {
+        val p = COAST_PHOTO.takeIf { x0 >= mercatorX(it.west) && x1 <= mercatorX(it.east) && y0 >= mercatorY(it.north) && y1 <= mercatorY(it.south) }
+        return photo(p ?: EUROPE_PHOTO)
+    }
+
     private fun mask(p: PhotoSpec): SeaMask? {
         masks[p.file]?.let { return it }
         if (asked.add(p.file + "_mer")) scope.launch {

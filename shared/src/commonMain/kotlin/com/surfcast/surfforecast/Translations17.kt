@@ -4,6 +4,12 @@ package com.surfcast.surfforecast
 private fun t(en: String, de: String, nl: String, es: String) = listOf(en, de, nl, es)
 
 internal val TR_PART_17: Map<String, List<String>> = mapOf(
+    "Bretagne Sud" to t("South Brittany", "Südbretagne", "Zuid-Bretagne", "Bretaña sur"),
+    "Bretagne Nord" to t("North Brittany", "Nordbretagne", "Noord-Bretagne", "Bretaña norte"),
+    "Charentes" to t("Charentes", "Charentes", "Charentes", "Charentes"),
+    "Normandie / Manche" to t("Normandy / Channel", "Normandie / Ärmelkanal", "Normandië / Kanaal", "Normandía / Canal"),
+    "Méditerranée Ouest" to t("West Mediterranean", "Westliches Mittelmeer", "West-Middellandse Zee", "Mediterráneo oeste"),
+    "Méditerranée Est" to t("East Mediterranean", "Östliches Mittelmeer", "Oost-Middellandse Zee", "Mediterráneo este"),
     "3 modèles de vagues" to t("3 wave models", "3 Wellenmodelle", "3 golfmodellen", "3 modelos de olas"),
     "WAVEWATCH III côtier, ± 20 %" to t("Coastal WAVEWATCH III, ± 20%", "WAVEWATCH III Küste, ± 20 %", "WAVEWATCH III kust, ± 20%", "WAVEWATCH III costero, ± 20 %"),
     "Ressenti, rafales comprises" to t("Feels-like, gusts included", "Gefühlt, Böen inbegriffen", "Gevoelswind, vlagen inbegrepen", "Sensación, rachas incluidas"),
