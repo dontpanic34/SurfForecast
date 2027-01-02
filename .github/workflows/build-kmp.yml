@@ -49,6 +49,9 @@ jobs:
   # Site web : statique, installable depuis le navigateur (Safari « Sur l'écran d'accueil »).
   web:
     runs-on: ubuntu-latest
+    # contents: write : l'APK est déposée dans les Releases (voir plus bas).
+    permissions:
+      contents: write
     env:
       # Secrets GitHub (Settings > Secrets > Actions) : sans eux, le site est construit mais pas publié.
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -118,6 +121,20 @@ jobs:
           ./gradlew :app:assembleRelease --stacktrace
           cp app/build/outputs/apk/release/app-release.apk "$DIST/surflog.apk"
           printf '{"versionCode":%s,"versionName":"1.0.%s"}\n' ${{ github.run_number }} ${{ github.run_number }} > "$DIST/apk-version.json"
+
+      # Cloudflare Pages refuse les fichiers de plus de 25 Mo et l'APK en fait 45 : elle est déposée dans les
+      # Releases GitHub, et surflog.fr/surflog.apk y renvoie.
+      - name: Publish APK as a release
+        if: github.ref_name == 'web'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DIST=shared/build/dist/wasmJs/productionExecutable
+          N=${{ github.run_number }}
+          test -f "$DIST/surflog.apk"
+          gh release create "apk-$N" "$DIST/surflog.apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Surflog 1.0.$N" --notes "APK Android" --latest
+          printf '/surflog.apk https://github.com/%s/releases/latest/download/surflog.apk 302\n' "$GITHUB_REPOSITORY" > "$DIST/_redirects"
+          rm "$DIST/surflog.apk"
 
       - name: Screenshot in headless Chrome
         continue-on-error: true
