@@ -48,7 +48,7 @@ import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.delay
 
 /**
- * La page « Spots » (maquettes 04 à 08) : recherche, favoris (3 places), onglets des pays, une tuile par région qui ouvre sa carte,
+ * La page « Spots » (maquettes 04 à 08) : recherche, favoris (3 places), onglets des pays, une ligne par région qui ouvre sa carte,
  * « Mes pics » et « Ajouter mon pic ». Un tap sur un spot l'ouvre ; l'étoile l'ajoute aux favoris ou le retire, et demande
  * lequel remplacer quand les 3 places sont prises. Toucher « Favoris » (ou appuyer longtemps sur un favori) permet de les
  * réordonner. À la première ouverture ([mandatory]), pas de bouton de fermeture : il faut choisir un spot.
@@ -81,6 +81,7 @@ fun SpotSelectionDialog(
                 ?: countries.first().name
         )
     }
+    var row by remember { mutableStateOf<RegionRow?>(null) }
     var region by remember { mutableStateOf<SurfSubRegionItem?>(null) }
     // Gironde, Landes et Pays basque ouvrent la carte d'un secteur ; les autres régions gardent leur carte.
     var sectorPage by remember { mutableStateOf<SectorPageState?>(null) }
@@ -90,12 +91,11 @@ fun SpotSelectionDialog(
 
     val favorites = currentFavorites.take(FAVORITE_SLOTS).filterNotNull()
     val country = countries.first { it.name == countryName }
-    // En France, les régions du nord au sud, comme sur la maquette.
-    val regions = country.regions.flatMap { it.subRegions }.let { list ->
-        if (country.name == "France") list.sortedByDescending { s -> s.spots.map { it.latitude }.average() } else list
-    }
-    // Une tuile ne lit que quelques spots répartis dans sa région ; la carte d'une région charge tous les siens.
-    val samples = remember(countryName) { regions.associate { it.name to tileSample(it.spots) } }
+    val rows = remember(countryName) { regionRows(country) }
+    // Une ligne ne lit que quelques spots répartis dans sa région ; la carte d'une région charge tous les siens.
+    val samples = remember(countryName) { rows.associate { it.name to tileSample(it.spots) } }
+    val scope = rememberCoroutineScope()
+    val photos = remember { MapPhotos(scope) }
     LaunchedEffect(countryName, favorites) {
         // Favoris et région ouverte : le vent des cinq modèles ; les tuiles et la recherche : un seul (quota d'Open-Meteo).
         onLoadSpots(favorites, true)
@@ -139,7 +139,8 @@ fun SpotSelectionDialog(
                 } else if (shownRegion != null) {
                     RegionMapPage(
                         region = shownRegion, favorites = favorites, spotNow = spotNow, windUnit = windUnit, stars = !mandatory,
-                        onSpot = ::open, onStar = ::star, onBack = { region = null }, onClose = if (mandatory) null else onDismiss
+                        onSpot = ::open, onStar = ::star, onBack = { region = null }, onClose = if (mandatory) null else onDismiss,
+                        parts = row?.parts.orEmpty().map { it.name }, onPart = { name -> region = row?.parts?.firstOrNull { it.name == name } }
                     )
                 } else Column(modifier = Modifier.widthIn(max = 520.dp).fillMaxSize().padding(horizontal = 6.dp, vertical = 8.dp)) {
                     if (mandatory) Text(
@@ -176,20 +177,20 @@ fun SpotSelectionDialog(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 CountryTabs(countries.map { it.name }, countryName) { countryName = it }
                                 Spacer(modifier = Modifier.height(8.dp))
-                                regions.chunked(2).forEach { pair ->
-                                    Row(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        pair.forEach { r ->
-                                            RegionTile(
-                                                r.name, samples[r.name].orEmpty().mapNotNull { spotNow(it) }, windUnit,
-                                                chosen = r.spots.any { it.name == currentSpot }, modifier = Modifier.weight(1f)
-                                            ) {
-                                                val sector = sectorForSubRegion(r.name, currentSpot, favorites)
-                                                if (sector != null) sectorPage = SectorPageState(sector) else region = r
-                                            }
+                                CarteRefonte {
+                                    rows.forEachIndexed { i, r ->
+                                        if (i > 0) SeparateurCarte()
+                                        RegionLine(
+                                            r, samples[r.name].orEmpty().mapNotNull { spotNow(it) }, windUnit, photos,
+                                            chosen = r.spots.any { it.name == currentSpot }
+                                        ) {
+                                            val part = r.partFor(currentSpot, favorites)
+                                            val sector = sectorForSubRegion(part.name, currentSpot, favorites)
+                                            if (sector != null) sectorPage = SectorPageState(sector) else { row = r; region = part }
                                         }
-                                        if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
                                     }
                                 }
+                                Spacer(modifier = Modifier.height(8.dp))
                                 if (!mandatory && MyPeaks.items.isNotEmpty()) {
                                     Etiquette("Mes pics")
                                     CarteRefonte {
@@ -408,49 +409,6 @@ private fun CountryTabs(names: List<String>, selected: String, onSelect: (String
     }
 }
 
-/** La tuile d'une région : son nom, son vent en haut à droite, ses vagues (mini et maxi, ou une seule à la moyenne). */
-@Composable
-private fun RegionTile(name: String, spots: List<SpotNow>, windUnit: String, chosen: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val wind = regionWind(spots)
-    val waves = regionWaves(spots)
-    val offshore = regionPool(spots).any { it.offshore }
-    Box(
-        modifier = modifier.height(128.dp).fondCarte()
-            .then(if (chosen) Modifier.border(BorderStroke(1.dp, Refonte.accent()), RoundedCornerShape(16.dp)) else Modifier)
-            .clickable(onClick = onClick).padding(start = 12.dp, end = 9.dp, top = 8.dp, bottom = 10.dp)
-    ) {
-        // Le nom laisse la place du vent ; trop long, il passe sur deux lignes.
-        Text(
-            tr(name), fontSize = 17.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(end = 70.dp, top = 3.dp)
-        )
-        if (wind != null) Row(modifier = Modifier.align(Alignment.TopEnd), verticalAlignment = Alignment.CenterVertically) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(end = 3.dp)) {
-                WindArrow(wind.windFrom, wind.windColor, 17.dp)
-                Text(SurfUnitsHelper.formatCardinalFr(compassOf(wind.windFrom)), fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.ExtraBold)
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(SurfUnitsHelper.formatWindValue(wind.windKmh, windUnit), fontSize = 20.sp, lineHeight = 22.sp, fontWeight = FontWeight.ExtraBold)
-                Text(SurfUnitsHelper.getWindUnitSymbol(windUnit), fontSize = 10.sp, lineHeight = 11.sp, color = Refonte.grise())
-            }
-        }
-        Row(modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
-            waves.forEachIndexed { i, (height, color) ->
-                if (i > 0) Text(tr("à"), fontSize = 14.sp, color = Refonte.grise(), modifier = Modifier.padding(bottom = 2.dp))
-                val single = waves.size == 1
-                Column {
-                    Box(modifier = Modifier.height(30.dp), contentAlignment = Alignment.BottomStart) { WaveDrawing(height, color) }
-                    Row(modifier = Modifier.padding(top = 2.dp)) {
-                        Text(heightText(height), fontSize = if (single) 30.sp else 24.sp, lineHeight = if (single) 32.sp else 26.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.alignByBaseline())
-                        Text(if (single) " " + tr("m en moy.") else " m", fontSize = 13.sp, color = Refonte.grise(), modifier = Modifier.alignByBaseline())
-                        if (offshore) Text(" " + tr("large"), fontSize = 10.sp, color = Refonte.grise(), maxLines = 1, softWrap = false, modifier = Modifier.alignByBaseline())
-                    }
-                }
-            }
-        }
-    }
-}
-
 private val COMPASS_16 = arrayOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")
 
 /** La provenance en lettres (abréviation anglaise, que [SurfUnitsHelper.formatCardinalFr] met en français). */
@@ -484,15 +442,5 @@ internal fun DrawScope.drawWave(left: Float, baseline: Float, width: Float, colo
             drawPath(path, color.copy(alpha = 0.3f))
             drawPath(path, color, style = Stroke(stroke / k, cap = StrokeCap.Round))
         }
-    }
-}
-
-/** La vague d'une tuile, dans une des trois tailles. */
-@Composable
-private fun WaveDrawing(heightM: Double, color: Color) {
-    val k = floatArrayOf(0.75f, 0.95f, 1.15f)[waveSizeStep(heightM)]
-    Canvas(modifier = Modifier.size((58 * k).dp, (24 * k).dp)) {
-        val unit = size.width / 58f
-        drawWave(left = 5 * unit, baseline = size.height - 2 * unit, width = 48 * unit, color = color, stroke = 2.dp.toPx(), margin = 5f)
     }
 }

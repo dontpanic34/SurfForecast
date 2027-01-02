@@ -1,6 +1,7 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import kotlin.math.min
 import kotlin.random.Random
 import kotlin.math.max
 import androidx.compose.animation.core.animateDpAsState
@@ -193,18 +194,12 @@ fun DailyTimelineCard(
         LaunchedEffect(Unit) { AppForeground.events.collect { comeback++ } }
         val draw = remember(shoreSpotName, selectedDate, hour.rawTime.hour, Scene3D.flat, comeback) { Random.nextInt(PRINT_DRAWS) }
         val print = printSceneJson(hour, conditionBand(ratings[selectedIndex]), sunrise, sunset, idealSwellDirection, draw)
-        var showVoices by remember { mutableStateOf(false) }
-        if (showVoices) ModelsExplorerDialog(
-            groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
-            idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = hour,
-            onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
-        )
         val sizes = if (noCam) Scene3D.solo else Scene3D.sizes
         SceneTheme {
             Column(modifier = Modifier.background(sceneTones().page), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Day3DPhraseCard(
                     hour, conditionBand(ratings[selectedIndex]), ratings[selectedIndex].why, idealSwellDirection, motivationLabel != null, onMotivationSelect,
-                    onModels = { showVoices = true }, buoy = buoy
+                    onModels = { ModelsOpen.show(hour) }, buoy = buoy
                 )
                 Day3DScene(
                     dayJson = json, printJson = print, town = town, hourly = hour,
@@ -237,6 +232,7 @@ fun DailyTimelineCard(
                     val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
                         dayBandsByDate(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel)
                     }
+                    SessionCard(DayMatch.match)
                     WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate, sizes.week)
                 }
             }
@@ -260,12 +256,6 @@ fun DailyTimelineCard(
         // Simple : le graphique et la marée vont d'un bord à l'autre de l'encart (plus de rectangle posé dans l'encart).
         Column(modifier = if (SkyGraphSettings.simpleView) Modifier.padding(top = 8.dp) else Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) {
             if (selectedIndex in ratings.indices) {
-                var showVoices by remember { mutableStateOf(false) }
-                if (showVoices) ModelsExplorerDialog(
-                    groupedByDate = groupedByDate, dailySunInfo = dailySunInfo, dailyTides = dailyTides, windUnit = windUnit,
-                    idealSwellDirection = idealSwellDirection, surferLevel = surferLevel, initialHour = curveHours[selectedIndex],
-                    onOpenSettings = onOpenModelSettings, onDismiss = { showVoices = false }
-                )
                 val shownRating = ratings[selectedIndex]
                 val shownBand = conditionBand(shownRating)
                 if (SkyGraphSettings.simpleView) {
@@ -309,7 +299,7 @@ fun DailyTimelineCard(
                         if (daySpread >= MODELS_SPLIT_SPREAD) {
                             Text(
                                 "Modèles partagés ›", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFF9A1F), maxLines = 1,
-                                modifier = Modifier.clickable { showVoices = true }
+                                modifier = Modifier.clickable { ModelsOpen.show(curveHours[selectedIndex]) }
                             )
                         }
                     }

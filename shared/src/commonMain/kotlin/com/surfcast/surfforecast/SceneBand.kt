@@ -63,7 +63,7 @@ internal fun SceneBand(
         ) {
             val rule: @Composable () -> Unit = { Box(Modifier.width(1.dp).fillMaxHeight().background(if (t.light) t.border else Color(0xFF2B4655))) }
             Column(
-                modifier = Modifier.weight(1f).fillMaxHeight().clickable { settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) },
+                modifier = Modifier.weight(1f).fillMaxHeight().hintAnchor(Reperes.VENT).clickable { settings?.onWindUnit?.invoke(nextWindUnit(windUnit)) },
                 horizontalAlignment = Alignment.CenterHorizontally
             ) { BandWind(hourly, windUnit, beachFacing, surferLevel, t, k) }
             rule()

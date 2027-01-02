@@ -1,7 +1,12 @@
 package com.surfcast.surfforecast
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,8 +28,6 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -43,8 +46,19 @@ import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 
-/** La vue large : 34 degrés de longitude sur la largeur de l'écran ; le pincement va jusqu'à 4 fois. */
-private const val WIDE_DEGREES = 34.0
+/** La carte de l'accueil : 23 degrés de longitude sur sa largeur, le spot près du bord droit, pour voir la houle arriver. */
+private const val WIDE_DEGREES = 23.0
+private const val SPOT_AT = 0.88
+
+/** Toucher la carte de l'accueil : « Où surfer ? » s'ouvre en grand sur la côte de ce spot, à l'heure montrée. */
+class HomeMapRequest(val spot: String, val time: LocalDateTime)
+
+internal object HomeMapOpen {
+    /** Le point orange du bouton « Où surfer » : la semaine est mauvaise ici. */
+    var dot by mutableStateOf(false)
+
+    var request by mutableStateOf<HomeMapRequest?>(null)
+}
 
 /** La carte ne sort pas des photos de l'Europe. */
 private const val WEST = -44.0
@@ -54,20 +68,19 @@ private const val SOUTH = 22.0
 
 private fun wideZoom(w: Float): Double = ln(360.0 / WIDE_DEGREES * w / 256) / ln(2.0)
 
-/** La vue reste dans les photos ; plus large qu'elles, elle se centre dessus. Mesures en dp. */
+/** La vue de l'accueil reste dans les photos ; plus large qu'elles, elle se centre dessus. Mesures en dp. */
 internal fun clampSceneMap(v: SeaMapView, w: Float, h: Float): SeaMapView {
-    val view = v.copy(z = v.z.coerceIn(wideZoom(w), wideZoom(w) + 2))
     fun within(x: Double, from: Double, to: Double, half: Double) = if (to - from < 2 * half) (from + to) / 2 else x.coerceIn(from + half, to - half)
-    return view.copy(
-        x = within(view.x, mercatorX(WEST), mercatorX(EAST), w / 2 / view.scale),
-        y = within(view.y, mercatorY(NORTH), mercatorY(SOUTH), h / 2 / view.scale)
+    return v.copy(
+        x = within(v.x, mercatorX(WEST), mercatorX(EAST), w / 2 / v.scale),
+        y = within(v.y, mercatorY(NORTH), mercatorY(SOUTH), h / 2 / v.scale)
     )
 }
 
-/** À l'ouverture : le spot aux sept dixièmes de la largeur, le large à sa gauche. */
+/** La vue, fixe : le spot à [SPOT_AT] de la largeur, tout le large à sa gauche. */
 internal fun startSceneMap(lat: Double, lon: Double, w: Float, h: Float): SeaMapView {
     val view = SeaMapView(mercatorX(lon), mercatorY(lat), wideZoom(w))
-    return clampSceneMap(view.copy(x = view.x - w * .2 / view.scale, y = view.y + h * .03 / view.scale), w, h)
+    return clampSceneMap(view.copy(x = view.x - w * (SPOT_AT - .5) / view.scale, y = view.y + h * .03 / view.scale), w, h)
 }
 
 /** Les fichiers de la mer déjà lus, gardés une heure : changer d'heure ou de vue ne les redemande pas. */
@@ -100,7 +113,7 @@ private class SceneField {
 /**
  * La vue « Carte » de l'encart : la mer colorée par la taille de la houle à [time], les contours et leurs chiffres, et le spot en
  * point jaune. Mêmes fichiers communs et mêmes photos que « Où surfer » : le téléphone ne demande aucune grille.
- * Un doigt déplace la carte, deux doigts zooment.
+ * La carte est fixe ; la toucher ouvre « Où surfer ? » en grand.
  */
 @Composable
 internal fun SceneMap(spotName: String, site: ForecastSite?, time: LocalDateTime, modifier: Modifier = Modifier) {
@@ -121,39 +134,11 @@ internal fun SceneMap(spotName: String, site: ForecastSite?, time: LocalDateTime
     val labelStyle = LocalTextStyle.current.merge(TextStyle(color = Color(0xFF06202C), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold))
     val density = LocalDensity.current.density
 
-    BoxWithConstraints(modifier = modifier.clipToBounds()) {
+    BoxWithConstraints(modifier = modifier.clipToBounds().clickable(onClickLabel = tr("Où surfer")) { HomeMapOpen.request = HomeMapRequest(spotName, time) }) {
         val w = constraints.maxWidth / density
         val h = constraints.maxHeight / density
-        var moved by remember(spotName, Scene3D.recenter, w) { mutableStateOf<SeaMapView?>(null) }
-        val view = moved?.let { clampSceneMap(it, w, h) } ?: startSceneMap(spot?.latitude ?: 45.4, spot?.longitude ?: -1.15, w, h)
-        val current by rememberUpdatedState(view)
-        // Le point sous les doigts reste sous eux.
-        fun move(from: Offset, pan: Offset, zoom: Float) {
-            val geo = MapFrameGeo(current, w, h)
-            val x = from.x / density
-            val y = from.y / density
-            val ax = geo.mx(x)
-            val ay = geo.my(y)
-            val z = (current.z + ln(zoom.toDouble()) / ln(2.0)).coerceIn(wideZoom(w), wideZoom(w) + 2)
-            val next = current.copy(z = z)
-            moved = clampSceneMap(next.copy(x = ax - (x + pan.x / density - w / 2) / next.scale, y = ay - (y + pan.y / density - h / 2) / next.scale), w, h)
-        }
-        Canvas(
-            modifier = Modifier.fillMaxSize()
-                .pointerInput(w, h, spotName, Scene3D.recenter) { detectTransformGestures { centre, pan, zoom, _ -> move(centre, pan, zoom) } }
-                // La molette, sur le site.
-                .pointerInput(w, h, spotName, Scene3D.recenter) {
-                    awaitPointerEventScope {
-                        while (true) {
-                            val ev = awaitPointerEvent()
-                            if (ev.type != PointerEventType.Scroll) continue
-                            val ch = ev.changes.firstOrNull() ?: continue
-                            move(ch.position, Offset.Zero, if (ch.scrollDelta.y > 0) .85f else 1.18f)
-                            ch.consume()
-                        }
-                    }
-                }
-        ) {
+        val view = startSceneMap(spot?.latitude ?: 45.4, spot?.longitude ?: -1.15, w, h)
+        Canvas(modifier = Modifier.fillMaxSize()) {
             val geo = MapFrameGeo(view, w, h)
             drawRect(MAP_SEA)
             val made = grid?.let { fields.of(geo, it, epochS, photos.maskFor(view)) }

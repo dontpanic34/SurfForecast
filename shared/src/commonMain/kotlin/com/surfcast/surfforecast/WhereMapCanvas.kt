@@ -31,15 +31,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -92,6 +89,12 @@ internal open class MapPhotos(protected val scope: CoroutineScope) {
                 .onSuccess { photos[file] = MapPhoto(it, x0, x1, y0, y1) }.onFailure { asked.remove(file) }
         }
         return null
+    }
+
+    /** La photo la plus nette qui couvre tout un rectangle : les vignettes de « Spots ». Coordonnées Mercator. */
+    fun photoOver(x0: Double, x1: Double, y0: Double, y1: Double): MapPhoto? {
+        val p = COAST_PHOTO.takeIf { x0 >= mercatorX(it.west) && x1 <= mercatorX(it.east) && y0 >= mercatorY(it.north) && y1 <= mercatorY(it.south) }
+        return photo(p ?: EUROPE_PHOTO)
     }
 
     private fun mask(p: PhotoSpec): SeaMask? {
@@ -252,20 +255,8 @@ private class MapTexts(private val measurer: TextMeasurer, private val base: Tex
     }
 
     /** « Lacanau • 1,8 m ». */
-    fun spot(name: String, favorite: Boolean, value: String): MapText = keep("$name\t$favorite\t$value") {
-        fun line(fill: Boolean) = buildAnnotatedString {
-            fun span(weight: Int, color: Color) = if (fill) SpanStyle(fontWeight = FontWeight(weight), color = color) else SpanStyle(fontWeight = FontWeight(weight))
-            withStyle(span(if (favorite) 800 else 700, if (favorite) Refonte.Favori else Color.White)) { append(name) }
-            if (value.isNotEmpty()) {
-                withStyle(span(500, Color(0xFFB9CBD6))) { append(" • ") }
-                withStyle(span(800, Color.White)) { append(value) }
-            }
-        }
-        MapText(
-            measurer.measure(line(true), style(10.5f, 700, Color.White, null), softWrap = false, maxLines = 1),
-            measurer.measure(line(false), style(10.5f, 700, INK.copy(alpha = .72f), 2.6f), softWrap = false, maxLines = 1)
-        )
-    }
+    fun spot(name: String, favorite: Boolean): MapText =
+        of(name, 10.5f, if (favorite) 800 else 700, if (favorite) Refonte.Favori else Color.White, 2.6f)
 
     private inline fun keep(key: String, make: () -> MapText): MapText {
         kept[key]?.let { return it }
@@ -459,12 +450,12 @@ private fun DrawScope.drawSpot(p: PlacedSpot, chosen: Boolean) {
     drawCircle(INK.copy(alpha = .72f), 2.5f * u, dot, style = Stroke(2.6f * u))
     drawCircle(Refonte.Souligne, 2.5f * u, dot)
     write(p.line, x + 8, p.box.t + 12.4f)
-    p.under?.let { write(it, x + 8, p.box.t + 22.5f) }
+    p.under?.let { write(it, x + 8, p.box.t + 23.4f) }
 }
 
 private val SIDES_EUROPE = listOf("d", "bd", "hd", "b", "h", "bg", "hg", "g", "bb", "hh")
 private val SIDES_COAST = listOf("g", "d", "hg", "bg", "h", "b", "hd", "bd", "hh", "bb")
-private const val LABEL_H = 25f
+private const val LABEL_H = 26f
 private const val MAX_SLIDE = 36f
 
 /** Pose les spots : favoris d'abord, aucune étiquette coupée ni superposée ; celles qui n'ont pas la place ne sont pas montrées. */
@@ -484,12 +475,14 @@ private fun DrawScope.placeSpots(s: WhereMapState, geo: MapFrameGeo, room: MapRo
     val wind = s.mode == MapMode.WIND
     return seen.mapNotNull { p ->
         val c = p.now
-        val value = if (c == null) "" else if (wind) s.windText(c.windKmh) else heightText(c.heightM) + " m"
-        val under = if (c == null) null else if (wind) SurfUnitsHelper.formatCardinalFr(compassOf(c.windFrom))
-        else "${c.periodS.roundToInt()} s" + if (c.offshore) " · " + tr("large") else ""
-        val line = texts.spot(p.spot.label, p.favorite, value)
-        val box = room.place(p.x, p.y, line.fill.size.width / density + 17, LABEL_H, p.sides) ?: return@mapNotNull null
-        PlacedSpot(p.spot, p.x, p.y, p.favorite, radius, line, under?.let { texts.of(it, 9.5f, 700, Color(0xFFDBE7EE), 2.6f) }, box)
+        // Le nom, puis à la ligne « 4,0 m · 13 s » (ou le vent et sa direction).
+        val under = if (c == null) null else if (wind) s.windText(c.windKmh) + " · " + SurfUnitsHelper.formatCardinalFr(compassOf(c.windFrom))
+        else heightText(c.heightM) + " m · ${c.periodS.roundToInt()} s" + if (c.offshore) " · " + tr("large") else ""
+        val line = texts.spot(p.spot.label, p.favorite)
+        val second = under?.let { texts.of(it, 10f, 800, Color.White, 2.6f) }
+        val width = maxOf(line.fill.size.width, second?.fill?.size?.width ?: 0) / density + 17
+        val box = room.place(p.x, p.y, width, LABEL_H, p.sides) ?: return@mapNotNull null
+        PlacedSpot(p.spot, p.x, p.y, p.favorite, radius, line, second, box)
     }
 }
 

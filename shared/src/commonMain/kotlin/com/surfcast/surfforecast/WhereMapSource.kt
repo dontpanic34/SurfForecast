@@ -23,6 +23,8 @@ internal object WhereMapSource {
     private const val MAX_AGE_S = 36 * 3600L
 
     const val AVERAGE = "Moyenne"
+    /** Le nom sous lequel [AVERAGE] est montré, dans toutes les langues. */
+    const val OURS = "Surflog"
 
     /** Les modèles au choix : la moyenne de l'appli d'abord, puis ceux de la maquette. */
     fun models(kind: String): List<String> =

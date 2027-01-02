@@ -1,8 +1,5 @@
 package com.surfcast.surfforecast
 
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -11,6 +8,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -157,16 +156,9 @@ internal fun DayStrip3D(
         val total = curves + 17.dp + 32.dp
         val width = maxWidth
         val cw = width / day.cells.size
-        // La petite bulle de la page montre le liseré : un point de la courbe, vers le tiers gauche.
-        var hintOrigin by remember { mutableStateOf<Offset?>(null) }
-        var hintMark by remember { mutableStateOf<Offset?>(null) }
-        LaunchedEffect(hintOrigin, hintMark) {
-            val o = hintOrigin
-            val m = hintMark
-            if (o != null && m != null) PageHints.point(PageHints.NOUVEAU, o + m)
-        }
-        DisposableEffect(Unit) { onDispose { PageHints.anchors.remove(PageHints.NOUVEAU) } }
-        Canvas(modifier = Modifier.fillMaxWidth().height(total).onGloballyPositioned { hintOrigin = it.positionInRoot() }) {
+        // Les repères de la visite : le liseré, puis la journée entière (courbe, temps et heures).
+        Box(Modifier.fillMaxWidth().padding(top = curves * 0.42f).height(curves * 0.58f).hintAnchor(Reperes.COURBE))
+        Canvas(modifier = Modifier.fillMaxWidth().height(total).hintAnchor(Reperes.JOURNEE)) {
             val w = size.width
             val cellW = w / day.cells.size
             fun xOf(k: Float) = (k + 0.5f) * cellW
@@ -179,9 +171,25 @@ internal fun DayStrip3D(
             val dp = 1.dp.toPx() * z
             fun style(sp: Float, c: Color = t.ink, f: FontWeight = FontWeight.Bold) =
                 TextStyle(color = c, fontSize = (sp * z).sp, fontWeight = f, shadow = if (t.light) null else Shadow(Color(0xE60A1820), Offset(0f, 0f), 4f))
-            fun put(text: String, x: Float, y: Float, st: TextStyle, left: Boolean = false) {
+            // Les chiffres déjà écrits : « Now » ne se pose sur aucun d'eux.
+            val written = ArrayList<Rect>()
+            fun place(text: String, x: Float, y: Float, st: TextStyle, left: Boolean): Pair<TextLayoutResult, Rect> {
                 val lay = measurer.measure(text, st, maxLines = 1, softWrap = false)
-                drawText(lay, topLeft = Offset(if (left) x else x - lay.size.width / 2f, y - lay.firstBaseline))
+                val at = Offset(if (left) x else x - lay.size.width / 2f, y - lay.firstBaseline)
+                return lay to Rect(at, Size(lay.size.width.toFloat(), lay.size.height.toFloat()))
+            }
+            fun put(text: String, x: Float, y: Float, st: TextStyle, left: Boolean = false) {
+                val (lay, box) = place(text, x, y, st, left)
+                drawText(lay, topLeft = box.topLeft)
+                written += box
+            }
+            /** « Now » à la première de ces places où il ne recouvre rien ; sinon il n'est pas écrit. */
+            fun putNow(st: TextStyle, places: List<Offset>) {
+                for (at in places) {
+                    val (lay, box) = place("Now", at.x.coerceIn(14 * dp, size.width - 14 * dp), at.y, st, false)
+                    // Un peu d'air autour ; le haut et le bas d'une ligne de texte sont vides.
+                    if (written.none { it.inflate(1.5f * dp).overlaps(box.deflate(2f * dp)) }) { drawText(lay, topLeft = box.topLeft); return }
+                }
             }
 
             val bottom = curves.toPx()
@@ -206,11 +214,6 @@ internal fun DayStrip3D(
             for (i in seen) {
                 val line = Path().apply { moveTo(xs[i - 1], ys[i - 1]); seg(i) }
                 drawPath(line, Brush.horizontalGradient(listOf(colors[i - 1], colors[i]), startX = xs[i - 1], endX = max(xs[i], xs[i - 1] + 1f)), style = Stroke(2.8f * dp, cap = StrokeCap.Round))
-            }
-
-            if (!PageHints.seen(PageHints.NOUVEAU)) (1 until xs.size - 1).minByOrNull { abs(xs[it] - w * 0.3f) }?.let { i ->
-                val mark = Offset(xs[i], ys[i])
-                if (hintMark != mark) hintMark = mark
             }
 
             val selY = run {
@@ -280,12 +283,12 @@ internal fun DayStrip3D(
             val live = nowX != null && shown.rawTime.hour == now.hour
             val curX = if (live) nowX!! else selX
             val curY = if (live) curveY(curX) else selY
+            var nowMark: Triple<Float, Float, Color>? = null
             nowX?.takeIf { !live }?.let { x ->
                 val y = curveY(x)
                 val nowColor = if (t.light) t.blue else NOW_COLOR
                 drawCircle(if (t.light) Color.White else Color(0xFF0B1820), 4.6f * dp, Offset(x, y)); drawCircle(nowColor, 3.2f * dp, Offset(x, y))
-                // « Now » au-dessus du point ; rien d'écrit quand le curseur est tout près : il tomberait sur la hauteur de l'heure choisie.
-                if (abs(x - selX) >= 34 * dp) put("Now", x.coerceIn(14 * dp, w - 14 * dp), y - 8 * dp, style(11f, nowColor, FontWeight.ExtraBold))
+                nowMark = Triple(x, y, nowColor)
             }
             for ((i, c) in day.cells.withIndex()) {
                 val x = xOf(i.toFloat())
@@ -337,8 +340,16 @@ internal fun DayStrip3D(
             // Le curseur est sur l'heure en cours : « Now » sous son point, la hauteur reste au-dessus. Courbe tout en haut : la
             // hauteur passe sous le point, et « Now » descend d'une ligne.
             val below = curY < top + 14 * dp
-            if (live) put("Now", curX.coerceIn(14 * dp, w - 14 * dp), curY + (if (below) 30 else 17) * dp, style(11f, if (t.light) t.blue else NOW_COLOR, FontWeight.ExtraBold))
-            put(day.hours[shownAt].approxMark() + formatDecimal(day.hours[shownAt].shownHeight, 1, ','), curX, if (below) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
+            // Au bord de la journée, la hauteur reste entière dans l'écran.
+            val height = day.hours[shownAt].approxMark() + formatDecimal(day.hours[shownAt].shownHeight, 1, ',')
+            val half = measurer.measure(height, style(12.5f, f = FontWeight.ExtraBold), maxLines = 1, softWrap = false).size.width / 2f
+            put(height, curX.coerceIn(half + 2 * dp, w - half - 2 * dp), if (below) curY + 16.5f * dp else curY - 8 * dp, style(12.5f, f = FontWeight.ExtraBold))
+            if (live) putNow(style(11f, if (t.light) t.blue else NOW_COLOR, FontWeight.ExtraBold), listOf(Offset(curX, curY + (if (below) 30 else 17) * dp)))
+            // Pas l'heure en cours : « Now » au-dessus de son point, sinon dessous ; au bord, où sont les chiffres de la journée, à côté.
+            nowMark?.let { (x, y, c) ->
+                val side = if (x > size.width / 2) -46 * dp else 46 * dp
+                putNow(style(11f, c, FontWeight.ExtraBold), listOf(Offset(x, y - 8 * dp), Offset(x, y + 16 * dp), Offset(x + side, y - 8 * dp), Offset(x + side, y + 16 * dp)))
+            }
             drawRoundRect(t.blue, Offset(pillX - pw / 2, barY + barH + 2.dp.toPx()), Size(pw, lay.size.height.toFloat()), CornerRadius(6.dp.toPx()))
             drawText(lay, topLeft = Offset(pillX - pw / 2 + 7.dp.toPx(), barY + barH + 2.dp.toPx()))
         }

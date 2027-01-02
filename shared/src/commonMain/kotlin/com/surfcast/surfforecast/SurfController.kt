@@ -231,13 +231,7 @@ class SurfController(
         SkyGraphSettings.loadSimpleWeekSize(prefs.getInt("simple_week_size", 2))
         SkyGraphSettings.loadSimpleBg(prefs.getInt("simple_bg3", 4))
         Scene3D.load { k, d -> prefs.getInt(k, d) }
-        // Une installation neuve ouvre la vue Nouveau (demande du propriétaire) ; l'appli déjà installée garde la sienne.
-        var savedView = prefs.getInt("simple_view", -1)
-        if (savedView < 0 && listOf("spot_chosen", "onboarding_v1_done", "onboarding_v2_done").none { prefs.getBoolean(it, false) }) {
-            savedView = 1
-            prefs.putInt("simple_view", savedView)
-        }
-        SkyGraphSettings.loadSimpleView(savedView.coerceAtLeast(0))
+        SkyGraphSettings.loadSimpleView(startView(prefs))
         SkyGraphSettings.loadCurve(prefs.getInt("graph_curve_dp", SkyGraphSettings.DEFAULT_CURVE))
         SkyGraphSettings.loadShowChop(prefs.getInt("show_chop", 1) == 1)
         SkyGraphSettings.persist = { k, v -> prefs.putInt(k, v) }
@@ -686,7 +680,8 @@ class SurfController(
     ): LiveConditions? {
         val today = now.date
         // Heure pleine la plus proche (10h44 -> 11h), comme le bandeau de l'écran principal.
-        val nearestHour = if (now.minute >= 30) (now.hour + 1) % 24 else now.hour
+        // À 23 h 30 passées on reste à 23 h : 0 h serait celui du matin même, déjà passé.
+        val nearestHour = if (now.minute >= 30) minOf(now.hour + 1, 23) else now.hour
         val hour = hours.filter { it.rawTime.date == today }
             .minByOrNull { kotlin.math.abs(it.rawTime.hour - nearestHour) }
             ?: hours.firstOrNull()
@@ -722,6 +717,8 @@ class SurfController(
         prefs.putString("long_wave", newConfig.longTermWave.name)
         prefs.putBoolean("wave_consensus", newConfig.consensus)
         prefs.putString("forecast_site", newConfig.site?.name)
+        prefs.putString("perso_wave", newConfig.perso?.wave?.name)
+        prefs.putString("perso_wind", newConfig.perso?.wind?.name)
         // Tout ce qui a été relevé avec l'ancien réglage est oublié : le même spot donne la même taille partout.
         spotScans.clear()
         spotScansFull.clear()
@@ -748,17 +745,6 @@ class SurfController(
         }
     }
 
-    /** Les annonces de chaque modèle pour le spot affiché (page « Sources et modèles ») ; null tant qu'elles ne sont pas chargées. */
-    var modelPreview by mutableStateOf<ModelPreview?>(null)
-        private set
-
-    /** Charge les annonces des modèles du spot affiché : appelé à l'ouverture de la page des sources. */
-    fun loadModelPreview() {
-        val spot = lastLoadedSpot ?: return
-        if (modelPreview != null) return
-        scope.launch { modelPreview = runCatching { ShoreSize.apply(spot.name, repository.fetchModelPreview(spot.latitude, spot.longitude, nowLocalDateTime().date)) }.getOrNull() }
-    }
-
     /** Dernière mesure de la bouée de référence du spot affiché (null = pas de bouée proche ou pas de mesure). */
     var buoyReading by mutableStateOf<BuoyReading?>(null)
         private set
@@ -777,7 +763,6 @@ class SurfController(
             // La bouée se charge à part : une panne du relais ne retarde jamais les prévisions.
             buoyReading = null
             observedNow = null
-            modelPreview = null
             scope.launch { buoyReading = runCatching { repository.fetchBuoyReading(spot.latitude, spot.longitude) }.getOrNull() }
             scope.launch { observedNow = runCatching { repository.fetchObservedNow(spot.latitude, spot.longitude) }.getOrNull() }
             val asked = engineConfig
@@ -1227,4 +1212,16 @@ class SurfController(
         const val DEFAULT_COLLAPSED_CARDS = "surf,wind,weather,hourly"
         val DEFAULT_CARDS_ORDER = listOf("weekly", "dailyTimeline", "surf", "wind", "weather", "hourly")
     }
+}
+
+/**
+ * La vue à l'ouverture (1 : Nouveau, 0 : Classique). La vue Nouveau est mise une fois pour tout le monde, installations
+ * anciennes comprises (demande du propriétaire) ; ensuite le choix fait dans les réglages est gardé.
+ */
+internal fun startView(prefs: KeyValueStore): Int {
+    if (!prefs.getBoolean("new_view_for_all", false)) {
+        prefs.putInt("simple_view", 1)
+        prefs.putBoolean("new_view_for_all", true)
+    }
+    return prefs.getInt("simple_view", 1)
 }

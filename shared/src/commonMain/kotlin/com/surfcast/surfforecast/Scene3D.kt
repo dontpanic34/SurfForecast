@@ -38,11 +38,11 @@ object Sea3DHost {
  */
 object Scene3D {
     const val MIN_CAM = 70f
-    /** L'angle de départ de la vue du ciel (radians), le même que dans mer3d.html : la côte file vers le haut à gauche. */
-    const val SKY_TURN = 1.4f
+    /** L'angle de départ de la vue du ciel de Montalivet (radians), le même que dans mer3d.html : le village à gauche, la forêt derrière. */
+    const val SKY_TURN = -1.4f
     const val MIN_SCENE = 170f
     const val MIN_CURVES = 80f
-    const val DEFAULT_CURVES = 118f
+    const val DEFAULT_CURVES = 138f
 
     /** La hauteur de la caméra : 0 vue du ciel, 1 dune, 2 bord. */
     var zoom by mutableStateOf(1f)
@@ -53,7 +53,19 @@ object Scene3D {
     /** Augmente quand la personne touche le favori affiché : la carte se recentre. */
     var recenter by mutableStateOf(0)
     /** L'angle du pivot en vue du ciel (radians), le même que dans la page : il dit quel sens du doigt longe la côte. */
-    var cap = SKY_TURN
+    var cap = 0f
+    /** L'angle de départ pour la ville montrée : les autres villes que Montalivet gardent leur vue. */
+    var skyTurn = 0f
+        private set
+    private var skyTown = ""
+
+    /** La ville montrée change : la caméra reprend son angle de départ, comme dans la page. */
+    fun aimAt(town: String) {
+        if (town == skyTown) return
+        skyTown = town
+        skyTurn = if (town == "montalivet") SKY_TURN else 0f
+        cap = skyTurn
+    }
     /** La place de la scène à l'écran, pour que le zoom de l'appli la laisse tranquille. */
     var rect: androidx.compose.ui.geometry.Rect? = null
 
@@ -80,8 +92,8 @@ object Scene3D {
         camDp = get("s3d_cam_dp", 0).coerceIn(0, 600).toFloat()
         roomDp = get("s3d_room_dp", 512).coerceIn(MIN_ROOM.toInt(), MAX_ROOM.toInt()).toFloat()
         soloRoomDp = get("s3d_solo_room_dp", 560).coerceIn(MIN_ROOM.toInt(), MAX_ROOM.toInt()).toFloat()
-        soloCurvesDp = get("s3d_solo_curves_dp", 0).coerceIn(0, 500).toFloat()
-        curvesDp = get("s3d_curves2_dp", (get("s3d_curves_dp", 150) * DEFAULT_CURVES / 150f).roundToInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
+        soloCurvesDp = get("s3d_solo_curves2_dp", 0).coerceIn(0, 500).toFloat()
+        curvesDp = get("s3d_curves3_dp", DEFAULT_CURVES.roundToInt()).coerceIn(MIN_CURVES.toInt(), 500).toFloat()
     }
 
     /** Glisser la poignée sous la webcam : ce que la webcam gagne, l'image le perd. [shown] : la hauteur actuelle de la webcam. */
@@ -112,9 +124,9 @@ object Scene3D {
     }
 
     fun saveSizes() {
-        SkyGraphSettings.persist("s3d_solo_curves_dp", soloCurvesDp.roundToInt())
+        SkyGraphSettings.persist("s3d_solo_curves2_dp", soloCurvesDp.roundToInt())
         SkyGraphSettings.persist("s3d_cam_dp", camDp.roundToInt())
-        SkyGraphSettings.persist("s3d_curves2_dp", curvesDp.roundToInt())
+        SkyGraphSettings.persist("s3d_curves3_dp", curvesDp.roundToInt())
     }
 
     fun chooseMap(v: Boolean) { map = v; SkyGraphSettings.persist("s3d_map", if (v) 1 else 0) }
@@ -129,11 +141,11 @@ object Scene3D {
 /** Sans webcam (maquette A2) : les hauteurs de la scène, de la courbe des heures et de celle de la semaine, en dp. */
 internal class SoloSizes(val scene: Float, val curves: Float, val week: Float, /** La hauteur de courbe où les chiffres ont leur taille normale. */ val baseCurves: Float)
 
-internal const val WEEK_CURVE = 94f
+internal const val WEEK_CURVE = 62f
 /** La plus petite scène où les boutons restent au-dessus de la marée. */
 internal const val SOLO_SAFE = 256f
-private const val SMALL_CURVES = 38f
-private const val SMALL_WEEK = 30f
+private const val SMALL_CURVES = 58f
+private const val SMALL_WEEK = 6f
 /** Les plus petites hauteurs, sur un écran très bas : la page ne défile jamais. */
 private const val LOW_SCENE = 70f
 private const val LOW_CURVES = 40f
@@ -162,8 +174,8 @@ internal fun soloSplit(room: Float, chosenCurves: Float = 0f): SoloSizes {
     // Petit écran : la scène prend un peu aux courbes, pour que les boutons ne couvrent pas la marée.
     val lack = (SOLO_SAFE - tall).coerceIn(0f, SMALL_CURVES + SMALL_WEEK) / (SMALL_CURVES + SMALL_WEEK)
     val gain = tall - max(tall * 275f / 398f, min(tall, 275f))
-    val base = Scene3D.DEFAULT_CURVES + gain * 0.45f - SMALL_CURVES * lack
-    val week = WEEK_CURVE + gain * 0.55f - SMALL_WEEK * lack
+    val base = Scene3D.DEFAULT_CURVES + gain * 0.75f - SMALL_CURVES * lack
+    val week = WEEK_CURVE + gain * 0.25f - SMALL_WEEK * lack
     val low = room - base - week
     // Les chiffres ne rapetissent que sur petit écran ou quand on tire la poignée.
     val full = max(base, Scene3D.DEFAULT_CURVES)
@@ -212,6 +224,7 @@ internal fun seaDayJson(
     val at = (0..23).map { h -> hours.minByOrNull { abs(it.rawTime.hour - h) } }
     fun num(v: Double) = ((v * 100).roundToInt() / 100.0).toString()
     fun serie(f: (HourlyUiModel) -> Double) = at.joinToString(",", "[", "]") { num(it?.let(f) ?: 0.0) }
+    Scene3D.aimAt(town)
     val safeKey = key.filter { it.isLetterOrDigit() || it == ' ' || it == '-' }
     return buildString {
         append("{\"cle\":\"").append(safeKey).append("\",\"heure\":").append(selectedHour)

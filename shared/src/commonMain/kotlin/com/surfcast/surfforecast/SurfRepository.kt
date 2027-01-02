@@ -883,8 +883,10 @@ class SurfRepository(
                 runCatching { fetchWeatherBlock(lat, lon, WeatherModel.ARPEGE, 7, essential = false) }.getOrNull()
             }
             val gfsWindDeferred = async { fetchModelWind(lat, lon, 7, GFS_MODEL) }
-            val site = config.site
-            val siteWindDeferred = async { if (site != null && WindSource.ECMWF_9KM in site.winds) fetchModelWind(lat, lon, 7, WindSource.ECMWF_9KM.apiParam) else emptyMap() }
+            // Les modèles choisis (site ou « Perso ») ; null : Auto seul.
+            val ownWaves = config.ownWaves
+            val ownWinds = config.ownWinds
+            val siteWindDeferred = async { if (ownWinds?.contains(WindSource.ECMWF_9KM) == true) fetchModelWind(lat, lon, 7, WindSource.ECMWF_9KM.apiParam) else emptyMap() }
             val seaTempDeferred = async { fetchSeaTemperature(lat, lon, 7) }
             val uvDeferred = async { fetchUvIndex(lat, lon, 7) }
             val referencePeriodsDeferred = async { if (config.consensus) emptyMap() else fetchReferencePeriods(lat, lon, 7) }
@@ -1063,7 +1065,7 @@ class SurfRepository(
             }
 
             val hourly = resultList.sortedBy { it.rawTime }
-            if (site == null) return@withContext HybridForecastResult(hourly = hourly, dailySun = dailySun)
+            if (ownWaves == null || ownWinds == null) return@withContext HybridForecastResult(hourly = hourly, dailySun = dailySun)
 
             // Le réglage « Modèle » : par-dessus Auto, qui reste en dessous pour les heures que le site ne couvre pas.
             fun voices(block: RawWeatherHourly?, label: String): Map<LocalDateTime, WindVoiceIn> = buildMap {
@@ -1077,8 +1079,8 @@ class SurfRepository(
             val siteWind9 = siteWindDeferred.await()
             val blocks = blocksDeferred?.await().orEmpty()
             val utcOffsetS = blocks.firstNotNullOfOrNull { it?.utcOffsetS } ?: 0
-            val waves = site.waves.map { m -> async { Stage(fetchSiteWave(lat, lon, m, blocks, utcOffsetS)) } }.map { it.await() }
-            val winds = site.winds.map { w ->
+            val waves = ownWaves.map { m -> async { Stage(fetchSiteWave(lat, lon, m, blocks, utcOffsetS)) } }.map { it.await() }
+            val winds = ownWinds.map { w ->
                 when (w) {
                     WindSource.GFS -> Stage(voices(gfsWind, w.label))
                     WindSource.ECMWF_9KM -> Stage(voices(siteWind9, w.label))
@@ -1222,10 +1224,11 @@ class SurfRepository(
         val models = if (config.consensus) listOf(WaveModel.MFWAM, WaveModel.ECMWF_WAM, WaveModel.GFS_WAVE)
         else listOf(config.shortTermWave, config.longTermWave, WaveModel.GFS_WAVE).distinct()
         // Le réglage « Modèle » : les modèles du site en plus de ceux d'Auto, et toujours le vent complet, pour finir la semaine comme la page du spot.
-        val site = config.site
-        val gefs = if (site != null && WaveModel.GEFS_WAVE in site.waves) gefsFile() else null
-        val asked = models + site?.waves.orEmpty().filter { it !in models && it != WaveModel.GEFS_WAVE }
-        val windModels = (SCAN_WIND_MODELS + extraWind).map { it.second }.let { ids -> ids + site?.winds.orEmpty().map { it.apiParam }.filter { it !in ids } }
+        val ownWaves = config.ownWaves
+        val ownWinds = config.ownWinds
+        val gefs = if (ownWaves?.contains(WaveModel.GEFS_WAVE) == true) gefsFile() else null
+        val asked = models + ownWaves.orEmpty().filter { it !in models && it != WaveModel.GEFS_WAVE }
+        val windModels = (SCAN_WIND_MODELS + extraWind).map { it.second }.let { ids -> ids + ownWinds.orEmpty().map { it.apiParam }.filter { it !in ids } }
         // Près de la terre, GFS Wave se lit un peu au large (voir [seaPointFor]), comme sur la page du spot : une demande de plus pour ces spots.
         val seaModels = asked.filter { it == WaveModel.GFS_WAVE || it == WaveModel.GFS_WAVE_25 }
         val seaPoints = seaModels.associateWith { m -> points.map { (lat, lon) -> seaPointFor(m, lat, lon) } }
@@ -1263,7 +1266,7 @@ class SurfRepository(
                     )
                 }
                 val c = async {
-                    if (!allWindModels && site == null) null else scanGet(
+                    if (!allWindModels && ownWinds == null) null else scanGet(
                         "https://api.open-meteo.com/v1/forecast?latitude=$wxLats&longitude=$wxLons" +
                             "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${windModels.joinToString(",")}" +
                             "&forecast_days=$days&timezone=auto"
@@ -1285,9 +1288,9 @@ class SurfRepository(
                         val brittany = points[index].let { (lat, lon) -> isBrittanyCoast(lat, lon) }
                         val hours = scanHours(marine, wx, models, config, today, several = asked.size > 1, elsewhere = elsewhere, brittany = brittany)
                         val auto = if (wind != null) withWindConsensus(hours, wind, today, extraWind) else hours
-                        if (site == null) auto else {
+                        if (ownWaves == null || ownWinds == null) auto else {
                             val (lat, lon) = points[index]
-                            val waves = site.waves.map { m ->
+                            val waves = ownWaves.map { m ->
                                 Stage(
                                     if (m == WaveModel.GEFS_WAVE) (seaPointFor(m, lat, lon) ?: (lat to lon)).let { gefs?.at(it.first, it.second, root?.utcOffset() ?: 0) }.orEmpty()
                                     else runCatching {
@@ -1295,7 +1298,7 @@ class SurfRepository(
                                     }.getOrDefault(emptyMap())
                                 )
                             }
-                            withSiteModels(auto, waves, site.winds.map { scanWind(wind, it, today) })
+                            withSiteModels(auto, waves, ownWinds.map { scanWind(wind, it, today) })
                         }
                     }.getOrNull()?.takeIf { it.isNotEmpty() }
                 }

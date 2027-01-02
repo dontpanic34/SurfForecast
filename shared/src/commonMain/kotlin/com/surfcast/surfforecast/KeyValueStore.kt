@@ -42,11 +42,26 @@ private inline fun <reified T : Enum<T>> safeEnumValueOf(name: String?): T? =
     name?.let { runCatching { enumValueOf<T>(it) }.getOrNull() }
 
 /** Comme loadEngineConfigFromPrefs d'app/ : une valeur corrompue retombe sur le défaut. */
-fun loadEngineConfigFromPrefs(prefs: KeyValueStore): ForecastEngineConfig = ForecastEngineConfig(
-    shortTermWeather = safeEnumValueOf(prefs.getString("short_weather", null), WeatherModel.AROME),
-    shortTermWave = safeEnumValueOf(prefs.getString("short_wave", null), WaveModel.MFWAM),
-    longTermWeather = safeEnumValueOf(prefs.getString("long_weather", null), WeatherModel.ECMWF_IFS),
-    longTermWave = safeEnumValueOf(prefs.getString("long_wave", null), WaveModel.ECMWF_WAM),
-    consensus = prefs.getBoolean("wave_consensus", true),
-    site = safeEnumValueOf<ForecastSite>(prefs.getString("forecast_site", null))
-)
+fun loadEngineConfigFromPrefs(prefs: KeyValueStore): ForecastEngineConfig {
+    val config = ForecastEngineConfig(
+        shortTermWeather = safeEnumValueOf(prefs.getString("short_weather", null), WeatherModel.AROME),
+        shortTermWave = safeEnumValueOf(prefs.getString("short_wave", null), WaveModel.MFWAM),
+        longTermWeather = safeEnumValueOf(prefs.getString("long_weather", null), WeatherModel.ECMWF_IFS),
+        longTermWave = safeEnumValueOf(prefs.getString("long_wave", null), WaveModel.ECMWF_WAM),
+        consensus = prefs.getBoolean("wave_consensus", true),
+        site = safeEnumValueOf<ForecastSite>(prefs.getString("forecast_site", null))
+    )
+    val wave = safeEnumValueOf<WaveModel>(prefs.getString("perso_wave", null))
+    val perso = if (config.site != null) null
+        else if (wave != null) PersoModels(wave, safeEnumValueOf(prefs.getString("perso_wind", null), PersoWind.METEO_FRANCE))
+        // L'ancien choix à la main (« Sources des prévisions », retiré) devient « Perso ».
+        else if (config != ForecastEngineConfig()) PersoModels(
+            config.shortTermWave,
+            when (config.shortTermWeather) {
+                WeatherModel.GFS -> PersoWind.GFS
+                WeatherModel.ECMWF_IFS -> PersoWind.ECMWF
+                else -> PersoWind.METEO_FRANCE
+            }
+        ) else null
+    return if (perso == null) config else ForecastEngineConfig(perso = perso)
+}

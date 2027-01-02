@@ -1,9 +1,30 @@
 # Décisions et règles de travail
 
+## 2 janvier 2027 : dernier lot
+- « Tu réduit le graph semaine tu augmentes le graph journée, le journal de bord doit être expliqué dans la visite guidée, ( il partage son encart avec la ressemblance détecté. Tu corriges tout le reste tu code tu compile et tu up sur site web + apk. Qd c'est fait tu éteins tout et on touche plus a rien ».
+- Plus de volet ; visite guidée de sept encarts pour tous ; le modèle ne se choisit plus que sur la page « Modèles ».
+- Vent = médiane des 5 modèles, gardée.
+- `analyse.py` ne compare le vent qu'à 3 spots : constaté, non corrigé.
+- Choix de l'assistant, à confirmer : le questionnaire de niveau n'est plus imposé au premier lancement ; « Noter » ouvre la saisie d'une session, l'icône ouvre le carnet ; sur la page « Modèles », le grand chiffre du vent est le ressenti, comme sur l'accueil, et chaque colonne le vent du modèle.
+
+## 2 janvier 2027 : la ressemblance en bandeau
+- Maquette B validée : bandeau fin entre la courbe du jour et la semaine, sur la page principale, sans doublon.
+
+## 2 janvier 2027 : « Spots » en lignes, volet en icônes
+- « Bcp trop gros mdr remet la vue icône, comme ça même déplié ça gêne pas ».
+- « je veux d'abord voir pays basque puis landes puis gironde puis bretagne et après le reste ». Puis validé (« Oui ») : 10 lignes pour la France, avec une petite carte satellite faite avec nos fonds, rien repris d'une autre appli.
+- « pour la carte je veux un icône qui montre le plein écran ».
+
+## 2 janvier 2027 : carte fixe et vue Nouveau pour tous
+- « carte fixe, code tout et lance sur apk et sur le site ! On met par défaut la vue nouvelle pour tous même les anciens ».
+- La carte de l'accueil ne se déplace plus : la toucher ouvre « Où surfer ? ». La vue Nouveau est imposée une seule fois ; on peut revenir à Classique dans les réglages.
+- Le modèle « Moyenne » s'appelle « Surflog ».
+- Choix de l'assistant, à confirmer : « Où surfer ? » s'ouvre toujours à x0,5, sans reprendre la dernière position.
+
 ## 1er janvier 2027 : bouée dans Motivation, webcam nue, widget en trois colonnes
 - La bouée quitte la webcam pour l'encart Motivation. La barre de lecture de la webcam ne se montre qu'au toucher.
 - Le widget se présente comme la bande, sans fond ni emoji, en une seule taille, et donne les mêmes marées que l'appli.
-- Vue du ciel : la côte file vers le haut à gauche par défaut, sur tous les spots.
+- Vue du ciel : ce réglage (village à gauche, forêt derrière) ne concerne que Montalivet. « La vue ciel concerne juste Montalivet en vrai. »
 - Choix de l'assistant, à confirmer : barre cachée seulement sur la webcam de l'accueil (en plein écran elle reste) ; une seule pastille de vitesse qui passe de x1 à x2 puis x4.
 
 ## 1er janvier 2027 : tout sur un écran, bouée sur la webcam

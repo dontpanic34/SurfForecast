@@ -20,15 +20,14 @@ enum class WindSource(val label: String, val apiParam: String) {
 /**
  * Réglage « Modèle » : le site que le surfeur consulte d'habitude, et les modèles que ce site affiche par défaut
  * (`docs/MODELES_PAR_SITE.md`). [waves] et [winds] se suivent dans l'ordre : le premier qui couvre l'heure l'emporte, et Auto
- * termine la semaine. [swellText], [windText] et [note] : l'encart du bas de la page. [mapWaves] et [mapWind] : le fichier de la
+ * termine la semaine. [swellText] et [windText] : ce que note l'historique des relevés. [mapWaves] et [mapWind] : le fichier de la
  * carte « Où surfer » le plus proche.
  */
 enum class ForecastSite(
     val label: String,
     val swellText: String,
     val windText: String,
-    val note: String,
-    /** Sous le nom, dans la liste : comment ce site calcule sa prévision (deux lignes au plus). Seulement ce qui est établi, ou dit comme tel. */
+    /** La phrase de la page Modèles : comment ce site calcule sa prévision, et ce que l'appli lit à sa place. */
     val how: String,
     val waves: List<WaveModel>,
     val winds: List<WindSource>,
@@ -36,49 +35,43 @@ enum class ForecastSite(
     val mapWind: String = "GFS"
 ) {
     SURFLINE(
-        "Surfline", "GFS Wave", "GFS", "Surfline garde son modèle privé : l'appli prend le plus ressemblant.",
-        "Son modèle privé, LOTUS, parti de WaveWatch III, et l'avis de ses prévisionnistes.",
+        "Surfline", "GFS Wave", "GFS", "LOTUS, son modèle maison bâti sur l'américain WaveWatch III. Ici on lit GFS, de même origine.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     ),
     // La moyenne GEFS n'est lue que dans le fichier commun (voir [GefsFile]) : tant qu'il n'est pas en service, l'encart le dit.
     SURF_FORECAST(
         "Surf-Forecast", if (GefsFile.ACTIVE) "GEFS" else "GFS Wave 25 km", "GFS",
-        if (GefsFile.ACTIVE) "La moyenne de 31 calculs américains."
-        else "Surf-Forecast prend la moyenne GEFS, pas encore disponible ici : l'appli lit GFS Wave, de la même famille.",
-        "Sans doute la moyenne de 31 calculs américains (GEFS) : ce n'est pas confirmé.",
+        "GEFS : la moyenne d'une trentaine de calculs américains. Ici on lit GFS, de la même famille.",
         if (GefsFile.ACTIVE) listOf(WaveModel.GEFS_WAVE, WaveModel.GFS_WAVE_25) else listOf(WaveModel.GFS_WAVE_25), listOf(WindSource.GFS)
     ),
     // Previmer a fermé en 2016. Sa suite, MARC (Ifremer), est en panne au 1er janvier 2027 (`docs/MODELES_PAR_SITE.md`) ; à l'afficher :
     // « MARC (Ifremer), ex-Previmer ». Elle se branche ici : un [WaveModel] de plus, devant GFS_WAVE, lu dans `SurfRepository.fetchSiteWave`.
     YADUSURF(
         "Yadusurf", "GFS Wave (WaveWatch III)", "AROME, ARPEGE puis GFS",
-        "Son modèle français, MARC (Ifremer), ex-Previmer, est en panne : Yadusurf affiche l'américain, l'appli aussi.",
-        "D'après sa notice : houle d'un modèle français puis américain, vent de trois modèles.",
+        "Vent de Météo-France puis GFS. Sa houle française, Previmer, n'existe plus : ici on lit GFS.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.AROME, WindSource.ARPEGE, WindSource.GFS)
     ),
     WINDGURU(
-        "Windguru", "GFS Wave 16 km", "GFS 13 km", "",
-        "Le modèle américain seul, houle et vent : c'est son premier tableau.",
+        "Windguru", "GFS Wave 16 km", "GFS 13 km",
+        "GFS, le modèle mondial américain, seul. C'est celui de son premier tableau.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     ),
     WINDY(
-        "Windy", "ECMWF WAM", "ECMWF 9 km", "Ceux de sa carte. Sa fiche d'un point (meteoblue) n'est pas disponible.",
-        "Sa carte montre le modèle européen seul, houle et vent.",
+        "Windy", "ECMWF WAM", "ECMWF 9 km", "ECMWF, le modèle européen, seul. C'est celui que montre sa carte.",
         listOf(WaveModel.ECMWF_WAM), listOf(WindSource.ECMWF_9KM), mapWaves = "ECMWF", mapWind = "ECMWF"
     ),
     ALLOSURF(
-        "Allosurf", "WaveWatch III 27 km", "GFS", "",
-        "Le modèle américain seul, houle et vent, en plus grosses mailles.",
+        "Allosurf", "WaveWatch III 27 km", "GFS",
+        "WaveWatch III et GFS, américains, en mailles de 27 km : moins fin près de la côte.",
         listOf(WaveModel.GFS_WAVE_25), listOf(WindSource.GFS)
     ),
     SURF_REPORT(
-        "Surf-report", "GFS Wave", "GFS", "D'après ses cartes : la source des fiches de spot n'est pas écrite.",
-        "Ses cartes montrent le modèle américain. Pour ses fiches de spot, il ne dit rien.",
+        "Surf-report", "GFS Wave", "GFS", "Ses cartes montrent les modèles américains. Pour ses fiches de spot, il ne le dit pas.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     ),
     LACANAU_SURF_INFO(
-        "Lacanau Surf Info", "GFS Wave 16 km", "GFS 13 km", "",
-        "Le tableau de Windguru, et un bulletin écrit par une personne.",
+        "Lacanau Surf Info", "GFS Wave 16 km", "GFS 13 km",
+        "Le tableau de Windguru (GFS, américain), plus un bulletin écrit par une personne.",
         listOf(WaveModel.GFS_WAVE), listOf(WindSource.GFS)
     )
 }

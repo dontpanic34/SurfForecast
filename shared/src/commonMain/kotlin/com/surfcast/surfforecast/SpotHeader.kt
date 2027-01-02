@@ -54,6 +54,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.material3.Icon
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
@@ -86,6 +88,9 @@ fun SpotHeader(
     // Vue Nouveau : les conditions de maintenant de chaque favori, sous son nom.
     conditions: Map<String, HeaderConditions> = emptyMap(),
     windUnit: String = "kmh",
+    // Vue Nouveau : le thème sous la loupe, les Réglages en face.
+    onTheme: () -> Unit = {},
+    onSettings: () -> Unit = {},
     themeToggle: @Composable () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
@@ -123,7 +128,7 @@ fun SpotHeader(
         // Loupe à gauche, les favoris en pastilles au centre (l'actif est plein), le thème à droite. Plus de titre ni de chevrons :
         // le nom du spot actif est dans sa pastille ; la loupe ouvre le choix du spot.
         if (tabs) SpotTabs(spotName, filled.map { favorites[it]!! to it }, conditions, windUnit, whereToSurfDot, onOpenSpots, onSelectIndex,
-            Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, if (rail) null else themeToggle)
+            Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, onTheme, onSettings)
         else if (SkyGraphSettings.simpleView) SimpleBar(spotName, filled.map { favorites[it]!! to it }, activeIndex, overlay, whereToSurfDot, onOpenSpots, onSelectIndex,
             Modifier.offset { IntOffset(with(density) { nudge.value.dp.roundToPx() }, 0) }, themeToggle)
         else Row(
@@ -240,7 +245,7 @@ private fun SimpleBar(
 @Composable
 private fun SpotTabs(
     spotName: String, spots: List<Pair<String, Int>>, conditions: Map<String, HeaderConditions>, windUnit: String, dot: Boolean,
-    onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit, modifier: Modifier, actions: (@Composable () -> Unit)?
+    onOpenSpots: () -> Unit, onSelectIndex: (Int) -> Unit, modifier: Modifier, onTheme: () -> Unit, onSettings: () -> Unit
 ) {
     val dark = isDarkSurfaceTheme()
     val ink = if (dark) Color.White else MaterialTheme.colorScheme.onBackground
@@ -258,10 +263,17 @@ private fun SpotTabs(
     val nameStyle = androidx.compose.material3.LocalTextStyle.current.merge(TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold))
     val density = LocalDensity.current
     Row(modifier = modifier.fillMaxWidth().height(CONDITIONS_HEADER_DP.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(modifier = Modifier.fillMaxHeight().clickable(onClick = onOpenSpots).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
-            SettingsIcon(SettingsIcons.Search, ink, 24.dp)
-            // Avec la colonne de boutons, le point « Où surfer » est sur son bouton.
-            if (dot && actions != null) Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
+        // La loupe et, dessous, le thème ; les Réglages en face, à la hauteur de la loupe : les favoris restent au centre.
+        Column(modifier = Modifier.width(44.dp).fillMaxHeight()) {
+            Box(modifier = Modifier.weight(1f).fillMaxWidth().clickable(onClick = onOpenSpots), contentAlignment = Alignment.Center) {
+                SettingsIcon(SettingsIcons.Search, ink, 22.dp)
+                // Le point « Où surfer » est sur le bouton de la carte ; ici seulement tant que la carte n'est pas là.
+                if (dot && !Scene3D.active) Box(modifier = Modifier.align(Alignment.TopEnd).size(7.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
+            }
+            val theme = tr("Thème")
+            Box(modifier = Modifier.weight(1f).fillMaxWidth().clickable(onClick = onTheme).semantics { contentDescription = theme }, contentAlignment = Alignment.Center) {
+                SettingsIcon(SettingsIcons.Theme, ink, 19.dp)
+            }
         }
         names.forEachIndexed { i, (name, idx) ->
             val on = name == spotName
@@ -292,7 +304,14 @@ private fun SpotTabs(
             }
         }
         repeat(free) { PlaceLibre(onOpenSpots, Modifier.weight(1f)) }
-        actions?.invoke()
+        Column(modifier = Modifier.width(44.dp).fillMaxHeight()) {
+            val settings = tr("Réglages")
+            Box(
+                modifier = Modifier.weight(1f).fillMaxWidth().hintAnchor(Reperes.REGLAGES).clickable(onClick = onSettings).semantics { contentDescription = settings },
+                contentAlignment = Alignment.Center
+            ) { SettingsIcon(SettingsIcons.Gear, ink, 22.dp) }
+            Spacer(modifier = Modifier.weight(1f))
+        }
     }
 }
 

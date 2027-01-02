@@ -2,6 +2,36 @@
 
 
 
+
+## 2 janvier 2027 : dernier lot (accueil sans volet, visite guidée, page Modèles)
+- Accueil (vue Nouveau) : plus de volet ni de chevron ; loupe et thème empilés à gauche, Réglages à droite ; « Où surfer » devient un bouton sur la carte (2D, 3D et Carte), avec le point orange ; encart Carnet toujours là entre la courbe du jour et la semaine (« Carnet de sessions · Noter › », ou la ressemblance et « Comparer › ») ; courbe de la journée agrandie, semaine réduite. Les hauteurs tirées à la poignée repartent des nouvelles valeurs.
+- Visite guidée de sept encarts, montrée une fois à tous ; le questionnaire de niveau ne s'ouvre plus tout seul, le premier encart le propose.
+- Nouvelle page « Modèles » : Surflog, les huit sites et « Perso » (un modèle de houle et un de vent), les trois familles, la semaine et la journée au doigt. Seul endroit où choisir ; « Sources des prévisions » est retiré, « Plus de réglages », « Modèle » ouvre la page. Un ancien choix à la main devient « Perso ». GEFS toujours désactivé, vent de Surflog inchangé.
+- État : sur `claude/refonte`, pas encore en APK ni en ligne. Tests réussis, captures web à 360x640 et 412x850. Pas vu sur téléphone.
+
+## 2 janvier 2027 : bandeau de ressemblance sur la page principale
+- Vue Nouveau : un bandeau d'une ligne entre la courbe du jour et la semaine (« 90 % · dim. 3, 11 h comme le 30 nov. · Comparer › »), seulement quand une session du même spot ressemble ; la courbe de la semaine se tasse, la page ne défile pas. Vue Classique inchangée.
+- Les heures déjà passées d'aujourd'hui ne sont plus proposées (dans les deux vues).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Captures web à 360 et 412 px avec une session d'essai.
+
+## 2 janvier 2027 : plein écran, volet en icônes, page « Spots » en lignes, icône Surflog
+- Carte de l'accueil : bouton « plein écran » en bas à droite, qui ouvre la carte en grand (le toucher marche toujours).
+- Volet de droite : une colonne d'icônes de 40 dp, sans libellés (gardés pour le lecteur d'écran).
+- Page « Spots » : une ligne par région (vignette de nos fonds avec la zone encadrée, nom, houle mini à maxi, vent). France en 10 lignes, du Pays basque à la Méditerranée Est ; une ligne qui réunit plusieurs régions ouvre sa carte avec le choix en haut. Autres pays : mêmes lignes, régions inchangées. Les noms ne se coupent plus au milieu d'un mot.
+- Page « Modèle » : l'icône de l'appli devant « Surflog ».
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Captures web à 360 et 412 px.
+
+## 2 janvier 2027 : carte fixe, « Où surfer ? », webcam, vue Nouveau pour tous
+- Accueil, vue Carte : carte fixe à l'heure choisie, 23° de longitude, spot à 88 % de la largeur. La toucher ouvre « Où surfer ? » zoomé x3 sur la côte du spot, à la même heure ; « retour » revient à l'accueil.
+- « Où surfer ? » : s'ouvre à x0,5 (le mode et les modèles choisis sont gardés, plus la position) ; étiquettes sur deux lignes (nom, puis « 4,0 m · 13 s ») ; vitesses x1, x2, x4 toutes visibles, l'active remplie ; « Moyenne » s'appelle « Surflog ».
+- Webcam sur toute la largeur, la languette des outils la chevauche.
+- Courbe des heures : « Now » ne se pose plus sur aucun chiffre ; la hauteur reste entière au bord droit. À partir de 23 h 30, l'appli restait sur 0 h du matin même : elle reste à 23 h.
+- Vue « Nouveau » mise une fois pour tout le monde ; retour dans Réglages, « Affichage », « Classique ».
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Tests réussis, captures web à 412 px. Pas vu sur téléphone : la languette sur la webcam, le toucher de la carte.
+
+## 1er janvier 2027, nuit : l'angle de la vue du ciel, Montalivet seulement
+- L'APK 1.0.1033 l'applique à tous les spots, contre la consigne du propriétaire (« La vue ciel concerne juste Montalivet »). Et l'angle était à l'envers (erreur dans la consigne). Corrigés dans `mer3d.html`, `app.py` et l'appli (`Scene3D.kt`) : les autres spots retrouvent leur vue, Montalivet a la vue choisie (village à gauche, forêt derrière). Pas encore en APK.
+
 ## 1er janvier 2027, nuit : taille au bord hors de France
 - Demande du propriétaire : la houle au bord dans « Où surfer ? », pas celle du large. Même calcul que la France essayé pour les 139 spots étrangers : **1 retenu, Somo** ; 138 gardent « large » (129 hors de toute source utilisable, 9 où le modèle est trop grossier ou contredit par un second modèle). Détail : `docs/TAILLE_AU_BORD_ETRANGER.md`.
 - Somo : orientation corrigée, 350° au lieu de 20° (ESA WorldCover) ; son vent offshore et sa note changent un peu.
@@ -14,7 +44,7 @@
 - Bouée : plus de pastille sur la webcam ; en bas à droite de l'encart Motivation (nom, puis hauteur, période, heure), « pas de relevé » après 12 h, rien sans bouée à moins de 120 km ; aussi sans webcam.
 - Barre de lecture de la webcam : cachée jusqu'à un toucher sur l'image, se recache après 4 s ; ligne fine avec un point ; plus de temps à droite.
 - « Où surfer ? » : lecture et vitesse (x1, x2, x4) sur la carte, au-dessus de « Update ».
-- Vue du ciel : angle de départ 1,4 (`mer3d.html` et sa source), horizon remonté quand la scène est basse. Vérifié en rendu sur les 42 villes : front de mer visible partout.
+- Vue du ciel de Montalivet seulement (précision du propriétaire) : angle de départ -1,4 (`mer3d.html`, sa source et `Scene3D.SKY_TURN`), horizon remonté quand la scène est basse ; les autres villes gardent leur vue.
 - Courbe des heures : « Now » ne chevauche plus la hauteur quand la courbe est tout en haut.
 - Marées : la bande prend les vraies marées du lendemain (avant : la dernière du jour + 6 h 12, d'où 00:10 au lieu de 00:46) et le coefficient du jour de la prochaine.
 - Widget : refait sans fond ni emoji, une seule taille, trois colonnes (vent, houle, marée avec décompte) ; son contenu est calculé par `WidgetModel.kt`, comme dans l'appli.

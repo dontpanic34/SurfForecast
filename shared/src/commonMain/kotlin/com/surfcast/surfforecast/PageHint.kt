@@ -53,11 +53,9 @@ import kotlinx.coroutines.delay
 
 /** La mémoire des petites bulles : chacune n'est montrée qu'une fois par page. Branchée sur les réglages par [SurfController]. */
 object PageHints {
-    const val NOUVEAU = "nouveau"
     const val CLASSIQUE = "classique"
     const val SECTEUR = "secteur"
     const val OU_SURFER = "ou_surfer"
-    const val OUTILS = "outils"
 
     private var store: KeyValueStore? = null
     private val dismissed = mutableStateMapOf<String, Boolean>()
@@ -97,11 +95,10 @@ fun PageHint(page: String, text: String, ready: Boolean = true) {
  * La petite bulle d'une page, montrée une seule fois et fermée en touchant n'importe où (le toucher agit quand même
  * sur la page). À poser en dernier dans un Box qui couvre toute la page ; l'élément expliqué porte [hintAnchor].
  * [ready] : la page est chargée et rien n'est ouvert par-dessus. [pointer] : un trait va de la bulle à un curseur posé
- * sur l'élément, pour qu'on sache exactement de quoi elle parle. [beside] : la bulle se pose à gauche d'un élément collé
- * au bord droit.
+ * sur l'élément, pour qu'on sache exactement de quoi elle parle.
  */
 @Composable
-fun PageHint(page: String, ready: Boolean = true, pointer: Boolean = false, beside: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+fun PageHint(page: String, ready: Boolean = true, pointer: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     if (PageHints.seen(page)) return
     val anchor = PageHints.anchors[page]
     var origin by remember { mutableStateOf(Offset.Zero) }
@@ -133,13 +130,6 @@ fun PageHint(page: String, ready: Boolean = true, pointer: Boolean = false, besi
             }
         ) { measurables, constraints ->
             val loose = constraints.copy(minWidth = 0, minHeight = 0)
-            if (beside) {
-                // Collée à la languette (14 de large, au bord de l'élément) : la marge de 24 de la bulle passe par-dessus, il reste 6.
-                val limit = (anchor.right - origin.x).roundToInt() + 4.dp.roundToPx()
-                val side = measurables[0].measure(loose.copy(maxWidth = limit.coerceAtLeast(0)))
-                val sy = (target.y.roundToInt() - side.height / 2).coerceIn(0, (constraints.maxHeight - side.height).coerceAtLeast(0))
-                return@Layout layout(constraints.maxWidth, constraints.maxHeight) { side.place((limit - side.width).coerceAtLeast(0), sy) }
-            }
             val bubble = measurables[0].measure(loose)
             val x = (constraints.maxWidth - bubble.width) / 2
             val space = (if (pointer) 34.dp else 10.dp).roundToPx()

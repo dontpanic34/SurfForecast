@@ -1,5 +1,17 @@
 # À faire
 
+## 2 janvier 2027, dernier lot
+- Publier (`unified` puis `web`) : fait par la session coordinatrice.
+- Pas vu sur téléphone : visite guidée, bouton « Où surfer » en 3D, page Modèles, retour d'Android.
+- Fin de chantier demandée par le propriétaire : plus rien à toucher ensuite.
+
+## 2 janvier 2027 (soir)
+- Carte d'une région très fournie (Finistère Sud) : beaucoup de traits entre les noms et les points, défaut déjà là avant les lignes. À revoir si ça gêne.
+
+## 2 janvier 2027
+- Encart « Nouveautés » : remplacé par la visite guidée.
+- Sur téléphone : toucher de la carte de l'accueil, étiquettes de « Où surfer ? ».
+
 ## Taille au bord hors de France (1er janvier 2027)
 - 138 spots étrangers gardent « large ». Quand RESOURCECODE (Ifremer) rouvre : demander l'accès et refaire le calcul pour l'Espagne atlantique et le Portugal. Rien en vue pour le Maroc et les îles.
 - À trancher : la licence de RESOURCECODE oblige à partager les parts aux mêmes conditions (CC BY-SA).
@@ -15,7 +27,7 @@
 
 ## Sous-pages des réglages (1er janvier 2027)
 - À voir sur téléphone à la prochaine APK (très grand texte compris).
-- À trancher par le propriétaire : « Modèle » et « Sources des prévisions » se recoupent (deux endroits pour choisir les modèles). Rien de retiré.
+- « Modèle » et « Sources des prévisions » : réglé, le choix se fait sur la page « Modèles ».
 - Constaté dans le code, pas changé : en « Choisir moi-même », le modèle de vent choisi ne décide pas du vent affiché (toujours la médiane de cinq modèles) ; il change surtout le ciel, la température et la pluie.
 - La leçon « Lire une carte » / « Pourquoi les prévisions se trompent » dit « les trois à égalité ensuite » ; le code donne un sixième à GFS Wave. « Lire les cartes de l'appli » décrit la vue Classique.
 

@@ -90,7 +90,6 @@ fun MainScreen(
     // "clock" = heure pleine la plus proche (10h44 -> 11h), qui avance toute seule : avant,
     // "maintenant" n'était calculé qu'au chargement.
     var clock by remember { mutableStateOf(nearestHourLocalDateTime()) }
-    var showModels by remember { mutableStateOf(false) }
     LaunchedEffect(appVersion, viewModel.levelAnswers, viewModel.levelShift) { viewModel.reportStats(appVersion) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -164,25 +163,6 @@ fun MainScreen(
             mandatory = true,
             onChosen = { viewModel.chooseFirstSpot(it) }
         )
-    } else if (viewModel.showOnboarding && uiState !is SurfUiState.Loading) {
-        // Après le choix du spot : directement le questionnaire de niveau, puis la petite bulle de la page.
-        androidx.compose.ui.window.Dialog(
-            onDismissRequest = {},
-            properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
-        ) {
-            androidx.compose.material3.Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.background) {
-                Column(
-                    modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    LevelQuestionnaire(
-                        initial = viewModel.levelAnswers, initialShift = viewModel.levelShift, initialTolerance = viewModel.tolerance,
-                        onDone = { a, shift, tol -> viewModel.saveLevelQuestionnaire(a, shift, tol); viewModel.dismissOnboarding() },
-                        onClose = { viewModel.dismissOnboarding() }
-                    )
-                }
-            }
-        }
     }
 
     val popupError = (uiState as? SurfUiState.Success)?.popupError
@@ -228,7 +208,12 @@ fun MainScreen(
         )
     }
 
-    if (showWhereToSurf) WhereMapPage(
+    DayMatch.onLog = { showSessionLogDialog = true }
+    DayMatch.onNote = { entryInitialOffset = 0; showSessionLogEntry = true }
+    val homeMap = HomeMapOpen.request
+    LaunchedEffect(homeMap != null) { if (homeMap != null) viewModel.markWhereToSurfOpened() }
+    val closeMap = { showWhereToSurf = false; HomeMapOpen.request = null }
+    if (showWhereToSurf || homeMap != null) WhereMapPage(
         prefs = viewModel.settings,
         homeSpot = (uiState as? SurfUiState.Success)?.spotName,
         favorites = viewModel.favoriteSpots.take(FAVORITE_SLOTS).filterNotNull(),
@@ -238,9 +223,10 @@ fun MainScreen(
         facingOf = viewModel::facingFor,
         spotsFailed = viewModel.mapScansFailed,
         onLoadSpots = viewModel::loadMapSpots,
-        onOpenSpot = { viewModel.openSpot(it); showWhereToSurf = false },
-        onSearch = { showWhereToSurf = false; showSpotDialog = true },
-        onClose = { showWhereToSurf = false }
+        onOpenSpot = { viewModel.openSpot(it); closeMap() },
+        onSearch = { closeMap(); showSpotDialog = true },
+        onClose = closeMap,
+        from = homeMap
     )
 
     // La carte d'un secteur ouverte par openSector (depuis « Où surfer ? » par exemple), par-dessus le reste.
@@ -249,7 +235,7 @@ fun MainScreen(
         spotNow = viewModel::spotNow,
         onLoadSpots = viewModel::loadSpotsNow,
         windUnit = viewModel.windUnit,
-        onOpenSpot = { showSpotDialog = false; showWhereToSurf = false; viewModel.openSpot(it) },
+        onOpenSpot = { showSpotDialog = false; closeMap(); viewModel.openSpot(it) },
         onToggleFavorite = { viewModel.toggleFavorite(it) },
         onReplaceFavorite = { name, slot -> viewModel.replaceFavorite(name, slot) }
     )
@@ -265,8 +251,6 @@ fun MainScreen(
 
     if (showPreferencesDialog) {
         SurfPreferencesDialog(
-            modelPreview = viewModel.modelPreview,
-            onNeedModelPreview = { viewModel.loadModelPreview() },
             appVersion = appVersion,
             devUnlocked = viewModel.devUnlocked,
             onDevUnlock = { viewModel.unlockDev() },
@@ -457,11 +441,17 @@ fun MainScreen(
                 val bestPatternMatch = remember(state.hourlyForecast, state.dailyTides, state.dailySunInfo, idealSwellDirection, referenceSessions, state.spotName) {
                     viewModel.computePatternMatches(state.hourlyForecast, state.dailyTides, idealSwellDirection, state.spotName)
                         // Seulement les heures où l'on peut surfer : entre le lever et le coucher du soleil (pas à minuit).
+                        .filter { m -> nowLocalDateTime().let { now -> m.hourlyModel.rawTime.date > now.date || m.hourlyModel.rawTime.hour >= now.hour } }
                         .filter { m ->
                             val sun = state.dailySunInfo[m.hourlyModel.rawTime.date]
                             sun == null || m.hourlyModel.rawTime.hour in sun.sunrise.hour..sun.sunset.hour
                         }
                         .maxByOrNull { it.score }
+                }
+                // Vue Nouveau : le bandeau est dans l'encart de la journée, la comparaison s'ouvre d'ici.
+                SideEffect { DayMatch.match = bestPatternMatch }
+                DayMatch.compared?.let { m ->
+                    PatternCompareDialog(m, idealSwellDirection, state.dailyTides[m.hourlyModel.rawTime.date]) { DayMatch.compared = null }
                 }
 
                 // Fiches des bancs du spot : créneaux du jour sélectionné où la fiche est respectée.
@@ -558,8 +548,8 @@ fun MainScreen(
 
                                     // Journal de session : bandeau "Pattern repere" si un creneau a venir
                                     // matche une session passee bien notee.
-                                    // Simple : la ressemblance seulement dans l'onglet Semaine (elle parle d'un autre jour).
-                                    if (bestPatternMatch != null && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "week")) {
+                                    // Vue Classique seulement : en Nouveau il est entre la journée et la semaine ([SessionMatchBanner]).
+                                    if (bestPatternMatch != null && !SkyGraphSettings.simpleView) {
                                         val refDate = epochMillisToLocalDateTime(bestPatternMatch.referenceSession.session.startTime).date
                                         val refDateFormatted = "${refDate.day} ${frenchMonthName(refDate)}"
                                         var showCompare by remember { mutableStateOf(false) }
@@ -579,18 +569,6 @@ fun MainScreen(
                                             }
                                             Spacer(modifier = Modifier.width(6.dp))
                                             // Deux lignes : le score en gras et « Comparer › » à droite, puis la prévision et la session (heure de début seule).
-                                            if (SkyGraphSettings.simpleView) {
-                                                // Simple : tout sur une ligne, « 90 % mar. 29, 11 h › 30 nov. 14 h  Comparer › » (même spot, heure de début seule).
-                                                val st = bestPatternMatch.referenceSession.session.startTime
-                                                Text("${bestPatternMatch.score} %", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 1)
-                                                Spacer(modifier = Modifier.width(8.dp))
-                                                Text(
-                                                    "$matchDateFormatted, ${bestPatternMatch.hourlyModel.rawTime.hour} h › $refDateFormatted ${hmFr(st)}",
-                                                    fontSize = 13.sp, color = onSurfaceColor.copy(alpha = 0.65f), maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
-                                                )
-                                                Text(tr("Comparer") + " ›", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = AppColors.TideLow, maxLines = 1)
-                                            } else
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                                     Text(
@@ -728,10 +706,12 @@ fun MainScreen(
                                         onSelectIndex = { if (it == viewModel.activeFavoriteIndex) Scene3D.recenter++; viewModel.selectFavoriteIndex(it) },
                                         onOpenSpots = { showSpotDialog = true },
                                         whereToSurfDot = (WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                            nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it },
+                                            nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it; HomeMapOpen.dot = it },
                                         onToggleFavorite = {
                                             if (!viewModel.toggleFavorite(state.spotName)) showSpotDialog = true
                                         },
+                                        onTheme = { viewModel.changeThemeMode(if (darkTop) "light" else "dark") },
+                                        onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
                                         themeToggle = {
                                           Row(verticalAlignment = Alignment.CenterVertically) {
                                             // Simple : plus de menu en bas, le journal est ici.
@@ -759,17 +739,13 @@ fun MainScreen(
                             }
                             // Hors de la liste : dans un élément défilé hors champ, la fenêtre ne s'ouvrait pas, puis surgissait
                             // plus tard par-dessus une autre (les Réglages).
-                            if (showModels) {
-                                val now = nowLocalDateTime()
-                                ModelsExplorerDialog(
-                                    groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
-                                    windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
-                                    // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
-                                    initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
-                                    onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
-                                    onDismiss = { showModels = false }
-                                )
-                            }
+                            // Hors de la liste : dans un élément défilé hors champ, la fenêtre ne s'ouvrait pas.
+                            if (ModelsOpen.shown) ModelsPage(
+                                spotName = state.spotName, groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo,
+                                windUnit = viewModel.windUnit, beachFacing = idealSwellDirection, surferLevel = viewModel.surferLevel,
+                                config = viewModel.engineConfig, onConfig = { viewModel.updateEngineConfig(it) }, loading = viewModel.isRefreshing,
+                                initialHour = ModelsOpen.hour, onDismiss = { ModelsOpen.close() }
+                            )
                             LazyColumn(
                                 state = mainListState,
                                 userScrollEnabled = !simpleDay || CardGear.open != null,
@@ -952,7 +928,7 @@ fun MainScreen(
                                             selectedHourState = pickedHourState,
                                             spotName = state.spotName,
                                             onOpenProfile = { preferencesStartPage = "profileQuiz"; showPreferencesDialog = true },
-                                            onOpenModelSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
+                                            onOpenModelSettings = { ModelsOpen.show(pickedHourState.value) },
                                             afterTimeline = bestInfo,
                                             hoursForSelectedDay = hoursForSelectedDay,
                                             dailyTideInfo = dailyTide,
@@ -1041,18 +1017,6 @@ fun MainScreen(
                             ) {
                                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) { CardSettingsSheet() }
                             }
-                            if (Scene3D.active && headerPx > 0 && CardGear.open == null) {
-                                val darkNow = isDarkSurfaceTheme()
-                                ToolDrawer(
-                                    top = with(LocalDensity.current) { headerPx.toDp() } + 8.dp,
-                                    dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                        nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
-                                    onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
-                                    onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
-                                    onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
-                                    onTheme = { viewModel.changeThemeMode(if (darkNow) "light" else "dark") }
-                                )
-                            }
                             }
 
                             // Barre du bas : Prévisions, Journal, Météo, Réglages (toujours visible, à portée de pouce).
@@ -1066,7 +1030,10 @@ fun MainScreen(
                                 hasWebcam = SurfWebcamHelper.hasCamera(state.spotName),
                                 onWebcam = { if (SurfWebcamHelper.hasCamera(state.spotName)) openLiveCam(state.spotName) else showNoWebcam = true },
                                 onSatellite = { showSatellite = true },
-                                onModels = { showModels = true }
+                                onModels = {
+                                    val now = nowLocalDateTime()
+                                    ModelsOpen.show(pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) })
+                                }
                             )
                         }
                     }
@@ -1100,16 +1067,13 @@ fun MainScreen(
                 )
             )
         }
-        // Une seule petite bulle par affichage : la légende des couleurs, reliée à ce qu'elle explique.
-        val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding &&
-            !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf &&
-            !showSatellite && !showLiveCam && !showModels
-        // La bulle des outils attend l'ouverture qui suit celle des couleurs : une seule à la fois.
-        val colorsSeenBefore = remember { PageHints.seen(PageHints.NOUVEAU) }
+        val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen &&
+            !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf && HomeMapOpen.request == null &&
+            !showSatellite && !showLiveCam && !ModelsOpen.shown && DayMatch.compared == null
         if (SkyGraphSettings.simpleView) {
-            PageHint(PageHints.NOUVEAU, ready = hintReady && SkyGraphSettings.simpleTab == "day", pointer = true) { ColorLegend() }
-            if (colorsSeenBefore) PageHint(PageHints.OUTILS, ready = hintReady && Scene3D.active, beside = true) {
-                HintText("Tout est ici : réglages, où surfer, carnet et thème.")
+            // Vue Nouveau : la visite guidée, une seule fois.
+            Visite(ready = hintReady && Scene3D.active, sansNiveau = viewModel.levelAnswers == null) {
+                preferencesStartPage = "profileQuiz"; showPreferencesDialog = true
             }
         } else {
             PageHint(PageHints.CLASSIQUE, ready = hintReady, pointer = true) {
@@ -1423,8 +1387,7 @@ fun DynamicCardsSection(
                     val h = if (!Scene3D.active) natural
                         else if (Scene3D.camDp > 0f) min(Scene3D.camDp.dp, max(Scene3D.MIN_CAM.dp, screen * 0.28f))
                         else min(natural, max(84.dp, screen * 0.165f))
-                    // La languette des outils se loge à sa droite.
-                    Box(modifier = Modifier.fillMaxWidth().padding(end = if (Scene3D.active) TOOL_TAB_ROOM.dp else 0.dp)) {
+                    Box(modifier = Modifier.fillMaxWidth()) {
                             SideEffect { InlineCamHost.topInset = 0f }
                             cam(spotName, { InlineCamHost.openFull(spotName) },
                                 Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))

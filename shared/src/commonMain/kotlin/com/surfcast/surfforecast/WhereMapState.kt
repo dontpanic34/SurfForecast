@@ -45,6 +45,8 @@ internal class SpotHit(val spot: MapSpot, val l: Float, val r: Float, val y: Flo
 @OptIn(ExperimentalTime::class)
 internal class WhereMapState(val prefs: KeyValueStore, private val scope: CoroutineScope, private val conditions: SpotConditions) {
     var home by mutableStateOf<MapSpot?>(null, androidx.compose.runtime.referentialEqualityPolicy())
+    /** Ouverte depuis la carte de l'accueil : la carte part sur la côte de ce spot, à son heure, et « retour » referme la page. */
+    var from: HomeMapRequest? = null
     var favorites by mutableStateOf<List<MapSpot>>(emptyList())
     var windUnit by mutableStateOf("km/h")
     var site by mutableStateOf<ForecastSite?>(null)
@@ -128,8 +130,8 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
 
     // --- Prévisions
 
-    /** La première ligne des modèles : la moyenne de l'appli, ou le site choisi dans les réglages. */
-    fun modelName(model: String): String = site?.label?.takeIf { model == WhereMapSource.AVERAGE } ?: tr(model)
+    /** La première ligne des modèles : « Surflog » (nos modèles réunis), ou le site choisi dans les réglages. */
+    fun modelName(model: String): String = if (model == WhereMapSource.AVERAGE) site?.label ?: WhereMapSource.OURS else tr(model)
 
     /** Le fichier de la mer pour ce choix : avec un site, celui du modèle le plus proche. */
     fun fileOf(kind: String, model: String): String =
@@ -293,9 +295,22 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
         h = height
         if (!placed) {
             placed = true
-            view = restored() ?: europeView(h)
+            restore()
+            view = oceanView()
+            from?.let { openOn(it) }
         }
         view = clampView(view, w, h)
+    }
+
+    /** Au zoom x3 sur la côte du spot, la houle à l'heure choisie sur l'accueil. */
+    private fun openOn(request: HomeMapRequest) {
+        mode = MapMode.SWELL
+        val days = (request.time.date.toEpochDays() - today.toEpochDays()).toInt()
+        if (days in 0..6) { day = days; hour = request.time.hour.toDouble() }
+        val spot = SurfDatabase.findSpotByName(request.spot) ?: return
+        val sector = nearestSector(mercatorX(spot.longitude), mercatorY(spot.latitude)).first
+        opened = sector
+        view = sectorView(sector, w, h)
     }
 
     fun stopFlight() { flight?.cancel(); flight = null }
@@ -340,6 +355,7 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
     /** Le niveau au-dessus ; faux à l'Atlantique (la page se ferme alors). */
     fun back(): Boolean {
         if (sheetOpen) { sheetOpen = false; return true }
+        if (from != null) return false
         when (view.level) {
             3 -> fly(countryView(country, h))
             2 -> fly(europeView(h))
@@ -413,18 +429,16 @@ internal class WhereMapState(val prefs: KeyValueStore, private val scope: Corout
         reveal()
     }
 
-    // --- Rouvrir la carte où on l'a laissée
+    // --- Rouvrir la carte avec les mêmes choix
 
     fun saved(): String = listOf(view.x, view.y, view.z, mode.name, waveModel, windModel).joinToString(";")
 
-    private fun restored(): SeaMapView? {
-        val f = prefs.getString(PREF, null)?.split(';')?.takeIf { it.size == 6 } ?: return null
-        val (x, y, z) = f.take(3).map { it.toDoubleOrNull() ?: return null }
-        if (z !in 2.8..11.0 || x !in 0.0..1.0 || y !in 0.0..1.0) return null
-        mode = MapMode.entries.firstOrNull { it.name == f[3] } ?: return null
+    /** Ce que montre la carte et les modèles choisis ; la vue, elle, repart toujours de x0,5. */
+    private fun restore() {
+        val f = prefs.getString(PREF, null)?.split(';')?.takeIf { it.size == 6 } ?: return
+        mode = MapMode.entries.firstOrNull { it.name == f[3] } ?: return
         if (f[4] in WhereMapSource.models("vagues")) waveModel = f[4]
         if (f[5] in WhereMapSource.models("vent")) windModel = f[5]
-        return SeaMapView(x, y, z)
     }
 
     companion object {
