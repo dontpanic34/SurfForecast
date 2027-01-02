@@ -460,11 +460,17 @@ fun MainScreen(
                 val bestPatternMatch = remember(state.hourlyForecast, state.dailyTides, state.dailySunInfo, idealSwellDirection, referenceSessions, state.spotName) {
                     viewModel.computePatternMatches(state.hourlyForecast, state.dailyTides, idealSwellDirection, state.spotName)
                         // Seulement les heures où l'on peut surfer : entre le lever et le coucher du soleil (pas à minuit).
+                        .filter { m -> nowLocalDateTime().let { now -> m.hourlyModel.rawTime.date > now.date || m.hourlyModel.rawTime.hour >= now.hour } }
                         .filter { m ->
                             val sun = state.dailySunInfo[m.hourlyModel.rawTime.date]
                             sun == null || m.hourlyModel.rawTime.hour in sun.sunrise.hour..sun.sunset.hour
                         }
                         .maxByOrNull { it.score }
+                }
+                // Vue Nouveau : le bandeau est dans l'encart de la journée, la comparaison s'ouvre d'ici.
+                SideEffect { DayMatch.match = bestPatternMatch }
+                DayMatch.compared?.let { m ->
+                    PatternCompareDialog(m, idealSwellDirection, state.dailyTides[m.hourlyModel.rawTime.date]) { DayMatch.compared = null }
                 }
 
                 // Fiches des bancs du spot : créneaux du jour sélectionné où la fiche est respectée.
@@ -561,8 +567,8 @@ fun MainScreen(
 
                                     // Journal de session : bandeau "Pattern repere" si un creneau a venir
                                     // matche une session passee bien notee.
-                                    // Simple : la ressemblance seulement dans l'onglet Semaine (elle parle d'un autre jour).
-                                    if (bestPatternMatch != null && (!SkyGraphSettings.simpleView || SkyGraphSettings.simpleTab == "week")) {
+                                    // Vue Classique seulement : en Nouveau il est entre la journée et la semaine ([SessionMatchBanner]).
+                                    if (bestPatternMatch != null && !SkyGraphSettings.simpleView) {
                                         val refDate = epochMillisToLocalDateTime(bestPatternMatch.referenceSession.session.startTime).date
                                         val refDateFormatted = "${refDate.day} ${frenchMonthName(refDate)}"
                                         var showCompare by remember { mutableStateOf(false) }
@@ -582,18 +588,6 @@ fun MainScreen(
                                             }
                                             Spacer(modifier = Modifier.width(6.dp))
                                             // Deux lignes : le score en gras et « Comparer › » à droite, puis la prévision et la session (heure de début seule).
-                                            if (SkyGraphSettings.simpleView) {
-                                                // Simple : tout sur une ligne, « 90 % mar. 29, 11 h › 30 nov. 14 h  Comparer › » (même spot, heure de début seule).
-                                                val st = bestPatternMatch.referenceSession.session.startTime
-                                                Text("${bestPatternMatch.score} %", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = onSurfaceColor, maxLines = 1)
-                                                Spacer(modifier = Modifier.width(8.dp))
-                                                Text(
-                                                    "$matchDateFormatted, ${bestPatternMatch.hourlyModel.rawTime.hour} h › $refDateFormatted ${hmFr(st)}",
-                                                    fontSize = 13.sp, color = onSurfaceColor.copy(alpha = 0.65f), maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
-                                                )
-                                                Text(tr("Comparer") + " ›", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = AppColors.TideLow, maxLines = 1)
-                                            } else
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                                     Text(

@@ -4,6 +4,7 @@ package com.surfcast.surfforecast
 private fun t(en: String, de: String, nl: String, es: String) = listOf(en, de, nl, es)
 
 internal val TR_PART_17: Map<String, List<String>> = mapOf(
+    "{0} comme le {1}" to t("{0} like {1}", "{0} wie am {1}", "{0} zoals {1}", "{0} como el {1}"),
     "Bretagne Sud" to t("South Brittany", "Südbretagne", "Zuid-Bretagne", "Bretaña sur"),
     "Bretagne Nord" to t("North Brittany", "Nordbretagne", "Noord-Bretagne", "Bretaña norte"),
     "Charentes" to t("Charentes", "Charentes", "Charentes", "Charentes"),

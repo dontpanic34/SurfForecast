@@ -1,5 +1,8 @@
 # Décisions et règles de travail
 
+## 2 janvier 2027 : la ressemblance en bandeau
+- Maquette B validée : bandeau fin entre la courbe du jour et la semaine, sur la page principale, sans doublon.
+
 ## 2 janvier 2027 : « Spots » en lignes, volet en icônes
 - « Bcp trop gros mdr remet la vue icône, comme ça même déplié ça gêne pas ».
 - « je veux d'abord voir pays basque puis landes puis gironde puis bretagne et après le reste ». Puis validé (« Oui ») : 10 lignes pour la France, avec une petite carte satellite faite avec nos fonds, rien repris d'une autre appli.

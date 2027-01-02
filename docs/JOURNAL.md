@@ -3,6 +3,11 @@
 
 
 
+## 2 janvier 2027 : bandeau de ressemblance sur la page principale
+- Vue Nouveau : un bandeau d'une ligne entre la courbe du jour et la semaine (« 90 % · dim. 3, 11 h comme le 30 nov. · Comparer › »), seulement quand une session du même spot ressemble ; la courbe de la semaine se tasse, la page ne défile pas. Vue Classique inchangée.
+- Les heures déjà passées d'aujourd'hui ne sont plus proposées (dans les deux vues).
+- État : sur `claude/refonte`, pas en APK, pas en ligne. Captures web à 360 et 412 px avec une session d'essai.
+
 ## 2 janvier 2027 : plein écran, volet en icônes, page « Spots » en lignes, icône Surflog
 - Carte de l'accueil : bouton « plein écran » en bas à droite, qui ouvre la carte en grand (le toucher marche toujours).
 - Volet de droite : une colonne d'icônes de 40 dp, sans libellés (gardés pour le lecteur d'écran).

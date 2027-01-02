@@ -1,6 +1,7 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import kotlin.math.min
 import kotlin.random.Random
 import kotlin.math.max
 import androidx.compose.animation.core.animateDpAsState
@@ -237,7 +238,11 @@ fun DailyTimelineCard(
                     val bands = remember(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel, ToleranceSettings.mode) {
                         dayBandsByDate(groupedByDate, dailySunInfo, idealSwellDirection, surferLevel)
                     }
-                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate, sizes.week)
+                    // Une session ressemblante : un bandeau fin, pris sur la courbe de la semaine pour que la page ne défile pas.
+                    val match = DayMatch.match
+                    match?.let { SessionMatchBanner(it) { DayMatch.compared = it } }
+                    val week = if (match == null) sizes.week else max(min(sizes.week, MATCH_WEEK), sizes.week - MATCH_ROOM)
+                    WeekStrip3D(groupedByDate, dailySunInfo, selectedDate, bands, windUnit, idealSwellDirection, surferLevel, onSelectDate, week)
                 }
             }
         }
