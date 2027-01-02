@@ -6,6 +6,7 @@ Hossegor La Centrale : case 43.6672 -1.4439 à 0.56 km
 Seignosse Les Bourdaines : case 43.695 -1.4439 à 0.66 km
 bouee 03302 : case 44.6395 -1.4439 à 1.47 km
 bouee 06403 : case 43.4172 -1.6939 à 1.4 km
+bouee 06402 : case 43.5283 -1.6106 à 0.56 km
 bouee 02911 : case 48.2785 -4.9718 à 1.34 km
 bouee 02922 : case 48.7229 -4.0829 à 1.02 km
 bouee 05602 : case 47.2784 -3.2773 à 0.93 km
