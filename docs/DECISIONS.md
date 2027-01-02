@@ -1,5 +1,12 @@
 # Décisions et règles de travail
 
+## 2 janvier 2027 : dernier lot
+- « Tu réduit le graph semaine tu augmentes le graph journée, le journal de bord doit être expliqué dans la visite guidée, ( il partage son encart avec la ressemblance détecté. Tu corriges tout le reste tu code tu compile et tu up sur site web + apk. Qd c'est fait tu éteins tout et on touche plus a rien ».
+- Plus de volet ; visite guidée de sept encarts pour tous ; le modèle ne se choisit plus que sur la page « Modèles ».
+- Vent = médiane des 5 modèles, gardée.
+- `analyse.py` ne compare le vent qu'à 3 spots : constaté, non corrigé.
+- Choix de l'assistant, à confirmer : le questionnaire de niveau n'est plus imposé au premier lancement ; « Noter » ouvre la saisie d'une session, l'icône ouvre le carnet ; sur la page « Modèles », le grand chiffre du vent est le ressenti, comme sur l'accueil, et chaque colonne le vent du modèle.
+
 ## 2 janvier 2027 : la ressemblance en bandeau
 - Maquette B validée : bandeau fin entre la courbe du jour et la semaine, sur la page principale, sans doublon.
 

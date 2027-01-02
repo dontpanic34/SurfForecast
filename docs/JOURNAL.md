@@ -3,6 +3,12 @@
 
 
 
+## 2 janvier 2027 : dernier lot (accueil sans volet, visite guidée, page Modèles)
+- Accueil (vue Nouveau) : plus de volet ni de chevron ; loupe et thème empilés à gauche, Réglages à droite ; « Où surfer » devient un bouton sur la carte (2D, 3D et Carte), avec le point orange ; encart Carnet toujours là entre la courbe du jour et la semaine (« Carnet de sessions · Noter › », ou la ressemblance et « Comparer › ») ; courbe de la journée agrandie, semaine réduite. Les hauteurs tirées à la poignée repartent des nouvelles valeurs.
+- Visite guidée de sept encarts, montrée une fois à tous ; le questionnaire de niveau ne s'ouvre plus tout seul, le premier encart le propose.
+- Nouvelle page « Modèles » : Surflog, les huit sites et « Perso » (un modèle de houle et un de vent), les trois familles, la semaine et la journée au doigt. Seul endroit où choisir ; « Sources des prévisions » est retiré, « Plus de réglages », « Modèle » ouvre la page. Un ancien choix à la main devient « Perso ». GEFS toujours désactivé, vent de Surflog inchangé.
+- État : sur `claude/refonte`, pas encore en APK ni en ligne. Tests réussis, captures web à 360x640 et 412x850. Pas vu sur téléphone.
+
 ## 2 janvier 2027 : bandeau de ressemblance sur la page principale
 - Vue Nouveau : un bandeau d'une ligne entre la courbe du jour et la semaine (« 90 % · dim. 3, 11 h comme le 30 nov. · Comparer › »), seulement quand une session du même spot ressemble ; la courbe de la semaine se tasse, la page ne défile pas. Vue Classique inchangée.
 - Les heures déjà passées d'aujourd'hui ne sont plus proposées (dans les deux vues).

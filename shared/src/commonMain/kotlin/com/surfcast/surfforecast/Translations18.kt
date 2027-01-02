@@ -1,0 +1,41 @@
+package com.surfcast.surfforecast
+
+// Traductions : la visite guidée, l'encart Carnet et la page Modèles.
+private fun t(en: String, de: String, nl: String, es: String) = listOf(en, de, nl, es)
+
+internal val TR_PART_18: Map<String, List<String>> = mapOf(
+    "Ton niveau" to t("Your level", "Dein Niveau", "Jouw niveau", "Tu nivel"),
+    "Le liseré suit ton niveau." to t("The coloured line follows your level.", "Die farbige Linie folgt deinem Niveau.", "De gekleurde lijn volgt jouw niveau.", "La línea de color sigue tu nivel."),
+    "Ta motivation" to t("Your motivation", "Deine Motivation", "Jouw motivatie", "Tu motivación"),
+    "Flemme, Normal, Motivé : elle retire ou ajoute des points à ton score, le liseré change de couleur." to t("Lazy, Normal, Keen: it takes points off your score or adds some, and the line changes colour.", "Faul, Normal, Motiviert: Sie zieht Punkte ab oder gibt welche dazu, die Linie wechselt die Farbe.", "Lui, Normaal, Gemotiveerd: het haalt punten van je score af of doet er bij, de lijn verandert van kleur.", "Perezoso, Normal, Motivado: quita o añade puntos a tu nota y la línea cambia de color."),
+    "The Search" to t("The Search", "The Search", "The Search", "The Search"),
+    "La carte des vagues." to t("The wave map.", "Die Wellenkarte.", "De golvenkaart.", "El mapa de las olas."),
+    "Glisse et touche" to t("Slide and tap", "Wischen und tippen", "Schuif en tik", "Desliza y toca"),
+    "Le doigt change l'heure. Un toucher sur le vent change l'unité." to t("Your finger changes the hour. Tap the wind to change the unit.", "Mit dem Finger wechselst du die Stunde. Ein Tipp auf den Wind ändert die Einheit.", "Met je vinger verander je het uur. Tik op de wind om de eenheid te veranderen.", "El dedo cambia la hora. Un toque en el viento cambia la unidad."),
+    "Les modèles" to t("The models", "Die Modelle", "De modellen", "Los modelos"),
+    "Compare et choisis. La pastille dit la confiance." to t("Compare and choose. The dot shows how much they agree.", "Vergleiche und wähle. Der Punkt zeigt das Vertrauen.", "Vergelijk en kies. Het bolletje toont het vertrouwen.", "Compara y elige. El punto indica la confianza."),
+    "Les réglages" to t("Settings", "Die Einstellungen", "De instellingen", "Los ajustes"),
+    "Ils sont ici." to t("They are here.", "Hier sind sie.", "Ze staan hier.", "Están aquí."),
+    "Ton carnet" to t("Your logbook", "Dein Logbuch", "Jouw logboek", "Tu diario"),
+    "Note tes sessions ici. Quand un créneau ressemble à l'une d'elles, cet encart te le dit." to t("Log your sessions here. When a time slot looks like one of them, this card tells you.", "Trag deine Sessions hier ein. Wenn ein Zeitfenster einer davon ähnelt, sagt es dir diese Karte.", "Noteer je sessies hier. Lijkt een moment op een ervan, dan zegt dit vak het je.", "Apunta aquí tus sesiones. Cuando una franja se parece a una de ellas, este recuadro te lo dice."),
+    "Quel est ton niveau ?" to t("What's your level?", "Was ist dein Niveau?", "Wat is jouw niveau?", "¿Cuál es tu nivel?"),
+    "Quelques questions" to t("A few questions", "Ein paar Fragen", "Een paar vragen", "Unas preguntas"),
+    "Répondre" to t("Answer", "Antworten", "Antwoorden", "Responder"),
+    "Suivant" to t("Next", "Weiter", "Volgende", "Siguiente"),
+    "Terminer" to t("Done", "Fertig", "Klaar", "Terminar"),
+    "Carnet de sessions" to t("Session logbook", "Session-Logbuch", "Sessielogboek", "Diario de sesiones"),
+    "Noter" to t("Log", "Eintragen", "Noteren", "Apuntar"),
+    "Carnet" to t("Logbook", "Logbuch", "Logboek", "Diario"),
+    "Jour précédent" to t("Previous day", "Vorheriger Tag", "Vorige dag", "Día anterior"),
+    "Jour suivant" to t("Next day", "Nächster Tag", "Volgende dag", "Día siguiente"),
+    "LOTUS, son modèle maison bâti sur l'américain WaveWatch III. Ici on lit GFS, de même origine." to t("LOTUS, its own model built on the American WaveWatch III. Here we read GFS, of the same origin.", "LOTUS, ein eigenes Modell auf Basis des amerikanischen WaveWatch III. Hier lesen wir GFS, gleichen Ursprungs.", "LOTUS, het eigen model op basis van het Amerikaanse WaveWatch III. Hier lezen we GFS, van dezelfde oorsprong.", "LOTUS, su propio modelo basado en el estadounidense WaveWatch III. Aquí leemos GFS, del mismo origen."),
+    "GEFS : la moyenne d'une trentaine de calculs américains. Ici on lit GFS, de la même famille." to t("GEFS: the average of about thirty American runs. Here we read GFS, of the same family.", "GEFS: der Mittelwert von rund dreißig amerikanischen Läufen. Hier lesen wir GFS, aus derselben Familie.", "GEFS: het gemiddelde van een dertigtal Amerikaanse berekeningen. Hier lezen we GFS, uit dezelfde familie.", "GEFS: la media de unos treinta cálculos estadounidenses. Aquí leemos GFS, de la misma familia."),
+    "Vent de Météo-France puis GFS. Sa houle française, Previmer, n'existe plus : ici on lit GFS." to t("Wind from Météo-France then GFS. Its French swell model, Previmer, is gone: here we read GFS.", "Wind von Météo-France, dann GFS. Das französische Wellenmodell Previmer gibt es nicht mehr: hier lesen wir GFS.", "Wind van Météo-France, dan GFS. Het Franse golfmodel Previmer bestaat niet meer: hier lezen we GFS.", "Viento de Météo-France y luego GFS. Su modelo francés de oleaje, Previmer, ya no existe: aquí leemos GFS."),
+    "GFS, le modèle mondial américain, seul. C'est celui de son premier tableau." to t("GFS, the American global model, alone. It's the one in its first table.", "GFS, das amerikanische Globalmodell, allein. Es ist das seiner ersten Tabelle.", "GFS, het Amerikaanse wereldmodel, alleen. Dat is dat van de eerste tabel.", "GFS, el modelo mundial estadounidense, solo. Es el de su primera tabla."),
+    "ECMWF, le modèle européen, seul. C'est celui que montre sa carte." to t("ECMWF, the European model, alone. It's the one its map shows.", "ECMWF, das europäische Modell, allein. Es ist das auf seiner Karte.", "ECMWF, het Europese model, alleen. Dat toont de kaart.", "ECMWF, el modelo europeo, solo. Es el que muestra su mapa."),
+    "WaveWatch III et GFS, américains, en mailles de 27 km : moins fin près de la côte." to t("WaveWatch III and GFS, American, on a 27 km grid: less detailed near the coast.", "WaveWatch III und GFS, amerikanisch, mit 27-km-Gitter: nahe der Küste weniger fein.", "WaveWatch III en GFS, Amerikaans, met een raster van 27 km: minder fijn bij de kust.", "WaveWatch III y GFS, estadounidenses, en malla de 27 km: menos fino cerca de la costa."),
+    "Ses cartes montrent les modèles américains. Pour ses fiches de spot, il ne le dit pas." to t("Its maps show the American models. For its spot pages, it doesn't say.", "Seine Karten zeigen die amerikanischen Modelle. Für die Spot-Seiten sagt es nichts.", "De kaarten tonen de Amerikaanse modellen. Voor de spotpagina's staat het er niet bij.", "Sus mapas muestran los modelos estadounidenses. Para sus fichas de spot no lo dice."),
+    "Le tableau de Windguru (GFS, américain), plus un bulletin écrit par une personne." to t("Windguru's table (GFS, American), plus a report written by a person.", "Die Tabelle von Windguru (GFS, amerikanisch), dazu ein von einem Menschen geschriebener Bericht.", "De tabel van Windguru (GFS, Amerikaans), plus een bericht door een mens geschreven.", "La tabla de Windguru (GFS, estadounidense), más un parte escrito por una persona."),
+    "Choisis un modèle de houle et un de vent : Météo-France, européen ou américain." to t("Pick a swell model and a wind model: Météo-France, European or American.", "Wähle ein Wellen- und ein Windmodell: Météo-France, europäisch oder amerikanisch.", "Kies een golfmodel en een windmodel: Météo-France, Europees of Amerikaans.", "Elige un modelo de oleaje y uno de viento: Météo-France, europeo o estadounidense."),
+    "Réunit Météo-France, ECMWF (européen) et GFS (américain). La houle est ensuite calculée au bord." to t("Combines Météo-France, ECMWF (European) and GFS (American). The swell is then computed at the shore.", "Vereint Météo-France, ECMWF (europäisch) und GFS (amerikanisch). Die Dünung wird dann für die Küste berechnet.", "Combineert Météo-France, ECMWF (Europees) en GFS (Amerikaans). De deining wordt daarna aan de kust berekend.", "Reúne Météo-France, ECMWF (europeo) y GFS (estadounidense). El oleaje se calcula después en la orilla.")
+)

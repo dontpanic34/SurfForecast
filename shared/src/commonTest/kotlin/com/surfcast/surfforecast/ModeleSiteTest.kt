@@ -167,25 +167,41 @@ class ModeleSiteTest {
         assertNull(loadEngineConfigFromPrefs(prefs).site)
     }
 
-    /** Tant que Previmer et GEFS ne sont pas branchés, l'encart ne les donne pas comme source et dit ce qui est lu à la place. */
+    /** Tant que Previmer et GEFS ne sont pas branchés, la page ne les donne pas comme source et dit ce qui est lu à la place. */
     @Test
     fun theCardNeverNamesASourceThatIsNotRead() {
         val yadusurf = ForecastSite.YADUSURF
         assertFalse("Previmer" in yadusurf.swellText || "MARC" in yadusurf.swellText)
-        assertTrue("ex-Previmer, est en panne" in yadusurf.note)
+        assertTrue("n'existe plus : ici on lit GFS" in yadusurf.how)
         val sf = ForecastSite.SURF_FORECAST
         assertEquals(WaveModel.GEFS_WAVE in sf.waves, sf.swellText == "GEFS")
-        if (!GefsFile.ACTIVE) assertTrue("GEFS, pas encore disponible" in sf.note)
+        if (!GefsFile.ACTIVE) assertTrue("Ici on lit GFS" in sf.how)
     }
 
-    /** Deux lignes au plus sous chaque nom, et tout est traduit. */
+    /** « Perso » : un modèle de houle et un de vent ; l'ancien choix à la main le devient. */
     @Test
-    fun everyChoiceSaysInTwoLinesHowItIsComputed() {
+    fun persoIsKeptAndReplacesTheOldManualChoice() {
+        val prefs = InMemoryKeyValueStore()
+        prefs.putString("perso_wave", "ECMWF_WAM")
+        prefs.putString("perso_wind", "GFS")
+        assertEquals(ForecastEngineConfig(perso = PersoModels(WaveModel.ECMWF_WAM, PersoWind.GFS)), loadEngineConfigFromPrefs(prefs))
+        val old = InMemoryKeyValueStore()
+        old.putString("short_wave", "GFS_WAVE")
+        old.putString("short_weather", "ECMWF_IFS")
+        old.putBoolean("wave_consensus", false)
+        assertEquals(ForecastEngineConfig(perso = PersoModels(WaveModel.GFS_WAVE, PersoWind.ECMWF)), loadEngineConfigFromPrefs(old))
+        prefs.putString("forecast_site", "WINDY")
+        assertNull(loadEngineConfigFromPrefs(prefs).perso)
+    }
+
+    /** La phrase de chaque site tient dans l'encart de la page Modèles, et tout est traduit. */
+    @Test
+    fun everyChoiceSaysHowItIsComputed() {
         val texts = ForecastSite.entries.map { it.how } + SURFLOG_HOW
-        assertTrue(texts.all { it.length in 30..95 })
+        assertTrue(texts.all { it.length in 30..105 })
         try {
             I18n.language = "en"
-            (texts + ForecastSite.entries.map { it.note }.filter { it.isNotEmpty() }).forEach { assertNotEquals(it, tr(it)) }
+            texts.forEach { assertNotEquals(it, tr(it)) }
         } finally { I18n.language = "fr" }
     }
 

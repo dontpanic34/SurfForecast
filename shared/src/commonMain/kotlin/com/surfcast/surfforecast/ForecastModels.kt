@@ -184,8 +184,23 @@ data class ForecastEngineConfig(
     // Consensus des trois modèles de vagues (Auto) : hauteur et période d'un même calcul, au lieu d'un modèle choisi.
     val consensus: Boolean = true,
     // Le site que le surfeur consulte d'habitude (réglage « Modèle ») : ses modèles remplacent Auto là où ils ont des valeurs. null = Auto.
-    val site: ForecastSite? = null
-)
+    val site: ForecastSite? = null,
+    // « Perso » (page Modèles) : un modèle de houle et un de vent, branchés comme ceux d'un site. Jamais avec [site].
+    val perso: PersoModels? = null
+) {
+    /** Les modèles qui passent devant Auto (site ou Perso) ; null : Auto seul. */
+    val ownWaves: List<WaveModel>? get() = site?.waves ?: perso?.let { listOf(it.wave) }
+    val ownWinds: List<WindSource>? get() = site?.winds ?: perso?.wind?.sources
+}
+
+/** Le vent choisi en « Perso » : Météo-France (AROME puis ARPEGE), européen ou américain. */
+enum class PersoWind(val sources: List<WindSource>) {
+    METEO_FRANCE(listOf(WindSource.AROME, WindSource.ARPEGE)),
+    ECMWF(listOf(WindSource.ECMWF_9KM)),
+    GFS(listOf(WindSource.GFS))
+}
+
+data class PersoModels(val wave: WaveModel = WaveModel.MFWAM, val wind: PersoWind = PersoWind.METEO_FRANCE)
 
 /** Un vent passé : vitesse et rafales (km/h) et direction. */
 data class WindSample(val speedKmh: Int, val gustKmh: Int, val direction: String)

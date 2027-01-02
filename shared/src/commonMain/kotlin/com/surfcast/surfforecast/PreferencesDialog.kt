@@ -92,31 +92,17 @@ fun SurfPreferencesDialog(
     install: AppInstall? = null,
     // Page à ouvrir directement (« profile » depuis la carte d'invitation) et état du badge « Recommandé ».
     startPage: String? = null,
-    profileReviewed: Boolean = true,
-    // Les annonces de chaque modèle (page des sources) et la demande de les charger.
-    modelPreview: ModelPreview? = null,
-    onNeedModelPreview: () -> Unit = {}
+    profileReviewed: Boolean = true
 ) {
     val colors = MaterialTheme.colorScheme
     val pillShape = RoundedCornerShape(50)
 
-    // Brouillon des combos de prévision, initialisé depuis la config réellement active
-    // et appliqué seulement sur "Enregistrer et fermer".
-    var shortTermWind by remember { mutableStateOf(weatherModelLabel(engineConfig.shortTermWeather)) }
-    var shortTermWave by remember { mutableStateOf(waveModelLabel(engineConfig.shortTermWave)) }
-    var longTermWind by remember { mutableStateOf(weatherModelLabel(engineConfig.longTermWeather)) }
-    var longTermWave by remember { mutableStateOf(waveModelLabel(engineConfig.longTermWave)) }
-
-    // Sources des prévisions : Auto (les modèles conseillés) ou choix à la main (modèles et orientation de la plage).
-    var autoModels by remember { mutableStateOf(engineConfig.copy(site = null) == ForecastEngineConfig()) }
-    // Le réglage « Modèle » en cours de choix : il ne s'applique qu'en quittant la page, pour ne recharger qu'une fois.
-    var siteDraft by remember { mutableStateOf(engineConfig) }
     var showModelsInfo by remember { mutableStateOf(false) }
     var infoTab by remember { mutableStateOf("France") }
     var showScoreInfo by remember { mutableStateOf(false) }
     // Modèle de prévision dont on affiche la fiche (petit « i » à côté de chaque modèle).
     var modelInfo by remember { mutableStateOf<String?>(null) }
-    // Page ouverte : null = les Réglages, sinon "more", "modele", "language", "profile", "forecast" ou "app".
+    // Page ouverte : null = les Réglages, sinon "more", "language", "profile" ou "app".
     var page by remember { mutableStateOf(if (startPage == "profileQuiz") "profile" else startPage) }
 
     modelInfo?.let { name ->
@@ -298,10 +284,8 @@ fun SurfPreferencesDialog(
                     titre = tr(when (page) {
                         null -> "Réglages"
                         "more" -> "Plus de réglages"
-                        "modele" -> "Modèle"
                         "language" -> "Langue"
                         "profile" -> "Profil"
-                        "forecast" -> "Sources des prévisions"
                         "app" -> if (onPinWidget != null) "Widget" else "Application"
                         else -> "Réglages"
                     }),
@@ -309,7 +293,6 @@ fun SurfPreferencesDialog(
                     onBack = {
                         when (page) {
                             null -> onDismiss()
-                            "forecast", "modele" -> page = "more"
                             else -> page = null
                         }
                     },
@@ -331,7 +314,7 @@ fun SurfPreferencesDialog(
                         .weight(1f)
                         .fillMaxWidth()
                         .verticalScroll(scrollState),
-                    verticalArrangement = Arrangement.spacedBy(if (page == null || page == "more" || page == "modele") 8.dp else 14.dp)
+                    verticalArrangement = Arrangement.spacedBy(if (page == null || page == "more") 8.dp else 14.dp)
                 ) {
                     if (page == null) {
                         BandeauProfil(
@@ -384,11 +367,10 @@ fun SurfPreferencesDialog(
                     }
 
                     if (page == "more") {
-                        val manuel = engineConfig.site == null && engineConfig != ForecastEngineConfig()
                         CarteRefonte {
-                            LigneRefonte(SettingsIcons.Wave, "Modèle", valeur = engineConfig.site?.label ?: if (manuel) tr("Manuel") else SURFLOG) { page = "modele" }
-                            SeparateurCarte()
-                            LigneRefonte(SettingsIcons.Layers, "Sources des prévisions") { page = "forecast" }
+                            LigneRefonte(SettingsIcons.Wave, "Modèle", valeur = engineConfig.site?.label ?: if (engineConfig.perso != null) "Perso" else SURFLOG) {
+                                onDismiss(); ModelsOpen.show(null)
+                            }
                             SeparateurCarte()
                             LigneRefonte(SettingsIcons.Clock, "Historique des relevés", onClick = onViewLogs)
                         }
@@ -398,15 +380,6 @@ fun SurfPreferencesDialog(
                                 LigneRefonte(SettingsIcons.Code, "Développeur") { devUri.openUri("https://surflog.fr/api/stats/") }
                             }
                         }
-                    }
-
-                    if (page == "modele") {
-                        // Choisir ici repart des modèles conseillés : un choix fait à la main ne se mélange pas à un site.
-                        ListeModeles(siteDraft.site, auto = siteDraft == ForecastEngineConfig()) { siteDraft = ForecastEngineConfig(site = it); autoModels = true }
-                        val choix by rememberUpdatedState(siteDraft)
-                        val actif by rememberUpdatedState(engineConfig)
-                        val appliquer by rememberUpdatedState(onEngineConfigChanged)
-                        DisposableEffect(Unit) { onDispose { if (choix != actif) appliquer(choix) } }
                     }
 
                     if (page == "language") ListeLangues(language, onLanguageChanged)
@@ -420,14 +393,6 @@ fun SurfPreferencesDialog(
                         }
                     }
 
-                    if (page == "forecast") ForecastSourcesPage(
-                        autoModels = autoModels, onAutoChanged = { autoModels = it },
-                        shortWave = shortTermWave, onShortWave = { shortTermWave = it },
-                        longWave = longTermWave, onLongWave = { longTermWave = it },
-                        shortWind = shortTermWind, onShortWind = { shortTermWind = it },
-                        longWind = longTermWind, onLongWind = { longTermWind = it },
-                        preview = modelPreview, onNeedPreview = onNeedModelPreview, site = engineConfig.site
-                    )
                     if (page == "app" && installable && install != null) {
                     var showIosGuide by remember { mutableStateOf(false) }
                     var showAndroidInstall by remember { mutableStateOf(false) }
@@ -515,27 +480,7 @@ fun SurfPreferencesDialog(
                     Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) { ProfileQuizButton(levelQuiz) { quiz = true } }
                 }
 
-                if (page == "modele") {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    EncartModele(siteDraft.site, manuel = siteDraft.site == null && siteDraft != ForecastEngineConfig())
-                }
 
-                if (page == "forecast") {
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    BoutonRefonte(tr("Appliquer et fermer"), principal = true) {
-                        val newConfig = if (autoModels) ForecastEngineConfig(site = engineConfig.site) else ForecastEngineConfig(
-                            shortTermWeather = weatherModelFromLabel(shortTermWind),
-                            shortTermWave = waveModelFromLabel(shortTermWave),
-                            longTermWeather = weatherModelFromLabel(longTermWind),
-                            longTermWave = waveModelFromLabel(longTermWave),
-                            consensus = false
-                        )
-                        // updateEngineConfig recharge les prévisions : seulement si ça a changé.
-                        if (newConfig != engineConfig) onEngineConfigChanged(newConfig)
-                        onDismiss()
-                    }
-                }
             }
             }
         }

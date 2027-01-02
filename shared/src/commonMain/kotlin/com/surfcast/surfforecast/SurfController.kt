@@ -717,6 +717,8 @@ class SurfController(
         prefs.putString("long_wave", newConfig.longTermWave.name)
         prefs.putBoolean("wave_consensus", newConfig.consensus)
         prefs.putString("forecast_site", newConfig.site?.name)
+        prefs.putString("perso_wave", newConfig.perso?.wave?.name)
+        prefs.putString("perso_wind", newConfig.perso?.wind?.name)
         // Tout ce qui a été relevé avec l'ancien réglage est oublié : le même spot donne la même taille partout.
         spotScans.clear()
         spotScansFull.clear()
@@ -743,17 +745,6 @@ class SurfController(
         }
     }
 
-    /** Les annonces de chaque modèle pour le spot affiché (page « Sources et modèles ») ; null tant qu'elles ne sont pas chargées. */
-    var modelPreview by mutableStateOf<ModelPreview?>(null)
-        private set
-
-    /** Charge les annonces des modèles du spot affiché : appelé à l'ouverture de la page des sources. */
-    fun loadModelPreview() {
-        val spot = lastLoadedSpot ?: return
-        if (modelPreview != null) return
-        scope.launch { modelPreview = runCatching { ShoreSize.apply(spot.name, repository.fetchModelPreview(spot.latitude, spot.longitude, nowLocalDateTime().date)) }.getOrNull() }
-    }
-
     /** Dernière mesure de la bouée de référence du spot affiché (null = pas de bouée proche ou pas de mesure). */
     var buoyReading by mutableStateOf<BuoyReading?>(null)
         private set
@@ -772,7 +763,6 @@ class SurfController(
             // La bouée se charge à part : une panne du relais ne retarde jamais les prévisions.
             buoyReading = null
             observedNow = null
-            modelPreview = null
             scope.launch { buoyReading = runCatching { repository.fetchBuoyReading(spot.latitude, spot.longitude) }.getOrNull() }
             scope.launch { observedNow = runCatching { repository.fetchObservedNow(spot.latitude, spot.longitude) }.getOrNull() }
             val asked = engineConfig

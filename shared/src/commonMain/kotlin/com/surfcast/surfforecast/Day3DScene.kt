@@ -60,6 +60,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.withTimeoutOrNull
@@ -195,8 +197,8 @@ internal fun Day3DPhraseCard(hourly: HourlyUiModel, band: ScoreBand, why: String
             val gap = if (small) 6.dp else 9.dp
             FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (small) 4.dp else 6.dp)) {
-                    if (showMotivation) MotivationButton(onMotivationSelect, light = t.light)
-                    ModelsPill(hourly.modelSpread, t, onModels)
+                    if (showMotivation) Box(Modifier.hintAnchor(Reperes.MOTIVATION)) { MotivationButton(onMotivationSelect, light = t.light) }
+                    Box(Modifier.hintAnchor(Reperes.MODELES)) { ModelsPill(hourly.modelSpread, t, onModels) }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WeatherIcon(SurfUnitsHelper.resolveRealWeatherEmoji(hourly), if (small) 14.dp else 16.dp)
@@ -339,6 +341,19 @@ internal fun Day3DScene(
                     Sea3DHost.zoom(Scene3D.zoom); Scene3D.saveZoom()
                 }
             }
+        }
+        // « Où surfer » : la grande carte, sur les trois vues ; son point orange quand la semaine est mauvaise ici.
+        val where = tr("Où surfer")
+        val corner = RoundedCornerShape(11.dp)
+        Box(
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 12.dp).size(40.dp).hintAnchor(Reperes.OU_SURFER)
+                .clip(corner).background(Color(0xD90A1620)).border(1.dp, Color(0x994FB8CC), corner)
+                .clickable(onClickLabel = where) { HomeMapOpen.request = HomeMapRequest(spotName, hourly.rawTime) }
+                .semantics { contentDescription = where },
+            contentAlignment = Alignment.Center
+        ) {
+            SettingsIcon(SettingsIcons.Where, Color.White, 23.dp)
+            if (HomeMapOpen.dot) Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(9.dp).clip(CircleShape).background(Color(0xFFF29A1A)))
         }
         // Photo, relief et bâtiments de l'IGN (Licence Ouverte) : la source reste écrite sur la vue.
         if (threeD && town.isNotEmpty()) Text(

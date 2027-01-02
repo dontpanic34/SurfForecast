@@ -90,7 +90,6 @@ fun MainScreen(
     // "clock" = heure pleine la plus proche (10h44 -> 11h), qui avance toute seule : avant,
     // "maintenant" n'était calculé qu'au chargement.
     var clock by remember { mutableStateOf(nearestHourLocalDateTime()) }
-    var showModels by remember { mutableStateOf(false) }
     LaunchedEffect(appVersion, viewModel.levelAnswers, viewModel.levelShift) { viewModel.reportStats(appVersion) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -164,25 +163,6 @@ fun MainScreen(
             mandatory = true,
             onChosen = { viewModel.chooseFirstSpot(it) }
         )
-    } else if (viewModel.showOnboarding && uiState !is SurfUiState.Loading) {
-        // Après le choix du spot : directement le questionnaire de niveau, puis la petite bulle de la page.
-        androidx.compose.ui.window.Dialog(
-            onDismissRequest = {},
-            properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
-        ) {
-            androidx.compose.material3.Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.background) {
-                Column(
-                    modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    LevelQuestionnaire(
-                        initial = viewModel.levelAnswers, initialShift = viewModel.levelShift, initialTolerance = viewModel.tolerance,
-                        onDone = { a, shift, tol -> viewModel.saveLevelQuestionnaire(a, shift, tol); viewModel.dismissOnboarding() },
-                        onClose = { viewModel.dismissOnboarding() }
-                    )
-                }
-            }
-        }
     }
 
     val popupError = (uiState as? SurfUiState.Success)?.popupError
@@ -228,7 +208,10 @@ fun MainScreen(
         )
     }
 
+    DayMatch.onLog = { showSessionLogDialog = true }
+    DayMatch.onNote = { entryInitialOffset = 0; showSessionLogEntry = true }
     val homeMap = HomeMapOpen.request
+    LaunchedEffect(homeMap != null) { if (homeMap != null) viewModel.markWhereToSurfOpened() }
     val closeMap = { showWhereToSurf = false; HomeMapOpen.request = null }
     if (showWhereToSurf || homeMap != null) WhereMapPage(
         prefs = viewModel.settings,
@@ -268,8 +251,6 @@ fun MainScreen(
 
     if (showPreferencesDialog) {
         SurfPreferencesDialog(
-            modelPreview = viewModel.modelPreview,
-            onNeedModelPreview = { viewModel.loadModelPreview() },
             appVersion = appVersion,
             devUnlocked = viewModel.devUnlocked,
             onDevUnlock = { viewModel.unlockDev() },
@@ -725,10 +706,12 @@ fun MainScreen(
                                         onSelectIndex = { if (it == viewModel.activeFavoriteIndex) Scene3D.recenter++; viewModel.selectFavoriteIndex(it) },
                                         onOpenSpots = { showSpotDialog = true },
                                         whereToSurfDot = (WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                            nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it },
+                                            nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7).also { whereDotHolder[0] = it; HomeMapOpen.dot = it },
                                         onToggleFavorite = {
                                             if (!viewModel.toggleFavorite(state.spotName)) showSpotDialog = true
                                         },
+                                        onTheme = { viewModel.changeThemeMode(if (darkTop) "light" else "dark") },
+                                        onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
                                         themeToggle = {
                                           Row(verticalAlignment = Alignment.CenterVertically) {
                                             // Simple : plus de menu en bas, le journal est ici.
@@ -756,17 +739,13 @@ fun MainScreen(
                             }
                             // Hors de la liste : dans un élément défilé hors champ, la fenêtre ne s'ouvrait pas, puis surgissait
                             // plus tard par-dessus une autre (les Réglages).
-                            if (showModels) {
-                                val now = nowLocalDateTime()
-                                ModelsExplorerDialog(
-                                    groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo, dailyTides = state.dailyTides,
-                                    windUnit = viewModel.windUnit, idealSwellDirection = idealSwellDirection, surferLevel = viewModel.surferLevel,
-                                    // Le créneau choisi dans Prévisions (jour et heure) ; à défaut, l'heure qu'il est.
-                                    initialHour = pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) },
-                                    onOpenSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
-                                    onDismiss = { showModels = false }
-                                )
-                            }
+                            // Hors de la liste : dans un élément défilé hors champ, la fenêtre ne s'ouvrait pas.
+                            if (ModelsOpen.shown) ModelsPage(
+                                spotName = state.spotName, groupedByDate = groupedByDate, dailySunInfo = state.dailySunInfo,
+                                windUnit = viewModel.windUnit, beachFacing = idealSwellDirection, surferLevel = viewModel.surferLevel,
+                                config = viewModel.engineConfig, onConfig = { viewModel.updateEngineConfig(it) }, loading = viewModel.isRefreshing,
+                                initialHour = ModelsOpen.hour, onDismiss = { ModelsOpen.close() }
+                            )
                             LazyColumn(
                                 state = mainListState,
                                 userScrollEnabled = !simpleDay || CardGear.open != null,
@@ -949,7 +928,7 @@ fun MainScreen(
                                             selectedHourState = pickedHourState,
                                             spotName = state.spotName,
                                             onOpenProfile = { preferencesStartPage = "profileQuiz"; showPreferencesDialog = true },
-                                            onOpenModelSettings = { preferencesStartPage = "forecast"; showPreferencesDialog = true },
+                                            onOpenModelSettings = { ModelsOpen.show(pickedHourState.value) },
                                             afterTimeline = bestInfo,
                                             hoursForSelectedDay = hoursForSelectedDay,
                                             dailyTideInfo = dailyTide,
@@ -1038,18 +1017,6 @@ fun MainScreen(
                             ) {
                                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) { CardSettingsSheet() }
                             }
-                            if (Scene3D.active && headerPx > 0 && CardGear.open == null) {
-                                val darkNow = isDarkSurfaceTheme()
-                                ToolDrawer(
-                                    top = with(LocalDensity.current) { headerPx.toDp() } + 8.dp,
-                                    dot = WhereToSurf.needsWhereToSurf(dailyStars) &&
-                                        nowLocalDateTime().date.toEpochDays().toInt() - viewModel.whereToSurfOpenedDay >= 7,
-                                    onSettings = { preferencesStartPage = null; showPreferencesDialog = true },
-                                    onWhere = { viewModel.markWhereToSurfOpened(); showWhereToSurf = true },
-                                    onJournal = { navScope.launch { mainListState.scrollToItem(0); showSessionLogDialog = true } },
-                                    onTheme = { viewModel.changeThemeMode(if (darkNow) "light" else "dark") }
-                                )
-                            }
                             }
 
                             // Barre du bas : Prévisions, Journal, Météo, Réglages (toujours visible, à portée de pouce).
@@ -1063,7 +1030,10 @@ fun MainScreen(
                                 hasWebcam = SurfWebcamHelper.hasCamera(state.spotName),
                                 onWebcam = { if (SurfWebcamHelper.hasCamera(state.spotName)) openLiveCam(state.spotName) else showNoWebcam = true },
                                 onSatellite = { showSatellite = true },
-                                onModels = { showModels = true }
+                                onModels = {
+                                    val now = nowLocalDateTime()
+                                    ModelsOpen.show(pickedHourState.value ?: groupedByDate[now.date]?.minByOrNull { abs(it.rawTime.hour - now.hour) })
+                                }
                             )
                         }
                     }
@@ -1097,16 +1067,13 @@ fun MainScreen(
                 )
             )
         }
-        // Une seule petite bulle par affichage : la légende des couleurs, reliée à ce qu'elle explique.
-        val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen && !viewModel.showOnboarding &&
+        val hintReady = uiState is SurfUiState.Success && viewModel.spotChosen &&
             !showSpotDialog && !showPreferencesDialog && !showSessionLogDialog && !showSessionLogEntry && !showWhereToSurf && HomeMapOpen.request == null &&
-            !showSatellite && !showLiveCam && !showModels
-        // La bulle des outils attend l'ouverture qui suit celle des couleurs : une seule à la fois.
-        val colorsSeenBefore = remember { PageHints.seen(PageHints.NOUVEAU) }
+            !showSatellite && !showLiveCam && !ModelsOpen.shown && DayMatch.compared == null
         if (SkyGraphSettings.simpleView) {
-            PageHint(PageHints.NOUVEAU, ready = hintReady && SkyGraphSettings.simpleTab == "day", pointer = true) { ColorLegend() }
-            if (colorsSeenBefore) PageHint(PageHints.OUTILS, ready = hintReady && Scene3D.active, beside = true) {
-                HintText("Tout est ici : réglages, où surfer, carnet et thème.")
+            // Vue Nouveau : la visite guidée, une seule fois.
+            Visite(ready = hintReady && Scene3D.active, sansNiveau = viewModel.levelAnswers == null) {
+                preferencesStartPage = "profileQuiz"; showPreferencesDialog = true
             }
         } else {
             PageHint(PageHints.CLASSIQUE, ready = hintReady, pointer = true) {
@@ -1420,7 +1387,6 @@ fun DynamicCardsSection(
                     val h = if (!Scene3D.active) natural
                         else if (Scene3D.camDp > 0f) min(Scene3D.camDp.dp, max(Scene3D.MIN_CAM.dp, screen * 0.28f))
                         else min(natural, max(84.dp, screen * 0.165f))
-                    // Toute la largeur : la languette des outils chevauche l'image.
                     Box(modifier = Modifier.fillMaxWidth()) {
                             SideEffect { InlineCamHost.topInset = 0f }
                             cam(spotName, { InlineCamHost.openFull(spotName) },

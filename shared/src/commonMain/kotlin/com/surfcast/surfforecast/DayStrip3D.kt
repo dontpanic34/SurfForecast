@@ -1,8 +1,5 @@
 package com.surfcast.surfforecast
 
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -11,6 +8,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -158,16 +156,9 @@ internal fun DayStrip3D(
         val total = curves + 17.dp + 32.dp
         val width = maxWidth
         val cw = width / day.cells.size
-        // La petite bulle de la page montre le liseré : un point de la courbe, vers le tiers gauche.
-        var hintOrigin by remember { mutableStateOf<Offset?>(null) }
-        var hintMark by remember { mutableStateOf<Offset?>(null) }
-        LaunchedEffect(hintOrigin, hintMark) {
-            val o = hintOrigin
-            val m = hintMark
-            if (o != null && m != null) PageHints.point(PageHints.NOUVEAU, o + m)
-        }
-        DisposableEffect(Unit) { onDispose { PageHints.anchors.remove(PageHints.NOUVEAU) } }
-        Canvas(modifier = Modifier.fillMaxWidth().height(total).onGloballyPositioned { hintOrigin = it.positionInRoot() }) {
+        // Les repères de la visite : le liseré, puis la journée entière (courbe, temps et heures).
+        Box(Modifier.fillMaxWidth().padding(top = curves * 0.42f).height(curves * 0.58f).hintAnchor(Reperes.COURBE))
+        Canvas(modifier = Modifier.fillMaxWidth().height(total).hintAnchor(Reperes.JOURNEE)) {
             val w = size.width
             val cellW = w / day.cells.size
             fun xOf(k: Float) = (k + 0.5f) * cellW
@@ -223,11 +214,6 @@ internal fun DayStrip3D(
             for (i in seen) {
                 val line = Path().apply { moveTo(xs[i - 1], ys[i - 1]); seg(i) }
                 drawPath(line, Brush.horizontalGradient(listOf(colors[i - 1], colors[i]), startX = xs[i - 1], endX = max(xs[i], xs[i - 1] + 1f)), style = Stroke(2.8f * dp, cap = StrokeCap.Round))
-            }
-
-            if (!PageHints.seen(PageHints.NOUVEAU)) (1 until xs.size - 1).minByOrNull { abs(xs[it] - w * 0.3f) }?.let { i ->
-                val mark = Offset(xs[i], ys[i])
-                if (hintMark != mark) hintMark = mark
             }
 
             val selY = run {
