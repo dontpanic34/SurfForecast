@@ -56,6 +56,9 @@ data class DailySummaryUiModel(
  * mêmes règles. Le journal de sessions (Room), le cache hors ligne et le widget restent
  * pour l'instant côté Android ; [onForecastLoaded] permet à l'hôte de s'y brancher.
  */
+/** Conditions « maintenant » d'un spot (heure la plus proche + marée du jour) : lecteur webcam, bandeau. */
+data class LiveConditions(val hour: HourlyUiModel, val tide: DailyTideInfo?)
+
 class SurfController(
     scope: CoroutineScope,
     private val prefs: KeyValueStore,
@@ -126,9 +129,11 @@ class SurfController(
     fun computePatternMatches(
         hourlyForecast: List<HourlyUiModel>,
         dailyTides: Map<LocalDate, DailyTideInfo>,
-        idealSwellDirection: Int?
+        idealSwellDirection: Int?,
+        spotName: String? = null
     ): List<PatternMatch> {
-        val refs = referenceSessions.value
+        // Seulement les sessions du même spot : Hossegor et Montalivet ne réagissent pas pareil à la même houle.
+        val refs = referenceSessions.value.filter { spotName == null || it.microSpot.parentSpotName.equals(spotName, ignoreCase = true) }
         if (refs.isEmpty()) return emptyList()
 
         return hourlyForecast.mapNotNull { hour ->
@@ -151,12 +156,21 @@ class SurfController(
     var isRefreshing by mutableStateOf(false)
         private set
 
-    // Jusqu'à 5 favoris (décision du 3 décembre 2026) ; une place vide = null.
+    // 3 favoris affichés (maquettes 05 à 08) ; une place vide = null. Les places 4 et 5 ne sont que gardées en mémoire.
     var favoriteSpots = mutableStateListOf<String?>("Montalivet", "Lacanau", "Capbreton", null, null)
         private set
 
     var activeFavoriteIndex by mutableIntStateOf(0)
         private set
+
+    // Le spot ouvert quand il n'est pas un favori (les 3 places sont prises) ; null = le favori actif.
+    private var visitingSpot: String? = null
+
+    // Les conditions des autres spots (page « Spots » et cartes de région) : heures et moment du relevé.
+    private val spotScans = mutableStateMapOf<String, Pair<Long, List<HourlyUiModel>>>()
+    private val spotScansPending = HashSet<String>()
+    // Les spots dont le relevé a le vent des cinq modèles.
+    private val spotScansFull = mutableSetOf<String>()
 
     var themeMode by mutableStateOf(prefs.getString("theme_mode", "system") ?: "system")
         private set
@@ -177,20 +191,7 @@ class SurfController(
         prefs.putBoolean("onboarding_v2_done", true)
     }
 
-    // Visite guidée de la première utilisation (accueil) et astuces du journal : une seule fois,
-    // rouvrable depuis les Paramètres.
-    var showHomeTour by mutableStateOf(!prefs.getBoolean("coach_home_v2_done", false))
-        private set
-
-    fun dismissHomeTour() {
-        showHomeTour = false
-        prefs.putBoolean("coach_home_v2_done", true)
-    }
-
-    fun showHomeTourAgain() {
-        showHomeTour = true
-    }
-
+    // Astuces du journal : une seule fois.
     var showJournalTips by mutableStateOf(!prefs.getBoolean("coach_journal_v1_done", false))
         private set
 
@@ -220,12 +221,17 @@ class SurfController(
     // Place des graphiques de houle (semaine, jour, eau), modifiable dans Affichage.
     @Suppress("unused")
     private val skyGraphInit = run {
-        SkyGraphSettings.load(prefs.getInt("graph_week_pct", SkyGraphSettings.DEFAULT_WEEK), prefs.getInt("graph_day_pct", SkyGraphSettings.DEFAULT_DAY), prefs.getInt("graph_water_pct", SkyGraphSettings.DEFAULT_WATER), prefs.getInt("graph_water_week_pct", prefs.getInt("graph_water_pct", SkyGraphSettings.DEFAULT_WATER)))
+        SkyGraphSettings.loadDayFill(prefs.getInt("day_fill_dp", 0))
+        SkyGraphSettings.load(prefs.getInt("graph_week_pct", SkyGraphSettings.DEFAULT_WEEK), prefs.getInt("graph_day_pct", SkyGraphSettings.DEFAULT_DAY), prefs.getInt("graph_water_pct", SkyGraphSettings.DEFAULT_WATER_DAY), prefs.getInt("graph_water_week_pct", prefs.getInt("graph_water_pct", SkyGraphSettings.DEFAULT_WATER)))
         SkyGraphSettings.loadTideAll(prefs.getInt("graph_tide_all", 0) == 1)
         SkyGraphSettings.loadTide(prefs.getInt("graph_tide_dp", SkyGraphSettings.DEFAULT_TIDE))
         SkyGraphSettings.loadNowOpen(prefs.getInt("now_card_open", 1))
         SkyGraphSettings.loadTideOpen(prefs.getInt("tide_card_open", 1))
-        SkyGraphSettings.loadCamBrave(prefs.getInt("cam_brave", 0))
+        SkyGraphSettings.loadSimpleCamSize(prefs.getInt("simple_cam_size", 2))
+        SkyGraphSettings.loadSimpleWeekSize(prefs.getInt("simple_week_size", 2))
+        SkyGraphSettings.loadSimpleBg(prefs.getInt("simple_bg3", 4))
+        Scene3D.load { k, d -> prefs.getInt(k, d) }
+        SkyGraphSettings.loadSimpleView(startView(prefs))
         SkyGraphSettings.loadCurve(prefs.getInt("graph_curve_dp", SkyGraphSettings.DEFAULT_CURVE))
         SkyGraphSettings.loadShowChop(prefs.getInt("show_chop", 1) == 1)
         SkyGraphSettings.persist = { k, v -> prefs.putInt(k, v) }
@@ -257,14 +263,18 @@ class SurfController(
             "show_daily_timeline_card", "show_surf_card", "show_wind_card", "show_weather_card", "show_hourly_card", "show_wind_sea_card"
         ).forEach { prefs.remove(it) }
     }
-    // Grille « quand tu sors quelle planche », pratique et planche du jour (voir GearPrefs).
+    // Les petites bulles (une par page) lisent et notent ici ce qui a déjà été montré.
+    @Suppress("unused")
+    private val hintsInit = PageHints.attach(prefs)
+
+    // Pratique, type de planche affiché et planche principale (voir GearPrefs).
     @Suppress("unused")
     private val gearInit = run {
         GearPrefs.load(
-            prefs.getString("gear_grid", "") ?: "", prefs.getString("gear_since", "") ?: "", prefs.getString("gear_frequency", "") ?: "",
-            prefs.getString("gear_season", "") ?: "", prefs.getString("gear_board_day", "both") ?: "both"
+            prefs.getString("gear_since", "") ?: "", prefs.getString("gear_frequency", "") ?: "", prefs.getString("gear_season", "") ?: ""
         )
         GearPrefs.loadMainFamily(prefs.getString("gear_main_family", "") ?: "")
+        GearPrefs.loadMainBoard(prefs.getString("gear_main_board", "") ?: "")
         GearPrefs.persist = { k, v -> prefs.putString(k, v) }
     }
     var weeklyDensity by mutableIntStateOf(prefs.getInt("weekly_density", 3).coerceIn(1, 3))
@@ -295,6 +305,10 @@ class SurfController(
         private set
 
     var engineConfig by mutableStateOf(loadEngineConfigFromPrefs(prefs))
+        private set
+
+    /** Change à chaque prévision chargée et à chaque changement de modèle : l'en-tête relit alors ses favoris. */
+    var forecastVersion by mutableIntStateOf(0)
         private set
 
     // Dernier spot chargé avec succès (favori ou spot consulté) et quand : sert à recharger
@@ -363,7 +377,20 @@ class SurfController(
         favoriteSpots.addAll(defaults.mapIndexed { i, d -> prefs.getString("fav_$i", d)?.takeIf { it.isNotEmpty() } })
         MyPeaks.load(prefs)
 
-        activeFavoriteIndex = prefs.getInt("active_fav_index", 0).coerceIn(0, FAVORITE_SLOTS - 1)
+        var active = prefs.getInt("active_fav_index", 0).coerceIn(0, FAVORITE_STORAGE - 1)
+        // Une fois, au passage à 3 places : les favoris sont resserrés, les 3 premiers s'affichent, les autres restent enregistrés.
+        if (!prefs.getBoolean("fav_three_v1", false)) {
+            val shown = favoriteSpots.getOrNull(active)
+            val compact = compactFavorites(favoriteSpots.toList())
+            favoriteSpots.clear()
+            favoriteSpots.addAll(compact)
+            active = compact.indexOf(shown).coerceAtLeast(0)
+            if (active >= FAVORITE_SLOTS) { visitingSpot = shown; active = 0 }
+            for (i in compact.indices) prefs.putString("fav_$i", compact[i] ?: "")
+            prefs.putInt("active_fav_index", active)
+            prefs.putBoolean("fav_three_v1", true)
+        }
+        activeFavoriteIndex = active.coerceIn(0, FAVORITE_SLOTS - 1)
 
         val savedOrder = prefs.getString("cards_order", null)
         if (savedOrder != null) {
@@ -408,7 +435,7 @@ class SurfController(
     }
 
     private fun saveFavorites() {
-        for (i in 0 until FAVORITE_SLOTS) prefs.putString("fav_$i", favoriteSpots.getOrNull(i) ?: "")
+        for (i in 0 until FAVORITE_STORAGE) prefs.putString("fav_$i", favoriteSpots.getOrNull(i) ?: "")
         prefs.putInt("active_fav_index", activeFavoriteIndex)
     }
 
@@ -417,6 +444,7 @@ class SurfController(
         favoriteSpots[0] = name
         for (i in 1 until favoriteSpots.size) favoriteSpots[i] = null
         activeFavoriteIndex = 0
+        visitingSpot = null
         saveFavorites()
         spotChosen = true
         prefs.putBoolean("spot_chosen", true)
@@ -426,26 +454,119 @@ class SurfController(
     fun selectFavoriteIndex(index: Int) {
         if (index in favoriteSpots.indices && favoriteSpots[index] != null) {
             activeFavoriteIndex = index
+            visitingSpot = null
             saveFavorites()
             loadActiveSpot(initialLoad = false)
         }
     }
 
-    fun assignSpotToFavoriteSlot(spotName: String, slotIndex: Int) {
-        if (slotIndex in favoriteSpots.indices) {
-            favoriteSpots[slotIndex] = spotName
-            saveFavorites()
-            if (activeFavoriteIndex == slotIndex) {
-                loadActiveSpot(initialLoad = false)
+    private fun shownSpotName(): String =
+        visitingSpot ?: favoriteSpots.getOrNull(activeFavoriteIndex) ?: favoriteSpots.take(FAVORITE_SLOTS).firstOrNull { it != null } ?: "Montalivet"
+
+    /** Place de favori (0 à 2) du spot, ou -1. */
+    private fun favoriteSlotOf(name: String): Int = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it.equals(name, ignoreCase = true) }
+
+    private fun putFavorite(name: String, slot: Int) {
+        // Un favori gardé en mémoire (places 4 et 5) qui revient à l'écran ne doit pas y être deux fois.
+        for (i in FAVORITE_SLOTS until favoriteSpots.size) if (favoriteSpots[i].equals(name, ignoreCase = true)) favoriteSpots[i] = null
+        favoriteSpots[slot] = name
+    }
+
+    /** Le spot affiché reste le même après un changement de favoris. */
+    private fun keepShowing(name: String) {
+        val slot = favoriteSlotOf(name)
+        if (slot >= 0) { activeFavoriteIndex = slot; visitingSpot = null } else visitingSpot = name
+        saveFavorites()
+    }
+
+    /** Ouvre un spot choisi : il prend la première place de favori libre ; les 3 prises, il s'affiche sans toucher aux favoris. */
+    fun openSpot(name: String) {
+        var slot = favoriteSlotOf(name)
+        if (slot < 0) {
+            slot = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
+            if (slot >= 0) putFavorite(name, slot)
+        }
+        if (slot >= 0) { activeFavoriteIndex = slot; visitingSpot = null } else visitingSpot = name
+        saveFavorites()
+        loadActiveSpot(initialLoad = false)
+    }
+
+    /** L'étoile d'un spot : le retire des favoris ou l'y ajoute. Faux = les 3 places sont prises (« Remplacer lequel ? »). */
+    fun toggleFavorite(name: String): Boolean {
+        val shown = shownSpotName()
+        val slot = favoriteSlotOf(name)
+        if (slot >= 0) favoriteSpots[slot] = null
+        else {
+            val free = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
+            if (free < 0) return false
+            putFavorite(name, free)
+        }
+        keepShowing(shown)
+        return true
+    }
+
+    fun replaceFavorite(name: String, slot: Int) {
+        if (slot !in 0 until FAVORITE_SLOTS) return
+        val shown = shownSpotName()
+        putFavorite(name, slot)
+        keepShowing(shown)
+    }
+
+    /** Change l'ordre des favoris ([from] et [to] : rangs parmi les places occupées). */
+    fun moveFavorite(from: Int, to: Int) {
+        val names = favoriteSpots.take(FAVORITE_SLOTS).filterNotNull().toMutableList()
+        if (from !in names.indices || to !in names.indices || from == to) return
+        val shown = shownSpotName()
+        names.add(to, names.removeAt(from))
+        for (i in 0 until FAVORITE_SLOTS) favoriteSpots[i] = names.getOrNull(i)
+        keepShowing(shown)
+    }
+
+    /** Charge les conditions des spots de la page « Spots » (un seul modèle, gardé 30 min). */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    fun loadSpotsNow(names: List<String>, allWindModels: Boolean = false) {
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        // Un spot déjà relevé avec le modèle unique est redemandé quand on veut les cinq modèles de vent.
+        fun pendingKey(name: String) = if (allWindModels) "$name\t5" else name
+        val wanted = names.distinct()
+            .filter { pendingKey(it) !in spotScansPending && (spotScans[it]?.let { s -> nowMs - s.first > SPOT_SCAN_MS || (allWindModels && it !in spotScansFull) } != false) }
+            .mapNotNull { name -> SurfDatabase.findSpotByName(name)?.let { name to it } }
+        if (wanted.isEmpty()) return
+        spotScansPending.addAll(wanted.map { pendingKey(it.first) })
+        scope.launch {
+            val asked = engineConfig
+            try {
+                // Par lots : les premiers spots s'affichent sans attendre les derniers.
+                // Les spots voisins partagent le vent (même appel), pas la houle : chacun a la sienne, comme à l'écran principal.
+                val groups = shareScanPoints(wanted.map { (name, spot) -> spot.copy(name = name) })
+                for (batch in groups.chunked(SPOT_SCAN_BATCH)) {
+                    val members = batch.flatten()
+                    val fetched = runCatching {
+                        repository.fetchRegionScan(members.map { it.latitude to it.longitude }, days = 2, allWindModels = allWindModels, config = asked, shareKm = SPOT_SHARE_KM)
+                    }.getOrNull()
+                    if (asked != engineConfig) return@launch   // le modèle a changé entre-temps : ce relevé ne vaut plus
+                    members.map { listOf(it) }.forEachIndexed { i, group ->
+                        fetched?.getOrNull(i)?.let { hours ->
+                            group.forEach {
+                                // Un relevé simple arrivé en retard n'écrase pas un relevé complet encore frais.
+                                if (!allWindModels && it.name in spotScansFull && spotScans[it.name]?.let { s -> nowMs - s.first <= SPOT_SCAN_MS } == true) return@forEach
+                                spotScans[it.name] = nowMs to ShoreSize.apply(it.name, MyPeaks.adjust(it.name, hours))
+                                if (allWindModels) spotScansFull.add(it.name) else spotScansFull.remove(it.name)
+                            }
+                        }
+                    }
+                }
+            } finally {
+                if (asked == engineConfig) spotScansPending.removeAll(wanted.map { pendingKey(it.first) }.toSet())
             }
         }
     }
 
-    fun removeFavoriteSlot(slotIndex: Int) {
-        if (slotIndex in favoriteSpots.indices) {
-            favoriteSpots[slotIndex] = null
-            saveFavorites()
-        }
+    /** Les conditions de l'heure en cours à un spot, notées comme la vue semaine ; null tant qu'elles ne sont pas chargées. */
+    fun spotNow(name: String): SpotNow? {
+        val hours = (_uiState.value as? SurfUiState.Success)?.takeIf { it.spotName == name }?.hourlyForecast
+            ?: spotScans[name]?.second ?: return null
+        return spotNowFrom(hours, nowLocalDateTime(), facingFor(name), surferLevel)
     }
 
     /** Ajoute un pic sur le téléphone ; [favorite] = le mettre aussi à la première place de favori libre. */
@@ -454,35 +575,29 @@ class SurfController(
         MyPeaks.items.removeAll { it.name.equals(clean.name, ignoreCase = true) }
         MyPeaks.items.add(clean)
         MyPeaks.save(prefs)
+        spotScans.remove(clean.name)
         if (favorite) {
-            val free = favoriteSpots.indexOfFirst { it == null }
-            if (free >= 0) { favoriteSpots[free] = clean.name; activeFavoriteIndex = free; saveFavorites() }
+            val free = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it == null }
+            if (free >= 0) { favoriteSpots[free] = clean.name; activeFavoriteIndex = free; visitingSpot = null; saveFavorites() }
         }
-        if (favorite || favoriteSpots.getOrNull(activeFavoriteIndex) == clean.name) loadActiveSpot(initialLoad = false)
+        if (favorite || shownSpotName() == clean.name) loadActiveSpot(initialLoad = false)
     }
 
     /** Supprime un pic du téléphone (et sa place de favori). */
     fun deletePeak(name: String) {
+        val wasShown = shownSpotName().equals(name, ignoreCase = true)
         MyPeaks.items.removeAll { it.name.equals(name, ignoreCase = true) }
         MyPeaks.save(prefs)
-        val slot = favoriteSpots.indexOfFirst { it.equals(name, ignoreCase = true) }
-        if (slot >= 0) {
-            favoriteSpots[slot] = null
-            if (activeFavoriteIndex == slot) {
-                activeFavoriteIndex = favoriteSpots.indexOfFirst { it != null }.coerceAtLeast(0)
-                if (favoriteSpots[activeFavoriteIndex] == null) favoriteSpots[activeFavoriteIndex] = "Montalivet"
-                saveFavorites()
-                loadActiveSpot(initialLoad = false)
-            } else saveFavorites()
+        spotScans.remove(name)
+        for (i in favoriteSpots.indices) if (favoriteSpots[i].equals(name, ignoreCase = true)) favoriteSpots[i] = null
+        if (visitingSpot.equals(name, ignoreCase = true)) visitingSpot = null
+        if (wasShown) {
+            val slot = favoriteSpots.take(FAVORITE_SLOTS).indexOfFirst { it != null }
+            activeFavoriteIndex = slot.coerceAtLeast(0)
+            if (slot < 0) favoriteSpots[0] = "Montalivet"
         }
-    }
-
-    fun updateActiveSpotFavorite(newSpotName: String) {
-        if (activeFavoriteIndex in favoriteSpots.indices) {
-            favoriteSpots[activeFavoriteIndex] = newSpotName
-            saveFavorites()
-            loadActiveSpot(initialLoad = false)
-        }
+        saveFavorites()
+        if (wasShown) loadActiveSpot(initialLoad = false)
     }
 
     /** Consultation rapide d'un spot (ex: "Spots proches") sans toucher aux favoris. */
@@ -508,6 +623,72 @@ class SurfController(
      * À chaque retour de l'appli au premier plan : recharge si les prévisions ont plus de
      * 15 min, pour ne plus afficher un "maintenant" vieux de plusieurs heures.
      */
+    private val liveConditionsCache = mutableMapOf<String, Pair<Long, LiveConditions>>()
+
+    private val favoriteHoursCache = mutableMapOf<String, Pair<Long, List<HourlyUiModel>>>()
+
+    /** Les heures d'un favori, pour l'en-tête (spot affiché : déjà chargées ; autre spot : appel réseau, gardé 15 min) ; null sans réseau. */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    suspend fun headerHoursFor(spotName: String): List<HourlyUiModel>? {
+        (_uiState.value as? SurfUiState.Success)?.takeIf { it.spotName == spotName }?.let { return it.hourlyForecast }
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        favoriteHoursCache[spotName]?.takeIf { nowMs - it.first < LIVE_CACHE_MS }?.let { return it.second }
+        val spot = SurfDatabase.findSpotByName(spotName) ?: return null
+        val asked = engineConfig
+        return try {
+            ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, asked).hourly))
+                .also { if (asked == engineConfig) favoriteHoursCache[spotName] = nowMs to it }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            favoriteHoursCache[spotName]?.second
+        }
+    }
+
+    /** Conditions actuelles d'un spot (spot affiché : déjà chargées ; autre spot : appel réseau, gardé 15 min). */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    suspend fun liveConditionsFor(spotName: String): LiveConditions? {
+        val now = nowLocalDateTime()
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        (_uiState.value as? SurfUiState.Success)?.takeIf { it.spotName == spotName }?.let {
+            return currentLiveConditions(it.hourlyForecast, it.dailyTides, now)
+        }
+        liveConditionsCache[spotName]?.takeIf { nowMs - it.first < LIVE_CACHE_MS }?.let { return it.second }
+        val spot = SurfDatabase.findSpotByName(spotName) ?: return null
+        return try {
+            val forecast = ShoreSize.apply(spot.name, MyPeaks.adjust(spotName, repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig).hourly))
+            val today = now.date
+            val tides = try {
+                repository.getTides(spot.latitude, spot.longitude, today.toString(), today.plus(1, DateTimeUnit.DAY).toString()).dailyByDate
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                emptyMap()
+            }
+            currentLiveConditions(forecast, tides, now)?.also { liveConditionsCache[spotName] = nowMs to it }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun currentLiveConditions(
+        hours: List<HourlyUiModel>,
+        tides: Map<LocalDate, DailyTideInfo>,
+        now: LocalDateTime
+    ): LiveConditions? {
+        val today = now.date
+        // Heure pleine la plus proche (10h44 -> 11h), comme le bandeau de l'écran principal.
+        // À 23 h 30 passées on reste à 23 h : 0 h serait celui du matin même, déjà passé.
+        val nearestHour = if (now.minute >= 30) minOf(now.hour + 1, 23) else now.hour
+        val hour = hours.filter { it.rawTime.date == today }
+            .minByOrNull { kotlin.math.abs(it.rawTime.hour - nearestHour) }
+            ?: hours.firstOrNull()
+            ?: return null
+        return LiveConditions(hour, tides[today] ?: tides.values.firstOrNull())
+    }
+
     fun onAppResumed() {
         if (isRefreshing) return
         val loadedAt = lastLoadedAt ?: return
@@ -535,11 +716,23 @@ class SurfController(
         prefs.putString("long_weather", newConfig.longTermWeather.name)
         prefs.putString("long_wave", newConfig.longTermWave.name)
         prefs.putBoolean("wave_consensus", newConfig.consensus)
+        prefs.putString("forecast_site", newConfig.site?.name)
+        prefs.putString("perso_wave", newConfig.perso?.wave?.name)
+        prefs.putString("perso_wind", newConfig.perso?.wind?.name)
+        // Tout ce qui a été relevé avec l'ancien réglage est oublié : le même spot donne la même taille partout.
+        spotScans.clear()
+        spotScansFull.clear()
+        spotScansPending.clear()
+        mapScans.clear()
+        mapScansPending.clear()
+        favoriteHoursCache.clear()
+        liveConditionsCache.clear()
+        forecastVersion++
         loadActiveSpot(initialLoad = false)
     }
 
     private fun loadActiveSpot(initialLoad: Boolean = false) {
-        val spotName = favoriteSpots.getOrNull(activeFavoriteIndex) ?: "Montalivet"
+        val spotName = shownSpotName()
         val spot = SurfDatabase.findSpotByName(spotName) ?: SurfDatabase.getAllSpots().first()
 
         scope.launch {
@@ -550,17 +743,6 @@ class SurfController(
             loadSpotInternal(spot)
             isRefreshing = false
         }
-    }
-
-    /** Les annonces de chaque modèle pour le spot affiché (page « Sources et modèles ») ; null tant qu'elles ne sont pas chargées. */
-    var modelPreview by mutableStateOf<ModelPreview?>(null)
-        private set
-
-    /** Charge les annonces des modèles du spot affiché : appelé à l'ouverture de la page des sources. */
-    fun loadModelPreview() {
-        val spot = lastLoadedSpot ?: return
-        if (modelPreview != null) return
-        scope.launch { modelPreview = runCatching { repository.fetchModelPreview(spot.latitude, spot.longitude, nowLocalDateTime().date) }.getOrNull() }
     }
 
     /** Dernière mesure de la bouée de référence du spot affiché (null = pas de bouée proche ou pas de mesure). */
@@ -581,13 +763,14 @@ class SurfController(
             // La bouée se charge à part : une panne du relais ne retarde jamais les prévisions.
             buoyReading = null
             observedNow = null
-            modelPreview = null
             scope.launch { buoyReading = runCatching { repository.fetchBuoyReading(spot.latitude, spot.longitude) }.getOrNull() }
             scope.launch { observedNow = runCatching { repository.fetchObservedNow(spot.latitude, spot.longitude) }.getOrNull() }
-            val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, engineConfig)
+            val asked = engineConfig
+            val forecastResult = repository.getHybridForecast(spot.latitude, spot.longitude, asked)
+            if (asked != engineConfig) return   // le modèle a changé pendant le chargement : la demande suivante est déjà partie
             offlineSinceMillis = repository.staleSinceMillis
             // Un pic du téléphone : la houle du spot de référence, corrigée par le rapport des coefficients SWAN.
-            val forecast = MyPeaks.adjust(spot.name, forecastResult.hourly)
+            val forecast = ShoreSize.apply(spot.name, MyPeaks.adjust(spot.name, forecastResult.hourly))
             val grouped = forecast.groupBy { it.rawTime.date }
 
             val summaries = grouped.mapValues { (_, hours) ->
@@ -620,9 +803,10 @@ class SurfController(
                 lastUpdatedTime = nowLocalDateTime().formatHHmm()
             )
             _uiState.value = successState
+            forecastVersion++
             lastLoadedSpot = spot
             lastLoadedAt = nowLocalDateTime()
-            // Journal des prévisions (gardé 2 jours) : ne doit jamais faire échouer le chargement.
+            // Journal des prévisions (gardé 14 jours) : ne doit jamais faire échouer le chargement.
             runCatching { history.record(spot.name, engineConfig, forecast, tidesBundle.dailyByDate) }
             // Ne doit jamais faire échouer le chargement (cache, widget... côté hôte).
             runCatching { onForecastLoaded(successState, tidesBundle) }
@@ -855,42 +1039,51 @@ class SurfController(
         prefs.putString("surfed_ask_dismissed", surfedAskDismissed)
     }
 
-    // « Où surfer ? » : le rayon choisi, l'état du dernier calcul et le calcul en cours.
-    var whereRadius by mutableStateOf(prefs.getInt("where_radius", WhereToSurf.DEFAULT_RADIUS))
+    // Carte « Où surfer ? » : la semaine de chaque spot montré, avec le chiffre de chaque modèle, gardée 30 min.
+    private val mapScans = mutableStateMapOf<String, Pair<Long, List<HourlyUiModel>>>()
+    private val mapScansPending = mutableSetOf<String>()
+    var mapScansFailed by mutableStateOf(false)
         private set
-    var whereState by mutableStateOf<WhereState>(WhereState.Idle)
-        private set
-    private var whereJob: Job? = null
 
-    /**
-     * Cherche où surfer autour de [spotName] dans [radiusKm] : les prévisions de spots du catalogue (un appel groupé), notées comme les
-     * étoiles de la vue semaine. [homeStars] = les étoiles d'ici, celles de la vue semaine, pour savoir si ailleurs vaut le déplacement.
-     */
-    fun loadWhereToSurf(radiusKm: Int, spotName: String, homeStars: Map<LocalDate, Float?>) {
-        val home = SurfDatabase.findSpotByName(spotName) ?: return
-        whereRadius = radiusKm
-        prefs.putInt("where_radius", radiusKm)
-        whereJob?.cancel()
-        whereState = WhereState.Loading(radiusKm)
-        whereJob = scope.launch {
-            val spots = WhereToSurf.spotsAround(home.latitude, home.longitude, radiusKm, home.name).map { it.copy(facing = facingFor(it.name)) }
-            val fetched = runCatching { repository.fetchRegionScan(spots.map { it.lat to it.lon }) }.getOrNull()
-            ensureActive()
-            val scans = spots.zip(fetched ?: emptyList()).mapNotNull { (spot, hours) -> hours?.let { spot to it } }
-            if (scans.isEmpty() && spots.isNotEmpty()) {
-                whereState = WhereState.Failed("Pas de réseau : impossible de comparer les spots pour le moment.")
-                return@launch
+    fun mapHours(name: String): List<HourlyUiModel>? = mapScans[name]?.second
+
+    /** Charge la semaine de spots du catalogue pour la carte « Où surfer ? » ; même calcul que l'écran principal. */
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    fun loadMapSpots(names: List<String>) {
+        val nowMs = kotlin.time.Clock.System.now().toEpochMilliseconds()
+        val wanted = names.distinct()
+            .filter { it !in mapScansPending && mapScans[it]?.let { s -> nowMs - s.first > SPOT_SCAN_MS } != false }
+            .mapNotNull { name -> SurfDatabase.findSpotByName(name)?.copy(name = name) }
+        if (wanted.isEmpty()) return
+        mapScansPending.addAll(wanted.map { it.name })
+        scope.launch {
+            val asked = engineConfig
+            try {
+                for (batch in shareScanPoints(wanted).chunked(SPOT_SCAN_BATCH)) {
+                    val members = batch.flatten()
+                    val fetched = runCatching {
+                        repository.fetchRegionScan(
+                            members.map { it.latitude to it.longitude }, allWindModels = true, config = asked,
+                            shareKm = SPOT_SHARE_KM, extraWind = listOf("ICON" to "icon_seamless")
+                        )
+                    }.getOrNull()
+                    if (asked != engineConfig) return@launch
+                    mapScansFailed = fetched?.any { it != null } != true
+                    members.forEachIndexed { i, spot ->
+                        fetched?.getOrNull(i)?.let { mapScans[spot.name] = nowMs to ShoreSize.apply(spot.name, MyPeaks.adjust(spot.name, it)) }
+                    }
+                }
+            } finally {
+                if (asked == engineConfig) mapScansPending.removeAll(wanted.map { it.name }.toSet())
             }
-            val homeHours = (_uiState.value as? SurfUiState.Success)?.hourlyForecast.orEmpty()
-            val homeSpot = ScanSpot(home.name, "ici", "", home.latitude, home.longitude, facingFor(home.name), 0)
-            whereState = WhereState.Ready(WhereToSurf.analyse(radiusKm, homeStars, scans, if (homeHours.isEmpty()) null else homeSpot to homeHours))
         }
     }
 
     /** Les conditions d'un jour passé que l'appli n'a pas gardées : cherchées chez Open-Meteo (spot du catalogue). */
     suspend fun fetchPastConditions(spotName: String, date: LocalDate): Pair<List<HourlyUiModel>, DailyTideInfo?>? {
         val spot = SurfDatabase.findSpotByName(spotName) ?: return null
-        return repository.fetchPastDay(spot.latitude, spot.longitude, date)
+        val past = repository.fetchPastDay(spot.latitude, spot.longitude, date) ?: return null
+        return ShoreSize.apply(spot.name, past.first) to past.second
     }
 
     fun pastConditions(spotName: String, date: LocalDate): Pair<List<HourlyUiModel>, DailyTideInfo?>? =
@@ -949,13 +1142,8 @@ class SurfController(
 
     fun addMicroSpot(parentSpotName: String, name: String) {
         val dao = sessionLogStore ?: return
-        scope.launch {
-            // Jamais deux pics du même nom sur un même spot.
-            val existing = dao.getMicroSpotsForSpot(parentSpotName).first()
-            if (existing.none { it.name.equals(name, ignoreCase = true) }) {
-                dao.insertMicroSpot(MicroSpot(parentSpotName = parentSpotName, name = name))
-            }
-        }
+        // Le magasin refuse lui-même un deuxième pic du même nom sur un spot.
+        scope.launch { dao.insertMicroSpot(MicroSpot(parentSpotName = parentSpotName, name = name)) }
     }
 
     fun updateMicroSpot(spot: MicroSpot) {
@@ -985,6 +1173,7 @@ class SurfController(
             ) else ConditionSnapshot(
                 energyKj = hourlyModel.energyKj,
                 waveHeight = (hourlyModel.waveHeight * 100).roundToInt() / 100.0,
+                shoreHeight = hourlyModel.shoreHeight?.let { (it * 100).roundToInt() / 100.0 },
                 wavePeriod = (hourlyModel.wavePeriod * 10).roundToInt() / 10.0,
                 waveDirection = hourlyModel.waveDirection.roundToInt(),
                 // Le vent ressenti (rafales comprises), comme partout dans l'appli ; les sessions d'avant gardent le vent moyen.
@@ -993,7 +1182,9 @@ class SurfController(
                 tideCoeff = tideInfo?.coefficient,
                 isNearHighTide = isNearHighTide(hourlyModel, tideInfo),
                 tidePhase = tidePhaseAt(hourlyModel.rawTime.time, tideInfo),
-                forecastScore = forecastScore
+                forecastScore = forecastScore,
+                tideNextHigh = nextTideAfter(tideInfo, (startMinutes + endMinutes) / 2)?.first,
+                tideNextMin = nextTideAfter(tideInfo, (startMinutes + endMinutes) / 2)?.second
             )
             dao.logSession(
                 startTime = LocalDateTime(date, LocalTime(startMinutes.coerceIn(0, 1439) / 60, startMinutes.coerceIn(0, 1439) % 60)).toEpochMillis(),
@@ -1017,7 +1208,20 @@ class SurfController(
 
     companion object {
         private const val RESUME_REFRESH_AFTER_MINUTES = 15
+        const val LIVE_CACHE_MS = 15 * 60 * 1000L
         const val DEFAULT_COLLAPSED_CARDS = "surf,wind,weather,hourly"
         val DEFAULT_CARDS_ORDER = listOf("weekly", "dailyTimeline", "surf", "wind", "weather", "hourly")
     }
+}
+
+/**
+ * La vue à l'ouverture (1 : Nouveau, 0 : Classique). La vue Nouveau est mise une fois pour tout le monde, installations
+ * anciennes comprises (demande du propriétaire) ; ensuite le choix fait dans les réglages est gardé.
+ */
+internal fun startView(prefs: KeyValueStore): Int {
+    if (!prefs.getBoolean("new_view_for_all", false)) {
+        prefs.putInt("simple_view", 1)
+        prefs.putBoolean("new_view_for_all", true)
+    }
+    return prefs.getInt("simple_view", 1)
 }

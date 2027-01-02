@@ -34,9 +34,12 @@ internal val CLOUD_THEME_LIGHT = CloudTheme(
 
 object CloudPlan {
     private val ANCH_C = floatArrayOf(0f, 10f, 30f, 55f, 80f, 100f)
-    private val ANCH_E = floatArrayOf(0f, 0.04f, 0.24f, 0.52f, 0.93f, 1f)
+    private val ANCH_E = floatArrayOf(0f, 0f, 0.14f, 0.42f, 0.80f, 1f)
 
-    /** Couverture ressentie (0 à 1) pour une couverture de 0 à 100 % : quatre états nets (dégagé, quelques, partiel, couvert). */
+    /**
+     * Couverture ressentie (0 à 1) pour une couverture de 0 à 100 % : cinq états nets (maquette nuages.html) : dégagé jusqu'à 10 %
+     * (aucun nuage), quelques petits nuages jusqu'à 30 %, éclaircies jusqu'à 55 %, très nuageux jusqu'à 80 %, puis couvert.
+     */
     fun effective(coverPct: Float): Float {
         val c = coverPct.coerceIn(0f, 100f)
         for (i in 1 until ANCH_C.size) {
@@ -54,7 +57,7 @@ object CloudPlan {
     }
 
     /** Opacité (0 à 1) du voile de couvert à plat, pour une couverture ressentie [e]. */
-    fun veilAlpha(e: Float): Float = smooth(0.80f, 1f, e) * 0.92f
+    fun veilAlpha(e: Float): Float = smooth(0.80f, 0.97f, e) * 0.92f
 
     private class Rng(seed: Int) {
         private var s = (seed.toLong() * 6364136223846793005L + 1442695040888963407L)
@@ -124,7 +127,9 @@ object CloudPlan {
      * long de l'axe. Rend d'abord la brume (derrière), puis les nuages triés du plus loin au plus proche.
      */
     fun compute(
-        sprites: List<CloudSprite>, wPx: Int, hPx: Int, coverAt: (Float) -> Float, rainAt: (Float) -> Float, dark: Boolean, seed: Int = 11
+        sprites: List<CloudSprite>, wPx: Int, hPx: Int, coverAt: (Float) -> Float, rainAt: (Float) -> Float, dark: Boolean, seed: Int = 11,
+        // Nuage gris (ciel très nuageux) et nuage de pluie, mis à la place d'un grand ou moyen nuage : id et proportions (largeur / hauteur).
+        grey: Pair<Int, Float>? = null, rainCloud: Pair<Int, Float>? = null
     ): List<CloudPlacement> {
         if (wPx < 2 || hPx < 2 || sprites.isEmpty()) return emptyList()
         val th = if (dark) CLOUD_THEME_DARK else CLOUD_THEME_LIGHT
@@ -149,15 +154,24 @@ object CloudPlan {
             val ec = e(c.u)
             if (ec < 0.01f) continue   // ciel dégagé : les nuages à seuil très bas ne doivent pas apparaître
             val ru = r(c.u)
-            val vis = smooth(c.p - 0.05f, c.p + 0.05f, ec)
+            // Peu de nuages = des petits : les moyens n'arrivent qu'aux éclaircies, les grands quand le ciel se charge.
+            val minE = when { c.sprite.area > 60000f -> 0.34f; c.sprite.area > 12000f -> 0.12f; else -> 0f }
+            val vis = smooth(c.p - 0.05f, c.p + 0.05f, ec) * smooth(minE, minE + 0.06f, ec)
             if (vis < 0.01f) continue
+            // Le nuage gris quand le ciel est très nuageux, celui de pluie quand il pleut (à la place d'un moyen ou grand nuage).
+            val swap = if (c.sprite.area > 12000f) when {
+                rainCloud != null && ru > 0.3f && c.depth < 0.6f -> rainCloud
+                grey != null && ec > 0.62f && c.depth < 0.45f -> grey
+                else -> null
+            } else null
             val k = 0.82f + 0.18f * vis
             val g = (0.8f * ec.pow(1.4f) + 0.75f * ru).coerceIn(0f, 1f)
             val m = if (ru > 0.25f) (ru / 0.9f).coerceIn(0f, 1f) else 0f
             val lit = FloatArray(3) { i -> th.lit[i] * (1f - g) + (th.glit[i] * (1f - m) + th.rlit[i] * m) * g }
             val shad = FloatArray(3) { i -> th.shad[i] * (1f - g) + (th.gshad[i] * (1f - m) + th.rshad[i] * m) * g }
             val litScale = 1f - 0.35f * smooth(0.7f, 1f, ec)
-            clouds.add(CloudPlacement(c.sprite.id, c.u * wPx, c.cy, c.wp * k, c.hp * k, c.flip, vis, c.depth, false, lit, shad, litScale))
+            if (swap != null) clouds.add(CloudPlacement(swap.first, c.u * wPx, c.cy, c.hp * k * swap.second, c.hp * k, c.flip, vis, c.depth, false, lit, shad, litScale))
+            else clouds.add(CloudPlacement(c.sprite.id, c.u * wPx, c.cy, c.wp * k, c.hp * k, c.flip, vis, c.depth, false, lit, shad, litScale))
         }
         clouds.sortBy { it.depth }
         out.addAll(clouds)

@@ -135,7 +135,7 @@ fun AddPeakDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(tr("Mettre en favori"), fontSize = 14.sp, color = colors.onBackground)
-                        if (!freeFavorite) Text(tr("Les 5 places sont prises : retire un favori pour le mettre en haut."), fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+                        if (!freeFavorite) Text(tr("Les 3 places sont prises : retire un favori pour le mettre en haut."), fontSize = 11.5.sp, color = colors.onSurfaceVariant)
                     }
                     Switch(checked = favorite && freeFavorite, onCheckedChange = { favorite = it }, enabled = freeFavorite)
                 }

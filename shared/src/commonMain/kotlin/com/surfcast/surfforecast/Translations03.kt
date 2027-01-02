@@ -39,7 +39,6 @@ internal val TR_PART_3: Map<String, List<String>> = mapOf(
     "Modèles partagés" to listOf("Models disagree", "Modelle uneinig", "Modellen verschillen", "Modelos discrepan"),
     "Offshore soutenu" to listOf("Steady offshore", "Stetiger Offshore", "Aanhoudende offshore", "Offshore sostenido"),
     "À travailler : " to listOf("To work on: ", "Zum Üben: ", "Om aan te werken: ", "A trabajar: "),
-    "Planche du jour" to listOf("Board of the day", "Board des Tages", "Board van de dag", "Tabla del día"),
     "20 km/h onshore" to listOf("20 km/h onshore", "20 km/h Onshore", "20 km/u onshore", "20 km/h onshore"),
     "15 km/h onshore" to listOf("15 km/h onshore", "15 km/h Onshore", "15 km/u onshore", "15 km/h onshore"),
     "onshore modéré" to listOf("moderate onshore", "mäßiger Onshore", "matige onshore", "onshore moderado"),

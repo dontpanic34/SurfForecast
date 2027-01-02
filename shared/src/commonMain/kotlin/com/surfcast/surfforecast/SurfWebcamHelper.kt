@@ -42,7 +42,6 @@ object SurfWebcamHelper {
             "Montalivet",
             listOf(
                 SurfWebcamOption("Montalivet", "https://pv.viewsurf.com/1704/Vendays-Montalivet-Plage"),
-                SurfWebcamOption("Montalivet Nord", "https://pv.viewsurf.com/1704/Vendays-Montalivet-Plage?i=NjU5Njp1bmRlZmluZWQ"),
                 SurfWebcamOption("Plage Centrale (GoSurf)", "https://gosurf.fr/webcam/fr/57/Montalivet-Plage-Centrale")
             )
         ),
@@ -58,7 +57,7 @@ object SurfWebcamHelper {
             "Lacanau",
             listOf(
                 SurfWebcamOption("Surf club (Plage Nord)", "https://pv.viewsurf.com/410/Lacanau-Plage-Nord-Surf-club?i=MjY5Njp1bmRlZmluZWQ"),
-                SurfWebcamOption("Plage Centrale (GoSurf)", "https://gosurf.fr/webcam/fr/76/Lacanau-Ocean-Plage-Centrale")
+                SurfWebcamOption("Lacanau Océan (GoSurf)", "https://gosurf.fr/webcam/fr/9/Lacanau-Plage-de-Lacanau-Ocean")
             )
         ),
         "Le Porge" to SpotWebcams(
@@ -107,15 +106,13 @@ object SurfWebcamHelper {
             "Moliets",
             listOf(
                 SurfWebcamOption("Golf de Moliets", "https://pv.viewsurf.com/2344/Golf-de-Moliets-Ocean?i=ODE5Njp1bmRlZmluZWQ"),
-                SurfWebcamOption("Plage Centrale", "https://gosurf.fr/webcam/fr/59/Moliets-Plage-Centrale"),
-                SurfWebcamOption("Plage Nord", "https://gosurf.fr/webcam/fr/58/Moliets-Plage-Nord")
+                SurfWebcamOption("Plage Centrale", "https://gosurf.fr/webcam/fr/187/Moliets-Plage-Centrale"),
+                SurfWebcamOption("Plage Nord", "https://gosurf.fr/webcam/fr/186/Moliets-Plage-Nord")
             )
         ),
         "Messanges" to SpotWebcams(
             "Messanges",
-            listOf(
-                SurfWebcamOption("Plage", "https://gosurf.fr/webcam/fr/60/Messanges-Plage")
-            )
+            emptyList()
         ),
         "Hossegor" to SpotWebcams(
             "Hossegor",
@@ -130,21 +127,21 @@ object SurfWebcamHelper {
             "Capbreton",
             listOf(
                 SurfWebcamOption("Santocha", "https://pv.viewsurf.com/2534/Capbreton-Santocha?i=ODU3Mjo"),
-                SurfWebcamOption("Plage Notre-Dame", "https://gosurf.fr/webcam/fr/64/Capbreton-Plage-Notre-Dame"),
-                SurfWebcamOption("Plage de la Piste", "https://gosurf.fr/webcam/fr/63/Capbreton-Plage-de-la-Piste")
+                SurfWebcamOption("Plage du Prévent", "https://gosurf.fr/webcam/fr/19/Capbreton-Plage-du-Prevent"),
+                SurfWebcamOption("Santocha et la Piste", "https://gosurf.fr/webcam/fr/83/Capbreton-Plage-du-Santosha-de-La-Piste")
             )
         ),
         "Seignosse" to SpotWebcams(
             "Seignosse",
             listOf(
-                SurfWebcamOption("Le Penon", "https://pv.viewsurf.com/2652/Seignosse-Le-Penon?i=ODg1Njp1bmRlZmluZWQ")
+                SurfWebcamOption("Le Penon", "https://pv.viewsurf.com/2652/Seignosse-Le-Penon?i=ODg1Njp1bmRlZmluZWQ"),
+                SurfWebcamOption("Plage du Penon", "https://gosurf.fr/webcam/fr/49/Seignosse-Plage-du-Penon")
             )
         ),
         "Tarnos" to SpotWebcams(
             "Tarnos",
             listOf(
-                SurfWebcamOption("Plage de la Barre", "https://pv.viewsurf.com/2134/Anglet-Plage-de-La-Barre-et-embouchure-de-l-Adour?i=NzY4MDp1bmRlZmluZWQ"),
-                SurfWebcamOption("Plage de la Digue", "https://gosurf.fr/webcam/fr/61/Tarnos-Plage-de-la-Digue")
+                SurfWebcamOption("Plage de la Barre", "https://pv.viewsurf.com/2134/Anglet-Plage-de-La-Barre-et-embouchure-de-l-Adour?i=NzY4MDp1bmRlZmluZWQ")
             )
         ),
         "Anglet" to SpotWebcams(
@@ -155,7 +152,7 @@ object SurfWebcamHelper {
                 SurfWebcamOption("Plage de l'Océan", "https://pv.viewsurf.com/774/Anglet-Plage-de-l-Ocean?i=NDE1ODp1bmRlZmluZWQ"),
                 SurfWebcamOption("Plage du Club", "https://pv.viewsurf.com/2126/Anglet-Plage-du-Club?i=NzY3Mjp1bmRlZmluZWQ"),
                 SurfWebcamOption("Sables d'Or", "https://pv.viewsurf.com/2128/Anglet-Plage-des-Sables-d-Or?i=NzY3NDp1bmRlZmluZWQ"),
-                SurfWebcamOption("Les Cavaliers", "https://gosurf.fr/webcam/fr/41/Anglet-Les-Cavaliers")
+                SurfWebcamOption("Les Cavaliers", "https://gosurf.fr/webcam/fr/40/Anglet-Plage-des-Cavaliers")
             )
         ),
         "Biarritz" to SpotWebcams(
@@ -163,13 +160,13 @@ object SurfWebcamHelper {
             listOf(
                 SurfWebcamOption("Côte des Basques", "https://pv.viewsurf.com/2052/Biarritz-Cote-des-basques?i=NzUwMjp1bmRlZmluZWQ"),
                 SurfWebcamOption("Grande Plage (Viewsurf)", "https://pv.viewsurf.com/1802/Biarritz-Grande-Plage?i=Njg2NDp1bmRlZmluZWQ"),
-                SurfWebcamOption("Grande Plage", "https://gosurf.fr/webcam/fr/42/Biarritz-Grande-Plage")
+                SurfWebcamOption("Grande Plage", "https://gosurf.fr/webcam/fr/84/Biarritz-La-Grande-Plage")
             )
         ),
         "Bidart" to SpotWebcams(
             "Bidart",
             listOf(
-                SurfWebcamOption("Plage du Centre", "https://gosurf.fr/webcam/fr/43/Bidart-Plage-du-Centre")
+                SurfWebcamOption("Plage du Centre", "https://gosurf.fr/webcam/fr/147/Bidart-Plage-du-Centre")
             )
         ),
         "Guéthary" to SpotWebcams(
@@ -181,14 +178,15 @@ object SurfWebcamHelper {
             listOf(
                 SurfWebcamOption("Saint-Jean-de-Luz", "https://pv.viewsurf.com/480/Saint-Jean-de-Luz?i=MzExNDp1bmRlZmluZWQ"),
                 SurfWebcamOption("Sainte-Barbe", "https://pv.viewsurf.com/480/Saint-Jean-de-Luz?i=MzEyNjp1bmRlZmluZWQ"),
-                SurfWebcamOption("Donibane", "https://pv.viewsurf.com/480/Saint-Jean-de-Luz?i=MzEyMDp1bmRlZmluZWQ")
+                SurfWebcamOption("Donibane", "https://pv.viewsurf.com/480/Saint-Jean-de-Luz?i=MzEyMDp1bmRlZmluZWQ"),
+                SurfWebcamOption("Sainte-Barbe et la baie (GoSurf)", "https://gosurf.fr/webcam/fr/11/Saint-Jean-de-Luz-Sainte-Barbe-et-la-Baie")
             )
         ),
         "Hendaye" to SpotWebcams(
             "Hendaye",
             listOf(
                 SurfWebcamOption("Plage des Jumeaux", "https://pv.viewsurf.com/850/Hendaye-Plage-des-jumeaux?i=NDQxODp1bmRlZmluZWQ"),
-                SurfWebcamOption("Plage des Deux Jumeaux", "https://gosurf.fr/webcam/fr/46/Hendaye-Plage-des-Deux-Jumeaux")
+                SurfWebcamOption("Plage des Deux Jumeaux", "https://gosurf.fr/webcam/fr/8/Hendaye-Plage-du-Casino-et-des-Jumeaux")
             )
         ),
         "La Tranche-sur-Mer" to SpotWebcams(
@@ -210,33 +208,33 @@ object SurfWebcamHelper {
             listOf(
                 SurfWebcamOption("Tanchet", "https://pv.viewsurf.com/id/1070/a/media/c/4912?i=NDkxNDp1bmRlZmluZWQ"),
                 SurfWebcamOption("Baie des Sables", "https://pv.viewsurf.com/id/1070/a/media/c/4912?i=NDkwODp1bmRlZmluZWQ"),
-                SurfWebcamOption("Remblai", "https://pv.viewsurf.com/id/1070/a/media/c/4912?i=NDkxMDp1bmRlZmluZWQ")
+                SurfWebcamOption("Remblai", "https://pv.viewsurf.com/id/1070/a/media/c/4912?i=NDkxMDp1bmRlZmluZWQ"),
+                SurfWebcamOption("Plage de Tanchet", "https://gosurf.fr/webcam/fr/176/Les-Sables-d-Olonne-Plage-de-Tanchet"),
+                SurfWebcamOption("Baie des Sables (GoSurf)", "https://gosurf.fr/webcam/fr/177/Les-Sables-d-Olonne-Baie-des-Sables")
             )
         ),
         "Saint-Gilles-Croix-de-Vie" to SpotWebcams(
             "Saint-Gilles-Croix-de-Vie",
             listOf(
                 SurfWebcamOption("La Plage", "https://pv.viewsurf.com/2008/Saint-Gilles-Croix-de-Vie-La-Plage?i=NzM2Mjp1bmRlZmluZWQ"),
-                SurfWebcamOption("Grande Plage", "https://gosurf.fr/webcam/fr/112/Saint-Gilles-Croix-de-Vie-Grande-Plage")
+                SurfWebcamOption("Grande Plage", "https://gosurf.fr/webcam/fr/192/Saint-Gilles-Croix-de-Vie-Grande-Plage")
             )
         ),
         "La Torche" to SpotWebcams(
             "La Torche",
-            listOf(
-                SurfWebcamOption("Pointe de la Torche", "https://gosurf.fr/webcam/fr/11/Plomeur-Pointe-de-la-Torche")
-            )
+            emptyList()
         ),
         "Quiberon" to SpotWebcams(
             "Quiberon",
             listOf(
-                SurfWebcamOption("Plage de Penthièvre", "https://gosurf.fr/webcam/fr/17/Saint-Pierre-Quiberon-Plage-de-Penthievre")
+                SurfWebcamOption("Plage de Penthièvre", "https://gosurf.fr/webcam/fr/151/Quiberon-Penthievre-Plage-de-l-Isthme-Baie-de-Quiberon")
             )
         ),
         "Morgat" to SpotWebcams(
             "Morgat",
             listOf(
                 SurfWebcamOption("Morgat (Viewsurf)", "https://pv.viewsurf.com/id/606/a/media/c/3632?i=MzYzMjp1bmRlZmluZWQ"),
-                SurfWebcamOption("Morgat", "https://gosurf.fr/webcam/fr/9/Crozon-Morgat")
+                SurfWebcamOption("Morgat", "https://gosurf.fr/webcam/fr/164/Crozon-Plage-du-Morgat")
             )
         )
     )
@@ -256,22 +254,14 @@ object SurfWebcamHelper {
     /**
      * Lien webcam d'une caméra du catalogue : le relais surflog.fr/api/cam vérifie l'adresse GoSurf du catalogue et y envoie
      * tout droit (plus de page de résultats à choisir) ; si GoSurf a changé son numéro, il retombe sur la recherche « !ducky ».
-     * Avec « Webcams dans Brave » (Android), le lien est une adresse « intent » : Chrome lance Brave s'il est installé
-     * (sans pubs ni cookies), sinon ouvre la même page dans le navigateur courant.
      */
     fun liveCamUrl(spotName: String, camera: SurfWebcamOption): String {
         // Le lecteur Viewsurf a une adresse stable : on y va tout droit, sans passer par le relais (réservé à GoSurf).
-        if (camera.isViewsurfPlayer) {
-            return if (SkyGraphSettings.camBrave) {
-                "intent://" + camera.pageUrl.removePrefix("https://") + "#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=" + percentEncode(camera.pageUrl) + ";end"
-            } else camera.pageUrl
-        }
+        if (camera.isViewsurfPlayer) return camera.pageUrl
         val multiple = (catalog[spotName]?.cameras?.size ?: 0) > 1
         val search = listOfNotNull("webcam", "gosurf", spotName, if (multiple) camera.camName.substringBefore(" (") else null).joinToString(" ")
         val relay = "https://surflog.fr/api/cam?u=" + percentEncode(camera.pageUrl) + "&q=" + percentEncode(search)
-        return if (SkyGraphSettings.camBrave) {
-            "intent://" + relay.removePrefix("https://") + "#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=" + percentEncode(relay) + ";end"
-        } else relay
+        return relay
     }
 
     internal fun percentEncode(text: String): String = buildString {
@@ -280,6 +270,50 @@ object SurfWebcamHelper {
             val plain = c in 'a'.code..'z'.code || c in 'A'.code..'Z'.code || c in '0'.code..'9'.code || c == '-'.code || c == '_'.code || c == '.'.code
             if (plain) append(c.toChar()) else append('%').append(c.toString(16).uppercase().padStart(2, '0'))
         }
+    }
+
+    /**
+     * Les caméras proposées : Viewsurf d'abord ; GoSurf seulement si le spot n'a pas de caméra Viewsurf, ou si toutes
+     * les siennes sont en panne ([broken] : adresses signalées par [CamHealth]). Sans GoSurf de secours, Viewsurf reste.
+     */
+    fun visibleCameras(cameras: List<SurfWebcamOption>, broken: Set<String> = emptySet()): List<SurfWebcamOption> {
+        val viewsurf = cameras.filter { it.isViewsurfPlayer && it.pageUrl !in broken }
+        if (viewsurf.isNotEmpty()) return viewsurf
+        return cameras.filter { !it.isViewsurfPlayer }.ifEmpty { cameras }
+    }
+
+    /** Âge au-delà duquel une vidéo Viewsurf est tenue pour périmée : la nuit seule ne fait pas plus de 16 h environ. */
+    private const val STALE_MINUTES = 24 * 60
+
+    /**
+     * Vrai si la page du lecteur Viewsurf [html] dit que la caméra de [pageUrl] ne marche pas : pas de lecteur, maintenance,
+     * vue disparue, ou dernière vidéo vieille de plus de 24 h. [nowMinutes] : minutes depuis 1970, en temps universel.
+     */
+    fun isViewsurfBroken(html: String, pageUrl: String, nowMinutes: Long): Boolean {
+        if ("playerOptions" !in html) return true
+        if (Regex("\"maintenance\":\\s*\\{\\s*\"active\":\\s*true").containsMatchIn(html)) return true
+        val items = Regex("\"id\":\\s*\"(\\d+)\"").findAll(html).map { it.groupValues[1] to it.range.first }.toList()
+        if (items.isEmpty()) return true
+        val blocks = items.indices.map { i -> html.substring(items[i].second, items.getOrNull(i + 1)?.second ?: html.length) }
+        val wanted = pageUrl.substringAfter("?i=", "").takeIf { it.isNotEmpty() }?.let { decodeBase64Id(it) }
+        val index = if (wanted != null) items.indexOfFirst { it.first == wanted }
+        else blocks.indexOfFirst { Regex("\"default\":\\s*true").containsMatchIn(it) }.coerceAtLeast(0)
+        if (index < 0) return true
+        val date = Regex("\"date\":\\s*\"([^\"]+)\"").find(blocks[index])?.groupValues?.get(1) ?: return false
+        val minutes = isoMinutes(date) ?: return false
+        return nowMinutes - minutes > STALE_MINUTES
+    }
+
+    /** « 2027-01-01T13:00:11+01:00 » → minutes depuis 1970 en temps universel. */
+    internal fun isoMinutes(text: String): Long? {
+        val m = Regex("(\\d{4})-(\\d\\d)-(\\d\\d)T(\\d\\d):(\\d\\d)(?::\\d\\d)?(Z|[+-]\\d\\d:\\d\\d)?").find(text) ?: return null
+        val (y, mo, d, h, min, zone) = m.destructured
+        // Jours depuis 1970 (calendrier grégorien, année commençant en mars).
+        val year = y.toInt() - if (mo.toInt() <= 2) 1 else 0
+        val dayOfYear = (153 * (mo.toInt() + if (mo.toInt() > 2) -3 else 9) + 2) / 5 + d.toInt() - 1
+        val days = 365L * year + year / 4 - year / 100 + year / 400 + dayOfYear - 719468
+        val offset = if (zone.length == 6) (zone.substring(1, 3).toInt() * 60 + zone.substring(4).toInt()) * (if (zone[0] == '-') -1 else 1) else 0
+        return days * 1440 + h.toInt() * 60 + min.toInt() - offset
     }
 
     /** Vrai uniquement si ce nom de spot EXACT (celui de SurfDatabase) a au moins une webcam. */
@@ -646,6 +680,29 @@ object SurfWebcamHelper {
         })();
     """
 
+    /** Régies de pub des pages de webcam. GoSurf les charge toutes par admysports.com. */
+    private val adHosts = listOf(
+        "admysports.com", "doubleclick.net", "googlesyndication.com", "googleadservices.com", "adnxs.com",
+        "criteo.com", "criteo.net", "outbrain.com", "taboola.com", "smartadserver.com"
+    )
+
+    /** Vrai si [url] vient d'une régie de pub : l'appli ne la charge pas dans la webcam. */
+    fun isAdUrl(url: String): Boolean {
+        val host = url.substringAfter("://", "").substringBefore('/').substringBefore('?').substringBefore(':').lowercase()
+        return adHosts.any { host == it || host.endsWith(".$it") }
+    }
+
+    /**
+     * Lecteur Viewsurf : relance une fois le lecteur en partant de la meilleure qualité (son propre réglage « max »),
+     * au lieu de démarrer en bas. Il redescend seul si la connexion ne suit pas. Le son est coupé, la lecture part seule.
+     */
+    const val VIEWSURF_START_JS =
+        "(function(){try{if(!window.__qmax&&typeof playerOptions!=='undefined'&&typeof PlayerUI!=='undefined'&&window.playerui){" +
+            "window.__qmax=true;playerOptions.collection.forEach(function(c){if('startLevel' in c)c.startLevel='max';});" +
+            "playerui.unmount();playerui=new PlayerUI('#vs-player',playerOptions);playerui.mount();}}catch(e){}" +
+            "try{var v=document.querySelector('video');if(v){v.muted=true;v.setAttribute('playsinline','true');" +
+            "var p=v.play();if(p&&p.catch)p.catch(function(){});}}catch(e){}})();"
+
     const val CLEAN_FULLSCREEN_JS = """
         (function() {
             try {
@@ -712,6 +769,11 @@ object SurfWebcamHelper {
                         margin: 0 !important;
                         padding: 0 !important;
                         z-index: 2147483640 !important;
+                    }
+
+                    ins.adsbygoogle, [id^="google_ads"], [id*="div-gpt-ad"], iframe[id^="aswift"], iframe[title*="advertisement" i],
+                    iframe[src*="doubleclick"], iframe[src*="googlesyndication"], iframe[src*="safeframe"], iframe:not([src]), iframe[src="about:blank"] {
+                        display: none !important;
                     }
 
                     #player, .video-js, video, iframe {

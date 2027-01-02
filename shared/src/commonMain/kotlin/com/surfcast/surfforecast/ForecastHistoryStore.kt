@@ -26,7 +26,9 @@ class ForecastHistoryStore(private val prefs: KeyValueStore) {
         val windSource: String,
         val waveHeight: Double,
         val wavePeriod: Double,
-        val waveDirection: Float
+        val waveDirection: Float,
+        // Taille au bord annoncée ; null = spot sans part sûre ou copie ancienne.
+        val shoreHeight: Double? = null
     )
 
     @Serializable
@@ -58,7 +60,7 @@ class ForecastHistoryStore(private val prefs: KeyValueStore) {
         val snapshot = Snapshot(
             spotName = spotName,
             loadedAt = now,
-            models = "Vent ${config.shortTermWeather.displayName} / ${config.longTermWeather.displayName} · " +
+            models = config.site?.let { "Comme ${it.label} : vent ${it.windText} · houle ${it.swellText}" } ?: config.perso?.let { "Perso : vent ${it.wind.sources.joinToString(" puis ") { s -> s.label }} · houle ${it.wave.displayName}" } ?: "Vent ${config.shortTermWeather.displayName} / ${config.longTermWeather.displayName} · " +
                 "Houle ${config.shortTermWave.displayName} / ${config.longTermWave.displayName}",
             hours = forecast
                 .filter { it.rawTime.date in firstDay..lastDay }
@@ -70,7 +72,8 @@ class ForecastHistoryStore(private val prefs: KeyValueStore) {
                         windSource = it.windSource,
                         waveHeight = it.waveHeight,
                         wavePeriod = it.wavePeriod,
-                        waveDirection = it.waveDirection
+                        waveDirection = it.waveDirection,
+                        shoreHeight = it.shoreHeight
                     )
                 },
             tides = tides.filterKeys { it in firstDay..lastDay }
@@ -109,7 +112,8 @@ class ForecastHistoryStore(private val prefs: KeyValueStore) {
                 windDirectionStr = h.windDir,
                 weatherCode = 0,
                 temperature = 0,
-                windSource = h.windSource
+                windSource = h.windSource,
+                shoreHeight = h.shoreHeight
             )
         }
         val tide = snap.tides[date.toString()]?.let { DailyTideInfo(it.high, it.low, it.coef) }

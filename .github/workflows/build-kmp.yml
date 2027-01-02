@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - web
+  # unified : plus de site ici, seulement l'APK d'essai (build-apk-unified.yml), décision du 28 décembre 2026.
   workflow_dispatch: {}
 
 permissions:
@@ -42,7 +43,8 @@ jobs:
         run: ./gradlew :shared:testAndroidHostTest
 
       - name: Build existing Android app (regression check)
-        run: ./gradlew :app:assembleDebug
+        # Hors web et unified (lancement à la main), on compile seulement : aucune APK n'est fabriquée.
+        run: ./gradlew ${{ (github.ref_name == 'web' || github.ref_name == 'unified') && ':app:assembleDebug' || ':app:compileDebugKotlin' }}
 
   # Site web : statique, installable depuis le navigateur (Safari « Sur l'écran d'accueil »).
   web:
@@ -74,8 +76,10 @@ jobs:
         run: |
           bash scripts/web-release.sh shared/build/dist/wasmJs/productionExecutable ${{ github.run_number }}
 
-      # APK Android téléchargeable depuis le site (surflog.fr/surflog.apk), construit depuis la branche de l'appli (unified : coque Android sur le module partagé, même appli que le site).
+      # APK Android téléchargeable depuis le site (surflog.fr/surflog.apk). Branche web : construit depuis la
+      # branche de l'appli ; branche unified : l'appli est dans ce même dépôt (module partagé).
       - name: Checkout Android app branch
+        if: github.ref_name == 'web'
         uses: actions/checkout@v4
         with:
           ref: unified
@@ -88,6 +92,7 @@ jobs:
           if [ -n "$SDKMANAGER" ]; then yes | "$SDKMANAGER" --licenses > /dev/null || true; fi
 
       - name: Fixed signing key (if secrets are set)
+        if: github.ref_name == 'web' || github.ref_name == 'unified'
         env:
           KS_B64: ${{ secrets.SURFLOG_KEYSTORE_B64 }}
         run: |
@@ -101,13 +106,18 @@ jobs:
 
       # Un échec de l'APK ne doit jamais bloquer la publication du site.
       - name: Build APK and add it to the site
+        # Lancement à la main sur une branche de travail : on compile et teste, sans APK signée.
+        if: github.ref_name == 'web' || github.ref_name == 'unified'
         continue-on-error: true
-        working-directory: apk-src
+        env:
+          APK_DIR: ${{ github.ref_name == 'unified' && '.' || 'apk-src' }}
         run: |
+          DIST="$GITHUB_WORKSPACE/shared/build/dist/wasmJs/productionExecutable"
+          cd "$APK_DIR"
           chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk ../shared/build/dist/wasmJs/productionExecutable/surflog.apk
-          printf '{"versionCode":%s,"versionName":"1.0.%s"}\n' ${{ github.run_number }} ${{ github.run_number }} > ../shared/build/dist/wasmJs/productionExecutable/apk-version.json
+          ./gradlew :app:assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "$DIST/surflog.apk"
+          printf '{"versionCode":%s,"versionName":"1.0.%s"}\n' ${{ github.run_number }} ${{ github.run_number }} > "$DIST/apk-version.json"
 
       - name: Screenshot in headless Chrome
         continue-on-error: true
@@ -147,4 +157,4 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' && (github.ref_name == 'web' || github.ref_name == 'unified')
         run: >
           npx --yes wrangler@4 pages deploy shared/build/dist/wasmJs/productionExecutable
-          --project-name=surflog --branch=main --commit-dirty=true
+          --project-name=surflog --branch=${{ github.ref_name == 'web' && 'main' || github.ref_name }} --commit-dirty=true

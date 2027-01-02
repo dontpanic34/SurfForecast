@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 data class DayPhrase(val title: String, val line: String = "")
 
 private fun categoryWord(category: String): String = when (category) {
-    "side" -> "sideshore"
+    "side" -> "vent de travers"
     else -> category
 }
 
@@ -50,9 +50,9 @@ fun dayPhraseFor(hours: List<HourlyUiModel>, best: SlotRating?, beachFacing: Int
     val half = maxOf(sorted.size / 2, 1)
     val am = sorted.take(half)
     val pm = sorted.drop(half).ifEmpty { am }
-    val amH = am.map { it.waveHeight }.average()
-    val pmH = pm.map { it.waveHeight }.average()
-    val maxH = sorted.maxOf { it.waveHeight }
+    val amH = am.map { it.shownHeight }.average()
+    val pmH = pm.map { it.shownHeight }.average()
+    val maxH = sorted.maxOf { it.shownHeight }
     if (maxH < FLAT_BELOW) return DayPhrase("Flat, va pêcher !")
     if (maxH >= MASSIVE_FROM) return DayPhrase("Massif, sors le jet !")
 
@@ -83,7 +83,7 @@ fun dayPhraseFor(hours: List<HourlyUiModel>, best: SlotRating?, beachFacing: Int
             else -> "léger onshore"
         }
         strongest < 10 -> "glassy, offshore léger"
-        ca == 1 && cp == 1 -> "sideshore toute la journée" + if (strongest >= 18) " soutenu" else ""
+        ca == 1 && cp == 1 -> "vent de travers toute la journée" + if (strongest >= 18) " soutenu" else ""
         else -> "offshore" + (if (strongest >= 18) " soutenu" else "") + " toute la journée"
     }
     val bad = wind == "c'est venté" || wind == "onshore modéré" || wind == "léger onshore" || wind == "ça tourne onshore l'après-midi"
@@ -190,9 +190,9 @@ fun nightPhrase(night: List<HourlyUiModel>, beachFacing: Int?): String? {
     val third = maxOf(night.size / 3, 1)
     val early = night.take(third)
     val late = night.takeLast(third)
-    val avgH = night.map { it.waveHeight }.average()
-    val earlyH = early.map { it.waveHeight }.average()
-    val lateH = late.map { it.waveHeight }.average()
+    val avgH = night.map { it.shownHeight }.average()
+    val earlyH = early.map { it.shownHeight }.average()
+    val lateH = late.map { it.shownHeight }.average()
     val swell = when {
         lateH - earlyH >= 0.3 -> "houle qui monte de ${meters(earlyH).removeSuffix(" m")} à ${meters(lateH)}"
         earlyH - lateH >= 0.3 -> "houle qui baisse de ${meters(earlyH).removeSuffix(" m")} à ${meters(lateH)}"

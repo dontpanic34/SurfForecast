@@ -247,7 +247,7 @@ fun SatelliteScreen(spotName: String, spotLat: Double, spotLon: Double, prefs: K
                 // Les points enregistrés.
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     points.forEachIndexed { i, p ->
-                        Chip(p.name, selected = i == selected) {
+                        Chip(spotLabel(p.name), selected = i == selected) {
                             playing = false; selected = i; currentDate = null; prefs.putInt("sat_selected", i)
                         }
                     }
@@ -398,7 +398,7 @@ private fun SatelliteBody(
             SurfDatabase.getAllSpots().filter { zones.zoneFor(it.latitude, it.longitude) != null }
                 .sortedBy { distanceKm(view.lat, view.lon, it.latitude, it.longitude) }.take(8)
         }
-        near.forEach { spot -> Chip(spot.name, selected = false, outlined = true) { onView(spot.latitude, spot.longitude) } }
+        near.forEach { spot -> Chip(spotLabel(spot.name), selected = false, outlined = true) { onView(spot.latitude, spot.longitude) } }
         Chip("+ Poser ici", selected = false, outlined = true) {
             onPinHere(SatPoint("Banc près de " + (nearestSpot?.name ?: zone.name), view.lat, view.lon))
         }
@@ -587,7 +587,7 @@ private fun PointView(
                 if (at0.x < 0 || at0.y < 0 || at0.x > this.size.width || at0.y > this.size.height) return
                 drawCircle(Color.Black.copy(alpha = 0.5f), radius = 4.5.dp.toPx(), center = at0)
                 drawCircle(dot, radius = 3.dp.toPx(), center = at0)
-                val label = measurer.measure(p.name, TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White))
+                val label = measurer.measure(spotLabel(p.name), TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White))
                 val at = Offset((at0.x + 8.dp.toPx()).coerceAtMost(this.size.width - label.size.width - 4.dp.toPx()), at0.y - label.size.height / 2f)
                 val box = androidx.compose.ui.geometry.Rect(at.x - 3.dp.toPx(), at.y - 1.dp.toPx(), at.x + label.size.width + 3.dp.toPx(), at.y + label.size.height + 1.dp.toPx())
                 if (taken.any { it.overlaps(box) }) return
@@ -801,7 +801,7 @@ private fun PlacePointSheet(
                     val p = pos(spot.latitude, spot.longitude)
                     if (p.y < 0 || p.y > this.size.height || p.x < 0 || p.x > this.size.width) return@forEach
                     drawCircle(Color.White, radius = 3.dp.toPx(), center = p)
-                    val label = measurer.measure(spot.name, TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White))
+                    val label = measurer.measure(spotLabel(spot.name), TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White))
                     val at = Offset((p.x + 8.dp.toPx()).coerceAtMost(this.size.width - label.size.width - 4.dp.toPx()), p.y - label.size.height / 2f)
                     drawRoundRect(
                         Color(0xB308121C), topLeft = Offset(at.x - 3.dp.toPx(), at.y - 1.dp.toPx()),

@@ -17,15 +17,23 @@ class CloudPlanTest {
     @Test
     fun effectiveCoverFollowsAnchors() {
         assertEquals(0f, CloudPlan.effective(0f), 1e-6f)
-        assertEquals(0.24f, CloudPlan.effective(30f), 1e-6f)
-        assertEquals(0.52f, CloudPlan.effective(55f), 1e-6f)
+        assertEquals(0f, CloudPlan.effective(10f), 1e-6f)
+        assertEquals(0.14f, CloudPlan.effective(30f), 1e-6f)
+        assertEquals(0.42f, CloudPlan.effective(55f), 1e-6f)
         assertEquals(1f, CloudPlan.effective(100f), 1e-6f)
-        assertEquals(0.04f + (0.24f - 0.04f) * 0.5f, CloudPlan.effective(20f), 1e-6f)
+        assertEquals(0.07f, CloudPlan.effective(20f), 1e-6f)
     }
 
     @Test
     fun clearSkyHasNoCloud() {
         assertTrue(plan(0f).isEmpty())
+        assertTrue(plan(10f).none { !it.haze })
+    }
+
+    @Test
+    fun fewCloudsAreSmall() {
+        // Quelques nuages (20 %) : aucun grand nuage.
+        assertTrue(plan(20f).filter { !it.haze }.all { sprites[it.spriteId].area <= 12000f })
     }
 
     @Test

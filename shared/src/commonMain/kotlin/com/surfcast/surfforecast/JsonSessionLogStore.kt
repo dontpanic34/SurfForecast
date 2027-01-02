@@ -23,26 +23,31 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     )
 
     private val json = Json { ignoreUnknownKeys = true }
-    private val state = MutableStateFlow(load())
+    private val state = MutableStateFlow(load() ?: Data())
 
-    private fun load(): Data = (prefs.getString(KEY, null)
-        ?.let { runCatching { json.decodeFromString(Data.serializer(), it) }.getOrNull() }
-        ?: Data()).withoutDuplicatePics()
+    /**
+     * Le journal tel qu'il est enregistré maintenant. À relire avant chaque écriture : un autre onglet a pu le changer
+     * depuis, et repartir de la copie en mémoire effacerait ses sessions. Enregistrement absent ou illisible : la copie en mémoire.
+     */
+    private fun latest(): Data = load() ?: state.value
 
-    /** Pics en double (même spot, même nom) : on garde le premier et on y rattache les sessions. */
+    private fun load(): Data? {
+        val stored = prefs.getString(KEY, null)
+            ?.let { runCatching { json.decodeFromString(Data.serializer(), it) }.getOrNull() }
+            ?: return null
+        val clean = stored.withoutDuplicatePics()
+        if (clean !== stored) prefs.putString(KEY, json.encodeToString(Data.serializer(), clean))
+        return clean
+    }
+
+    /** Pics en double : fusionnés, et leurs sessions rattachées au pic gardé. */
     private fun Data.withoutDuplicatePics(): Data {
-        val keep = mutableMapOf<Pair<String, String>, Long>()
-        val remap = mutableMapOf<Long, Long>()
-        val pics = microSpots.filter { pic ->
-            val key = pic.parentSpotName to pic.name.lowercase()
-            val first = keep[key]
-            if (first == null) { keep[key] = pic.id; true } else { remap[pic.id] = first; false }
-        }
-        if (remap.isEmpty()) return this
+        val merge = mergeDuplicatePics(microSpots)
+        if (merge.replaced.isEmpty()) return this
         return copy(
-            microSpots = pics,
-            sessions = sessions.map { s -> remap[s.microSpotId]?.let { s.copy(microSpotId = it) } ?: s }
-        ).also { prefs.putString(KEY, json.encodeToString(Data.serializer(), it)) }
+            microSpots = merge.kept,
+            sessions = sessions.map { s -> merge.replaced[s.microSpotId]?.let { s.copy(microSpotId = it) } ?: s }
+        )
     }
 
     private fun save(data: Data) {
@@ -70,30 +75,31 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     override fun getAllSessions(): Flow<List<SurfSessionWithRelations>> = state.map { it.withRelations() }
 
     override suspend fun insertQuiverBoard(board: QuiverBoard): Long {
-        val d = state.value
+        val d = latest()
         save(d.copy(boards = d.boards + board.copy(id = d.nextId), nextId = d.nextId + 1))
         return d.nextId
     }
 
     override suspend fun updateQuiverBoard(board: QuiverBoard) {
-        val d = state.value
+        val d = latest()
         save(d.copy(boards = d.boards.map { if (it.id == board.id) board else it }))
     }
 
     override suspend fun deleteQuiverBoard(board: QuiverBoard) {
-        val d = state.value
+        val d = latest()
         check(d.sessions.none { it.quiverId == board.id }) { "Planche utilisée par une session" }
         save(d.copy(boards = d.boards.filterNot { it.id == board.id }))
     }
 
     override suspend fun insertMicroSpot(spot: MicroSpot): Long {
-        val d = state.value
+        val d = latest()
+        d.microSpots.firstOrNull { it.picKey() == spot.picKey() }?.let { return it.id }
         save(d.copy(microSpots = d.microSpots + spot.copy(id = d.nextId), nextId = d.nextId + 1))
         return d.nextId
     }
 
     override suspend fun updateMicroSpot(spot: MicroSpot) {
-        val d = state.value
+        val d = latest()
         save(d.copy(microSpots = d.microSpots.map { if (it.id == spot.id) spot else it }))
     }
 
@@ -107,7 +113,10 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
         comment: String?,
         mediaUri: String?
     ): Long {
-        val d = state.value
+        val d = latest()
+        // Planche ou pic supprimé entre-temps dans un autre onglet : remis, sinon la session enregistrée serait invisible.
+        val board = state.value.boards.firstOrNull { it.id == quiverId }?.takeIf { d.boards.none { b -> b.id == quiverId } }
+        val pic = state.value.microSpots.firstOrNull { it.id == microSpotId }?.takeIf { d.microSpots.none { m -> m.id == microSpotId } }
         val conditionId = d.nextId
         val sessionId = d.nextId + 1
         val session = SurfSession(
@@ -123,6 +132,8 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
         )
         save(
             d.copy(
+                boards = d.boards + listOfNotNull(board),
+                microSpots = d.microSpots + listOfNotNull(pic),
                 conditions = d.conditions + condition.copy(id = conditionId),
                 sessions = d.sessions + session,
                 nextId = d.nextId + 2
@@ -132,26 +143,27 @@ class JsonSessionLogStore(private val prefs: KeyValueStore) : SessionLogStore {
     }
 
     override suspend fun updateSession(session: SurfSession) {
-        val d = state.value
+        val d = latest()
         save(d.copy(sessions = d.sessions.map { if (it.id == session.id) session else it }))
     }
 
     override suspend fun deleteSession(sessionId: Long) {
-        val d = state.value
+        val d = latest()
         val gone = d.sessions.firstOrNull { it.id == sessionId } ?: return
         val rest = d.sessions.filterNot { it.id == sessionId }
         save(d.copy(sessions = rest, conditions = d.conditions.filterNot { c -> c.id == gone.conditionId && rest.none { it.conditionId == c.id } }))
     }
 
     /** Copie complète du journal (fichier de sauvegarde). */
-    fun exportJson(): String = json.encodeToString(Data.serializer(), state.value)
+    fun exportJson(): String = json.encodeToString(Data.serializer(), latest())
 
     /** Remplace tout le journal par une sauvegarde ; false (rien modifié) si le fichier est illisible. */
     fun importJson(text: String): Boolean {
         val data = runCatching { json.decodeFromString(Data.serializer(), text) }.getOrNull() ?: return false
         // Un fichier quelconque (JSON valide mais autre chose) donnerait un journal vide : refusé.
         if (data.boards.isEmpty() && data.sessions.isEmpty() && data.microSpots.isEmpty()) return false
-        save(data)
+        // Une ancienne sauvegarde peut contenir des pics en double : on les fusionne avant de l'installer.
+        save(data.withoutDuplicatePics())
         return true
     }
 

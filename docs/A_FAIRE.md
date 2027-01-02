@@ -1,10 +1,143 @@
 # À faire
 
+## 2 janvier 2027, dernier lot
+- Publier (`unified` puis `web`) : fait par la session coordinatrice.
+- Pas vu sur téléphone : visite guidée, bouton « Où surfer » en 3D, page Modèles, retour d'Android.
+- Fin de chantier demandée par le propriétaire : plus rien à toucher ensuite.
+
+## 2 janvier 2027 (soir)
+- Carte d'une région très fournie (Finistère Sud) : beaucoup de traits entre les noms et les points, défaut déjà là avant les lignes. À revoir si ça gêne.
+
+## 2 janvier 2027
+- Encart « Nouveautés » : remplacé par la visite guidée.
+- Sur téléphone : toucher de la carte de l'accueil, étiquettes de « Où surfer ? ».
+
+## Taille au bord hors de France (1er janvier 2027)
+- 138 spots étrangers gardent « large ». Quand RESOURCECODE (Ifremer) rouvre : demander l'accès et refaire le calcul pour l'Espagne atlantique et le Portugal. Rien en vue pour le Maroc et les îles.
+- À trancher : la licence de RESOURCECODE oblige à partager les parts aux mêmes conditions (CC BY-SA).
+- Hondarribia : le point est à l'entrée du port, pas à la plage ; à déplacer ?
+
+## Lot du 1er janvier au soir : à voir sur téléphone
+- Widget (largeur selon la grille du lanceur, décompte, lisibilité sur la photo) ; il faut le retirer et le remettre après la mise à jour.
+- Barre de lecture de la webcam (toucher, glisser le point), boutons de « Où surfer ? », vue du ciel en bougeant au doigt, bouée dans Motivation sur petit écran.
+
+## « Modèles » et languette (1er janvier 2027)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (webcam élargie, languette à sa hauteur, glissement, retour d'Android, très grand texte).
+- À confirmer : les choix notés dans `DECISIONS.md` (bulle à l'ouverture suivante).
+
+## Sous-pages des réglages (1er janvier 2027)
+- À voir sur téléphone à la prochaine APK (très grand texte compris).
+- « Modèle » et « Sources des prévisions » : réglé, le choix se fait sur la page « Modèles ».
+- Constaté dans le code, pas changé : en « Choisir moi-même », le modèle de vent choisi ne décide pas du vent affiché (toujours la médiane de cinq modèles) ; il change surtout le ciel, la température et la pluie.
+- La leçon « Lire une carte » / « Pourquoi les prévisions se trompent » dit « les trois à égalité ensuite » ; le code donne un sixième à GFS Wave. « Lire les cartes de l'appli » décrit la vue Classique.
+
+## Profil, niveaux (1er janvier 2027)
+- **Tout à la fin** (demande du propriétaire) : remplacer les vagues provisoires par des photos d'un surfeur sur une vague, une par niveau (`LEVEL_PICTURES`, `LevelQuestionnaireUi.kt`).
+- À voir sur téléphone à la prochaine APK.
+
+## Webcam (1er janvier 2027)
+- Au prochain APK, sur téléphone : barre de lecture (accueil, page webcam, plein écran), toucher l'image, glissement sur la plage de jour, passage à GoSurf quand Viewsurf est en panne.
+- À vérifier un jour : la vue « Surf club » de Lacanau montre en fait la vidéo « Plage Centrale » de Viewsurf (`?i=` 2696 ; la vue Surf Club est la 2694).
+
+## Vue « Carte » et bande sous l'image (1er janvier 2027)
+- Codées sur `claude/refonte` : à voir sur téléphone à la prochaine APK (page sans défilement, pastille de bouée sur la webcam, glisser et pincer la carte sans gêner le défilement, fluidité, 2D / 3D / Carte, bande avec très grand texte, détail de la houle en 3D).
+- À confirmer : les choix notés dans `DECISIONS.md` (fond ESA et non IGN, bande sous la Carte aussi).
+
+## Réglage « Modèle » (1er janvier 2027)
+- À voir sur téléphone à la prochaine APK (le widget aussi : il lit le même réglage, pas vu).
+- **Accord attendu : mettre GEFS en service** pour Surf-Forecast. Une tâche GitHub deux fois par jour, gratuite, 150 Mo lus chez la NOAA, aucun appel à Open-Meteo ; le téléphone lit 35 Ko. Les trois étapes sont en tête de `.github/workflows/gefs.yml`. Autre voie, sans nouvelle tâche : le relevé écrit déjà GEFS sur la branche `data` (`data/gefs/dernier.json`, 400 spots) ; `GefsFile` devrait alors lire ce format.
+- Yadusurf : brancher MARC (Ifremer), ex-Previmer, quand ses calculs reprennent (arrêts annoncés jusqu'en février 2027) ; à l'écran « MARC (Ifremer), ex-Previmer ». Endroit : `ForecastSite.YADUSURF`, `SurfRepository.fetchSiteWave`.
+- À relire d'un clic, pages fermées à ce serveur : le modèle affiché par défaut par Surf-Forecast (GEFS ou GFS, pas tranché), Allosurf (WaveWatch III 27 km), Surf-report, et Windy (ECMWF par défaut, d'après des modérateurs du forum).
+- Quand des spots s'ajoutent : relancer `scripts/modeles/points_de_mer.py`, puis `scripts/gefs/gefs.py --cases`.
+- La fiche du modèle ECMWF écrit 9 km alors que la moyenne de l'appli lit la version à 25 km (`ecmwf_ifs025`) : corriger le texte, ou passer Auto au 9 km (ce qui changerait ses chiffres) ?
+
+## Carte des secteurs (1er janvier 2027)
+- Codée sur `claude/refonte` : à voir sur téléphone à la prochaine APK (gestes à deux doigts, liste qui fait suivre la carte, fluidité, fond IGN).
+- À confirmer : les choix notés dans `DECISIONS.md` (meilleur spot par secteur, croix de fermeture, deux touchers pour ouvrir un spot).
+- « Où surfer ? » l'ouvre par `openSector(id)` ; ses textes qui n'utilisent pas le `Text` de l'appli doivent passer les noms par `spotLabel`.
+
+## « Où surfer ? », la carte de houle (1er janvier 2027)
+- À vérifier au premier passage : le relevé du vent (jamais lancé en vrai, quota du jour épuisé) et la durée.
+- À voir sur téléphone à la prochaine APK : pincement, fluidité, lecture.
+- À confirmer : la licence des photos ESA WorldCover (CC BY 4.0 sur leur site, « autre » sur une fiche de catalogue).
+- Nouveaux textes à traduire.
+
+## Tempête, mer totale au large (1er janvier 2027)
+- Codé sur `claude/refonte` : à voir à l'écran un jour de tempête, et sur téléphone à la prochaine APK (quand le propriétaire la demande).
+
+## Taille au bord et vent (1er janvier 2027)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (quand le propriétaire la demande).
+- La même taille partout : codé le 1er janvier sur `claude/refonte` (voir le journal).
+- À décider : le texte de « Ce que ça donne au bord » parle encore du multiplicateur par type (+16 %, +25 %), qui ne sert plus aux spots qui ont une part : le réécrire ?
+- Vu sur la version web, pas touché (existait avant) : si le service des marées est injoignable, toute la prévision échoue.
+
+## Pluie, parapluie, spot sans webcam (31 décembre)
+- Codés sur `claude/refonte` : à voir sur téléphone à la prochaine APK (quand le propriétaire la demande).
+- « Now » et la hauteur se chevauchent sur la courbe des heures quand la houle est haute : à corriger si le propriétaire le veut.
+
+## Carte compacte : à valider
+- Maquette `docs/maquettes/carte-compacte.html` : attend le « go ».
+
+## Liste complète des spots (31 décembre, `docs/SPOTS_AJOUTES.md`)
+- Comparer les différences de prévision entre spots (demande du propriétaire).
+- Maquette d'une carte de région qui reste une carte avec 30 à 40 spots (zoom, secteurs ou noms plus courts).
+- Vérifier la fluidité sur téléphone des cartes chargées (Landes, Finistère Sud, Pays basque).
+
+## Spots ajoutés le 31 décembre (`docs/SPOTS_AJOUTES.md`)
+- Alléger la liste, suite (10 doublons retirés le 31 décembre) : doublons douteux et ceux du Pays basque, voir `docs/TRI_SPOTS.md` (branche `claude/elegant-franklin-gjwm1y`).
+- Placer les 33 spots restants du premier ajout s'ils ne sont pas venus avec la liste complète.
+- Voir dans l'appli les 17 vues 3D refaites (positions et orientations corrigées le 31 décembre).
+- Vérifier sur téléphone la carte des Landes et la marée en Méditerranée (estimée).
+
 Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne sur `web` (1.0.333) et `unified` (voir le journal).
 
+## Refonte, lot 5 (vue Nouveau) : à vérifier
+- Compiler Android et web (pas fait : dépôt de Google bloqué), puis voir à l'écran l'en-tête, la webcam et sa colonne, le lever et le coucher dans la bande des heures.
+
+## Refonte graphique (branche `claude/refonte`, pas d'APK)
+- Lots 1 à 6 codés, réunis et en APK (`unified`) ; le site (`web`) n'est pas publié.
+- Au prochain APK : vérifier sur téléphone le carnet, la saisie (glissement sur les chiffres, photo) et que les anciennes sessions sont toujours là (base en version 6).
+
+## Réponses du propriétaire à la liste (30 décembre)
+
+- Webcam : juger sur téléphone le bouton ↻, les pubs GoSurf et la netteté.
+- **DÉCISION (31 décembre)** : deuxième houle croisée : abandonnée, on ne change ni la note, ni l'affichage, ni les sessions.
+- Orientations des 14 plages incertaines : mesurées, huit emplacements et huit angles corrigés le 31 décembre (dans l'APK de ce jour, pas sur le site). Les phrases : choisies le 31 décembre à sa demande (voir le journal).
+- Vues à corriger (Longeville, La Torche, Porspoder) : il s'en occupe et donnera les bons endroits.
+- Pas de réglage de taille pour la webcam et la semaine. Le soleil de la 3D reste comme il est.
+- Taille au bord selon la marée, à partir des relevés de fonds : proposition à faire d'abord.
+- Android ne relit pas la note prévue d'une session : corrigé dans le code (voir le journal), à vérifier sur téléphone au prochain APK.
+- Nouvel écran sur le site : à la fin, quand tout sera réglé.
+
+## Vu en passant (1er janvier 2027, rien changé)
+
+- Courbe des heures (vue Nouveau, clair et sombre) : quand la courbe est haute et l'heure choisie est l'heure en cours, « Now » et la hauteur s'écrivent l'un sur l'autre.
+
+## Nouvelles vagues (30 décembre) : à juger sur téléphone
+
+- L'échelle de la vue Dune (1,25), la fluidité et le mouvement des quatre vagues.
+- L'amplitude de la marée selon le coefficient.
+- « Vagues seulement » (webcam 1/3 de Montalivet) : dans l'APK, à juger sur téléphone, de jour et à la tombée de la nuit.
+- Le nouvel A-frame, mélange des deux essais : le juger en mouvement.
+
+## APK du nouvel écran (30 décembre) : à vérifier sur le téléphone
+
+- Glisser la frise sous la 3D, toucher un jour de la semaine, changer de spot.
+- Webcam : point rouge, « 1/3 », plein écran, zoom.
+- Thème clair.
+- La nouvelle taille des vagues au bord.
+
+## Lisibilité sur la 3D (30 décembre, capture 1.0.1021)
+- La direction du vent sous la flèche se lit mal sur le sable. Contour sombre ajouté dans le code (pas encore dans une APK, pas encore vu en image). À vérifier sur tous les fonds : sable, eau, ciel, nuit, pluie, toutes les couleurs de vent.
+
+## À vérifier sur le téléphone (APK du 30 décembre)
+- La 3D, la ligne sur le sable et les points de vue des 41 spots. Porspoder : le lieu photographié est toujours le bourg (tourné à 320° ; les vues de Penfoul sortent mal : crique et rochers), à choisir avec le propriétaire.
+- Vue du ciel nette (31 décembre, dans l’APK demandé ce jour, avec 22 vues tournées au bon angle) : à vérifier sur téléphone (netteté, temps d’arrivée de la photo, mémoire, fluidité).
+
 ## À trancher / valider par le propriétaire
-- **Jeu `/game`, planche dans l'eau** (demandé le 1er janvier) : la planche reste presque à plat. Rechercher les proportions immergées et la physique avant de coder.
-- **Jeu `/game`, bras et dessins** : à juger sur téléphone ; galerie commune des dessins à décider (demanderait un stockage en ligne ouvert en écriture).
+- **Page Jour en 3D** (1.0.1019, 29 décembre) : à essayer sur téléphone (fluidité avec la webcam, batterie, déplacement des blocs, poignées). Ensuite seulement : le site.
+- **Revoir les phrases** avec le propriétaire (demande du 29 décembre) : une proposition en deux lignes est dans la maquette, pas dans l'appli.
+- **Essayer la 1.0.1020 sur téléphone** : tout tient à l'écran, pivot à deux doigts, fluidité.
 - **Modèles à la volée** (publié le 14 décembre) : essai sur téléphone (bouton « Modèles », bande des heures, 7 boutons dans la barre) ; plus tard, si utile, compter EWAM et GWAM dans la moyenne après comparaison aux bouées.
 - **Journal de session : choix du spot** (en ligne le 7 décembre, choix dans le titre) : essai sur téléphone (enregistrer une session à un autre spot et la retrouver dans le journal).
 - **Safari 27 (iPhone), écrans dessinés au mauvais endroit** : correctif prêt le 4 décembre (réécriture des fonctions de passage de skiko). À confirmer sur un vrai iPhone : choisir un autre spot que celui touché d'abord, puis le questionnaire. Retirer le contournement quand skiko ou Safari le corrigeront.
@@ -21,7 +154,7 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - **Vent** : consensus de tous les modèles en ligne depuis le 21 octobre (médiane des vitesses, rafales les plus fortes). Décidé le 28 octobre : **on laisse tourner la collecte un mois de plus** (jusqu'à fin novembre) sans changer le vent. Bilan à mi-parcours dans le journal : les stations abritées donnent l'ancien consensus meilleur, mais la tempête de la semaine du 20 octobre a donné 60 km/h et rafales à 80 km/h et plus sur le front de mer (proche des 70 à 87 prévus par l'AROME HD). La station de Vendays est bonne pour la tendance, pas pour la direction du vent de plage. Idée : une **balise de plage** (anemomètre ouvert Windbird / Pioupiou, données publiques sans clé) chez le propriétaire, lue par la collecte puis par l'appli.
 - **Coefficients de fréquence du volume** (+5 %, +10 %, +15 %) à valider.
 - **Icônes B** de la semaine (le chiffre 1/2/3 règle aussi les segments) : à juger à l'usage.
-- **Accueil en trois cartes et visite guidée courte** : à juger à l'usage.
+- **Petites bulles (1er janvier 2027)** : version avec légende et curseur à juger sur les captures.
 - **Textes de l'échelle des niveaux** : à relire.
 - **Liste des phrases** (`docs/maquettes/propositions-v3/phrases.html`) : dire lesquelles réécrire.
 - **Marées de nuit sur la courbe** : aujourd'hui en texte « hors soleil » ; les mettre sur la courbe demande une bande de 24 h (à maquetter si voulu).
@@ -29,13 +162,12 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 ## À faire
 - **Rapports de problème pour l'APK Android** (décidé le 12 novembre, « plus tard ») : le site les envoie déjà ; faire pareil dans l'appli (même relais `/api/report`). Pas de ntfy (décision du 12 novembre) : le propriétaire consulte la carte « Problèmes signalés ». Ancienne note : secret `NTFY_TOPIC` et appli ntfy sur le téléphone du propriétaire.
 - **Page blanche iPhone** : une utilisatrice a toujours un écran blanc après la mise à jour d'iOS. Lui demander d'ouvrir `surflog.fr/diag.html`, « Copier le diagnostic » et de l'envoyer (navigateur, version d'iOS, WebGL), puis réparer selon ce qu'il montre.
-- **Orientations des plages** : France faite à 27 spots sur 41 (voir le journal) ; à vérifier : les 14 spots incertains (jetées, embouchures, rochers) ; Espagne, Portugal et Maroc à mesurer avec une autre source (satellite de la NASA, environ ±10 à 15°).
+- **Orientations des plages** : France faite à 27 spots sur 41 (voir le journal) ; les 14 spots incertains vérifiés le 31 décembre (voir le journal ; l'angle de Penfoul reste incertain) ; Espagne, Portugal et Maroc à mesurer avec une autre source (satellite de la NASA, environ ±10 à 15°).
 - **Vue satellite récente du spot** (Copernicus Sentinel-2, niveau 1) : attend le compte Copernicus Data Space du propriétaire ; identifiants dans les secrets GitHub, jamais dans le dépôt.
 - **Où surfer ? et mode surf trip** (19 octobre) : le calcul, l'écran jour par jour (option B), la ligne des réglages et l'encart sous la vue semaine sont codés (voir le journal). La **carte** est refaite façon carte météo (ruban + pastilles, jour + moment, conseil du coin) : à vérifier sur téléphone ; idée : affiner avec le propriétaire les orientations de plage du catalogue (Gironde d'abord). Reste aussi : la **pastille sous le nom du spot**, les **traductions** (EN, DE, NL, ES), la règle d'apparition à valider (3 jours sur 7 sous 2 étoiles), vérifier sur téléphone (durée du calcul, rayon 500 km, spots sans orientation), puis le cahier à développer ensemble dans `docs/CAHIER_SURF_TRIP.md`.
 - **Vérifier sur téléphone le journal de session refait** (14 octobre) : barre de début, durée, « + Planche », « Prévu · Vécu » en couleur, « + » central de la barre du bas, anciennes sessions (étoiles lues comme des libellés), historique des relevés (Réglages > Aide). Le glisser des encarts (appui long) et les couleurs de la carte Météo aussi.
 - **Journal de session, restes** : la photo qui remplit l'heure (idée de la maquette `journal-session-idees.html`, pas faite). Décidé le 14 octobre : pas de « Je pars surfer » ; le bandeau « Tu as surfé hier ? » existe déjà, on n'y touche pas.
 - **Loupe de spot dans l'en-tête** (maquette `entete-spot-favoris.html` : 5 en-têtes et 5 façons de placer les favoris, à valider ; la première maquette `loupe-spot.html` est abandonnée : « 1 2 3 » pas compris) : loupe à gauche du nom, ouvre le choix du spot avec recherche active, pastilles 1 2 3 par spot pour choisir la place de favori.
-- **Planche du jour, suite** : tenir compte de la marée. Décidé le 14 octobre : la planche par heure existe déjà, pas de phrase d'explication (trop long).
 - **Vérifier sur téléphone** le trait de marée (collé au graphique, mot Montante/Descendante dessous, flèches, horaires).
 - **Relecture des traductions (EN, DE, NL, ES)** : tout est traduit et relu une fois par l'assistant, pas par un humain ; certains textes composés (phrases du jour) peuvent sonner bizarre, et quelques libellés sont longs en néerlandais (ex. « Gemotiveerd » coupé). À relire par un locuteur ; tout texte français ajouté doit recevoir sa traduction.
 - **Coefficient estimé** : comparer, quand api-maree.fr revient, le coefficient calculé (marnage de Brest d'Open-Meteo ÷ 6,1 m) aux vrais coefficients sur une quinzaine de jours, et ajouter un facteur de correction si l'écart est systématique. La copie des marées est faite depuis le 14 octobre dans le KV Cloudflare (voir JOURNAL).
@@ -72,8 +204,6 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 - **Bouées hors de France** (Espagne, Portugal, Royaume-Uni) pour les spots sans bouée proche.
 - **Bilan de la phase de test** (relevés des prévisions et des bouées) : à faire dans 3 à 4 semaines.
 
-
-
 ## Statistiques anonymes : réglage Cloudflare à faire par le propriétaire
 1. Cloudflare > Workers & Pages > KV : créer un espace nommé `surflog-stats`.
 2. Projet Pages `surflog` > Settings > Bindings : ajouter une liaison KV, nom `STATS`, espace `surflog-stats` (production).
@@ -81,3 +211,4 @@ Mis à jour le 13 octobre 2026 en fin de journée. Le lot du jour est en ligne s
 4. Redéployer (un nouveau push suffit), puis ouvrir `https://surflog.fr/api/stats/` et entrer la clé.
 
 - **Vraies prévisions par commune** (3 décembre) : IBI (Copernicus Marine, 1/36°, environ 3 km) essayé pour lundi 30 novembre et mardi 1er décembre : **même houle à Capbreton (La Piste), Hossegor (La Gravière) et Seignosse (Les Bourdaines)**, environ 2,1 m à 13-14 s de nord-ouest ; la grille de 3 km ne voit pas l'effet de la fosse sur la plage. IBI ne règle donc pas le problème. Pistes restantes : coefficients par spot calés sur les observations du propriétaire (journal de sessions), ou modèle de vagues côtier maison (bathymétrie SHOM, gros chantier). Collecte d'essai : `scripts/collect/ibi.py`, `collect-ibi.yml` (sur `main`), résultats dans `data/ibi/` (branche `data`). Les 13 pics du sud des Landes restent sur la branche, pas en ligne.
+- Au moment de publier l'APK sur le site (`web`) : l'APK du site est numérotée avec le numéro de construction du site (vers 600), plus bas que les APK d'essai (1000 et plus) : il faudra aligner la numérotation (par exemple SURFLOG_BUILD_NUMBER) pour que l'APK du site s'installe par-dessus.

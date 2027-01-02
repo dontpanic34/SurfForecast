@@ -163,7 +163,7 @@ fun HourlyForecastRow(
 
         // Col 3 : Hauteur de vague
         Text(
-            text = "${formatDecimal(hourlyData.waveHeight, 1)}m",
+            text = "${formatDecimal(hourlyData.shownHeight, 1)}m",
             fontSize = 12.5.sp,
             fontWeight = FontWeight.Bold,
             color = primaryColor,

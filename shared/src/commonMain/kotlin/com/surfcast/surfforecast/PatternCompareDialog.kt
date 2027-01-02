@@ -34,7 +34,7 @@ import kotlin.math.roundToInt
 /** La proximité d'une ligne : vert = proche, jaune = un peu différent, rouge = différent. */
 private enum class Gap(val color: Color) { Close(Color(0xFF38C976)), Near(Color(0xFFE8B43A)), Far(Color(0xFFE5533D)) }
 
-private fun hmFr(ms: Long): String {
+internal fun hmFr(ms: Long): String {
     val t = epochMillisToLocalDateTime(ms)
     return t.hour.toString() + " h" + (if (t.minute != 0) " " + t.minute.toString().padStart(2, '0') else "")
 }
@@ -110,8 +110,8 @@ fun PatternCompareDialog(
                 Spacer6()
                 CompareRow(
                     tr("Houle"), swellGap,
-                    "${formatDecimal(f.waveHeight, 1).replace('.', ',')} m · ${f.wavePeriod.roundToInt()} s", "${f.energyKj} kJ",
-                    "${formatDecimal(c.waveHeight, 1).replace('.', ',')} m · ${c.wavePeriod.roundToInt()} s", "${c.energyKj} kJ"
+                    "${formatDecimal(f.shownHeight, 1).replace('.', ',')} m${if (f.shoreHeight == null) " " + tr("large") else ""} · ${f.wavePeriod.roundToInt()} s", "${f.energyKj} kJ",
+                    "${formatDecimal(c.shownHeight, 1).replace('.', ',')} m${if (c.shoreHeight == null) " " + tr("large") else ""} · ${c.wavePeriod.roundToInt()} s", "${c.energyKj} kJ"
                 )
                 Spacer6()
                 CompareRow(

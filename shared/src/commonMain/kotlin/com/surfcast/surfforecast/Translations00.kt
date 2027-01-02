@@ -30,7 +30,7 @@ internal val TR_PART_0: Map<String, List<String>> = mapOf(
     "Où tu te places dans l'eau ?" to listOf("Where do you position yourself in the water?", "Wo positionierst du dich im Wasser?", "Waar positioneer je je in het water?", "¿Dónde te colocas en el agua?"),
     "Belle journée, onshore léger" to listOf("Nice day, light onshore", "Schöner Tag, leichter Onshore", "Mooie dag, lichte onshore", "Buen día, onshore ligero"),
     "Onshore fort, ça sectionne" to listOf("Strong onshore, it sections", "Starker Onshore, die Welle bricht in Sektionen", "Sterke onshore, de golf sectioneert", "Onshore fuerte, la ola se secciona"),
-    "sideshore toute la journée" to listOf("sideshore all day", "den ganzen Tag Sideshore", "de hele dag sideshore", "sideshore todo el día"),
+    "vent de travers toute la journée" to listOf("sideshore all day", "den ganzen Tag Sideshore", "de hele dag sideshore", "sideshore todo el día"),
     "En un seul temps, souvent" to listOf("Often in one go", "Oft in einem Zug", "Vaak in één keer", "A menudo de golpe"),
     "Onshore dégrade la vague" to listOf("Onshore degrades the wave", "Onshore verschlechtert die Welle", "Onshore verslechtert de golf", "El onshore degrada la ola"),
     "Après-demain et la suite" to listOf("The day after tomorrow and beyond", "Übermorgen und danach", "Overmorgen en verder", "Pasado mañana y el resto"),

@@ -1,0 +1,221 @@
+{
+ "Le Cap Ferret": {
+  "centre": [
+   44.63321,
+   -1.26005
+  ],
+  "cap": 265
+ },
+ "Biarritz": {
+  "cap": 320,
+  "centre": [
+   43.48451,
+   -1.55963
+  ]
+ },
+ "L'Amélie": {
+  "centre": [
+   45.48507,
+   -1.15168
+  ],
+  "cap": 290
+ },
+ "Longeville": {
+  "cap": 245
+ },
+ "La Torche": {
+  "cap": 260
+ },
+ "Porspoder": {
+  "centre": [
+   48.51002,
+   -4.76866
+  ],
+  "cap": 320
+ },
+ "Boucau": {
+  "cap": 300
+ },
+ "Les Sables-d'Olonne": {
+  "cap": 245
+ },
+ "Saint-Gilles-Croix-de-Vie": {
+  "cap": 230
+ },
+ "Gâvres": {
+  "cap": 170,
+  "centre": [
+   47.694686,
+   -3.3458
+  ]
+ },
+ "Jard-sur-Mer": {
+  "cap": 190,
+  "centre": [
+   46.40879,
+   -1.5752
+  ]
+ },
+ "Hossegor": {
+  "cap": 280
+ },
+ "Tarnos": {
+  "cap": 300
+ },
+ "Mimizan": {
+  "cap": 280
+ },
+ "Contis": {
+  "cap": 280
+ },
+ "Bidart": {
+  "cap": 300
+ },
+ "Morgat": {
+  "cap": 105,
+  "centre": [
+   48.22771,
+   -4.50267
+  ]
+ },
+ "Le Gurp": {
+  "centre": [
+   45.43486,
+   -1.15285
+  ],
+  "cap": 285
+ },
+ "Hourtin": {
+  "centre": [
+   45.2234,
+   -1.17219
+  ],
+  "cap": 275
+ },
+ "Le Porge": {
+  "centre": [
+   44.88704,
+   -1.219276
+  ],
+  "cap": 275
+ },
+ "La Jenny": {
+  "centre": [
+   44.83478,
+   -1.22818
+  ],
+  "cap": 280
+ },
+ "Le Grand Crohot": {
+  "centre": [
+   44.79522,
+   -1.235529
+  ],
+  "cap": 280
+ },
+ "Le Truc Vert": {
+  "centre": [
+   44.71496,
+   -1.251389
+  ],
+  "cap": 275
+ },
+ "La Salie": {
+  "centre": [
+   44.51912,
+   -1.25483
+  ],
+  "cap": 255
+ },
+ "Vielle-Saint-Girons": {
+  "centre": [
+   43.95304,
+   -1.36614
+  ],
+  "cap": 280
+ },
+ "Moliets": {
+  "centre": [
+   43.85458,
+   -1.39603
+  ],
+  "cap": 285
+ },
+ "Messanges": {
+  "centre": [
+   43.81676,
+   -1.406554
+  ],
+  "cap": 280
+ },
+ "Capbreton": {
+  "centre": [
+   43.64267,
+   -1.44735
+  ],
+  "cap": 285
+ },
+ "Seignosse": {
+  "centre": [
+   43.69789,
+   -1.43988
+  ],
+  "cap": 275
+ },
+ "Anglet": {
+  "centre": [
+   43.50512,
+   -1.5399
+  ],
+  "cap": 300
+ },
+ "Guéthary": {
+  "centre": [
+   43.42647,
+   -1.6097
+  ],
+  "cap": 325
+ },
+ "Saint-Jean-de-Luz": {
+  "centre": [
+   43.40839,
+   -1.63953
+  ],
+  "cap": 325
+ },
+ "Hendaye": {
+  "centre": [
+   43.37439,
+   -1.773582
+  ],
+  "cap": 350
+ },
+ "La Tranche-sur-Mer": {
+  "centre": [
+   46.339906,
+   -1.4382
+  ],
+  "cap": 165
+ },
+ "Quiberon": {
+  "centre": [
+   47.51804,
+   -3.153367
+  ],
+  "cap": 260
+ },
+ "Le Verdon": {
+  "centre": [
+   45.54821,
+   -1.09811
+  ],
+  "cap": 275
+ },
+ "Soulac": {
+  "cap": 300,
+  "centre": [
+   45.514,
+   -1.13
+  ]
+ }
+}

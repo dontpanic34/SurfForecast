@@ -62,7 +62,7 @@ private fun dec(v: Double): String = formatDecimal(v, 1).replace('.', ',')
 @Composable
 fun SwellAtShoreLine(spotName: String, hour: HourlyUiModel, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val result = SwellAtShoreCalc.compute(hour.waveHeight, hour.wavePeriod, ShoreSettings.typeFor(spotName))
+    val result = SwellAtShoreCalc.compute(hour.waveHeight, hour.wavePeriod, ShoreSettings.typeFor(spotName), hour.shoreHeight)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -98,7 +98,7 @@ fun SwellAtShoreSheet(spotName: String, hour: HourlyUiModel, onDismiss: () -> Un
 
     val hs = if (manual) manualHs else hour.waveHeight
     val t = if (manual) manualT else hour.wavePeriod
-    val r = SwellAtShoreCalc.compute(hs, t, type)
+    val r = SwellAtShoreCalc.compute(hs, t, type, if (manual) null else hour.shoreHeight)
     val hourLabel = "${hour.rawTime.hour} h"
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -153,12 +153,12 @@ fun SwellAtShoreSheet(spotName: String, hour: HourlyUiModel, onDismiss: () -> Un
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Pill(
-                            if (manual) "À la main · ${dec(hs)} m · ${t.roundToInt()} s" else "$hourLabel · ${dec(hs)} m · ${t.roundToInt()} s",
+                            if (manual) "À la main · ${dec(hs)} m · ${t.roundToInt()} s" else "$hourLabel · " + (if (hour.shoreHeight != null) tr("large") + " " else "") + "${dec(hs)} m · ${t.roundToInt()} s",
                             selected = false
                         ) {}
                         Spacer(Modifier.weight(1f))
                         Box {
-                            Pill("${type.label} ▾", selected = false) { typeMenu = true }
+                            Pill(type.label, selected = false, chevron = true) { typeMenu = true }
                             DropdownMenu(expanded = typeMenu, onDismissRequest = { typeMenu = false }) {
                                 ShoreType.entries.forEach { option ->
                                     DropdownMenuItem(
@@ -279,17 +279,17 @@ private fun ShoreInfo() {
 }
 
 @Composable
-private fun Pill(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun Pill(text: String, selected: Boolean, modifier: Modifier = Modifier, chevron: Boolean = false, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(
         modifier = modifier.clip(RoundedCornerShape(50)).clickable(onClick = onClick),
         color = if (selected) colors.primaryContainer else colors.surface
     ) {
-        Text(
-            text, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, textAlign = TextAlign.Center,
-            color = if (selected) colors.onPrimaryContainer else colors.onSurface,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
-        )
+        val couleur = if (selected) colors.onPrimaryContainer else colors.onSurface
+        Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)) {
+            Text(text, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, textAlign = TextAlign.Center, color = couleur)
+            if (chevron) ChevronTrait(SettingsIcons.ChevronDown, couleur, 14.dp)
+        }
     }
 }
 

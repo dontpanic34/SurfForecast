@@ -8,7 +8,14 @@ import kotlinx.datetime.LocalTime
 // java.time remplacé par kotlinx-datetime pour compiler aussi sur iOS.
 
 /** La prévision d'un modèle pour une heure : hauteur (m) ou vent (km/h) dans [value], période (s) et direction (°, NaN = inconnue). */
-data class ModelVoice(val label: String, val value: Double, val period: Double = 0.0, val direction: Float = Float.NaN)
+data class ModelVoice(
+    val label: String, val value: Double, val period: Double = 0.0, val direction: Float = Float.NaN,
+    // Vagues seulement : la mer totale de ce modèle, et la taille au bord qu'elle donne au spot (null = spot sans part sûre).
+    val sea: SeaState? = null, val shore: Double? = null
+) {
+    /** Le chiffre montré : au bord quand on le connaît. */
+    val shown: Double get() = shore ?: value
+}
 
 data class HourlyUiModel(
     val timeFormatted: String,
@@ -53,7 +60,12 @@ data class HourlyUiModel(
     val windMaxKmh: Int = 0,
     // Ce que dit chaque modèle pour cette heure (pour la feuille « Modèles partagés ») ; vide = un seul modèle.
     val waveVoices: List<ModelVoice> = emptyList(),
-    val windVoiceList: List<ModelVoice> = emptyList()
+    val windVoiceList: List<ModelVoice> = emptyList(),
+    // La mer totale des modèles : ce qu'il faut pour la taille au bord ([ShoreSize]) ; null = inconnue.
+    val sea: SeaState? = null,
+    // La taille des séries au bord (m) ; null = spot sans part sûre, on montre alors la houle du large.
+    val shoreHeight: Double? = null,
+    val shoreDike: Boolean = false
 )
 
 data class DailyTideInfo(
@@ -134,6 +146,18 @@ enum class WaveModel(
         resolution = "16 km",
         description = "Le modèle de vagues américain, celui de Windguru : il voit loin, mais surestime souvent la période près de nos côtes."
     ),
+    GFS_WAVE_25(
+        apiParam = "ncep_gfswave025",
+        displayName = "NOAA GFS Wave 25 km (WaveWatch III)",
+        resolution = "25 km",
+        description = "Le même modèle américain à sa maille large, celui d'Allosurf."
+    ),
+    GEFS_WAVE(
+        apiParam = "ncep_gefswave025",
+        displayName = "NOAA GEFS Wave",
+        resolution = "25 km",
+        description = "La moyenne de 31 calculs du modèle américain, lue dans un fichier commun (voir GefsFile)."
+    ),
     // Les deux modèles du service météo allemand : affichés dans la fenêtre « Modèles », pas comptés dans le consensus.
     DWD_EWAM(
         apiParam = "dwd_ewam",
@@ -146,7 +170,10 @@ enum class WaveModel(
         displayName = "DWD GWAM",
         resolution = "25 km",
         description = "Le modèle de vagues mondial du service météo allemand, 7 jours."
-    )
+    );
+
+    /** La famille GFS Wave donne des périodes de pic là où les autres donnent des moyennes. */
+    val givesPeakPeriods: Boolean get() = this == GFS_WAVE || this == GFS_WAVE_25
 }
 
 data class ForecastEngineConfig(
@@ -155,8 +182,25 @@ data class ForecastEngineConfig(
     val longTermWeather: WeatherModel = WeatherModel.ECMWF_IFS,
     val longTermWave: WaveModel = WaveModel.ECMWF_WAM,
     // Consensus des trois modèles de vagues (Auto) : hauteur et période d'un même calcul, au lieu d'un modèle choisi.
-    val consensus: Boolean = true
-)
+    val consensus: Boolean = true,
+    // Le site que le surfeur consulte d'habitude (réglage « Modèle ») : ses modèles remplacent Auto là où ils ont des valeurs. null = Auto.
+    val site: ForecastSite? = null,
+    // « Perso » (page Modèles) : un modèle de houle et un de vent, branchés comme ceux d'un site. Jamais avec [site].
+    val perso: PersoModels? = null
+) {
+    /** Les modèles qui passent devant Auto (site ou Perso) ; null : Auto seul. */
+    val ownWaves: List<WaveModel>? get() = site?.waves ?: perso?.let { listOf(it.wave) }
+    val ownWinds: List<WindSource>? get() = site?.winds ?: perso?.wind?.sources
+}
+
+/** Le vent choisi en « Perso » : Météo-France (AROME puis ARPEGE), européen ou américain. */
+enum class PersoWind(val sources: List<WindSource>) {
+    METEO_FRANCE(listOf(WindSource.AROME, WindSource.ARPEGE)),
+    ECMWF(listOf(WindSource.ECMWF_9KM)),
+    GFS(listOf(WindSource.GFS))
+}
+
+data class PersoModels(val wave: WaveModel = WaveModel.MFWAM, val wind: PersoWind = PersoWind.METEO_FRANCE)
 
 /** Un vent passé : vitesse et rafales (km/h) et direction. */
 data class WindSample(val speedKmh: Int, val gustKmh: Int, val direction: String)
@@ -165,7 +209,14 @@ data class WindSample(val speedKmh: Int, val gustKmh: Int, val direction: String
  * Poids des trois modèles de vagues (MF-WAM, ECMWF Wave, GFS Wave) dans le consensus, selon l'échéance en heures depuis
  * le début du jour : jusqu'à 36 h, MF-WAM et ECMWF à parts égales et GFS Wave à zéro ; dès 60 h, GFS Wave pour un sixième et les deux autres à parts égales ; fondu entre les deux.
  */
-internal fun waveConsensusWeights(leadHours: Double): DoubleArray {
+internal fun waveConsensusWeights(leadHours: Double, brittany: Boolean = false): DoubleArray {
+    // Bretagne : MF-WAM seul jusqu'à J+3 inclus, puis fondu d'un jour vers la moyenne ordinaire. Mesuré aux bouées de
+    // décembre 2025 à décembre 2026 (bilan-modeles.md sur la branche data).
+    if (brittany && leadHours < 120.0) {
+        val back = ((leadHours - 96.0) / 24.0).coerceIn(0.0, 1.0)
+        val usual = waveConsensusWeights(leadHours)
+        return DoubleArray(3) { (if (it == 0) 1.0 - back else 0.0) + back * usual[it] }
+    }
     val fade = ((leadHours - 36.0) / 24.0).coerceIn(0.0, 1.0)
     // GFS Wave compte pour un sixième au plus (un tiers avant le 14 novembre) : il sous-estime de 0,15 m face aux bouées.
     val gfs = fade / 6.0
@@ -173,8 +224,14 @@ internal fun waveConsensusWeights(leadHours: Double): DoubleArray {
     return doubleArrayOf(fine, fine, gfs)
 }
 
+/** Côtes de Bretagne, de l'estuaire de la Loire à la baie du Mont-Saint-Michel (Vendée et Normandie exclues). */
+internal fun isBrittanyCoast(lat: Double, lon: Double): Boolean =
+    lat in 47.2..48.9 && lon in -5.5..-1.4 && !(lat > 48.65 && lon > -1.9)
+
 /** Ce qu'un modèle de vagues annonce pour un moment : hauteur (m) et période (s). */
-data class PreviewWave(val height: Double, val period: Double)
+data class PreviewWave(val height: Double, val period: Double, val sea: SeaState? = null, val shore: Double? = null) {
+    val shown: Double get() = shore ?: height
+}
 
 /** Ce qu'un modèle de vent et de météo annonce pour un moment. */
 data class PreviewWind(val speedKmh: Int, val directionDeg: Int?, val temperature: Int?, val cloudCover: Int?, val rainMm: Double?)

@@ -29,19 +29,6 @@ class SurfWebcamHelperTest {
     }
 
     @Test
-    fun braveOptionBuildsAnIntentWithTheRelayAsFallback() {
-        // Caméra GoSurf de Lacanau (le spot a aussi un lecteur Viewsurf depuis le 13 novembre, ouvert sans relais).
-        val cam = SurfWebcamHelper.getCamerasForSpot("Lacanau").cameras.first { "gosurf.fr" in it.pageUrl }
-        SkyGraphSettings.camBrave = true
-        try {
-            val url = SurfWebcamHelper.liveCamUrl("Lacanau", cam)
-            kotlin.test.assertTrue(url.startsWith("intent://surflog.fr/api/cam?"))
-            kotlin.test.assertTrue(url.contains("package=com.brave.browser"))
-            kotlin.test.assertTrue(url.contains("S.browser_fallback_url=https%3A%2F%2Fsurflog.fr%2Fapi%2Fcam"))
-        } finally { SkyGraphSettings.camBrave = false }
-    }
-
-    @Test
     fun accentsAreEncodedAsUtf8() {
         assertEquals(
             "https://duckduckgo.com/?q=%21ducky%20webcam%20gosurf%20Gu%C3%A9thary",
@@ -103,5 +90,54 @@ class SurfWebcamHelperTest {
     @Test
     fun medocAtlantiqueIsGone() {
         kotlin.test.assertTrue(SurfWebcamHelper.allSpotsWithCameras.flatMap { it.cameras }.none { "medoc" in it.pageUrl })
+    }
+
+    @Test
+    fun adsAreBlockedButNotTheWebcams() {
+        kotlin.test.assertTrue(SurfWebcamHelper.isAdUrl("https://static.admysports.com/hb/site/gosurf/hb_gosurf.js"))
+        kotlin.test.assertTrue(SurfWebcamHelper.isAdUrl("https://securepubads.g.doubleclick.net/tag/js/gpt.js"))
+        kotlin.test.assertFalse(SurfWebcamHelper.isAdUrl("https://gosurf.fr/page?u=doubleclick.net"))
+        for (c in SurfWebcamHelper.allSpotsWithCameras.flatMap { it.cameras }) kotlin.test.assertFalse(SurfWebcamHelper.isAdUrl(c.pageUrl))
+    }
+
+    @Test
+    fun viewsurfComesFirstAndGoSurfOnlyWhenItFails() {
+        val all = SurfWebcamHelper.getCamerasForSpot("Montalivet").cameras
+        assertEquals(listOf("Montalivet"), SurfWebcamHelper.visibleCameras(all).map { it.camName })
+        val broken = setOf(all.first().pageUrl)
+        assertEquals(listOf("Plage Centrale (GoSurf)"), SurfWebcamHelper.visibleCameras(all, broken).map { it.camName })
+        // Sans caméra Viewsurf : GoSurf. Sans secours GoSurf : Viewsurf reste.
+        assertEquals("GoSurf", SurfWebcamHelper.visibleCameras(SurfWebcamHelper.getCamerasForSpot("Contis").cameras).single().sourceName)
+        val tranche = SurfWebcamHelper.getCamerasForSpot("La Tranche-sur-Mer").cameras
+        assertEquals(tranche, SurfWebcamHelper.visibleCameras(tranche, setOf(tranche.single().pageUrl)))
+    }
+
+    @Test
+    fun staleOrMissingViewsurfViewIsBroken() {
+        val url = "https://pv.viewsurf.com/1704/x?i=NjU5Njp1bmRlZmluZWQ"
+        val html = """playerOptions "maintenance": { "active": false }, "id": "6596", "default": true, "date": "2027-01-01T13:00:11+01:00" """
+        val filmed = SurfWebcamHelper.isoMinutes("2027-01-01T12:00:00Z")!!
+        assertEquals(29_979_360L, SurfWebcamHelper.isoMinutes("2027-01-01T00:00:00Z"))
+        kotlin.test.assertFalse(SurfWebcamHelper.isViewsurfBroken(html, url, filmed + 60))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken(html, url, filmed + 25 * 60))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken(html.replace("\"active\": false", "\"active\": true"), url, filmed))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken(html.replace("6596", "1111"), url, filmed))
+        kotlin.test.assertTrue(SurfWebcamHelper.isViewsurfBroken("<html>404</html>", url, filmed))
+    }
+
+    @Test
+    fun slideHintOnlyWhenSlidingWorks() {
+        kotlin.test.assertTrue(CamWaves.canSlide("direct", "0.500"))
+        kotlin.test.assertFalse(CamWaves.canSlide("direct", ""))
+        kotlin.test.assertFalse(CamWaves.canSlide("cherche", "0.500"))
+        kotlin.test.assertFalse(CamWaves.canSlide("perdu", "0.500"))
+    }
+
+    @Test
+    fun playerStateReadsPositionAndDelay() {
+        assertEquals("0:12 / 1:00", CamState.parse("0;0;12.0;60.0;0")!!.label)
+        assertEquals("−24 s", CamState.parse("1;0;80.0;110.0;24")!!.label)
+        kotlin.test.assertFalse(CamState.parse("1;0;110.0;110.0;0")!!.rewound)
+        assertEquals(null, CamState.parse(""))
     }
 }

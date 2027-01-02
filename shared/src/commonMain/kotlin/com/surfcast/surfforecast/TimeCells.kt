@@ -20,12 +20,15 @@ const val DAY_MARGIN_HOURS = 2
 /**
  * Découpe les heures d'un jour en cases : heure par heure de (lever − 2 h) à (coucher + 2 h), le reste (la nuit) par blocs de
  * [NIGHT_BLOCK_HOURS] heures. Sans lever ni coucher connus, tout reste heure par heure.
+ * [tight] (page Jour en 3D) : la nuit commence une demi-heure avant le lever et après le coucher, la journée a donc plus de place.
  */
-fun buildTimeCells(hours: List<HourlyUiModel>, sun: DailySunInfo?): List<TimeCell> {
+fun buildTimeCells(hours: List<HourlyUiModel>, sun: DailySunInfo?, tight: Boolean = false): List<TimeCell> {
     if (hours.isEmpty()) return emptyList()
     if (sun == null) return hours.indices.map { TimeCell(it, it, false) }
-    val lowHour = floor(sun.sunrise.hour + sun.sunrise.minute / 60.0).toInt() - DAY_MARGIN_HOURS
-    val highHour = ceil(sun.sunset.hour + sun.sunset.minute / 60.0).toInt() + DAY_MARGIN_HOURS
+    val rise = sun.sunrise.hour + sun.sunrise.minute / 60.0
+    val set = sun.sunset.hour + sun.sunset.minute / 60.0
+    val lowHour = if (tight) floor(rise - 0.5).toInt() else floor(rise).toInt() - DAY_MARGIN_HOURS
+    val highHour = if (tight) floor(set + 0.5).toInt() else ceil(set).toInt() + DAY_MARGIN_HOURS
     val cells = ArrayList<TimeCell>()
     var i = 0
     // La nuit d'avant le lever.
@@ -65,6 +68,20 @@ fun timeFraction(cells: List<TimeCell>, hours: List<HourlyUiModel>, hour: Double
     val end = hours[c.last].rawTime.hour + 1.0
     val inside = ((hour - start) / (end - start)).coerceIn(0.0, 1.0)
     return ((k + inside) / cells.size).toFloat()
+}
+
+/**
+ * Comme [timeFraction], mais chaque heure ronde est au milieu de sa case, comme le curseur : « 9 h » va de 8 h 30 à
+ * 9 h 30. Pour le lever et le coucher du soleil sur la bande des heures de la vue Nouveau.
+ */
+fun midFraction(cells: List<TimeCell>, hours: List<HourlyUiModel>, hour: Double): Float {
+    if (cells.isEmpty() || hours.isEmpty()) return 0f
+    val nearest = floor(hour + 0.5).toInt()
+    val i = hours.indexOfLast { it.rawTime.hour <= nearest }.coerceAtLeast(0)
+    val k = cellIndexOf(cells, i)
+    val c = cells[k]
+    val inside = (i - c.first + 0.5 + (hour - hours[i].rawTime.hour)) / c.size
+    return ((k + inside.coerceIn(0.0, 1.0)) / cells.size).toFloat()
 }
 
 /** La cellule de l'heure actuelle si les heures affichées sont celles d'aujourd'hui, sinon null (pour le petit point « maintenant »). */

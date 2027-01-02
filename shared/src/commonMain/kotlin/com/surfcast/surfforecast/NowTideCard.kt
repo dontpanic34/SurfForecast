@@ -67,7 +67,6 @@ fun NowTideCard(
     pickedHour: HourlyUiModel? = null,
     onPickHour: ((HourlyUiModel) -> Unit)? = null,
     onRefresh: (() -> Unit)? = null,
-    boardOfDay: String? = null,
     // « + Session » : ouvre la saisie d'une session du journal (null = pas de bouton).
     onAddSession: (() -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -85,11 +84,20 @@ fun NowTideCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(colors.surface)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+            .padding(horizontal = 10.dp, vertical = if (SkyGraphSettings.simpleView) 5.dp else 8.dp),
+        verticalArrangement = Arrangement.spacedBy(if (SkyGraphSettings.simpleView) 2.dp else 4.dp)
     ) {
         if (timeHours.isNotEmpty() && pickedHour != null && onPickHour != null) {
             TimeRuler(hours = timeHours, sun = timeSun, selected = pickedHour, onHourSelected = onPickHour)
+        }
+        if (SkyGraphSettings.simpleView) {
+            // Simple (maquette simple-onglets) : la barre des heures et la phrase seule, en entier sur deux lignes au plus.
+            val phrase = (if (isNight) nightText else null) ?: dawnText ?: rating?.why
+            if (!phrase.isNullOrBlank()) Text(
+                (if (isNight) "🌙 " else "") + phrase, fontSize = 12.sp, color = colors.onSurface.copy(alpha = 0.8f), maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, lineHeight = 15.sp
+            )
+            return@Column
         }
         // La nuit, l'encart est plié par défaut (la phrase du matin) ; le déplier ne change pas le réglage du jour (nowOpen).
         val nightMode = isNight && nightText != null
@@ -134,8 +142,41 @@ fun NowTideCard(
         if (dawnText != null && !(isNight && nightText != null)) Text(dawnText, fontSize = 13.sp, color = colors.onSurface.copy(alpha = 0.85f), modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
         val next = nextTide(hourlyModel.rawTime.time, tideInfo)
         val coef = tideInfo?.coefficient
+        if (SkyGraphSettings.simpleView) {
+            // Affichage Simple (maquette bandeau-compact.html) : trois cases sans titre, la mesure en direct écrite dans la case
+            // avec sa source ; toucher la case donne le détail de la bouée ou de la station.
+            var detail by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+            val unitSym = SurfUnitsHelper.getWindUnitSymbol(windUnit)
+            fun hm(t: kotlinx.datetime.LocalDateTime) = "${t.hour} h ${t.minute.toString().padStart(2, '0')}"
+            val buoyLive = buoy?.let { b -> tr("bouée") + " " + formatDecimal(b.significantHeight, 1).replace('.', ',') + " m" + (b.period?.let { " · ${it.roundToInt()} s" }.orEmpty()) }
+            val windLive = observed?.let { o -> tr("station") + " " + SurfUnitsHelper.formatWindValue(o.windKmh, windUnit) + " $unitSym" + (o.directionDeg?.let { " " + SurfUnitsHelper.formatCardinalFr(getCardinalDirection(it.toDouble())) }.orEmpty()) }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                NowTile("", "${formatDecimal(hourlyModel.shownHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f), live = buoyLive,
+                    onClick = if (buoy != null) ({ detail = if (detail == 1) 0 else 1 }) else null)
+                NowTile("", "$speed $unit $dirFr", Modifier.weight(1f), live = windLive,
+                    onClick = if (observed != null) ({ detail = if (detail == 2) 0 else 2 }) else null)
+                if (coef != null || next != null) {
+                    NowTile("", (if (next != null) (if (next.first) "▲ " else "▼ ") + next.second.replace(" h ", ":") else ""), Modifier.weight(1f), coef = coef)
+                }
+            }
+            val line = when {
+                detail == 1 && buoy != null -> {
+                    val t = buoy.timeUtc.toInstant(kotlinx.datetime.TimeZone.UTC).toLocalDateTime(kotlinx.datetime.TimeZone.currentSystemDefault())
+                    "${buoy.buoy.name}, à ${buoy.distanceKm} km · mesuré à ${hm(t)}"
+                }
+                detail == 2 && observed != null -> {
+                    val t = observed.timeUtc.toInstant(kotlinx.datetime.TimeZone.UTC).toLocalDateTime(kotlinx.datetime.TimeZone.currentSystemDefault())
+                    val gust = observed.gustKmh?.takeIf { it > observed.windKmh }?.let { " · rafales ${SurfUnitsHelper.formatWindValue(it, windUnit)} $unitSym" }.orEmpty()
+                    "${niceStationName(observed.stationName)}, à ${observed.distanceKm.roundToInt()} km$gust · mesuré à ${hm(t)}"
+                }
+                else -> null
+            }
+            if (line != null) Text(line, fontSize = 11.sp, color = colors.onSurfaceVariant)
+            return@Column
+        }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            NowTile(tr("Houle"), "${formatDecimal(hourlyModel.waveHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f))
+            NowTile(tr(if (hourlyModel.shoreHeight != null) "Au bord" else "Houle"), "${formatDecimal(hourlyModel.shownHeight, 1).replace('.', ',')} m · ${hourlyModel.wavePeriod.toInt()} s", Modifier.weight(1f),
+                sub = if (hourlyModel.shoreHeight != null) tr("Large") + " ${formatDecimal(hourlyModel.waveHeight, 1).replace('.', ',')} m" else null)
             NowTile(tr("Vent"), "$speed $unit $dirFr", Modifier.weight(1f))
             if (coef != null || next != null) {
                 NowTile(tr("Marée"), (if (next != null) (if (next.first) "▲ " else "▼ ") + next.second.replace(" h ", ":") else ""), Modifier.weight(1f), coef = coef)
@@ -171,12 +212,13 @@ internal fun cardinalWordFr(c: String): String {
 
 /** Une tuile de « Maintenant » : un titre discret et la donnée sur une seule ligne (pour la marée : point de couleur et coefficient, puis la prochaine marée). */
 @Composable
-private fun NowTile(title: String, value: String, modifier: Modifier = Modifier, coef: Int? = null) {
+private fun NowTile(title: String, value: String, modifier: Modifier = Modifier, coef: Int? = null, live: String? = null, sub: String? = null, onClick: (() -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     Column(
-        modifier = modifier.clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant.copy(alpha = 0.6f)).padding(horizontal = 8.dp, vertical = 4.dp)
+        modifier = modifier.clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant.copy(alpha = 0.6f))
+            .let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(horizontal = 8.dp, vertical = if (title.isEmpty()) 3.dp else 4.dp)
     ) {
-        Text(title, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSurface.copy(alpha = 0.55f), maxLines = 1)
+        if (title.isNotEmpty()) Text(title, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSurface.copy(alpha = 0.55f), maxLines = 1)
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (coef != null) {
                 val dot = when { coef < 55 -> AppColors.WindLow; coef <= 80 -> AppColors.WindMid; else -> AppColors.WindHigh }
@@ -185,6 +227,10 @@ private fun NowTile(title: String, value: String, modifier: Modifier = Modifier,
             }
             Text(value, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = colors.onSurface, maxLines = 1)
         }
+        // La taille au large, en petit sous la taille au bord (page de la vue seulement).
+        if (sub != null) Text(sub, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = colors.onSurface.copy(alpha = 0.55f), maxLines = 1, softWrap = false)
+        // La mesure en direct, en vert, avec sa source (« bouée … », « station … »).
+        if (live != null) Text(live, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3FCB7E), maxLines = 1, softWrap = false)
     }
 }
 

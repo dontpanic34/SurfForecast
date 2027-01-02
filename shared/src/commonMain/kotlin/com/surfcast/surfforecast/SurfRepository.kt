@@ -85,6 +85,15 @@ data class MareeExtremaResponse(
 private const val AROME_HD_MODEL = "meteofrance_arome_france_hd"
 private const val GFS_MODEL = "gfs_seamless"
 
+/** Les modèles de vagues demandés en Auto : les trois du consensus, puis les deux seulement montrés. */
+private val CONSENSUS_BLOCKS = listOf(WaveModel.MFWAM, WaveModel.ECMWF_WAM, WaveModel.GFS_WAVE, WaveModel.DWD_EWAM, WaveModel.DWD_GWAM)
+
+/** Les cinq modèles de vent de l'écran principal, pour les relevés de la carte et de « Où surfer ? ». */
+private val SCAN_WIND_MODELS = listOf(
+    "ECMWF" to WeatherModel.ECMWF_IFS.apiParam, "GFS" to GFS_MODEL, "AROME HD" to AROME_HD_MODEL,
+    "AROME" to WeatherModel.AROME.apiParam, "ARPEGE" to WeatherModel.ARPEGE.apiParam
+)
+
 /** Relais Cloudflare des marées (functions/api/maree) : jeton côté serveur + cache. Repli : appel direct. */
 const val MAREE_RELAY_BASE = "https://surflog.fr/api/maree"
 
@@ -92,7 +101,11 @@ const val MAREE_RELAY_BASE = "https://surflog.fr/api/maree"
 const val WIND_SOURCE_MISSING = "manquant"
 
 /** Rapport approximatif période de pic / période moyenne d'une houle (spectre type). */
-private const val MEAN_TO_PEAK_PERIOD = 1.2
+internal const val MEAN_TO_PEAK_PERIOD = 1.2
+
+/** Ce qu'un relevé demande à chaque modèle de vagues. */
+private const val SCAN_WAVE_VARIABLES = "wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction," +
+    "wave_peak_period,wind_wave_height,wind_wave_period,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction"
 
 /** Nombre de points par appel Open-Meteo pour « Où surfer ? ». */
 private const val SCAN_BATCH = 25
@@ -227,8 +240,33 @@ class SurfRepository(
         val periodMins: List<Double> = emptyList(),
         val periodMaxs: List<Double> = emptyList(),
         // Ce que dit chaque modèle pour chaque heure (consensus) ; vide hors consensus.
-        val voices: List<List<ModelVoice>> = emptyList()
-    )
+        val voices: List<List<ModelVoice>> = emptyList(),
+        // La mer totale (hauteur, période moyenne, direction) par heure, pour la taille au bord.
+        val sea: List<SeaState?> = emptyList(),
+        // Part de mer totale déjà mise dans la hauteur (voir [totalSeaShare]) : 0 = houle seule.
+        val totalShares: List<Double> = emptyList(),
+        // « wave_period » tel que reçu : la période de référence quand le modèle est choisi à la main.
+        val rawPeriods: List<Double> = emptyList()
+    ) {
+        /** Décalage (s) entre l'heure du spot et l'heure universelle, quand la réponse le donne. */
+        var utcOffsetS: Int = 0
+
+        /** Les heures où ce modèle voit des vagues, pour les sites qui l'affichent seul. */
+        fun siteSeas(model: WaveModel): Map<LocalDateTime, SiteSea> {
+            // ECMWF ne donne que la mer totale : ni clapot, ni houle secondaire.
+            val split = model != WaveModel.ECMWF_WAM
+            return buildMap {
+                for (i in times.indices) {
+                    if (waveHeights[i] <= 0.0 || wavePeriods[i] <= 0.0) continue
+                    put(times[i], SiteSea(
+                        OffshoreSwell(waveHeights[i], wavePeriods[i], waveDirections[i]), sea[i],
+                        if (split) OffshoreSwell(windWaveHeights[i], windWavePeriods[i], windWaveDirections[i]) else null,
+                        OffshoreSwell(secHeights[i], secPeriods[i], secDirections[i])
+                    ))
+                }
+            }
+        }
+    }
 
     private class RawWeatherHourly(
         val times: List<LocalDateTime>,
@@ -246,29 +284,40 @@ class SurfRepository(
     )
 
     private suspend fun fetchMarineBlock(lat: Double, lon: Double, waveModel: WaveModel, days: Int, essential: Boolean = true): RawMarineHourly {
+        // Près de la terre, GFS Wave se lit un peu au large (voir [seaPointFor]).
+        val (seaLat, seaLon) = seaPointFor(waveModel, lat, lon) ?: (lat to lon)
         val url = "https://marine-api.open-meteo.com/v1/marine?" +
-            "latitude=$lat&longitude=$lon" +
+            "latitude=$seaLat&longitude=$seaLon" +
             "&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction,swell_wave_peak_period,wave_peak_period,wind_wave_height,wind_wave_direction,wind_wave_peak_period,wind_wave_period,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
             "&models=${waveModel.apiParam}" +
             "&forecast_days=$days" +
             "&timezone=auto"
 
-        val hourly = httpGet(url, essential).getValue("hourly").jsonObject
-        val timeArr = hourly.getValue("time").jsonArray
-        val meanToPeak = if (waveModel == WaveModel.GFS_WAVE) 1.0 else MEAN_TO_PEAK_PERIOD
+        val root = httpGet(url, essential)
+        return parseMarine(root.getValue("hourly").jsonObject, waveModel).also { it.utcOffsetS = root.utcOffset() }
+    }
 
-        val swellHArr = hourly.optArray("swell_wave_height")
-        val swellPArr = hourly.optArray("swell_wave_period")
-        val swellPeakArr = hourly.optArray("swell_wave_peak_period")
-        val totalPeakArr = hourly.optArray("wave_peak_period")
-        val windPeakArr = hourly.optArray("wind_wave_peak_period")
-        val windMeanPArr = hourly.optArray("wind_wave_period")
-        val swellDArr = hourly.optArray("swell_wave_direction")
-        val windWaveHArr = hourly.optArray("wind_wave_height")
-        val windWaveDArr = hourly.optArray("wind_wave_direction")
-        val waveHeightArr = hourly.getValue("wave_height").jsonArray
-        val wavePeriodArr = hourly.getValue("wave_period").jsonArray
-        val waveDirArr = hourly.getValue("wave_direction").jsonArray
+    /**
+     * Le bloc « hourly » d'un modèle de vagues. [suffix] : quand un même appel demande plusieurs modèles, Open-Meteo ajoute
+     * « _modèle » à chaque nom de variable.
+     */
+    private fun parseMarine(hourly: JsonObject, waveModel: WaveModel, suffix: String = ""): RawMarineHourly {
+        fun column(name: String) = hourly.optArray(name + suffix)
+        val timeArr = hourly.getValue("time").jsonArray
+        val meanToPeak = if (waveModel.givesPeakPeriods) 1.0 else MEAN_TO_PEAK_PERIOD
+
+        val swellHArr = column("swell_wave_height")
+        val swellPArr = column("swell_wave_period")
+        val swellPeakArr = column("swell_wave_peak_period")
+        val totalPeakArr = column("wave_peak_period")
+        val windPeakArr = column("wind_wave_peak_period")
+        val windMeanPArr = column("wind_wave_period")
+        val swellDArr = column("swell_wave_direction")
+        val windWaveHArr = column("wind_wave_height")
+        val windWaveDArr = column("wind_wave_direction")
+        val waveHeightArr = hourly.getValue("wave_height$suffix").jsonArray
+        val wavePeriodArr = hourly.getValue("wave_period$suffix").jsonArray
+        val waveDirArr = hourly.getValue("wave_direction$suffix").jsonArray
 
         val times = mutableListOf<LocalDateTime>()
         val waveHeights = mutableListOf<Double>()
@@ -277,16 +326,18 @@ class SurfRepository(
         val windWaveHeights = mutableListOf<Double>()
         val windWavePeriods = mutableListOf<Double>()
         val windWaveDirs = mutableListOf<Float>()
-        val secHArr = hourly.optArray("secondary_swell_wave_height")
-        val secPArr = hourly.optArray("secondary_swell_wave_period")
-        val secDArr = hourly.optArray("secondary_swell_wave_direction")
+        val secHArr = column("secondary_swell_wave_height")
+        val secPArr = column("secondary_swell_wave_period")
+        val secDArr = column("secondary_swell_wave_direction")
         val secHeights = mutableListOf<Double>()
         val secPeriods = mutableListOf<Double>()
         val secDirs = mutableListOf<Float>()
+        val sea = mutableListOf<SeaState?>()
+        val totalShares = mutableListOf<Double>()
 
         for (i in timeArr.indices) {
-            secHeights.add(secHArr.doubleAt(i) ?: 0.0)
-            secPeriods.add(secPArr.doubleAt(i) ?: 0.0)
+            // Moyenne comme celle de la houle principale : même conversion en période de pic.
+            secPeriods.add((secPArr.doubleAt(i) ?: 0.0) * meanToPeak)
             secDirs.add(secDArr.doubleAt(i)?.toFloat() ?: 0f)
             times.add(LocalDateTime.parse(timeArr[i].jsonPrimitive.content))
 
@@ -315,15 +366,30 @@ class SurfRepository(
                 !swellP.isNaN() && swellP > 0.0 -> swellP * meanToPeak
                 else -> totalP * meanToPeak
             }
-            val finalD = if (!swellD.isNaN()) swellD else totalD
+            // GFS Wave écrit 0 m, 0 s et 0° quand il ne voit pas de houle : ce 0° n'est pas un plein nord.
+            val noSwell = swellH == 0.0 && swellP == 0.0
+            val finalD = if (!swellD.isNaN() && !noSwell) swellD else totalD
 
-            waveHeights.add(finalH)
-            wavePeriods.add(finalP)
-            waveDirs.add(finalD)
+            // GFS Wave donne une période de pic là où les autres donnent la moyenne.
+            val meanP = if (waveModel.givesPeakPeriods) totalP / MEAN_TO_PEAK_PERIOD else totalP
+            sea.add(if (totalH > 0.0 && meanP > 0.0) SeaState(totalH, meanP, totalD) else null)
+            // Tempête : la houle seule s'effondre, on montre la mer totale (voir [totalSeaShare]).
+            val windMeanP = windMeanPArr.doubleAt(i) ?: Double.NaN
+            val share = if (totalP > 0.0) totalSeaShare(
+                swellH, totalH, windWaveHArr.doubleAt(i) ?: 0.0,
+                if (waveModel.givesPeakPeriods) windMeanP / MEAN_TO_PEAK_PERIOD else windMeanP
+            ) else 0.0
+            val totalPeriod = if (!totalPeak.isNaN() && totalPeak > 0.0) totalPeak else totalP * meanToPeak
+            val offshore = blendWithTotalSea(OffshoreSwell(finalH, finalP, finalD), OffshoreSwell(totalH, totalPeriod, totalD), share)
+            totalShares.add(share)
+            waveHeights.add(offshore.height)
+            wavePeriods.add(offshore.period)
+            waveDirs.add(offshore.direction)
+            // La houle secondaire est déjà dans la mer totale : on ne la compte pas deux fois.
+            secHeights.add((secHArr.doubleAt(i) ?: 0.0) * (1.0 - share))
 
             windWaveHeights.add(windWaveHArr.doubleAt(i) ?: 0.0)
             // Période du clapot : pic, sinon moyenne, sinon 0 = inconnue (affichée "—").
-            val windMeanP = windMeanPArr.doubleAt(i) ?: Double.NaN
             windWavePeriods.add(
                 when {
                     !windPeak.isNaN() && windPeak > 0.0 -> windPeak
@@ -334,7 +400,8 @@ class SurfRepository(
             windWaveDirs.add(windWaveDArr.doubleAt(i)?.toFloat() ?: 0f)
         }
 
-        return RawMarineHourly(times, waveHeights, wavePeriods, waveDirs, windWaveHeights, windWavePeriods, windWaveDirs, secHeights, secPeriods, secDirs)
+        return RawMarineHourly(times, waveHeights, wavePeriods, waveDirs, windWaveHeights, windWavePeriods, windWaveDirs, secHeights, secPeriods, secDirs, sea = sea, totalShares = totalShares,
+            rawPeriods = timeArr.indices.map { wavePeriodArr.doubleAt(it) ?: 0.0 })
     }
 
     /**
@@ -357,7 +424,7 @@ class SurfRepository(
                 for (d in 0..3) {
                     val i = b.times.indexOfFirst { it.date == today.plus(d, DateTimeUnit.DAY) && it.hour == 14 }
                     val h = b.waveHeights.getOrNull(i)
-                    if (i >= 0 && h != null && h > 0.0) byDay[d] = PreviewWave(h, b.wavePeriods.getOrNull(i) ?: 0.0)
+                    if (i >= 0 && h != null && h > 0.0) byDay[d] = PreviewWave(h, b.wavePeriods.getOrNull(i) ?: 0.0, b.sea.getOrNull(i))
                 }
                 if (byDay.isNotEmpty()) waves[label] = byDay
             }
@@ -440,13 +507,48 @@ class SurfRepository(
      * Consensus des trois modèles de vagues, heure par heure : la hauteur, la période et la direction viennent du même
      * calcul. Court terme (jusqu'à 36 h) : MF-WAM et ECMWF à parts égales, GFS Wave écarté (il surestimait la période
      * de près de 2 s sur la bouée de Cap Ferret). Long terme (dès 60 h) : GFS Wave pour un sixième, les deux autres à parts égales. Entre les deux,
-     * un fondu, pour ne pas voir un saut. Clapot et houle secondaire : du modèle le plus pesant qui les donne.
+     * un fondu, pour ne pas voir un saut. En Bretagne, MF-WAM seul jusqu'à J+3 (voir [waveConsensusWeights]). Clapot et houle secondaire : du modèle le plus pesant qui les donne.
      */
-    private suspend fun buildConsensusMarine(lat: Double, lon: Double, today: LocalDate): RawMarineHourly = coroutineScope {
+    private suspend fun fetchConsensusBlocks(lat: Double, lon: Double): List<RawMarineHourly?> = coroutineScope {
         // Les trois premiers font le consensus ; EWAM et GWAM (DWD) sont seulement montrés dans la fenêtre « Modèles ».
-        val models = listOf(WaveModel.MFWAM, WaveModel.ECMWF_WAM, WaveModel.GFS_WAVE, WaveModel.DWD_EWAM, WaveModel.DWD_GWAM)
         val consensusCount = 3
-        val blocks = models.mapIndexed { k, m -> async { runCatching { fetchMarineBlock(lat, lon, m, 7, essential = k < consensusCount) }.getOrNull() } }.map { it.await() }
+        CONSENSUS_BLOCKS.mapIndexed { k, m -> async { runCatching { fetchMarineBlock(lat, lon, m, 7, essential = k < consensusCount) }.getOrNull() } }.map { it.await() }
+    }
+
+    private var gefs: Pair<Long, GefsFile>? = null
+
+    /** Le fichier commun GEFS, gardé une heure ; null s'il n'est pas en service, absent ou trop vieux. */
+    private suspend fun gefsFile(): GefsFile? {
+        if (!GefsFile.ACTIVE) return null
+        val now = Clock.System.now().epochSeconds
+        gefs?.takeIf { now - it.first < 3600 }?.let { return it.second }
+        return try {
+            GefsFile.parse(httpGetText(GefsFile.URL))?.takeIf { now - it.madeS < GefsFile.MAX_AGE_S }?.also { gefs = now to it }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            null
+        }
+    }
+
+    /**
+     * La houle d'un modèle de site pour l'écran principal : reprise de [consensus] quand Auto l'a déjà demandée. Vide en cas de panne
+     * (Auto prend alors la place). C'est ici que se lit une source qui ne vient pas d'Open-Meteo : GEFS, et Previmer plus tard.
+     */
+    private suspend fun fetchSiteWave(lat: Double, lon: Double, model: WaveModel, consensus: List<RawMarineHourly?>, utcOffsetS: Int): Map<LocalDateTime, SiteSea> {
+        if (model == WaveModel.GEFS_WAVE) return (seaPointFor(model, lat, lon) ?: (lat to lon)).let { gefsFile()?.at(it.first, it.second, utcOffsetS) }.orEmpty()
+        val block = consensus.getOrNull(CONSENSUS_BLOCKS.indexOf(model))
+            ?: try { fetchMarineBlock(lat, lon, model, 7, essential = false) } catch (e: CancellationException) { throw e } catch (e: Throwable) { null }
+        return block?.siteSeas(model).orEmpty()
+    }
+
+    /**
+     * Le calcul du consensus, le même pour l'écran principal et pour les relevés des listes et de la carte. [blocks] : MF-WAM,
+     * ECMWF, GFS Wave, puis s'ils sont là EWAM et GWAM ; null = modèle absent.
+     */
+    private fun consensusOf(blocks: List<RawMarineHourly?>, today: LocalDate, brittany: Boolean): RawMarineHourly {
+        val consensusCount = 3
+        val models = blocks
         val ok = (0 until consensusCount).filter { blocks[it] != null }
         if (ok.isEmpty()) throw IllegalStateException("aucun modèle de vagues disponible")
         val base = blocks[ok.first()]!!
@@ -459,9 +561,12 @@ class SurfRepository(
         val periodMins = ArrayList<Double>(); val periodMaxs = ArrayList<Double>()
         val voices = ArrayList<List<ModelVoice>>()
         val voiceLabels = listOf("MF-WAM", "ECMWF", "GFS", "EWAM", "GWAM")
+        val seas = ArrayList<SeaState?>()
         for (t in times) {
             val leadHours = ((t.date.toEpochDays() - today.toEpochDays()) * 24L + t.hour).toDouble()
-            val weights = waveConsensusWeights(leadHours)
+            // La règle bretonne ne vaut que si MF-WAM a cette heure ; sinon, la moyenne ordinaire.
+            val mfwamHere = maps[0]?.get(t)?.let { (blocks[0]?.waveHeights?.getOrNull(it) ?: 0.0) > 0.0 } == true
+            val weights = waveConsensusWeights(leadHours, brittany && mfwamHere)
             var sw = 0.0; var hSum = 0.0; var pSum = 0.0; var pw = 0.0; var vx = 0.0; var vy = 0.0
             var hMin = Double.MAX_VALUE; var hMax = 0.0; var hCount = 0; var hMean = 0.0
             var pMin = Double.MAX_VALUE; var pMax = 0.0; var pCount = 0
@@ -472,7 +577,7 @@ class SurfRepository(
                 val idx = maps[k]?.get(t) ?: continue
                 val h = b.waveHeights.getOrNull(idx) ?: continue
                 if (h.isNaN() || h <= 0.0) continue
-                hourVoices += ModelVoice(voiceLabels[k], h, b.wavePeriods.getOrNull(idx) ?: 0.0, b.waveDirections.getOrNull(idx) ?: Float.NaN)
+                hourVoices += ModelVoice(voiceLabels[k], h, b.wavePeriods.getOrNull(idx) ?: 0.0, b.waveDirections.getOrNull(idx) ?: Float.NaN, sea = b.sea.getOrNull(idx))
                 if (k >= consensusCount) continue   // affiché seulement : ni poids, ni écart entre modèles
                 val w = weights[k]
                 if (w > 0.0) {
@@ -486,6 +591,15 @@ class SurfRepository(
                 hMin = minOf(hMin, h); hMax = maxOf(hMax, h); hMean += h; hCount++
                 (b.wavePeriods.getOrNull(idx) ?: 0.0).let { pp -> if (pp > 0.0) { pMin = minOf(pMin, pp); pMax = maxOf(pMax, pp); pCount++ } }
             }
+            // La mer totale, avec les mêmes poids que la houle affichée.
+            var tw = 0.0; var th = 0.0; var tp = 0.0; var tx = 0.0; var ty = 0.0
+            for (k in 0 until consensusCount) {
+                val w = weights[k]
+                val s = maps[k]?.get(t)?.let { blocks[k]?.sea?.getOrNull(it) } ?: continue
+                tw += w; th += w * s.height; tp += w * s.meanPeriod
+                tx += w * cos(s.direction * PI / 180.0); ty += w * sin(s.direction * PI / 180.0)
+            }
+            seas += if (tw > 0.0) SeaState(th / tw, tp / tw, ((atan2(ty, tx) * 180.0 / PI + 360.0) % 360.0).toFloat()) else null
             if (sw <= 0.0) {
                 // Aucun modèle pesant n'a cette heure : on prend le premier qui l'a, sans consensus.
                 val k = ok.firstOrNull { maps[it]?.containsKey(t) == true }
@@ -502,8 +616,10 @@ class SurfRepository(
             periods += if (pw > 0.0) pSum / pw else 0.0
             dirs += ((atan2(vy, vx) * 180.0 / PI + 360.0) % 360.0).toFloat()
             // Clapot et houle secondaire : du modèle le plus pesant (à égalité, MF-WAM en court terme, ECMWF ensuite).
-            val order = (if (leadHours < 48) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
-            val src = order.firstOrNull { k -> (maps[k]!![t]!!).let { i -> (blocks[k]!!.secHeights.getOrNull(i) ?: 0.0) > 0.0 } } ?: order.firstOrNull() ?: best
+            val order = (if (leadHours < 48 || weights[0] > weights[1]) listOf(0, 1, 2) else listOf(1, 0, 2)).filter { blocks[it] != null && maps[it]?.containsKey(t) == true }
+            // Tempête : la houle secondaire est déjà dans la mer totale, on ne va pas la reprendre à un autre modèle.
+            val storm = order.firstOrNull { k -> (blocks[k]!!.totalShares.getOrNull(maps[k]!![t]!!) ?: 0.0) > 0.0 }
+            val src = storm ?: order.firstOrNull { k -> (maps[k]!![t]!!).let { i -> (blocks[k]!!.secHeights.getOrNull(i) ?: 0.0) > 0.0 } } ?: order.firstOrNull() ?: best
             val bs = blocks[src]!!; val si = maps[src]!![t]!!
             val wsrc = blocks[order.firstOrNull() ?: best]!!; val wi = maps[order.firstOrNull() ?: best]!![t]!!
             wwH += wsrc.windWaveHeights.getOrNull(wi) ?: 0.0; wwP += wsrc.windWavePeriods.getOrNull(wi) ?: 0.0; wwD += wsrc.windWaveDirections.getOrNull(wi) ?: 0f
@@ -512,7 +628,7 @@ class SurfRepository(
             periodMins += if (pCount >= 2) pMin else 0.0; periodMaxs += if (pCount >= 2) pMax else 0.0
             voices += hourVoices
         }
-        RawMarineHourly(times, heights, periods, dirs, wwH, wwP, wwD, sH, sP, sD, spreads, periodMins, periodMaxs, voices)
+        return RawMarineHourly(times, heights, periods, dirs, wwH, wwP, wwD, sH, sP, sD, spreads, periodMins, periodMaxs, voices, seas)
     }
 
     /**
@@ -557,8 +673,9 @@ class SurfRepository(
      * (Open-Meteo ne fournit pas de période de pic pour ce modèle : `wave_period` EST la valeur de Windguru.)
      */
     private suspend fun fetchReferencePeriods(lat: Double, lon: Double, days: Int): Map<LocalDateTime, Double> = runCatching {
+        val (seaLat, seaLon) = seaPointFor(WaveModel.GFS_WAVE, lat, lon) ?: (lat to lon)
         val url = "https://marine-api.open-meteo.com/v1/marine?" +
-            "latitude=$lat&longitude=$lon&hourly=wave_period&models=$REFERENCE_WAVE_MODEL" +
+            "latitude=$seaLat&longitude=$seaLon&hourly=wave_period&models=$REFERENCE_WAVE_MODEL" +
             "&forecast_days=$days&timezone=auto"
         val hourly = httpGet(url).getValue("hourly").jsonObject
         val timeArr = hourly.getValue("time").jsonArray
@@ -700,22 +817,22 @@ class SurfRepository(
     }
 
     /**
-     * Vent du modèle global GFS (vitesse, direction, rafales) sur [days] jours : il est moyenné avec ECMWF. Un échec ne fait
-     * jamais échouer la prévision : on garde alors ECMWF seul.
+     * Vent d'un modèle mondial (vitesse, direction, rafales) sur [days] jours : GFS pour le consensus, ECMWF 9 km pour Windy. Un échec
+     * ne fait jamais échouer la prévision : on garde alors les autres modèles.
      */
-    private suspend fun fetchGfsWind(lat: Double, lon: Double, days: Int): Map<LocalDateTime, Triple<Double, Double, Double>> {
+    private suspend fun fetchModelWind(lat: Double, lon: Double, days: Int, model: String): Map<LocalDateTime, Triple<Double, Double, Double>> {
         return try {
             val url = "https://api.open-meteo.com/v1/forecast?" +
                 "latitude=$lat&longitude=$lon" +
                 "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
-                "&models=$GFS_MODEL" +
+                "&models=$model" +
                 "&forecast_days=$days" +
                 "&timezone=auto"
             val hourly = httpGet(url).getValue("hourly").jsonObject
             val timeArr = hourly.getValue("time").jsonArray
-            val speedArr = hourly.optArray("wind_speed_10m") ?: hourly.optArray("wind_speed_10m_$GFS_MODEL")
-            val dirArr = hourly.optArray("wind_direction_10m") ?: hourly.optArray("wind_direction_10m_$GFS_MODEL")
-            val gustArr = hourly.optArray("wind_gusts_10m") ?: hourly.optArray("wind_gusts_10m_$GFS_MODEL")
+            val speedArr = hourly.optArray("wind_speed_10m") ?: hourly.optArray("wind_speed_10m_$model")
+            val dirArr = hourly.optArray("wind_direction_10m") ?: hourly.optArray("wind_direction_10m_$model")
+            val gustArr = hourly.optArray("wind_gusts_10m") ?: hourly.optArray("wind_gusts_10m_$model")
             if (speedArr == null || dirArr == null) return emptyMap()
             buildMap {
                 for (i in timeArr.indices) {
@@ -746,7 +863,8 @@ class SurfRepository(
 
             // Court terme (J0-J1) : AROME + MFWAM, plus précis sur la côte française.
             // Long terme : ECMWF prend le relais. Les 4 appels partent en parallèle.
-            val consensusDeferred = if (config.consensus) async { buildConsensusMarine(lat, lon, today) } else null
+            val blocksDeferred = if (config.consensus) async { fetchConsensusBlocks(lat, lon) } else null
+            val consensusDeferred = blocksDeferred?.let { async { consensusOf(it.await(), today, isBrittanyCoast(lat, lon)) } }
             val shortMarineDeferred = async { consensusDeferred?.await() ?: fetchMarineBlock(lat, lon, config.shortTermWave, 2) }
             val longMarineDeferred = async { consensusDeferred?.await() ?: fetchMarineBlock(lat, lon, config.longTermWave, 7) }
             // AROME ne couvre que la France et ses abords : ailleurs (Portugal, Maroc…) Open-Meteo répond « pas de données » ; on se rabat alors sur le modèle long terme.
@@ -764,7 +882,11 @@ class SurfRepository(
             val mfWeatherDeferred = async {
                 runCatching { fetchWeatherBlock(lat, lon, WeatherModel.ARPEGE, 7, essential = false) }.getOrNull()
             }
-            val gfsWindDeferred = async { fetchGfsWind(lat, lon, 7) }
+            val gfsWindDeferred = async { fetchModelWind(lat, lon, 7, GFS_MODEL) }
+            // Les modèles choisis (site ou « Perso ») ; null : Auto seul.
+            val ownWaves = config.ownWaves
+            val ownWinds = config.ownWinds
+            val siteWindDeferred = async { if (ownWinds?.contains(WindSource.ECMWF_9KM) == true) fetchModelWind(lat, lon, 7, WindSource.ECMWF_9KM.apiParam) else emptyMap() }
             val seaTempDeferred = async { fetchSeaTemperature(lat, lon, 7) }
             val uvDeferred = async { fetchUvIndex(lat, lon, 7) }
             val referencePeriodsDeferred = async { if (config.consensus) emptyMap() else fetchReferencePeriods(lat, lon, 7) }
@@ -815,6 +937,13 @@ class SurfRepository(
                     mfHasHour -> mfWeather!! to mfIndex!!
                     else -> wData to wIndex
                 }
+
+                // Nuages : ceux du modèle européen (le 29 décembre, Météo-France annonçait 100 % sous un ciel à moitié dégagé).
+                // Pluie et température restent celles de Météo-France.
+                val euIndex = weatherMapLong[t]?.takeIf { config.longTermWeather == WeatherModel.ECMWF_IFS }
+                val mfCode = wxData.weatherCodes.getOrElse(wxIndex) { 0 }
+                // Temps sec (codes 0 à 3, qui ne disent que la nébulosité) : l'icône suit les mêmes nuages.
+                val skyCode = euIndex?.let { longWeather.weatherCodes.getOrNull(it) }?.takeIf { mfCode <= 3 && it <= 3 } ?: mfCode
 
                 val h = mData.waveHeights[mIndex]
                 // Période : celle de GFS Wave (comme Windguru / Yadusurf / Surf-Forecast) ; à défaut, le modèle de la façade.
@@ -911,9 +1040,9 @@ class SurfRepository(
                         windGustKmh = (if (gustFinal.isNaN()) windSpeedRaw else maxOf(gustFinal, windSpeedRaw)).roundToInt(),
                         windDirectionStr = getCardinalDirection(windDirDeg),
                         windSource = windSource,
-                        weatherCode = wxData.weatherCodes.getOrElse(wxIndex) { 0 },
+                        weatherCode = skyCode,
                         temperature = wxData.temperatures.getOrElse(wxIndex) { 20.0 }.roundToInt(),
-                        cloudCover = wxData.cloudCovers.getOrElse(wxIndex) { 0 },
+                        cloudCover = euIndex?.let { longWeather.cloudCovers.getOrNull(it) } ?: wxData.cloudCovers.getOrElse(wxIndex) { 0 },
                         // L'indice UV : celui de Météo-France s'il en donne un, sinon celui du long terme.
                         uvIndex = wxData.uvIndexes.getOrElse(wxIndex) { 0.0 }.takeIf { it > 0.0 }
                             ?: wData.uvIndexes.getOrElse(wIndex) { 0.0 }.takeIf { it > 0.0 }
@@ -922,7 +1051,8 @@ class SurfRepository(
                         feelsLike = wxData.apparentTemperatures.getOrElse(wxIndex) {
                             wxData.temperatures.getOrElse(wxIndex) { 20.0 }
                         }.roundToInt(),
-                        seaTemperature = seaTemps[t]
+                        seaTemperature = seaTemps[t],
+                        sea = mData.sea.getOrNull(mIndex)
                     )
                 )
             }
@@ -934,7 +1064,31 @@ class SurfRepository(
                 )
             }
 
-            HybridForecastResult(hourly = resultList.sortedBy { it.rawTime }, dailySun = dailySun)
+            val hourly = resultList.sortedBy { it.rawTime }
+            if (ownWaves == null || ownWinds == null) return@withContext HybridForecastResult(hourly = hourly, dailySun = dailySun)
+
+            // Le réglage « Modèle » : par-dessus Auto, qui reste en dessous pour les heures que le site ne couvre pas.
+            fun voices(block: RawWeatherHourly?, label: String): Map<LocalDateTime, WindVoiceIn> = buildMap {
+                if (block != null) for (i in block.times.indices) {
+                    val speed = block.windSpeeds[i]
+                    if (speed.isNaN() || block.windDirections[i].isNaN()) continue
+                    put(block.times[i], WindVoiceIn(label, speed, block.windDirections[i], block.windGusts[i].let { if (it.isNaN()) speed else it }))
+                }
+            }
+            fun voices(wind: Map<LocalDateTime, Triple<Double, Double, Double>>, label: String) = wind.mapValues { (_, w) -> WindVoiceIn(label, w.first, w.second, w.third) }
+            val siteWind9 = siteWindDeferred.await()
+            val blocks = blocksDeferred?.await().orEmpty()
+            val utcOffsetS = blocks.firstNotNullOfOrNull { it?.utcOffsetS } ?: 0
+            val waves = ownWaves.map { m -> async { Stage(fetchSiteWave(lat, lon, m, blocks, utcOffsetS)) } }.map { it.await() }
+            val winds = ownWinds.map { w ->
+                when (w) {
+                    WindSource.GFS -> Stage(voices(gfsWind, w.label))
+                    WindSource.ECMWF_9KM -> Stage(voices(siteWind9, w.label))
+                    WindSource.AROME -> Stage(voices(shortWeatherOrNull.takeIf { config.shortTermWeather == WeatherModel.AROME }, w.label), until = LocalDateTime(cutoffDate, LocalTime(0, 0)))
+                    WindSource.ARPEGE -> Stage(voices(mfWeather, w.label))
+                }
+            }
+            HybridForecastResult(hourly = withSiteModels(hourly, waves, winds), dailySun = dailySun)
     }
 
     /**
@@ -958,7 +1112,7 @@ class SurfRepository(
                 val marine = httpGet(
                     "https://marine-api.open-meteo.com/v1/marine?latitude=$lat&longitude=$lon" +
                         "&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction," +
-                        "wave_peak_period,wind_wave_height,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
+                        "wave_peak_period,wind_wave_height,wind_wave_period,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
                         "&start_date=$d&end_date=$d&timezone=auto"
                 ).getValue("hourly").jsonObject
                 val wx = httpGet(
@@ -979,26 +1133,35 @@ class SurfRepository(
         fun arr(o: JsonObject, k: String) = o.optArray(k)
         val swellH = arr(marine, "swell_wave_height").doubleAt(i)
         val totalH = arr(marine, "wave_height").doubleAt(i) ?: return null
-        val h = if (swellH != null && swellH > 0.0) swellH else totalH
         val swellPeak = arr(marine, "swell_wave_peak_period").doubleAt(i)
         val totalPeak = arr(marine, "wave_peak_period").doubleAt(i)
         val swellP = arr(marine, "swell_wave_period").doubleAt(i)
         val totalP = arr(marine, "wave_period").doubleAt(i) ?: 0.0
         // Même règle que les prévisions : la période de pic, sinon la moyenne convertie en pic.
-        val p = when {
+        val swellPeriod = when {
             swellPeak != null && swellPeak > 0.0 -> swellPeak
             totalPeak != null && totalPeak > 0.0 -> maxOf(totalPeak, swellP ?: 0.0)
             swellP != null && swellP > 0.0 -> swellP * MEAN_TO_PEAK_PERIOD
             else -> totalP * MEAN_TO_PEAK_PERIOD
         }
-        val dir = arr(marine, "swell_wave_direction").doubleAt(i)?.toFloat() ?: arr(marine, "wave_direction").doubleAt(i)?.toFloat() ?: 0f
+        val totalDir = arr(marine, "wave_direction").doubleAt(i)?.toFloat() ?: 0f
+        val noSwell = swellH == 0.0 && swellP == 0.0
+        val swellDir = arr(marine, "swell_wave_direction").doubleAt(i)?.toFloat()?.takeIf { !noSwell } ?: totalDir
+        // Tempête : la houle seule s'effondre, on montre la mer totale, comme les prévisions (voir [totalSeaShare]).
+        val windWaveH = arr(marine, "wind_wave_height").doubleAt(i) ?: 0.0
+        val share = if (totalP > 0.0) totalSeaShare(swellH ?: 0.0, totalH, windWaveH, arr(marine, "wind_wave_period").doubleAt(i) ?: 0.0) else 0.0
+        val (h, p, dir) = blendWithTotalSea(
+            OffshoreSwell(if (swellH != null && swellH > 0.0) swellH else totalH, swellPeriod, swellDir),
+            OffshoreSwell(totalH, if (totalPeak != null && totalPeak > 0.0) totalPeak else totalP * MEAN_TO_PEAK_PERIOD, totalDir),
+            share
+        )
         val speed = arr(wx, "wind_speed_10m").doubleAt(i) ?: 0.0
         val gust = arr(wx, "wind_gusts_10m").doubleAt(i) ?: speed
         return HourlyUiModel(
             timeFormatted = formatHour(t), rawTime = t, waveHeight = h, wavePeriod = p, waveDirection = dir,
-            windWaveHeight = arr(marine, "wind_wave_height").doubleAt(i) ?: 0.0,
-            secondaryHeight = arr(marine, "secondary_swell_wave_height").doubleAt(i) ?: 0.0,
-            secondaryPeriod = arr(marine, "secondary_swell_wave_period").doubleAt(i) ?: 0.0,
+            windWaveHeight = windWaveH,
+            secondaryHeight = (arr(marine, "secondary_swell_wave_height").doubleAt(i) ?: 0.0) * (1.0 - share),
+            secondaryPeriod = (arr(marine, "secondary_swell_wave_period").doubleAt(i) ?: 0.0) * MEAN_TO_PEAK_PERIOD,
             secondaryDirection = arr(marine, "secondary_swell_wave_direction").doubleAt(i)?.toFloat() ?: 0f,
             energyKj = calculateWaveEnergyReal(h, p),
             windSpeedKmh = speed.roundToInt(),
@@ -1006,7 +1169,9 @@ class SurfRepository(
             weatherCode = arr(wx, "weather_code").doubleAt(i)?.roundToInt() ?: 0,
             temperature = arr(wx, "temperature_2m").doubleAt(i)?.roundToInt() ?: 0,
             cloudCover = arr(wx, "cloudcover").doubleAt(i)?.roundToInt() ?: 0,
-            windGustKmh = gust.roundToInt(), windSource = "Open-Meteo"
+            windGustKmh = gust.roundToInt(), windSource = "Open-Meteo",
+            sea = arr(marine, "wave_period").doubleAt(i)?.takeIf { totalH > 0.0 && it > 0.0 }
+                ?.let { SeaState(totalH, it, arr(marine, "wave_direction").doubleAt(i)?.toFloat() ?: 0f) }
         )
     }
 
@@ -1034,42 +1199,211 @@ class SurfRepository(
     }
 
     /**
-     * Les prévisions de plusieurs points (spots autour de soi) pour « Où surfer ? » : un seul appel de houle et un seul de vent par
-     * lot de [SCAN_BATCH] points, un seul modèle chacun (celui par défaut d'Open-Meteo, qui marche partout). Résultat dans l'ordre des
-     * points ; null pour un point sans réponse. Rien n'est gardé en cache : ce sont des relevés de passage.
+     * Les prévisions de plusieurs points (listes de spots, carte, « Où surfer ? ») : un appel de houle et un de vent par lot de
+     * [SCAN_BATCH] points. La houle est celle de l'écran principal (mêmes modèles, même calcul, réglage [config] compris) : le
+     * même spot à la même heure donne le même chiffre partout. Les points à moins de [shareKm] les uns des autres partagent le
+     * vent et le ciel, jamais la houle. Résultat dans l'ordre des points ; null pour un point sans réponse. Rien n'est gardé
+     * en cache : ce sont des relevés de passage.
      */
-    suspend fun fetchRegionScan(points: List<Pair<Double, Double>>, days: Int = 7): List<List<HourlyUiModel>?> = withContext(Dispatchers.Default) {
-        points.chunked(SCAN_BATCH).flatMap { batch ->
-            val lats = batch.joinToString(",") { it.first.toString() }
-            val lons = batch.joinToString(",") { it.second.toString() }
-            val (marineList, wxList) = coroutineScope {
+    suspend fun fetchRegionScan(
+        points: List<Pair<Double, Double>>, days: Int = 7,
+        // Le vent de l'écran principal (médiane des cinq modèles) : une demande de plus, pour les favoris, la région ouverte et « Où surfer ? ».
+        allWindModels: Boolean = false,
+        today: LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault()),
+        config: ForecastEngineConfig = ForecastEngineConfig(),
+        shareKm: Double = 0.0,
+        // Modèles de vent demandés en plus, montrés seuls sur la carte « Où surfer » : ils n'entrent pas dans la moyenne.
+        extraWind: List<Pair<String, String>> = emptyList()
+    ): List<List<HourlyUiModel>?> = withContext(Dispatchers.Default) {
+        val groups = mutableListOf<MutableList<Int>>()
+        points.forEachIndexed { i, p ->
+            val near = groups.firstOrNull { g -> distanceKm(points[g[0]].first, points[g[0]].second, p.first, p.second) < shareKm }
+            if (near != null) near.add(i) else groups.add(mutableListOf(i))
+        }
+        // GFS Wave est toujours demandé : hors consensus, c'est lui qui donne la période affichée.
+        val models = if (config.consensus) listOf(WaveModel.MFWAM, WaveModel.ECMWF_WAM, WaveModel.GFS_WAVE)
+        else listOf(config.shortTermWave, config.longTermWave, WaveModel.GFS_WAVE).distinct()
+        // Le réglage « Modèle » : les modèles du site en plus de ceux d'Auto, et toujours le vent complet, pour finir la semaine comme la page du spot.
+        val ownWaves = config.ownWaves
+        val ownWinds = config.ownWinds
+        val gefs = if (ownWaves?.contains(WaveModel.GEFS_WAVE) == true) gefsFile() else null
+        val asked = models + ownWaves.orEmpty().filter { it !in models && it != WaveModel.GEFS_WAVE }
+        val windModels = (SCAN_WIND_MODELS + extraWind).map { it.second }.let { ids -> ids + ownWinds.orEmpty().map { it.apiParam }.filter { it !in ids } }
+        // Près de la terre, GFS Wave se lit un peu au large (voir [seaPointFor]), comme sur la page du spot : une demande de plus pour ces spots.
+        val seaModels = asked.filter { it == WaveModel.GFS_WAVE || it == WaveModel.GFS_WAVE_25 }
+        val seaPoints = seaModels.associateWith { m -> points.map { (lat, lon) -> seaPointFor(m, lat, lon) } }
+        val result = arrayOfNulls<List<HourlyUiModel>>(points.size)
+        groups.chunked(SCAN_BATCH).forEach { batch ->
+            val members = batch.flatten()
+            val lats = members.joinToString(",") { points[it].first.toString() }
+            val lons = members.joinToString(",") { points[it].second.toString() }
+            val wxLats = batch.joinToString(",") { points[it[0]].first.toString() }
+            val wxLons = batch.joinToString(",") { points[it[0]].second.toString() }
+            var seaRoots: Map<WaveModel, Map<Pair<Double, Double>, JsonObject>> = emptyMap()
+            val (marineList, wxList, windList) = coroutineScope {
+                val s = seaModels.map { m ->
+                    val at = members.mapNotNull { seaPoints.getValue(m)[it] }.distinct()
+                    async {
+                        m to (if (at.isEmpty()) null else scanGet(
+                            "https://marine-api.open-meteo.com/v1/marine?latitude=${at.joinToString(",") { it.first.toString() }}&longitude=${at.joinToString(",") { it.second.toString() }}" +
+                                "&hourly=$SCAN_WAVE_VARIABLES&models=${m.apiParam}&forecast_days=$days&timezone=auto"
+                        ))?.let { at.zip(it).toMap() }.orEmpty()
+                    }
+                }
                 val m = async {
                     scanGet(
                         "https://marine-api.open-meteo.com/v1/marine?latitude=$lats&longitude=$lons" +
-                            "&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_peak_period,swell_wave_direction," +
-                            "wave_peak_period,wind_wave_height,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction" +
+                            "&hourly=$SCAN_WAVE_VARIABLES" +
+                            "&models=${asked.joinToString(",") { it.apiParam }}" +
                             "&forecast_days=$days&timezone=auto"
                     )
                 }
                 val w = async {
                     scanGet(
-                        "https://api.open-meteo.com/v1/forecast?latitude=$lats&longitude=$lons" +
+                        "https://api.open-meteo.com/v1/forecast?latitude=$wxLats&longitude=$wxLons" +
                             "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloudcover" +
                             "&forecast_days=$days&timezone=auto"
                     )
                 }
-                m.await() to w.await()
+                val c = async {
+                    if (!allWindModels && ownWinds == null) null else scanGet(
+                        "https://api.open-meteo.com/v1/forecast?latitude=$wxLats&longitude=$wxLons" +
+                            "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${windModels.joinToString(",")}" +
+                            "&forecast_days=$days&timezone=auto"
+                    )
+                }
+                seaRoots = s.map { it.await() }.toMap()
+                Triple(m.await(), w.await(), c.await())
             }
-            batch.indices.map { k ->
-                val marine = marineList?.getOrNull(k)?.get("hourly") as? JsonObject
-                val wx = wxList?.getOrNull(k)?.get("hourly") as? JsonObject
-                if (marine == null || wx == null) null
-                else runCatching {
-                    val times = marine.getValue("time").jsonArray
-                    times.indices.mapNotNull { i -> openMeteoHour(marine, wx, i, LocalDateTime.parse(times[i].jsonPrimitive.content)) }
-                        .takeIf { it.isNotEmpty() }
-                }.getOrNull()
+            var position = 0
+            batch.forEachIndexed { g, group ->
+                val wx = wxList?.getOrNull(g)?.get("hourly") as? JsonObject
+                val wind = windList?.getOrNull(g)?.get("hourly") as? JsonObject
+                group.forEach { index ->
+                    val root = marineList?.getOrNull(position++)
+                    val marine = root?.get("hourly") as? JsonObject
+                    if (marine != null && wx != null) result[index] = runCatching {
+                        // Les modèles lus ailleurs qu'au spot, et leur réponse (null : elle a manqué, le modèle est alors absent).
+                        val elsewhere = seaModels.mapNotNull { m -> seaPoints.getValue(m)[index]?.let { m to (seaRoots[m]?.get(it)?.get("hourly") as? JsonObject) } }.toMap()
+                        val brittany = points[index].let { (lat, lon) -> isBrittanyCoast(lat, lon) }
+                        val hours = scanHours(marine, wx, models, config, today, several = asked.size > 1, elsewhere = elsewhere, brittany = brittany)
+                        val auto = if (wind != null) withWindConsensus(hours, wind, today, extraWind) else hours
+                        if (ownWaves == null || ownWinds == null) auto else {
+                            val (lat, lon) = points[index]
+                            val waves = ownWaves.map { m ->
+                                Stage(
+                                    if (m == WaveModel.GEFS_WAVE) (seaPointFor(m, lat, lon) ?: (lat to lon)).let { gefs?.at(it.first, it.second, root?.utcOffset() ?: 0) }.orEmpty()
+                                    else runCatching {
+                                        scanBlock(marine, m, several = asked.size > 1, elsewhere)?.siteSeas(m).orEmpty()
+                                    }.getOrDefault(emptyMap())
+                                )
+                            }
+                            withSiteModels(auto, waves, ownWinds.map { scanWind(wind, it, today) })
+                        }
+                    }.getOrNull()?.takeIf { it.isNotEmpty() }
+                }
             }
+        }
+        result.toList()
+    }
+
+    /** Le bloc d'un modèle dans un relevé : dans la réponse commune [marine], ou dans la sienne s'il est lu un peu au large. */
+    private fun scanBlock(marine: JsonObject, m: WaveModel, several: Boolean, elsewhere: Map<WaveModel, JsonObject?>): RawMarineHourly? =
+        if (m in elsewhere) elsewhere[m]?.let { parseMarine(it, m) } else parseMarine(marine, m, if (several) "_${m.apiParam}" else "")
+
+    /** Les heures d'un point relevé : houle assemblée comme à l'écran principal, vent et ciel du modèle par défaut d'Open-Meteo. */
+    internal fun scanHours(
+        marine: JsonObject, wx: JsonObject, models: List<WaveModel>, config: ForecastEngineConfig, today: LocalDate,
+        // Vrai quand l'appel demandait plusieurs modèles : leurs noms suivent ceux des variables.
+        several: Boolean = models.size > 1,
+        elsewhere: Map<WaveModel, JsonObject?> = emptyMap(),
+        brittany: Boolean = false
+    ): List<HourlyUiModel> {
+        val blocks = models.map { m -> runCatching { scanBlock(marine, m, several, elsewhere) }.getOrNull() }
+        fun block(m: WaveModel) = blocks.getOrNull(models.indexOf(m))
+        val short: RawMarineHourly
+        val long: RawMarineHourly
+        if (config.consensus) {
+            short = consensusOf(blocks, today, brittany)
+            long = short
+        } else {
+            short = block(config.shortTermWave) ?: return emptyList()
+            long = block(config.longTermWave) ?: return emptyList()
+        }
+        val reference = if (config.consensus) null else block(WaveModel.GFS_WAVE)
+        val referenceIndex = reference?.times?.indices?.associateBy { reference.times[it] }.orEmpty()
+        val shortIndex = short.times.indices.associateBy { short.times[it] }
+        val cutoff = today.plus(2, DateTimeUnit.DAY)
+        val wxIndex = wx.getValue("time").jsonArray.let { times -> times.indices.associateBy { LocalDateTime.parse(times[it].jsonPrimitive.content) } }
+        return long.times.indices.mapNotNull { i ->
+            val t = long.times[i]
+            val inShort = shortIndex[t].takeIf { t.date < cutoff }
+            val data = if (inShort != null) short else long
+            val k = inShort ?: i
+            val h = data.waveHeights[k]
+            val sea = data.sea.getOrNull(k)
+            if (h <= 0.0 && sea == null) return@mapNotNull null
+            val p = reference?.let { r -> referenceIndex[t]?.let { r.rawPeriods[it] }?.takeIf { it > 0.0 } } ?: data.wavePeriods[k]
+            val j = wxIndex[t] ?: return@mapNotNull null
+            val speed = wx.optArray("wind_speed_10m").doubleAt(j) ?: 0.0
+            HourlyUiModel(
+                timeFormatted = formatHour(t), rawTime = t, waveHeight = h, wavePeriod = p, waveDirection = data.waveDirections[k],
+                windWaveHeight = data.windWaveHeights.getOrNull(k) ?: 0.0,
+                secondaryHeight = data.secHeights.getOrNull(k) ?: 0.0,
+                secondaryPeriod = data.secPeriods.getOrNull(k) ?: 0.0,
+                secondaryDirection = data.secDirections.getOrNull(k) ?: 0f,
+                energyKj = calculateWaveEnergyReal(h, p),
+                windSpeedKmh = speed.roundToInt(),
+                windDirectionStr = getCardinalDirection(wx.optArray("wind_direction_10m").doubleAt(j) ?: 0.0),
+                weatherCode = wx.optArray("weather_code").doubleAt(j)?.roundToInt() ?: 0,
+                temperature = wx.optArray("temperature_2m").doubleAt(j)?.roundToInt() ?: 0,
+                cloudCover = wx.optArray("cloudcover").doubleAt(j)?.roundToInt() ?: 0,
+                windGustKmh = (wx.optArray("wind_gusts_10m").doubleAt(j) ?: speed).roundToInt(), windSource = "Open-Meteo",
+                waveVoices = data.voices.getOrElse(k) { emptyList() },
+                sea = sea
+            )
+        }
+    }
+
+    /** Le vent d'un seul modèle dans un relevé, avec la même limite de deux jours pour AROME que sur l'écran principal. */
+    private fun scanWind(wind: JsonObject?, source: WindSource, today: LocalDate): Stage<WindVoiceIn> {
+        val times = wind?.optArray("time") ?: return Stage(emptyMap())
+        fun column(name: String) = wind.optArray(name + "_" + source.apiParam)
+        val speeds = column("wind_speed_10m"); val dirs = column("wind_direction_10m"); val gusts = column("wind_gusts_10m")
+        return Stage(buildMap {
+            for (i in times.indices) {
+                val speed = speeds.doubleAt(i) ?: continue
+                val dir = dirs.doubleAt(i) ?: continue
+                put(LocalDateTime.parse(times[i].jsonPrimitive.content), WindVoiceIn(source.label, speed, dir, gusts.doubleAt(i) ?: speed))
+            }
+        }, until = if (source == WindSource.AROME) LocalDateTime(today.plus(2, DateTimeUnit.DAY), LocalTime(0, 0)) else null)
+    }
+
+    /** Remplace le vent d'un relevé par le consensus de l'écran principal ; une heure qu'aucun modèle ne couvre garde le sien. */
+    internal fun withWindConsensus(hours: List<HourlyUiModel>, wind: JsonObject, today: LocalDate, extraWind: List<Pair<String, String>> = emptyList()): List<HourlyUiModel> {
+        val times = wind["time"]?.jsonArray ?: return hours
+        val index = times.indices.associateBy { LocalDateTime.parse(times[it].jsonPrimitive.content) }
+        val shortEnd = today.plus(2, DateTimeUnit.DAY)
+        val columns = (SCAN_WIND_MODELS + extraWind).map { (label, id) ->
+            Triple(label, wind.optArray("wind_speed_10m_$id"), wind.optArray("wind_direction_10m_$id") to wind.optArray("wind_gusts_10m_$id"))
+        }
+        return hours.map { hour ->
+            val i = index[hour.rawTime] ?: return@map hour
+            val voices = columns.mapNotNull { (label, speeds, rest) ->
+                // AROME et AROME HD : aujourd'hui et demain seulement, comme sur l'écran principal.
+                if (label.startsWith("AROME") && hour.rawTime.date >= shortEnd) return@mapNotNull null
+                val speed = speeds.doubleAt(i) ?: return@mapNotNull null
+                val dir = rest.first.doubleAt(i) ?: return@mapNotNull null
+                WindVoiceIn(label, speed, dir, rest.second.doubleAt(i) ?: speed)
+            }
+            val consensus = windConsensus(voices.filter { v -> extraWind.none { it.first == v.label } }) ?: return@map hour
+            hour.copy(
+                windSpeedKmh = consensus.speed.roundToInt(),
+                windGustKmh = maxOf(consensus.gust, consensus.speed).roundToInt(),
+                windDirectionStr = getCardinalDirection(consensus.dir),
+                windSource = consensus.source,
+                windVoiceList = voices.map { ModelVoice(it.label, it.speed, direction = it.dir.toFloat()) }
+            )
         }
     }
 
@@ -1376,6 +1710,8 @@ internal fun defaultHttpClient(): HttpClient = HttpClient {
         requestTimeoutMillis = 20_000
     }
 }
+
+private fun JsonObject.utcOffset(): Int = this["utc_offset_seconds"]?.jsonPrimitive?.intOrNull ?: 0
 
 private fun JsonObject.optArray(key: String): JsonArray? = this[key] as? JsonArray
 

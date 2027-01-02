@@ -1,17 +1,14 @@
 package com.surfcast.surfforecast
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,9 +25,9 @@ import com.surfcast.surfforecast.ui.theme.AppColors
 fun ForecastHistoryScreen(
     snapshots: List<ForecastHistoryStore.Snapshot>,
     currentSpotName: String?,
-    onDismiss: () -> Unit
+    onBack: () -> Unit,
+    onClose: () -> Unit
 ) {
-    val colors = MaterialTheme.colorScheme
     var onlyCurrentSpot by remember { mutableStateOf(currentSpotName != null) }
     var expanded by remember { mutableStateOf<ForecastHistoryStore.Snapshot?>(null) }
 
@@ -40,108 +37,99 @@ fun ForecastHistoryScreen(
         snapshots
     }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(colors.background)
-                .systemBarsPadding()
-                .padding(12.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "Journal des prévisions",
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.onBackground,
-                    modifier = Modifier.weight(1f)
-                )
-                TextButton(onClick = onDismiss) { Text("Fermer") }
-            }
+    Dialog(onDismissRequest = onBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Refonte.fond(), contentColor = Refonte.texte()) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Column(modifier = Modifier.widthIn(max = 520.dp).fillMaxSize().systemBarsPadding().padding(horizontal = 8.dp, vertical = 8.dp)) {
+            EnTetePage(titre = tr("Historique des relevés"), onBack = onBack, onClose = onClose)
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Ce que l'app annonçait à chaque actualisation (gardé 2 jours).",
-                fontSize = 12.sp,
-                color = colors.onSurfaceVariant
+                text = "Ce que l'appli annonçait, un relevé par jour et par spot (gardé 14 jours).",
+                fontSize = 13.5.sp,
+                color = Refonte.grise(),
+                modifier = Modifier.padding(horizontal = 6.dp)
             )
+            Spacer(modifier = Modifier.height(8.dp))
             if (currentSpotName != null) {
-                Row(modifier = Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FilterPill(currentSpotName, onlyCurrentSpot) { onlyCurrentSpot = true }
-                    FilterPill("Tous les spots", !onlyCurrentSpot) { onlyCurrentSpot = false }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    PuceRefonte(labelSpots(currentSpotName), onlyCurrentSpot, Modifier.weight(1f)) { onlyCurrentSpot = true }
+                    PuceRefonte(tr("Tous les spots"), !onlyCurrentSpot, Modifier.weight(1f)) { onlyCurrentSpot = false }
                 }
+                Spacer(modifier = Modifier.height(8.dp))
             }
 
             if (shown.isEmpty()) {
                 Text(
                     text = "Rien d'enregistré pour l'instant : le journal se remplit à chaque actualisation.",
-                    fontSize = 12.sp,
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 16.dp)
+                    fontSize = 13.sp,
+                    color = Refonte.grise(),
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 16.dp)
                 )
             }
 
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(shown) { snap ->
                     val isOpen = expanded == snap
                     val missing = snap.hours.count { it.windSource == WIND_SOURCE_MISSING }
+                    CarteRefonte {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(colors.surface)
                             .clickable { expanded = if (isOpen) null else snap }
-                            .padding(10.dp)
+                            .padding(horizontal = 14.dp, vertical = 10.dp)
                     ) {
-                        Text(
-                            text = "${snap.spotName} · ${frenchShortDayName(snap.loadedAt.date)} ${snap.loadedAt.date.day} ${frenchShortMonthName(snap.loadedAt.date)} à ${snap.loadedAt.formatHHmm()}",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.onSurface
-                        )
-                        Text(text = snap.models, fontSize = 12.sp, color = colors.onSurfaceVariant)
-                        if (missing > 0) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "⚠ Vent manquant sur $missing h",
-                                fontSize = 12.sp,
+                                text = "${snap.spotName} · ${frenchShortDayName(snap.loadedAt.date)} ${snap.loadedAt.date.day} ${frenchShortMonthName(snap.loadedAt.date)} à ${snap.loadedAt.formatHHmm()}",
+                                fontSize = 14.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = AppColors.WindHigh
+                                color = Refonte.texte(),
+                                modifier = Modifier.weight(1f)
                             )
+                            SettingsIcon(if (isOpen) SettingsIcons.ChevronUp else SettingsIcons.ChevronDown, Refonte.grise(), 18.dp)
+                        }
+                        Text(text = snap.models, fontSize = 12.5.sp, color = Refonte.grise())
+                        if (missing > 0) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                SettingsIcon(SettingsIcons.Alert, AppColors.WindHigh, 15.dp)
+                                Text(
+                                    text = "Vent manquant sur $missing h",
+                                    fontSize = 12.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AppColors.WindHigh,
+                                    modifier = Modifier.padding(start = 5.dp)
+                                )
+                            }
                         }
                         if (isOpen) {
                             Spacer(modifier = Modifier.height(6.dp))
                             snap.hours.groupBy { it.time.date }.forEach { (date, hours) ->
                                 Text(
                                     text = "${frenchShortDayName(date)} ${date.day}".replaceFirstChar { it.uppercase() },
-                                    fontSize = 12.sp,
+                                    fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = colors.primary,
+                                    color = Refonte.accent(),
                                     modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
                                 )
+                                // Les modèles du vent : sur leur ligne, et seulement quand ils changent (cinq noms ne tiennent pas en colonne).
+                                var modeles = ""
                                 hours.filter { it.time.hour in 6..21 }.forEach { h ->
+                                    if (h.windSource != WIND_SOURCE_MISSING && h.windSource != modeles) {
+                                        modeles = h.windSource
+                                        Text(modeles.replace("+", " + "), fontSize = 11.5.sp, lineHeight = 15.sp, color = Refonte.grise(), modifier = Modifier.padding(top = 3.dp))
+                                    }
                                     HistoryHourRow(h)
                                 }
                             }
                         }
                     }
+                    }
                 }
             }
         }
+        }
+        }
     }
-}
-
-@Composable
-private fun FilterPill(label: String, selected: Boolean, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Text(
-        text = label,
-        fontSize = 12.sp,
-        fontWeight = FontWeight.Bold,
-        color = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(if (selected) colors.primaryContainer else colors.surfaceVariant)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 5.dp)
-    )
 }
 
 @Composable
@@ -160,16 +148,10 @@ private fun HistoryHourRow(h: ForecastHistoryStore.HourEntry) {
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             color = if (isMissing) AppColors.WindHigh else colors.onSurface,
-            modifier = Modifier.width(96.dp)
+            modifier = Modifier.width(110.dp)
         )
         Text(
-            text = h.windSource.ifEmpty { "?" },
-            fontSize = 11.5.sp,
-            color = colors.onSurfaceVariant,
-            modifier = Modifier.width(72.dp)
-        )
-        Text(
-            text = "${formatDecimal(h.waveHeight, 1)}m ${h.wavePeriod.toInt()}s ${h.waveDirection.toInt()}°",
+            text = "${formatDecimal(h.shoreHeight ?: h.waveHeight, 1)}m${if (h.shoreHeight == null) " " + tr("large") else ""} ${h.wavePeriod.toInt()}s ${h.waveDirection.toInt()}°",
             fontSize = 12.sp,
             color = colors.onSurface
         )

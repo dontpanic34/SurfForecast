@@ -248,7 +248,7 @@ fun HighResBody(client: HttpClient, point: SatPoint, userPoints: List<SatPoint>,
                 if (at0.x < 0 || at0.y < 0 || at0.x > w || at0.y > h) return
                 drawCircle(Color.Black.copy(alpha = 0.5f), radius = 4.5.dp.toPx(), center = at0)
                 drawCircle(dot, radius = 3.dp.toPx(), center = at0)
-                val label = measurer.measure(name, TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White))
+                val label = measurer.measure(spotLabel(name), TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White))
                 val at = Offset((at0.x + 8.dp.toPx()).coerceAtMost(w - label.size.width - 4.dp.toPx()), at0.y - label.size.height / 2f)
                 val box = Rect(at.x - 3.dp.toPx(), at.y - 1.dp.toPx(), at.x + label.size.width + 3.dp.toPx(), at.y + label.size.height + 1.dp.toPx())
                 if (taken.any { it.overlaps(box) }) return
@@ -318,7 +318,7 @@ fun HighResBody(client: HttpClient, point: SatPoint, userPoints: List<SatPoint>,
         val near = remember((centerLat * 40).roundToInt(), (centerLon * 40).roundToInt()) {
             SurfDatabase.getAllSpots().sortedBy { distanceKm(centerLat, centerLon, it.latitude, it.longitude) }.take(8)
         }
-        near.forEach { spot -> Chip(spot.name, selected = false, outlined = true) { centerLat = spot.latitude; centerLon = spot.longitude } }
+        near.forEach { spot -> Chip(spotLabel(spot.name), selected = false, outlined = true) { centerLat = spot.latitude; centerLon = spot.longitude } }
         Chip("+ Poser ici", selected = false, outlined = true) { onPinHere(SatPoint("Banc près de " + (nearest?.name ?: point.name), centerLat, centerLon)) }
     }
     Text(

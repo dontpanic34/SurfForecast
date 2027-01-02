@@ -66,15 +66,21 @@ object SwellAtShoreCalc {
 
     /** Type de spot par défaut : plage douce, sauf les fonds connus pour être plus raides. Modifiable dans la feuille. */
     fun defaultType(spotName: String): ShoreType = when (spotName) {
-        "Hossegor", "Seignosse", "Capbreton", "Anglet", "Tarnos", "Boucau" -> ShoreType.BARS
+        "Hossegor", "Seignosse", "Capbreton", "Anglet", "Tarnos", "Boucau",
+        // Les pics de ces plages reprennent leur type.
+        "Les Casernes", "Le Penon", "Les Bourdaines", "Les Estagnots", "Les Culs Nus", "La Gravière", "La Centrale", "Notre Dame",
+        "La Sud", "L'Estacade", "Le Prévent", "Santosha", "La Piste (VVF)", "Les Océanides", "La Digue (Tarnos)",
+        "Les Cavaliers", "La Barre", "Marinella", "Les Sables d'Or", "Le Club",
+        "La Pointe", "Le Métro", "Les Dunes (Anglet)", "L'Océan", "La Madrague (Anglet)", "Les Corsaires", "La Petite Chambre d'Amour" -> ShoreType.BARS
         "Guéthary", "Mundaka", "Rodiles" -> ShoreType.REEF
         else -> ShoreType.GENTLE
     }
 
-    fun compute(hs: Double, period: Double, type: ShoreType): SwellAtShore {
+    /** [series] : la taille au bord déjà connue pour ce spot ([ShoreSize]) ; elle remplace la formule, pour un même chiffre partout. */
+    fun compute(hs: Double, period: Double, type: ShoreType, series: Double? = null): SwellAtShore {
         val h = hs.coerceAtLeast(0.05)
         val t = period.coerceAtLeast(3.0)
-        val hb = komarGaughan(h, t) * calibration * type.sizeFactor
+        val hb = series ?: (komarGaughan(h, t) * calibration * type.sizeFactor)
         val l0 = G * t * t / (2 * PI)
         val iribarren = type.slope / sqrt(h / l0)
         val shape = when {

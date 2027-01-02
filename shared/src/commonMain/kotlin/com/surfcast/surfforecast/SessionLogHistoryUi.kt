@@ -1,27 +1,32 @@
 @file:Suppress("SpellCheckingInspection")
 package com.surfcast.surfforecast
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import kotlin.math.roundToInt
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -30,19 +35,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import com.surfcast.surfforecast.ui.theme.AppColors
 
-// Mois représenté par son 1er jour.
-private fun monthDaysGrid(firstOfMonth: LocalDate): List<LocalDate?> {
-    // Lundi = 0 ... Dimanche = 6
-    val leadingBlanks = (firstOfMonth.dayOfWeek.isoDayNumber - 1).coerceIn(0, 6)
-    val daysInMonth = firstOfMonth.plus(1, DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY).day
-    val days = (1..daysInMonth).map { LocalDate(firstOfMonth.year, firstOfMonth.month, it) }
-    val cells = mutableListOf<LocalDate?>()
-    repeat(leadingBlanks) { cells.add(null) }
-    cells.addAll(days)
-    while (cells.size % 7 != 0) cells.add(null)
-    return cells
-}
-
+/** Le carnet (maquette 10) et la liste des sessions du mois (maquette 12), en page pleine. */
 @Composable
 fun SessionLogHistoryScreen(
     allSessions: List<SurfSessionWithRelations>,
@@ -51,11 +44,105 @@ fun SessionLogHistoryScreen(
     onDismiss: () -> Unit,
     quiverBoards: List<QuiverBoard> = emptyList(),
     onUpdateSession: (SurfSession) -> Unit = {},
-    onDeleteSession: (Long) -> Unit = {}
+    onDeleteSession: (Long) -> Unit = {},
+    // Sauvegarde / restauration du journal (version web seulement).
+    backup: SessionLogBackup? = null
 ) {
-    val colors = MaterialTheme.colorScheme
     var editing by remember { mutableStateOf<SurfSessionWithRelations?>(null) }
     var deleting by remember { mutableStateOf<SurfSessionWithRelations?>(null) }
+    var currentMonth by remember { mutableStateOf(firstOfMonth(nowLocalDateTime().date)) }
+    var listOpen by remember { mutableStateOf(false) }
+    var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
+    var filter by remember { mutableStateOf("all") }
+    var importMessage by remember { mutableStateOf<String?>(null) }
+
+    val today = nowLocalDateTime().date
+    val monthSessions = remember(allSessions, currentMonth) {
+        allSessions.filter { dateOf(it).let { d -> d.year == currentMonth.year && d.month == currentMonth.month } }
+    }
+    val closeList = { listOpen = false; selectedDate = null; importMessage = null }
+
+    if (!listOpen) {
+        val weekStart = today.minus(today.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
+        val weekMin = allSessions.filter { dateOf(it).let { d -> d >= weekStart && d <= today } }.sumOf { sessionMinutes(it) }
+        PageRefonte(
+            onDismissRequest = onDismiss,
+            entete = { EnTetePage(tr("Carnet"), onDismiss, onDismiss) },
+            bas = {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(horizontal = 4.dp)) {
+                    BoutonRefonte(tr("Mon matériel"), Modifier, onClick = onOpenQuiver)
+                    BoutonRefonte("+ " + tr("Ajouter une session"), Modifier.weight(1f), principal = true, onClick = onOpenNewEntry)
+                }
+            }
+        ) {
+            MonthCard(
+                currentMonth, monthSessions, weekMin,
+                isThisMonth = currentMonth.year == today.year && currentMonth.month == today.month,
+                onPrevious = { currentMonth = currentMonth.minus(1, DateTimeUnit.MONTH) },
+                onNext = { currentMonth = currentMonth.plus(1, DateTimeUnit.MONTH) }
+            )
+            if (monthSessions.isEmpty()) {
+                CarteRefonte {
+                    Text(tr("Pas encore de session ce mois-ci."), fontSize = 14.sp, color = Refonte.grise(), modifier = Modifier.padding(16.dp))
+                }
+            } else {
+                DaysCard(monthSessions) { selectedDate = it; filter = "all"; listOpen = true }
+                SharesCard(monthSessions)
+                BestCard(monthSessions)
+            }
+            MostSurfedCard(allSessions)
+            CarteRefonte {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { listOpen = true; filter = "all" }.padding(horizontal = 16.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        when (monthSessions.size) { 0 -> tr("Les sessions"); 1 -> tr("La session"); else -> tr("Les {0} sessions", monthSessions.size) },
+                        fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), modifier = Modifier.weight(1f)
+                    )
+                    ChevronTrait(SettingsIcons.Chevron, Refonte.accent(), 20.dp)
+                }
+            }
+        }
+    } else {
+        val boards = monthSessions.map { boardName(it) }.distinct()
+        val shown = monthSessions.filter { se ->
+            (selectedDate == null || dateOf(se) == selectedDate) && when (filter) {
+                "all" -> true
+                "good" -> feelIndexOf(se.session.rating) in 3..5
+                "motiv" -> isMotivation(se)
+                else -> boardName(se) == filter
+            }
+        }.sortedByDescending { it.session.startTime }
+        PageRefonte(onDismissRequest = closeList, entete = { EnTetePage(tr("Sessions"), closeList, onDismiss) }) {
+            Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                selectedDate?.let { d ->
+                    PuceRefonte("${frenchShortDayName(d).capitalized()} ${d.day}  ×", true) { selectedDate = null }
+                }
+                (listOf("all" to tr("Tout"), "good" to tr("Bon et mieux"), "motiv" to tr("Motivation")) + boards.map { it to it }).forEach { (k, label) ->
+                    PuceRefonte(label, filter == k, Modifier.widthIn(min = 56.dp)) { filter = k }
+                }
+            }
+            if (shown.isEmpty()) {
+                Text(tr("Aucune session avec ce filtre."), fontSize = 14.sp, color = Refonte.grise(), modifier = Modifier.padding(8.dp))
+            } else {
+                shown.forEach { session ->
+                    SessionRecapCard(session, onEdit = { editing = session }, onDelete = { deleting = session })
+                }
+            }
+            if (backup != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)) {
+                    BoutonRefonte(tr("Sauvegarder"), Modifier.weight(1f), icone = SettingsIcons.Save, hauteur = 44.dp) { backup.export() }
+                    BoutonRefonte(tr("Restaurer"), Modifier.weight(1f), icone = SettingsIcons.Upload, hauteur = 44.dp) {
+                        backup.import { ok -> importMessage = if (ok) "Journal restauré." else "Fichier non reconnu." }
+                    }
+                }
+                importMessage?.let { Text(tr(it), fontSize = 13.sp, color = Refonte.grise(), modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
+            }
+        }
+    }
+
+    // Après la page : ces fenêtres s'ouvrent par-dessus.
     editing?.let { e -> SessionEditDialog(e, quiverBoards, { onUpdateSession(it); editing = null }) { editing = null } }
     deleting?.let { d ->
         AlertDialog(
@@ -66,294 +153,16 @@ fun SessionLogHistoryScreen(
             dismissButton = { TextButton(onClick = { deleting = null }) { Text("Annuler") } }
         )
     }
-    val sessionsByDate = remember(allSessions) {
-        allSessions.groupBy { epochMillisToLocalDateTime(it.session.startTime).date }
-    }
-
-    var currentMonth by remember { mutableStateOf(firstOfMonth(nowLocalDateTime().date)) }
-    var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
-    var statsOpen by remember { mutableStateOf(false) }
-    var listOpen by remember { mutableStateOf(false) }
-    var filter by remember { mutableStateOf("all") }
-
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth(0.96f)
-                .fillMaxHeight(0.92f)
-                .clip(RoundedCornerShape(16.dp)),
-            color = colors.background
-        ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp)
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("Journal de session", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onBackground)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            MyGearButton(onClick = onOpenQuiver)
-                            TextButton(onClick = onDismiss) { Text("Fermer") }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "‹",
-                            fontSize = 22.sp,
-                            color = colors.onBackground,
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .clickable { currentMonth = currentMonth.minus(1, DateTimeUnit.MONTH) }
-                                .padding(horizontal = 12.dp, vertical = 4.dp)
-                        )
-                        Text(
-                            text = frenchMonthName(currentMonth).replaceFirstChar { it.uppercase() } + " ${currentMonth.year}",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colors.onBackground
-                        )
-                        Text(
-                            text = "›",
-                            fontSize = 22.sp,
-                            color = colors.onBackground,
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .clickable { currentMonth = currentMonth.plus(1, DateTimeUnit.MONTH) }
-                                .padding(horizontal = 12.dp, vertical = 4.dp)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        listOf("L", "M", "M", "J", "V", "S", "D").forEach { label ->
-                            Text(
-                                text = label,
-                                fontSize = 11.5.sp,
-                                color = colors.onBackground.copy(alpha = 0.5f),
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-
-                    val today = nowLocalDateTime().date
-                    val grid = remember(currentMonth) { monthDaysGrid(currentMonth) }
-                    grid.chunked(7).forEach { week ->
-                        Row(modifier = Modifier.fillMaxWidth()) {
-                            week.forEach { date ->
-                                val day = date?.let { sessionsByDate[it] }.orEmpty()
-                                val best = day.mapNotNull { feelIndexOf(it.session.rating) }.minByOrNull { FEEL_QUALITY_ORDER.indexOf(it) }
-                                val isSelected = date != null && date == selectedDate
-                                val isFuture = date != null && date > today
-                                val isToday = date != null && date == today
-                                val cellColor = if (best != null) bandWordColor(SESSION_FEELS[best].second) else colors.surfaceVariant
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .aspectRatio(1.1f)
-                                        .padding(2.5.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(if (date == null) Color.Transparent else cellColor.copy(alpha = if (isFuture) 0.35f else 1f))
-                                        // Aujourd'hui est toujours entouré (c'est le repère de départ) ; le jour choisi pour filtrer la liste a un trait plus épais.
-                                        .then(if (isSelected) Modifier.border(3.dp, colors.primary, RoundedCornerShape(10.dp))
-                                            else if (isToday) Modifier.border(2.dp, colors.primary, RoundedCornerShape(10.dp)) else Modifier)
-                                        .then(if (date != null) Modifier.clickable { selectedDate = if (selectedDate == date) null else date; if (selectedDate != null) listOpen = true } else Modifier),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    if (date != null) Text(
-                                        text = date.day.toString(), fontSize = 12.sp,
-                                        fontWeight = if (best != null || isToday) FontWeight.ExtraBold else FontWeight.Normal,
-                                        color = if (best != null) Color.White else if (isToday) colors.primary else colors.onBackground.copy(alpha = if (isFuture) 0.4f else 1f)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Le mois affiché, la semaine en cours : heures, répartition, idéal (le détail s'ouvre au toucher).
-                    val monthSessions = remember(allSessions, currentMonth) {
-                        allSessions.filter { epochMillisToLocalDateTime(it.session.startTime).date.let { d -> d.year == currentMonth.year && d.month == currentMonth.month } }
-                    }
-                    val weekStart = today.minus(today.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
-                    val weekSessions = remember(allSessions, today) {
-                        allSessions.filter { epochMillisToLocalDateTime(it.session.startTime).date.let { d -> d >= weekStart && d <= today } }
-                    }
-                    val isThisMonth = currentMonth.year == today.year && currentMonth.month == today.month
-                    JournalSummary(monthSessions, weekSessions, isThisMonth, frenchMonthName(currentMonth), statsOpen) { statsOpen = !statsOpen }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-                    SessionsFold(
-                        monthCount = monthSessions.size, weekCount = weekSessions.size, isThisMonth = isThisMonth,
-                        open = listOpen || selectedDate != null, onToggle = { listOpen = !listOpen; if (!listOpen) selectedDate = null }
-                    )
-                    if (listOpen || selectedDate != null) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        val boards = monthSessions.map { it.quiverBoard.model.replaceFirstChar { c -> c.uppercase() } }.distinct()
-                        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            (listOf("all" to tr("Tout"), "good" to tr("Bon et mieux"), "motiv" to ("💪 " + tr("Motivation"))) + boards.map { it to it }).forEach { (k, label) ->
-                                Text(
-                                    label, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1,
-                                    color = if (filter == k) colors.onPrimary else colors.onSurfaceVariant,
-                                    modifier = Modifier.clip(RoundedCornerShape(50)).background(if (filter == k) colors.primary else colors.surfaceVariant)
-                                        .clickable { filter = k }.padding(horizontal = 12.dp, vertical = 7.dp)
-                                )
-                            }
-                        }
-                        val shown = monthSessions.filter { se ->
-                            (selectedDate == null || epochMillisToLocalDateTime(se.session.startTime).date == selectedDate) && when (filter) {
-                                "all" -> true
-                                "good" -> feelIndexOf(se.session.rating) in 3..5
-                                "motiv" -> feelIndexOf(se.session.rating).let { it != null && it <= 2 }
-                                else -> se.quiverBoard.model.replaceFirstChar { c -> c.uppercase() } == filter
-                            }
-                        }.sortedByDescending { it.session.startTime }
-                        if (selectedDate != null) {
-                            Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
-                                Text(tr("Tout voir"), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colors.primary,
-                                    modifier = Modifier.clip(CircleShape).clickable { selectedDate = null }.padding(horizontal = 10.dp, vertical = 6.dp))
-                            }
-                        }
-                        if (shown.isEmpty()) {
-                            Text(
-                                text = tr(if (selectedDate != null) "Aucune session ce jour-là avec ce filtre." else "Aucune session avec ce filtre."),
-                                fontSize = 12.sp, color = colors.onBackground.copy(alpha = 0.6f), modifier = Modifier.padding(top = 10.dp)
-                            )
-                        } else {
-                            shown.groupBy { epochMillisToLocalDateTime(it.session.startTime).date }.forEach { (date, list) ->
-                                val mins = list.sumOf { ((it.session.endTime - it.session.startTime) / 60_000L).toInt() }
-                                Row(modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 6.dp, start = 2.dp, end = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("${frenchShortDayName(date)} ${date.day} ${frenchMonthName(date)}".uppercase(), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground.copy(alpha = 0.6f))
-                                    Text(durationHm(mins), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = colors.onBackground.copy(alpha = 0.6f))
-                                }
-                                list.forEach { session ->
-                                    SessionRecapCard(session, onEdit = { editing = session }, onDelete = { deleting = session })
-                                    Spacer(modifier = Modifier.height(10.dp))
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(72.dp))
-                }
-
-                FloatingActionButton(
-                    onClick = onOpenNewEntry,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(20.dp)
-                ) {
-                    Text("+", fontSize = 24.sp)
-                }
-            }
-        }
-    }
 }
 
-@Composable
-private fun SessionRecapCard(session: SurfSessionWithRelations, onEdit: () -> Unit = {}, onDelete: () -> Unit = {}) {
-    val colors = MaterialTheme.colorScheme
-    val startTime = epochMillisToLocalDateTime(session.session.startTime)
-    val endTime = epochMillisToLocalDateTime(session.session.endTime)
+private fun dateOf(s: SurfSessionWithRelations): LocalDate = epochMillisToLocalDateTime(s.session.startTime).date
 
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = colors.surface,
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = hmShort(startTime) + " → " + hmShort(endTime) + " · " + session.microSpot.name,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = colors.onSurface
-                )
-                feelIndexOf(session.session.rating)?.let { i ->
-                    Text(tr(SESSION_FEELS[i].first), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = bandWordColor(SESSION_FEELS[i].second))
-                }
-            }
-            val forecast = session.condition.forecastScore
-            if (forecast != null) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(tr("Prévu"), fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.7f))
-                    Text(forecastLabel(forecast), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = bandWordColor(forecastBand(forecast)))
-                    Text("· " + tr("Vécu"), fontSize = 11.5.sp, color = colors.onSurface.copy(alpha = 0.7f))
-                    feelIndexOf(session.session.rating)?.let { i ->
-                        Text(tr(SESSION_FEELS[i].first), fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, color = bandWordColor(SESSION_FEELS[i].second))
-                    }
-                }
-            }
+private fun boardName(s: SurfSessionWithRelations): String = s.quiverBoard.model.capitalized()
 
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = tr("Planche") + " : " + session.quiverBoard.model.replaceFirstChar { it.uppercase() },
-                fontSize = 12.sp,
-                color = colors.onSurface.copy(alpha = 0.7f)
-            )
-            Text(
-                text = if (session.condition.hasConditions) conditionsLine(session.condition) else tr("Conditions non gardées (saisie à la main)."),
-                fontSize = 12.sp,
-                color = colors.onSurface.copy(alpha = 0.7f)
-            )
+private fun String.capitalized(): String = replaceFirstChar { it.uppercase() }
 
-            if (!session.session.comment.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = session.session.comment,
-                    fontSize = 12.sp,
-                    color = colors.onSurface
-                )
-            }
-
-            val mediaUriString = session.session.mediaUri
-            if (!mediaUriString.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                SessionMediaView(mediaUriString)
-            }
-            Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
-                Text(
-                    tr("Modifier"), fontSize = 12.sp, color = colors.primary,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onEdit).padding(horizontal = 10.dp, vertical = 6.dp)
-                )
-                Text(
-                    tr("Supprimer"), fontSize = 12.sp, color = AppColors.WindHigh,
-                    modifier = Modifier.clip(CircleShape).clickable(onClick = onDelete).padding(horizontal = 10.dp, vertical = 6.dp)
-                )
-            }
-        }
-    }
-}
-
-private fun hmShort(t: kotlinx.datetime.LocalDateTime): String = t.hour.toString() + " h " + t.minute.toString().padStart(2, '0')
-
-/** « Conditions : 441 kJ · houle 1,4 m · 12 s · WNW · vent 7 km/h ESE » : période arrondie à la seconde, direction de la houle comprise. */
-private fun conditionsLine(c: ConditionSnapshot): String {
-    val height = formatDecimal(c.waveHeight, 1).replace('.', ',')
-    val swellDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.waveDirection.toDouble()))
-    val windDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.windDirection.toDouble()))
-    return "Conditions : ${c.energyKj} kJ · houle $height m · ${c.wavePeriod.roundToInt()} s · $swellDir (${c.waveDirection}°) · vent ${c.windSpeedKmh} km/h $windDir"
-}
+/** Une session « motivation » : dans l'eau alors que les vagues n'étaient pas terribles (Mauvais à Correct). */
+private fun isMotivation(s: SurfSessionWithRelations): Boolean = feelIndexOf(s.session.rating).let { it != null && it <= 2 }
 
 /** Du meilleur au moins bon : Parfait, Très bon, Bon, Challengeant, Correct, Médiocre, Mauvais (rangs de [SESSION_FEELS]). */
 private val FEEL_QUALITY_ORDER = listOf(5, 4, 3, 6, 2, 1, 0)
@@ -363,85 +172,310 @@ private fun sessionMinutes(s: SurfSessionWithRelations): Int = ((s.session.endTi
 /** « 2 h 30 » : une durée en minutes. */
 private fun durationHm(min: Int): String = (min / 60).toString() + " h " + (min % 60).toString().padStart(2, '0')
 
-@OptIn(ExperimentalLayoutApi::class)
-/** Le résumé : les heures de la semaine et du mois sur une ligne ; au toucher, la répartition, la motivation, l'idéal et la planche. */
+private fun dec(x: Double): String = formatDecimal(x, 1).replace('.', ',').removeSuffix(",0")
+
+/** Le trait vertical fin entre deux colonnes d'une carte. */
 @Composable
-private fun JournalSummary(
-    month: List<SurfSessionWithRelations>, week: List<SurfSessionWithRelations>, isThisMonth: Boolean, monthName: String,
-    open: Boolean, onToggle: () -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    val monthMin = month.sumOf { sessionMinutes(it) }
-    val weekMin = week.sumOf { sessionMinutes(it) }
-    Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant).clickable(onClick = onToggle).padding(horizontal = 14.dp, vertical = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(tr("Cette semaine").uppercase(), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Text(durationHm(weekMin), fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurface, maxLines = 1)
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                Text((if (isThisMonth) tr("Ce mois-ci") else monthName.replaceFirstChar { it.uppercase() }).uppercase(), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant, maxLines = 1)
-                Text(durationHm(monthMin), fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurface, maxLines = 1)
-            }
-            CollapseChevron(!open, onToggle)
+private fun ColumnDivider(height: Int) {
+    Box(Modifier.width(1.dp).height(height.dp).background(Refonte.grise().copy(alpha = 0.3f)))
+}
+
+/** Un grand chiffre suivi de son unité en petit : « 16 h 30 ». */
+@Composable
+private fun BigValue(big: String, small: String, size: Int = 36) {
+    Text(
+        buildAnnotatedString {
+            append(big)
+            if (small.isNotEmpty()) withStyle(SpanStyle(fontSize = (size / 2).sp)) { append(" $small") }
+        },
+        fontSize = size.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), maxLines = 1
+    )
+}
+
+/** Les trois barres du temps « motivation ». */
+@Composable
+private fun MotivationBars(color: Color) {
+    Canvas(Modifier.size(14.dp, 13.dp)) {
+        val w = size.width / 5f
+        listOf(0.45f, 0.72f, 1f).forEachIndexed { i, h ->
+            drawRoundRect(color, Offset(i * 2 * w, size.height * (1 - h)), Size(w, size.height * h), CornerRadius(w / 3))
         }
-        if (open) {
-            Spacer(Modifier.height(12.dp))
-            if (month.isEmpty()) {
-                Text(tr("Pas encore de session ce mois-ci."), fontSize = 12.5.sp, color = colors.onSurfaceVariant)
-            } else {
-                val byFeel = FEEL_QUALITY_ORDER.map { i -> i to month.filter { feelIndexOf(it.session.rating) == i }.sumOf { sessionMinutes(it) } }.filter { it.second > 0 }
-                Text(tr("Répartition").uppercase(), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
-                Row(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).height(12.dp).clip(RoundedCornerShape(6.dp))) {
-                    byFeel.forEach { (i, m) -> Box(Modifier.weight(m.toFloat()).fillMaxHeight().background(bandWordColor(SESSION_FEELS[i].second))) }
-                }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    byFeel.forEach { (i, m) ->
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(8.dp).clip(CircleShape).background(bandWordColor(SESSION_FEELS[i].second)))
-                            Text(" " + tr(SESSION_FEELS[i].first) + " " + durationHm(m), fontSize = 11.5.sp, color = colors.onSurface)
-                        }
-                    }
-                }
-                val motiv = month.filter { feelIndexOf(it.session.rating).let { f -> f != null && f <= 2 } }.sumOf { sessionMinutes(it) }
-                if (motiv > 0) Text("💪 " + tr("Motivation") + " : " + durationHm(motiv) + " " + tr("dans l'eau alors que les vagues n'étaient pas terribles."), fontSize = 12.5.sp, color = colors.onSurface, modifier = Modifier.padding(top = 10.dp))
-                val good = month.filter { feelIndexOf(it.session.rating) in 3..5 && it.condition.hasConditions }
-                if (good.isNotEmpty()) {
-                    Text(tr("Ton idéal").uppercase() + " · " + tr("sessions Bon et mieux"), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
-                    val hs = good.map { it.condition.waveHeight }; val ps = good.map { it.condition.wavePeriod.roundToInt() }
-                    fun r1(x: Double) = formatDecimal(x, 1).replace('.', ',')
-                    val windDir = good.groupingBy { SurfUnitsHelper.formatCardinalFr(getCardinalDirection(it.condition.windDirection.toDouble())) }.eachCount().maxByOrNull { it.value }?.key
-                    val windAvg = good.map { it.condition.windSpeedKmh }.average().roundToInt()
-                    val coefs = good.mapNotNull { it.condition.tideCoeff }
-                    val boardTop = good.groupingBy { it.quiverBoard.model.replaceFirstChar { c -> c.uppercase() } }.eachCount().maxByOrNull { it.value }
-                    val lines = buildList {
-                        add(tr("Houle") + " " + r1(hs.min()) + " " + tr("à") + " " + r1(hs.max()) + " m · " + ps.min() + " " + tr("à") + " " + ps.max() + " s")
-                        add(tr("Vent") + " " + windDir.orEmpty() + ", ~" + windAvg + " km/h")
-                        if (coefs.isNotEmpty()) add(tr("Marée") + " coef " + coefs.min() + " " + tr("à") + " " + coefs.max())
-                        boardTop?.let { add(tr("Planche") + " " + it.key + " (" + it.value + " / " + good.size + ")") }
-                    }
-                    lines.forEach { Text(it, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.primary, modifier = Modifier.padding(top = 3.dp)) }
+    }
+}
+
+@Composable
+private fun MonthCard(
+    month: LocalDate, sessions: List<SurfSessionWithRelations>, weekMin: Int, isThisMonth: Boolean, onPrevious: () -> Unit, onNext: () -> Unit
+) {
+    val total = sessions.sumOf { sessionMinutes(it) }
+    val days = sessions.map { dateOf(it) }.distinct().size
+    val motiv = sessions.filter { isMotivation(it) }.sumOf { sessionMinutes(it) }
+    CarteRefonte {
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).clickable(onClick = onPrevious), contentAlignment = Alignment.Center) { ChevronTrait(SettingsIcons.Back, Refonte.texte(), 20.dp) }
+            Text(
+                frenchMonthName(month).capitalized() + " ${month.year}", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(),
+                textAlign = TextAlign.Center, modifier = Modifier.weight(1f)
+            )
+            Box(Modifier.size(44.dp).clickable(onClick = onNext), contentAlignment = Alignment.Center) { ChevronTrait(SettingsIcons.Chevron, Refonte.texte(), 20.dp) }
+        }
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            StatColumn(tr(if (isThisMonth) "Ce mois-ci" else "Ce mois"), Modifier.weight(1f)) {
+                BigValue((total / 60).toString(), "h " + (total % 60).toString().padStart(2, '0'))
+                Text(tr("dans l'eau"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), maxLines = 1)
+            }
+            ColumnDivider(76)
+            StatColumn(tr("Sessions"), Modifier.weight(1f)) {
+                BigValue(sessions.size.toString(), "")
+                Text(tr(if (days == 1) "en {0} jour" else "en {0} jours", days), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), maxLines = 1)
+            }
+            ColumnDivider(76)
+            StatColumn(tr("Cette semaine"), Modifier.weight(1f)) {
+                BigValue((weekMin / 60).toString(), "h " + (weekMin % 60).toString().padStart(2, '0'))
+                // Le temps « motivation » du mois affiché ; rien s'il n'y en a pas.
+                if (motiv > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    MotivationBars(Refonte.accent())
+                    Text(tr("{0} ce mois", durationHm(motiv)), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), maxLines = 1)
                 }
             }
         }
     }
 }
 
-/** La ligne « Sessions · 8 ce mois-ci · 2 cette semaine » qui ouvre ou replie la liste des jours. */
 @Composable
-private fun SessionsFold(monthCount: Int, weekCount: Int, isThisMonth: Boolean, open: Boolean, onToggle: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant).clickable(onClick = onToggle).padding(start = 14.dp, top = 4.dp, bottom = 4.dp, end = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(tr("Sessions").uppercase(), fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = colors.onSurfaceVariant)
+private fun StatColumn(label: String, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte(), maxLines = 1)
+        content()
+    }
+}
+
+/** Les jours surfés du mois, chacun avec la couleur de son meilleur ressenti ; neuf par rangée. */
+@Composable
+private fun DaysCard(sessions: List<SurfSessionWithRelations>, onDay: (LocalDate) -> Unit) {
+    val byDate = sessions.groupBy { dateOf(it) }
+    val dashed = Refonte.grise().copy(alpha = 0.25f)
+    CarteRefonte {
+        Column(modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp)) {
+            byDate.keys.sorted().chunked(9).forEach { row ->
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    row.forEach { date ->
+                        val best = byDate.getValue(date).mapNotNull { feelIndexOf(it.session.rating) }.minByOrNull { FEEL_QUALITY_ORDER.indexOf(it) }
+                        Column(
+                            modifier = Modifier.weight(1f)
+                                .drawBehind {
+                                    drawLine(dashed, Offset(0f, 0f), Offset(0f, size.height), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx())))
+                                }
+                                .clickable { onDay(date) }.padding(vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(frenchShortDayName(date), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Refonte.grise(), maxLines = 1)
+                            Text(date.day.toString(), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte())
+                            Box(
+                                Modifier.padding(top = 6.dp).width(28.dp).height(8.dp).clip(RoundedCornerShape(4.dp))
+                                    .background(if (best != null) bandWordColor(SESSION_FEELS[best].second) else Refonte.grise())
+                            )
+                        }
+                    }
+                    repeat(9 - row.size) { if (byDate.size > 9) Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+/** La répartition du temps du mois par ressenti : une barre, puis les durées sur trois colonnes. */
+@Composable
+private fun SharesCard(sessions: List<SurfSessionWithRelations>) {
+    val byFeel = FEEL_QUALITY_ORDER.map { i -> i to sessions.filter { feelIndexOf(it.session.rating) == i }.sumOf { sessionMinutes(it) } }.filter { it.second > 0 }
+    if (byFeel.isEmpty()) return
+    CarteRefonte {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp)) {
+            Row(modifier = Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp))) {
+                byFeel.forEach { (i, m) -> Box(Modifier.weight(m.toFloat()).fillMaxHeight().background(bandWordColor(SESSION_FEELS[i].second))) }
+            }
+            byFeel.chunked(3).forEach { row ->
+                Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                    row.forEach { (i, m) ->
+                        Column(Modifier.weight(1f)) {
+                            Text(durationHm(m), fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, color = bandWordColor(SESSION_FEELS[i].second))
+                            Text(tr(SESSION_FEELS[i].first), fontSize = 12.5.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+                        }
+                    }
+                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+/** Le nom entier d'une direction simple (« Est ») ; les directions à trois lettres restent en lettres. */
+private fun windDirectionName(cardinal: String): String = when (cardinal) {
+    "N" -> tr("Nord"); "S" -> tr("Sud"); "E" -> tr("Est"); "O" -> tr("Ouest")
+    "NE" -> tr("Nord-Est"); "NO" -> tr("Nord-Ouest"); "SE" -> tr("Sud-Est"); "SO" -> tr("Sud-Ouest")
+    else -> SurfUnitsHelper.formatCardinalFr(cardinal)
+}
+
+/** La planche la plus surfée, toutes sessions confondues : son nom (les ex æquo ensemble), ses sessions et le total. */
+internal class MostSurfed(val names: List<String>, val count: Int, val total: Int)
+
+/** Au nombre de sessions, puis au temps dans l'eau ; null sans session avec une planche nommée. */
+internal fun mostSurfed(sessions: List<SurfSessionWithRelations>): MostSurfed? {
+    val named = sessions.filter { it.quiverBoard.model.isNotBlank() }
+    val boards = named.groupBy { it.quiverBoard.id }.values
+    val best = boards.maxWithOrNull(compareBy({ it.size }, { list -> list.sumOf { sessionMinutes(it) } })) ?: return null
+    val minutes = best.sumOf { sessionMinutes(it) }
+    val names = boards.filter { list -> list.size == best.size && list.sumOf { sessionMinutes(it) } == minutes }.map { boardName(it.first()) }
+    return MostSurfed(names.sorted(), best.size, named.size)
+}
+
+/** Une ligne discrète : un constat du carnet, pas un conseil. */
+@Composable
+private fun MostSurfedCard(sessions: List<SurfSessionWithRelations>) {
+    val most = mostSurfed(sessions) ?: return
+    CarteRefonte {
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(tr("Planche la plus surfée"), fontSize = 12.5.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
             Text(
-                "$monthCount " + tr(if (isThisMonth) "ce mois-ci" else "ce mois") + " · $weekCount " + tr("cette semaine"),
-                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface
+                most.names.joinToString(", ") + " · " + tr(if (most.count > 1) "{0} sessions sur {1}" else "{0} session sur {1}", most.count, most.total),
+                fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Refonte.texte()
             )
         }
-        CollapseChevron(!open, onToggle)
+    }
+}
+
+/** « Tes meilleures sessions » (Bon, Très bon, Parfait) : houle, vent, moment de la marée et planche. */
+@Composable
+private fun BestCard(sessions: List<SurfSessionWithRelations>) {
+    val good = sessions.filter { feelIndexOf(it.session.rating) in 3..5 && it.condition.hasConditions }
+    if (good.isEmpty()) return
+    // Au bord seulement si toutes ces sessions l'ont : on ne mélange pas les deux mesures dans un même écart.
+    val allShore = good.all { it.condition.shoreHeight != null }
+    val heights = good.map { if (allShore) it.condition.shownHeight else it.condition.waveHeight }
+    val periods = good.map { it.condition.wavePeriod.roundToInt() }
+    val windDir = good.groupingBy { getCardinalDirection(it.condition.windDirection.toDouble()) }.eachCount().maxByOrNull { it.value }?.key
+    val windAvg = good.map { it.condition.windSpeedKmh }.average().roundToInt()
+    val moments = good.mapNotNull { tideMoment(it.condition.tidePhase, it.condition.tideNextHigh, it.condition.tideNextMin) }
+    val moment = moments.groupingBy { it }.eachCount().maxByOrNull { it.value }
+    val board = good.groupingBy { boardName(it) }.eachCount().maxByOrNull { it.value }
+    CarteRefonte {
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(tr("Tes meilleures sessions"), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.grise())
+            Row(modifier = Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                StatColumn(tr("Houle"), Modifier.weight(1f)) {
+                    val low = dec(heights.min()); val high = dec(heights.max())
+                    BigValue(if (low == high) low else "$low–$high", "m", 32)
+                    if (!allShore) Text(tr("large"), fontSize = 11.sp, color = Refonte.grise())
+                    Text(
+                        if (periods.min() == periods.max()) "${periods.min()} s" else "${periods.min()} " + tr("à") + " ${periods.max()} s",
+                        fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte()
+                    )
+                }
+                ColumnDivider(76)
+                StatColumn(tr("Vent"), Modifier.weight(1f)) {
+                    BigValue("~$windAvg", "km/h", 32)
+                    Text(windDir?.let { windDirectionName(it) }.orEmpty(), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+                }
+                ColumnDivider(76)
+                StatColumn(tr("Marée"), Modifier.weight(1f)) {
+                    Text(
+                        when (moment?.key) { "low" -> tr("Basse"); "high" -> tr("Haute"); "mid" -> tr("Mi-marée"); else -> "–" },
+                        fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), maxLines = 1, modifier = Modifier.padding(vertical = 7.dp)
+                    )
+                    if (moment != null) Text(tr("{0} fois sur {1}", moment.value, moments.size), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.texte())
+                }
+            }
+            if (board != null) Text(
+                tr("Planche") + " ${board.key} · " + tr("{0} sur {1}", board.value, good.size),
+                fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+    }
+}
+
+/** Une session de la liste (maquette 12) : liseré de la couleur du ressenti, houle, vent, marée, note, planche. */
+@Composable
+private fun SessionRecapCard(session: SurfSessionWithRelations, onEdit: () -> Unit, onDelete: () -> Unit) {
+    val start = epochMillisToLocalDateTime(session.session.startTime)
+    val end = epochMillisToLocalDateTime(session.session.endTime)
+    val feel = feelIndexOf(session.session.rating)
+    val stripe = if (feel != null) bandWordColor(SESSION_FEELS[feel].second) else Color.Transparent
+    val c = session.condition
+    CarteRefonte {
+        Column(
+            modifier = Modifier.fillMaxWidth()
+                .drawBehind { drawRect(stripe, size = Size(4.dp.toPx(), size.height)) }
+                .padding(start = 14.dp, end = 10.dp, top = 10.dp, bottom = 4.dp)
+        ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    buildAnnotatedString {
+                        append(frenchShortDayName(start.date).capitalized() + " ${start.date.day} ")
+                        withStyle(SpanStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())) {
+                            // Le pic quand il porte un autre nom que le spot.
+                            val spot = session.microSpot.parentSpotName
+                            append(if (session.microSpot.name == spot) spot else "$spot · ${session.microSpot.name}")
+                        }
+                    },
+                    fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), modifier = Modifier.weight(1f)
+                )
+                if (feel != null) Text(tr(SESSION_FEELS[feel].first), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = stripe)
+            }
+            Row(modifier = Modifier.fillMaxWidth()) {
+                // La flèche est dessinée : la police embarquée ne l'a pas.
+                Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${start.hour} h ${start.minute.toString().padStart(2, '0')}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+                    SettingsIcon(SettingsIcons.ArrowRight, Refonte.grise(), 14.dp, Modifier.padding(horizontal = 3.dp))
+                    Text("${end.hour} h ${end.minute.toString().padStart(2, '0')}", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+                }
+                val forecast = c.forecastScore
+                if (forecast != null) {
+                    Text(tr("Prévu") + " ", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Refonte.grise())
+                    Text(forecastLabel(forecast), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = bandWordColor(forecastBand(forecast)))
+                }
+            }
+            if (!c.hasConditions) {
+                Text(tr("Conditions non gardées (saisie à la main)."), fontSize = 12.5.sp, color = Refonte.grise(), modifier = Modifier.padding(top = 8.dp))
+            } else {
+                Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val swellDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.waveDirection.toDouble()))
+                    RecapColumn(dec(c.shownHeight) + " m", (if (c.shoreHeight == null) tr("large") + " · " else "") + "${c.wavePeriod.roundToInt()} s", "$swellDir ${c.waveDirection}° · ${c.energyKj} kJ", Modifier.weight(1.12f))
+                    ColumnDivider(36)
+                    val windDir = SurfUnitsHelper.formatCardinalFr(getCardinalDirection(c.windDirection.toDouble()))
+                    RecapColumn("$windDir ${c.windSpeedKmh}", "km/h", tr("vent"), Modifier.weight(0.9f))
+                    ColumnDivider(36)
+                    val word = tideDirectionWord(c.tidePhase, c.tideNextHigh)
+                    val detail = listOfNotNull(tideDistanceLabel(c.tideNextHigh, c.tideNextMin), c.tideCoeff?.let { tr("coef") + " $it" }).joinToString(" · ")
+                    RecapColumn(word?.let { tr(it) } ?: "", "", detail, Modifier.weight(1.3f))
+                }
+            }
+            if (!session.session.comment.isNullOrBlank()) {
+                Text(session.session.comment, fontSize = 13.5.sp, color = Refonte.texte().copy(alpha = 0.85f), modifier = Modifier.padding(top = 6.dp))
+            }
+            val media = session.session.mediaUri
+            if (!media.isNullOrBlank()) {
+                Spacer(Modifier.height(8.dp))
+                SessionMediaView(media)
+            }
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(boardName(session), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Refonte.accent(), modifier = Modifier.weight(1f))
+                IconeAction(SettingsIcons.Pen, tr("Modifier"), Refonte.grise(), onEdit)
+                IconeAction(SettingsIcons.Bin, tr("Supprimer"), Refonte.grise(), onDelete)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecapColumn(value: String, unit: String, detail: String, modifier: Modifier) {
+    Column(modifier) {
+        Text(
+            buildAnnotatedString {
+                append(value)
+                if (unit.isNotEmpty()) withStyle(SpanStyle(fontSize = 11.5.sp, color = Refonte.grise())) { append(" $unit") }
+            },
+            fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = Refonte.texte(), maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
+        if (detail.isNotEmpty()) Text(detail, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium, color = Refonte.grise(), maxLines = 2)
     }
 }

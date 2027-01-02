@@ -111,7 +111,8 @@ class SurfRepositoryTest {
         }
         val h = repository(engine).getHybridForecast(45.38, -1.16, ForecastEngineConfig(), today).hourly[0]
         assertEquals(0.6, h.secondaryHeight, 1e-9)
-        assertEquals(12.0, h.secondaryPeriod, 1e-9)
+        // 12 s de période moyenne, convertie en période de pic comme la houle principale.
+        assertEquals(14.4, h.secondaryPeriod, 1e-9)
         assertEquals(200f, h.secondaryDirection)
     }
 
@@ -232,7 +233,8 @@ class SurfRepositoryTest {
         assertEquals(15, shortTerm.temperature)
         assertEquals(12, shortTerm.feelsLike)
         assertEquals(3, shortTerm.weatherCode)
-        assertEquals(80, shortTerm.cloudCover)
+        // Nuages du modèle européen (0 %), pas ceux de Météo-France (80 %) : choix du 29 décembre.
+        assertEquals(0, shortTerm.cloudCover)
 
         val longTerm = result.hourly[1]
         assertEquals(1.1, longTerm.waveHeight)

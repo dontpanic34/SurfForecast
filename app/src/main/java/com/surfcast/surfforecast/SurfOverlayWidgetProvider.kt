@@ -6,32 +6,19 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.os.SystemClock
+import android.view.View
 import android.widget.RemoteViews
-import java.util.Locale
 
 /**
- * Bandeau fin sans fond, pensé pour être glissé au-dessus de l'horloge (zone "at a
- * glance"). Trois lignes lisibles plutôt qu'une seule phrase trop longue pour tenir à
- * l'écran, chacune commençant par son icône :
- *   🌙 Marée basse 11h15 (92) · 17°C          ↻ 14:32
- *   🌊 1.5m · 11s (↗1.7m à 15:00, ↘9s à 15:00)
- *   💨 SE 7km/h (vire SSO 12km/h à 11:00)
- * L'heure de dernière mise à jour réussie du widget est nichée à droite de la ligne
- * marée, en petit et à faible opacité (semi-camouflée), pour repérer d'un coup d'œil
- * des données devenues périmées sans polluer la lecture du reste.
- * La rotation du vent donne l'heure exacte du changement de direction (premier moment
- * dans les 12h à venir où l'écart angulaire réel dépasse 45°), pas juste "de/vers". La ligne
- * houle garde toujours "hauteur · période" d'abord, en clair ; une parenthèse liste
- * ensuite ce qui va vraiment changer (hauteur et/ou période, chacune avec sa propre
- * heure si elles ne basculent pas en même temps) — ↗/↘ + la future valeur + l'heure.
- * Les mentions de tendance ("forcit"/"tombe" pour le vent) ne s'affichent que
- * s'il y a un vrai changement à venir sur les prochaines heures ; rien n'est écrit si
- * ça reste stable. Tout en blanc (pas de code couleur vent/marée ici) : sur une photo
- * de fond d'écran quelconque, des teintes claires comme le jaune ou le vert deviennent
- * illisibles. Ne fait plus aucun appel réseau : il relit WidgetDataCache, alimenté par
- * SurfViewModel dès que l'appli a des données fraîches pour le spot favori.
+ * Le widget d'écran d'accueil : sans fond, trois colonnes égales comme la bande de la vue Nouveau (vent, houle, marée), une
+ * seule taille. Il ne fait aucun appel réseau : il redessine [WidgetDataCache], rempli par l'appli et par [WidgetRefreshWorker].
+ * Le temps qui reste avant la marée se décompte tout seul.
  */
-@Suppress("SpellCheckingInspection")
 class SurfOverlayWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
@@ -41,76 +28,89 @@ class SurfOverlayWidgetProvider : AppWidgetProvider() {
     companion object {
 
         fun renderWidgets(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-            val snapshot = WidgetDataCache.read(context) ?: return
+            val model = WidgetDataCache.read(context) ?: return
+            val now = System.currentTimeMillis()
+            val tides = model.nextTides(now)
+            val next = tides.firstOrNull()
+            val density = context.resources.displayMetrics.density
+            val open = PendingIntent.getActivity(
+                context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
 
-            val formattedH = String.format(Locale.US, "%.1fm", snapshot.waveHeight)
-            val speed = SurfUnitsHelper.formatWindValue(snapshot.windSpeedKmh, snapshot.windUnit)
-            val unit = when (snapshot.windUnit) {
-                "knots" -> "kts"
-                "bft" -> "bft"
-                else -> "km/h"
-            }
-
-            val waveClauses = mutableListOf<String>()
-            if (snapshot.waveTrend != Trend.STABLE && snapshot.waveChangeTime != null && snapshot.waveChangeHeight != null) {
-                val arrow = if (snapshot.waveTrend == Trend.RISING) "↗" else "↘"
-                val futureH = String.format(Locale.US, "%.1fm", snapshot.waveChangeHeight)
-                waveClauses.add("$arrow$futureH à ${snapshot.waveChangeTime}")
-            }
-            if (snapshot.periodTrend != Trend.STABLE && snapshot.periodChangeTime != null && snapshot.periodChangeValue != null) {
-                val arrow = if (snapshot.periodTrend == Trend.RISING) "↗" else "↘"
-                waveClauses.add("$arrow${snapshot.periodChangeValue}s à ${snapshot.periodChangeTime}")
-            }
-            val waveSuffix = if (waveClauses.isNotEmpty()) " (${waveClauses.joinToString(", ")})" else ""
-
-            val windClauses = mutableListOf<String>()
-            when (snapshot.windSpeedTrend) {
-                Trend.RISING -> windClauses.add("forcit")
-                Trend.FALLING -> windClauses.add("tombe")
-                Trend.STABLE -> {}
-            }
-            if (snapshot.windRotationToDir != null && snapshot.windRotationTime != null) {
-                val rotationClause = buildString {
-                    append("vire ${snapshot.windRotationToDir}")
-                    if (snapshot.windRotationSpeedKmh != null) {
-                        append(" ${SurfUnitsHelper.formatWindValue(snapshot.windRotationSpeedKmh, snapshot.windUnit)}$unit")
-                    }
-                    append(" à ${snapshot.windRotationTime}")
-                }
-                windClauses.add(rotationClause)
-            }
-            val windSuffix = if (windClauses.isNotEmpty()) " (${windClauses.joinToString(", ")})" else ""
-
-            val tideLine = if (snapshot.nextTideTime != null) {
-                val tideLabel = if (snapshot.nextTideIsHigh == true) "Marée haute" else "Marée basse"
-                val coefSuffix = if (snapshot.nextTideCoef != null) " (${snapshot.nextTideCoef})" else ""
-                "🌙 $tideLabel ${snapshot.nextTideTime}$coefSuffix · ${snapshot.temp}°C"
-            } else {
-                "🌙 Marée -- · ${snapshot.temp}°C"
-            }
-
-            val waveLine = "🌊 $formattedH · ${snapshot.wavePeriod}s$waveSuffix"
-            val windLine = "💨 ${snapshot.dirFr} $speed $unit$windSuffix"
-            val updatedLine = "↻ ${snapshot.lastUpdateTime}"
-
-            for (appWidgetId in appWidgetIds) {
+            for (id in appWidgetIds) {
                 val views = RemoteViews(context.packageName, R.layout.widget_surf_live)
-                views.setTextViewText(R.id.widget_text_tide, tideLine)
-                views.setTextViewText(R.id.widget_text_wave, waveLine)
-                views.setTextViewText(R.id.widget_text_wind, windLine)
-                views.setTextViewText(R.id.widget_text_updated, updatedLine)
+                fun text(view: Int, value: String?) {
+                    views.setTextViewText(view, value.orEmpty())
+                    views.setViewVisibility(view, if (value.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE)
+                }
+                text(R.id.widget_updated, model.updated)
 
-                val clickIntent = Intent(context, MainActivity::class.java)
-                val pendingIntent = PendingIntent.getActivity(
-                    context,
-                    0,
-                    clickIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+                text(R.id.widget_wind_title, tr("Vent").uppercase())
+                views.setImageViewBitmap(R.id.widget_wind_arrow, arrow(model.windAngle, model.windColor, 18 * density))
+                text(R.id.widget_wind_value, model.windValue)
+                text(R.id.widget_wind_unit, model.windUnit)
+                text(R.id.widget_wind_dir, model.windDir)
+                text(R.id.widget_wind_trend, model.windTrend)
 
-                appWidgetManager.updateAppWidget(appWidgetId, views)
+                text(R.id.widget_swell_title, tr("Houle").uppercase())
+                text(R.id.widget_swell_value, model.swell)
+                text(R.id.widget_swell_trend, model.swellTrend)
+                text(R.id.widget_air, model.air)
+
+                text(R.id.widget_tide_title, tr("Marée").uppercase())
+                text(R.id.widget_tide_coef, next?.coef?.toString())
+                text(R.id.widget_tide_time, next?.clock ?: "--:--")
+                if (next != null) {
+                    views.setViewVisibility(R.id.widget_tide_chevron, View.VISIBLE)
+                    views.setImageViewBitmap(R.id.widget_tide_chevron, chevron(next.high, 0xFFFFD873.toInt(), 14 * density))
+                    views.setViewVisibility(R.id.widget_tide_count, View.VISIBLE)
+                    views.setChronometerCountDown(R.id.widget_tide_count, true)
+                    views.setChronometer(R.id.widget_tide_count, SystemClock.elapsedRealtime() + (next.at - now), tr("dans {0}", "%s"), true)
+                } else {
+                    views.setViewVisibility(R.id.widget_tide_chevron, View.GONE)
+                    views.setViewVisibility(R.id.widget_tide_count, View.INVISIBLE)
+                }
+                for ((i, ids) in listOf(R.id.widget_tide_chevron2 to R.id.widget_tide_time2, R.id.widget_tide_chevron3 to R.id.widget_tide_time3).withIndex()) {
+                    val tide = tides.getOrNull(i + 1)
+                    text(ids.second, tide?.clock)
+                    views.setViewVisibility(ids.first, if (tide == null) View.GONE else View.VISIBLE)
+                    if (tide != null) views.setImageViewBitmap(ids.first, chevron(tide.high, 0xE6DBE7EE.toInt(), 9 * density))
+                }
+
+                // Partout, un toucher ouvre l'appli.
+                for (view in intArrayOf(R.id.widget_root, R.id.widget_col_wind, R.id.widget_col_swell, R.id.widget_col_tide))
+                    views.setOnClickPendingIntent(view, open)
+                appWidgetManager.updateAppWidget(id, views)
             }
+        }
+
+        /** La flèche du vent, tournée vers où il va, dans sa couleur, avec une ombre. */
+        private fun arrow(angle: Float, color: Int, size: Float): Bitmap {
+            val px = size.toInt().coerceAtLeast(12)
+            val bitmap = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            val u = px / 26f
+            canvas.rotate(angle - 90f, px / 2f, px / 2f)
+            val c = px / 2f
+            val path = Path().apply { moveTo(c - 9 * u, c - 8 * u); lineTo(c + 11 * u, c); lineTo(c - 9 * u, c + 8 * u); lineTo(c - 4 * u, c); close() }
+            canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color; setShadowLayer(2 * u, 0f, u, 0xCC000000.toInt()) })
+            return bitmap
+        }
+
+        /** Le chevron d'une marée : vers le haut, la mer pleine ; vers le bas, la mer basse. */
+        private fun chevron(high: Boolean, color: Int, width: Float): Bitmap {
+            val w = width.toInt().coerceAtLeast(8)
+            val h = (w * 0.78f).toInt()
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val u = w / 13f
+            val (ends, tip) = if (high) 7.5f to 2.5f else 2.5f to 7.5f
+            val path = Path().apply { moveTo(1.5f * u, ends * u); lineTo(6.5f * u, tip * u); lineTo(11.5f * u, ends * u) }
+            Canvas(bitmap).drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                this.color = color; style = Paint.Style.STROKE; strokeWidth = 2.2f * u
+                strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+                setShadowLayer(1.5f * u, 0f, u, 0xCC000000.toInt())
+            })
+            return bitmap
         }
 
         fun pinWidget(context: Context) {
@@ -118,6 +118,14 @@ class SurfOverlayWidgetProvider : AppWidgetProvider() {
             val provider = ComponentName(context, SurfOverlayWidgetProvider::class.java)
             if (appWidgetManager.isRequestPinAppWidgetSupported) {
                 appWidgetManager.requestPinAppWidget(provider, null, null)
+            } else {
+                // Certains lanceurs (Xiaomi, Oppo, Huawei...) refusent l'ajout automatique : on l'explique
+                // au lieu de ne rien faire.
+                android.widget.Toast.makeText(
+                    context,
+                    "Ton écran d'accueil ne permet pas l'ajout automatique. Appui long sur l'accueil > Widgets > Surf Log.",
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
             }
         }
     }

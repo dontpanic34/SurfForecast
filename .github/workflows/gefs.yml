@@ -1,0 +1,41 @@
+# Moyenne GEFS : fabrique le petit fichier commun de houle lu par le choix « Surf-Forecast » (scripts/gefs/gefs.py).
+#
+# PAS ACTIVE : préparée le 1er janvier 2027, elle attend l'accord du propriétaire. Pour la mettre en service :
+#   1. enlever les « # » devant « schedule » et « cron » ci-dessous, et copier ce fichier sur main (GitHub ne lance les tâches planifiées que de là) ;
+#   2. vérifier que la branche « gefs » est publiée et que son fichier s'ouvre ;
+#   3. passer GefsFile.ACTIVE à true dans l'appli : Surf-Forecast lit alors GEFS, et l'encart du réglage « Modèle » le dit.
+#
+# Source : fichiers publics de la NOAA (noaa-gefs-pds), environ 150 Mo lus par passage, sans Open-Meteo.
+# Le fichier va sur une branche à part, « gefs », qui ne garde qu'un seul commit : le dépôt ne grossit pas.
+name: Moyenne GEFS
+
+on:
+  # schedule:
+  #   # Après l'arrivée des calculs de 0 h et 12 h (heure UTC), loin des heures pleines.
+  #   - cron: "23 7,19 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gefs
+
+jobs:
+  gefs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer le lecteur de fichiers météo
+        run: pip install --quiet eccodes numpy
+      - name: Fabriquer le fichier
+        run: python3 scripts/gefs/gefs.py "$RUNNER_TEMP/gefs"
+      - name: Publier sur la branche gefs (un seul commit)
+        run: |
+          cd "$RUNNER_TEMP/gefs"
+          echo "Moyenne GEFS des vagues (NOAA / NCEP, domaine public), fabriquée par scripts/gefs/gefs.py." > LISEZ-MOI.txt
+          git init -q -b gefs
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Moyenne GEFS"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gefs
