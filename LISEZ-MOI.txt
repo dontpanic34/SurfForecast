@@ -1,0 +1,1 @@
+Fichiers de la carte « Où surfer », fabriqués par scripts/carte/carte.py. Prévisions : Open-Meteo.com (CC BY 4.0), arrondies et moyennées.
